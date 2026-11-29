@@ -1,0 +1,66 @@
+#pragma once
+#include "library/Track.h"
+#include <cstdint>
+#include <random>
+#include <vector>
+
+namespace vw {
+
+enum class RepeatMode { Off = 0, All = 1, One = 2 };
+
+struct QueueItem {
+    TrackId id = 0;
+    uint64_t uid = 0;        // identity of this queue slot (the same track can be queued twice)
+    bool userQueued = false; // put there through "Add to Queue" / "Play Next"
+    double origSeq = 0;      // position in the original (unshuffled) list, used to undo shuffling
+};
+
+// The queue is kept in *play order*: items[0..cur-1] are history, items[cur] is playing now, the rest is
+// what comes next. Shuffling reorders the upcoming part; turning it off restores the original order.
+class PlaybackQueue {
+public:
+    explicit PlaybackQueue(uint32_t seed = std::random_device{}()) : m_rng(seed) {}
+
+    // Replaces the queue. `startIndex` is the track to play first (an index into `ids`).
+    void setQueue(const std::vector<TrackId>& ids, int startIndex);
+    void clear();
+
+    bool empty() const { return m_items.empty(); }
+    int size() const { return (int)m_items.size(); }
+    int current() const { return m_cur; }
+    const std::vector<QueueItem>& items() const { return m_items; }
+    TrackId currentId() const { return m_cur >= 0 && m_cur < size() ? m_items[(size_t)m_cur].id : 0; }
+    bool hasNext() const { return m_cur + 1 < size(); }
+
+    // Navigation. Each returns true when a (new or repeated) track should now be played.
+    bool next();               // user pressed "next": wraps only with Repeat All
+    bool previous();           // moves back one; false at the start (caller restarts the track)
+    bool onTrackEnded();       // automatic advance: honours Repeat One / All / Off
+    bool jumpTo(int pos);
+
+    // Editing
+    void addToQueue(TrackId id);   // plays after the current track, behind anything already added this way
+    void playNext(TrackId id);     // plays immediately after the current track
+    void move(int from, int to);
+    void remove(int pos);
+    void clearUpcoming();
+
+    void setShuffle(bool on);
+    bool shuffle() const { return m_shuffle; }
+    void setRepeat(RepeatMode r) { m_repeat = r; }
+    RepeatMode repeat() const { return m_repeat; }
+    RepeatMode cycleRepeat();      // Off -> One -> All -> Off is the Android order; here Off -> All -> One -> Off
+
+private:
+    void shuffleUpcoming();
+    void insertUserItem(TrackId id, int at);
+
+    std::vector<QueueItem> m_items;
+    int m_cur = -1;
+    bool m_shuffle = false;
+    RepeatMode m_repeat = RepeatMode::All;
+    uint64_t m_nextUid = 1;
+    std::mt19937 m_rng;
+};
+
+} // namespace vw

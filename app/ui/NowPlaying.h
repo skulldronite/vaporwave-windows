@@ -1,0 +1,51 @@
+#pragma once
+// The full-screen player: a carousel of covers (the playing song large, the previous and next smaller at the sides) with a soft glow
+// in the cover's colour, the song's name, seek bar, transport and volume, and a side panel with the queue (drag to re-order) and the
+// synced lyrics. It slides up from the bottom; dragging the player bar up opens it, dragging it down closes it.
+#include "ui/Cards.h"
+#include "ui/Controls.h"
+#include "ui/Scroll.h"
+#include "ui/Widget.h"
+
+namespace cr {
+
+// the playing song's cover colour (smoothly changing); false before the player has seen a song
+bool PlayerArtColor(Color& c, bool& moving);
+
+class NowPlayingView : public Widget {
+public:
+    NowPlayingView();
+    ~NowPlayingView() override;
+
+    bool isOpen() const { return m_wantOpen; }
+    float openness() const { return m_dragging ? m_dragOpen : m_open.value(); }
+    void open();
+    void close();
+    // a finger / mouse pulling it: openness 0..1, then released with a speed (pixels per second, upward positive)
+    void beginDrag();
+    void dragTo(float openness);
+    void endDrag(float speedUp);
+    void showPanel(bool on);
+    void openPanel(int tab);                       // opens the player with the side panel on a tab (0 queue, 1 lyrics)
+
+    void tick();                                   // ~30 Hz: follows the controller
+    Size measure(Size avail) override { return avail; }
+    void arrange(Rect r) override;
+    void paint(Painter& p) override;
+    bool pointer(const PointerEvent& e) override;
+    bool key(const KeyEvent& e) override;
+
+private:
+    struct Impl;
+    std::unique_ptr<Impl> m;
+    bool m_wantOpen = false, m_dragging = false;
+    float m_dragOpen = 0, m_baseY = 0, m_height = 0;
+    AnimatedFloat m_open{0};
+    // pull-down gesture
+    bool m_pressed = false, m_pulling = false;
+    float m_pressY = 0, m_lastY = 0, m_speed = 0;
+    double m_lastT = 0;
+    friend struct Impl;
+};
+
+} // namespace cr

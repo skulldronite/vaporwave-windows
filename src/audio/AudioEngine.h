@@ -1,0 +1,122 @@
+#pragma once
+#include "audio/RingBuffer.h"
+#include <array>
+#include <atomic>
+#include <condition_variable>
+#include <cstdint>
+#include <memory>
+#include <mutex>
+#include <string>
+#include <thread>
+
+namespace vw {
+
+// Real-time playback engine.
+//
+//   decoder thread:  file -> IDecoder -> RingBuffer          (does all disk/codec work, may block)
+//   audio callback:  RingBuffer -> time-stretch -> EQ -> volume -> device   (never locks,
+//                    never allocates, never calls back into the UI: it only sets flags)
+//   UI thread:       calls load/play/seek/set* and polls position()/consumeTrackEnded()
+class AudioEngine {
+public:
+    static constexpr int kEqBands = 10;
+
+    AudioEngine();
+    ~AudioEngine();
+
+    // headless = no audio device: the caller pulls audio with render() (tests, offline checks).
+    bool init(bool headless = false, uint32_t headlessRate = 48000);
+    void shutdown();
+
+    // ---- transport (UI thread) ----
+    void load(const std::string& pathUtf8, double durationHintSec, double startSec, bool autoplay);
+    void play();
+    void pause();
+    void togglePlay();
+    void seek(double sec);
+    bool playing() const { return m_playing.load(); }
+    bool hasTrack() const { return m_hasTrack.load(); }
+    bool loading() const { return m_loading.load(); }
+    double position() const { return m_posSec.load(); }
+    double duration() const { return m_durationSec.load(); }
+    // True once per finished track / failed load (polled by the UI, which then advances the queue).
+    bool consumeTrackEnded() { return m_trackEnded.exchange(false); }
+    bool consumeLoadFailed() { return m_loadFailed.exchange(false); }
+    uint64_t loadSerial() const { return m_serial.load(); }
+
+    // ---- sound shaping ----
+    void setVolume(float v);                     // 0..1
+    float volume() const { return m_volume.load(); }
+    void setSpeed(float s);                      // tempo, 0.25..2.5 (pitch unchanged)
+    void setPitch(float p);                      // pitch multiplier, 0.5..2.0 (tempo unchanged)
+    float speed() const { return m_speed.load(); }
+    float pitch() const { return m_pitch.load(); }
+    void setEqEnabled(bool on);
+    bool eqEnabled() const { return m_eqEnabled.load(); }
+    void setEqGain(int band, float db);          // -12..+12
+    float eqGain(int band) const;
+    static float eqFrequency(int band);
+
+    // Visualiser bands (0..1), any thread.
+    void spectrum(float* out, int count) const;
+
+    // ---- diagnostics ----
+    uint32_t sampleRate() const { return m_rate; }
+    uint64_t underruns() const { return m_underruns.load(); }
+
+    // Audio callback body; public so headless callers can pull audio.
+    void render(float* interleavedStereo, uint32_t frames);
+
+private:
+    struct Impl;
+    struct Pending {
+        bool hasLoad = false, hasSeek = false;
+        std::wstring path;
+        double hint = 0, seekSec = 0;
+    };
+
+    void decoderLoop();
+    void renderBlock(float* out, uint32_t frames);
+    void startEpoch(double baseSec);
+
+    std::unique_ptr<Impl> m;
+    RingBuffer m_ring;
+    uint32_t m_rate = 48000;
+    bool m_initialised = false;
+
+    // producer -> consumer hand-off for discontinuities (load / seek)
+    std::atomic<uint32_t> m_epoch{0};
+    std::atomic<uint64_t> m_epochStart{0};
+    std::atomic<double> m_epochBase{0};
+    std::atomic<uint64_t> m_eofIdx{~0ull};
+
+    // consumer-only state (audio thread)
+    uint32_t m_localEpoch = 0;
+    uint64_t m_consumed = 0;
+    double m_base = 0, m_carry = 0;
+    int64_t m_tail = -1;
+    bool m_localEnded = false;
+    bool m_tempoActive = false;
+    bool m_primeStretch = false;                    // the stretcher was just switched on / jumped: pre-roll it so the sound continues without a gap
+    float m_pauseGain = 0, m_volSmoothed = 0;
+    uint32_t m_eqSeen = 0;
+    std::array<bool, kEqBands> m_eqActive{};
+
+    // shared state
+    std::atomic<bool> m_playing{false}, m_hasTrack{false}, m_loading{false}, m_trackEnded{false}, m_loadFailed{false};
+    std::atomic<double> m_posSec{0}, m_durationSec{0};
+    std::atomic<float> m_volume{0.85f}, m_speed{1.0f}, m_pitch{1.0f};
+    std::atomic<bool> m_eqEnabled{false};
+    std::atomic<float> m_eqGain[kEqBands];
+    std::atomic<uint32_t> m_eqVersion{1};
+    std::atomic<uint64_t> m_serial{0}, m_underruns{0};
+
+    // decoder thread plumbing
+    std::thread m_thread;
+    std::mutex m_cmdMutex;
+    std::condition_variable m_cv;
+    Pending m_pending;
+    std::atomic<bool> m_quit{false};
+};
+
+} // namespace vw

@@ -1,0 +1,23 @@
+# Build output (MSBuild and CMake)
+/build/
+/build-*/
+/out/
+compile_commands.json
+
+# Compiled tools (built from their sources by the build)
+/tools/perf/framerec.exe
+
+# Compiler and IDE by-products
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.tlog
+*.vcxproj.user
+.vs/
+.vscode/
+.cache/
+
+# Local Claude Code session state
+/.claude/

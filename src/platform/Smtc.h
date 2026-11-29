@@ -1,0 +1,47 @@
+#pragma once
+#include "library/Track.h"
+#include <atomic>
+#include <condition_variable>
+#include <cstdint>
+#include <memory>
+#include <mutex>
+#include <thread>
+#include <vector>
+#include <windows.h>
+
+namespace vw {
+
+enum class MediaCommand { None = 0, Play, Pause, Toggle, Next, Prev, Stop };
+
+// System Media Transport Controls: the Windows volume flyout / lock screen media panel, and the keyboard's
+// media keys (play/pause, next, previous) even while the app is in the background.
+// All WinRT work happens on its own thread so the UI never blocks on it.
+class Smtc {
+public:
+    Smtc();
+    ~Smtc();
+    bool init(HWND hwnd);
+    void shutdown();
+
+    void setTrack(const Track& t, std::vector<uint8_t> coverBytes);
+    void clearTrack();
+    void setPlaying(bool playing);
+
+    // Button presses made in the system UI (polled by the UI thread once per frame).
+    MediaCommand poll();
+
+private:
+    struct Impl;
+    void threadMain(HWND hwnd);
+    struct Job { enum Kind { None, Track, Clear, Status } kind = None; ::vw::Track track; std::vector<uint8_t> cover; bool playing = false; };
+
+    std::unique_ptr<Impl> m_impl;
+    std::thread m_thread;
+    std::mutex m_mutex;
+    std::condition_variable m_cv;
+    std::vector<Job> m_jobs;
+    std::atomic<bool> m_quit{false};
+    std::atomic<int> m_command{0};
+};
+
+} // namespace vw

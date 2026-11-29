@@ -1,0 +1,82 @@
+#pragma once
+// Scrolling and virtualised lists. A ScrollView shows a window onto a taller piece of content (smooth wheel / touchpad scrolling,
+// a slim scroll bar you can drag). VirtualItems is the content for long lists and grids of cards: only the rows that are on screen
+// (plus one row either side) exist as widgets; widgets that leave the screen are reused for the rows that enter.
+#include "ui/Widget.h"
+#include <functional>
+#include <unordered_map>
+
+namespace cr {
+
+// content that wants to know which part of it is visible (to build only that part)
+class ViewportAware {
+public:
+    virtual ~ViewportAware() = default;
+    virtual void setViewport(float top, float height) = 0;
+};
+
+class ScrollView : public Widget {
+public:
+    void setContent(std::shared_ptr<Widget> c);
+    Size measure(Size avail) override { return avail; }
+    void arrange(Rect r) override;
+    void paint(Painter& p) override;
+    bool pointer(const PointerEvent& e) override;
+    void hover(bool on) override;
+
+    void scrollTo(float y, bool animate = true);
+    float offset() const { return m_pos; }
+    float contentHeight() const { return m_contentH; }
+    bool centerVertically = false;                 // content shorter than the view sits in the middle of it
+    std::function<std::wstring(float offset)> bubbleText;          // optional: text shown next to the thumb while dragging (A..Z jump)
+
+private:
+    float maxOffset() const { return std::max(0.0f, m_contentH - m_bounds.h); }
+    Rect thumbRect() const;
+    void touch();                                  // shows the scroll bar for a moment
+
+    std::shared_ptr<Widget> m_content;
+    float m_pos = 0, m_target = 0, m_contentH = 0, m_offX = 0, m_offY = 0;
+    double m_last = 0, m_barUntil = 0;
+    bool m_dragging = false, m_overBar = false, m_hovered = false;
+    float m_dragGrab = 0;
+    AnimatedFloat m_bar{0};
+};
+
+// a vertical list (one column) or grid (as many columns as fit) of reusable item widgets
+class VirtualItems : public Widget, public ViewportAware {
+public:
+    std::function<std::shared_ptr<Widget>()> create;               // makes a new item widget
+    std::function<void(Widget&, int index)> bind;                  // fills an item widget with the data for `index`
+
+    bool grid = false;
+    float itemHeight = 56;
+    float cellWidth = 190;                         // grid: preferred cell width (cells grow a little to fill the row)
+    float gapX = 16, gapY = 2;
+    Insets padding;
+    std::function<float(float cellWidth)> cellHeight;       // grid cells whose height follows their (stretched) width
+
+    void setCount(int n);
+    int count() const { return m_count; }
+    void rebind();                                 // the data changed: refill every visible item
+
+    Size measure(Size avail) override;
+    void arrange(Rect r) override;
+    void setViewport(float top, float height) override;
+    Widget* realized(int index);
+    Widget* hitTest(Point local) override;          // the gaps between items belong to the nearest item (no dead strips for hover)
+
+private:
+    void computeLayout(float width);
+    Rect cellRect(int index) const;
+    void realize();
+
+    int m_count = 0, m_cols = 1;
+    float m_cellW = 0, m_rowH = 0, m_totalH = 0;
+    float m_vTop = 0, m_vH = 0;
+    int m_first = 0, m_last = -1;                  // realised index range
+    std::unordered_map<int, std::shared_ptr<Widget>> m_live;
+    std::vector<std::shared_ptr<Widget>> m_pool;
+};
+
+} // namespace cr

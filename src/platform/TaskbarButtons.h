@@ -1,0 +1,27 @@
+#pragma once
+#include "platform/Smtc.h"
+#include <windows.h>
+
+struct ITaskbarList3;
+
+namespace vw {
+
+// Previous / Play-Pause / Next buttons in the taskbar thumbnail preview.
+class TaskbarButtons {
+public:
+    ~TaskbarButtons();
+    // Called when Explorer announces the taskbar button exists ("TaskbarButtonCreated").
+    void init(HWND hwnd);
+    void setPlaying(bool playing);
+    // WM_COMMAND from a thumbnail button; returns the media command to run (or None).
+    static MediaCommand fromCommand(WPARAM wParam);
+
+private:
+    void makeIcons();
+    HWND m_hwnd = nullptr;
+    ITaskbarList3* m_list = nullptr;
+    HICON m_prev = nullptr, m_next = nullptr, m_play = nullptr, m_pause = nullptr;
+    bool m_playing = false, m_added = false;
+};
+
+} // namespace vw

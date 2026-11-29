@@ -1,0 +1,100 @@
+#pragma once
+// UI-independent application logic: owns the audio engine, library, user data and queue, and
+// orchestrates playback (load / next / previous / credit plays / session restore). The WinUI layer
+// only reads state from here and calls its methods; everything runs on the UI thread.
+#include "audio/AudioEngine.h"
+#include "library/Library.h"
+#include "library/Lyrics.h"
+#include "library/UserData.h"
+#include "platform/Smtc.h"
+#include "playback/PlaybackQueue.h"
+#include <functional>
+#include <memory>
+#include <string>
+#include <vector>
+
+namespace vw {
+
+class Controller {
+public:
+    Controller();
+    ~Controller();
+
+    void init();           // loads user data + library cache, starts audio, restores the last track
+    void shutdown();
+
+    // Called regularly by the UI (about 30 times a second): polls the engine, advances the queue,
+    // credits plays, flushes saved data.
+    void tick(double dtSec);
+
+    // ---- state (read-only for the UI) ----
+    AudioEngine audio;
+    Library lib;
+    UserData user;
+    PlaybackQueue queue;
+    std::shared_ptr<const LibrarySnapshot> snap;
+    Track cur;
+    bool hasCur = false;
+    Lyrics lyrics;
+    uint64_t trackSerial = 0;     // bumps every time a different/new track is loaded
+    uint64_t queueSerial = 0;     // bumps whenever the queue changes
+    uint64_t libSerial = 0;       // bumps whenever the library snapshot was replaced
+    uint64_t userSerial = 0;      // bumps on favourite / playlist / stats changes made through the controller
+
+    // ---- notifications ----
+    std::function<void(const std::string&)> onToast;
+
+    // ---- actions ----
+    void playIds(const std::vector<TrackId>& ids, int start, bool shuffle);
+    void playIndices(const std::vector<int>& snapIdx, int startPos, bool shuffle = false);
+    void shuffleIndices(const std::vector<int>& snapIdx);
+    void playQueuePosition(int pos);
+    void togglePlay();
+    void nextTrack();
+    void prevTrack();
+    void seekRelative(double sec);
+    void seekTo(double sec);
+    void queueTrack(TrackId id, bool playNext);
+    void queueTracks(const std::vector<TrackId>& ids, bool playNext);
+    void command(MediaCommand cmd);
+    void setSmtc(Smtc* s) { m_smtc = s; }
+
+    void setShuffle(bool on);
+    RepeatMode cycleRepeat();
+    void setVolume(float v);
+    void setMuted(bool m);
+    bool muted() const { return m_muted; }
+    void applySettingsToEngine();
+
+    void toggleFavourite(TrackId id);
+    void notifyUserChanged() { ++userSerial; user.markDirty(); }
+
+    // Opens files / folders dropped on the window or chosen in a dialog (plays the first, queues the rest).
+    void openPaths(const std::vector<std::string>& paths);
+    void addLibraryFolder(const std::string& dirUtf8);
+    void removeLibraryFolder(const std::string& dirUtf8);
+
+    std::vector<TrackId> idsOf(const std::vector<int>& idx) const;
+    bool resolve(TrackId id, Track& out) const { return lib.resolve(id, out); }
+    const Track* trackAt(int snapIndex) const {
+        return snap && snapIndex >= 0 && snapIndex < (int)snap->tracks.size() ? &snap->tracks[(size_t)snapIndex] : nullptr;
+    }
+    void toast(const std::string& text) { if (onToast) onToast(text); }
+    void saveSession();
+
+private:
+    void loadCurrent(bool autoplay, double startSec = 0.0);
+    void restoreLastSession();
+    void playExternal(const std::string& path, const std::vector<std::string>& more);
+
+    Smtc* m_smtc = nullptr;
+    double m_playedSec = 0;
+    bool m_credited = false;
+    int m_failStreak = 0;
+    double m_lastSavedPos = 0;
+    bool m_muted = false;
+    float m_preMuteVolume = 0.85f;
+    bool m_wasPlaying = false;
+};
+
+} // namespace vw

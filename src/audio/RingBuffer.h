@@ -1,0 +1,54 @@
+#pragma once
+#include <algorithm>
+#include <atomic>
+#include <cstdint>
+#include <cstring>
+#include <vector>
+
+namespace vw {
+
+// Single-producer / single-consumer lock-free ring of interleaved stereo float frames. Positions are
+// absolute frame counters (never wrapped), so "how much is queued" is simply write - read.
+class RingBuffer {
+public:
+    void init(size_t frameCapacityPow2) {
+        m_cap = frameCapacityPow2;
+        m_buf.assign(m_cap * 2, 0.0f);
+        m_w.store(0);
+        m_r.store(0);
+    }
+    size_t capacity() const { return m_cap; }
+    uint64_t writePos() const { return m_w.load(std::memory_order_acquire); }
+    uint64_t readPos() const { return m_r.load(std::memory_order_acquire); }
+    size_t readable() const { return (size_t)(writePos() - readPos()); }
+    size_t writable() const { return m_cap - readable(); }
+
+    // Producer only.
+    void write(const float* src, size_t frames) {
+        uint64_t w = m_w.load(std::memory_order_relaxed);
+        size_t pos = (size_t)(w & (m_cap - 1));
+        size_t first = std::min(frames, m_cap - pos);
+        std::memcpy(&m_buf[pos * 2], src, first * 2 * sizeof(float));
+        if (frames > first) std::memcpy(&m_buf[0], src + first * 2, (frames - first) * 2 * sizeof(float));
+        m_w.store(w + frames, std::memory_order_release);
+    }
+
+    // Consumer only.
+    void read(float* dst, size_t frames) {
+        uint64_t r = m_r.load(std::memory_order_relaxed);
+        size_t pos = (size_t)(r & (m_cap - 1));
+        size_t first = std::min(frames, m_cap - pos);
+        std::memcpy(dst, &m_buf[pos * 2], first * 2 * sizeof(float));
+        if (frames > first) std::memcpy(dst + first * 2, &m_buf[0], (frames - first) * 2 * sizeof(float));
+        m_r.store(r + frames, std::memory_order_release);
+    }
+    // Consumer only: jumps the read position (used to drop stale data after a seek).
+    void setReadPos(uint64_t pos) { m_r.store(pos, std::memory_order_release); }
+
+private:
+    std::vector<float> m_buf;
+    size_t m_cap = 0;
+    std::atomic<uint64_t> m_w{0}, m_r{0};
+};
+
+} // namespace vw

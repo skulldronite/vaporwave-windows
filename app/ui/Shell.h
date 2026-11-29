@@ -1,0 +1,67 @@
+#pragma once
+// The application frame: title bar with the search box, the navigation sidebar, the page area and the player bar.
+#include "ui/PlayerBar.h"
+#include "ui/Widget.h"
+#include "ui/Window.h"
+#include <map>
+
+namespace cr {
+
+enum class Dest { Tracks, Albums, Artists, Genres, Playlists, Favourites, Effects, Files, Settings };
+
+// one album / artist / genre / playlist opened from a grid
+struct Detail {
+    enum Kind { Album, Artist, Genre, Playlist } kind = Album;
+    std::string key;                               // album key, artist name or genre name
+    uint64_t id = 0;                               // playlist id
+};
+
+// something shown in the page area
+class Page : public Stack {
+public:
+    Page() : Stack(true) { a11y.role = Role::Pane; cross = Align::Stretch; }
+    virtual void tick() {}                          // called about 30 times a second while the page is visible
+    virtual void shown() {}
+    virtual void setFilter(const std::wstring&) {}  // the search box text
+};
+
+std::shared_ptr<Page> MakeTracksPage(bool favourites);
+std::shared_ptr<Page> MakeGroupsPage(int kind);     // 0 albums, 1 artists, 2 genres, 3 playlists
+std::shared_ptr<Page> MakeDetailPage(const Detail& d, std::function<void()> back);
+void OpenDetail(const Detail& d);
+void GoBack();
+std::shared_ptr<Page> MakeSettingsPage();
+std::shared_ptr<Page> MakeFxPage();
+std::shared_ptr<Page> MakeFilesPage();
+std::shared_ptr<Page> MakePlaceholderPage(const std::wstring& title, const std::wstring& note);
+
+class Shell {
+public:
+    explicit Shell(Window& w);
+    std::shared_ptr<Widget> root() const { return m_root; }
+    void tick(double dt);
+    bool key(const KeyEvent& e);
+    void navigate(Dest d);
+    void openDetail(const Detail& d);
+    void back();
+
+private:
+    Page* page(Dest d);
+    Window& m_win;
+    std::shared_ptr<Widget> m_root;
+    std::shared_ptr<class NowPlayingView> m_np;
+    std::shared_ptr<Widget> m_pageHost;
+    std::shared_ptr<PlayerBar> m_bar;
+    std::vector<std::shared_ptr<class NavButton>> m_nav;
+    std::map<Dest, std::shared_ptr<Page>> m_pages;
+    std::vector<std::shared_ptr<Page>> m_stack;       // detail pages opened on top of the current destination
+    std::vector<std::shared_ptr<Page>> m_dead;        // closed pages, freed on the next tick (a page's own button may have closed it)
+    void show(Page* p);
+    Dest m_dest = Dest::Tracks;
+    Page* m_current = nullptr;
+    std::shared_ptr<class TextInput> m_search;
+    AnimatedFloat m_fade{1};
+    friend class PageHost;
+};
+
+} // namespace cr
