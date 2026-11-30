@@ -29,7 +29,7 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalOptions>%(AdditionalOptions) /utf-8 /permissive- /Zc:__cplusplus /MP /bigobj</AdditionalOptions>
       <PreprocessorDefinitions>NOMINMAX;_CRT_SECURE_NO_WARNINGS;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;MA_NO_ENCODING;MA_NO_GENERATION;MA_NO_ENGINE;MA_NO_NODE_GRAPH;MA_NO_RESOURCE_MANAGER;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalIncludeDirectories>$(ProjectDir)app;$(ProjectDir)src;$(ProjectDir)third_party;$(ProjectDir)third_party\miniaudio;$(ProjectDir)third_party\json;$(ProjectDir)third_party\stb;$(ProjectDir)third_party\signalsmith-stretch;$(ProjectDir)third_party\signalsmith-linear\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>

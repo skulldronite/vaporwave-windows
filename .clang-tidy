@@ -1,0 +1,70 @@
+---
+# Static analysis for all first-party code. Every finding is an error (WarningsAsErrors) and is fixed at its cause;
+# findings are never silenced with NOLINT.
+#
+# On: everything that finds bugs, security problems and unsafe or outdated C++.
+# Off (listed below with the reason): checks that only enforce a naming or layout taste, and checks whose demands
+# cannot be met by code that talks to Win32, COM, Direct2D and WIC, which require raw buffers, casts and printf-style
+# APIs by design.
+Checks: >
+  -*,
+  bugprone-*,
+  cert-*,
+  clang-analyzer-*,
+  concurrency-*,
+  cppcoreguidelines-*,
+  misc-*,
+  modernize-*,
+  performance-*,
+  portability-*,
+  readability-*,
+  -bugprone-easily-swappable-parameters,
+  -cppcoreguidelines-avoid-c-arrays,
+  -cppcoreguidelines-avoid-do-while,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -cppcoreguidelines-non-private-member-variables-in-classes,
+  -cppcoreguidelines-pro-bounds-*,
+  -cppcoreguidelines-pro-type-reinterpret-cast,
+  -cppcoreguidelines-pro-type-union-access,
+  -cppcoreguidelines-pro-type-vararg,
+  -misc-include-cleaner,
+  -misc-no-recursion,
+  -misc-non-private-member-variables-in-classes,
+  -modernize-avoid-c-arrays,
+  -modernize-use-trailing-return-type,
+  -portability-avoid-pragma-once,
+  -readability-braces-around-statements,
+  -readability-function-cognitive-complexity,
+  -readability-identifier-length,
+  -readability-inconsistent-ifelse-braces,
+  -readability-isolate-declaration,
+  -readability-magic-numbers,
+  -readability-math-missing-parentheses,
+  -readability-named-parameter,
+  -readability-redundant-lambda-parameter-list,
+  -readability-trailing-comma,
+  -readability-uppercase-literal-suffix
+# Why each is off:
+#   easily-swappable-parameters     flags every function with two parameters of one type (x, y / w, h)
+#   avoid-c-arrays, pro-bounds-*    Win32 / COM / D2D calls take raw buffers and pointer ranges
+#   avoid-do-while                  style
+#   magic-numbers (both)            UI layout sizes read best as literal numbers next to the code that uses them
+#   non-private-member-variables    plain data structs with public fields are intended
+#   pro-type-reinterpret-cast       required by Win32 (LPARAM / WPARAM, window long pointers, COM out-parameters)
+#   pro-type-union-access           required by Win32 structures (PROPVARIANT, INPUT ...)
+#   pro-type-vararg                 the log is printf-style, checked by the compiler's format checks
+#   include-cleaner                 cannot attribute Win32 types to their umbrella header (windows.h)
+#   no-recursion                    the widget tree is walked recursively by design
+#   use-trailing-return-type        style
+#   avoid-pragma-once               Windows / MSVC only project; #pragma once is supported by every target compiler
+#   braces / ifelse-braces          layout is decided by .clang-format
+#   function-cognitive-complexity   not enabled by agreement; long functions are split where files are split
+#   identifier-length, isolate-declaration, math-missing-parentheses, named-parameter, redundant-lambda-parameter-list,
+#   trailing-comma, uppercase-literal-suffix   style
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*[/\\](app|src|tools|tests)[/\\].*'
+ExcludeHeaderFilterRegex: '.*[/\\]third_party[/\\].*'
+SystemHeaders: false
+FormatStyle: file
+# Every enabled check runs with its default options.
+...

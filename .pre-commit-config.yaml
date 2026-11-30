@@ -1,0 +1,42 @@
+# Checks run on every commit (install once with: pre-commit install). Run them all by hand with:
+#   pre-commit run --all-files
+# Vendored code in third_party/ is kept exactly as published upstream and is never checked or changed.
+minimum_pre_commit_version: "4.0.0"
+exclude: ^third_party/
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=2048]
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: check-json
+      - id: check-yaml
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: mixed-line-ending
+        args: [--fix=no]
+
+  - repo: local
+    hooks:
+      - id: size-limits
+        name: file and line length limits (450 lines, 120 columns)
+        entry: python -I tools/lint/check_limits.py
+        language: system
+        files: (\.(c|cpp|h|hpp|cmake|ps1|py|json|ya?ml)|CMakeLists\.txt|\.clang-(format|tidy))$
+
+      - id: clang-format
+        name: clang-format
+        entry: clang-format --style=file --dry-run --Werror
+        language: system
+        types_or: [c, c++]
+
+      - id: clang-tidy
+        name: clang-tidy
+        entry: powershell -NoProfile -ExecutionPolicy Bypass -File tools/lint/Invoke-ClangTidy.ps1
+        language: system
+        types_or: [c, c++]
+        require_serial: true
