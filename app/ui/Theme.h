@@ -25,7 +25,7 @@ struct Palette {
     Color primarySoft, primaryFaint, hover, pressed, scrim;  // derived
 };
 
-enum class ColorKind { Default = 0, NeonPink = 1, Custom = 2 };
+enum class ColorKind : std::uint8_t { Default = 0, NeonPink = 1, Custom = 2 };
 
 Palette BuildPalette(bool dark, bool oled, ColorKind kind, Color custom);
 

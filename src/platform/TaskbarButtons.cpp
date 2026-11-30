@@ -11,10 +11,11 @@
 
 namespace vw {
 
-enum { kIdPrev = 9001, kIdPlay = 9002, kIdNext = 9003 };
+namespace {
+constexpr UINT kIdPrev = 9001, kIdPlay = 9002, kIdNext = 9003;
 
 // White glyph on a transparent background, rasterised with 4x4 supersampling into a premultiplied BGRA icon.
-static HICON MakeGlyphIcon(int size, const std::function<bool(float, float)>& inside) {
+HICON MakeGlyphIcon(int size, const std::function<bool(float, float)>& inside) {
     BITMAPV5HEADER bi = {};
     bi.bV5Size = sizeof bi;
     bi.bV5Width = size;
@@ -30,16 +31,20 @@ static HICON MakeGlyphIcon(int size, const std::function<bool(float, float)>& in
     HDC dc = GetDC(nullptr);
     HBITMAP color = CreateDIBSection(dc, reinterpret_cast<BITMAPINFO*>(&bi), DIB_RGB_COLORS, &bits, nullptr, 0);
     ReleaseDC(nullptr, dc);
-    if (!color || !bits) return nullptr;
-    uint32_t* px = static_cast<uint32_t*>(bits);
+    if ((color == nullptr) || (bits == nullptr)) return nullptr;
+    auto* px = static_cast<uint32_t*>(bits);
     for (int y = 0; y < size; ++y)
         for (int x = 0; x < size; ++x) {
             int hit = 0;
             for (int sy = 0; sy < 4; ++sy)
                 for (int sx = 0; sx < 4; ++sx)
-                    if (inside((x + (sx + 0.5f) / 4.0f) / size, (y + (sy + 0.5f) / 4.0f) / size)) ++hit;
-            uint32_t a = (uint32_t)(hit * 255 / 16);
-            px[y * size + x] = (a << 24) | (a << 16) | (a << 8) | a;  // premultiplied white
+                    if (inside((static_cast<float>(x) + (static_cast<float>(sx) + 0.5f) / 4.0f) /
+                                   static_cast<float>(size),
+                               (static_cast<float>(y) + (static_cast<float>(sy) + 0.5f) / 4.0f) /
+                                   static_cast<float>(size)))
+                        ++hit;
+            auto const a = static_cast<uint32_t>(hit * 255 / 16);
+            px[y * size + x] = (a << 24u) | (a << 16u) | (a << 8u) | a;  // premultiplied white
         }
     HBITMAP mask = CreateBitmap(size, size, 1, 1, nullptr);
     ICONINFO ii = {};
@@ -52,17 +57,19 @@ static HICON MakeGlyphIcon(int size, const std::function<bool(float, float)>& in
     return icon;
 }
 
-static bool InTriangle(float x, float y, float ax, float ay, float bx, float by, float cx, float cy) {
-    auto s = [](float px, float py, float x1, float y1, float x2, float y2) {
+bool InTriangle(float x, float y, float ax, float ay, float bx, float by, float cx, float cy) {
+    auto const s = [](float px, float py, float x1, float y1, float x2, float y2) {
         return (px - x2) * (y1 - y2) - (x1 - x2) * (py - y2);
     };
-    float d1 = s(x, y, ax, ay, bx, by), d2 = s(x, y, bx, by, cx, cy), d3 = s(x, y, cx, cy, ax, ay);
-    bool neg = d1 < 0 || d2 < 0 || d3 < 0, pos = d1 > 0 || d2 > 0 || d3 > 0;
+    const float d1 = s(x, y, ax, ay, bx, by), d2 = s(x, y, bx, by, cx, cy), d3 = s(x, y, cx, cy, ax, ay);
+    const bool neg = d1 < 0 || d2 < 0 || d3 < 0, pos = d1 > 0 || d2 > 0 || d3 > 0;
     return !(neg && pos);
 }
 
+}  // namespace
+
 void TaskbarButtons::makeIcons() {
-    int size = std::max(16, GetSystemMetrics(SM_CXSMICON));
+    int const size = std::max(16, GetSystemMetrics(SM_CXSMICON));
     m_play =
         MakeGlyphIcon(size, [](float x, float y) { return InTriangle(x, y, 0.28f, 0.16f, 0.28f, 0.84f, 0.84f, 0.5f); });
     m_pause = MakeGlyphIcon(size, [](float x, float y) {
@@ -81,7 +88,8 @@ void TaskbarButtons::makeIcons() {
 void TaskbarButtons::init(HWND hwnd) {
     m_hwnd = hwnd;
     if (m_added) return;
-    if (FAILED(CoCreateInstance(CLSID_TaskbarList, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&m_list))) || !m_list)
+    if (FAILED(CoCreateInstance(CLSID_TaskbarList, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&m_list))) ||
+        (m_list == nullptr))
         return;
     if (FAILED(m_list->HrInit())) {
         m_list->Release();
@@ -89,7 +97,9 @@ void TaskbarButtons::init(HWND hwnd) {
         return;
     }
     makeIcons();
-    THUMBBUTTON b[3] = {};
+    THUMBBUTTON b[3] = {{.dwMask = THB_ICON, .dwFlags = THBF_ENABLED},
+                        {.dwMask = THB_ICON, .dwFlags = THBF_ENABLED},
+                        {.dwMask = THB_ICON, .dwFlags = THBF_ENABLED}};
     b[0].dwMask = b[1].dwMask = b[2].dwMask = THB_ICON | THB_TOOLTIP | THB_FLAGS;
     b[0].iId = kIdPrev;
     b[0].hIcon = m_prev;
@@ -112,8 +122,8 @@ void TaskbarButtons::init(HWND hwnd) {
 void TaskbarButtons::setPlaying(bool playing) {
     if (playing == m_playing) return;
     m_playing = playing;
-    if (!m_added || !m_list) return;
-    THUMBBUTTON b = {};
+    if (!m_added || (m_list == nullptr)) return;
+    THUMBBUTTON b{.dwMask = THB_ICON, .dwFlags = THBF_ENABLED};
     b.dwMask = THB_ICON | THB_TOOLTIP;
     b.iId = kIdPlay;
     b.hIcon = playing ? m_pause : m_play;
@@ -136,9 +146,9 @@ MediaCommand TaskbarButtons::fromCommand(WPARAM wParam) {
 }
 
 TaskbarButtons::~TaskbarButtons() {
-    if (m_list) m_list->Release();
+    if (m_list != nullptr) m_list->Release();
     for (HICON i : {m_prev, m_next, m_play, m_pause})
-        if (i) DestroyIcon(i);
+        if (i != nullptr) DestroyIcon(i);
 }
 
 }  // namespace vw

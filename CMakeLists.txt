@@ -74,5 +74,6 @@ add_custom_command(TARGET Vaporwave POST_BUILD
 # ------------------------------------------------------------------------------------------------------------------
 add_executable(framerec "${PROJECT_SOURCE_DIR}/tools/perf/framerec.cpp")
 vw_apply_project_options(framerec)
+target_include_directories(framerec PRIVATE "${PROJECT_SOURCE_DIR}/src")
 target_link_libraries(framerec PRIVATE user32 d3d11 windowsapp)
 set_target_properties(framerec PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/tools")

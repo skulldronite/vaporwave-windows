@@ -19,23 +19,30 @@ using Microsoft::WRL::ComPtr;
 class Gfx {
 public:
     ~Gfx();
+    Gfx() = default;
+    Gfx(const Gfx&) = delete;
+    Gfx& operator=(const Gfx&) = delete;
+    Gfx(Gfx&&) = delete;
+    Gfx& operator=(Gfx&&) = delete;
 
     bool init(HWND hwnd, bool forceSoftware = false);
     void resize(UINT pxW, UINT pxH);  // after the window's client size changed
     bool begin(float dpi);            // starts a frame (false: nothing to draw into)
     void end();                       // finishes the frame and presents it
 
-    HANDLE frameWaitable() const { return m_waitable; }  // signalled when the display is ready for the next frame
-    ID2D1DeviceContext* dc() const { return m_dc.Get(); }
-    ID2D1Factory1* d2d() const { return m_d2d.Get(); }
-    IDWriteFactory5* dw() const { return m_dw.Get(); }
-    IWICImagingFactory* wic() const { return m_wic.Get(); }
+    [[nodiscard]] HANDLE frameWaitable() const {
+        return m_waitable;
+    }  // signalled when the display is ready for the next frame
+    [[nodiscard]] ID2D1DeviceContext* dc() const { return m_dc.Get(); }
+    [[nodiscard]] ID2D1Factory1* d2d() const { return m_d2d.Get(); }
+    [[nodiscard]] IDWriteFactory5* dw() const { return m_dw.Get(); }
+    [[nodiscard]] IWICImagingFactory* wic() const { return m_wic.Get(); }
     // goes up whenever the device had to be recreated; anything cached from the device (bitmaps, brushes) must be
     // rebuilt
-    uint32_t generation() const { return m_generation; }
-    bool software() const { return m_software; }  // running on the CPU renderer (no usable GPU)
-    UINT width() const { return m_w; }
-    UINT height() const { return m_h; }
+    [[nodiscard]] uint32_t generation() const { return m_generation; }
+    [[nodiscard]] bool software() const { return m_software; }  // running on the CPU renderer (no usable GPU)
+    [[nodiscard]] UINT width() const { return m_w; }
+    [[nodiscard]] UINT height() const { return m_h; }
 
 private:
     bool createDevice(bool warp);

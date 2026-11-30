@@ -7,7 +7,7 @@
 
 namespace vw {
 
-enum class RepeatMode { Off = 0, All = 1, One = 2 };
+enum class RepeatMode : std::uint8_t { Off = 0, All = 1, One = 2 };
 
 struct QueueItem {
     TrackId id = 0;
@@ -26,12 +26,14 @@ public:
     void setQueue(const std::vector<TrackId>& ids, int startIndex);
     void clear();
 
-    bool empty() const { return m_items.empty(); }
-    int size() const { return (int)m_items.size(); }
-    int current() const { return m_cur; }
-    const std::vector<QueueItem>& items() const { return m_items; }
-    TrackId currentId() const { return m_cur >= 0 && m_cur < size() ? m_items[(size_t)m_cur].id : 0; }
-    bool hasNext() const { return m_cur + 1 < size(); }
+    [[nodiscard]] bool empty() const { return m_items.empty(); }
+    [[nodiscard]] int size() const { return static_cast<int>(m_items.size()); }
+    [[nodiscard]] int current() const { return m_cur; }
+    [[nodiscard]] const std::vector<QueueItem>& items() const { return m_items; }
+    [[nodiscard]] TrackId currentId() const {
+        return m_cur >= 0 && m_cur < size() ? m_items[static_cast<size_t>(m_cur)].id : 0;
+    }
+    [[nodiscard]] bool hasNext() const { return m_cur + 1 < size(); }
 
     // Navigation. Each returns true when a (new or repeated) track should now be played.
     bool next();          // user pressed "next": wraps only with Repeat All
@@ -47,9 +49,9 @@ public:
     void clearUpcoming();
 
     void setShuffle(bool on);
-    bool shuffle() const { return m_shuffle; }
+    [[nodiscard]] bool shuffle() const { return m_shuffle; }
     void setRepeat(RepeatMode r) { m_repeat = r; }
-    RepeatMode repeat() const { return m_repeat; }
+    [[nodiscard]] RepeatMode repeat() const { return m_repeat; }
     RepeatMode cycleRepeat();  // Off -> One -> All -> Off is the Android order; here Off -> All -> One -> Off
 
 private:

@@ -11,12 +11,17 @@ namespace cr {
 
 // what the bridge needs to know about the window
 struct UiaHost {
+    UiaHost() = default;
+    UiaHost(const UiaHost&) = delete;
+    UiaHost& operator=(const UiaHost&) = delete;
+    UiaHost(UiaHost&&) = delete;
+    UiaHost& operator=(UiaHost&&) = delete;
     virtual ~UiaHost() = default;
-    virtual HWND uiaHwnd() const = 0;
-    virtual Widget* uiaRoot() const = 0;
-    virtual std::vector<Widget*> uiaPopups() const = 0;  // topmost last
-    virtual float uiaScale() const = 0;
-    virtual Widget* uiaFocus() const = 0;
+    [[nodiscard]] virtual HWND uiaHwnd() const = 0;
+    [[nodiscard]] virtual Widget* uiaRoot() const = 0;
+    [[nodiscard]] virtual std::vector<Widget*> uiaPopups() const = 0;  // topmost last
+    [[nodiscard]] virtual float uiaScale() const = 0;
+    [[nodiscard]] virtual Widget* uiaFocus() const = 0;
 };
 
 void UiaInit(UiaHost* host);

@@ -8,17 +8,20 @@
 #include "util/Text.h"
 
 #include <unordered_map>
+#include <utility>
 
 namespace cr {
+
+namespace {
 
 class TracksPage : public Page {
 public:
     explicit TracksPage(bool favourites) : m_favs(favourites) {
         a11y.name = favourites ? L"Favourites" : L"Tracks";
-        auto head = std::make_shared<Stack>(false);
+        auto const head = std::make_shared<Stack>(false);
         head->padding = Insets(28, 22, 20, 8);
         head->cross = Align::Center;
-        auto titles = std::make_shared<Stack>(true);
+        auto const titles = std::make_shared<Stack>(true);
         titles->flex = 1;
         titles->spacing = 2;
         TextStyle t;
@@ -34,10 +37,10 @@ public:
         titles->add(m_title);
         titles->add(m_sub);
         head->add(titles);
-        auto controls = std::make_shared<Stack>(false);
+        auto const controls = std::make_shared<Stack>(false);
         controls->spacing = 8;
         controls->cross = Align::Center;
-        auto shuffle = std::make_shared<Button>(
+        auto const shuffle = std::make_shared<Button>(
             L"Shuffle",
             [this] {
                 if (!m_idx.empty()) Ctl().shuffleIndices(m_idx);
@@ -48,11 +51,11 @@ public:
         shuffle->tooltip = L"Play in a random order";
         m_sortBtn = std::make_shared<Button>(L"Title", nullptr, false);
         m_sortBtn->tooltip = L"Sort by";
-        Button* sb = m_sortBtn.get();
+        Button const* sb = m_sortBtn.get();
         m_sortBtn->onClick = [this, sb] {
             std::vector<MenuItem> items;
-            for (TrackSort k : {TrackSort::Title, TrackSort::Artist, TrackSort::Album, TrackSort::DateAdded,
-                                TrackSort::Duration, TrackSort::Year}) {
+            for (TrackSort const k : {TrackSort::Title, TrackSort::Artist, TrackSort::Album, TrackSort::DateAdded,
+                                      TrackSort::Duration, TrackSort::Year}) {
                 MenuItem it;
                 it.label = TrackSortName(k);
                 it.glyph = SortGlyph(it.label.c_str());
@@ -64,7 +67,7 @@ public:
                 };
                 items.push_back(it);
             }
-            ShowMenu(items, sb->toWindow(Point{0, sb->bounds().h + 4}));
+            ShowMenu(items, sb->toWindow(Point{.x = 0, .y = sb->bounds().h + 4}));
         };
         m_dirBtn = std::make_shared<IconButton>(
             L"\xE74B", 16.0f, 40.0f,
@@ -87,14 +90,14 @@ public:
             m_list->showHeart = true;
             m_list->onHeart = [this](vw::TrackId id) { toggleCountdown(id); };
             m_list->ringStart = [this](vw::TrackId id) {
-                auto it = m_pending.find(id);
+                auto const it = m_pending.find(id);
                 return it == m_pending.end() ? 0.0 : it->second;
             };
         }
         m_list->bubbleFor = [this](int pos) -> std::wstring {
-            if (!Ctl().snap || pos < 0 || pos >= (int)m_list->indices().size()) return L"";
-            const vw::Track& t = Ctl().snap->tracks[(size_t)m_list->indices()[(size_t)pos]];
-            return std::wstring(1, (wchar_t)JumpLetter(m_key == TrackSort::Artist ? t.primaryArtist : t.title));
+            if (!Ctl().snap || pos < 0 || std::cmp_greater_equal(pos, m_list->indices().size())) return L"";
+            const vw::Track& t = Ctl().snap->tracks[static_cast<size_t>(m_list->indices()[static_cast<size_t>(pos)])];
+            return {1, static_cast<wchar_t>(JumpLetter(m_key == TrackSort::Artist ? t.primaryArtist : t.title))};
         };
         add(m_list);
         recompute();
@@ -104,7 +107,7 @@ public:
     }
 
     void setFilter(const std::wstring& q) override {
-        std::string n = vw::Lower(vw::Narrow(q));
+        std::string const n = vw::Lower(vw::Narrow(q));
         if (n == m_filter) return;
         m_filter = n;
         recompute();
@@ -128,11 +131,11 @@ public:
             m_list->rebind();
         }
         if (!m_pending.empty()) {  // un-favourites whose five seconds are up
-            double now = NowMs();
+            double const now = NowMs();
             std::vector<vw::TrackId> due;
-            for (auto& kv : m_pending)
+            for (auto const& kv : m_pending)
                 if (now - kv.second >= TrackRow::kRingMs) due.push_back(kv.first);
-            for (auto id : due) {
+            for (auto const id : due) {
                 m_pending.erase(id);
                 if (c.user.isFavourite(id)) c.toggleFavourite(id);
             }
@@ -142,7 +145,7 @@ public:
 
 private:
     void toggleCountdown(vw::TrackId id) {
-        auto it = m_pending.find(id);
+        auto const it = m_pending.find(id);
         if (it != m_pending.end())
             m_pending.erase(it);  // clicked again in time: it stays a favourite
         else
@@ -156,15 +159,15 @@ private:
             if (Ctl().snap) {
                 const auto& tr = Ctl().snap->tracks;
                 for (size_t i = 0; i < tr.size(); ++i)
-                    if (Ctl().user.isFavourite(tr[i].id)) src.push_back((int)i);
+                    if (Ctl().user.isFavourite(tr[i].id)) src.push_back(static_cast<int>(i));
             }
         } else
             src = AllTrackIndices();
         if (!m_filter.empty() && Ctl().snap) {
             std::vector<int> f;
             const auto& tr = Ctl().snap->tracks;
-            for (int i : src) {
-                const vw::Track& t = tr[(size_t)i];
+            for (int const i : src) {
+                const vw::Track& t = tr[static_cast<size_t>(i)];
                 if (vw::ContainsNoCase(vw::Lower(t.title), m_filter) ||
                     vw::ContainsNoCase(vw::Lower(t.artist), m_filter) ||
                     vw::ContainsNoCase(vw::Lower(t.album), m_filter))
@@ -183,8 +186,8 @@ private:
     void updateSubtitle() {
         double total = 0;
         if (Ctl().snap)
-            for (int i : m_idx)
-                total += Ctl().snap->tracks[(size_t)i].durationSec;
+            for (int const i : m_idx)
+                total += Ctl().snap->tracks[static_cast<size_t>(i)].durationSec;
         std::string sub = std::to_string(m_idx.size()) + (m_idx.size() == 1 ? " song" : " songs");
         if (!m_idx.empty()) sub += "  -  " + vw::FormatTotalDuration(total);
         if (!m_filter.empty()) sub += "  -  matching your search";
@@ -207,6 +210,8 @@ private:
     std::unordered_map<vw::TrackId, double> m_pending;  // favourites being un-favourited: when the countdown began
     uint64_t m_seenLib = 0, m_seenUser = 0, m_seenTrack = 0;
 };
+
+}  // namespace
 
 std::shared_ptr<Page> MakeTracksPage(bool favourites) {
     return std::make_shared<TracksPage>(favourites);

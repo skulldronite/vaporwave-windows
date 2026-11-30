@@ -20,7 +20,7 @@ void ImageCache::init(Gfx* gfx, HWND notify, UINT wakeMessage, int workers) {
 
 void ImageCache::shutdown() {
     {
-        std::lock_guard<std::mutex> lock(m_mtx);
+        std::scoped_lock const lock(m_mtx);
         m_quit = true;
     }
     m_cv.notify_all();
@@ -47,16 +47,16 @@ void ImageCache::workerMain() {
         }
         DecodedImage img = job.load();
         {
-            std::lock_guard<std::mutex> lock(m_mtx);
-            m_done.push_back(Done{std::move(job.key), std::move(img)});
+            std::scoped_lock const lock(m_mtx);
+            m_done.push_back(Done{.key = std::move(job.key), .img = std::move(img)});
         }
-        if (m_notify) PostMessageW(m_notify, m_wake, 0, 0);
+        if (m_notify != nullptr) PostMessageW(m_notify, m_wake, 0, 0);
     }
     CoUninitialize();
 }
 
 ComPtr<ID2D1Bitmap1> ImageCache::peek(const std::string& key) {
-    auto it = m_cache.find(key);
+    auto const it = m_cache.find(key);
     if (it == m_cache.end()) return nullptr;
     m_lru.erase(it->second.it);
     m_lru.push_front(key);
@@ -65,7 +65,7 @@ ComPtr<ID2D1Bitmap1> ImageCache::peek(const std::string& key) {
 }
 
 bool ImageCache::accent(const std::string& key, float rgb[3]) {
-    auto it = m_cache.find(key);
+    auto const it = m_cache.find(key);
     if (it == m_cache.end() || it->second.accent[0] < 0) return false;
     for (int k = 0; k < 3; ++k)
         rgb[k] = it->second.accent[k];
@@ -73,20 +73,20 @@ bool ImageCache::accent(const std::string& key, float rgb[3]) {
 }
 
 void ImageCache::request(const std::string& key, std::function<DecodedImage()> load, std::function<void()> ready) {
-    if (m_cache.count(key)) {
+    if (m_cache.contains(key)) {
         if (ready) ready();
         return;
     }
     auto& w = m_waiters[key];
-    bool first = w.empty();
+    bool const first = w.empty();
     if (ready)
         w.push_back(std::move(ready));
     else if (first)
-        w.push_back([] {});
+        w.emplace_back([] {});
     if (!first) return;  // already being decoded
     {
-        std::lock_guard<std::mutex> lock(m_mtx);
-        m_jobs.push_front(Job{key, std::move(load)});  // the most recent request goes first
+        std::scoped_lock const lock(m_mtx);
+        m_jobs.push_front(Job{.key = key, .load = std::move(load)});  // the most recent request goes first
     }
     m_cv.notify_one();
 }
@@ -94,20 +94,20 @@ void ImageCache::request(const std::string& key, std::function<DecodedImage()> l
 void ImageCache::pump() {
     // turning pixels into bitmaps costs the UI thread; do at most ~2 ms of it per call so a burst of finished pictures
     // (fast scrolling) never freezes a frame, and ask to be called again for the rest
-    auto start = std::chrono::steady_clock::now();
+    auto const start = std::chrono::steady_clock::now();
     for (;;) {
         Done d;
         {
-            std::lock_guard<std::mutex> lock(m_mtx);
+            std::scoped_lock const lock(m_mtx);
             if (m_done.empty()) return;
             d = std::move(m_done.front());
             m_done.erase(m_done.begin());
         }
         if (d.img.ok()) {
-            ComPtr<ID2D1Bitmap1> bmp = MakeBitmap(*m_gfx, d.img);
-            if (bmp) {
+            ComPtr<ID2D1Bitmap1> const bmp = MakeBitmap(*m_gfx, d.img);
+            if (bmp != nullptr) {
                 m_lru.push_front(d.key);
-                Entry en{bmp, m_lru.begin()};
+                Entry en{.bmp = bmp, .it = m_lru.begin()};
                 for (int k = 0; k < 3; ++k)
                     en.accent[k] = d.img.accent[k];
                 m_cache[d.key] = en;
@@ -117,20 +117,20 @@ void ImageCache::pump() {
                 }
             }
         }
-        auto w = m_waiters.find(d.key);
+        auto const w = m_waiters.find(d.key);
         if (w != m_waiters.end()) {
-            auto cbs = std::move(w->second);
+            auto const cbs = std::move(w->second);
             m_waiters.erase(w);
-            for (auto& cb : cbs)
+            for (auto const& cb : cbs)
                 cb();
         }
         if (std::chrono::steady_clock::now() - start > std::chrono::microseconds(2000)) {
-            bool more;
+            bool more = false;
             {
-                std::lock_guard<std::mutex> lock(m_mtx);
+                std::scoped_lock const lock(m_mtx);
                 more = !m_done.empty();
             }
-            if (more && m_notify) PostMessageW(m_notify, m_wake, 0, 0);
+            if (more && (m_notify != nullptr)) PostMessageW(m_notify, m_wake, 0, 0);
             return;
         }
     }

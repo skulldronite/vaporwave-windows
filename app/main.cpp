@@ -5,25 +5,45 @@
 #include "platform/TaskbarButtons.h"
 #include "ui/Shell.h"
 #include "ui/Window.h"
+#include "util/CommandLine.h"
 #include "util/Env.h"
 #include "util/Log.h"
 #include "util/Text.h"
 
-#include <objbase.h>
-#include <shellapi.h>
+#include <ole2.h>
 #include <timeapi.h>
+
+#include <cerrno>
+#include <cmath>
+#include <cwchar>
 
 using namespace cr;
 
-static std::wstring g_startDest;
+namespace {
 
-static WindowOptions ParseArgs() {
-    WindowOptions o;
-    int argc = 0;
-    LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
-    for (int i = 1; argv && i < argc; ++i) {
-        std::wstring a = argv[i];
-        auto next = [&]() -> std::wstring { return i + 1 < argc ? argv[++i] : L""; };
+struct StartupOptions {
+    WindowOptions window;
+    std::wstring destination;
+    bool testRun = false;
+};
+
+double ParseTestSeconds(const std::wstring& text) {
+    if (text.empty()) return 0;
+    wchar_t* end = nullptr;
+    errno = 0;
+    const double seconds = std::wcstod(text.c_str(), &end);
+    if (errno != 0 || end != text.c_str() + text.size() || !std::isfinite(seconds) || seconds < 0) return 0;
+    return seconds;
+}
+
+StartupOptions ParseArgs() {
+    StartupOptions startup;
+    auto& o = startup.window;
+    const auto argv = vw::CommandLineArgs();
+    for (size_t i = 1; i < argv.size(); ++i) {
+        const std::wstring& a = argv[i];
+        if (a.starts_with(L"--")) startup.testRun = true;
+        const auto next = [&]() -> std::wstring { return i + 1 < argv.size() ? argv[++i] : L""; };
         if (a == L"--hud")
             o.hud = true;
         else if (a == L"--idletest")
@@ -37,36 +57,67 @@ static WindowOptions ParseArgs() {
         else if (a == L"--warp")
             o.warp = true;
         else if (a == L"--dest")
-            g_startDest = next();
+            startup.destination = next();
         else if (a == L"--page") {
-            std::wstring v = next();
-            o.page = v == L"grid" ? 1 : v == L"list" ? 2 : v == L"controls" ? 3 : 0;
+            std::wstring const v = next();
+            if (v == L"grid")
+                o.page = 1;
+            else if (v == L"list")
+                o.page = 2;
+            else if (v == L"controls")
+                o.page = 3;
+            else
+                o.page = 0;
         } else if (a == L"--autotest")
-            o.autotestSeconds = _wtof(next().c_str());
+            o.autotestSeconds = ParseTestSeconds(next());
         else if (a == L"--out")
             o.out = next();
         else if (a == L"--theme") {
-            std::wstring v = next();
-            o.theme = v == L"light" ? 1 : v == L"dark" ? 2 : 0;
+            std::wstring const v = next();
+            if (v == L"light")
+                o.theme = 1;
+            else if (v == L"dark")
+                o.theme = 2;
+            else
+                o.theme = 0;
         }
     }
-    if (argv) LocalFree(argv);
-    return o;
+    // The autotest times the gallery's moving bar, so it always runs on the gallery.
+    if (o.autotestSeconds > 0) o.gallery = true;
+    return startup;
 }
 
-int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
-    SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
-    CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
-    timeBeginPeriod(1);  // accurate sleeps / timers for everything that is not paced by the display
-    WindowOptions opt = ParseArgs();
-    bool testRun = false;  // any --option means a test run: never hand over to / claim the single instance
-    {
-        int n = 0;
-        LPWSTR* av = CommandLineToArgvW(GetCommandLineW(), &n);
-        for (int i = 1; av && i < n; ++i)
-            if (wcsncmp(av[i], L"--", 2) == 0) testRun = true;
-        if (av) LocalFree(av);
+// OLE on the UI thread for the lifetime of the object: a single-threaded COM apartment plus the OLE services that
+// drag and drop onto the window needs. Every successful OleInitialize is paired with OleUninitialize.
+class OleSession {
+public:
+    OleSession() : m_ok(SUCCEEDED(OleInitialize(nullptr))) {}
+    ~OleSession() {
+        if (m_ok) OleUninitialize();
     }
+    OleSession(const OleSession&) = delete;
+    OleSession& operator=(const OleSession&) = delete;
+    OleSession(OleSession&&) = delete;
+    OleSession& operator=(OleSession&&) = delete;
+    [[nodiscard]] bool ok() const { return m_ok; }
+
+private:
+    bool m_ok;
+};
+
+}  // namespace
+
+int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
+    SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+    const OleSession ole;
+    if (!ole.ok()) {
+        MessageBoxW(nullptr, L"Could not start the Windows component system (OLE).", L"Vaporwave", MB_ICONERROR);
+        return 1;
+    }
+    timeBeginPeriod(1);  // accurate sleeps / timers for everything that is not paced by the display
+    const auto startup = ParseArgs();
+    const auto& opt = startup.window;
+    const bool testRun = startup.testRun;
     if (!testRun && ForwardToRunningInstance(CommandLineFiles()))
         return 0;  // a second launch hands its files to the running window
 
@@ -77,7 +128,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
     int rc = 0;
     {
         Window w;
-        if (!w.create(inst, opt)) {
+        if (!w.create(hInstance, opt)) {
             MessageBoxW(nullptr, L"Could not start the graphics system.", L"Vaporwave", MB_ICONERROR);
             return 1;
         }
@@ -88,13 +139,13 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
         if (!opt.gallery) {
             shell = std::make_unique<Shell>(w);
             w.setRoot(shell->root());
-            if (!g_startDest.empty()) {  // tests: open a page at start-up
+            if (!startup.destination.empty()) {  // tests: open a page at start-up
                 static const std::pair<const wchar_t*, Dest> names[] = {
                     {L"tracks", Dest::Tracks}, {L"albums", Dest::Albums},       {L"artists", Dest::Artists},
                     {L"genres", Dest::Genres}, {L"playlists", Dest::Playlists}, {L"favourites", Dest::Favourites},
                     {L"fx", Dest::Effects},    {L"files", Dest::Files},         {L"settings", Dest::Settings}};
-                for (auto& n : names)
-                    if (g_startDest == n.first) shell->navigate(n.second);
+                for (const auto& n : names)
+                    if (startup.destination == n.first) shell->navigate(n.second);
             }
             w.onTick = [&](double dt) { shell->tick(dt); };
             w.onKey = [&](const KeyEvent& e) { return shell->key(e); };
@@ -112,7 +163,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
                 return true;
             }
             if (m == WM_COMMAND) {
-                vw::MediaCommand c = vw::TaskbarButtons::fromCommand(wp);
+                vw::MediaCommand const c = vw::TaskbarButtons::fromCommand(wp);
                 if (c != vw::MediaCommand::None) {
                     ctl.command(c);
                     res = 0;
@@ -129,22 +180,18 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
                     return true;
                 }
             }
-            if (m == WM_DROPFILES) {
-                HDROP drop = (HDROP)wp;
-                UINT n = DragQueryFileW(drop, 0xFFFFFFFF, nullptr, 0);
-                std::vector<std::string> files;
-                for (UINT i = 0; i < n; ++i) {
-                    wchar_t buf[MAX_PATH * 2];
-                    if (DragQueryFileW(drop, i, buf, (UINT)std::size(buf))) files.push_back(vw::Narrow(buf));
-                }
-                DragFinish(drop);
-                if (!files.empty()) ctl.openPaths(files);
-                res = 0;
-                return true;
-            }
             return false;
         };
-        auto prevTick = w.onTick;
+        // Files or folders dragged onto the window are opened like files passed on the command line.
+        const bool acceptsDrops = w.setFileDropHandler([&ctl](const std::vector<std::wstring>& paths) {
+            std::vector<std::string> files;
+            files.reserve(paths.size());
+            for (const std::wstring& path : paths)
+                files.push_back(vw::Narrow(path));
+            ctl.openPaths(files);
+        });
+        if (!acceptsDrops) vw::Log("start-up: dragging files onto the window is unavailable");
+        auto const prevTick = w.onTick;
         w.onTick = [&, prevTick](double dt) {
             if (prevTick) prevTick(dt);
             taskbar.setPlaying(ctl.audio.playing());
@@ -164,6 +211,5 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
         shell.reset();
     }
     ctl.shutdown();
-    CoUninitialize();
     return rc;
 }

@@ -12,7 +12,7 @@ struct DecodedImage {
     UINT width = 0, height = 0;
     std::vector<uint8_t> bgra;     // premultiplied, 4 bytes per pixel
     float accent[3] = {-1, 0, 0};  // the picture's dominant colour (r, g, b 0..1); [0] < 0: unknown
-    bool ok() const { return width > 0 && height > 0; }
+    [[nodiscard]] bool ok() const { return width > 0 && height > 0; }
 };
 
 // any thread (needs COM initialised on that thread); targetWidth > 0 scales down while decoding
@@ -20,6 +20,6 @@ DecodedImage DecodeImageFile(const wchar_t* path, UINT targetWidth = 0);
 DecodedImage DecodeImageMemory(const void* data, size_t size, UINT targetWidth = 0);
 
 // UI thread
-ComPtr<ID2D1Bitmap1> MakeBitmap(Gfx& gfx, const DecodedImage& img);
+ComPtr<ID2D1Bitmap1> MakeBitmap(Gfx const& gfx, const DecodedImage& img);
 
 }  // namespace cr

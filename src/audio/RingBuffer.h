@@ -20,26 +20,26 @@ public:
     size_t capacity() const { return m_cap; }
     uint64_t writePos() const { return m_w.load(std::memory_order_acquire); }
     uint64_t readPos() const { return m_r.load(std::memory_order_acquire); }
-    size_t readable() const { return (size_t)(writePos() - readPos()); }
+    size_t readable() const { return static_cast<size_t>(writePos() - readPos()); }
     size_t writable() const { return m_cap - readable(); }
 
     // Producer only.
     void write(const float* src, size_t frames) {
-        uint64_t w = m_w.load(std::memory_order_relaxed);
-        size_t pos = (size_t)(w & (m_cap - 1));
-        size_t first = std::min(frames, m_cap - pos);
+        uint64_t const w = m_w.load(std::memory_order_relaxed);
+        auto const pos = static_cast<size_t>(w & (m_cap - 1));
+        size_t const first = std::min(frames, m_cap - pos);
         std::memcpy(&m_buf[pos * 2], src, first * 2 * sizeof(float));
-        if (frames > first) std::memcpy(&m_buf[0], src + first * 2, (frames - first) * 2 * sizeof(float));
+        if (frames > first) std::memcpy(m_buf.data(), src + first * 2, (frames - first) * 2 * sizeof(float));
         m_w.store(w + frames, std::memory_order_release);
     }
 
     // Consumer only.
     void read(float* dst, size_t frames) {
-        uint64_t r = m_r.load(std::memory_order_relaxed);
-        size_t pos = (size_t)(r & (m_cap - 1));
-        size_t first = std::min(frames, m_cap - pos);
+        uint64_t const r = m_r.load(std::memory_order_relaxed);
+        auto const pos = static_cast<size_t>(r & (m_cap - 1));
+        size_t const first = std::min(frames, m_cap - pos);
         std::memcpy(dst, &m_buf[pos * 2], first * 2 * sizeof(float));
-        if (frames > first) std::memcpy(dst + first * 2, &m_buf[0], (frames - first) * 2 * sizeof(float));
+        if (frames > first) std::memcpy(dst + first * 2, m_buf.data(), (frames - first) * 2 * sizeof(float));
         m_r.store(r + frames, std::memory_order_release);
     }
     // Consumer only: jumps the read position (used to drop stale data after a seek).

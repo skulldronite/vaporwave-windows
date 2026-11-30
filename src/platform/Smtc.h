@@ -13,7 +13,7 @@
 
 namespace vw {
 
-enum class MediaCommand { None = 0, Play, Pause, Toggle, Next, Prev, Stop };
+enum class MediaCommand : std::uint8_t { None = 0, Play, Pause, Toggle, Next, Prev, Stop };
 
 // System Media Transport Controls: the Windows volume flyout / lock screen media panel, and the keyboard's
 // media keys (play/pause, next, previous) even while the app is in the background.
@@ -22,6 +22,10 @@ class Smtc {
 public:
     Smtc();
     ~Smtc();
+    Smtc(const Smtc&) = delete;
+    Smtc& operator=(const Smtc&) = delete;
+    Smtc(Smtc&&) = delete;
+    Smtc& operator=(Smtc&&) = delete;
     bool init(HWND hwnd);
     void shutdown();
 
@@ -36,7 +40,9 @@ private:
     struct Impl;
     void threadMain(HWND hwnd);
     struct Job {
-        enum Kind { None, Track, Clear, Status } kind = None;
+        enum class Kind : std::uint8_t { None, Track, Clear, Status };
+        using enum Kind;
+        Kind kind = None;
         ::vw::Track track;
         std::vector<uint8_t> cover;
         bool playing = false;

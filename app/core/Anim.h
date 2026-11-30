@@ -22,10 +22,10 @@ class Animator {
 public:
     static Animator& I();
     void setFrameTime(double ms) { m_now = ms; }
-    double frameTime() const { return m_now; }
+    [[nodiscard]] double frameTime() const { return m_now; }
     // retires finished animations; true while something is still moving (another frame is needed)
     bool tick();
-    bool active() const { return !m_active.empty(); }
+    [[nodiscard]] bool active() const { return !m_active.empty(); }
 
 private:
     friend class AnimatedFloat;
@@ -37,14 +37,16 @@ class AnimatedFloat {
 public:
     explicit AnimatedFloat(float v = 0) : m_from(v), m_to(v) {}
     ~AnimatedFloat();
+    AnimatedFloat(AnimatedFloat&&) = delete;
+    AnimatedFloat& operator=(AnimatedFloat&&) = delete;
     AnimatedFloat(const AnimatedFloat&) = delete;
     AnimatedFloat& operator=(const AnimatedFloat&) = delete;
 
-    float value() const;  // the value at the current frame time
-    float target() const { return m_to; }
+    [[nodiscard]] float value() const;  // the value at the current frame time
+    [[nodiscard]] float target() const { return m_to; }
     void set(float v);  // jump there at once
     void animateTo(float v, float ms, Easing e = EaseFastOutSlowIn);
-    bool moving() const { return m_registered; }
+    [[nodiscard]] bool moving() const { return m_registered; }
 
 private:
     friend class Animator;

@@ -13,13 +13,18 @@ namespace cr {
 // content that wants to know which part of it is visible (to build only that part)
 class ViewportAware {
 public:
+    ViewportAware() = default;
+    ViewportAware(const ViewportAware&) = delete;
+    ViewportAware& operator=(const ViewportAware&) = delete;
+    ViewportAware(ViewportAware&&) = delete;
+    ViewportAware& operator=(ViewportAware&&) = delete;
     virtual ~ViewportAware() = default;
     virtual void setViewport(float top, float viewHeight) = 0;
 };
 
 class ScrollView : public Widget {
 public:
-    void setContent(std::shared_ptr<Widget> c);
+    void setContent(const std::shared_ptr<Widget>& c);
     Size measure(Size avail) override { return avail; }
     void arrange(Rect r) override;
     void paint(Painter& p) override;

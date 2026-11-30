@@ -1,4 +1,5 @@
 #pragma once
+#include <cstdint>
 // Building blocks shared by the Settings, FX Studio and Files pages: cards, section headings, switch rows, pill
 // choices, a labelled slider, the colour picker and the live spectrum.
 #include "ui/Controls.h"
@@ -9,6 +10,7 @@
 #include <functional>
 #include <memory>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace cr {
@@ -16,7 +18,8 @@ namespace cr {
 // a rounded panel behind its children
 class Panel : public Stack {
 public:
-    enum Level { Container, High, PrimaryFaint };
+    enum class Level : std::uint8_t { Container, High, PrimaryFaint };
+    using enum Level;
     explicit Panel(bool vertical, Level level = Container, float radius = 18)
         : Stack(vertical), level(level), radius(radius) {}
     void paint(Painter& p) override;
@@ -48,7 +51,7 @@ private:
 
 std::shared_ptr<Label> IconGlyph(const wchar_t* glyph, float size, bool accent = true);
 std::shared_ptr<Stack> SectionHead(const wchar_t* glyph, const std::wstring& title,
-                                   std::shared_ptr<Widget> right = nullptr);
+                                   const std::shared_ptr<Widget>& right = nullptr);
 std::shared_ptr<Stack> SwitchRow(const std::wstring& title, const std::wstring& desc, bool on,
                                  std::function<void(bool)> onChange, std::shared_ptr<Switch>* out = nullptr);
 std::shared_ptr<Label> DimLabel(const std::wstring& text, float size = 13, int weight = 600);
@@ -56,7 +59,7 @@ std::shared_ptr<Label> DimLabel(const std::wstring& text, float size = 13, int w
 // a row of choices; the chosen one is filled
 class Pills : public Stack {
 public:
-    Pills(const std::vector<std::wstring>& names, std::function<void(int)> onPick);
+    Pills(const std::vector<std::wstring>& names, const std::function<void(int)>& onPick);
     void select(int i);
     int selected() const { return m_sel; }
 
@@ -87,7 +90,7 @@ private:
 class ColorPicker : public Widget {
 public:
     ColorPicker();
-    Size measure(Size avail) override { return Size{avail.w, kSquare + 12 + kStrip}; }
+    Size measure(Size avail) override { return Size{.w = avail.w, .h = kSquare + 12 + kStrip}; }
     void paint(Painter& p) override;
     bool pointer(const PointerEvent& e) override;
     void set(float h, float s, float v) {
@@ -109,7 +112,7 @@ private:
 class ColorDot : public Widget {
 public:
     ColorDot(Color c, float size, std::function<void()> onClick);
-    Size measure(Size) override { return Size{m_size, m_size}; }
+    Size measure(Size) override { return Size{.w = m_size, .h = m_size}; }
     void paint(Painter& p) override;
     bool pointer(const PointerEvent& e) override;
     void hover(bool on) override { H()->setCursor(on && onClick ? IDC_HAND : IDC_ARROW); }
@@ -132,7 +135,7 @@ public:
         a11y.role = Role::Image;
         a11y.name = L"Spectrum of the playing song";
     }
-    Size measure(Size avail) override { return Size{avail.w, 96}; }
+    Size measure(Size avail) override { return Size{.w = avail.w, .h = 96}; }
     void paint(Painter& p) override;
 
 private:
@@ -144,7 +147,7 @@ private:
 class WrapRow : public Widget {
 public:
     float hGap = 6, vGap = 6;
-    Size measure(Size avail) override { return Size{avail.w, flow(avail.w, false)}; }
+    Size measure(Size avail) override { return Size{.w = avail.w, .h = flow(avail.w, false)}; }
     void arrange(Rect r) override {
         m_bounds = r;
         flow(r.w, true);
@@ -162,9 +165,9 @@ public:
     float singleMax = 820;  // the column's width while narrow
     void addSection(std::shared_ptr<Widget> w, bool fullWidth = false) {
         m_span.push_back(fullWidth);
-        add(w);
+        add(std::move(w));
     }
-    Size measure(Size avail) override { return Size{avail.w, layoutFor(avail.w, false)}; }
+    Size measure(Size avail) override { return Size{.w = avail.w, .h = layoutFor(avail.w, false)}; }
     void arrange(Rect r) override {
         m_bounds = r;
         layoutFor(r.w, true);

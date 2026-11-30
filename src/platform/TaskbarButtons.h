@@ -2,8 +2,7 @@
 #include "platform/Smtc.h"
 
 #include <windows.h>
-
-struct ITaskbarList3;
+#include <shobjidl.h>
 
 namespace vw {
 
@@ -11,6 +10,11 @@ namespace vw {
 class TaskbarButtons {
 public:
     ~TaskbarButtons();
+    TaskbarButtons() = default;
+    TaskbarButtons(const TaskbarButtons&) = delete;
+    TaskbarButtons& operator=(const TaskbarButtons&) = delete;
+    TaskbarButtons(TaskbarButtons&&) = delete;
+    TaskbarButtons& operator=(TaskbarButtons&&) = delete;
     // Called when Explorer announces the taskbar button exists ("TaskbarButtonCreated").
     void init(HWND hwnd);
     void setPlaying(bool playing);

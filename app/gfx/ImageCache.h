@@ -20,6 +20,11 @@ namespace cr {
 class ImageCache {
 public:
     ~ImageCache();
+    ImageCache() = default;
+    ImageCache(const ImageCache&) = delete;
+    ImageCache& operator=(const ImageCache&) = delete;
+    ImageCache(ImageCache&&) = delete;
+    ImageCache& operator=(ImageCache&&) = delete;
     void init(Gfx* gfx, HWND notify, UINT wakeMessage, int workers = 3);
     void shutdown();
     void gfxChanged();  // the device was recreated: cached bitmaps are gone

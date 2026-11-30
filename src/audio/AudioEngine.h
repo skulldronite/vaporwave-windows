@@ -24,13 +24,17 @@ public:
 
     AudioEngine();
     ~AudioEngine();
+    AudioEngine(const AudioEngine&) = delete;
+    AudioEngine& operator=(const AudioEngine&) = delete;
+    AudioEngine(AudioEngine&&) = delete;
+    AudioEngine& operator=(AudioEngine&&) = delete;
 
     // headless = no audio device: the caller pulls audio with render() (tests, offline checks).
     bool init(bool headless = false, uint32_t headlessRate = 48000);
     void shutdown();
 
     // ---- transport (UI thread) ----
-    void load(const std::string& pathUtf8, double durationHintSec, double startSec, bool autoplay);
+    void load(const std::string& pathUtf8, double hint, double startSec, bool autoplay);
     void play();
     void pause();
     void togglePlay();
@@ -66,7 +70,7 @@ public:
     uint64_t underruns() const { return m_underruns.load(); }
 
     // Audio callback body; public so headless callers can pull audio.
-    void render(float* interleavedStereo, uint32_t frames);
+    void render(float* out, uint32_t frames);
 
 private:
     struct Impl;
@@ -77,7 +81,7 @@ private:
     };
 
     void decoderLoop();
-    void renderBlock(float* out, uint32_t frames);
+    void renderBlock(float* out, uint32_t n);
     void startEpoch(double baseSec);
 
     std::unique_ptr<Impl> m;

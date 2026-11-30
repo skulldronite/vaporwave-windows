@@ -31,13 +31,13 @@ struct ItemData {
 
 class CoverCard : public Widget {
 public:
-    CoverCard(bool circle = false);
+    explicit CoverCard(bool circle = false);
     void arrange(Rect r) override;
     void paint(Painter& p) override;
     void hover(bool on) override;
     bool pointer(const PointerEvent& e) override;
     void setData(const ItemData& d);
-    bool invokable() const override { return (bool)onClick; }
+    bool invokable() const override { return static_cast<bool>(onClick); }
     void invoke() override {
         if (onClick) onClick();
     }
@@ -65,7 +65,7 @@ public:
     void setHeart(bool show, bool filled, double ringStartMs);
     static constexpr double kRingMs = 5000;
     std::function<void()> onHeart;
-    bool invokable() const override { return (bool)onClick; }
+    bool invokable() const override { return static_cast<bool>(onClick); }
     void invoke() override {
         if (onClick) onClick();
     }
@@ -78,7 +78,7 @@ private:
     AnimatedFloat m_hover{0};
     bool m_fav = false, m_current = false, m_showHeart = false;
     double m_ringStart = 0;
-    Rect heartRect() const { return Rect{m_bounds.w - 92, 12, 32, 32}; }
+    Rect heartRect() const { return Rect{.x = m_bounds.w - 92, .y = 12, .w = 32, .h = 32}; }
     std::string m_key;
     uint64_t m_token = 0;
 };

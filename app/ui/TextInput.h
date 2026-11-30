@@ -16,6 +16,10 @@ class TextInput : public Widget {
 public:
     explicit TextInput(std::wstring placeholder = L"");
     ~TextInput() override;
+    TextInput(const TextInput&) = delete;
+    TextInput& operator=(const TextInput&) = delete;
+    TextInput(TextInput&&) = delete;
+    TextInput& operator=(TextInput&&) = delete;
 
     void setText(const std::wstring& t);
     std::wstring text() const;

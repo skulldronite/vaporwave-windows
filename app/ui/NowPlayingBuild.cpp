@@ -1,0 +1,278 @@
+#include "core/App.h"
+#include "ui/DefaultArt.h"
+#include "ui/MatIcons.h"
+#include "ui/NowPlayingInternal.h"
+#include "ui/TrackList.h"
+#include "util/Text.h"
+
+#include <algorithm>
+#include <cmath>
+#include <utility>
+
+namespace cr {
+
+using namespace now_playing_detail;
+
+void NowPlayingView::Impl::build() {
+    auto& c = np;
+    auto const addTo = [&](std::shared_ptr<Widget> w) { c.add(std::move(w)); };
+    TextStyle t;
+    t.size = 28;
+    t.weight = 750;
+    t.align = DWRITE_TEXT_ALIGNMENT_CENTER;
+    TextStyle s;
+    s.size = 15;
+    s.align = DWRITE_TEXT_ALIGNMENT_CENTER;
+    TextStyle tm;
+    tm.size = 12.5f;
+    tm.trim = false;
+    title = std::make_shared<Label>(L"Nothing playing", t);
+    sub = std::make_shared<Label>(L"", s, true);
+    pos = std::make_shared<Label>(L"0:00", tm, true);
+    TextStyle right = tm;
+    right.align = DWRITE_TEXT_ALIGNMENT_TRAILING;
+    pos->style = right;
+    dur = std::make_shared<Label>(L"0:00", tm, true);
+
+    cover = std::make_shared<ClickImage>(26.0f);
+    cover->placeholder = mat::MusicNote;
+    prevCover = std::make_shared<ClickImage>(20.0f);
+    nextCover = std::make_shared<ClickImage>(20.0f);
+    prevCover->onClick = [] { Ctl().prevTrack(); };
+    nextCover->onClick = [] { Ctl().nextTrack(); };
+    prevCover->a11y.name = L"Previous song";
+    nextCover->a11y.name = L"Next song";
+    prevCover->a11y.role = Role::Button;
+    nextCover->a11y.role = Role::Button;
+    prevCover->tooltip = L"Previous song";
+    nextCover->tooltip = L"Next song";
+
+    closeBtn = std::make_shared<IconButton>(mat::KeyboardArrowDown, 30.0f, 48.0f, [&c] { c.close(); });
+    closeBtn->a11y.name = L"Close the full-screen player";
+    closeBtn->tooltip = L"Close";
+    panelBtn = std::make_shared<IconButton>(mat::QueueMusic, 24.0f, 44.0f, [this] { setPanel(!panelOpen); });
+    panelBtn->a11y.name = L"Queue and lyrics";
+    panelBtn->tooltip = L"Queue and lyrics";
+
+    shuffle =
+        std::make_shared<IconButton>(mat::Shuffle, 24.0f, 44.0f, [] { Ctl().setShuffle(!Ctl().queue.shuffle()); });
+    shuffle->a11y.name = L"Shuffle";
+    shuffle->tooltip = L"Shuffle";
+    prev = std::make_shared<IconButton>(mat::SkipPrevious, 32.0f, 48.0f, [] { Ctl().prevTrack(); });
+    prev->bumpOnClick();
+    prev->a11y.name = L"Previous";
+    prev->tooltip = L"Previous";
+    back5 = std::make_shared<IconButton>(mat::SeekBack, 28.0f, 44.0f, [] { Ctl().seekRelative(-5); });
+    back5->spinOnClick(-1);
+    back5->setBadge(L"5");
+    back5->a11y.name = L"Back 5 seconds";
+    back5->tooltip = L"Back 5 seconds";
+    play = std::make_shared<IconButton>(
+        mat::Play, 30.0f, 68.0f,
+        [this] {
+            Ctl().togglePlay();
+            play->setPlaying(Ctl().audio.playing());
+        },
+        true);
+    play->enableMorph(false);
+    play->a11y.name = L"Play";
+    play->tooltip = L"Play / Pause";
+    fwd5 = std::make_shared<IconButton>(mat::SeekForward, 28.0f, 44.0f, [] { Ctl().seekRelative(5); });
+    fwd5->spinOnClick(1);
+    fwd5->setBadge(L"5");
+    fwd5->a11y.name = L"Forward 5 seconds";
+    fwd5->tooltip = L"Forward 5 seconds";
+    next = std::make_shared<IconButton>(mat::SkipNext, 32.0f, 48.0f, [] { Ctl().nextTrack(); });
+    next->bumpOnClick();
+    next->a11y.name = L"Next";
+    next->tooltip = L"Next";
+    repeat = std::make_shared<IconButton>(mat::Repeat, 24.0f, 44.0f, [] { Ctl().cycleRepeat(); });
+    repeat->a11y.name = L"Repeat";
+    repeat->tooltip = L"Repeat";
+    addPl = std::make_shared<IconButton>(mat::AddCircle, 28.0f, 44.0f, [this] {
+        if (Ctl().hasCur) ShowAddToPlaylistMenu(Ctl().cur.id, addPl->toWindow(Point{.x = 0, .y = -4}));
+    });
+    addPl->a11y.name = L"Add to playlist";
+    addPl->tooltip = L"Add to playlist";
+    slowed = std::make_shared<IconButton>(mat::Bedtime, 22.0f, 40.0f, [] {
+        bool const on = std::abs(Ctl().audio.speed() - 0.85f) < 0.01f;
+        float const v = on ? 1.0f : 0.85f;
+        Ctl().audio.setSpeed(v);
+        Ctl().audio.setPitch(v);
+        Ctl().user.settings.speed = v;
+        Ctl().user.settings.pitch = v;
+        Ctl().user.markDirty();
+    });
+    slowed->a11y.name = L"Slowed (0.85x)";
+    slowed->tooltip = L"Slowed (0.85x)";
+    heart = std::make_shared<IconButton>(mat::FavoriteBorder, 28.0f, 46.0f, [] {
+        if (Ctl().hasCur) Ctl().toggleFavourite(Ctl().cur.id);
+    });
+    heart->a11y.name = L"Favourite";
+    heart->tooltip = L"Favourite";
+    nightcore = std::make_shared<IconButton>(mat::Bolt, 22.0f, 40.0f, [] {
+        bool const on = std::abs(Ctl().audio.speed() - 1.25f) < 0.01f;
+        float const v = on ? 1.0f : 1.25f;
+        Ctl().audio.setSpeed(v);
+        Ctl().audio.setPitch(v);
+        Ctl().user.settings.speed = v;
+        Ctl().user.settings.pitch = v;
+        Ctl().user.markDirty();
+    });
+    nightcore->a11y.name = L"Nightcore (1.25x)";
+    nightcore->tooltip = L"Nightcore (1.25x)";
+    mute = std::make_shared<IconButton>(
+        L"\xE767", 20.0f, 40.0f, [] { Ctl().setMuted(!Ctl().muted()); }, false, L"Segoe Fluent Icons");
+    mute->a11y.name = L"Mute";
+    mute->tooltip = L"Mute";
+    seek = std::make_shared<Slider>();
+    seek->alwaysShowThumb = true;
+    seek->a11y.name = L"Seek";
+    seek->onChange = [this](float v, bool final) {
+        double const d = Ctl().audio.duration();
+        if (final)
+            Ctl().seekTo(v * d);
+        else
+            pos->setTextNoLayout(Wide(vw::FormatDuration(v * d)));
+    };
+    volume = std::make_shared<Slider>();
+    volume->a11y.name = L"Volume";
+    volume->onChange = [](float v, bool) { Ctl().setVolume(v); };
+
+    // ---- the side panel
+    panel = std::make_shared<Widget>();
+    panel->a11y.role = Role::Pane;
+    panel->a11y.name = L"Queue and lyrics";
+    tabQueue = std::make_shared<Button>(L"Queue", [this] { setTab(0); }, true);
+    tabLyrics = std::make_shared<Button>(L"Lyrics", [this] { setTab(1); }, false);
+    clear = std::make_shared<Button>(
+        L"Clear upcoming",
+        [] {
+            Ctl().queue.clearUpcoming();
+            ++Ctl().queueSerial;
+        },
+        false);
+    TextStyle pt;
+    pt.size = 15;
+    pt.weight = 600;
+    pt.trim = false;
+    panelTitle = std::make_shared<Label>(L"Queue", pt, true);
+    qItems = std::make_shared<VirtualItems>();
+    qItems->itemHeight = 56;
+    qItems->gapY = 2;
+    qItems->padding = Insets(8, 2, 8, 10);
+    qItems->create = [] { return std::make_shared<QueueRow>(); };
+    qItems->bind = [this](Widget& w, int i) {
+        auto& row = dynamic_cast<QueueRow&>(w);
+        const auto& items = Ctl().queue.items();
+        if (i < 0 || std::cmp_greater_equal(i, items.size())) return;
+        const vw::Track* tr = Ctl().snap ? Ctl().snap->find(items[static_cast<size_t>(i)].id) : nullptr;
+        row.setData(i, tr, i == Ctl().queue.current());
+        row.onPlay = [](int p) { Ctl().playQueuePosition(p); };
+        row.onRemove = [](int p) {
+            Ctl().queue.remove(p);
+            ++Ctl().queueSerial;
+        };
+        row.dragMove = [this](int from, float dy) { queueDrag(from, dy, false); };
+        row.dragEnd = [this](int from, float dy) { queueDrag(from, dy, true); };
+    };
+    qScroll = std::make_shared<ScrollView>();
+    qScroll->setContent(qItems);
+    qScroll->a11y.role = Role::List;
+    qScroll->a11y.name = L"Queue";
+    lyItems = std::make_shared<VirtualItems>();
+    lyItems->itemHeight = 48;
+    lyItems->gapY = 0;
+    lyItems->padding = Insets(8, 120, 8, 160);
+    lyItems->create = [this] {
+        auto r = std::make_shared<LyricRow>();
+        r->onClick = [](int i) {
+            auto& L = Ctl().lyrics;
+            if (i >= 0 && std::cmp_less(i, L.lines.size())) Ctl().seekTo(L.lines[static_cast<size_t>(i)].timeSec);
+        };
+        return r;
+    };
+    lyItems->bind = [this](Widget& w, int i) {
+        auto& L = Ctl().lyrics;
+        if (i < 0 || std::cmp_greater_equal(i, L.lines.size())) return;
+        int const active = L.activeIndex(Ctl().audio.position());
+        dynamic_cast<LyricRow&>(w).setLine(i, Wide(L.lines[static_cast<size_t>(i)].text), i == active);
+    };
+    lyScroll = std::make_shared<ScrollView>();
+    lyScroll->setContent(lyItems);
+    lyScroll->a11y.role = Role::List;
+    lyScroll->a11y.name = L"Lyrics";
+    TextStyle pl;
+    pl.size = 17;
+    pl.trim = false;
+    plainLabel = std::make_shared<Label>(L"", pl, true);
+    auto const plainBox = std::make_shared<Stack>(true);
+    plainBox->padding = Insets(20, 12, 20, 28);
+    plainBox->cross = Align::Stretch;
+    plainBox->add(plainLabel);
+    plainScroll = std::make_shared<ScrollView>();
+    plainScroll->setContent(plainBox);
+    plainScroll->a11y.role = Role::Pane;
+    plainScroll->a11y.name = L"Lyrics";
+    TextStyle ln;
+    ln.size = 15;
+    ln.trim = false;
+    ln.align = DWRITE_TEXT_ALIGNMENT_CENTER;
+    lyricsNone = std::make_shared<Label>(L"No lyrics for this song", ln, true);
+    for (const auto& w : std::initializer_list<std::shared_ptr<Widget>>{tabQueue, tabLyrics, clear, panelTitle, qScroll,
+                                                                        lyScroll, plainScroll, lyricsNone})
+        panel->add(w);
+
+    for (const auto& w : std::initializer_list<std::shared_ptr<Widget>>{
+             prevCover, nextCover, cover,  title, sub,    pos,   seek,      dur,  shuffle, prev,     back5,    play,
+             fwd5,      next,      repeat, addPl, slowed, heart, nightcore, mute, volume,  closeBtn, panelBtn, panel})
+        addTo(w);
+    panel->visible = false;
+    accA = accB = Pal().primary;
+    setTab(0);
+}
+
+void NowPlayingView::Impl::setTab(int t) {
+    tab = t;
+    tabQueue->filled = t == 0;
+    tabLyrics->filled = t == 1;
+    auto const& L = Ctl().lyrics;
+    bool const lyr = t == 1;
+    qScroll->visible = !lyr;
+    clear->visible = !lyr;
+    lyScroll->visible = lyr && L.has && L.synced;
+    plainScroll->visible = lyr && L.has && !L.synced;
+    lyricsNone->visible = lyr && !L.has;
+    panelTitle->setText(lyr ? L"" : Wide("Queue  -  " + std::to_string(queueCount()) + " songs"));
+    geomDirty = true;
+    cr::NowPlayingView::invalidateLayout();
+    if (!lyr) {
+        int const cur = Ctl().queue.current();
+        if (cur >= 0) qScroll->scrollTo(static_cast<float>(std::max(0, cur - 1)) * 58.0f, false);
+    }
+    lastLine = -2;
+}
+
+void NowPlayingView::Impl::setPanel(bool on) {
+    panelOpen = on;
+    split.animateTo(on ? 1.0f : 0.0f, 380);
+    panelBtn->setActive(on);
+    panel->visible = on || split.value() > 0.001f;
+    if (on) {
+        updateQueue();
+        setTab(Ctl().lyrics.has && tab == 1 ? 1 : 0);
+    }
+    geomDirty = true;
+    cr::NowPlayingView::invalidate();
+}
+
+void NowPlayingView::showPanel(bool on) {
+    m->setPanel(on);
+}
+void NowPlayingView::openPanel(int tab) {
+    open();
+    m->setPanel(true);
+    m->setTab(tab == 1 && Ctl().lyrics.has ? 1 : 0);
+}
+
+}  // namespace cr

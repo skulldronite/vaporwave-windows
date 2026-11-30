@@ -9,7 +9,7 @@ namespace cr {
 class PlayerBar : public Widget {
 public:
     PlayerBar();
-    Size measure(Size avail) override { return Size{avail.w, kHeight}; }
+    Size measure(Size avail) override { return Size{.w = avail.w, .h = kHeight}; }
     void arrange(Rect r) override;
     void paint(Painter& p) override;
     bool pointer(const PointerEvent& e) override;

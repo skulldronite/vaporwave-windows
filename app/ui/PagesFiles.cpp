@@ -11,8 +11,8 @@ namespace cr {
 namespace {
 
 std::string Ago(int64_t t) {
-    int64_t now = (int64_t)std::time(nullptr);
-    int64_t d = std::max<int64_t>(0, now - t);
+    auto const now = static_cast<int64_t>(std::time(nullptr));
+    int64_t const d = std::max<int64_t>(0, now - t);
     if (d < 60) return "just now";
     if (d < 3600) return std::to_string(d / 60) + " min ago";
     if (d < 86400) return std::to_string(d / 3600) + (d / 3600 == 1 ? " hour ago" : " hours ago");
@@ -21,13 +21,15 @@ std::string Ago(int64_t t) {
 
 class FilesPage : public ColumnPage {
 public:
-    FilesPage() : ColumnPage(L"Files", L"Play any audio file, even ones that are not in your library", 820) {
-        auto hero = std::make_shared<Panel>(false, Panel::PrimaryFaint, 20.0f);
+    FilesPage()
+        : ColumnPage(L"Files", L"Play any audio file, even ones that are not in your library", 820),
+          m_seen(Ctl().userSerial) {
+        auto const hero = std::make_shared<Panel>(false, Panel::PrimaryFaint, 20.0f);
         hero->outline = true;
         hero->padding = Insets(26, 24);
         hero->cross = Align::Center;
         hero->spacing = 20;
-        auto tx = std::make_shared<Stack>(true);
+        auto const tx = std::make_shared<Stack>(true);
         tx->flex = 1;
         tx->spacing = 6;
         tx->add(IconGlyph(L"\xE8A5", 36));
@@ -39,15 +41,16 @@ public:
         tx->add(DimLabel(L"MP3, FLAC, WAV, M4A, OGG, AAC and WMA. You can also drag files or folders onto the window.",
                          14, 400));
         hero->add(tx);
-        auto btns = std::make_shared<Stack>(true);
+        auto const btns = std::make_shared<Stack>(true);
         btns->spacing = 8;
         btns->cross = Align::Stretch;
         btns->add(std::make_shared<Button>(
             L"Choose files...",
             [] {
-                auto files = PickPaths(H()->hwnd(), false, true);
+                auto const files = PickPaths(H()->hwnd(), false, true);
                 std::vector<std::string> paths;
-                for (auto& f : files)
+                paths.reserve(files.size());
+                for (auto const& f : files)
                     paths.push_back(vw::Narrow(f));
                 if (!paths.empty()) Ctl().openPaths(paths);
             },
@@ -66,7 +69,7 @@ public:
         rs.size = 18;
         rs.weight = 700;
         rs.trim = false;
-        auto recent = std::make_shared<Stack>(true);
+        auto const recent = std::make_shared<Stack>(true);
         recent->spacing = 12;
         recent->cross = Align::Stretch;
         recent->add(std::make_shared<Label>(L"Recently opened", rs));
@@ -75,7 +78,7 @@ public:
         m_list->cross = Align::Stretch;
         recent->add(m_list);
         fold->addSection(recent);
-        m_seen = Ctl().userSerial;
+
         rebuild();
     }
 
@@ -96,15 +99,15 @@ private:
             return;
         }
         for (const vw::RecentFile& r : recents) {
-            auto row = std::make_shared<ClickPanel>();
+            auto const row = std::make_shared<ClickPanel>();
             row->padding = Insets(14, 8, 8, 8);
             row->cross = Align::Center;
             row->spacing = 14;
             row->height = 58;
-            std::string path = r.path;
-            row->onClick = [path] { Ctl().openPaths({path}); };
+            std::string const path = r.path;
+            row->onClick = [path = path] { Ctl().openPaths({path}); };
             row->add(IconGlyph(L"\xE8D6", 18));
-            auto t = std::make_shared<Stack>(true);
+            auto const t = std::make_shared<Stack>(true);
             t->flex = 1;
             t->spacing = 1;
             TextStyle a;
@@ -112,15 +115,16 @@ private:
             a.weight = 600;
             TextStyle b;
             b.size = 12.5f;
-            std::wstring title = vw::Widen(r.title.empty() ? r.path : r.title);
+            std::wstring const title = vw::Widen(r.title.empty() ? r.path : r.title);
             t->add(std::make_shared<Label>(title, a));
             t->add(std::make_shared<Label>(
-                vw::Widen(Ago(r.openedAt) + (r.sizeBytes ? "  -  " + vw::FormatFileSize(r.sizeBytes) : "")), b, true));
+                vw::Widen(Ago(r.openedAt) + ((r.sizeBytes != 0u) ? "  -  " + vw::FormatFileSize(r.sizeBytes) : "")), b,
+                true));
             row->a11y.name = title;
             row->add(t);
-            auto rm = std::make_shared<IconButton>(
+            auto const rm = std::make_shared<IconButton>(
                 L"\xE711", 12.0f, 36.0f,
-                [path] {
+                [path = path] {
                     Ctl().user.removeRecent(path);
                     Ctl().notifyUserChanged();
                 },

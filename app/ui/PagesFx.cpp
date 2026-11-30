@@ -3,6 +3,7 @@
 #include "ui/Panels.h"
 
 #include <cmath>
+#include <format>
 
 namespace cr {
 
@@ -13,11 +14,15 @@ struct EqPreset {
     float g[10];
 };
 const EqPreset kEq[] = {
-    {L"Flat", {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},          {L"Bass boost", {6, 5, 4, 2, 1, 0, 0, 0, 0, 0}},
-    {L"Treble boost", {0, 0, 0, 0, 0, 1, 2, 4, 5, 6}},  {L"Vocal", {-2, -2, -1, 1, 3, 4, 3, 1, 0, -1}},
-    {L"Rock", {5, 4, 2, -1, -2, -1, 2, 3, 4, 5}},       {L"Pop", {-1, 1, 3, 4, 3, 0, -1, -1, 1, 2}},
-    {L"Electronic", {5, 4, 1, 0, -2, 2, 1, 1, 4, 5}},   {L"Classical", {0, 0, 0, 0, 0, 0, -3, -3, -3, -5}},
-    {L"Late night", {3, 2, 0, -2, -3, -2, 0, 1, 2, 2}},
+    {.name = L"Flat", .g = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {.name = L"Bass boost", .g = {6, 5, 4, 2, 1, 0, 0, 0, 0, 0}},
+    {.name = L"Treble boost", .g = {0, 0, 0, 0, 0, 1, 2, 4, 5, 6}},
+    {.name = L"Vocal", .g = {-2, -2, -1, 1, 3, 4, 3, 1, 0, -1}},
+    {.name = L"Rock", .g = {5, 4, 2, -1, -2, -1, 2, 3, 4, 5}},
+    {.name = L"Pop", .g = {-1, 1, 3, 4, 3, 0, -1, -1, 1, 2}},
+    {.name = L"Electronic", .g = {5, 4, 1, 0, -2, 2, 1, 1, 4, 5}},
+    {.name = L"Classical", .g = {0, 0, 0, 0, 0, 0, -3, -3, -3, -5}},
+    {.name = L"Late night", .g = {3, 2, 0, -2, -3, -2, 0, 1, 2, 2}},
 };
 
 std::shared_ptr<Panel> MakeCard(float spacing = 14) {
@@ -31,7 +36,7 @@ std::shared_ptr<Panel> MakeCard(float spacing = 14) {
 class FxPage : public ColumnPage {
 public:
     FxPage() : ColumnPage(L"FX Studio", L"Shape the sound: tempo, pitch and the equaliser", 1020) {
-        auto vis = MakeCard();
+        auto const vis = MakeCard();
         vis->padding = Insets(22, 18, 22, 14);
         vis->add(std::make_shared<Spectrum>());
         fold->addSection(vis, true);
@@ -48,11 +53,11 @@ public:
 
 private:
     void buildTempoPitch() {
-        auto card = MakeCard(18);
+        auto const card = MakeCard(18);
         card->add(SectionHead(L"\xE945", L"Tempo and pitch"));
         auto presets = std::make_shared<WrapRow>();
         presets->hGap = presets->vGap = 8;
-        auto add = [&](const wchar_t* name, float speed, float pitch) {
+        auto const add = [&](const wchar_t* name, float speed, float pitch) {
             presets->add(
                 std::make_shared<Button>(name, [this, speed, pitch] { applySpeedPitch(speed, pitch); }, false));
         };
@@ -62,16 +67,12 @@ private:
         add(L"Nightcore", 1.25f, 1.25f);
         add(L"Faster", 1.50f, 1.50f);
         card->add(presets);
-        auto fmt = [](double v) {
-            wchar_t b[32];
-            swprintf_s(b, L"%.2fx", v);
-            return std::wstring(b);
-        };
+        auto const fmt = [](double v) { return std::format(L"{:.2f}x", v); };
         m_tempo = std::make_shared<SliderRow>(L"\xE945", L"Tempo / speed", 0.5, 2.0, 0.05, 1.0, fmt, [this](double v) {
-            applySpeedPitch((float)v, m_link->isOn() ? (float)v : Ctl().audio.pitch());
+            applySpeedPitch(static_cast<float>(v), m_link->isOn() ? static_cast<float>(v) : Ctl().audio.pitch());
         });
         m_pitch = std::make_shared<SliderRow>(L"\xE8D6", L"Pitch", 0.5, 1.5, 0.05, 1.0, fmt, [this](double v) {
-            applySpeedPitch(m_link->isOn() ? (float)v : Ctl().audio.speed(), (float)v);
+            applySpeedPitch(m_link->isOn() ? static_cast<float>(v) : Ctl().audio.speed(), static_cast<float>(v));
         });
         card->add(m_tempo);
         card->add(m_pitch);
@@ -86,7 +87,7 @@ private:
                 Ctl().user.markDirty();
             },
             &sw));
-        m_link = sw;
+        m_link = std::move(sw);
         fold->addSection(card);
     }
 
@@ -108,15 +109,15 @@ private:
     }
 
     void buildEq() {
-        auto card = MakeCard(16);
+        auto const card = MakeCard(16);
         m_eqSwitch = std::make_shared<Switch>(Ctl().audio.eqEnabled());
         m_eqSwitch->a11y.name = L"Equaliser on";
         m_eqSwitch->onChange = [this](bool on) { setEqEnabled(on); };
         card->add(SectionHead(L"\xE9E9", L"Equaliser", m_eqSwitch));
-        auto presets = std::make_shared<WrapRow>();
+        auto const presets = std::make_shared<WrapRow>();
         for (const EqPreset& p : kEq) {
             const EqPreset* pp = &p;
-            auto b = std::make_shared<Button>(
+            auto const b = std::make_shared<Button>(
                 p.name,
                 [this, pp] {
                     for (int i = 0; i < 10; ++i)
@@ -128,10 +129,10 @@ private:
         }
         card->add(presets);
 
-        auto bands = std::make_shared<Stack>(false);
+        auto const bands = std::make_shared<Stack>(false);
         bands->cross = Align::Stretch;
         for (int i = 0; i < vw::AudioEngine::kEqBands; ++i) {
-            auto one = std::make_shared<Stack>(true);
+            auto const one = std::make_shared<Stack>(true);
             one->flex = 1;
             one->spacing = 6;
             one->cross = Align::Center;
@@ -139,26 +140,28 @@ private:
             vs.size = 12;
             vs.weight = 650;
             vs.align = DWRITE_TEXT_ALIGNMENT_CENTER;
-            auto val = std::make_shared<Label>(L"0", vs);
+            auto const val = std::make_shared<Label>(L"0", vs);
             val->accent = true;
             val->width = 48;
             one->add(val);
-            auto bar = std::make_shared<Slider>();
+            auto const bar = std::make_shared<Slider>();
             bar->vertical = true;
             bar->alwaysShowThumb = true;
             bar->width = 28;
             bar->height = 150;
             bar->step = 0.5f / 24.0f;
             float f = vw::AudioEngine::eqFrequency(i);
-            wchar_t lbl[24];
-            if (f >= 1000)
-                swprintf_s(lbl, f >= 10000 ? L"%.0fk" : L"%.1fk", f / 1000.0f);
+            std::wstring lbl;
+            if (f >= 10000)
+                lbl = std::format(L"{:.0f}k", f / 1000.0f);
+            else if (f >= 1000)
+                lbl = std::format(L"{:.1f}k", f / 1000.0f);
             else
-                swprintf_s(lbl, L"%.0f", f);
+                lbl = std::format(L"{:.0f}", f);
             bar->a11y.name = std::wstring(L"Equaliser band ") + lbl + L" Hz";
-            int band = i;
+            int const band = i;
             bar->onChange = [this, band](float v, bool) {
-                float db = std::round((v * 24.0f - 12.0f) * 2.0f) / 2.0f;
+                float const db = std::round((v * 24.0f - 12.0f) * 2.0f) / 2.0f;
                 setBand(band, db);
                 if (!Ctl().audio.eqEnabled()) setEqEnabled(true);
             };
@@ -166,7 +169,7 @@ private:
             TextStyle fs;
             fs.size = 11.5f;
             fs.align = DWRITE_TEXT_ALIGNMENT_CENTER;
-            auto fl = std::make_shared<Label>(lbl, fs, true);
+            auto const fl = std::make_shared<Label>(lbl, fs, true);
             fl->width = 48;
             one->add(fl);
             bands->add(one);
@@ -180,15 +183,14 @@ private:
     void setBand(int i, float db) {
         db = std::clamp(db, -12.0f, 12.0f);
         Ctl().audio.setEqGain(i, db);
-        Ctl().user.settings.eqGains[(size_t)i] = db;
+        Ctl().user.settings.eqGains[static_cast<size_t>(i)] = db;
         Ctl().user.markDirty();
         showBand(i, db);
     }
     void showBand(int i, float db) {
-        m_bars[(size_t)i]->setValue((db + 12.0f) / 24.0f);
-        wchar_t b[16];
-        swprintf_s(b, db > 0 ? L"+%.1f" : L"%.1f", db);
-        m_vals[(size_t)i]->setTextNoLayout(b);
+        m_bars[static_cast<size_t>(i)]->setValue((db + 12.0f) / 24.0f);
+        m_vals[static_cast<size_t>(i)]->setTextNoLayout(db > 0 ? std::format(L"+{:.1f}", db)
+                                                               : std::format(L"{:.1f}", db));
     }
     void setEqEnabled(bool on) {
         Ctl().audio.setEqEnabled(on);

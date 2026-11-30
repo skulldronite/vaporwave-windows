@@ -8,9 +8,9 @@
 namespace vw {
 
 // Extensions the folder scanner picks up (lower case, with the dot).
-bool IsScannableExtension(const std::wstring& lowerExt);
+bool IsScannableExtension(const std::wstring& e);
 // Extensions the app will try to play when the user opens them directly.
-bool IsPlayableExtension(const std::wstring& lowerExt);
+bool IsPlayableExtension(const std::wstring& e);
 
 // Reads tags + technical info (exact duration, sample rate, bit depth, bitrate) and the location of
 // embedded cover art. Pure byte-level parsing: no audio is decoded. Returns false when the file can't

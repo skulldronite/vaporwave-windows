@@ -1,4 +1,5 @@
 #pragma once
+#include <cstdint>
 // The title bar: the app's own caption with the window buttons. Windows still thinks of it as the real caption
 // (dragging moves the window, double-click maximises, and hovering the maximise button shows the Windows 11 snap
 // layouts) because the widgets answer the non-client hit test.
@@ -8,7 +9,8 @@ namespace cr {
 
 class CaptionButton : public Widget {
 public:
-    enum Kind { Minimize, Maximize, Close };
+    enum class Kind : std::uint8_t { Minimize, Maximize, Close };
+    using enum Kind;
     explicit CaptionButton(Kind k);
     void paint(Painter& p) override;
     void hover(bool on) override;
@@ -31,7 +33,7 @@ public:
     void paint(Painter& p) override;
     int ncHit(Point) override;  // empty bar area: HTCAPTION (drag / double-click)
     void setTitle(std::wstring t);
-    void setCenter(std::shared_ptr<Widget> w) {
+    void setCenter(const std::shared_ptr<Widget>& w) {
         m_center = w;
         add(w);
     }

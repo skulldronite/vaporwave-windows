@@ -8,7 +8,6 @@
 
 #include <array>
 #include <chrono>
-#include <cstdarg>
 #include <cstdio>
 #include <mutex>
 
@@ -68,13 +67,8 @@ void SetLogFile(const fs::path& file) {
     if (!log.toStdout) log.file = OpenFile(file, L"wb").file;
 }
 
-void Log(const char* fmt, ...) {
-    std::array<char, 2048> msg{};
-    va_list args = nullptr;
-    va_start(args, fmt);
-    static_cast<void>(std::vsnprintf(msg.data(), msg.size(), fmt, args));
-    va_end(args);
-
+void WriteLog(std::string_view message) {
+    const std::string msg{message};
     using std::chrono::duration_cast;
     using std::chrono::milliseconds;
     using std::chrono::steady_clock;

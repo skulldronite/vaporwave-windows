@@ -46,7 +46,7 @@ void Smtc::setTrack(const Track& t, std::vector<uint8_t> cover) {
     j.track = t;
     j.cover = std::move(cover);
     {
-        std::lock_guard<std::mutex> lk(m_mutex);
+        std::scoped_lock const lk(m_mutex);
         m_jobs.push_back(std::move(j));
     }
     m_cv.notify_one();
@@ -56,7 +56,7 @@ void Smtc::clearTrack() {
     Job j;
     j.kind = Job::Clear;
     {
-        std::lock_guard<std::mutex> lk(m_mutex);
+        std::scoped_lock const lk(m_mutex);
         m_jobs.push_back(std::move(j));
     }
     m_cv.notify_one();
@@ -67,24 +67,24 @@ void Smtc::setPlaying(bool playing) {
     j.kind = Job::Status;
     j.playing = playing;
     {
-        std::lock_guard<std::mutex> lk(m_mutex);
+        std::scoped_lock const lk(m_mutex);
         m_jobs.push_back(std::move(j));
     }
     m_cv.notify_one();
 }
 
 MediaCommand Smtc::poll() {
-    return (MediaCommand)m_command.exchange(0);
+    return static_cast<MediaCommand>(m_command.exchange(0));
 }
 
 void Smtc::threadMain(HWND hwnd) {
     try {
         winrt::init_apartment(winrt::apartment_type::multi_threaded);
-        auto interop =
+        auto const interop =
             winrt::get_activation_factory<SystemMediaTransportControls, ISystemMediaTransportControlsInterop>();
         winrt::check_hresult(interop->GetForWindow(hwnd, winrt::guid_of<SystemMediaTransportControls>(),
                                                    winrt::put_abi(m_impl->controls)));
-        auto& c = m_impl->controls;
+        auto const& c = m_impl->controls;
         c.IsEnabled(true);
         c.IsPlayEnabled(true);
         c.IsPauseEnabled(true);
@@ -114,15 +114,15 @@ void Smtc::threadMain(HWND hwnd) {
                 default:
                     break;
                 }
-                if (cmd != MediaCommand::None) m_command = (int)cmd;
+                if (cmd != MediaCommand::None) m_command = static_cast<int>(cmd);
             });
         Log("media transport controls ready");
     } catch (winrt::hresult_error const& e) {
-        Log("media transport controls unavailable: %ls", e.message().c_str());
+        Log("media transport controls unavailable: {}", Narrow(e.message().c_str()));
         return;
     }
 
-    auto& c = m_impl->controls;
+    auto const& c = m_impl->controls;
     for (;;) {
         std::vector<Job> jobs;
         {
@@ -134,14 +134,14 @@ void Smtc::threadMain(HWND hwnd) {
         for (Job& j : jobs) {
             try {
                 if (j.kind == Job::Track) {
-                    auto up = c.DisplayUpdater();
+                    auto const up = c.DisplayUpdater();
                     up.Type(MediaPlaybackType::Music);
                     up.MusicProperties().Title(winrt::to_hstring(j.track.title));
                     up.MusicProperties().Artist(winrt::to_hstring(j.track.artist));
                     up.MusicProperties().AlbumTitle(winrt::to_hstring(j.track.album));
                     if (!j.cover.empty()) {
-                        InMemoryRandomAccessStream stream;
-                        DataWriter writer(stream);
+                        InMemoryRandomAccessStream const stream;
+                        DataWriter const writer(stream);
                         writer.WriteBytes(
                             winrt::array_view<const uint8_t>(j.cover.data(), j.cover.data() + j.cover.size()));
                         writer.StoreAsync().get();
@@ -158,14 +158,16 @@ void Smtc::threadMain(HWND hwnd) {
                     c.PlaybackStatus(j.playing ? MediaPlaybackStatus::Playing : MediaPlaybackStatus::Paused);
                 }
             } catch (winrt::hresult_error const& e) {
-                Log("media transport controls update failed: %ls", e.message().c_str());
+                Log("media transport controls update failed: {}", Narrow(e.message().c_str()));
             }
         }
     }
     try {
         c.ButtonPressed(m_impl->buttonToken);
         c.IsEnabled(false);
-    } catch (...) {}
+    } catch (const winrt::hresult_error& e) {
+        Log("media transport controls shutdown failed: {}", Narrow(e.message().c_str()));
+    }
     winrt::uninit_apartment();
 }
 

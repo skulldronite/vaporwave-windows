@@ -8,19 +8,23 @@
 namespace cr {
 
 Color Rgb(uint32_t hex, float a) {
-    return Color{((hex >> 16) & 0xFF) / 255.0f, ((hex >> 8) & 0xFF) / 255.0f, (hex & 0xFF) / 255.0f, a};
+    return Color{.r = static_cast<float>((hex >> 16u) & 0xFFu) / 255.0f,
+                 .g = static_cast<float>((hex >> 8u) & 0xFFu) / 255.0f,
+                 .b = static_cast<float>(hex & 0xFFu) / 255.0f,
+                 .a = a};
 }
 Color WithAlpha(Color c, float a) {
     c.a = a;
     return c;
 }
 Color Mix(Color a, Color b, float t) {
-    return Color{a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t, a.a + (b.a - a.a) * t};
+    return Color{
+        .r = a.r + (b.r - a.r) * t, .g = a.g + (b.g - a.g) * t, .b = a.b + (b.b - a.b) * t, .a = a.a + (b.a - a.a) * t};
 }
 Color FromHsv(float h, float s, float v) {
     h = std::fmod(h, 360.0f);
     if (h < 0) h += 360.0f;
-    float c = v * s, x = c * (1 - std::fabs(std::fmod(h / 60.0f, 2.0f) - 1)), m = v - c;
+    const float c = v * s, x = c * (1 - std::fabs(std::fmod(h / 60.0f, 2.0f) - 1)), m = v - c;
     float r = 0, g = 0, b = 0;
     if (h < 60) {
         r = c;
@@ -41,10 +45,10 @@ Color FromHsv(float h, float s, float v) {
         r = c;
         b = x;
     }
-    return Color{r + m, g + m, b + m, 1.0f};
+    return Color{.r = r + m, .g = g + m, .b = b + m, .a = 1.0f};
 }
 void ToHsv(Color c, float& h, float& s, float& v) {
-    float mx = std::max({c.r, c.g, c.b}), mn = std::min({c.r, c.g, c.b}), d = mx - mn;
+    const float mx = std::max({c.r, c.g, c.b}), mn = std::min({c.r, c.g, c.b}), d = mx - mn;
     v = mx;
     s = mx <= 0 ? 0 : d / mx;
     if (d <= 0)
@@ -58,11 +62,13 @@ void ToHsv(Color c, float& h, float& s, float& v) {
     if (h < 0) h += 360.0f;
 }
 float Luminance(Color c) {
-    auto lin = [](float v) { return v <= 0.03928f ? v / 12.92f : std::pow((v + 0.055f) / 1.055f, 2.4f); };
+    auto const lin = [](float v) { return v <= 0.03928f ? v / 12.92f : std::pow((v + 0.055f) / 1.055f, 2.4f); };
     return 0.2126f * lin(c.r) + 0.7152f * lin(c.g) + 0.0722f * lin(c.b);
 }
 
-static Palette NeonPalette() {
+namespace {
+
+Palette NeonPalette() {
     Palette p;
     p.dark = true;
     p.bg = Rgb(0x0B0813);
@@ -84,7 +90,7 @@ static Palette NeonPalette() {
     p.glowB = p.secondary;
     return p;
 }
-static Palette LightPalette() {
+Palette LightPalette() {
     Palette p;
     p.dark = false;
     p.bg = Rgb(0xFCF7FD);
@@ -106,7 +112,7 @@ static Palette LightPalette() {
     p.glowB = Rgb(0x01A6D6);
     return p;
 }
-static Palette NeutralDarkPalette(Color accent) {
+Palette NeutralDarkPalette(Color accent) {
     Palette p;
     p.dark = true;
     p.bg = Rgb(0x101014);
@@ -120,7 +126,7 @@ static Palette NeutralDarkPalette(Color accent) {
     p.outlineVar = Rgb(0x3B3B45);
     p.primary = accent;
     p.onPrimary = Luminance(accent) > 0.35f ? Rgb(0x14000F) : Rgb(0xFFFFFF);
-    float h, s, v;
+    float h = NAN, s = NAN, v = NAN;
     ToHsv(accent, h, s, v);
     p.secondary = FromHsv(h + 150, 0.6f, 0.95f);
     p.onSecondary = Rgb(0x00202A);
@@ -131,8 +137,8 @@ static Palette NeutralDarkPalette(Color accent) {
     return p;
 }
 // Only the hue is chosen; saturation and brightness are kept in a readable range and the surfaces stay nearly neutral.
-static Palette CustomPalette(Color seed, bool light) {
-    float h, s, v;
+Palette CustomPalette(Color seed, bool light) {
+    float h = NAN, s = NAN, v = NAN;
     ToHsv(seed, h, s, v);
     Palette p;
     p.dark = !light;
@@ -170,6 +176,8 @@ static Palette CustomPalette(Color seed, bool light) {
     return p;
 }
 
+}  // namespace
+
 Palette BuildPalette(bool dark, bool oled, ColorKind kind, Color custom) {
     const Color defaultAccent = Rgb(0x4C7DD9);
     Palette p;
@@ -193,18 +201,28 @@ Palette BuildPalette(bool dark, bool oled, ColorKind kind, Color custom) {
     }
     p.primarySoft = WithAlpha(p.primary, p.dark ? 0x30 / 255.0f : 0x28 / 255.0f);
     p.primaryFaint = WithAlpha(p.primary, p.dark ? 0x16 / 255.0f : 0x12 / 255.0f);
-    p.hover = p.dark ? Color{1, 1, 1, 0x16 / 255.0f} : Color{0, 0, 0, 0x10 / 255.0f};
-    p.pressed = p.dark ? Color{1, 1, 1, 0x2A / 255.0f} : Color{0, 0, 0, 0x20 / 255.0f};
-    p.scrim = p.dark ? Color{0, 0, 0, 0xB0 / 255.0f} : Color{1, 1, 1, 0x90 / 255.0f};
+    p.hover =
+        p.dark ? Color{.r = 1, .g = 1, .b = 1, .a = 0x16 / 255.0f} : Color{.r = 0, .g = 0, .b = 0, .a = 0x10 / 255.0f};
+    p.pressed =
+        p.dark ? Color{.r = 1, .g = 1, .b = 1, .a = 0x2A / 255.0f} : Color{.r = 0, .g = 0, .b = 0, .a = 0x20 / 255.0f};
+    p.scrim =
+        p.dark ? Color{.r = 0, .g = 0, .b = 0, .a = 0xB0 / 255.0f} : Color{.r = 1, .g = 1, .b = 1, .a = 0x90 / 255.0f};
     return p;
 }
 
-static Palette g_pal = BuildPalette(true, false, ColorKind::Default, Color{});
+namespace {
+
+Palette& CurrentPalette() {
+    static Palette palette = BuildPalette(true, false, ColorKind::Default, Color{});
+    return palette;
+}
+
+}  // namespace
 const Palette& Pal() {
-    return g_pal;
+    return CurrentPalette();
 }
 void SetPalette(const Palette& p) {
-    g_pal = p;
+    CurrentPalette() = p;
 }
 
 bool SystemPrefersDark() {

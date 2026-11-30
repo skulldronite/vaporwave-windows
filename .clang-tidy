@@ -19,6 +19,7 @@ Checks: >
   portability-*,
   readability-*,
   -bugprone-easily-swappable-parameters,
+  -clang-analyzer-optin.core.EnumCastOutOfRange,
   -cppcoreguidelines-avoid-c-arrays,
   -cppcoreguidelines-avoid-do-while,
   -cppcoreguidelines-avoid-magic-numbers,
@@ -32,6 +33,7 @@ Checks: >
   -misc-non-private-member-variables-in-classes,
   -modernize-avoid-c-arrays,
   -modernize-use-trailing-return-type,
+  -performance-no-int-to-ptr,
   -portability-avoid-pragma-once,
   -readability-braces-around-statements,
   -readability-function-cognitive-complexity,
@@ -46,6 +48,9 @@ Checks: >
   -readability-uppercase-literal-suffix
 # Why each is off:
 #   easily-swappable-parameters     flags every function with two parameters of one type (x, y / w, h)
+#   optin.core.EnumCastOutOfRange   rejects every combination of flag-enum values; LLVM documents that projects using
+#                                   flag enums should not enable it, and Win32 / the MSVC standard library combine them
+#                                   by design (ProviderOptions, THUMBBUTTONMASK, std::filesystem stat flags)
 #   avoid-c-arrays, pro-bounds-*    Win32 / COM / D2D calls take raw buffers and pointer ranges
 #   avoid-do-while                  style
 #   magic-numbers (both)            UI layout sizes read best as literal numbers next to the code that uses them
@@ -56,6 +61,8 @@ Checks: >
 #   include-cleaner                 cannot attribute Win32 types to their umbrella header (windows.h)
 #   no-recursion                    the widget tree is walked recursively by design
 #   use-trailing-return-type        style
+#   no-int-to-ptr                   Win32 messages deliver pointers inside integer parameters (WM_NCCALCSIZE,
+#                                   WM_GETMINMAXINFO, WM_DPICHANGED, WM_CTLCOLOREDIT, WM_COPYDATA): no other API exists
 #   avoid-pragma-once               Windows / MSVC only project; #pragma once is supported by every target compiler
 #   braces / ifelse-braces          layout is decided by .clang-format
 #   function-cognitive-complexity   not enabled by agreement; long functions are split where files are split

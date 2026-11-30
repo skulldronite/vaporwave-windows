@@ -18,7 +18,7 @@ struct Lyrics {
     std::string plain;             // unsynced text
 
     // Index of the line that should be highlighted at `timeSec`, or -1 before the first line.
-    int activeIndex(double timeSec) const;
+    [[nodiscard]] int activeIndex(double timeSec) const;
 };
 
 // Parses standard .lrc text: "[mm:ss.xx]text", several leading tags per line, [offset:+/-ms], and

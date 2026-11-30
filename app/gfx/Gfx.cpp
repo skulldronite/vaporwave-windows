@@ -18,15 +18,15 @@ bool Gfx::init(HWND hwnd, bool forceSoftware) {
     m_hwnd = hwnd;
     RECT rc{};
     GetClientRect(hwnd, &rc);
-    m_w = (UINT)std::max<LONG>(1, rc.right - rc.left);
-    m_h = (UINT)std::max<LONG>(1, rc.bottom - rc.top);
+    m_w = static_cast<UINT>(std::max<LONG>(1, rc.right - rc.left));
+    m_h = static_cast<UINT>(std::max<LONG>(1, rc.bottom - rc.top));
 
-    D2D1_FACTORY_OPTIONS opt{};
+    D2D1_FACTORY_OPTIONS const opt{};
     if (FAILED(D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED, __uuidof(ID2D1Factory1), &opt,
-                                 (void**)m_d2d.GetAddressOf())))
+                                 reinterpret_cast<void**>(m_d2d.GetAddressOf()))))
         return false;
     if (FAILED(DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED, __uuidof(IDWriteFactory5),
-                                   (IUnknown**)m_dw.GetAddressOf())))
+                                   reinterpret_cast<IUnknown**>(m_dw.GetAddressOf()))))
         return false;
     if (FAILED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&m_wic))))
         return false;
@@ -39,13 +39,13 @@ bool Gfx::init(HWND hwnd, bool forceSoftware) {
 }
 
 bool Gfx::createDevice(bool warp) {
-    UINT flags = D3D11_CREATE_DEVICE_BGRA_SUPPORT;
+    UINT const flags = D3D11_CREATE_DEVICE_BGRA_SUPPORT;
     m_dev.Reset();
     m_ctx.Reset();
     m_d2dDev.Reset();
     m_dc.Reset();
-    HRESULT hr = D3D11CreateDevice(nullptr, warp ? D3D_DRIVER_TYPE_WARP : D3D_DRIVER_TYPE_HARDWARE, nullptr, flags,
-                                   nullptr, 0, D3D11_SDK_VERSION, &m_dev, nullptr, &m_ctx);
+    HRESULT const hr = D3D11CreateDevice(nullptr, warp ? D3D_DRIVER_TYPE_WARP : D3D_DRIVER_TYPE_HARDWARE, nullptr,
+                                         flags, nullptr, 0, D3D11_SDK_VERSION, &m_dev, nullptr, &m_ctx);
     if (FAILED(hr)) return false;
     m_software = warp;
     ComPtr<IDXGIDevice1> dxgi;
@@ -81,7 +81,7 @@ bool Gfx::createSwapChain() {
     ComPtr<IDXGISwapChain2> sc2;
     m_sc.As(&sc2);
     sc2->SetMaximumFrameLatency(1);
-    if (m_waitable) CloseHandle(m_waitable);
+    if (m_waitable != nullptr) CloseHandle(m_waitable);
     m_waitable = sc2->GetFrameLatencyWaitableObject();
     createTarget();
     return m_target != nullptr;
@@ -101,25 +101,26 @@ void Gfx::createTarget() {
 void Gfx::resize(UINT w, UINT h) {
     w = std::max<UINT>(1, w);
     h = std::max<UINT>(1, h);
-    if (!m_sc || (w == m_w && h == m_h)) return;
+    if ((m_sc == nullptr) || (w == m_w && h == m_h)) return;
     m_w = w;
     m_h = h;
     m_dc->SetTarget(nullptr);
     m_target.Reset();
-    HRESULT hr = m_sc->ResizeBuffers(0, w, h, DXGI_FORMAT_UNKNOWN, DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT);
+    HRESULT const hr =
+        m_sc->ResizeBuffers(0, w, h, DXGI_FORMAT_UNKNOWN, DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT);
     if (FAILED(hr)) {
         recreate();
         return;
     }
     ComPtr<IDXGISwapChain2> sc2;
     m_sc.As(&sc2);
-    if (m_waitable) CloseHandle(m_waitable);
+    if (m_waitable != nullptr) CloseHandle(m_waitable);
     m_waitable = sc2->GetFrameLatencyWaitableObject();
     createTarget();
 }
 
 bool Gfx::begin(float dpi) {
-    if (!m_dc || !m_target || m_inFrame) return false;
+    if ((m_dc == nullptr) || (m_target == nullptr) || m_inFrame) return false;
     m_dc->SetTarget(m_target.Get());
     m_dc->SetDpi(dpi, dpi);
     m_dc->BeginDraw();
@@ -141,7 +142,7 @@ void Gfx::end() {
 
 void Gfx::recreate() {
     vw::Log("gfx: device lost, recreating");
-    bool warp = m_software;
+    bool const warp = m_software;
     m_dc->SetTarget(nullptr);
     m_target.Reset();
     m_sc.Reset();
@@ -155,8 +156,8 @@ void Gfx::recreate() {
 }
 
 void Gfx::release() {
-    if (m_dc) m_dc->SetTarget(nullptr);
-    if (m_waitable) {
+    if (m_dc != nullptr) m_dc->SetTarget(nullptr);
+    if (m_waitable != nullptr) {
         CloseHandle(m_waitable);
         m_waitable = nullptr;
     }

@@ -2,6 +2,9 @@
 
 #include "util/Log.h"
 
+#include <format>
+#include <limits>
+
 namespace cr {
 
 void TextEngine::init(Gfx* gfx) {
@@ -46,22 +49,23 @@ bool TextEngine::hasSystemFont(const wchar_t* family) {
 }
 
 IDWriteTextFormat* TextEngine::format(const TextStyle& s) {
-    wchar_t key[160];
-    swprintf_s(key, L"%s|%.2f|%d|%d|%d", s.family, s.size, s.weight, (int)s.align, (int)s.trim);
-    auto it = m_formats.find(key);
+    const auto key = std::format(L"{}|{:.2f}|{}|{}|{}", s.family, s.size, s.weight, static_cast<int>(s.align), s.trim);
+    auto const it = m_formats.find(key);
     if (it != m_formats.end()) return it->second.Get();
     IDWriteFontCollection* col = nullptr;
-    auto c = m_collections.find(s.family);
+    auto const c = m_collections.find(s.family);
     if (c != m_collections.end()) col = c->second.Get();
     ComPtr<IDWriteTextFormat> f;
-    if (FAILED(m_gfx->dw()->CreateTextFormat(s.family, col, (DWRITE_FONT_WEIGHT)s.weight, DWRITE_FONT_STYLE_NORMAL,
-                                             DWRITE_FONT_STRETCH_NORMAL, s.size, L"en-us", &f)))
+    if (FAILED(m_gfx->dw()->CreateTextFormat(s.family, col, static_cast<DWRITE_FONT_WEIGHT>(s.weight),
+                                             DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL, s.size, L"en-us",
+                                             &f)))
         return nullptr;
     f->SetTextAlignment(s.align);
     if (s.trim) {
         f->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
-        if (!m_ellipsis) m_gfx->dw()->CreateEllipsisTrimmingSign(f.Get(), &m_ellipsis);
-        DWRITE_TRIMMING t{DWRITE_TRIMMING_GRANULARITY_CHARACTER, 0, 0};
+        if (m_ellipsis == nullptr) m_gfx->dw()->CreateEllipsisTrimmingSign(f.Get(), &m_ellipsis);
+        DWRITE_TRIMMING const t{
+            .granularity = DWRITE_TRIMMING_GRANULARITY_CHARACTER, .delimiter = 0, .delimiterCount = 0};
         f->SetTrimming(&t, m_ellipsis.Get());
     }
     m_formats[key] = f;
@@ -70,11 +74,10 @@ IDWriteTextFormat* TextEngine::format(const TextStyle& s) {
 
 ComPtr<IDWriteTextLayout> TextEngine::layout(const std::wstring& text, const TextStyle& style, float maxWidth,
                                              float maxHeight) {
-    wchar_t head[200];
-    swprintf_s(head, L"%s|%.2f|%d|%d|%d|%.1f|%.1f|", style.family, style.size, style.weight, (int)style.align,
-               (int)style.trim, maxWidth, maxHeight);
-    std::wstring key = head + text;
-    auto it = m_layouts.find(key);
+    if (text.size() > std::numeric_limits<UINT32>::max()) return nullptr;
+    const auto key = std::format(L"{}|{:.2f}|{}|{}|{}|{:.1f}|{:.1f}|{}", style.family, style.size, style.weight,
+                                 static_cast<int>(style.align), style.trim, maxWidth, maxHeight, text);
+    auto const it = m_layouts.find(key);
     if (it != m_layouts.end()) {
         m_lru.erase(it->second.it);
         m_lru.push_front(key);
@@ -82,12 +85,13 @@ ComPtr<IDWriteTextLayout> TextEngine::layout(const std::wstring& text, const Tex
         return it->second.layout;
     }
     IDWriteTextFormat* f = format(style);
-    if (!f) return nullptr;
+    if (f == nullptr) return nullptr;
     ComPtr<IDWriteTextLayout> l;
-    if (FAILED(m_gfx->dw()->CreateTextLayout(text.c_str(), (UINT32)text.size(), f, maxWidth, maxHeight, &l)))
+    if (FAILED(
+            m_gfx->dw()->CreateTextLayout(text.c_str(), static_cast<UINT32>(text.size()), f, maxWidth, maxHeight, &l)))
         return nullptr;
     m_lru.push_front(key);
-    m_layouts[key] = Entry{l, m_lru.begin()};
+    m_layouts[key] = Entry{.layout = l, .it = m_lru.begin()};
     while (m_layouts.size() > m_cap) {
         m_layouts.erase(m_lru.back());
         m_lru.pop_back();
@@ -97,7 +101,7 @@ ComPtr<IDWriteTextLayout> TextEngine::layout(const std::wstring& text, const Tex
 
 DWRITE_TEXT_METRICS TextEngine::measure(const std::wstring& text, const TextStyle& style, float maxWidth) {
     DWRITE_TEXT_METRICS m{};
-    if (auto l = layout(text, style, maxWidth)) l->GetMetrics(&m);
+    if (auto const l = layout(text, style, maxWidth)) l->GetMetrics(&m);
     return m;
 }
 

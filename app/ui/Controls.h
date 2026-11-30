@@ -1,4 +1,5 @@
 #pragma once
+#include <cstdint>
 // Controls built on the widget kit: slider (seek bar, volume), switch, context menu, dialog.
 #include "ui/Widget.h"
 
@@ -25,7 +26,7 @@ public:
         }
     }  // tinted with the accent colour
     // one-shot effects on the icon (the same ones the WinUI version has)
-    enum class Fx { Bump, Flip, Pop };
+    enum class Fx : std::uint8_t { Bump, Flip, Pop };
     void play(Fx fx);
     void bumpOnClick() { m_clickFx = 1; }  // the bump on every click (next / previous / tempo presets)
     void enableMorph(bool playing);        // the icon is the play <-> pause shape-morph instead of a glyph
@@ -49,7 +50,7 @@ public:
             invalidate();
         }
     }  // a small digit on the icon (repeat one)
-    Size measure(Size) override { return Size{m_box, m_box}; }
+    Size measure(Size) override { return Size{.w = m_box, .h = m_box}; }
     void paint(Painter& p) override;
     bool pointer(const PointerEvent& e) override;
     void hover(bool on) override;
@@ -74,7 +75,7 @@ private:
     bool m_filled, m_active = false, m_down = false, m_kbFocus = false;
     AnimatedFloat m_hover{0}, m_press{0}, m_spin{0}, m_scale{1}, m_fx{1}, m_morph{1};
     float m_presence = 1;
-    Color m_tint{-1, 0, 0, 1};
+    Color m_tint{.r = -1, .g = 0, .b = 0, .a = 1};
     int m_fxKind = 0, m_clickFx = 0;
     bool m_morphOn = false;
     float m_spinDir = 0, m_spinTarget = 0;
@@ -94,9 +95,9 @@ public:
     bool dragging() const { return m_drag; }
     std::function<void(float value, bool final)> onChange;  // final == false while dragging
     bool alwaysShowThumb = false;
-    bool vertical = false;    // value 0 at the bottom, 1 at the top
-    float step = 0.05f;       // keyboard step
-    Color fill{-1, 0, 0, 1};  // r < 0: use the primary colour
+    bool vertical = false;                        // value 0 at the bottom, 1 at the top
+    float step = 0.05f;                           // keyboard step
+    Color fill{.r = -1, .g = 0, .b = 0, .a = 1};  // r < 0: use the primary colour
 
 private:
     void setFromX(float x, bool final);
@@ -110,7 +111,7 @@ private:
 class Switch : public Widget {
 public:
     explicit Switch(bool on = false);
-    Size measure(Size) override { return Size{44, 24}; }
+    Size measure(Size) override { return Size{.w = 44, .h = 24}; }
     void paint(Painter& p) override;
     bool pointer(const PointerEvent& e) override;
     bool key(const KeyEvent& e) override;

@@ -1,4 +1,5 @@
 #pragma once
+#include <cstdint>
 // The widget tree. Every visible thing is a Widget: it has a size and position in device-independent pixels (DIPs, 1
 // DIP = 1/96 inch, scaled by the monitor's DPI), draws itself with a Painter, receives pointer and keyboard input, and
 // carries the accessibility description (name / role / state / focus) that the screen-reader bridge will expose.
@@ -24,17 +25,17 @@ struct Size {
 struct Insets {
     float l = 0, t = 0, r = 0, b = 0;
     Insets() = default;
-    Insets(float all) : l(all), t(all), r(all), b(all) {}
+    explicit Insets(float all) : l(all), t(all), r(all), b(all) {}
     Insets(float h, float v) : l(h), t(v), r(h), b(v) {}
     Insets(float l_, float t_, float r_, float b_) : l(l_), t(t_), r(r_), b(b_) {}
 };
 struct Rect {
     float x = 0, y = 0, w = 0, h = 0;
-    bool contains(Point p) const { return p.x >= x && p.y >= y && p.x < x + w && p.y < y + h; }
+    [[nodiscard]] bool contains(Point p) const { return p.x >= x && p.y >= y && p.x < x + w && p.y < y + h; }
 };
 
 // ---- accessibility description (exposed to Windows by the UI Automation bridge) ----
-enum class Role {
+enum class Role : std::uint8_t {
     None,
     Window,
     Pane,
@@ -62,7 +63,9 @@ struct A11y {
 
 // ---- input ----
 struct PointerEvent {
-    enum Type { Move, Down, Up, Wheel, Leave } type = Move;
+    enum class Type : std::uint8_t { Move, Down, Up, Wheel, Leave };
+    using enum Type;
+    Type type = Move;
     Point pos;        // in the receiving widget's own coordinates
     int button = 0;   // 1 left, 2 right, 3 middle
     float wheel = 0;  // wheel notches (positive: away from the user)
@@ -77,17 +80,23 @@ class Widget;
 
 // What a widget may ask of the window it lives in.
 struct Host {
+    Host() = default;
+    Host(const Host&) = delete;
+    Host& operator=(const Host&) = delete;
+    Host(Host&&) = delete;
+    Host& operator=(Host&&) = delete;
     virtual ~Host() = default;
     virtual void requestFrame() = 0;   // something visible changed: draw a frame
     virtual void requestLayout() = 0;  // sizes may have changed: lay out again, then draw
     virtual void setFocus(Widget* w) = 0;
-    virtual Widget* focus() const = 0;
-    virtual bool focusVisible() const = 0;  // keyboard focus ring wanted (focus arrived by keyboard, not by mouse)
-    virtual void capture(Widget* w) = 0;    // route all pointer input to w until released (nullptr releases)
-    virtual void forget(Widget* w) = 0;     // w is being destroyed
+    [[nodiscard]] virtual Widget* focus() const = 0;
+    [[nodiscard]] virtual bool
+    focusVisible() const = 0;             // keyboard focus ring wanted (focus arrived by keyboard, not by mouse)
+    virtual void capture(Widget* w) = 0;  // route all pointer input to w until released (nullptr releases)
+    virtual void forget(Widget* w) = 0;   // w is being destroyed
     virtual void setCursor(LPCWSTR cursor) = 0;
-    virtual float scale() const = 0;  // pixels per DIP
-    virtual bool maximized() const = 0;
+    [[nodiscard]] virtual float scale() const = 0;  // pixels per DIP
+    [[nodiscard]] virtual bool maximized() const = 0;
     virtual void sysCommand(int sc) = 0;  // SC_MINIMIZE, SC_MAXIMIZE, SC_RESTORE, SC_CLOSE
     virtual Gfx& gfx() = 0;
     virtual TextEngine& text() = 0;
@@ -101,7 +110,7 @@ struct Host {
     virtual void defer(std::function<void()> fn) = 0;
     virtual Widget* topWidgetAt(Point dip) = 0;  // the widget that receives input at a window point (popups included)
     virtual void applyTheme() = 0;               // the theme settings changed: rebuild the palette and redraw
-    virtual HWND hwnd() const = 0;
+    [[nodiscard]] virtual HWND hwnd() const = 0;
     virtual void moveFocus(bool back) = 0;  // Tab / Shift+Tab
     // lets the window route the native edit box's messages
     virtual void registerEdit(HWND edit, class TextInput* t) = 0;
@@ -122,7 +131,7 @@ public:
     Painter(ID2D1DeviceContext* dc, TextEngine* text) : m_dc(dc), m_text(text) {
         dc->CreateSolidColorBrush(D2D1::ColorF(0), &m_brush);
     }
-    ID2D1DeviceContext* dc() const { return m_dc; }
+    [[nodiscard]] ID2D1DeviceContext* dc() const { return m_dc; }
     TextEngine& text() { return *m_text; }
 
     void clear(Color c);
@@ -163,6 +172,11 @@ private:
 // ---- the widget ----
 class Widget : public std::enable_shared_from_this<Widget> {
 public:
+    Widget() = default;
+    Widget(const Widget&) = delete;
+    Widget& operator=(const Widget&) = delete;
+    Widget(Widget&&) = delete;
+    Widget& operator=(Widget&&) = delete;
     virtual ~Widget();
 
     // tree
@@ -184,7 +198,7 @@ public:
         m_bounds.x = x;
         m_bounds.y = y;
     }  // moves without a layout pass (scrolling)
-    Rect localBounds() const { return Rect{0, 0, m_bounds.w, m_bounds.h}; }
+    Rect localBounds() const { return Rect{.x = 0, .y = 0, .w = m_bounds.w, .h = m_bounds.h}; }
     Size desired(Size avail);  // measure() with the fixed width / height applied
 
     // size hints used by containers
@@ -196,8 +210,8 @@ public:
     // painting: draws this widget; the default draws the children
     virtual void paint(Painter& p);
     void paintChildren(Painter& p);
-    void invalidate();        // ask for a new frame
-    void invalidateLayout();  // ask for a new layout and frame
+    static void invalidate();        // ask for a new frame
+    static void invalidateLayout();  // ask for a new layout and frame
 
     // input (pointer positions are in this widget's own coordinates). Return true when the event was used.
     virtual bool pointer(const PointerEvent& e) {
@@ -223,8 +237,8 @@ public:
         return 1;
     }
     virtual Widget* hitTest(Point local);  // deepest visible widget under `local`
-    Point toLocal(Point windowPt) const;
-    Point toWindow(Point local) const;
+    Point toLocal(Point wp) const;
+    Point toWindow(Point lp) const;
 
     A11y a11y;
     std::wstring tooltip;  // shown after the pointer rests on the widget for a moment
@@ -267,14 +281,14 @@ private:
 
 class Spacer : public Widget {
 public:
-    Spacer(float w = 0, float h = 0, float flex_ = 0) {
+    explicit Spacer(float w = 0, float h = 0, float flex_ = 0) {
         width = w;
         height = h;
         flex = flex_;
     }
 };
 
-enum class Align { Start, Center, End, Stretch };
+enum class Align : std::uint8_t { Start, Center, End, Stretch };
 
 // lays children out in a row or a column
 class Stack : public Widget {
@@ -325,6 +339,7 @@ private:
     bool m_dice = false, m_rolling = false;
     double m_rollT0 = 0;
     int m_dieValue = 5;
+    int m_rollStep = -1;
 };
 
 }  // namespace cr

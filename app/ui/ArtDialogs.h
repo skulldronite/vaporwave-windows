@@ -4,6 +4,6 @@
 
 namespace cr {
 
-void ShowPlaylistArtwork(uint64_t playlistId);
+void ShowPlaylistArtwork(uint64_t pid);
 
 }  // namespace cr

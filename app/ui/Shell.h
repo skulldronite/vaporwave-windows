@@ -1,4 +1,5 @@
 #pragma once
+#include <cstdint>
 // The application frame: title bar with the search box, the navigation sidebar, the page area and the player bar.
 #include "ui/PlayerBar.h"
 #include "ui/Widget.h"
@@ -8,11 +9,13 @@
 
 namespace cr {
 
-enum class Dest { Tracks, Albums, Artists, Genres, Playlists, Favourites, Effects, Files, Settings };
+enum class Dest : std::uint8_t { Tracks, Albums, Artists, Genres, Playlists, Favourites, Effects, Files, Settings };
 
 // one album / artist / genre / playlist opened from a grid
 struct Detail {
-    enum Kind { Album, Artist, Genre, Playlist } kind = Album;
+    enum class Kind : std::uint8_t { Album, Artist, Genre, Playlist };
+    using enum Kind;
+    Kind kind = Album;
     std::string key;  // album key, artist name or genre name
     uint64_t id = 0;  // playlist id
 };
@@ -42,7 +45,7 @@ std::shared_ptr<Page> MakePlaceholderPage(const std::wstring& title, const std::
 class Shell {
 public:
     explicit Shell(Window& w);
-    std::shared_ptr<Widget> root() const { return m_root; }
+    [[nodiscard]] std::shared_ptr<Widget> root() const { return m_root; }
     void tick(double dt);
     bool key(const KeyEvent& e);
     void navigate(Dest d);
@@ -61,7 +64,7 @@ private:
     std::vector<std::shared_ptr<Page>> m_stack;  // detail pages opened on top of the current destination
     std::vector<std::shared_ptr<Page>>
         m_dead;  // closed pages, freed on the next tick (a page's own button may have closed it)
-    void show(Page* p);
+    void show(Page* next);
     Dest m_dest = Dest::Tracks;
     Page* m_current = nullptr;
     std::shared_ptr<class TextInput> m_search;

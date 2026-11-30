@@ -17,6 +17,10 @@ class NowPlayingView : public Widget {
 public:
     NowPlayingView();
     ~NowPlayingView() override;
+    NowPlayingView(const NowPlayingView&) = delete;
+    NowPlayingView& operator=(const NowPlayingView&) = delete;
+    NowPlayingView(NowPlayingView&&) = delete;
+    NowPlayingView& operator=(NowPlayingView&&) = delete;
 
     bool isOpen() const { return m_wantOpen; }
     float openness() const { return m_dragging ? m_dragOpen : m_open.value(); }

@@ -1,22 +1,20 @@
 #pragma once
-#include <sal.h>
-
 #include <filesystem>
+#include <format>
+#include <string_view>
+#include <utility>
 
 namespace vw {
-
-// Per-user data directory (%APPDATA%\Vaporwave), created on first use.
 std::filesystem::path AppDataDir();
 
-// Appends a printf-formatted line to %APPDATA%\Vaporwave\vaporwave.log (truncated at every start). Thread safe.
-// The format string is checked against the arguments: by clang (clang-tidy) through the format attribute and by
-// MSVC's code analysis through the SAL annotation.
-#if defined(__clang__)
-__attribute__((format(printf, 1, 2)))
-#endif
-void Log(_In_z_ _Printf_format_string_ const char* fmt, ...);
+// Writes a line to the session log and the debugger. Thread safe.
+void WriteLog(std::string_view message);
 
-// Lets tests and the self-check mode redirect the log somewhere else (or to stdout when path is empty).
+template <class... Args>
+void Log(std::format_string<Args...> format, Args&&... args) {
+    WriteLog(std::format(format, std::forward<Args>(args)...));
+}
+
+// An empty path sends logging to stdout.
 void SetLogFile(const std::filesystem::path& file);
-
 }  // namespace vw

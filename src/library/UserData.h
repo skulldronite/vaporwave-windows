@@ -70,7 +70,7 @@ public:
     // Call every frame; writes the file ~1.5 s after the last change.
     void flushIfDue();
 
-    bool isFavourite(TrackId id) const { return favourites.count(id) > 0; }
+    [[nodiscard]] bool isFavourite(TrackId id) const { return favourites.contains(id); }
     void toggleFavourite(TrackId id);
 
     uint64_t createPlaylist(const std::string& name);
@@ -83,7 +83,7 @@ public:
     bool addToPlaylist(uint64_t id, TrackId track);                  // false when already present
     void removeFromPlaylist(uint64_t id, size_t position);
     void movePlaylistTrack(uint64_t id, size_t from, size_t to);
-    bool playlistNameTaken(const std::string& name) const;
+    [[nodiscard]] bool playlistNameTaken(const std::string& name) const;
 
     void recordPlay(TrackId id);
     void addRecent(const std::string& path, const std::string& title, uint64_t sizeBytes);

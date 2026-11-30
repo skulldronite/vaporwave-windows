@@ -1,0 +1,147 @@
+#include "ui/Widget.h"
+
+#include <algorithm>
+
+namespace cr {
+
+// ------------------------------------------------------------------------------------------------ Painter
+namespace {
+D2D1_COLOR_F D(Color c) {
+    return D2D1::ColorF(c.r, c.g, c.b, c.a);
+}
+
+}  // namespace
+
+void Painter::clear(Color c) {
+    m_dc->Clear(D(c));
+}
+void Painter::fillRect(Rect r, Color c) {
+    brush(c);
+    m_dc->FillRectangle(D2D1::RectF(r.x, r.y, r.x + r.w, r.y + r.h), m_brush.Get());
+}
+void Painter::fillRound(Rect r, float rad, Color c) {
+    brush(c);
+    m_dc->FillRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(r.x, r.y, r.x + r.w, r.y + r.h), rad, rad), m_brush.Get());
+}
+void Painter::strokeRound(Rect r, float rad, float width, Color c) {
+    brush(c);
+    float const h = width / 2;
+    m_dc->DrawRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(r.x + h, r.y + h, r.x + r.w - h, r.y + r.h - h), rad, rad),
+                               m_brush.Get(), width);
+}
+void Painter::gradient(Rect r, float radius, const std::vector<GradientStop>& stops, Point from, Point to) {
+    std::vector<D2D1_GRADIENT_STOP> gs;
+    gs.reserve(stops.size());
+    for (const GradientStop& s : stops) {
+        gs.push_back(D2D1::GradientStop(s.position, D2D1::ColorF(s.color.r, s.color.g, s.color.b, s.color.a)));
+    }
+    ComPtr<ID2D1GradientStopCollection> coll;
+    if (FAILED(m_dc->CreateGradientStopCollection(gs.data(), (UINT32)gs.size(), &coll))) return;
+    ComPtr<ID2D1LinearGradientBrush> lb;
+    if (FAILED(m_dc->CreateLinearGradientBrush(
+            D2D1::LinearGradientBrushProperties(D2D1::Point2F(r.x + from.x * r.w, r.y + from.y * r.h),
+                                                D2D1::Point2F(r.x + to.x * r.w, r.y + to.y * r.h)),
+            coll.Get(), &lb)))
+        return;
+    m_dc->FillRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(r.x, r.y, r.x + r.w, r.y + r.h), radius, radius),
+                               lb.Get());
+}
+void Painter::fillEllipse(Point c, float rx, float ry, Color col) {
+    brush(col);
+    m_dc->FillEllipse(D2D1::Ellipse(D2D1::Point2F(c.x, c.y), rx, ry), m_brush.Get());
+}
+void Painter::drawText(IDWriteTextLayout* l, Point at, Color c) {
+    if (l == nullptr) return;
+    brush(c);
+    m_dc->DrawTextLayout(D2D1::Point2F(at.x, at.y), l, m_brush.Get());
+}
+void Painter::bitmap(ID2D1Bitmap* b, Rect dst, float opacity) {
+    if (b == nullptr) return;
+    m_dc->DrawBitmap(b, D2D1::RectF(dst.x, dst.y, dst.x + dst.w, dst.y + dst.h), opacity,
+                     D2D1_INTERPOLATION_MODE_LINEAR);
+}
+void Painter::strokeCircle(Point c, float radius, float width, ID2D1StrokeStyle* style, Color col, float startDeg) {
+    brush(col);
+    D2D1_MATRIX_3X2_F old;
+    m_dc->GetTransform(&old);
+    m_dc->SetTransform(D2D1::Matrix3x2F::Rotation(startDeg, D2D1::Point2F(c.x, c.y)) * old);
+    m_dc->DrawEllipse(D2D1::Ellipse(D2D1::Point2F(c.x, c.y), radius, radius), m_brush.Get(), width, style);
+    m_dc->SetTransform(old);
+}
+void Painter::strokeGeometry(ID2D1Geometry* g, ID2D1StrokeStyle* style, float scale, float tx, float ty, float width,
+                             Color c) {
+    brush(c);
+    D2D1_MATRIX_3X2_F old;
+    m_dc->GetTransform(&old);
+    m_dc->SetTransform(D2D1::Matrix3x2F::Scale(scale, scale) * D2D1::Matrix3x2F::Translation(tx, ty) * old);
+    m_dc->DrawGeometry(g, m_brush.Get(), width, style);
+    m_dc->SetTransform(old);
+}
+void Painter::pushClip(Rect r) {
+    m_dc->PushAxisAlignedClip(D2D1::RectF(r.x, r.y, r.x + r.w, r.y + r.h), D2D1_ANTIALIAS_MODE_ALIASED);
+}
+void Painter::popClip() {
+    m_dc->PopAxisAlignedClip();
+}
+void Painter::save() {
+    D2D1_MATRIX_3X2_F m;
+    m_dc->GetTransform(&m);
+    m_stack.push_back(m);
+}
+void Painter::restore() {
+    if (!m_stack.empty()) {
+        m_dc->SetTransform(m_stack.back());
+        m_stack.pop_back();
+    }
+}
+void Painter::pushOpacity(float a) {
+    m_dc->PushLayer(D2D1::LayerParameters1(D2D1::InfiniteRect(), nullptr, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE,
+                                           D2D1::IdentityMatrix(), a),
+                    nullptr);
+}
+void Painter::popOpacity() {
+    m_dc->PopLayer();
+}
+void Painter::rotate(float deg, float cx, float cy) {
+    D2D1_MATRIX_3X2_F m;
+    m_dc->GetTransform(&m);
+    m_dc->SetTransform(D2D1::Matrix3x2F::Rotation(deg, D2D1::Point2F(cx, cy)) * m);
+}
+void Painter::maskFill(ID2D1Bitmap* mask, Rect d, Color c) {
+    if (mask == nullptr) return;
+    brush(c);
+    D2D1_RECT_F const dst = D2D1::RectF(d.x, d.y, d.x + d.w, d.y + d.h);
+    D2D1_ANTIALIAS_MODE const old = m_dc->GetAntialiasMode();
+    m_dc->SetAntialiasMode(
+        D2D1_ANTIALIAS_MODE_ALIASED);  // FillOpacityMask fails (and poisons the frame) in any other mode
+    m_dc->FillOpacityMask(mask, m_brush.Get(), &dst, nullptr);
+    m_dc->SetAntialiasMode(old);
+}
+void Painter::scale(float sx, float sy, float cx, float cy) {
+    D2D1_MATRIX_3X2_F m;
+    m_dc->GetTransform(&m);
+    m_dc->SetTransform(D2D1::Matrix3x2F::Scale(sx, sy, D2D1::Point2F(cx, cy)) * m);
+}
+void Painter::fillPolygon(const std::vector<Point>& pts, Color c) {
+    if (pts.size() < 3) return;
+    ComPtr<ID2D1Factory> f;
+    m_dc->GetFactory(&f);
+    ComPtr<ID2D1PathGeometry> g;
+    if (FAILED(f->CreatePathGeometry(&g))) return;
+    ComPtr<ID2D1GeometrySink> sink;
+    if (FAILED(g->Open(&sink))) return;
+    sink->BeginFigure(D2D1::Point2F(pts[0].x, pts[0].y), D2D1_FIGURE_BEGIN_FILLED);
+    for (size_t i = 1; i < pts.size(); ++i)
+        sink->AddLine(D2D1::Point2F(pts[i].x, pts[i].y));
+    sink->EndFigure(D2D1_FIGURE_END_CLOSED);
+    sink->Close();
+    brush(c);
+    m_dc->FillGeometry(g.Get(), m_brush.Get());
+}
+void Painter::translate(float x, float y) {
+    D2D1_MATRIX_3X2_F m;
+    m_dc->GetTransform(&m);
+    m_dc->SetTransform(D2D1::Matrix3x2F::Translation(x, y) * m);
+}
+
+}  // namespace cr

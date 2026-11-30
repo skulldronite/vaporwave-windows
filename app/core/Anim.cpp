@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <chrono>
 #include <cmath>
+#include <numbers>
 
 namespace cr {
 
@@ -10,7 +11,7 @@ float EaseLinear(float t) {
     return t;
 }
 float EaseOutCubic(float t) {
-    float u = 1 - t;
+    float const u = 1 - t;
     return 1 - u * u * u;
 }
 float EaseFastOutSlowIn(float t) {
@@ -18,8 +19,8 @@ float EaseFastOutSlowIn(float t) {
     const float x1 = 0.4f, y1 = 0.0f, x2 = 0.2f, y2 = 1.0f;
     float s = t;
     for (int i = 0; i < 8; ++i) {
-        float cx = 3 * x1 * s * (1 - s) * (1 - s) + 3 * x2 * s * s * (1 - s) + s * s * s - t;
-        float dx = 3 * x1 * (1 - s) * (1 - s) + 6 * (x2 - x1) * s * (1 - s) + 3 * (1 - x2) * s * s;
+        float const cx = 3 * x1 * s * (1 - s) * (1 - s) + 3 * x2 * s * s * (1 - s) + s * s * s - t;
+        float const dx = 3 * x1 * (1 - s) * (1 - s) + 6 * (x2 - x1) * s * (1 - s) + 3 * (1 - x2) * s * s;
         if (std::fabs(dx) < 1e-6f) break;
         s -= cx / dx;
         s = std::clamp(s, 0.0f, 1.0f);
@@ -30,8 +31,8 @@ float EaseFastOutSlowIn(float t) {
 float EaseSpring(float t) {
     if (t <= 0) return 0;
     if (t >= 1) return 1;
-    const float w = 5.0f * 3.14159265f * t;
-    return 1.0f - std::exp(-9.07f * t) * (std::cos(w) + 0.577f * std::sin(w));
+    const float w = 5.0f * std::numbers::pi_v<float> * t;
+    return 1.0f - std::exp(-9.07f * t) * (std::cos(w) + std::numbers::inv_sqrt3_v<float> * std::sin(w));
 }
 
 double NowMs() {
@@ -63,21 +64,21 @@ bool Animator::tick() {
 AnimatedFloat::~AnimatedFloat() {
     if (!m_registered) return;
     auto& v = Animator::I().m_active;
-    v.erase(std::remove(v.begin(), v.end(), this), v.end());
+    v.erase(std::ranges::remove(v, this).begin(), v.end());
 }
 
 float AnimatedFloat::value() const {
     if (!m_registered) return m_to;
-    double t = (Animator::I().frameTime() - m_t0) / std::max(1.0, m_dur);
+    double const t = (Animator::I().frameTime() - m_t0) / std::max(1.0, m_dur);
     if (t <= 0) return m_from;
     if (t >= 1) return m_to;
-    return m_from + (m_to - m_from) * m_ease((float)t);
+    return m_from + (m_to - m_from) * m_ease(static_cast<float>(t));
 }
 
 void AnimatedFloat::set(float v) {
     if (m_registered) {
         auto& a = Animator::I().m_active;
-        a.erase(std::remove(a.begin(), a.end(), this), a.end());
+        a.erase(std::ranges::remove(a, this).begin(), a.end());
         m_registered = false;
     }
     m_from = m_to = v;
@@ -88,7 +89,7 @@ void AnimatedFloat::animateTo(float v, float ms, Easing e) {
         set(v);
         return;
     }
-    float cur = value();
+    float const cur = value();
     if (!m_registered && cur == v) return;
     m_from = cur;
     m_to = v;

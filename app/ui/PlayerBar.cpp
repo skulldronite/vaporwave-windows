@@ -36,9 +36,9 @@ PlayerBar::PlayerBar() {
     });
     m_expand->a11y.name = L"Open the full-screen player";
     m_expand->tooltip = L"Now Playing";
-    auto speedToggle = [](float v) {
-        bool on = std::abs(Ctl().audio.speed() - v) < 0.01f;
-        float to = on ? 1.0f : v;
+    auto const speedToggle = [](float v) {
+        bool const on = std::abs(Ctl().audio.speed() - v) < 0.01f;
+        float const to = on ? 1.0f : v;
         Ctl().audio.setSpeed(to);
         Ctl().audio.setPitch(to);
         Ctl().user.settings.speed = to;
@@ -99,7 +99,7 @@ PlayerBar::PlayerBar() {
     m_seek = std::make_shared<Slider>();
     m_seek->a11y.name = L"Seek";
     m_seek->onChange = [this](float v, bool final) {
-        double dur = Ctl().audio.duration();
+        double const dur = Ctl().audio.duration();
         if (final)
             Ctl().seekTo(v * dur);
         else
@@ -110,7 +110,7 @@ PlayerBar::PlayerBar() {
     m_volume->setValue(0.85f);
     m_volume->onChange = [](float v, bool) { Ctl().setVolume(v); };
 
-    for (auto w : std::initializer_list<std::shared_ptr<Widget>>{
+    for (const auto& w : std::initializer_list<std::shared_ptr<Widget>>{
              m_cover, m_title, m_artist, m_expand, m_slow, m_fast, m_shuffle, m_prev, m_play, m_next, m_repeat, m_pos,
              m_seek, m_dur, m_heart, m_lyrics, m_queue, m_mute, m_volume})
         add(w);
@@ -121,42 +121,43 @@ PlayerBar::PlayerBar() {
 void PlayerBar::arrange(Rect r) {
     m_bounds = r;
     const float pad = 16;
-    float leftW = std::clamp(r.w * 0.27f, 220.0f, 380.0f);
-    float rightW = std::clamp(r.w * 0.24f, 220.0f, 340.0f);
-    float cx0 = pad + leftW + 12, cx1 = r.w - pad - rightW - 12;
-    float cw = std::max(200.0f, cx1 - cx0);
+    float const leftW = std::clamp(r.w * 0.27f, 220.0f, 380.0f);
+    float const rightW = std::clamp(r.w * 0.24f, 220.0f, 340.0f);
+    const float cx0 = pad + leftW + 12, cx1 = r.w - pad - rightW - 12;
+    float const cw = std::max(200.0f, cx1 - cx0);
     // left: cover + text
-    m_cover->arrange(Rect{pad, 15, 62, 62});
-    float tx = pad + 62 + 14, tw = std::max(40.0f, leftW - 62 - 14);
-    m_title->arrange(Rect{tx, 24, tw, 20});
+    m_cover->arrange(Rect{.x = pad, .y = 15, .w = 62, .h = 62});
+    const float tx = pad + 62 + 14, tw = std::max(40.0f, leftW - 62 - 14);
+    m_title->arrange(Rect{.x = tx, .y = 24, .w = tw, .h = 20});
     TextStyle s;
     s.size = 12.5f;
-    float aw =
+    float const aw =
         std::min(tw - 28, std::ceil(H()->text().measure(m_artist->text(), s, tw).widthIncludingTrailingWhitespace));
-    m_artist->arrange(Rect{tx, 46, std::max(20.0f, aw), 18});
-    m_expand->arrange(Rect{tx + std::max(20.0f, aw) + 4, 42, 26, 26});
+    m_artist->arrange(Rect{.x = tx, .y = 46, .w = std::max(20.0f, aw), .h = 18});
+    m_expand->arrange(Rect{.x = tx + std::max(20.0f, aw) + 4, .y = 42, .w = 26, .h = 26});
     // centre: transport row, then the seek bar
-    float bx = cx0 + cw / 2;
-    float gap = 8;
+    float const bx = cx0 + cw / 2;
+    float const gap = 8;
     struct B {
         std::shared_ptr<IconButton> w;
         float s;
     };
-    B row[] = {{m_slow, 36}, {m_shuffle, 40}, {m_prev, 44}, {m_play, 50}, {m_next, 44}, {m_repeat, 40}, {m_fast, 36}};
+    const B row[] = {{.w = m_slow, .s = 36}, {.w = m_shuffle, .s = 40}, {.w = m_prev, .s = 44}, {.w = m_play, .s = 50},
+                     {.w = m_next, .s = 44}, {.w = m_repeat, .s = 40},  {.w = m_fast, .s = 36}};
     float total = 0;
-    for (auto& b : row)
+    for (auto const& b : row)
         total += b.s;
     total += gap * 6;
     float x = bx - total / 2;
-    for (auto& b : row) {
-        b.w->arrange(Rect{x, 6 + (56 - b.s) / 2, b.s, b.s});
+    for (auto const& b : row) {
+        b.w->arrange(Rect{.x = x, .y = 6 + (56 - b.s) / 2, .w = b.s, .h = b.s});
         x += b.s + gap;
     }
-    float sw = std::min(cw, 640.0f), sx = bx - sw / 2;
-    m_pos->arrange(Rect{sx, 66, 44, 16});
-    m_seek->arrange(Rect{sx + 52, 62, std::max(40.0f, sw - 104), 24});
-    m_dur->arrange(Rect{sx + sw - 44, 66, 44, 16});
-    for (auto& k : m_kids) {  // everything but the right cluster (laid out by layoutRight) moves down by kShift
+    const float sw = std::min(cw, 640.0f), sx = bx - sw / 2;
+    m_pos->arrange(Rect{.x = sx, .y = 66, .w = 44, .h = 16});
+    m_seek->arrange(Rect{.x = sx + 52, .y = 62, .w = std::max(40.0f, sw - 104), .h = 24});
+    m_dur->arrange(Rect{.x = sx + sw - 44, .y = 66, .w = 44, .h = 16});
+    for (auto const& k : m_kids) {  // everything but the right cluster (laid out by layoutRight) moves down by kShift
         if (k == m_volume || k == m_mute || k == m_queue || k == m_heart || k == m_lyrics) continue;
         k->setPosition(k->bounds().x, k->bounds().y + kShift);
     }
@@ -166,17 +167,17 @@ void PlayerBar::arrange(Rect r) {
 // right cluster: [lyrics] heart  queue  mute  volume. The lyrics slot opens / closes, the heart slides with it.
 void PlayerBar::layoutRight() {
     float rx = m_bounds.w - 16;
-    m_volume->arrange(Rect{rx - 104, 34 + kShift, 104, 24});
+    m_volume->arrange(Rect{.x = rx - 104, .y = 34 + kShift, .w = 104, .h = 24});
     rx -= 104 + 4;
     for (auto* b : {m_mute.get(), m_queue.get(), m_heart.get()}) {
         rx -= 40;
-        b->arrange(Rect{rx, 26 + kShift, 40, 40});
+        b->arrange(Rect{.x = rx, .y = 26 + kShift, .w = 40, .h = 40});
     }
-    float slot = m_lyricsSlot.value();
+    float const slot = m_lyricsSlot.value();
     m_lyrics->visible = slot > 0.002f;
     if (m_lyrics->visible) {
         rx -= 40 * slot;
-        m_lyrics->arrange(Rect{rx, 26 + kShift, 40, 40});
+        m_lyrics->arrange(Rect{.x = rx, .y = 26 + kShift, .w = 40, .h = 40});
         m_lyrics->setPresence(slot);
     }
 }
@@ -184,12 +185,12 @@ void PlayerBar::layoutRight() {
 void PlayerBar::paint(Painter& p) {
     // the controls take the cover's colour when the setting is on (or the theme's own accent when it is off)
     {
-        Color c{-1, 0, 0, 1};
+        Color c{.r = -1, .g = 0, .b = 0, .a = 1};
         bool moving = false;
         if (Ctl().user.settings.barArtColors && Ctl().hasCur && PlayerArtColor(c, moving)) {
             if (moving) invalidate();
         } else
-            c = Color{-1, 0, 0, 1};
+            c = Color{.r = -1, .g = 0, .b = 0, .a = 1};
         for (auto* b : {m_play.get(), m_shuffle.get(), m_repeat.get(), m_heart.get(), m_slow.get(), m_fast.get()})
             b->setTint(c);
         m_seek->fill = c;
@@ -200,45 +201,13 @@ void PlayerBar::paint(Painter& p) {
         invalidate();
     }
     p.fillRect(localBounds(), Pal().surface);
-    p.fillRect(Rect{0, 0, m_bounds.w, 1}, WithAlpha(Pal().outlineVar, 0.5f));
+    p.fillRect(Rect{.x = 0, .y = 0, .w = m_bounds.w, .h = 1}, WithAlpha(Pal().outlineVar, 0.5f));
     paintChildren(p);
 }
 
-void PlayerBar::updateTrack() {
-    auto& c = Ctl();
-    if (!c.hasCur) {
-        m_title->setTextNoLayout(L"Nothing playing");
-        m_artist->setTextNoLayout(L"Pick a song to start");
-        m_cover->setBitmap(nullptr);
-        m_cover->noArt = false;
-        m_expand->visible = false;
-    } else {
-        m_title->setTextNoLayout(Wide(c.cur.title));
-        m_artist->setText(Wide(c.cur.artist + (c.cur.album.empty() ? "" : "  -  " + c.cur.album)));
-        m_expand->visible = true;
-        m_cover->setBitmap(nullptr);
-        uint64_t token = ++m_coverToken;
-        ItemData d;
-        FillCover(d, c.cur, 128);
-        m_cover->noArt = d.imageKey.empty();
-        if (!d.imageKey.empty()) {
-            std::weak_ptr<ImageView> wk = m_cover;
-            std::string key = d.imageKey;
-            if (auto b = H()->images().peek(key))
-                m_cover->setBitmap(b);
-            else
-                H()->images().request(key, d.imageLoader, [wk, key, token, this]() {
-                    if (token != m_coverToken) return;
-                    if (auto v = wk.lock()) v->setBitmap(H()->images().peek(key));
-                });
-        }
-    }
-    invalidateLayout();
-}
-
 bool PlayerBar::pointer(const PointerEvent& e) {
-    float y = toWindow(e.pos).y;
-    double now = NowMs();
+    float const y = toWindow(e.pos).y;
+    double const now = NowMs();
     if (e.type == PointerEvent::Down && e.button == 1) {
         m_pressed = true;
         m_pulling = false;
@@ -254,9 +223,9 @@ bool PlayerBar::pointer(const PointerEvent& e) {
             if (onDragBegin) onDragBegin();
         }
         if (!m_pulling) return true;
-        double dt = (now - m_lastT) / 1000.0;
+        double const dt = (now - m_lastT) / 1000.0;
         if (dt > 0.004) {
-            m_speed = 0.6f * m_speed + 0.4f * (float)((m_lastY - y) / dt);
+            m_speed = 0.6f * m_speed + 0.4f * static_cast<float>((m_lastY - y) / dt);
             m_lastY = y;
             m_lastT = now;
         }
@@ -264,7 +233,7 @@ bool PlayerBar::pointer(const PointerEvent& e) {
         return true;
     }
     if (e.type == PointerEvent::Up && m_pressed) {
-        bool was = m_pulling;
+        bool const was = m_pulling;
         m_pressed = m_pulling = false;
         H()->capture(nullptr);
         if (was) {
@@ -274,103 +243,6 @@ bool PlayerBar::pointer(const PointerEvent& e) {
         return true;
     }
     return m_pressed;
-}
-
-void PlayerBar::tick() {
-    auto& c = Ctl();
-    bool dirty = false;
-    if (m_seenTrack != c.trackSerial || m_lastHas != c.hasCur) {
-        m_seenTrack = c.trackSerial;
-        m_lastHas = c.hasCur;
-        updateTrack();
-        m_lastDur = -1;
-        m_lastSec = -1;
-        dirty = true;
-    }
-    bool playing = c.audio.playing();
-    if (playing != m_lastPlaying) {
-        m_lastPlaying = playing;
-        m_play->setPlaying(playing, m_ready);
-        m_play->a11y.name = playing ? L"Pause" : L"Play";
-        dirty = true;
-    }
-    bool shuf = c.queue.shuffle();
-    if (shuf != m_lastShuffle) {
-        m_lastShuffle = shuf;
-        m_shuffle->setActive(shuf);
-        if (m_ready) m_shuffle->play(IconButton::Fx::Flip);
-        dirty = true;
-    }
-    int rep = (int)c.queue.repeat();
-    if (rep != m_lastRepeat) {
-        m_lastRepeat = rep;
-        m_repeat->setActive(rep != 0);
-        m_repeat->setBadge(rep == 2 ? L"1" : L"");
-        if (m_ready) m_repeat->play(IconButton::Fx::Bump);
-        m_repeat->a11y.name = rep == 0 ? L"Repeat off" : rep == 1 ? L"Repeat all" : L"Repeat one";
-        dirty = true;
-    }
-    bool fav = c.hasCur && c.user.isFavourite(c.cur.id);
-    if (fav != m_lastFav || m_seenUser != c.userSerial) {
-        m_seenUser = c.userSerial;
-        m_lastFav = fav;
-        m_heart->setGlyph(fav ? mat::Favorite : mat::FavoriteBorder);
-        m_heart->setActive(fav);
-        if (m_ready && fav) m_heart->play(IconButton::Fx::Pop);
-        dirty = true;
-    }
-    bool muted = c.muted();
-    if (muted != m_lastMuted) {
-        m_lastMuted = muted;
-        m_mute->setGlyph(muted ? L"\xE74F" : L"\xE767");
-        dirty = true;
-    }
-    float vol = muted ? 0.0f : c.audio.volume();
-    if (vol != m_lastVol) {
-        m_lastVol = vol;
-        m_volume->setValue(vol);
-        dirty = true;
-    }
-    float sp = c.audio.speed();
-    if (sp != m_lastSpeed) {
-        m_lastSpeed = sp;
-        bool slow = std::abs(sp - 0.85f) < 0.01f, fast = std::abs(sp - 1.25f) < 0.01f;
-        m_slow->setActive(slow);
-        m_fast->setActive(fast);
-        if (m_ready) {
-            if (slow) m_slow->play(IconButton::Fx::Bump);
-            if (fast) m_fast->play(IconButton::Fx::Bump);
-        }
-        dirty = true;
-    }
-    bool lyr = c.hasCur && c.lyrics.has;
-    if (lyr != m_lastLyrics) {
-        m_lastLyrics = lyr;
-        m_lyricsSlot.animateTo(lyr ? 1.0f : 0.0f, 260);
-        dirty = true;
-    }
-    m_ready = true;
-    double pos = c.audio.position(), dur = c.audio.duration();
-    if (!m_seek->dragging()) {
-        float v = dur > 0 ? (float)(pos / dur) : 0.0f;
-        if (std::fabs(v - m_seek->value()) > 0.0004f) {
-            m_seek->setValue(v);
-            dirty = true;
-        }
-        int sec = (int)pos;
-        if (sec != m_lastSec) {
-            m_lastSec = sec;
-            m_pos->setTextNoLayout(Wide(vw::FormatDuration(pos)));
-            dirty = true;
-        }
-    }
-    int d = (int)dur;
-    if (d != m_lastDur) {
-        m_lastDur = d;
-        m_dur->setTextNoLayout(Wide(vw::FormatDuration(dur)));
-        dirty = true;
-    }
-    if (dirty) invalidate();
 }
 
 }  // namespace cr

@@ -12,7 +12,7 @@ struct CoverRef {
     uint64_t offset = 0;
     uint32_t size = 0;
     std::string externalPath;  // when set, the image is this file instead
-    bool valid() const { return size > 0 || !externalPath.empty(); }
+    [[nodiscard]] bool valid() const { return size > 0 || !externalPath.empty(); }
 };
 
 struct Track {

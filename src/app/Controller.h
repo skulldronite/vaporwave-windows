@@ -12,6 +12,7 @@
 #include <functional>
 #include <memory>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace vw {
@@ -20,6 +21,10 @@ class Controller {
 public:
     Controller();
     ~Controller();
+    Controller(const Controller&) = delete;
+    Controller& operator=(const Controller&) = delete;
+    Controller(Controller&&) = delete;
+    Controller& operator=(Controller&&) = delete;
 
     void init();  // loads user data + library cache, starts audio, restores the last track
     void shutdown();
@@ -81,8 +86,9 @@ public:
     std::vector<TrackId> idsOf(const std::vector<int>& idx) const;
     bool resolve(TrackId id, Track& out) const { return lib.resolve(id, out); }
     const Track* trackAt(int snapIndex) const {
-        return snap && snapIndex >= 0 && snapIndex < (int)snap->tracks.size() ? &snap->tracks[(size_t)snapIndex]
-                                                                              : nullptr;
+        return snap && snapIndex >= 0 && std::cmp_less(snapIndex, snap->tracks.size())
+                   ? &snap->tracks[static_cast<size_t>(snapIndex)]
+                   : nullptr;
     }
     void toast(const std::string& text) {
         if (onToast) onToast(text);

@@ -4,6 +4,8 @@
 // usage: framerec <seconds> <out.csv>
 //
 // Only a 1/16-scale copy of each frame is compared with the previous one, so no picture is ever kept.
+#include "util/Owner.h"
+
 #include <windows.h>
 #include <d3d11.h>
 #include <dxgi1_2.h>
@@ -39,7 +41,7 @@ constexpr std::uint64_t kChangeThreshold = 40;  // summed channel difference bel
 constexpr double kMaxSeconds = 3600.0;
 
 struct FileCloser {
-    void operator()(std::FILE* file) const noexcept { static_cast<void>(std::fclose(file)); }
+    void operator()(gsl::owner<std::FILE*> file) const noexcept { static_cast<void>(std::fclose(file)); }
 };
 using UniqueFile = std::unique_ptr<std::FILE, FileCloser>;
 
@@ -68,7 +70,8 @@ public:
 
     // Returns whether `frame` differs from the previous one; throws winrt::hresult_error on a Direct3D failure.
     bool changed(const capture::Direct3D11CaptureFrame& frame) {
-        auto access = frame.Surface().as<::Windows::Graphics::DirectX::Direct3D11::IDirect3DDxgiInterfaceAccess>();
+        const auto access =
+            frame.Surface().as<::Windows::Graphics::DirectX::Direct3D11::IDirect3DDxgiInterfaceAccess>();
         winrt::com_ptr<ID3D11Texture2D> source;
         winrt::check_hresult(access->GetInterface(winrt::guid_of<ID3D11Texture2D>(), source.put_void()));
         D3D11_TEXTURE2D_DESC desc{};
@@ -105,7 +108,7 @@ private:
         D3D11_TEXTURE2D_DESC mip = screen;
         mip.MipLevels = 0;
         mip.Usage = D3D11_USAGE_DEFAULT;
-        mip.BindFlags = D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_RENDER_TARGET;
+        mip.BindFlags = UINT{D3D11_BIND_SHADER_RESOURCE} | UINT{D3D11_BIND_RENDER_TARGET};
         mip.MiscFlags = D3D11_RESOURCE_MISC_GENERATE_MIPS;
         mip.CPUAccessFlags = 0;
         winrt::check_hresult(m_device->CreateTexture2D(&mip, nullptr, m_mipTexture.put()));
@@ -143,13 +146,13 @@ int Record(double seconds, const wchar_t* outPath) {
     winrt::check_hresult(CreateDirect3D11DeviceFromDXGIDevice(dxgi.get(), inspectable.put()));
     const auto winrtDevice = inspectable.as<d3d::IDirect3DDevice>();
 
-    HMONITOR monitor = MonitorFromPoint(POINT{0, 0}, MONITOR_DEFAULTTOPRIMARY);
+    HMONITOR monitor = MonitorFromPoint(POINT{.x = 0, .y = 0}, MONITOR_DEFAULTTOPRIMARY);
     const auto interop = winrt::get_activation_factory<capture::GraphicsCaptureItem, IGraphicsCaptureItemInterop>();
     capture::GraphicsCaptureItem item{nullptr};
     winrt::check_hresult(
         interop->CreateForMonitor(monitor, winrt::guid_of<capture::GraphicsCaptureItem>(), winrt::put_abi(item)));
 
-    auto pool = capture::Direct3D11CaptureFramePool::CreateFreeThreaded(
+    const auto pool = capture::Direct3D11CaptureFramePool::CreateFreeThreaded(
         winrtDevice, directx::DirectXPixelFormat::B8G8R8A8UIntNormalized, 3, item.Size());
 
     std::mutex mutex;
@@ -164,13 +167,13 @@ int Record(double seconds, const wchar_t* outPath) {
         const std::scoped_lock lock(mutex);
         if (failure) return;
         try {
-            samples.push_back(Sample{time, detector.changed(frame)});
+            samples.push_back(Sample{.timeMs = time, .changed = detector.changed(frame)});
         } catch (const winrt::hresult_error& error) {
             failure = error.code();
         }
     });
 
-    auto session = pool.CreateCaptureSession(item);
+    const auto session = pool.CreateCaptureSession(item);
     // Hiding the cursor needs Windows 10 2004; on older versions the cursor is recorded too, which is harmless.
     if (winrt::Windows::Foundation::Metadata::ApiInformation::IsPropertyPresent(
             L"Windows.Graphics.Capture.GraphicsCaptureSession", L"IsCursorCaptureEnabled")) {
@@ -201,7 +204,7 @@ int Record(double seconds, const wchar_t* outPath) {
 
 }  // namespace
 
-int wmain(int argc, wchar_t** argv) {
+extern "C" int wmain(int argc, wchar_t** argv) {
     SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
     const std::vector<const wchar_t*> args(argv, argv + argc);
     const std::optional<double> seconds = args.size() == 3 ? ParseSeconds(args[1]) : std::nullopt;

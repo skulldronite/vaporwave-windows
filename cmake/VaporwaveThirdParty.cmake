@@ -2,7 +2,8 @@
 # replacing the files; it is therefore not held to the project's warning rules.
 #
 #   vw_third_party   header-only libraries (miniaudio, nlohmann/json, stb, Signalsmith Stretch / Linear). Included as
-#                    SYSTEM, which CMake turns into MSVC's /external:I with /external:W0: diagnostics inside these headers
+#                    SYSTEM, which CMake turns into MSVC's /external:I with /external:W0. Diagnostics inside these
+#                    headers
 #                    are not reported, while our own code that includes them is still compiled at /W4 /WX.
 #   vw_stb_vorbis    the Ogg Vorbis decoder, the one vendored file that is a compiled source rather than a header. It is
 #                    built on its own at the compiler's default warning level, outside our /W4 /WX rules.
@@ -31,3 +32,9 @@ target_compile_definitions(vw_third_party INTERFACE
 add_library(vw_stb_vorbis STATIC "${VW_THIRD_PARTY_DIR}/stb/stb_vorbis.c")
 set_target_properties(vw_stb_vorbis PROPERTIES LINKER_LANGUAGE C)
 target_compile_options(vw_stb_vorbis PRIVATE /utf-8 /guard:cf)
+
+# stb distributes its declarations and implementation together. Expose an unchanged copy with a header suffix
+# for consumers of STB_VORBIS_HEADER_ONLY; the C target still compiles the upstream source directly.
+configure_file("${VW_THIRD_PARTY_DIR}/stb/stb_vorbis.c"
+    "${PROJECT_BINARY_DIR}/generated/stb_vorbis.h" COPYONLY)
+target_include_directories(vw_stb_vorbis SYSTEM PUBLIC "${PROJECT_BINARY_DIR}/generated")

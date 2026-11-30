@@ -7,15 +7,20 @@
 
 namespace cr {
 
-static vw::Controller* g_ctl = nullptr;
+namespace {
+vw::Controller*& CurrentController() {
+    static vw::Controller* controller = nullptr;
+    return controller;
+}
+}  // namespace
 vw::Controller& Ctl() {
-    return *g_ctl;
+    return *CurrentController();
 }
 bool HasCtl() {
-    return g_ctl != nullptr;
+    return CurrentController() != nullptr;
 }
 const wchar_t* SortGlyph(const wchar_t* label) {
-    std::wstring l = label;
+    std::wstring const l = label;
     if (l == L"Title" || l == L"Name") return L"\xE8D2";
     if (l == L"Artist") return L"\xE77B";
     if (l == L"Album") return L"\xE958";
@@ -24,7 +29,7 @@ const wchar_t* SortGlyph(const wchar_t* label) {
     return L"\xE8CB";
 }
 void SetController(vw::Controller* c) {
-    g_ctl = c;
+    CurrentController() = c;
 }
 
 std::wstring Wide(const std::string& s) {
@@ -35,10 +40,10 @@ bool IsCurrent(vw::TrackId id) {
 }
 
 char JumpLetter(const std::string& s) {
-    for (unsigned char c : s) {
-        if (std::isalpha(c)) return (char)std::toupper(c);
+    for (unsigned char const c : s) {
+        if (std::isalpha(c) != 0) return static_cast<char>(std::toupper(c));
         if (c >= 0x80) return '#';
-        if (std::isdigit(c)) return '#';
+        if (std::isdigit(c) != 0) return '#';
     }
     return '#';
 }
@@ -66,7 +71,7 @@ std::vector<int> AllTrackIndices() {
     if (!Ctl().snap) return v;
     v.resize(Ctl().snap->tracks.size());
     for (size_t i = 0; i < v.size(); ++i)
-        v[i] = (int)i;
+        v[i] = static_cast<int>(i);
     return v;
 }
 
@@ -75,13 +80,13 @@ std::vector<int> SortedTracks(const std::vector<int>& source, TrackSort sort, bo
     if (!Ctl().snap) return v;
     const auto& tr = Ctl().snap->tracks;
     auto tie = [&](const vw::Track& a, const vw::Track& b) {
-        int c = vw::CompareNoCase(a.title, b.title);
+        int const c = vw::CompareNoCase(a.title, b.title);
         if (c) return c;
         return vw::CompareNoCase(a.path, b.path);
     };
-    std::stable_sort(v.begin(), v.end(), [&](int ia, int ib) {
-        const vw::Track& a = tr[(size_t)ia];
-        const vw::Track& b = tr[(size_t)ib];
+    std::ranges::stable_sort(v, [&](int ia, int ib) {
+        const vw::Track& a = tr[static_cast<size_t>(ia)];
+        const vw::Track& b = tr[static_cast<size_t>(ib)];
         int c = 0;
         switch (sort) {
         case TrackSort::Title:
@@ -90,26 +95,41 @@ std::vector<int> SortedTracks(const std::vector<int>& source, TrackSort sort, bo
         case TrackSort::Artist:
             c = vw::CompareNoCase(a.primaryArtist, b.primaryArtist);
             if (!c) c = vw::CompareNoCase(a.album, b.album);
-            if (!c)
-                c = (a.discNo != b.discNo) ? (a.discNo < b.discNo ? -1 : 1)
-                                           : (a.trackNo != b.trackNo ? (a.trackNo < b.trackNo ? -1 : 1) : 0);
+            if (!c) {
+                if (a.discNo != b.discNo)
+                    c = a.discNo < b.discNo ? -1 : 1;
+                else if (a.trackNo != b.trackNo)
+                    c = a.trackNo < b.trackNo ? -1 : 1;
+            }
             if (!c) c = tie(a, b);
             break;
         case TrackSort::Album:
             c = vw::CompareNoCase(a.album, b.album);
-            if (!c)
-                c = (a.discNo != b.discNo) ? (a.discNo < b.discNo ? -1 : 1)
-                                           : (a.trackNo != b.trackNo ? (a.trackNo < b.trackNo ? -1 : 1) : 0);
+            if (!c) {
+                if (a.discNo != b.discNo)
+                    c = a.discNo < b.discNo ? -1 : 1;
+                else if (a.trackNo != b.trackNo)
+                    c = a.trackNo < b.trackNo ? -1 : 1;
+            }
             if (!c) c = tie(a, b);
             break;
         case TrackSort::DateAdded:
-            c = a.dateAdded < b.dateAdded ? -1 : (a.dateAdded > b.dateAdded ? 1 : tie(a, b));
+            if (a.dateAdded != b.dateAdded)
+                c = a.dateAdded < b.dateAdded ? -1 : 1;
+            else
+                c = tie(a, b);
             break;
         case TrackSort::Duration:
-            c = a.durationSec < b.durationSec ? -1 : (a.durationSec > b.durationSec ? 1 : tie(a, b));
+            if (a.durationSec != b.durationSec)
+                c = a.durationSec < b.durationSec ? -1 : 1;
+            else
+                c = tie(a, b);
             break;
         case TrackSort::Year:
-            c = a.year < b.year ? -1 : (a.year > b.year ? 1 : tie(a, b));
+            if (a.year != b.year)
+                c = a.year < b.year ? -1 : 1;
+            else
+                c = tie(a, b);
             break;
         }
         return asc ? c < 0 : c > 0;
@@ -120,9 +140,9 @@ std::vector<int> SortedTracks(const std::vector<int>& source, TrackSort sort, bo
 std::vector<int> OrderedAlbumTracks(const vw::AlbumInfo& a) {
     std::vector<int> v = a.tracks;
     const auto& tr = Ctl().snap->tracks;
-    std::stable_sort(v.begin(), v.end(), [&](int ia, int ib) {
-        const vw::Track& x = tr[(size_t)ia];
-        const vw::Track& y = tr[(size_t)ib];
+    std::ranges::stable_sort(v, [&](int ia, int ib) {
+        const vw::Track& x = tr[static_cast<size_t>(ia)];
+        const vw::Track& y = tr[static_cast<size_t>(ib)];
         if (x.discNo != y.discNo) return x.discNo < y.discNo;
         if (x.trackNo != y.trackNo) {
             if (x.trackNo == 0) return false;
@@ -135,11 +155,14 @@ std::vector<int> OrderedAlbumTracks(const vw::AlbumInfo& a) {
 }
 
 // Tracks of one album share one picture, so the key is the album when there is one.
-static std::string CoverKey(const vw::Track& t) {
+namespace {
+std::string CoverKey(const vw::Track& t) {
     if (!t.cover.externalPath.empty()) return "F|" + t.cover.externalPath;
     if (t.album != "Unknown Album" && !t.albumKey.empty()) return "A|" + t.albumKey;
     return "T|" + t.path;
 }
+
+}  // namespace
 
 void FillCover(ItemData& d, const vw::Track& t, int px) {
     if (!t.cover.valid()) {
@@ -148,11 +171,12 @@ void FillCover(ItemData& d, const vw::Track& t, int px) {
         return;
     }
     d.imageKey = CoverKey(t) + "|" + std::to_string(px);
-    d.imageLoader = [t, px]() -> DecodedImage {
-        if (!t.cover.externalPath.empty()) return DecodeImageFile(vw::Widen(t.cover.externalPath).c_str(), (UINT)px);
-        std::vector<uint8_t> bytes = vw::ReadCoverBytes(t);
+    d.imageLoader = [track = t, px]() -> DecodedImage {
+        if (!track.cover.externalPath.empty())
+            return DecodeImageFile(vw::Widen(track.cover.externalPath).c_str(), static_cast<UINT>(px));
+        std::vector<uint8_t> bytes = vw::ReadCoverBytes(track);
         if (bytes.empty()) return {};
-        return DecodeImageMemory(bytes.data(), bytes.size(), (UINT)px);
+        return DecodeImageMemory(bytes.data(), bytes.size(), static_cast<UINT>(px));
     };
 }
 

@@ -14,8 +14,8 @@ struct Biquad {
     void setPeaking(float freq, float q, float gainDb, float sampleRate);
     void process(float* x, int n) {
         for (int i = 0; i < n; ++i) {
-            float in = x[i];
-            float out = b0 * in + z1;
+            float const in = x[i];
+            float const out = b0 * in + z1;
             z1 = b1 * in - a1 * out + z2;
             z2 = b2 * in - a2 * out;
             x[i] = out;

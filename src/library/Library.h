@@ -46,13 +46,13 @@ struct LibrarySnapshot {
     std::vector<GenreInfo> genres;    // sorted by name
     uint64_t version = 0;
 
-    int indexOf(TrackId id) const {
-        auto it = byId.find(id);
+    [[nodiscard]] int indexOf(TrackId id) const {
+        auto const it = byId.find(id);
         return it == byId.end() ? -1 : it->second;
     }
-    const Track* find(TrackId id) const {
-        int i = indexOf(id);
-        return i < 0 ? nullptr : &tracks[(size_t)i];
+    [[nodiscard]] const Track* find(TrackId id) const {
+        int const i = indexOf(id);
+        return i < 0 ? nullptr : &tracks[static_cast<size_t>(i)];
     }
 };
 
@@ -62,6 +62,10 @@ class Library {
 public:
     Library();
     ~Library();
+    Library(const Library&) = delete;
+    Library& operator=(const Library&) = delete;
+    Library(Library&&) = delete;
+    Library& operator=(Library&&) = delete;
 
     // Folders watched for music. Changing them does not scan by itself; call rescan().
     void setFolders(std::vector<std::string> folders);
@@ -90,7 +94,7 @@ public:
 
 private:
     void scanThread(bool full);
-    void saveCache(const LibrarySnapshot& snap);
+    static void saveCache(const LibrarySnapshot& snap);
     void publish(std::shared_ptr<const LibrarySnapshot> s);
 
     mutable std::mutex m_mutex;
