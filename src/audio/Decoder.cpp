@@ -1,6 +1,7 @@
 #include "audio/Decoder.h"
 
 #include "miniaudio.h"
+#include "util/File.h"
 #include "util/Log.h"
 #include "util/Text.h"
 
@@ -84,12 +85,24 @@ public:
     }
 
     bool open(const std::wstring& path, uint32_t outRate) override {
-        FILE* f = _wfopen(path.c_str(), L"rb");
-        if (!f) return false;
+        OpenedFile opened = OpenFile(path, L"rb");
+        if (!opened.file) {
+            Log("vorbis: cannot open '%s': %s", Narrow(path).c_str(), ErrnoMessage(opened.error).c_str());
+            return false;
+        }
         int err = 0;
-        m_v = stb_vorbis_open_file(f, 1, &err, nullptr);  // closes the FILE for us
-        if (!m_v) return false;
-        stb_vorbis_info info = stb_vorbis_get_info(m_v);
+        // The decoder only borrows the FILE (close_on_free = 0); m_file owns it and outlives m_v (see the destructor).
+        m_v = stb_vorbis_open_file(opened.file.get(), 0, &err, nullptr);
+        if (!m_v) {
+            Log("vorbis: '%s' is not a readable Ogg Vorbis file (stb_vorbis error %d)", Narrow(path).c_str(), err);
+            return false;
+        }
+        m_file = std::move(opened.file);
+        const stb_vorbis_info info = stb_vorbis_get_info(m_v);
+        if (info.sample_rate == 0 || outRate == 0) {
+            Log("vorbis: '%s' reports a sample rate of 0", Narrow(path).c_str());
+            return false;
+        }
         m_srcRate = info.sample_rate;
         m_outRate = outRate;
         unsigned int len = stb_vorbis_stream_length_in_samples(m_v);
@@ -151,6 +164,7 @@ private:
         return true;
     }
 
+    UniqueFile m_file;  // declared before m_v: members are destroyed in reverse order, and ~VorbisDecoder closes m_v
     stb_vorbis* m_v = nullptr;
     uint32_t m_srcRate = 44100, m_outRate = 44100;
     double m_ratio = 1.0;

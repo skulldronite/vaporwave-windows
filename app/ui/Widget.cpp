@@ -34,10 +34,12 @@ void Painter::strokeRound(Rect r, float rad, float width, Color c) {
     m_dc->DrawRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(r.x + h, r.y + h, r.x + r.w - h, r.y + r.h - h), rad, rad),
                                m_brush.Get(), width);
 }
-void Painter::gradient(Rect r, float radius, const std::vector<std::pair<float, Color>>& stops, Point from, Point to) {
+void Painter::gradient(Rect r, float radius, const std::vector<GradientStop>& stops, Point from, Point to) {
     std::vector<D2D1_GRADIENT_STOP> gs;
-    for (auto& s : stops)
-        gs.push_back(D2D1::GradientStop(s.first, D2D1::ColorF(s.second.r, s.second.g, s.second.b, s.second.a)));
+    gs.reserve(stops.size());
+    for (const GradientStop& s : stops) {
+        gs.push_back(D2D1::GradientStop(s.position, D2D1::ColorF(s.color.r, s.color.g, s.color.b, s.color.a)));
+    }
     ComPtr<ID2D1GradientStopCollection> coll;
     if (FAILED(m_dc->CreateGradientStopCollection(gs.data(), (UINT32)gs.size(), &coll))) return;
     ComPtr<ID2D1LinearGradientBrush> lb;

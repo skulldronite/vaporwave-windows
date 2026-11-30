@@ -220,7 +220,7 @@ Shell::Shell(Window& w) : m_win(w) {
     };
     for (auto& it : top)
         addNav(it);
-    side->add(std::make_shared<Spacer>(0, 0, 1));
+    side->add(std::make_shared<Spacer>(0.0f, 0.0f, 1.0f));
     for (auto& it : bottom)
         addNav(it);
     mid->add(side);

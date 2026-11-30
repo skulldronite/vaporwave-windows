@@ -38,7 +38,7 @@ public:
 class QueueRow : public Widget {
 public:
     QueueRow() {
-        m_img = std::make_shared<ImageView>(8);
+        m_img = std::make_shared<ImageView>(8.0f);
         m_img->placeholder = mat::MusicNote;
         TextStyle t;
         t.size = 14;
@@ -91,7 +91,8 @@ public:
         if (m_mark != 0) p.fillRound(Rect{8, m_mark < 0 ? -2.0f : r.h, r.w - 16, 3}, 1.5f, pal.primary);
     }
     bool pointer(const PointerEvent& e) override {
-        bool inGrip = e.pos.x<44, inRemove = e.pos.x> m_bounds.w - 52;
+        const bool inGrip = e.pos.x < 44;                 // the drag handle on the left
+        const bool inRemove = e.pos.x > m_bounds.w - 52;  // the remove button on the right
         if (e.type == PointerEvent::Move && !m_dragging) {
             bool over = inRemove;
             if (over != m_overRemove) {
@@ -202,7 +203,7 @@ public:
     LyricRow() { a11y.role = Role::ListItem; }
     void paint(Painter& p) override {
         TextStyle s;
-        s.size = m_active ? 22 : 19;
+        s.size = m_active ? 22.0f : 19.0f;
         s.weight = m_active ? 700 : 500;
         s.trim = false;
         auto l = p.text().layout(m_text, s, std::max(10.0f, m_bounds.w - 32));
@@ -386,10 +387,10 @@ void NowPlayingView::Impl::build() {
     pos->style = right;
     dur = std::make_shared<Label>(L"0:00", tm, true);
 
-    cover = std::make_shared<ClickImage>(26);
+    cover = std::make_shared<ClickImage>(26.0f);
     cover->placeholder = mat::MusicNote;
-    prevCover = std::make_shared<ClickImage>(20);
-    nextCover = std::make_shared<ClickImage>(20);
+    prevCover = std::make_shared<ClickImage>(20.0f);
+    nextCover = std::make_shared<ClickImage>(20.0f);
     prevCover->onClick = [] { Ctl().prevTrack(); };
     nextCover->onClick = [] { Ctl().nextTrack(); };
     prevCover->a11y.name = L"Previous song";
@@ -399,27 +400,28 @@ void NowPlayingView::Impl::build() {
     prevCover->tooltip = L"Previous song";
     nextCover->tooltip = L"Next song";
 
-    closeBtn = std::make_shared<IconButton>(mat::KeyboardArrowDown, 30, 48, [&c] { c.close(); });
+    closeBtn = std::make_shared<IconButton>(mat::KeyboardArrowDown, 30.0f, 48.0f, [&c] { c.close(); });
     closeBtn->a11y.name = L"Close the full-screen player";
     closeBtn->tooltip = L"Close";
-    panelBtn = std::make_shared<IconButton>(mat::QueueMusic, 24, 44, [this] { setPanel(!panelOpen); });
+    panelBtn = std::make_shared<IconButton>(mat::QueueMusic, 24.0f, 44.0f, [this] { setPanel(!panelOpen); });
     panelBtn->a11y.name = L"Queue and lyrics";
     panelBtn->tooltip = L"Queue and lyrics";
 
-    shuffle = std::make_shared<IconButton>(mat::Shuffle, 24, 44, [] { Ctl().setShuffle(!Ctl().queue.shuffle()); });
+    shuffle =
+        std::make_shared<IconButton>(mat::Shuffle, 24.0f, 44.0f, [] { Ctl().setShuffle(!Ctl().queue.shuffle()); });
     shuffle->a11y.name = L"Shuffle";
     shuffle->tooltip = L"Shuffle";
-    prev = std::make_shared<IconButton>(mat::SkipPrevious, 32, 48, [] { Ctl().prevTrack(); });
+    prev = std::make_shared<IconButton>(mat::SkipPrevious, 32.0f, 48.0f, [] { Ctl().prevTrack(); });
     prev->bumpOnClick();
     prev->a11y.name = L"Previous";
     prev->tooltip = L"Previous";
-    back5 = std::make_shared<IconButton>(mat::SeekBack, 28, 44, [] { Ctl().seekRelative(-5); });
+    back5 = std::make_shared<IconButton>(mat::SeekBack, 28.0f, 44.0f, [] { Ctl().seekRelative(-5); });
     back5->spinOnClick(-1);
     back5->setBadge(L"5");
     back5->a11y.name = L"Back 5 seconds";
     back5->tooltip = L"Back 5 seconds";
     play = std::make_shared<IconButton>(
-        mat::Play, 30, 68,
+        mat::Play, 30.0f, 68.0f,
         [this] {
             Ctl().togglePlay();
             play->setPlaying(Ctl().audio.playing());
@@ -428,24 +430,24 @@ void NowPlayingView::Impl::build() {
     play->enableMorph(false);
     play->a11y.name = L"Play";
     play->tooltip = L"Play / Pause";
-    fwd5 = std::make_shared<IconButton>(mat::SeekForward, 28, 44, [] { Ctl().seekRelative(5); });
+    fwd5 = std::make_shared<IconButton>(mat::SeekForward, 28.0f, 44.0f, [] { Ctl().seekRelative(5); });
     fwd5->spinOnClick(1);
     fwd5->setBadge(L"5");
     fwd5->a11y.name = L"Forward 5 seconds";
     fwd5->tooltip = L"Forward 5 seconds";
-    next = std::make_shared<IconButton>(mat::SkipNext, 32, 48, [] { Ctl().nextTrack(); });
+    next = std::make_shared<IconButton>(mat::SkipNext, 32.0f, 48.0f, [] { Ctl().nextTrack(); });
     next->bumpOnClick();
     next->a11y.name = L"Next";
     next->tooltip = L"Next";
-    repeat = std::make_shared<IconButton>(mat::Repeat, 24, 44, [] { Ctl().cycleRepeat(); });
+    repeat = std::make_shared<IconButton>(mat::Repeat, 24.0f, 44.0f, [] { Ctl().cycleRepeat(); });
     repeat->a11y.name = L"Repeat";
     repeat->tooltip = L"Repeat";
-    addPl = std::make_shared<IconButton>(mat::AddCircle, 28, 44, [this] {
+    addPl = std::make_shared<IconButton>(mat::AddCircle, 28.0f, 44.0f, [this] {
         if (Ctl().hasCur) ShowAddToPlaylistMenu(Ctl().cur.id, addPl->toWindow(Point{0, -4}));
     });
     addPl->a11y.name = L"Add to playlist";
     addPl->tooltip = L"Add to playlist";
-    slowed = std::make_shared<IconButton>(mat::Bedtime, 22, 40, [] {
+    slowed = std::make_shared<IconButton>(mat::Bedtime, 22.0f, 40.0f, [] {
         bool on = std::abs(Ctl().audio.speed() - 0.85f) < 0.01f;
         float v = on ? 1.0f : 0.85f;
         Ctl().audio.setSpeed(v);
@@ -456,12 +458,12 @@ void NowPlayingView::Impl::build() {
     });
     slowed->a11y.name = L"Slowed (0.85x)";
     slowed->tooltip = L"Slowed (0.85x)";
-    heart = std::make_shared<IconButton>(mat::FavoriteBorder, 28, 46, [] {
+    heart = std::make_shared<IconButton>(mat::FavoriteBorder, 28.0f, 46.0f, [] {
         if (Ctl().hasCur) Ctl().toggleFavourite(Ctl().cur.id);
     });
     heart->a11y.name = L"Favourite";
     heart->tooltip = L"Favourite";
-    nightcore = std::make_shared<IconButton>(mat::Bolt, 22, 40, [] {
+    nightcore = std::make_shared<IconButton>(mat::Bolt, 22.0f, 40.0f, [] {
         bool on = std::abs(Ctl().audio.speed() - 1.25f) < 0.01f;
         float v = on ? 1.0f : 1.25f;
         Ctl().audio.setSpeed(v);
@@ -473,7 +475,7 @@ void NowPlayingView::Impl::build() {
     nightcore->a11y.name = L"Nightcore (1.25x)";
     nightcore->tooltip = L"Nightcore (1.25x)";
     mute = std::make_shared<IconButton>(
-        L"\xE767", 20, 40, [] { Ctl().setMuted(!Ctl().muted()); }, false, L"Segoe Fluent Icons");
+        L"\xE767", 20.0f, 40.0f, [] { Ctl().setMuted(!Ctl().muted()); }, false, L"Segoe Fluent Icons");
     mute->a11y.name = L"Mute";
     mute->tooltip = L"Mute";
     seek = std::make_shared<Slider>();
@@ -745,11 +747,11 @@ void NowPlayingView::Impl::sideCover(bool prevSide) {
     auto& c = Ctl();
     const auto& items = c.queue.items();
     int cur = c.queue.current(), n = (int)items.size();
-    int pos = cur + (prevSide ? -1 : 1);
-    if ((pos < 0 || pos >= n) && n > 1 && c.queue.repeat() == vw::RepeatMode::All) pos = prevSide ? n - 1 : 0;
+    int side = cur + (prevSide ? -1 : 1);  // queue index of the neighbouring song
+    if ((side < 0 || side >= n) && n > 1 && c.queue.repeat() == vw::RepeatMode::All) side = prevSide ? n - 1 : 0;
     auto img = prevSide ? prevCover : nextCover;
-    bool ok = cur >= 0 && pos >= 0 && pos < n && pos != cur && c.snap;
-    const vw::Track* t = ok ? c.snap->find(items[(size_t)pos].id) : nullptr;
+    bool ok = cur >= 0 && side >= 0 && side < n && side != cur && c.snap;
+    const vw::Track* t = ok ? c.snap->find(items[(size_t)side].id) : nullptr;
     (prevSide ? hasPrev : hasNext) = t != nullptr;
     img->setBitmap(nullptr);
     img->noArt = false;

@@ -22,7 +22,7 @@ std::string Ago(int64_t t) {
 class FilesPage : public ColumnPage {
 public:
     FilesPage() : ColumnPage(L"Files", L"Play any audio file, even ones that are not in your library", 820) {
-        auto hero = std::make_shared<Panel>(false, Panel::PrimaryFaint, 20);
+        auto hero = std::make_shared<Panel>(false, Panel::PrimaryFaint, 20.0f);
         hero->outline = true;
         hero->padding = Insets(26, 24);
         hero->cross = Align::Center;
@@ -119,7 +119,7 @@ private:
             row->a11y.name = title;
             row->add(t);
             auto rm = std::make_shared<IconButton>(
-                L"\xE711", 12, 36,
+                L"\xE711", 12.0f, 36.0f,
                 [path] {
                     Ctl().user.removeRecent(path);
                     Ctl().notifyUserChanged();

@@ -97,20 +97,26 @@ struct Host {
     virtual void showPopup(std::shared_ptr<Widget> w, Point at, bool modal) = 0;
     virtual void closePopups() = 0;
     virtual void showToast(const std::wstring& text) = 0;
-    virtual void
-    defer(std::function<void()> fn) = 0;         // runs on the next ~30 Hz tick, outside painting and input handling
+    // runs on the next ~30 Hz tick, outside painting and input handling
+    virtual void defer(std::function<void()> fn) = 0;
     virtual Widget* topWidgetAt(Point dip) = 0;  // the widget that receives input at a window point (popups included)
     virtual void applyTheme() = 0;               // the theme settings changed: rebuild the palette and redraw
     virtual HWND hwnd() const = 0;
     virtual void moveFocus(bool back) = 0;  // Tab / Shift+Tab
-    virtual void registerEdit(HWND edit,
-                              class TextInput* t) = 0;  // lets the window route the native edit box's messages
+    // lets the window route the native edit box's messages
+    virtual void registerEdit(HWND edit, class TextInput* t) = 0;
     virtual void unregisterEdit(HWND edit) = 0;
 };
 Host* H();
 void SetHost(Host* h);
 
 // ---- drawing ----
+// One colour stop of a linear gradient: `position` runs from 0 (start) to 1 (end).
+struct GradientStop {
+    float position = 0;
+    Color color;
+};
+
 class Painter {
 public:
     Painter(ID2D1DeviceContext* dc, TextEngine* text) : m_dc(dc), m_text(text) {
@@ -126,7 +132,7 @@ public:
     void fillEllipse(Point centre, float rx, float ry, Color c);
     void drawText(IDWriteTextLayout* l, Point at, Color c);
     // fills r (rounded) with a linear gradient; from / to are fractions of the rectangle (0..1)
-    void gradient(Rect r, float radius, const std::vector<std::pair<float, Color>>& stops, Point from, Point to);
+    void gradient(Rect r, float radius, const std::vector<GradientStop>& stops, Point from, Point to);
     void maskFill(ID2D1Bitmap* mask, Rect dst,
                   Color c);  // fills dst with a colour through a bitmap's alpha (soft glows)
     void bitmap(ID2D1Bitmap* b, Rect dst, float opacity = 1.0f);

@@ -90,7 +90,7 @@ public:
             ShowMenu(items, sb->toWindow(Point{0, sb->bounds().h + 4}));
         };
         m_dirBtn = std::make_shared<IconButton>(
-            L"\xE74A", 16, 40,
+            L"\xE74A", 16.0f, 40.0f,
             [this] {
                 m_asc = !m_asc;
                 recompute();

@@ -52,7 +52,7 @@ void ImageView::paint(Painter& p) {
 
 // ------------------------------------------------------------------------------------------------ CoverCard
 CoverCard::CoverCard(bool circle) {
-    m_img = std::make_shared<ImageView>(14);
+    m_img = std::make_shared<ImageView>(14.0f);
     m_img->circle = circle;
     TextStyle t;
     t.size = 14;
@@ -123,7 +123,7 @@ void CoverCard::setData(const ItemData& d) {
 
 // ------------------------------------------------------------------------------------------------ TrackRow
 TrackRow::TrackRow() {
-    m_img = std::make_shared<ImageView>(8);
+    m_img = std::make_shared<ImageView>(8.0f);
     m_img->placeholder = L"\xE007";
     TextStyle t;
     t.size = 14;

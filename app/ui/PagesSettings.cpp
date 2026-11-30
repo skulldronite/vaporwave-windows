@@ -108,7 +108,7 @@ private:
         auto pick = std::make_shared<Stack>(false);
         pick->cross = Align::Center;
         pick->spacing = 12;
-        m_swatch = std::make_shared<ColorDot>(Color{0.3f, 0.5f, 0.85f, 1}, 40, nullptr);
+        m_swatch = std::make_shared<ColorDot>(Color{0.3f, 0.5f, 0.85f, 1}, 40.0f, nullptr);
         pick->add(m_swatch);
         m_hex = std::make_shared<TextInput>(L"#RRGGBB");
         m_hex->searchIcon = false;
@@ -133,7 +133,7 @@ private:
         presets->flex = 1;
         const uint32_t pre[] = {0xFF71CE, 0x01CDFE, 0x05FFA1, 0xB967FF, 0xFF9F43, 0xFF4D6D, 0xFFE66D, 0x4D7CFF};
         for (uint32_t rgb : pre) {
-            auto d = std::make_shared<ColorDot>(Rgb(rgb), 28, [this, rgb] {
+            auto d = std::make_shared<ColorDot>(Rgb(rgb), 28.0f, [this, rgb] {
                 ToHsv(Rgb(rgb), m_h, m_s, m_v);
                 m_picker->set(m_h, m_s, m_v);
                 applyCustom(true, true);
@@ -282,7 +282,7 @@ private:
         if (m_lastFolders.empty())
             m_folderList->add(DimLabel(L"No folders yet. Add the folder that holds your music.", 14, 400));
         for (const std::string& f : m_lastFolders) {
-            auto row = std::make_shared<Panel>(false, Panel::High, 12);
+            auto row = std::make_shared<Panel>(false, Panel::High, 12.0f);
             row->padding = Insets(14, 4, 6, 4);
             row->cross = Align::Center;
             row->spacing = 12;
@@ -294,7 +294,7 @@ private:
             row->add(l);
             std::string path = f;
             auto rm = std::make_shared<IconButton>(
-                L"\xE711", 12, 34, [path] { Ctl().removeLibraryFolder(path); }, false, L"Segoe Fluent Icons");
+                L"\xE711", 12.0f, 34.0f, [path] { Ctl().removeLibraryFolder(path); }, false, L"Segoe Fluent Icons");
             rm->a11y.name = L"Remove folder " + vw::Widen(f);
             rm->tooltip = L"Remove folder";
             row->add(rm);
@@ -353,7 +353,7 @@ private:
             auto r = std::make_shared<Stack>(false);
             r->cross = Align::Center;
             r->spacing = 18;
-            auto key = std::make_shared<Panel>(false, Panel::High, 8);
+            auto key = std::make_shared<Panel>(false, Panel::High, 8.0f);
             key->padding = Insets(10, 3);
             key->width = 150;
             TextStyle ks;

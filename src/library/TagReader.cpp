@@ -1,6 +1,7 @@
 #include "library/TagReader.h"
 
 #include "library/Genres.h"
+#include "util/File.h"
 #include "util/Text.h"
 
 #include <algorithm>
@@ -19,26 +20,21 @@ namespace {
 // Small helpers
 // ---------------------------------------------------------------------------------------------
 struct FileReader {
-    FILE* f = nullptr;
+    UniqueFile f;
     uint64_t size = 0;
-    explicit FileReader(const fs::path& p) {
-        f = _wfopen(p.c_str(), L"rb");
-        if (f) {
-            _fseeki64(f, 0, SEEK_END);
-            size = (uint64_t)_ftelli64(f);
-            _fseeki64(f, 0, SEEK_SET);
-        }
+    explicit FileReader(const fs::path& p) : f(OpenFile(p, L"rb").file) {
+        if (!f) return;
+        // A file whose length cannot be measured is treated as unreadable (size stays 0, so every read fails).
+        if (_fseeki64(f.get(), 0, SEEK_END) != 0) return;
+        const __int64 end = _ftelli64(f.get());
+        if (end < 0 || _fseeki64(f.get(), 0, SEEK_SET) != 0) return;
+        size = static_cast<uint64_t>(end);
     }
-    ~FileReader() {
-        if (f) fclose(f);
-    }
-    FileReader(const FileReader&) = delete;
-    FileReader& operator=(const FileReader&) = delete;
     bool ok() const { return f != nullptr; }
     bool read(uint64_t off, void* buf, size_t n) {
         if (!f || off > size || n > size - off) return false;
-        if (_fseeki64(f, (__int64)off, SEEK_SET) != 0) return false;
-        return n == 0 || fread(buf, 1, n, f) == n;
+        if (_fseeki64(f.get(), static_cast<__int64>(off), SEEK_SET) != 0) return false;
+        return n == 0 || fread(buf, 1, n, f.get()) == n;
     }
     std::vector<uint8_t> bytes(uint64_t off, size_t n) {
         if (off >= size) return {};

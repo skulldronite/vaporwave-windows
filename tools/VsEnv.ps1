@@ -1,11 +1,12 @@
 # Loads the 64-bit MSVC build environment (the same variables vcvars64.bat sets) into the current PowerShell session.
 # Dot-source it:   . "$PSScriptRoot\tools\VsEnv.ps1"
 # It finds Visual Studio (or its Build Tools) with vswhere, so no install path is hard-coded.
-
-Set-StrictMode -Version Latest
-$ErrorActionPreference = 'Stop'
+# Only environment variables are changed; the caller's preference variables and strict mode are left alone.
 
 function Import-VsDevEnvironment {
+    Set-StrictMode -Version Latest
+    $ErrorActionPreference = 'Stop'
+
     if ($env:VSCMD_ARG_TGT_ARCH -eq 'x64' -and (Get-Command cl.exe -ErrorAction SilentlyContinue)) {
         return   # already inside an x64 developer environment
     }

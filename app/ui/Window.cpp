@@ -6,7 +6,9 @@
 #include "ui/Controls.h"
 #include "ui/Scroll.h"
 #include "ui/TextInput.h"
+#include "util/File.h"
 #include "util/Log.h"
+#include "util/Text.h"
 
 #include <dwmapi.h>
 #include <shellapi.h>
@@ -431,12 +433,12 @@ void Window::buildUi() {
         btns->add(bToast);
         col->add(btns);
 
-        TextStyle hint;
-        hint.size = 12.5f;
-        hint.trim = false;
+        TextStyle controlsHint;
+        controlsHint.size = 12.5f;
+        controlsHint.trim = false;
         col->add(std::make_shared<Label>(
             L"Hover a button for its tooltip. Menus and dialogs close with Esc or a click outside (dialogs: a button).",
-            hint, true));
+            controlsHint, true));
         host->add(col);
         m_pages.push_back(col);
     }
@@ -527,9 +529,11 @@ void Window::render() {
             float a = pp->appear.value();
             if (pp->modal) p.fillRect(Rect{0, 0, winW, winH}, WithAlpha(Pal().scrim, Pal().scrim.a * a));
             Rect b = pp->w->bounds();
-            for (int k = 3; k >= 1; --k)  // soft shadow
+            for (int layer = 3; layer >= 1; --layer) {  // soft shadow: three widening translucent rounded rectangles
+                const auto k = static_cast<float>(layer);
                 p.fillRound(Rect{b.x - k * 3, b.y - k * 2 + 4, b.w + k * 6, b.h + k * 6}, 22 + k * 3,
                             Color{0, 0, 0, 0.05f * a});
+            }
             p.save();
             p.translate(b.x, b.y + (1 - a) * 8);
             p.pushOpacity(a);
@@ -1096,18 +1100,22 @@ void Window::showTip() {
 }
 
 void Window::finishAutotest() {
-    FILE* f = nullptr;
-    _wfopen_s(&f, m_opt.out.c_str(), L"a");
-    if (f) {
+    const vw::OpenedFile out = vw::OpenFile(m_opt.out, L"a");
+    if (out.file) {
+        const char* renderer = m_gfx.software() ? "software" : "gpu";
         if (m_opt.idletest) {
-            double cpuMs = ProcCpuMs() - m_cpu0Ms, wallMs = NowMs() - m_wallStart;
-            fprintf(f, "CR idle | idle cpu %.2f %% of one core over %.1f s | %s\n", 100.0 * cpuMs / wallMs,
-                    wallMs / 1000, m_gfx.software() ? "software" : "gpu");
+            const double cpuMs = ProcCpuMs() - m_cpu0Ms;
+            const double wallMs = NowMs() - m_wallStart;
+            const double cpuPercent = wallMs > 0 ? 100.0 * cpuMs / wallMs : 0.0;
+            static_cast<void>(std::fprintf(out.file.get(), "CR idle | idle cpu %.2f %% of one core over %.1f s | %s\n",
+                                           cpuPercent, wallMs / 1000, renderer));
         } else {
-            fprintf(f, "CR autotest | %.3f | %.3f | %s\n", m_autotestT0, NowMs(),
-                    m_gfx.software() ? "software" : "gpu");
+            static_cast<void>(
+                std::fprintf(out.file.get(), "CR autotest | %.3f | %.3f | %s\n", m_autotestT0, NowMs(), renderer));
         }
-        fclose(f);
+    } else {
+        vw::Log("autotest: cannot write '%s': %s", vw::PathToUtf8(m_opt.out).c_str(),
+                vw::ErrnoMessage(out.error).c_str());
     }
     DestroyWindow(m_hwnd);
 }

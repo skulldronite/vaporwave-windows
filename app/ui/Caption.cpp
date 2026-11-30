@@ -41,7 +41,7 @@ void CaptionButton::paint(Painter& p) {
 }
 
 void CaptionButton::hover(bool on) {
-    m_hover.animateTo(on ? 1.0f : 0.0f, on ? 90 : 140);
+    m_hover.animateTo(on ? 1.0f : 0.0f, on ? 90.0f : 140.0f);
     if (!on) m_pressed = false;
     invalidate();
 }

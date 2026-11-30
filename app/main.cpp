@@ -5,6 +5,7 @@
 #include "platform/TaskbarButtons.h"
 #include "ui/Shell.h"
 #include "ui/Window.h"
+#include "util/Env.h"
 #include "util/Log.h"
 #include "util/Text.h"
 
@@ -151,7 +152,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
         if (!testRun) {
             // "Open with" / Default apps entries point at this exe. Tests set VW_NOREG so they never touch the
             // user's registry.
-            if (!_wgetenv(L"VW_NOREG")) RegisterFileAssociations();
+            if (!vw::HasEnvVar(L"VW_NOREG")) RegisterFileAssociations();
             std::vector<std::string> files;
             for (const std::wstring& f : CommandLineFiles())
                 files.push_back(vw::Narrow(f));

@@ -148,7 +148,7 @@ SliderRow::SliderRow(const wchar_t* glyph, const std::wstring& label, double lo,
     l->flex = 1;
     head->add(l);
     m_reset = std::make_shared<IconButton>(
-        L"\xE72C", 12, 30,
+        L"\xE72C", 12.0f, 30.0f,
         [this] {
             set(m_def);
             if (m_onChange) m_onChange(m_def);
@@ -204,16 +204,19 @@ void ColorPicker::paint(Painter& p) {
     Rect sq{0, 0, w, kSquare};
     Color hc = FromHsv(hue, 1, 1);
     p.fillRound(sq, 12, hc);
-    p.gradient(sq, 12, {{0, Color{1, 1, 1, 1}}, {1, Color{1, 1, 1, 0}}}, Point{0, 0}, Point{1, 0});
-    p.gradient(sq, 12, {{0, Color{0, 0, 0, 0}}, {1, Color{0, 0, 0, 1}}}, Point{0, 0}, Point{0, 1});
+    p.gradient(sq, 12, {{0.0f, Color{1, 1, 1, 1}}, {1.0f, Color{1, 1, 1, 0}}}, Point{0, 0}, Point{1, 0});
+    p.gradient(sq, 12, {{0.0f, Color{0, 0, 0, 0}}, {1.0f, Color{0, 0, 0, 1}}}, Point{0, 0}, Point{0, 1});
     Point tp{std::clamp(sat * w, 11.0f, w - 11), std::clamp((1 - val) * kSquare, 11.0f, kSquare - 11)};
     p.fillEllipse(tp, 11, 11, Color{1, 1, 1, 1});
     p.fillEllipse(tp, 8, 8, FromHsv(hue, sat, val));
     float sy = kSquare + 12;
     Rect strip{0, sy + (kStrip - 14) / 2, w, 14};
-    std::vector<std::pair<float, Color>> stops;
-    for (int i = 0; i <= 6; ++i)
-        stops.push_back({i / 6.0f, FromHsv(i * 60.0f, 0.65f, 0.95f)});
+    std::vector<GradientStop> stops;
+    stops.reserve(7);
+    for (int i = 0; i <= 6; ++i) {
+        const auto step = static_cast<float>(i);
+        stops.push_back(GradientStop{step / 6.0f, FromHsv(step * 60.0f, 0.65f, 0.95f)});
+    }
     p.gradient(strip, 7, stops, Point{0, 0}, Point{1, 0});
     float x = 13 + (w - 26) * (hue / 359.0f);
     p.fillEllipse(Point{x, sy + kStrip / 2}, 13, 13, Color{1, 1, 1, 1});

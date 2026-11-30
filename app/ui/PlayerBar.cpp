@@ -13,7 +13,7 @@ namespace cr {
 PlayerBar::PlayerBar() {
     a11y.role = Role::Pane;
     a11y.name = L"Player";
-    m_cover = std::make_shared<ImageView>(12);
+    m_cover = std::make_shared<ImageView>(12.0f);
     m_cover->placeholder = mat::MusicNote;
     TextStyle t;
     t.size = 14.5f;
@@ -31,7 +31,7 @@ PlayerBar::PlayerBar() {
     right.align = DWRITE_TEXT_ALIGNMENT_TRAILING;
     m_pos->style = right;
 
-    m_expand = std::make_shared<IconButton>(mat::OpenInFull, 13, 26, [this] {
+    m_expand = std::make_shared<IconButton>(mat::OpenInFull, 13.0f, 26.0f, [this] {
         if (onExpand) onExpand();
     });
     m_expand->a11y.name = L"Open the full-screen player";
@@ -45,21 +45,22 @@ PlayerBar::PlayerBar() {
         Ctl().user.settings.pitch = to;
         Ctl().user.markDirty();
     };
-    m_slow = std::make_shared<IconButton>(mat::Bedtime, 20, 36, [speedToggle] { speedToggle(0.85f); });
+    m_slow = std::make_shared<IconButton>(mat::Bedtime, 20.0f, 36.0f, [speedToggle] { speedToggle(0.85f); });
     m_slow->a11y.name = L"Slowed (0.85x)";
     m_slow->tooltip = L"Slowed (0.85x)";
-    m_fast = std::make_shared<IconButton>(mat::Bolt, 20, 36, [speedToggle] { speedToggle(1.25f); });
+    m_fast = std::make_shared<IconButton>(mat::Bolt, 20.0f, 36.0f, [speedToggle] { speedToggle(1.25f); });
     m_fast->a11y.name = L"Nightcore (1.25x)";
     m_fast->tooltip = L"Nightcore (1.25x)";
-    m_shuffle = std::make_shared<IconButton>(mat::Shuffle, 22, 40, [] { Ctl().setShuffle(!Ctl().queue.shuffle()); });
+    m_shuffle =
+        std::make_shared<IconButton>(mat::Shuffle, 22.0f, 40.0f, [] { Ctl().setShuffle(!Ctl().queue.shuffle()); });
     m_shuffle->a11y.name = L"Shuffle";
     m_shuffle->tooltip = L"Shuffle";
-    m_prev = std::make_shared<IconButton>(mat::SkipPrevious, 28, 44, [] { Ctl().prevTrack(); });
+    m_prev = std::make_shared<IconButton>(mat::SkipPrevious, 28.0f, 44.0f, [] { Ctl().prevTrack(); });
     m_prev->bumpOnClick();
     m_prev->a11y.name = L"Previous";
     m_prev->tooltip = L"Previous";
     m_play = std::make_shared<IconButton>(
-        mat::Play, 22, 50,
+        mat::Play, 22.0f, 50.0f,
         [this] {
             Ctl().togglePlay();
             m_play->setPlaying(Ctl().audio.playing());
@@ -68,30 +69,30 @@ PlayerBar::PlayerBar() {
     m_play->enableMorph(false);
     m_play->a11y.name = L"Play";
     m_play->tooltip = L"Play / Pause";
-    m_next = std::make_shared<IconButton>(mat::SkipNext, 28, 44, [] { Ctl().nextTrack(); });
+    m_next = std::make_shared<IconButton>(mat::SkipNext, 28.0f, 44.0f, [] { Ctl().nextTrack(); });
     m_next->bumpOnClick();
     m_next->a11y.name = L"Next";
     m_next->tooltip = L"Next";
-    m_repeat = std::make_shared<IconButton>(mat::Repeat, 22, 40, [] { Ctl().cycleRepeat(); });
+    m_repeat = std::make_shared<IconButton>(mat::Repeat, 22.0f, 40.0f, [] { Ctl().cycleRepeat(); });
     m_repeat->a11y.name = L"Repeat";
     m_repeat->tooltip = L"Repeat";
-    m_heart = std::make_shared<IconButton>(mat::FavoriteBorder, 22, 40, [] {
+    m_heart = std::make_shared<IconButton>(mat::FavoriteBorder, 22.0f, 40.0f, [] {
         if (Ctl().hasCur) Ctl().toggleFavourite(Ctl().cur.id);
     });
     m_heart->a11y.name = L"Favourite";
     m_heart->tooltip = L"Favourite";
-    m_lyrics = std::make_shared<IconButton>(mat::Lyrics, 22, 40, [this] {
+    m_lyrics = std::make_shared<IconButton>(mat::Lyrics, 22.0f, 40.0f, [this] {
         if (onOpenPanel) onOpenPanel(1);
     });
     m_lyrics->a11y.name = L"Lyrics";
     m_lyrics->tooltip = L"Lyrics";
-    m_queue = std::make_shared<IconButton>(mat::QueueMusic, 22, 40, [this] {
+    m_queue = std::make_shared<IconButton>(mat::QueueMusic, 22.0f, 40.0f, [this] {
         if (onOpenPanel) onOpenPanel(Ctl().lyrics.has ? 1 : 0);
     });
     m_queue->a11y.name = L"Queue";
     m_queue->tooltip = L"Queue";
     m_mute = std::make_shared<IconButton>(
-        L"\xE767", 20, 40, [] { Ctl().setMuted(!Ctl().muted()); }, false, L"Segoe Fluent Icons");
+        L"\xE767", 20.0f, 40.0f, [] { Ctl().setMuted(!Ctl().muted()); }, false, L"Segoe Fluent Icons");
     m_mute->a11y.name = L"Mute";
     m_mute->tooltip = L"Mute";
 

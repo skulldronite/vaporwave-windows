@@ -442,7 +442,7 @@ private:
     int indexAt(float y) const {
         float yy = 4;
         for (size_t i = 0; i < m_items.size(); ++i) {
-            float h = m_items[i].separator ? 9 : 36;
+            const float h = m_items[i].separator ? 9.0f : 36.0f;
             if (y >= yy && y < yy + h) return m_items[i].separator ? -1 : (int)i;
             yy += h;
         }

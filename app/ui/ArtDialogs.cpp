@@ -56,7 +56,7 @@ std::shared_ptr<Stack> ButtonRow(std::vector<std::shared_ptr<Button>> buttons) {
     auto row = std::make_shared<Stack>(false);
     row->spacing = 8;
     row->centerMain = false;
-    auto sp = std::make_shared<Spacer>(0, 0, 1);
+    auto sp = std::make_shared<Spacer>(0.0f, 0.0f, 1.0f);
     row->add(sp);
     for (auto& b : buttons)
         row->add(b);
@@ -71,7 +71,7 @@ public:
         cross = Align::Center;
         spacing = 12;
         height = 56;
-        m_img = std::make_shared<ImageView>(8);
+        m_img = std::make_shared<ImageView>(8.0f);
         m_img->width = 44;
         m_img->height = 44;
         m_img->placeholder = L"\xE00F";
@@ -122,7 +122,7 @@ void ShowSongPicker(uint64_t pid) {
         int i = Ctl().snap->indexOf(id);
         if (i >= 0) songs->push_back(i);
     }
-    auto card = std::make_shared<ModalCard>(L"Pick a song's cover", 480);
+    auto card = std::make_shared<ModalCard>(L"Pick a song's cover", 480.0f);
     auto items = std::make_shared<VirtualItems>();
     items->itemHeight = 56;
     items->gapY = 2;
@@ -295,7 +295,7 @@ void ShowCropper(uint64_t pid, const std::wstring& file) {
         H()->showToast(L"That picture could not be opened");
         return;
     }
-    auto card = std::make_shared<ModalCard>(L"Crop the picture", 400);
+    auto card = std::make_shared<ModalCard>(L"Crop the picture", 400.0f);
     auto view = std::make_shared<CropView>(std::move(img));
     if (!view->ok()) {
         H()->showToast(L"That picture could not be shown");

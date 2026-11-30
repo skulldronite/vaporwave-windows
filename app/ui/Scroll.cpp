@@ -179,8 +179,8 @@ void VirtualItems::setCount(int n) {
     invalidateLayout();
 }
 
-void VirtualItems::computeLayout(float width) {
-    float w = std::max(1.0f, width - padding.l - padding.r);
+void VirtualItems::computeLayout(float availableWidth) {
+    float w = std::max(1.0f, availableWidth - padding.l - padding.r);
     if (grid) {
         m_cols = std::max(1, (int)std::floor((w + gapX) / (cellWidth + gapX)));
         m_cellW = (w - gapX * (m_cols - 1)) / m_cols;
@@ -218,10 +218,10 @@ void VirtualItems::arrange(Rect r) {
     realize();
 }
 
-void VirtualItems::setViewport(float top, float height) {
-    if (top == m_vTop && height == m_vH) return;
+void VirtualItems::setViewport(float top, float viewHeight) {
+    if (top == m_vTop && viewHeight == m_vH) return;
     m_vTop = top;
-    m_vH = height;
+    m_vH = viewHeight;
     realize();
 }
 

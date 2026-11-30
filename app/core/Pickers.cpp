@@ -1,18 +1,22 @@
 #include "core/Pickers.h"
 
+#include "util/Env.h"
+
 #include <shobjidl.h>
 
-#include <cstdlib>
+#include <utility>
 
 namespace cr {
 
 std::vector<std::wstring> PickPaths(HWND owner, bool folder, bool multi, bool images) {
     std::vector<std::wstring> out;
-    if (images && !folder)
-        if (const wchar_t* t = _wgetenv(L"VW_TESTIMG")) {
-            out.push_back(t);
+    // Tests set VW_TESTIMG to a picture's path, which is returned instead of showing the dialog.
+    if (images && !folder) {
+        if (auto testImage = vw::GetEnvVar(L"VW_TESTIMG"); testImage && !testImage->empty()) {
+            out.push_back(std::move(*testImage));
             return out;
-        }  // tests: no dialog
+        }
+    }
     IFileOpenDialog* dlg = nullptr;
     if (FAILED(CoCreateInstance(CLSID_FileOpenDialog, nullptr, CLSCTX_ALL, IID_PPV_ARGS(&dlg)))) return out;
     DWORD opts = 0;

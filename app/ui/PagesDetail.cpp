@@ -16,7 +16,8 @@ public:
         head->padding = Insets(16, 16, 24, 8);
         head->cross = Align::Center;
         head->spacing = 8;
-        auto backBtn = std::make_shared<IconButton>(L"\xE72B", 18, 40, std::move(back), false, L"Segoe Fluent Icons");
+        auto backBtn =
+            std::make_shared<IconButton>(L"\xE72B", 18.0f, 40.0f, std::move(back), false, L"Segoe Fluent Icons");
         backBtn->a11y.name = L"Back";
         backBtn->tooltip = L"Back";
         head->add(backBtn);

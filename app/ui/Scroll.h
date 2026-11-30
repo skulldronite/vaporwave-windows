@@ -14,7 +14,7 @@ namespace cr {
 class ViewportAware {
 public:
     virtual ~ViewportAware() = default;
-    virtual void setViewport(float top, float height) = 0;
+    virtual void setViewport(float top, float viewHeight) = 0;
 };
 
 class ScrollView : public Widget {
@@ -65,13 +65,13 @@ public:
 
     Size measure(Size avail) override;
     void arrange(Rect r) override;
-    void setViewport(float top, float height) override;
+    void setViewport(float top, float viewHeight) override;
     Widget* realized(int index);
     Widget*
     hitTest(Point local) override;  // the gaps between items belong to the nearest item (no dead strips for hover)
 
 private:
-    void computeLayout(float width);
+    void computeLayout(float availableWidth);
     Rect cellRect(int index) const;
     void realize();
 
