@@ -1,16 +1,19 @@
 # Frame-rate regression run. Opens the real app on a scratch copy of a library, scrolls the Tracks page, opens and
 # closes Now Playing and its queue panel, and records every frame Windows composes for the primary monitor
 # (framerec.exe, Windows.Graphics.Capture). Fails when a scenario drops under its limits.
-#   powershell -ExecutionPolicy Bypass -File tools\perf\perf.ps1 [-DataDir <folder>] [-MinFps 100] [-MaxGapMs 40]
-# -DataDir holds library_cache.json and state.json; they are copied, never changed (default: the user's own data).
+#   powershell -ExecutionPolicy Bypass -File tools\perf\perf.ps1 [-DataDir <folder>] [-MinFps <n>] [-MaxGapMs 40]
+# -DataDir holds library_cache.json (with songs in it) and state.json; they are copied, never changed. The default is
+# the app's own data folder, %APPDATA%\Vaporwave. tools\perf\make_test_library.py makes one for machines without music.
+# -MinFps defaults to 70 % of the primary monitor's refresh rate (100 at 144 Hz, 42 at 60 Hz): the app draws one frame
+# per refresh, so the screen can never change faster than that.
 # The app is kept on top so the changes recorded are its own. Only "changed / not changed" is kept, no pictures.
 # Build first (powershell -ExecutionPolicy Bypass -File build.ps1): this uses build\release\Vaporwave.exe and
 # build\release\tools\framerec.exe.
 [CmdletBinding()]
 param(
-    [string]$DataDir = (Join-Path $env:LOCALAPPDATA 'Vaporwave'),
-    # screen changes per second while an animation or scroll runs (display at 144 Hz)
-    [double]$MinFps = 100,
+    [string]$DataDir = (Join-Path $env:APPDATA 'Vaporwave'),
+    # screen changes per second while an animation or scroll runs; 0 means 70 % of the monitor's refresh rate
+    [double]$MinFps = 0,
     # longest gap between two changes inside a scenario
     [double]$MaxGapMs = 40
 )
@@ -24,6 +27,20 @@ $exe = Join-Path $release 'Vaporwave.exe'
 $recorderExe = Join-Path $release 'tools\framerec.exe'
 foreach ($tool in $exe, $recorderExe) {
     if (-not (Test-Path -LiteralPath $tool -PathType Leaf)) { throw "$tool is missing. Run build.ps1 first." }
+}
+
+# The scenarios scroll the song list and play a song, so a small library would measure nothing. The scroll sends
+# about 100 wheel notches of 96 px over 56 px rows (app/ui/Scroll.cpp, TrackList.cpp): about 170 rows plus a screen,
+# so a list shorter than about 250 songs reaches its end before the scenario does.
+$minSongs = 250
+$libraryFile = Join-Path $DataDir 'library_cache.json'
+if (-not (Test-Path -LiteralPath $libraryFile -PathType Leaf)) {
+    throw "There is no library at $libraryFile. Pass -DataDir with a folder that has one."
+}
+$library = Get-Content -LiteralPath $libraryFile -Raw -Encoding UTF8 | ConvertFrom-Json
+$songCount = if ($library.PSObject.Properties.Name -contains 'tracks') { @($library.tracks).Count } else { 0 }
+if ($songCount -lt $minSongs) {
+    throw "The library at $libraryFile has $songCount songs; the run needs at least $minSongs to scroll."
 }
 
 # A fresh scratch copy of the data, so the run never changes the user's library or settings and nothing is left
@@ -54,7 +71,30 @@ public static class VwPerfInput {
     // wParam of WM_MOUSEWHEEL: the signed wheel delta in the high word
     public static IntPtr WheelDelta(int delta) { return (IntPtr)((long)(ushort)(short)delta << 16); }
 }
+public static class VwPerfDisplay {
+    const int VREFRESH = 116;
+    [DllImport("user32.dll")] static extern IntPtr GetDC(IntPtr window);
+    [DllImport("user32.dll")] static extern int ReleaseDC(IntPtr window, IntPtr dc);
+    [DllImport("gdi32.dll")] static extern int GetDeviceCaps(IntPtr dc, int index);
+    // Refresh rate of the primary monitor in Hz; 0 or 1 when the driver reports only its hardware default.
+    public static int PrimaryRefreshHz() {
+        IntPtr dc = GetDC(IntPtr.Zero);
+        if (dc == IntPtr.Zero) return 0;
+        try { return GetDeviceCaps(dc, VREFRESH); } finally { ReleaseDC(IntPtr.Zero, dc); }
+    }
+}
 '@
+
+if ($MinFps -le 0) {
+    $refreshHz = [VwPerfDisplay]::PrimaryRefreshHz()
+    if ($refreshHz -le 1) { throw 'The primary monitor does not report its refresh rate; pass -MinFps.' }
+    $MinFps = [Math]::Floor($refreshHz * 0.7)
+    Write-Host ("limits: {0} changes/s (70 % of the primary monitor's {1} Hz), gaps up to {2} ms" -f
+        $MinFps, $refreshHz, $MaxGapMs)
+}
+else {
+    Write-Host ('limits: {0} changes/s, gaps up to {1} ms' -f $MinFps, $MaxGapMs)
+}
 
 # Milliseconds on the performance counter: the same clock framerec writes into the CSV.
 function Get-NowMs { [Diagnostics.Stopwatch]::GetTimestamp() * 1000.0 / [Diagnostics.Stopwatch]::Frequency }
