@@ -1,6 +1,9 @@
 #include "platform/TaskbarButtons.h"
+
 #include "util/Log.h"
+
 #include <shobjidl.h>
+
 #include <algorithm>
 #include <cmath>
 #include <functional>
@@ -19,7 +22,10 @@ static HICON MakeGlyphIcon(int size, const std::function<bool(float, float)>& in
     bi.bV5Planes = 1;
     bi.bV5BitCount = 32;
     bi.bV5Compression = BI_BITFIELDS;
-    bi.bV5RedMask = 0x00FF0000; bi.bV5GreenMask = 0x0000FF00; bi.bV5BlueMask = 0x000000FF; bi.bV5AlphaMask = 0xFF000000;
+    bi.bV5RedMask = 0x00FF0000;
+    bi.bV5GreenMask = 0x0000FF00;
+    bi.bV5BlueMask = 0x000000FF;
+    bi.bV5AlphaMask = 0xFF000000;
     void* bits = nullptr;
     HDC dc = GetDC(nullptr);
     HBITMAP color = CreateDIBSection(dc, reinterpret_cast<BITMAPINFO*>(&bi), DIB_RGB_COLORS, &bits, nullptr, 0);
@@ -33,7 +39,7 @@ static HICON MakeGlyphIcon(int size, const std::function<bool(float, float)>& in
                 for (int sx = 0; sx < 4; ++sx)
                     if (inside((x + (sx + 0.5f) / 4.0f) / size, (y + (sy + 0.5f) / 4.0f) / size)) ++hit;
             uint32_t a = (uint32_t)(hit * 255 / 16);
-            px[y * size + x] = (a << 24) | (a << 16) | (a << 8) | a;   // premultiplied white
+            px[y * size + x] = (a << 24) | (a << 16) | (a << 8) | a;  // premultiplied white
         }
     HBITMAP mask = CreateBitmap(size, size, 1, 1, nullptr);
     ICONINFO ii = {};
@@ -47,7 +53,9 @@ static HICON MakeGlyphIcon(int size, const std::function<bool(float, float)>& in
 }
 
 static bool InTriangle(float x, float y, float ax, float ay, float bx, float by, float cx, float cy) {
-    auto s = [](float px, float py, float x1, float y1, float x2, float y2) { return (px - x2) * (y1 - y2) - (x1 - x2) * (py - y2); };
+    auto s = [](float px, float py, float x1, float y1, float x2, float y2) {
+        return (px - x2) * (y1 - y2) - (x1 - x2) * (py - y2);
+    };
     float d1 = s(x, y, ax, ay, bx, by), d2 = s(x, y, bx, by, cx, cy), d3 = s(x, y, cx, cy, ax, ay);
     bool neg = d1 < 0 || d2 < 0 || d3 < 0, pos = d1 > 0 || d2 > 0 || d3 > 0;
     return !(neg && pos);
@@ -55,28 +63,50 @@ static bool InTriangle(float x, float y, float ax, float ay, float bx, float by,
 
 void TaskbarButtons::makeIcons() {
     int size = std::max(16, GetSystemMetrics(SM_CXSMICON));
-    m_play = MakeGlyphIcon(size, [](float x, float y) { return InTriangle(x, y, 0.28f, 0.16f, 0.28f, 0.84f, 0.84f, 0.5f); });
-    m_pause = MakeGlyphIcon(size, [](float x, float y) { return y > 0.18f && y < 0.82f && ((x > 0.22f && x < 0.42f) || (x > 0.58f && x < 0.78f)); });
+    m_play =
+        MakeGlyphIcon(size, [](float x, float y) { return InTriangle(x, y, 0.28f, 0.16f, 0.28f, 0.84f, 0.84f, 0.5f); });
+    m_pause = MakeGlyphIcon(size, [](float x, float y) {
+        return y > 0.18f && y < 0.82f && ((x > 0.22f && x < 0.42f) || (x > 0.58f && x < 0.78f));
+    });
     m_prev = MakeGlyphIcon(size, [](float x, float y) {
-        return (x > 0.18f && x < 0.28f && y > 0.2f && y < 0.8f) || InTriangle(x, y, 0.82f, 0.2f, 0.82f, 0.8f, 0.30f, 0.5f);
+        return (x > 0.18f && x < 0.28f && y > 0.2f && y < 0.8f) ||
+               InTriangle(x, y, 0.82f, 0.2f, 0.82f, 0.8f, 0.30f, 0.5f);
     });
     m_next = MakeGlyphIcon(size, [](float x, float y) {
-        return (x > 0.72f && x < 0.82f && y > 0.2f && y < 0.8f) || InTriangle(x, y, 0.18f, 0.2f, 0.18f, 0.8f, 0.70f, 0.5f);
+        return (x > 0.72f && x < 0.82f && y > 0.2f && y < 0.8f) ||
+               InTriangle(x, y, 0.18f, 0.2f, 0.18f, 0.8f, 0.70f, 0.5f);
     });
 }
 
 void TaskbarButtons::init(HWND hwnd) {
     m_hwnd = hwnd;
     if (m_added) return;
-    if (FAILED(CoCreateInstance(CLSID_TaskbarList, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&m_list))) || !m_list) return;
-    if (FAILED(m_list->HrInit())) { m_list->Release(); m_list = nullptr; return; }
+    if (FAILED(CoCreateInstance(CLSID_TaskbarList, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&m_list))) || !m_list)
+        return;
+    if (FAILED(m_list->HrInit())) {
+        m_list->Release();
+        m_list = nullptr;
+        return;
+    }
     makeIcons();
     THUMBBUTTON b[3] = {};
     b[0].dwMask = b[1].dwMask = b[2].dwMask = THB_ICON | THB_TOOLTIP | THB_FLAGS;
-    b[0].iId = kIdPrev; b[0].hIcon = m_prev; wcscpy_s(b[0].szTip, L"Previous"); b[0].dwFlags = THBF_ENABLED;
-    b[1].iId = kIdPlay; b[1].hIcon = m_playing ? m_pause : m_play; wcscpy_s(b[1].szTip, L"Play / Pause"); b[1].dwFlags = THBF_ENABLED;
-    b[2].iId = kIdNext; b[2].hIcon = m_next; wcscpy_s(b[2].szTip, L"Next"); b[2].dwFlags = THBF_ENABLED;
-    if (SUCCEEDED(m_list->ThumbBarAddButtons(hwnd, 3, b))) { m_added = true; Log("taskbar thumbnail buttons added"); }
+    b[0].iId = kIdPrev;
+    b[0].hIcon = m_prev;
+    wcscpy_s(b[0].szTip, L"Previous");
+    b[0].dwFlags = THBF_ENABLED;
+    b[1].iId = kIdPlay;
+    b[1].hIcon = m_playing ? m_pause : m_play;
+    wcscpy_s(b[1].szTip, L"Play / Pause");
+    b[1].dwFlags = THBF_ENABLED;
+    b[2].iId = kIdNext;
+    b[2].hIcon = m_next;
+    wcscpy_s(b[2].szTip, L"Next");
+    b[2].dwFlags = THBF_ENABLED;
+    if (SUCCEEDED(m_list->ThumbBarAddButtons(hwnd, 3, b))) {
+        m_added = true;
+        Log("taskbar thumbnail buttons added");
+    }
 }
 
 void TaskbarButtons::setPlaying(bool playing) {
@@ -94,16 +124,21 @@ void TaskbarButtons::setPlaying(bool playing) {
 MediaCommand TaskbarButtons::fromCommand(WPARAM wParam) {
     if (HIWORD(wParam) != THBN_CLICKED) return MediaCommand::None;
     switch (LOWORD(wParam)) {
-    case kIdPrev: return MediaCommand::Prev;
-    case kIdPlay: return MediaCommand::Toggle;
-    case kIdNext: return MediaCommand::Next;
-    default: return MediaCommand::None;
+    case kIdPrev:
+        return MediaCommand::Prev;
+    case kIdPlay:
+        return MediaCommand::Toggle;
+    case kIdNext:
+        return MediaCommand::Next;
+    default:
+        return MediaCommand::None;
     }
 }
 
 TaskbarButtons::~TaskbarButtons() {
     if (m_list) m_list->Release();
-    for (HICON i : {m_prev, m_next, m_play, m_pause}) if (i) DestroyIcon(i);
+    for (HICON i : {m_prev, m_next, m_play, m_pause})
+        if (i) DestroyIcon(i);
 }
 
-} // namespace vw
+}  // namespace vw

@@ -22,16 +22,24 @@ public:
         head->add(backBtn);
         m_cover = std::make_shared<ImageView>(d.kind == Detail::Artist ? 74.0f : 16.0f);
         m_cover->circle = d.kind == Detail::Artist;
-        m_cover->width = 148; m_cover->height = 148;
+        m_cover->width = 148;
+        m_cover->height = 148;
         m_cover->margin = Insets(8, 0, 12, 0);
         head->add(m_cover);
         auto col = std::make_shared<Stack>(true);
         col->flex = 1;
         col->spacing = 4;
         col->centerMain = true;
-        TextStyle k; k.size = 11.5f; k.weight = 700; k.trim = false;
-        TextStyle t; t.size = 32; t.weight = 700;
-        TextStyle s; s.size = 14; s.trim = false;
+        TextStyle k;
+        k.size = 11.5f;
+        k.weight = 700;
+        k.trim = false;
+        TextStyle t;
+        t.size = 32;
+        t.weight = 700;
+        TextStyle s;
+        s.size = 14;
+        s.trim = false;
         static const wchar_t* kinds[] = {L"ALBUM", L"ARTIST", L"GENRE", L"PLAYLIST"};
         col->add(std::make_shared<Label>(kinds[d.kind], k, true));
         m_title = std::make_shared<Label>(L"", t);
@@ -41,9 +49,19 @@ public:
         head->add(col);
         auto buttons = std::make_shared<Stack>(false);
         buttons->spacing = 8;
-        auto play = std::make_shared<Button>(L"Play", [this] { if (!m_list->indices().empty()) Ctl().playIndices(m_list->indices(), 0); }, true);
+        auto play = std::make_shared<Button>(
+            L"Play",
+            [this] {
+                if (!m_list->indices().empty()) Ctl().playIndices(m_list->indices(), 0);
+            },
+            true);
         play->a11y.name = L"Play all";
-        auto shuffle = std::make_shared<Button>(L"Shuffle", [this] { if (!m_list->indices().empty()) Ctl().shuffleIndices(m_list->indices()); }, false);
+        auto shuffle = std::make_shared<Button>(
+            L"Shuffle",
+            [this] {
+                if (!m_list->indices().empty()) Ctl().shuffleIndices(m_list->indices());
+            },
+            false);
         buttons->add(play);
         buttons->add(shuffle);
         if (d.kind == Detail::Playlist) {
@@ -59,13 +77,24 @@ public:
         if (d.kind == Detail::Playlist) m_list->playlistId = d.id;
         add(m_list);
         build();
-        m_seenLib = Ctl().libSerial; m_seenUser = Ctl().userSerial; m_seenTrack = Ctl().trackSerial;
+        m_seenLib = Ctl().libSerial;
+        m_seenUser = Ctl().userSerial;
+        m_seenTrack = Ctl().trackSerial;
     }
 
     void tick() override {
         auto& c = Ctl();
-        if (m_seenLib != c.libSerial || (m_d.kind == Detail::Playlist && m_seenUser != c.userSerial)) { m_seenLib = c.libSerial; m_seenUser = c.userSerial; build(true); return; }
-        if (m_seenTrack != c.trackSerial || m_seenUser != c.userSerial) { m_seenTrack = c.trackSerial; m_seenUser = c.userSerial; m_list->rebind(); }
+        if (m_seenLib != c.libSerial || (m_d.kind == Detail::Playlist && m_seenUser != c.userSerial)) {
+            m_seenLib = c.libSerial;
+            m_seenUser = c.userSerial;
+            build(true);
+            return;
+        }
+        if (m_seenTrack != c.trackSerial || m_seenUser != c.userSerial) {
+            m_seenTrack = c.trackSerial;
+            m_seenUser = c.userSerial;
+            m_list->rebind();
+        }
     }
 
 private:
@@ -99,20 +128,29 @@ private:
             break;
         case Detail::Genre:
             for (const auto& g : snap->genres)
-                if (g.name == m_d.key) { idx = SortedTracks(g.tracks, TrackSort::Title, true); title = g.name; cover = g.coverTrack; break; }
+                if (g.name == m_d.key) {
+                    idx = SortedTracks(g.tracks, TrackSort::Title, true);
+                    title = g.name;
+                    cover = g.coverTrack;
+                    break;
+                }
             break;
         case Detail::Playlist:
             if (auto* pl = Ctl().user.findPlaylist(m_d.id)) {
                 title = pl->name;
                 customArt = pl->customArt;
-                for (auto id : pl->tracks) { int i = snap->indexOf(id); if (i >= 0) idx.push_back(i); }
+                for (auto id : pl->tracks) {
+                    int i = snap->indexOf(id);
+                    if (i >= 0) idx.push_back(i);
+                }
                 int ci = pl->coverTrack ? snap->indexOf(pl->coverTrack) : -1;
                 cover = ci >= 0 ? ci : (idx.empty() ? -1 : idx.front());
             }
             break;
         }
         double total = 0;
-        for (int i : idx) total += snap->tracks[(size_t)i].durationSec;
+        for (int i : idx)
+            total += snap->tracks[(size_t)i].durationSec;
         std::string line = std::to_string(idx.size()) + (idx.size() == 1 ? " song" : " songs");
         if (!idx.empty()) line += "  -  " + vw::FormatTotalDuration(total);
         if (!meta.empty()) line = meta + "  -  " + line;
@@ -126,14 +164,19 @@ private:
         if (!customArt.empty()) {
             d.imageKey = "P|" + customArt + "|320";
             d.imageLoader = [customArt] { return DecodeImageFile(vw::Widen(customArt).c_str(), 320); };
-        } else if (cover >= 0 && cover < (int)snap->tracks.size()) FillCover(d, snap->tracks[(size_t)cover], 320);
+        } else if (cover >= 0 && cover < (int)snap->tracks.size())
+            FillCover(d, snap->tracks[(size_t)cover], 320);
         m_cover->noArt = d.imageKey.empty();
         m_cover->setBitmap(nullptr);
         if (!d.imageKey.empty()) {
             std::weak_ptr<ImageView> wk = m_cover;
             std::string key = d.imageKey;
-            if (auto b = H()->images().peek(key)) m_cover->setBitmap(b);
-            else H()->images().request(key, d.imageLoader, [wk, key]() { if (auto v = wk.lock()) v->setBitmap(H()->images().peek(key)); });
+            if (auto b = H()->images().peek(key))
+                m_cover->setBitmap(b);
+            else
+                H()->images().request(key, d.imageLoader, [wk, key]() {
+                    if (auto v = wk.lock()) v->setBitmap(H()->images().peek(key));
+                });
         }
         invalidateLayout();
     }
@@ -145,6 +188,8 @@ private:
     uint64_t m_seenLib = 0, m_seenUser = 0, m_seenTrack = 0;
 };
 
-std::shared_ptr<Page> MakeDetailPage(const Detail& d, std::function<void()> back) { return std::make_shared<DetailPage>(d, std::move(back)); }
+std::shared_ptr<Page> MakeDetailPage(const Detail& d, std::function<void()> back) {
+    return std::make_shared<DetailPage>(d, std::move(back));
+}
 
-} // namespace cr
+}  // namespace cr

@@ -1,22 +1,22 @@
 // FX Studio: the live spectrum, tempo and pitch (with presets and a link), and the 10-band equaliser.
 #include "core/App.h"
 #include "ui/Panels.h"
+
 #include <cmath>
 
 namespace cr {
 
 namespace {
 
-struct EqPreset { const wchar_t* name; float g[10]; };
+struct EqPreset {
+    const wchar_t* name;
+    float g[10];
+};
 const EqPreset kEq[] = {
-    {L"Flat", {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {L"Bass boost", {6, 5, 4, 2, 1, 0, 0, 0, 0, 0}},
-    {L"Treble boost", {0, 0, 0, 0, 0, 1, 2, 4, 5, 6}},
-    {L"Vocal", {-2, -2, -1, 1, 3, 4, 3, 1, 0, -1}},
-    {L"Rock", {5, 4, 2, -1, -2, -1, 2, 3, 4, 5}},
-    {L"Pop", {-1, 1, 3, 4, 3, 0, -1, -1, 1, 2}},
-    {L"Electronic", {5, 4, 1, 0, -2, 2, 1, 1, 4, 5}},
-    {L"Classical", {0, 0, 0, 0, 0, 0, -3, -3, -3, -5}},
+    {L"Flat", {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},          {L"Bass boost", {6, 5, 4, 2, 1, 0, 0, 0, 0, 0}},
+    {L"Treble boost", {0, 0, 0, 0, 0, 1, 2, 4, 5, 6}},  {L"Vocal", {-2, -2, -1, 1, 3, 4, 3, 1, 0, -1}},
+    {L"Rock", {5, 4, 2, -1, -2, -1, 2, 3, 4, 5}},       {L"Pop", {-1, 1, 3, 4, 3, 0, -1, -1, 1, 2}},
+    {L"Electronic", {5, 4, 1, 0, -2, 2, 1, 1, 4, 5}},   {L"Classical", {0, 0, 0, 0, 0, 0, -3, -3, -3, -5}},
     {L"Late night", {3, 2, 0, -2, -3, -2, 0, 1, 2, 2}},
 };
 
@@ -53,7 +53,8 @@ private:
         auto presets = std::make_shared<WrapRow>();
         presets->hGap = presets->vGap = 8;
         auto add = [&](const wchar_t* name, float speed, float pitch) {
-            presets->add(std::make_shared<Button>(name, [this, speed, pitch] { applySpeedPitch(speed, pitch); }, false));
+            presets->add(
+                std::make_shared<Button>(name, [this, speed, pitch] { applySpeedPitch(speed, pitch); }, false));
         };
         add(L"Slower", 0.70f, 0.70f);
         add(L"Slowed", 0.85f, 0.85f);
@@ -61,7 +62,11 @@ private:
         add(L"Nightcore", 1.25f, 1.25f);
         add(L"Faster", 1.50f, 1.50f);
         card->add(presets);
-        auto fmt = [](double v) { wchar_t b[32]; swprintf_s(b, L"%.2fx", v); return std::wstring(b); };
+        auto fmt = [](double v) {
+            wchar_t b[32];
+            swprintf_s(b, L"%.2fx", v);
+            return std::wstring(b);
+        };
         m_tempo = std::make_shared<SliderRow>(L"\xE945", L"Tempo / speed", 0.5, 2.0, 0.05, 1.0, fmt, [this](double v) {
             applySpeedPitch((float)v, m_link->isOn() ? (float)v : Ctl().audio.pitch());
         });
@@ -71,8 +76,16 @@ private:
         card->add(m_tempo);
         card->add(m_pitch);
         std::shared_ptr<Switch> sw;
-        card->add(SwitchRow(L"Link tempo and pitch", L"Moving one slider moves the other, like the classic vaporwave slow-down. Turn off to change them separately.",
-                            Ctl().user.settings.linkSpeedPitch, [](bool on) { Ctl().user.settings.linkSpeedPitch = on; Ctl().user.markDirty(); }, &sw));
+        card->add(SwitchRow(
+            L"Link tempo and pitch",
+            L"Moving one slider moves the other, like the classic vaporwave slow-down. Turn off to change them "
+            L"separately.",
+            Ctl().user.settings.linkSpeedPitch,
+            [](bool on) {
+                Ctl().user.settings.linkSpeedPitch = on;
+                Ctl().user.markDirty();
+            },
+            &sw));
         m_link = sw;
         fold->addSection(card);
     }
@@ -103,10 +116,14 @@ private:
         auto presets = std::make_shared<WrapRow>();
         for (const EqPreset& p : kEq) {
             const EqPreset* pp = &p;
-            auto b = std::make_shared<Button>(p.name, [this, pp] {
-                for (int i = 0; i < 10; ++i) setBand(i, pp->g[i]);
-                setEqEnabled(true);
-            }, false);
+            auto b = std::make_shared<Button>(
+                p.name,
+                [this, pp] {
+                    for (int i = 0; i < 10; ++i)
+                        setBand(i, pp->g[i]);
+                    setEqEnabled(true);
+                },
+                false);
             presets->add(b);
         }
         card->add(presets);
@@ -118,7 +135,10 @@ private:
             one->flex = 1;
             one->spacing = 6;
             one->cross = Align::Center;
-            TextStyle vs; vs.size = 12; vs.weight = 650; vs.align = DWRITE_TEXT_ALIGNMENT_CENTER;
+            TextStyle vs;
+            vs.size = 12;
+            vs.weight = 650;
+            vs.align = DWRITE_TEXT_ALIGNMENT_CENTER;
             auto val = std::make_shared<Label>(L"0", vs);
             val->accent = true;
             val->width = 48;
@@ -131,8 +151,10 @@ private:
             bar->step = 0.5f / 24.0f;
             float f = vw::AudioEngine::eqFrequency(i);
             wchar_t lbl[24];
-            if (f >= 1000) swprintf_s(lbl, f >= 10000 ? L"%.0fk" : L"%.1fk", f / 1000.0f);
-            else swprintf_s(lbl, L"%.0f", f);
+            if (f >= 1000)
+                swprintf_s(lbl, f >= 10000 ? L"%.0fk" : L"%.1fk", f / 1000.0f);
+            else
+                swprintf_s(lbl, L"%.0f", f);
             bar->a11y.name = std::wstring(L"Equaliser band ") + lbl + L" Hz";
             int band = i;
             bar->onChange = [this, band](float v, bool) {
@@ -141,7 +163,9 @@ private:
                 if (!Ctl().audio.eqEnabled()) setEqEnabled(true);
             };
             one->add(bar);
-            TextStyle fs; fs.size = 11.5f; fs.align = DWRITE_TEXT_ALIGNMENT_CENTER;
+            TextStyle fs;
+            fs.size = 11.5f;
+            fs.align = DWRITE_TEXT_ALIGNMENT_CENTER;
             auto fl = std::make_shared<Label>(lbl, fs, true);
             fl->width = 48;
             one->add(fl);
@@ -175,7 +199,8 @@ private:
 
     void syncFromEngine() {
         syncTempo();
-        for (int i = 0; i < 10; ++i) showBand(i, Ctl().audio.eqGain(i));
+        for (int i = 0; i < 10; ++i)
+            showBand(i, Ctl().audio.eqGain(i));
         m_eqSwitch->set(Ctl().audio.eqEnabled(), false);
         m_link->set(Ctl().user.settings.linkSpeedPitch, false);
     }
@@ -187,8 +212,10 @@ private:
     float m_lastSpeed = -1, m_lastPitch = -1;
 };
 
-} // namespace
+}  // namespace
 
-std::shared_ptr<Page> MakeFxPage() { return std::make_shared<FxPage>(); }
+std::shared_ptr<Page> MakeFxPage() {
+    return std::make_shared<FxPage>();
+}
 
-} // namespace cr
+}  // namespace cr

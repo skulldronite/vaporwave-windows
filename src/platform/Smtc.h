@@ -1,5 +1,8 @@
 #pragma once
 #include "library/Track.h"
+
+#include <windows.h>
+
 #include <atomic>
 #include <condition_variable>
 #include <cstdint>
@@ -7,7 +10,6 @@
 #include <mutex>
 #include <thread>
 #include <vector>
-#include <windows.h>
 
 namespace vw {
 
@@ -33,7 +35,12 @@ public:
 private:
     struct Impl;
     void threadMain(HWND hwnd);
-    struct Job { enum Kind { None, Track, Clear, Status } kind = None; ::vw::Track track; std::vector<uint8_t> cover; bool playing = false; };
+    struct Job {
+        enum Kind { None, Track, Clear, Status } kind = None;
+        ::vw::Track track;
+        std::vector<uint8_t> cover;
+        bool playing = false;
+    };
 
     std::unique_ptr<Impl> m_impl;
     std::thread m_thread;
@@ -44,4 +51,4 @@ private:
     std::atomic<int> m_command{0};
 };
 
-} // namespace vw
+}  // namespace vw

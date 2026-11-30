@@ -1,0 +1,68 @@
+# Formatting rules for all first-party C and C++ code (app/, src/, tools/, tests/).
+# third_party/ is excluded by its own .clang-format (DisableFormat), so vendored files stay as published upstream.
+---
+Language: Cpp
+BasedOnStyle: LLVM
+Standard: c++17
+
+# Layout
+ColumnLimit: 120
+IndentWidth: 4
+ContinuationIndentWidth: 4
+AccessModifierOffset: -4
+UseTab: Never
+LineEnding: DeriveCRLF  # keep each file's line ending (Git checks out CRLF on Windows; see .gitattributes)
+InsertNewlineAtEOF: true
+KeepEmptyLines:
+  AtStartOfBlock: false
+  AtStartOfFile: false
+MaxEmptyLinesToKeep: 1
+
+# Braces and short statements
+BreakBeforeBraces: Attach
+InsertBraces: false
+AllowShortBlocksOnASingleLine: Empty
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortEnumsOnASingleLine: true
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLambdasOnASingleLine: All
+AllowShortLoopsOnASingleLine: false
+
+# Pointers, references, templates
+PointerAlignment: Left
+DerivePointerAlignment: false
+ReferenceAlignment: Pointer
+AlwaysBreakTemplateDeclarations: Yes
+
+# Namespaces
+NamespaceIndentation: None
+FixNamespaceComments: true
+ShortNamespaceLines: 0
+
+# Comments
+AlignTrailingComments:
+  Kind: Always
+  OverEmptyLines: 0
+SpacesBeforeTrailingComments: 2
+ReflowComments: IndentOnly  # never re-wrap comment text; long comments are rewritten by hand
+
+# Includes: own header first, then project headers, then <windows.h> ahead of the other Windows SDK headers that
+# depend on it, then the C++ standard library.
+SortIncludes: CaseSensitive
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex: '^"'
+    Priority: 1
+  - Regex: '^<windows\.h>$'
+    Priority: 2
+    SortPriority: 2
+  - Regex: '^<(winrt|wrl)/'
+    Priority: 2
+    SortPriority: 4
+  - Regex: '^<[^>]+\.h>$'
+    Priority: 2
+    SortPriority: 3
+  - Regex: '^<'
+    Priority: 5
+...

@@ -1,9 +1,12 @@
 #include "gfx/Text.h"
+
 #include "util/Log.h"
 
 namespace cr {
 
-void TextEngine::init(Gfx* gfx) { m_gfx = gfx; }
+void TextEngine::init(Gfx* gfx) {
+    m_gfx = gfx;
+}
 
 void TextEngine::gfxChanged() {
     m_formats.clear();
@@ -19,11 +22,15 @@ bool TextEngine::loadFontFile(const wchar_t* path, const wchar_t* family) {
     ComPtr<IDWriteFontSetBuilder1> b;
     ComPtr<IDWriteFontFile> ff;
     if (FAILED(m_gfx->dw()->CreateFontSetBuilder(&b))) return false;
-    if (FAILED(m_gfx->dw()->CreateFontFileReference(path, nullptr, &ff))) { vw::Log("text: cannot read font file"); return false; }
+    if (FAILED(m_gfx->dw()->CreateFontFileReference(path, nullptr, &ff))) {
+        vw::Log("text: cannot read font file");
+        return false;
+    }
     if (FAILED(b->AddFontFile(ff.Get()))) return false;
     ComPtr<IDWriteFontSet> fs;
     ComPtr<IDWriteFontCollection1> col;
-    if (FAILED(b->CreateFontSet(&fs)) || FAILED(m_gfx->dw()->CreateFontCollectionFromFontSet(fs.Get(), &col))) return false;
+    if (FAILED(b->CreateFontSet(&fs)) || FAILED(m_gfx->dw()->CreateFontCollectionFromFontSet(fs.Get(), &col)))
+        return false;
     m_collections[family] = col;
     m_formats.clear();
     return true;
@@ -32,7 +39,8 @@ bool TextEngine::loadFontFile(const wchar_t* path, const wchar_t* family) {
 bool TextEngine::hasSystemFont(const wchar_t* family) {
     ComPtr<IDWriteFontCollection> sys;
     if (FAILED(m_gfx->dw()->GetSystemFontCollection(&sys, FALSE))) return false;
-    UINT32 idx = 0; BOOL ex = FALSE;
+    UINT32 idx = 0;
+    BOOL ex = FALSE;
     sys->FindFamilyName(family, &idx, &ex);
     return ex != FALSE;
 }
@@ -46,8 +54,8 @@ IDWriteTextFormat* TextEngine::format(const TextStyle& s) {
     auto c = m_collections.find(s.family);
     if (c != m_collections.end()) col = c->second.Get();
     ComPtr<IDWriteTextFormat> f;
-    if (FAILED(m_gfx->dw()->CreateTextFormat(s.family, col, (DWRITE_FONT_WEIGHT)s.weight, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL,
-                                              s.size, L"en-us", &f)))
+    if (FAILED(m_gfx->dw()->CreateTextFormat(s.family, col, (DWRITE_FONT_WEIGHT)s.weight, DWRITE_FONT_STYLE_NORMAL,
+                                             DWRITE_FONT_STRETCH_NORMAL, s.size, L"en-us", &f)))
         return nullptr;
     f->SetTextAlignment(s.align);
     if (s.trim) {
@@ -60,9 +68,11 @@ IDWriteTextFormat* TextEngine::format(const TextStyle& s) {
     return f.Get();
 }
 
-ComPtr<IDWriteTextLayout> TextEngine::layout(const std::wstring& text, const TextStyle& style, float maxWidth, float maxHeight) {
+ComPtr<IDWriteTextLayout> TextEngine::layout(const std::wstring& text, const TextStyle& style, float maxWidth,
+                                             float maxHeight) {
     wchar_t head[200];
-    swprintf_s(head, L"%s|%.2f|%d|%d|%d|%.1f|%.1f|", style.family, style.size, style.weight, (int)style.align, (int)style.trim, maxWidth, maxHeight);
+    swprintf_s(head, L"%s|%.2f|%d|%d|%d|%.1f|%.1f|", style.family, style.size, style.weight, (int)style.align,
+               (int)style.trim, maxWidth, maxHeight);
     std::wstring key = head + text;
     auto it = m_layouts.find(key);
     if (it != m_layouts.end()) {
@@ -74,7 +84,8 @@ ComPtr<IDWriteTextLayout> TextEngine::layout(const std::wstring& text, const Tex
     IDWriteTextFormat* f = format(style);
     if (!f) return nullptr;
     ComPtr<IDWriteTextLayout> l;
-    if (FAILED(m_gfx->dw()->CreateTextLayout(text.c_str(), (UINT32)text.size(), f, maxWidth, maxHeight, &l))) return nullptr;
+    if (FAILED(m_gfx->dw()->CreateTextLayout(text.c_str(), (UINT32)text.size(), f, maxWidth, maxHeight, &l)))
+        return nullptr;
     m_lru.push_front(key);
     m_layouts[key] = Entry{l, m_lru.begin()};
     while (m_layouts.size() > m_cap) {
@@ -90,4 +101,4 @@ DWRITE_TEXT_METRICS TextEngine::measure(const std::wstring& text, const TextStyl
     return m;
 }
 
-} // namespace cr
+}  // namespace cr

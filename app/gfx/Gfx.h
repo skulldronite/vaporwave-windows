@@ -1,6 +1,6 @@
 #pragma once
-// The graphics device: Direct3D 11 + a flip-model swap chain that waits on the display (so frames are paced by the monitor's
-// refresh rate, like a game) + Direct2D for drawing + DirectWrite for text + WIC for image decoding.
+// The graphics device: Direct3D 11 + a flip-model swap chain that waits on the display (so frames are paced by the
+// monitor's refresh rate, like a game) + Direct2D for drawing + DirectWrite for text + WIC for image decoding.
 // Everything is used from the UI thread only.
 #include <windows.h>
 #include <d2d1_3.h>
@@ -9,6 +9,7 @@
 #include <dxgi1_3.h>
 #include <wincodec.h>
 #include <wrl/client.h>
+
 #include <cstdint>
 
 namespace cr {
@@ -20,18 +21,19 @@ public:
     ~Gfx();
 
     bool init(HWND hwnd, bool forceSoftware = false);
-    void resize(UINT pxW, UINT pxH);                 // after the window's client size changed
-    bool begin(float dpi);                           // starts a frame (false: nothing to draw into)
-    void end();                                      // finishes the frame and presents it
+    void resize(UINT pxW, UINT pxH);  // after the window's client size changed
+    bool begin(float dpi);            // starts a frame (false: nothing to draw into)
+    void end();                       // finishes the frame and presents it
 
-    HANDLE frameWaitable() const { return m_waitable; }     // signalled when the display is ready for the next frame
+    HANDLE frameWaitable() const { return m_waitable; }  // signalled when the display is ready for the next frame
     ID2D1DeviceContext* dc() const { return m_dc.Get(); }
     ID2D1Factory1* d2d() const { return m_d2d.Get(); }
     IDWriteFactory5* dw() const { return m_dw.Get(); }
     IWICImagingFactory* wic() const { return m_wic.Get(); }
-    // goes up whenever the device had to be recreated; anything cached from the device (bitmaps, brushes) must be rebuilt
+    // goes up whenever the device had to be recreated; anything cached from the device (bitmaps, brushes) must be
+    // rebuilt
     uint32_t generation() const { return m_generation; }
-    bool software() const { return m_software; }     // running on the CPU renderer (no usable GPU)
+    bool software() const { return m_software; }  // running on the CPU renderer (no usable GPU)
     UINT width() const { return m_w; }
     UINT height() const { return m_h; }
 
@@ -59,4 +61,4 @@ private:
     bool m_inFrame = false;
 };
 
-} // namespace cr
+}  // namespace cr

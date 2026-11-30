@@ -1,6 +1,6 @@
 #pragma once
-#include <string>
 #include <filesystem>
+#include <string>
 
 namespace vw {
 
@@ -13,4 +13,4 @@ void Log(const char* fmt, ...);
 // Lets tests and the self-check mode redirect the log somewhere else (or to stdout when path is empty).
 void SetLogFile(const std::filesystem::path& file);
 
-} // namespace vw
+}  // namespace vw

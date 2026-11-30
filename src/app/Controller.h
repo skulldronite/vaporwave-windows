@@ -8,6 +8,7 @@
 #include "library/UserData.h"
 #include "platform/Smtc.h"
 #include "playback/PlaybackQueue.h"
+
 #include <functional>
 #include <memory>
 #include <string>
@@ -20,7 +21,7 @@ public:
     Controller();
     ~Controller();
 
-    void init();           // loads user data + library cache, starts audio, restores the last track
+    void init();  // loads user data + library cache, starts audio, restores the last track
     void shutdown();
 
     // Called regularly by the UI (about 30 times a second): polls the engine, advances the queue,
@@ -36,10 +37,10 @@ public:
     Track cur;
     bool hasCur = false;
     Lyrics lyrics;
-    uint64_t trackSerial = 0;     // bumps every time a different/new track is loaded
-    uint64_t queueSerial = 0;     // bumps whenever the queue changes
-    uint64_t libSerial = 0;       // bumps whenever the library snapshot was replaced
-    uint64_t userSerial = 0;      // bumps on favourite / playlist / stats changes made through the controller
+    uint64_t trackSerial = 0;  // bumps every time a different/new track is loaded
+    uint64_t queueSerial = 0;  // bumps whenever the queue changes
+    uint64_t libSerial = 0;    // bumps whenever the library snapshot was replaced
+    uint64_t userSerial = 0;   // bumps on favourite / playlist / stats changes made through the controller
 
     // ---- notifications ----
     std::function<void(const std::string&)> onToast;
@@ -67,7 +68,10 @@ public:
     void applySettingsToEngine();
 
     void toggleFavourite(TrackId id);
-    void notifyUserChanged() { ++userSerial; user.markDirty(); }
+    void notifyUserChanged() {
+        ++userSerial;
+        user.markDirty();
+    }
 
     // Opens files / folders dropped on the window or chosen in a dialog (plays the first, queues the rest).
     void openPaths(const std::vector<std::string>& paths);
@@ -77,9 +81,12 @@ public:
     std::vector<TrackId> idsOf(const std::vector<int>& idx) const;
     bool resolve(TrackId id, Track& out) const { return lib.resolve(id, out); }
     const Track* trackAt(int snapIndex) const {
-        return snap && snapIndex >= 0 && snapIndex < (int)snap->tracks.size() ? &snap->tracks[(size_t)snapIndex] : nullptr;
+        return snap && snapIndex >= 0 && snapIndex < (int)snap->tracks.size() ? &snap->tracks[(size_t)snapIndex]
+                                                                              : nullptr;
     }
-    void toast(const std::string& text) { if (onToast) onToast(text); }
+    void toast(const std::string& text) {
+        if (onToast) onToast(text);
+    }
     void saveSession();
 
 private:
@@ -97,4 +104,4 @@ private:
     bool m_wasPlaying = false;
 };
 
-} // namespace vw
+}  // namespace vw

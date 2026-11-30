@@ -1,9 +1,10 @@
 #pragma once
 // Making Vaporwave a candidate for "Open with" / default app for the audio formats it plays, opening files
 // handed to it on the command line, and keeping to one running window (a second launch forwards its files).
+#include <windows.h>
+
 #include <string>
 #include <vector>
-#include <windows.h>
 
 namespace cr {
 
@@ -24,4 +25,4 @@ void RegisterFileAssociations();
 // (Windows does not let an app make itself the default).
 void OpenDefaultAppsSettings();
 
-} // namespace cr
+}  // namespace cr

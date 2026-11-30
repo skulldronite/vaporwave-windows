@@ -51,4 +51,4 @@ private:
     std::atomic<uint64_t> m_w{0}, m_r{0};
 };
 
-} // namespace vw
+}  // namespace vw

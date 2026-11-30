@@ -3,6 +3,7 @@
 #include "core/Pickers.h"
 #include "ui/Panels.h"
 #include "util/Text.h"
+
 #include <ctime>
 
 namespace cr {
@@ -30,27 +31,41 @@ public:
         tx->flex = 1;
         tx->spacing = 6;
         tx->add(IconGlyph(L"\xE8A5", 36));
-        TextStyle h; h.size = 22; h.weight = 700; h.trim = false;
+        TextStyle h;
+        h.size = 22;
+        h.weight = 700;
+        h.trim = false;
         tx->add(std::make_shared<Label>(L"Open audio files", h));
-        tx->add(DimLabel(L"MP3, FLAC, WAV, M4A, OGG, AAC and WMA. You can also drag files or folders onto the window.", 14, 400));
+        tx->add(DimLabel(L"MP3, FLAC, WAV, M4A, OGG, AAC and WMA. You can also drag files or folders onto the window.",
+                         14, 400));
         hero->add(tx);
         auto btns = std::make_shared<Stack>(true);
         btns->spacing = 8;
         btns->cross = Align::Stretch;
-        btns->add(std::make_shared<Button>(L"Choose files...", [] {
-            auto files = PickPaths(H()->hwnd(), false, true);
-            std::vector<std::string> paths;
-            for (auto& f : files) paths.push_back(vw::Narrow(f));
-            if (!paths.empty()) Ctl().openPaths(paths);
-        }, true));
-        btns->add(std::make_shared<Button>(L"Add music folder...", [] {
-            auto dirs = PickPaths(H()->hwnd(), true, false);
-            if (!dirs.empty()) Ctl().addLibraryFolder(vw::Narrow(dirs[0]));
-        }, false));
+        btns->add(std::make_shared<Button>(
+            L"Choose files...",
+            [] {
+                auto files = PickPaths(H()->hwnd(), false, true);
+                std::vector<std::string> paths;
+                for (auto& f : files)
+                    paths.push_back(vw::Narrow(f));
+                if (!paths.empty()) Ctl().openPaths(paths);
+            },
+            true));
+        btns->add(std::make_shared<Button>(
+            L"Add music folder...",
+            [] {
+                auto dirs = PickPaths(H()->hwnd(), true, false);
+                if (!dirs.empty()) Ctl().addLibraryFolder(vw::Narrow(dirs[0]));
+            },
+            false));
         hero->add(btns);
         fold->addSection(hero);
 
-        TextStyle rs; rs.size = 18; rs.weight = 700; rs.trim = false;
+        TextStyle rs;
+        rs.size = 18;
+        rs.weight = 700;
+        rs.trim = false;
         auto recent = std::make_shared<Stack>(true);
         recent->spacing = 12;
         recent->cross = Align::Stretch;
@@ -65,7 +80,10 @@ public:
     }
 
     void tick() override {
-        if (Ctl().userSerial != m_seen) { m_seen = Ctl().userSerial; rebuild(); }
+        if (Ctl().userSerial != m_seen) {
+            m_seen = Ctl().userSerial;
+            rebuild();
+        }
     }
     void shown() override { rebuild(); }
 
@@ -89,14 +107,24 @@ private:
             auto t = std::make_shared<Stack>(true);
             t->flex = 1;
             t->spacing = 1;
-            TextStyle a; a.size = 14.5f; a.weight = 600;
-            TextStyle b; b.size = 12.5f;
+            TextStyle a;
+            a.size = 14.5f;
+            a.weight = 600;
+            TextStyle b;
+            b.size = 12.5f;
             std::wstring title = vw::Widen(r.title.empty() ? r.path : r.title);
             t->add(std::make_shared<Label>(title, a));
-            t->add(std::make_shared<Label>(vw::Widen(Ago(r.openedAt) + (r.sizeBytes ? "  -  " + vw::FormatFileSize(r.sizeBytes) : "")), b, true));
+            t->add(std::make_shared<Label>(
+                vw::Widen(Ago(r.openedAt) + (r.sizeBytes ? "  -  " + vw::FormatFileSize(r.sizeBytes) : "")), b, true));
             row->a11y.name = title;
             row->add(t);
-            auto rm = std::make_shared<IconButton>(L"\xE711", 12, 36, [path] { Ctl().user.removeRecent(path); Ctl().notifyUserChanged(); }, false, L"Segoe Fluent Icons");
+            auto rm = std::make_shared<IconButton>(
+                L"\xE711", 12, 36,
+                [path] {
+                    Ctl().user.removeRecent(path);
+                    Ctl().notifyUserChanged();
+                },
+                false, L"Segoe Fluent Icons");
             rm->a11y.name = L"Remove " + title + L" from this list";
             rm->tooltip = L"Remove from this list";
             row->add(rm);
@@ -108,8 +136,10 @@ private:
     uint64_t m_seen = 0;
 };
 
-} // namespace
+}  // namespace
 
-std::shared_ptr<Page> MakeFilesPage() { return std::make_shared<FilesPage>(); }
+std::shared_ptr<Page> MakeFilesPage() {
+    return std::make_shared<FilesPage>();
+}
 
-} // namespace cr
+}  // namespace cr

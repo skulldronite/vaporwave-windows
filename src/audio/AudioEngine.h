@@ -1,5 +1,6 @@
 #pragma once
 #include "audio/RingBuffer.h"
+
 #include <array>
 #include <atomic>
 #include <condition_variable>
@@ -45,15 +46,15 @@ public:
     uint64_t loadSerial() const { return m_serial.load(); }
 
     // ---- sound shaping ----
-    void setVolume(float v);                     // 0..1
+    void setVolume(float v);  // 0..1
     float volume() const { return m_volume.load(); }
-    void setSpeed(float s);                      // tempo, 0.25..2.5 (pitch unchanged)
-    void setPitch(float p);                      // pitch multiplier, 0.5..2.0 (tempo unchanged)
+    void setSpeed(float s);  // tempo, 0.25..2.5 (pitch unchanged)
+    void setPitch(float p);  // pitch multiplier, 0.5..2.0 (tempo unchanged)
     float speed() const { return m_speed.load(); }
     float pitch() const { return m_pitch.load(); }
     void setEqEnabled(bool on);
     bool eqEnabled() const { return m_eqEnabled.load(); }
-    void setEqGain(int band, float db);          // -12..+12
+    void setEqGain(int band, float db);  // -12..+12
     float eqGain(int band) const;
     static float eqFrequency(int band);
 
@@ -97,7 +98,8 @@ private:
     int64_t m_tail = -1;
     bool m_localEnded = false;
     bool m_tempoActive = false;
-    bool m_primeStretch = false;                    // the stretcher was just switched on / jumped: pre-roll it so the sound continues without a gap
+    bool m_primeStretch =
+        false;  // the stretcher was just switched on / jumped: pre-roll it so the sound continues without a gap
     float m_pauseGain = 0, m_volSmoothed = 0;
     uint32_t m_eqSeen = 0;
     std::array<bool, kEqBands> m_eqActive{};
@@ -119,4 +121,4 @@ private:
     std::atomic<bool> m_quit{false};
 };
 
-} // namespace vw
+}  // namespace vw

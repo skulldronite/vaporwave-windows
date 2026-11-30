@@ -1,5 +1,7 @@
 #include "util/Text.h"
+
 #include <windows.h>
+
 #include <algorithm>
 #include <cstdio>
 
@@ -23,10 +25,15 @@ std::string Narrow(const std::wstring& w) {
 
 std::string Lower(const std::string& s) {
     bool ascii = true;
-    for (unsigned char c : s) if (c >= 0x80) { ascii = false; break; }
+    for (unsigned char c : s)
+        if (c >= 0x80) {
+            ascii = false;
+            break;
+        }
     if (ascii) {
         std::string r = s;
-        for (auto& c : r) if (c >= 'A' && c <= 'Z') c = (char)(c + 32);
+        for (auto& c : r)
+            if (c >= 'A' && c <= 'Z') c = (char)(c + 32);
         return r;
     }
     std::wstring w = Widen(s);
@@ -39,11 +46,16 @@ bool IsValidUtf8(const char* s, size_t n) {
     while (i < n) {
         unsigned char c = (unsigned char)s[i];
         size_t extra;
-        if (c < 0x80) extra = 0;
-        else if ((c & 0xE0) == 0xC0) extra = 1;
-        else if ((c & 0xF0) == 0xE0) extra = 2;
-        else if ((c & 0xF8) == 0xF0) extra = 3;
-        else return false;
+        if (c < 0x80)
+            extra = 0;
+        else if ((c & 0xE0) == 0xC0)
+            extra = 1;
+        else if ((c & 0xF0) == 0xE0)
+            extra = 2;
+        else if ((c & 0xF8) == 0xF0)
+            extra = 3;
+        else
+            return false;
         for (size_t k = 1; k <= extra; ++k)
             if (i + k >= n || ((unsigned char)s[i + k] & 0xC0) != 0x80) return false;
         i += extra + 1;
@@ -70,8 +82,10 @@ std::string Utf16ToUtf8(const char* d, size_t len, bool be) {
 
 std::string Trim(const std::string& s) {
     size_t a = 0, b = s.size();
-    while (a < b && (unsigned char)s[a] <= ' ') ++a;
-    while (b > a && (unsigned char)s[b - 1] <= ' ') --b;
+    while (a < b && (unsigned char)s[a] <= ' ')
+        ++a;
+    while (b > a && (unsigned char)s[b - 1] <= ' ')
+        --b;
     return s.substr(a, b - a);
 }
 
@@ -80,27 +94,37 @@ std::vector<std::string> Split(const std::string& s, char sep) {
     size_t start = 0;
     for (;;) {
         size_t p = s.find(sep, start);
-        if (p == std::string::npos) { out.push_back(s.substr(start)); break; }
+        if (p == std::string::npos) {
+            out.push_back(s.substr(start));
+            break;
+        }
         out.push_back(s.substr(start, p - start));
         start = p + 1;
     }
     return out;
 }
 
-bool EqualsNoCase(const std::string& a, const std::string& b) { return Lower(a) == Lower(b); }
+bool EqualsNoCase(const std::string& a, const std::string& b) {
+    return Lower(a) == Lower(b);
+}
 
-bool ContainsNoCase(const std::string& hl, const std::string& nl) { return hl.find(nl) != std::string::npos; }
+bool ContainsNoCase(const std::string& hl, const std::string& nl) {
+    return hl.find(nl) != std::string::npos;
+}
 
 int CompareNoCase(const std::string& a, const std::string& b) {
     std::wstring wa = Widen(a), wb = Widen(b);
-    int r = CompareStringEx(LOCALE_NAME_USER_DEFAULT, NORM_IGNORECASE | SORT_DIGITSASNUMBERS,
-                            wa.c_str(), (int)wa.size(), wb.c_str(), (int)wb.size(), nullptr, nullptr, 0);
-    return r == 0 ? 0 : r - 2; // CSTR_LESS_THAN=1, EQUAL=2, GREATER=3
+    int r = CompareStringEx(LOCALE_NAME_USER_DEFAULT, NORM_IGNORECASE | SORT_DIGITSASNUMBERS, wa.c_str(),
+                            (int)wa.size(), wb.c_str(), (int)wb.size(), nullptr, nullptr, 0);
+    return r == 0 ? 0 : r - 2;  // CSTR_LESS_THAN=1, EQUAL=2, GREATER=3
 }
 
 uint64_t Fnv1a64(const std::string& s) {
     uint64_t h = 1469598103934665603ULL;
-    for (unsigned char c : s) { h ^= c; h *= 1099511628211ULL; }
+    for (unsigned char c : s) {
+        h ^= c;
+        h *= 1099511628211ULL;
+    }
     return h;
 }
 
@@ -109,8 +133,10 @@ std::string FormatDuration(double seconds) {
     long long t = (long long)(seconds + 0.5);
     long long h = t / 3600, m = (t % 3600) / 60, s = t % 60;
     char buf[32];
-    if (h > 0) std::snprintf(buf, sizeof buf, "%lld:%02lld:%02lld", h, m, s);
-    else       std::snprintf(buf, sizeof buf, "%lld:%02lld", m, s);
+    if (h > 0)
+        std::snprintf(buf, sizeof buf, "%lld:%02lld:%02lld", h, m, s);
+    else
+        std::snprintf(buf, sizeof buf, "%lld:%02lld", m, s);
     return buf;
 }
 
@@ -118,17 +144,21 @@ std::string FormatTotalDuration(double seconds) {
     long long t = (long long)(seconds + 0.5);
     long long h = t / 3600, m = (t % 3600) / 60;
     char buf[48];
-    if (h > 0) std::snprintf(buf, sizeof buf, "%lld hr %lld min", h, m);
-    else       std::snprintf(buf, sizeof buf, "%lld min", m);
+    if (h > 0)
+        std::snprintf(buf, sizeof buf, "%lld hr %lld min", h, m);
+    else
+        std::snprintf(buf, sizeof buf, "%lld min", m);
     return buf;
 }
 
 std::string FormatFileSize(uint64_t bytes) {
     char buf[32];
     double mb = (double)bytes / (1024.0 * 1024.0);
-    if (mb >= 1.0) std::snprintf(buf, sizeof buf, "%.1f MB", mb);
-    else           std::snprintf(buf, sizeof buf, "%.0f KB", (double)bytes / 1024.0);
+    if (mb >= 1.0)
+        std::snprintf(buf, sizeof buf, "%.1f MB", mb);
+    else
+        std::snprintf(buf, sizeof buf, "%.0f KB", (double)bytes / 1024.0);
     return buf;
 }
 
-} // namespace vw
+}  // namespace vw

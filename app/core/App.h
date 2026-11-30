@@ -1,9 +1,10 @@
 #pragma once
-// The bridge between the interface and the application core (src/): the controller that owns the audio engine, library, user data and
-// queue, plus the small helpers every screen uses (sorting, "is this the playing track", cover pictures).
+// The bridge between the interface and the application core (src/): the controller that owns the audio engine, library,
+// user data and queue, plus the small helpers every screen uses (sorting, "is this the playing track", cover pictures).
 #include "app/Controller.h"
 #include "gfx/Image.h"
 #include "ui/Cards.h"
+
 #include <string>
 #include <vector>
 
@@ -11,7 +12,7 @@ namespace cr {
 
 vw::Controller& Ctl();
 bool HasCtl();
-const wchar_t* SortGlyph(const wchar_t* label);       // a Segoe icon for a sort option's name
+const wchar_t* SortGlyph(const wchar_t* label);  // a Segoe icon for a sort option's name
 void SetController(vw::Controller* c);
 
 enum class TrackSort { Title, Artist, Album, DateAdded, Duration, Year };
@@ -27,4 +28,4 @@ std::wstring Wide(const std::string& utf8);
 // the picture of a track at about `px` pixels wide: the key to cache it under and how to decode it on a worker thread
 void FillCover(ItemData& d, const vw::Track& t, int px);
 
-} // namespace cr
+}  // namespace cr

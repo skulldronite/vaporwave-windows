@@ -3,6 +3,7 @@
 #include "ui/PlayerBar.h"
 #include "ui/Widget.h"
 #include "ui/Window.h"
+
 #include <map>
 
 namespace cr {
@@ -12,21 +13,24 @@ enum class Dest { Tracks, Albums, Artists, Genres, Playlists, Favourites, Effect
 // one album / artist / genre / playlist opened from a grid
 struct Detail {
     enum Kind { Album, Artist, Genre, Playlist } kind = Album;
-    std::string key;                               // album key, artist name or genre name
-    uint64_t id = 0;                               // playlist id
+    std::string key;  // album key, artist name or genre name
+    uint64_t id = 0;  // playlist id
 };
 
 // something shown in the page area
 class Page : public Stack {
 public:
-    Page() : Stack(true) { a11y.role = Role::Pane; cross = Align::Stretch; }
-    virtual void tick() {}                          // called about 30 times a second while the page is visible
+    Page() : Stack(true) {
+        a11y.role = Role::Pane;
+        cross = Align::Stretch;
+    }
+    virtual void tick() {}  // called about 30 times a second while the page is visible
     virtual void shown() {}
     virtual void setFilter(const std::wstring&) {}  // the search box text
 };
 
 std::shared_ptr<Page> MakeTracksPage(bool favourites);
-std::shared_ptr<Page> MakeGroupsPage(int kind);     // 0 albums, 1 artists, 2 genres, 3 playlists
+std::shared_ptr<Page> MakeGroupsPage(int kind);  // 0 albums, 1 artists, 2 genres, 3 playlists
 std::shared_ptr<Page> MakeDetailPage(const Detail& d, std::function<void()> back);
 void OpenDetail(const Detail& d);
 void GoBack();
@@ -54,8 +58,9 @@ private:
     std::shared_ptr<PlayerBar> m_bar;
     std::vector<std::shared_ptr<class NavButton>> m_nav;
     std::map<Dest, std::shared_ptr<Page>> m_pages;
-    std::vector<std::shared_ptr<Page>> m_stack;       // detail pages opened on top of the current destination
-    std::vector<std::shared_ptr<Page>> m_dead;        // closed pages, freed on the next tick (a page's own button may have closed it)
+    std::vector<std::shared_ptr<Page>> m_stack;  // detail pages opened on top of the current destination
+    std::vector<std::shared_ptr<Page>>
+        m_dead;  // closed pages, freed on the next tick (a page's own button may have closed it)
     void show(Page* p);
     Dest m_dest = Dest::Tracks;
     Page* m_current = nullptr;
@@ -64,4 +69,4 @@ private:
     friend class PageHost;
 };
 
-} // namespace cr
+}  // namespace cr

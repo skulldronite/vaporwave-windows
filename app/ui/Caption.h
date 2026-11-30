@@ -1,7 +1,7 @@
 #pragma once
-// The title bar: the app's own caption with the window buttons. Windows still thinks of it as the real caption (dragging moves the
-// window, double-click maximises, and hovering the maximise button shows the Windows 11 snap layouts) because the widgets answer the
-// non-client hit test.
+// The title bar: the app's own caption with the window buttons. Windows still thinks of it as the real caption
+// (dragging moves the window, double-click maximises, and hovering the maximise button shows the Windows 11 snap
+// layouts) because the widgets answer the non-client hit test.
 #include "ui/Widget.h"
 
 namespace cr {
@@ -29,9 +29,12 @@ public:
     Size measure(Size avail) override;
     void arrange(Rect r) override;
     void paint(Painter& p) override;
-    int ncHit(Point) override;               // empty bar area: HTCAPTION (drag / double-click)
+    int ncHit(Point) override;  // empty bar area: HTCAPTION (drag / double-click)
     void setTitle(std::wstring t);
-    void setCenter(std::shared_ptr<Widget> w) { m_center = w; add(w); }
+    void setCenter(std::shared_ptr<Widget> w) {
+        m_center = w;
+        add(w);
+    }
     static constexpr float kHeight = 36;
 
 private:
@@ -40,4 +43,4 @@ private:
     std::shared_ptr<Widget> m_center;
 };
 
-} // namespace cr
+}  // namespace cr

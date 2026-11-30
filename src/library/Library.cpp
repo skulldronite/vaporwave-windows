@@ -1,9 +1,12 @@
 #include "library/Library.h"
+
+#include "json/json.hpp"
 #include "library/TagReader.h"
 #include "util/Log.h"
 #include "util/Text.h"
-#include "json/json.hpp"
+
 #include <windows.h>
+
 #include <algorithm>
 #include <chrono>
 #include <fstream>
@@ -23,7 +26,8 @@ static int PickCover(const std::vector<Track>& tracks, const std::vector<int>& i
     for (int i : idx) {
         const Track& t = tracks[(size_t)i];
         if (!t.cover.valid()) continue;
-        if (best < 0 || (t.trackNo > 0 && (tracks[(size_t)best].trackNo == 0 || t.trackNo < tracks[(size_t)best].trackNo)))
+        if (best < 0 ||
+            (t.trackNo > 0 && (tracks[(size_t)best].trackNo == 0 || t.trackNo < tracks[(size_t)best].trackNo)))
             best = i;
     }
     return best;
@@ -36,7 +40,8 @@ std::shared_ptr<LibrarySnapshot> BuildSnapshot(std::vector<Track> tracks, uint64
     auto& T = snap->tracks;
     std::sort(T.begin(), T.end(), [](const Track& a, const Track& b) { return a.path < b.path; });
     snap->byId.reserve(T.size());
-    for (size_t i = 0; i < T.size(); ++i) snap->byId[T[i].id] = (int)i;
+    for (size_t i = 0; i < T.size(); ++i)
+        snap->byId[T[i].id] = (int)i;
 
     std::unordered_map<std::string, int> albumIdx, artistIdx, genreIdx;
     for (int i = 0; i < (int)T.size(); ++i) {
@@ -91,15 +96,20 @@ std::shared_ptr<LibrarySnapshot> BuildSnapshot(std::vector<Track> tracks, uint64
         if (!T[(size_t)a.tracks[0]].albumArtist.empty()) continue;
         std::string first = Lower(T[(size_t)a.tracks[0]].primaryArtist);
         for (int ti : a.tracks)
-            if (Lower(T[(size_t)ti].primaryArtist) != first) { a.artist = "Various Artists"; break; }
+            if (Lower(T[(size_t)ti].primaryArtist) != first) {
+                a.artist = "Various Artists";
+                break;
+            }
     }
     for (auto& r : snap->artists) {
         r.coverTrack = PickCover(T, r.tracks);
         std::map<std::string, int> albums;
-        for (int ti : r.tracks) albums[T[(size_t)ti].albumKey] = 1;
+        for (int ti : r.tracks)
+            albums[T[(size_t)ti].albumKey] = 1;
         r.albumCount = (int)albums.size();
     }
-    for (auto& g : snap->genres) g.coverTrack = PickCover(T, g.tracks);
+    for (auto& g : snap->genres)
+        g.coverTrack = PickCover(T, g.tracks);
 
     auto byName = [](const auto& a, const auto& b) { return CompareNoCase(a.name, b.name) < 0; };
     std::sort(snap->albums.begin(), snap->albums.end(), byName);
@@ -113,11 +123,28 @@ std::shared_ptr<LibrarySnapshot> BuildSnapshot(std::vector<Track> tracks, uint64
 // -------------------------------------------------------------------------------------------------
 static json TrackToJson(const Track& t) {
     json j;
-    j["p"] = t.path; j["s"] = t.sizeBytes; j["m"] = t.mtime; j["a"] = t.dateAdded;
-    j["ti"] = t.title; j["ar"] = t.artist; j["aa"] = t.albumArtist; j["al"] = t.album; j["g"] = t.genreRaw;
-    j["y"] = t.year; j["tn"] = t.trackNo; j["dn"] = t.discNo; j["d"] = t.durationSec; j["f"] = t.format;
-    j["sr"] = t.sampleRate; j["bd"] = t.bitDepth; j["ch"] = t.channels; j["br"] = t.bitrateKbps;
-    j["co"] = t.cover.offset; j["cs"] = t.cover.size; j["cx"] = t.cover.externalPath; j["l"] = t.hasLyrics;
+    j["p"] = t.path;
+    j["s"] = t.sizeBytes;
+    j["m"] = t.mtime;
+    j["a"] = t.dateAdded;
+    j["ti"] = t.title;
+    j["ar"] = t.artist;
+    j["aa"] = t.albumArtist;
+    j["al"] = t.album;
+    j["g"] = t.genreRaw;
+    j["y"] = t.year;
+    j["tn"] = t.trackNo;
+    j["dn"] = t.discNo;
+    j["d"] = t.durationSec;
+    j["f"] = t.format;
+    j["sr"] = t.sampleRate;
+    j["bd"] = t.bitDepth;
+    j["ch"] = t.channels;
+    j["br"] = t.bitrateKbps;
+    j["co"] = t.cover.offset;
+    j["cs"] = t.cover.size;
+    j["cx"] = t.cover.externalPath;
+    j["l"] = t.hasLyrics;
     return j;
 }
 
@@ -127,26 +154,39 @@ static bool TrackFromJson(const json& j, Track& t) {
         t.sizeBytes = j.value("s", (uint64_t)0);
         t.mtime = j.value("m", (int64_t)0);
         t.dateAdded = j.value("a", (int64_t)0);
-        t.title = j.value("ti", ""); t.artist = j.value("ar", ""); t.albumArtist = j.value("aa", "");
-        t.album = j.value("al", ""); t.genreRaw = j.value("g", "");
-        t.year = j.value("y", 0); t.trackNo = j.value("tn", 0); t.discNo = j.value("dn", 0);
-        t.durationSec = j.value("d", 0.0); t.format = j.value("f", "AUDIO");
-        t.sampleRate = j.value("sr", 0); t.bitDepth = j.value("bd", 0); t.channels = j.value("ch", 0);
+        t.title = j.value("ti", "");
+        t.artist = j.value("ar", "");
+        t.albumArtist = j.value("aa", "");
+        t.album = j.value("al", "");
+        t.genreRaw = j.value("g", "");
+        t.year = j.value("y", 0);
+        t.trackNo = j.value("tn", 0);
+        t.discNo = j.value("dn", 0);
+        t.durationSec = j.value("d", 0.0);
+        t.format = j.value("f", "AUDIO");
+        t.sampleRate = j.value("sr", 0);
+        t.bitDepth = j.value("bd", 0);
+        t.channels = j.value("ch", 0);
         t.bitrateKbps = j.value("br", 0);
-        t.cover.offset = j.value("co", (uint64_t)0); t.cover.size = j.value("cs", (uint32_t)0);
+        t.cover.offset = j.value("co", (uint64_t)0);
+        t.cover.size = j.value("cs", (uint32_t)0);
         t.cover.externalPath = j.value("cx", "");
         t.hasLyrics = j.value("l", false);
         t.genres.clear();
         t.id = 0;
         FinalizeTrack(t);
         return true;
-    } catch (...) { return false; }
+    } catch (...) {
+        return false;
+    }
 }
 
 static const int kCacheVersion = 2;
 
 // -------------------------------------------------------------------------------------------------
-Library::Library() { m_snapshot = BuildSnapshot({}, 0); }
+Library::Library() {
+    m_snapshot = BuildSnapshot({}, 0);
+}
 
 Library::~Library() {
     cancelScan();
@@ -191,7 +231,8 @@ void Library::loadCache() {
     {
         std::lock_guard<std::mutex> lock(m_mutex);
         m_cache.clear();
-        for (auto& t : tracks) m_cache[t.id] = t;
+        for (auto& t : tracks)
+            m_cache[t.id] = t;
     }
     publish(BuildSnapshot(std::move(tracks), ++m_version));
     Log("library cache loaded: %zu tracks", snapshot()->tracks.size());
@@ -201,7 +242,8 @@ void Library::saveCache(const LibrarySnapshot& snap) {
     json j;
     j["version"] = kCacheVersion;
     json arr = json::array();
-    for (const Track& t : snap.tracks) arr.push_back(TrackToJson(t));
+    for (const Track& t : snap.tracks)
+        arr.push_back(TrackToJson(t));
     j["tracks"] = std::move(arr);
     fs::path file = AppDataDir() / L"library_cache.json";
     fs::path tmp = AppDataDir() / L"library_cache.json.tmp";
@@ -213,7 +255,9 @@ void Library::saveCache(const LibrarySnapshot& snap) {
     MoveFileExW(tmp.c_str(), file.c_str(), MOVEFILE_REPLACE_EXISTING);
 }
 
-void Library::cancelScan() { m_cancel = true; }
+void Library::cancelScan() {
+    m_cancel = true;
+}
 
 void Library::waitForScan() {
     if (m_thread.joinable()) m_thread.join();
@@ -249,7 +293,11 @@ void Library::scanThread(bool full) {
         if (!full) cache = m_cache;
     }
 
-    struct Item { fs::path path; uint64_t size; int64_t mtime; };
+    struct Item {
+        fs::path path;
+        uint64_t size;
+        int64_t mtime;
+    };
     std::vector<Item> items;
     std::error_code ec;
     for (const std::string& folder : folders) {
@@ -261,7 +309,8 @@ void Library::scanThread(bool full) {
             std::error_code e2;
             if (!it->is_regular_file(e2)) continue;
             std::wstring ext = it->path().extension().wstring();
-            for (auto& c : ext) c = (wchar_t)towlower(c);
+            for (auto& c : ext)
+                c = (wchar_t)towlower(c);
             if (!IsScannableExtension(ext)) continue;
             Item item;
             item.path = it->path();
@@ -276,7 +325,8 @@ void Library::scanThread(bool full) {
     const bool progressive = cache.empty();
     std::vector<std::optional<Track>> results(items.size());
     std::unique_ptr<std::atomic<uint8_t>[]> ready(new std::atomic<uint8_t>[items.size() ? items.size() : 1]);
-    for (size_t i = 0; i < items.size(); ++i) ready[i].store(0);
+    for (size_t i = 0; i < items.size(); ++i)
+        ready[i].store(0);
     std::atomic<size_t> next{0};
     std::atomic<int> parsed{0};
 
@@ -296,9 +346,12 @@ void Library::scanThread(bool full) {
                 if (ReadTrackInfo(it.path, t)) {
                     t.sizeBytes = it.size;
                     t.mtime = it.mtime;
-                    t.dateAdded = (c != cache.end() && c->second.dateAdded) ? c->second.dateAdded : CreationUnixSeconds(it.path);
-                    if (t.dateAdded == 0) t.dateAdded = (int64_t)std::chrono::duration_cast<std::chrono::seconds>(
-                        std::chrono::system_clock::now().time_since_epoch()).count();
+                    t.dateAdded =
+                        (c != cache.end() && c->second.dateAdded) ? c->second.dateAdded : CreationUnixSeconds(it.path);
+                    if (t.dateAdded == 0)
+                        t.dateAdded = (int64_t)std::chrono::duration_cast<std::chrono::seconds>(
+                                          std::chrono::system_clock::now().time_since_epoch())
+                                          .count();
                     results[i] = std::move(t);
                 } else {
                     Log("skipped (unreadable/unsupported): %s", PathToUtf8(it.path).c_str());
@@ -314,7 +367,8 @@ void Library::scanThread(bool full) {
     unsigned hw = std::max(1u, std::thread::hardware_concurrency());
     unsigned nthreads = std::min(hw, 4u);
     std::vector<std::thread> pool;
-    for (unsigned i = 0; i < nthreads; ++i) pool.emplace_back(worker);
+    for (unsigned i = 0; i < nthreads; ++i)
+        pool.emplace_back(worker);
 
     // First run (no cache): show tracks as they are found. Done from this thread only; a slot is read
     // only after its worker flagged it ready.
@@ -328,22 +382,26 @@ void Library::scanThread(bool full) {
             if (!partial.empty()) publish(BuildSnapshot(std::move(partial), ++m_version));
         }
     }
-    for (auto& th : pool) th.join();
+    for (auto& th : pool)
+        th.join();
 
     if (!m_cancel) {
         std::vector<Track> tracks;
         tracks.reserve(results.size());
-        for (auto& r : results) if (r) tracks.push_back(std::move(*r));
+        for (auto& r : results)
+            if (r) tracks.push_back(std::move(*r));
         auto snap = BuildSnapshot(std::move(tracks), ++m_version);
         {
             std::lock_guard<std::mutex> lock(m_mutex);
             m_cache.clear();
-            for (const Track& t : snap->tracks) m_cache[t.id] = t;
+            for (const Track& t : snap->tracks)
+                m_cache[t.id] = t;
             m_snapshot = snap;
         }
         saveCache(*snap);
         auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t0).count();
-        Log("scan finished: %zu tracks (%d parsed fresh) in %lld ms", snap->tracks.size(), parsed.load(), (long long)ms);
+        Log("scan finished: %zu tracks (%d parsed fresh) in %lld ms", snap->tracks.size(), parsed.load(),
+            (long long)ms);
     }
     CoUninitialize();
     m_scanning = false;
@@ -357,7 +415,10 @@ bool Library::openExternal(const std::string& path, Track& out) {
         std::lock_guard<std::mutex> lock(m_mutex);
         // A file that is already part of the library resolves to the library's entry.
         if (m_snapshot) {
-            if (const Track* lt = m_snapshot->find(t.id)) { out = *lt; return true; }
+            if (const Track* lt = m_snapshot->find(t.id)) {
+                out = *lt;
+                return true;
+            }
         }
         m_external[t.id] = t;
     }
@@ -368,7 +429,10 @@ bool Library::openExternal(const std::string& path, Track& out) {
 bool Library::resolve(TrackId id, Track& out) const {
     std::lock_guard<std::mutex> lock(m_mutex);
     if (m_snapshot) {
-        if (const Track* t = m_snapshot->find(id)) { out = *t; return true; }
+        if (const Track* t = m_snapshot->find(id)) {
+            out = *t;
+            return true;
+        }
     }
     auto it = m_external.find(id);
     if (it == m_external.end()) return false;
@@ -376,4 +440,4 @@ bool Library::resolve(TrackId id, Track& out) const {
     return true;
 }
 
-} // namespace vw
+}  // namespace vw

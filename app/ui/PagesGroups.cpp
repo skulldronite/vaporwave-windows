@@ -7,6 +7,7 @@
 #include "ui/Scroll.h"
 #include "ui/Shell.h"
 #include "util/Text.h"
+
 #include <algorithm>
 
 namespace cr {
@@ -15,8 +16,8 @@ namespace {
 
 struct Group {
     std::string title, subtitle, artistLower, titleLower;
-    int coverTrack = -1;                           // snapshot index of the song whose cover is shown
-    std::string customArt;                         // a playlist's own picture
+    int coverTrack = -1;    // snapshot index of the song whose cover is shown
+    std::string customArt;  // a playlist's own picture
     int count = 0, year = 0;
     int64_t added = 0;
     Detail detail;
@@ -24,7 +25,7 @@ struct Group {
 
 enum class Kind { Albums = 0, Artists = 1, Genres = 2, Playlists = 3 };
 
-} // namespace
+}  // namespace
 
 class GroupsPage : public Page {
 public:
@@ -37,8 +38,13 @@ public:
         auto titles = std::make_shared<Stack>(true);
         titles->flex = 1;
         titles->spacing = 2;
-        TextStyle t; t.size = 28; t.weight = 700; t.trim = false;
-        TextStyle s; s.size = 13.5f; s.trim = false;
+        TextStyle t;
+        t.size = 28;
+        t.weight = 700;
+        t.trim = false;
+        TextStyle s;
+        s.size = 13.5f;
+        s.trim = false;
         m_title = std::make_shared<Label>(names[(int)kind], t);
         m_sub = std::make_shared<Label>(L"", s, true);
         m_sub->width = 420;
@@ -53,7 +59,13 @@ public:
             add->tooltip = L"Create an empty playlist";
             controls->add(add);
         } else {
-            auto shuffle = std::make_shared<Button>(L"Shuffle", [] { auto all = AllTrackIndices(); if (!all.empty()) Ctl().shuffleIndices(all); }, true);
+            auto shuffle = std::make_shared<Button>(
+                L"Shuffle",
+                [] {
+                    auto all = AllTrackIndices();
+                    if (!all.empty()) Ctl().shuffleIndices(all);
+                },
+                true);
             shuffle->setDice(true);
             shuffle->tooltip = L"Play your whole library in a random order";
             controls->add(shuffle);
@@ -66,14 +78,24 @@ public:
             for (int k = 0; k < (int)sortNames().size(); ++k) {
                 MenuItem it;
                 it.label = sortNames()[(size_t)k];
-                it.glyph = SortGlyph(it.label.c_str()); it.systemIcon = true;
+                it.glyph = SortGlyph(it.label.c_str());
+                it.systemIcon = true;
                 it.checked = k == m_sort;
-                it.onClick = [this, k] { m_sort = k; recompute(); };
+                it.onClick = [this, k] {
+                    m_sort = k;
+                    recompute();
+                };
                 items.push_back(it);
             }
             ShowMenu(items, sb->toWindow(Point{0, sb->bounds().h + 4}));
         };
-        m_dirBtn = std::make_shared<IconButton>(L"\xE74A", 16, 40, [this] { m_asc = !m_asc; recompute(); }, false, L"Segoe Fluent Icons");
+        m_dirBtn = std::make_shared<IconButton>(
+            L"\xE74A", 16, 40,
+            [this] {
+                m_asc = !m_asc;
+                recompute();
+            },
+            false, L"Segoe Fluent Icons");
         m_dirBtn->a11y.name = L"Sort direction";
         m_dirBtn->tooltip = L"Sort direction";
         controls->add(m_sortBtn);
@@ -84,7 +106,8 @@ public:
         m_items = std::make_shared<VirtualItems>();
         m_items->grid = true;
         m_items->cellWidth = 190;
-        m_items->gapX = 4; m_items->gapY = 4;
+        m_items->gapX = 4;
+        m_items->gapY = 4;
         m_items->padding = Insets(18, 4, 6, 24);
         m_items->cellHeight = [](float w) { return w - 20 + 70; };
         bool circle = kind == Kind::Artists;
@@ -105,7 +128,8 @@ public:
         };
         add(m_scroll);
         recompute();
-        m_seenLib = Ctl().libSerial; m_seenUser = Ctl().userSerial;
+        m_seenLib = Ctl().libSerial;
+        m_seenUser = Ctl().userSerial;
     }
 
     void setFilter(const std::wstring& q) override {
@@ -117,7 +141,8 @@ public:
     void tick() override {
         auto& c = Ctl();
         if (m_seenLib != c.libSerial || (m_kind == Kind::Playlists && m_seenUser != c.userSerial)) {
-            m_seenLib = c.libSerial; m_seenUser = c.userSerial;
+            m_seenLib = c.libSerial;
+            m_seenUser = c.userSerial;
             recompute(true);
         }
     }
@@ -129,7 +154,16 @@ private:
         static const std::vector<const wchar_t*> artists = {L"Name", L"Songs", L"Date added"};
         static const std::vector<const wchar_t*> genres = {L"Name", L"Songs"};
         static const std::vector<const wchar_t*> lists = {L"Name", L"Songs"};
-        switch (m_kind) { case Kind::Albums: return albums; case Kind::Artists: return artists; case Kind::Genres: return genres; default: return lists; }
+        switch (m_kind) {
+        case Kind::Albums:
+            return albums;
+        case Kind::Artists:
+            return artists;
+        case Kind::Genres:
+            return genres;
+        default:
+            return lists;
+        }
     }
 
     void build() {
@@ -144,7 +178,9 @@ private:
                 g.title = a.name;
                 g.subtitle = a.artist + (a.year ? "  -  " + std::to_string(a.year) : "");
                 g.coverTrack = a.coverTrack;
-                g.count = (int)a.tracks.size(); g.year = a.year; g.added = a.latestAdded;
+                g.count = (int)a.tracks.size();
+                g.year = a.year;
+                g.added = a.latestAdded;
                 g.artistLower = vw::Lower(a.artist);
                 g.detail = Detail{Detail::Album, snap->tracks[(size_t)a.tracks[0]].albumKey, 0};
                 m_groups.push_back(std::move(g));
@@ -154,9 +190,11 @@ private:
             for (const auto& a : snap->artists) {
                 Group g;
                 g.title = a.name;
-                g.subtitle = std::to_string(a.albumCount) + (a.albumCount == 1 ? " album" : " albums") + "  -  " + std::to_string(a.tracks.size()) + " songs";
+                g.subtitle = std::to_string(a.albumCount) + (a.albumCount == 1 ? " album" : " albums") + "  -  " +
+                             std::to_string(a.tracks.size()) + " songs";
                 g.coverTrack = a.coverTrack;
-                g.count = (int)a.tracks.size(); g.added = a.latestAdded;
+                g.count = (int)a.tracks.size();
+                g.added = a.latestAdded;
                 g.detail = Detail{Detail::Artist, a.name, 0};
                 m_groups.push_back(std::move(g));
             }
@@ -167,7 +205,8 @@ private:
                 g.title = a.name;
                 g.subtitle = std::to_string(a.tracks.size()) + " songs";
                 g.coverTrack = a.coverTrack;
-                g.count = (int)a.tracks.size(); g.added = a.latestAdded;
+                g.count = (int)a.tracks.size();
+                g.added = a.latestAdded;
                 g.detail = Detail{Detail::Genre, a.name, 0};
                 m_groups.push_back(std::move(g));
             }
@@ -187,19 +226,30 @@ private:
             }
             break;
         }
-        for (auto& g : m_groups) g.titleLower = vw::Lower(g.title);
+        for (auto& g : m_groups)
+            g.titleLower = vw::Lower(g.title);
         if (!m_filter.empty())
-            m_groups.erase(std::remove_if(m_groups.begin(), m_groups.end(), [&](const Group& g) {
-                return !vw::ContainsNoCase(g.titleLower, m_filter) && !vw::ContainsNoCase(vw::Lower(g.subtitle), m_filter);
-            }), m_groups.end());
+            m_groups.erase(std::remove_if(m_groups.begin(), m_groups.end(),
+                                          [&](const Group& g) {
+                                              return !vw::ContainsNoCase(g.titleLower, m_filter) &&
+                                                     !vw::ContainsNoCase(vw::Lower(g.subtitle), m_filter);
+                                          }),
+                           m_groups.end());
         std::stable_sort(m_groups.begin(), m_groups.end(), [&](const Group& a, const Group& b) {
             int c = 0;
             const wchar_t* name = sortNames()[(size_t)std::min(m_sort, (int)sortNames().size() - 1)];
-            if (!wcscmp(name, L"Name")) c = vw::CompareNoCase(a.title, b.title);
-            else if (!wcscmp(name, L"Artist")) { c = a.artistLower.compare(b.artistLower); if (!c) c = vw::CompareNoCase(a.title, b.title); }
-            else if (!wcscmp(name, L"Year")) { c = a.year < b.year ? -1 : (a.year > b.year ? 1 : vw::CompareNoCase(a.title, b.title)); }
-            else if (!wcscmp(name, L"Songs")) { c = a.count < b.count ? -1 : (a.count > b.count ? 1 : vw::CompareNoCase(a.title, b.title)); }
-            else if (!wcscmp(name, L"Date added")) { c = a.added < b.added ? -1 : (a.added > b.added ? 1 : vw::CompareNoCase(a.title, b.title)); }
+            if (!wcscmp(name, L"Name"))
+                c = vw::CompareNoCase(a.title, b.title);
+            else if (!wcscmp(name, L"Artist")) {
+                c = a.artistLower.compare(b.artistLower);
+                if (!c) c = vw::CompareNoCase(a.title, b.title);
+            } else if (!wcscmp(name, L"Year")) {
+                c = a.year < b.year ? -1 : (a.year > b.year ? 1 : vw::CompareNoCase(a.title, b.title));
+            } else if (!wcscmp(name, L"Songs")) {
+                c = a.count < b.count ? -1 : (a.count > b.count ? 1 : vw::CompareNoCase(a.title, b.title));
+            } else if (!wcscmp(name, L"Date added")) {
+                c = a.added < b.added ? -1 : (a.added > b.added ? 1 : vw::CompareNoCase(a.title, b.title));
+            }
             return m_asc ? c < 0 : c > 0;
         });
     }
@@ -241,31 +291,44 @@ private:
                 std::vector<MenuItem> items;
                 items.push_back({L"Play", mat::Play, L"", [id] { playPlaylist(id, false); }});
                 items.push_back({L"Shuffle", mat::Shuffle, L"", [id] { playPlaylist(id, true); }});
-                MenuItem sep; sep.separator = true; items.push_back(sep);
+                MenuItem sep;
+                sep.separator = true;
+                items.push_back(sep);
                 items.push_back({L"Change artwork...", L"", L"", [id] { ShowPlaylistArtwork(id); }});
                 items.push_back({L"Rename", L"", L"", [id, name] {
-                    ShowTextDialog(L"Rename playlist", L"Playlist name", name, L"Rename", [id](const std::wstring& n) {
-                        Ctl().user.renamePlaylist(id, vw::Narrow(n));
-                        Ctl().notifyUserChanged();
-                    });
-                }});
+                                     ShowTextDialog(L"Rename playlist", L"Playlist name", name, L"Rename",
+                                                    [id](const std::wstring& n) {
+                                                        Ctl().user.renamePlaylist(id, vw::Narrow(n));
+                                                        Ctl().notifyUserChanged();
+                                                    });
+                                 }});
                 items.push_back({L"Delete", L"", L"", [id, name] {
-                    ShowDialog(L"Delete playlist?", L"\"" + name + L"\" will be removed. Your songs stay in the library.",
-                               {{L"Cancel", false, nullptr}, {L"Delete", true, [id] { Ctl().user.deletePlaylist(id); Ctl().notifyUserChanged(); H()->showToast(L"Playlist deleted"); }}});
-                }});
+                                     ShowDialog(L"Delete playlist?",
+                                                L"\"" + name + L"\" will be removed. Your songs stay in the library.",
+                                                {{L"Cancel", false, nullptr}, {L"Delete", true, [id] {
+                                                                                   Ctl().user.deletePlaylist(id);
+                                                                                   Ctl().notifyUserChanged();
+                                                                                   H()->showToast(L"Playlist deleted");
+                                                                               }}});
+                                 }});
                 ShowMenu(items, at);
             };
-        } else card.onContext = nullptr;
+        } else
+            card.onContext = nullptr;
     }
 
     static void playPlaylist(uint64_t id, bool shuffle) {
-        if (auto* pl = Ctl().user.findPlaylist(id)) if (!pl->tracks.empty()) Ctl().playIds(pl->tracks, 0, shuffle);
+        if (auto* pl = Ctl().user.findPlaylist(id))
+            if (!pl->tracks.empty()) Ctl().playIds(pl->tracks, 0, shuffle);
     }
 
     void newPlaylist() {
         ShowTextDialog(L"New playlist", L"Playlist name", L"", L"Create", [](const std::wstring& name) {
             std::string n = vw::Narrow(name);
-            if (Ctl().user.playlistNameTaken(n)) { H()->showToast(L"A playlist with that name already exists"); return; }
+            if (Ctl().user.playlistNameTaken(n)) {
+                H()->showToast(L"A playlist with that name already exists");
+                return;
+            }
             Ctl().user.createPlaylist(n);
             Ctl().notifyUserChanged();
         });
@@ -284,6 +347,8 @@ private:
     uint64_t m_seenLib = 0, m_seenUser = 0;
 };
 
-std::shared_ptr<Page> MakeGroupsPage(int kind) { return std::make_shared<GroupsPage>((Kind)kind); }
+std::shared_ptr<Page> MakeGroupsPage(int kind) {
+    return std::make_shared<GroupsPage>((Kind)kind);
+}
 
-} // namespace cr
+}  // namespace cr

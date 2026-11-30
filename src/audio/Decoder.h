@@ -23,4 +23,4 @@ public:
 // (M4A, AAC, WMA, ...) through Windows Media Foundation, which carries the platform's codec licences.
 std::unique_ptr<IDecoder> CreateDecoderFor(const std::wstring& path);
 
-} // namespace vw
+}  // namespace vw

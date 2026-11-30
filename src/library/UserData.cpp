@@ -1,8 +1,11 @@
 #include "library/UserData.h"
+
+#include "json/json.hpp"
 #include "util/Log.h"
 #include "util/Text.h"
-#include "json/json.hpp"
+
 #include <windows.h>
+
 #include <algorithm>
 #include <chrono>
 #include <fstream>
@@ -22,7 +25,9 @@ static int64_t UnixNow() {
     return duration_cast<seconds>(system_clock::now().time_since_epoch()).count();
 }
 
-static fs::path StatePath() { return AppDataDir() / L"state.json"; }
+static fs::path StatePath() {
+    return AppDataDir() / L"state.json";
+}
 
 void UserData::load() {
     std::ifstream f(StatePath(), std::ios::binary);
@@ -36,25 +41,30 @@ void UserData::load() {
                 st.appearance = std::clamp(s.value("appearance", st.appearance), 0, 2);
                 st.oled = s.value("oled", st.oled);
                 for (int m = 0; m < 2; ++m) {
-                    st.colorKind[m] = std::clamp(s.value(m ? "colorKindDark" : "colorKindLight", st.colorKind[m]), 0, 2);
+                    st.colorKind[m] =
+                        std::clamp(s.value(m ? "colorKindDark" : "colorKindLight", st.colorKind[m]), 0, 2);
                     const char* key = m ? "customDark" : "customLight";
                     if (s.contains(key) && s[key].is_array() && s[key].size() == 3)
-                        for (int i = 0; i < 3; ++i) st.customRgb[m][i] = s[key][i].get<float>();
+                        for (int i = 0; i < 3; ++i)
+                            st.customRgb[m][i] = s[key][i].get<float>();
                 }
             } else if (s.contains("themeMode")) {
                 // settings from before System / Light / Dark: Neon, Dark, OLED, Light, Custom
                 int old = s.value("themeMode", 0);
                 float acc[3] = {st.customRgb[1][0], st.customRgb[1][1], st.customRgb[1][2]};
                 if (s.contains("customAccent") && s["customAccent"].is_array() && s["customAccent"].size() == 3)
-                    for (int i = 0; i < 3; ++i) acc[i] = s["customAccent"][i].get<float>();
+                    for (int i = 0; i < 3; ++i)
+                        acc[i] = s["customAccent"][i].get<float>();
                 bool light = old == 3 || (old == 4 && s.value("customLight", false));
                 st.appearance = light ? 1 : 2;
                 st.oled = old == 2;
                 int m = light ? 0 : 1;
-                if (old == 0) st.colorKind[1] = 1;                                   // Neon
-                else if (old == 1 || old == 2 || old == 4) {                        // Dark / OLED / Custom used the picked colour
+                if (old == 0)
+                    st.colorKind[1] = 1;                      // Neon
+                else if (old == 1 || old == 2 || old == 4) {  // Dark / OLED / Custom used the picked colour
                     st.colorKind[m] = 2;
-                    for (int i = 0; i < 3; ++i) st.customRgb[m][i] = acc[i];
+                    for (int i = 0; i < 3; ++i)
+                        st.customRgb[m][i] = acc[i];
                 }
             }
             st.artColors = s.value("artColors", st.artColors);
@@ -66,7 +76,8 @@ void UserData::load() {
             st.linkSpeedPitch = s.value("linkSpeedPitch", st.linkSpeedPitch);
             st.eqEnabled = s.value("eqEnabled", st.eqEnabled);
             if (s.contains("eqGains") && s["eqGains"].is_array())
-                for (size_t i = 0; i < st.eqGains.size() && i < s["eqGains"].size(); ++i) st.eqGains[i] = s["eqGains"][i].get<float>();
+                for (size_t i = 0; i < st.eqGains.size() && i < s["eqGains"].size(); ++i)
+                    st.eqGains[i] = s["eqGains"][i].get<float>();
             st.repeatMode = s.value("repeatMode", st.repeatMode);
             st.shuffle = s.value("shuffle", st.shuffle);
             if (s.contains("folders")) st.folders = s["folders"].get<std::vector<std::string>>();
@@ -75,7 +86,8 @@ void UserData::load() {
             st.lastTrackPath = s.value("lastTrackPath", "");
         }
         if (j.contains("favourites"))
-            for (const auto& v : j["favourites"]) favourites.insert(v.get<uint64_t>());
+            for (const auto& v : j["favourites"])
+                favourites.insert(v.get<uint64_t>());
         if (j.contains("playlists"))
             for (const auto& p : j["playlists"]) {
                 Playlist pl;
@@ -83,7 +95,9 @@ void UserData::load() {
                 pl.name = p.value("name", "Playlist");
                 pl.coverTrack = p.value("cover", (uint64_t)0);
                 pl.customArt = p.value("art", std::string());
-                if (p.contains("tracks")) for (const auto& v : p["tracks"]) pl.tracks.push_back(v.get<uint64_t>());
+                if (p.contains("tracks"))
+                    for (const auto& v : p["tracks"])
+                        pl.tracks.push_back(v.get<uint64_t>());
                 if (pl.id) playlists.push_back(std::move(pl));
             }
         if (j.contains("stats"))
@@ -115,34 +129,56 @@ void UserData::save() {
     json j;
     json s;
     const Settings& st = settings;
-    s["appearance"] = st.appearance; s["oled"] = st.oled;
-    s["colorKindLight"] = st.colorKind[0]; s["colorKindDark"] = st.colorKind[1];
+    s["appearance"] = st.appearance;
+    s["oled"] = st.oled;
+    s["colorKindLight"] = st.colorKind[0];
+    s["colorKindDark"] = st.colorKind[1];
     s["customLight"] = {st.customRgb[0][0], st.customRgb[0][1], st.customRgb[0][2]};
     s["customDark"] = {st.customRgb[1][0], st.customRgb[1][1], st.customRgb[1][2]};
-    s["artColors"] = st.artColors; s["barArtColors"] = st.barArtColors; s["skipSplash"] = st.skipSplash;
-    s["volume"] = st.volume; s["speed"] = st.speed; s["pitch"] = st.pitch; s["linkSpeedPitch"] = st.linkSpeedPitch;
-    s["eqEnabled"] = st.eqEnabled; s["eqGains"] = st.eqGains;
-    s["repeatMode"] = st.repeatMode; s["shuffle"] = st.shuffle; s["folders"] = st.folders;
-    s["lastTrackId"] = st.lastTrackId; s["lastPositionSec"] = st.lastPositionSec; s["lastTrackPath"] = st.lastTrackPath;
+    s["artColors"] = st.artColors;
+    s["barArtColors"] = st.barArtColors;
+    s["skipSplash"] = st.skipSplash;
+    s["volume"] = st.volume;
+    s["speed"] = st.speed;
+    s["pitch"] = st.pitch;
+    s["linkSpeedPitch"] = st.linkSpeedPitch;
+    s["eqEnabled"] = st.eqEnabled;
+    s["eqGains"] = st.eqGains;
+    s["repeatMode"] = st.repeatMode;
+    s["shuffle"] = st.shuffle;
+    s["folders"] = st.folders;
+    s["lastTrackId"] = st.lastTrackId;
+    s["lastPositionSec"] = st.lastPositionSec;
+    s["lastTrackPath"] = st.lastTrackPath;
     j["settings"] = s;
     j["favourites"] = json::array();
-    for (TrackId id : favourites) j["favourites"].push_back(id);
+    for (TrackId id : favourites)
+        j["favourites"].push_back(id);
     j["playlists"] = json::array();
     for (const Playlist& p : playlists) {
         json pj;
-        pj["id"] = p.id; pj["name"] = p.name; pj["cover"] = p.coverTrack; pj["art"] = p.customArt; pj["tracks"] = p.tracks;
+        pj["id"] = p.id;
+        pj["name"] = p.name;
+        pj["cover"] = p.coverTrack;
+        pj["art"] = p.customArt;
+        pj["tracks"] = p.tracks;
         j["playlists"].push_back(pj);
     }
     j["stats"] = json::array();
-    for (auto& [id, ps] : stats) j["stats"].push_back({{"id", id}, {"c", ps.count}, {"l", ps.last}});
+    for (auto& [id, ps] : stats)
+        j["stats"].push_back({{"id", id}, {"c", ps.count}, {"l", ps.last}});
     j["recents"] = json::array();
-    for (const RecentFile& r : recents) j["recents"].push_back({{"path", r.path}, {"title", r.title}, {"at", r.openedAt}, {"size", r.sizeBytes}});
+    for (const RecentFile& r : recents)
+        j["recents"].push_back({{"path", r.path}, {"title", r.title}, {"at", r.openedAt}, {"size", r.sizeBytes}});
     j["searchHistory"] = searchHistory;
 
     fs::path tmp = AppDataDir() / L"state.json.tmp";
     {
         std::ofstream f(tmp, std::ios::binary | std::ios::trunc);
-        if (!f) { Log("cannot write state"); return; }
+        if (!f) {
+            Log("cannot write state");
+            return;
+        }
         f << j.dump(1);
     }
     MoveFileExW(tmp.c_str(), StatePath().c_str(), MOVEFILE_REPLACE_EXISTING);
@@ -160,8 +196,11 @@ void UserData::toggleFavourite(TrackId id) {
 
 uint64_t UserData::createPlaylist(const std::string& name) {
     Playlist p;
-    p.id = (uint64_t)std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::system_clock::now().time_since_epoch()).count();
-    for (const Playlist& e : playlists) if (e.id == p.id) ++p.id;
+    p.id = (uint64_t)std::chrono::duration_cast<std::chrono::microseconds>(
+               std::chrono::system_clock::now().time_since_epoch())
+               .count();
+    for (const Playlist& e : playlists)
+        if (e.id == p.id) ++p.id;
     p.name = Trim(name).empty() ? "New Playlist" : Trim(name);
     playlists.push_back(p);
     markDirty();
@@ -169,7 +208,8 @@ uint64_t UserData::createPlaylist(const std::string& name) {
 }
 
 Playlist* UserData::findPlaylist(uint64_t id) {
-    for (Playlist& p : playlists) if (p.id == id) return &p;
+    for (Playlist& p : playlists)
+        if (p.id == id) return &p;
     return nullptr;
 }
 
@@ -180,23 +220,42 @@ static void RemoveArtFile(const std::string& path) {
 }
 
 void UserData::setPlaylistImage(uint64_t id, const std::string& pngPath) {
-    if (Playlist* p = findPlaylist(id)) { if (p->customArt != pngPath) RemoveArtFile(p->customArt); p->customArt = pngPath; p->coverTrack = 0; markDirty(); }
+    if (Playlist* p = findPlaylist(id)) {
+        if (p->customArt != pngPath) RemoveArtFile(p->customArt);
+        p->customArt = pngPath;
+        p->coverTrack = 0;
+        markDirty();
+    }
 }
 void UserData::setPlaylistCover(uint64_t id, TrackId track) {
-    if (Playlist* p = findPlaylist(id)) { RemoveArtFile(p->customArt); p->customArt.clear(); p->coverTrack = track; markDirty(); }
+    if (Playlist* p = findPlaylist(id)) {
+        RemoveArtFile(p->customArt);
+        p->customArt.clear();
+        p->coverTrack = track;
+        markDirty();
+    }
 }
 void UserData::clearPlaylistArt(uint64_t id) {
-    if (Playlist* p = findPlaylist(id)) { RemoveArtFile(p->customArt); p->customArt.clear(); p->coverTrack = 0; markDirty(); }
+    if (Playlist* p = findPlaylist(id)) {
+        RemoveArtFile(p->customArt);
+        p->customArt.clear();
+        p->coverTrack = 0;
+        markDirty();
+    }
 }
 
 void UserData::deletePlaylist(uint64_t id) {
     if (Playlist* p = findPlaylist(id)) RemoveArtFile(p->customArt);
-    playlists.erase(std::remove_if(playlists.begin(), playlists.end(), [&](const Playlist& p) { return p.id == id; }), playlists.end());
+    playlists.erase(std::remove_if(playlists.begin(), playlists.end(), [&](const Playlist& p) { return p.id == id; }),
+                    playlists.end());
     markDirty();
 }
 
 void UserData::renamePlaylist(uint64_t id, const std::string& name) {
-    if (Playlist* p = findPlaylist(id)) { if (!Trim(name).empty()) p->name = Trim(name); markDirty(); }
+    if (Playlist* p = findPlaylist(id)) {
+        if (!Trim(name).empty()) p->name = Trim(name);
+        markDirty();
+    }
 }
 
 bool UserData::addToPlaylist(uint64_t id, TrackId track) {
@@ -227,7 +286,8 @@ void UserData::movePlaylistTrack(uint64_t id, size_t from, size_t to) {
 
 bool UserData::playlistNameTaken(const std::string& name) const {
     std::string n = Lower(Trim(name));
-    for (const Playlist& p : playlists) if (Lower(p.name) == n) return true;
+    for (const Playlist& p : playlists)
+        if (Lower(p.name) == n) return true;
     return false;
 }
 
@@ -239,16 +299,21 @@ void UserData::recordPlay(TrackId id) {
 }
 
 void UserData::addRecent(const std::string& path, const std::string& title, uint64_t sizeBytes) {
-    recents.erase(std::remove_if(recents.begin(), recents.end(), [&](const RecentFile& r) { return r.path == path; }), recents.end());
+    recents.erase(std::remove_if(recents.begin(), recents.end(), [&](const RecentFile& r) { return r.path == path; }),
+                  recents.end());
     RecentFile r;
-    r.path = path; r.title = title; r.openedAt = UnixNow(); r.sizeBytes = sizeBytes;
+    r.path = path;
+    r.title = title;
+    r.openedAt = UnixNow();
+    r.sizeBytes = sizeBytes;
     recents.insert(recents.begin(), std::move(r));
     if (recents.size() > 20) recents.resize(20);
     markDirty();
 }
 
 void UserData::removeRecent(const std::string& path) {
-    recents.erase(std::remove_if(recents.begin(), recents.end(), [&](const RecentFile& r) { return r.path == path; }), recents.end());
+    recents.erase(std::remove_if(recents.begin(), recents.end(), [&](const RecentFile& r) { return r.path == path; }),
+                  recents.end());
     markDirty();
 }
 
@@ -256,7 +321,9 @@ void UserData::addSearchHistory(const std::string& query) {
     std::string q = Trim(query);
     if (q.empty()) return;
     std::string lq = Lower(q);
-    searchHistory.erase(std::remove_if(searchHistory.begin(), searchHistory.end(), [&](const std::string& s) { return Lower(s) == lq; }), searchHistory.end());
+    searchHistory.erase(std::remove_if(searchHistory.begin(), searchHistory.end(),
+                                       [&](const std::string& s) { return Lower(s) == lq; }),
+                        searchHistory.end());
     searchHistory.insert(searchHistory.begin(), q);
     if (searchHistory.size() > 20) searchHistory.resize(20);
     markDirty();
@@ -270,8 +337,10 @@ void UserData::removeSearchHistory(const std::string& query) {
 // -------------------------------------------------------------------------------------------------
 std::vector<int> RecentlyAddedTracks(const LibrarySnapshot& snap, size_t limit) {
     std::vector<int> idx;
-    for (int i = 0; i < (int)snap.tracks.size(); ++i) if (snap.tracks[(size_t)i].dateAdded > 0) idx.push_back(i);
-    std::stable_sort(idx.begin(), idx.end(), [&](int a, int b) { return snap.tracks[(size_t)a].dateAdded > snap.tracks[(size_t)b].dateAdded; });
+    for (int i = 0; i < (int)snap.tracks.size(); ++i)
+        if (snap.tracks[(size_t)i].dateAdded > 0) idx.push_back(i);
+    std::stable_sort(idx.begin(), idx.end(),
+                     [&](int a, int b) { return snap.tracks[(size_t)a].dateAdded > snap.tracks[(size_t)b].dateAdded; });
     if (idx.size() > limit) idx.resize(limit);
     return idx;
 }
@@ -285,7 +354,8 @@ std::vector<int> MostPlayedTracks(const LibrarySnapshot& snap, const UserData& u
     }
     std::stable_sort(v.begin(), v.end(), [](auto& a, auto& b) { return a.first > b.first; });
     std::vector<int> out;
-    for (size_t i = 0; i < v.size() && i < limit; ++i) out.push_back(v[i].second);
+    for (size_t i = 0; i < v.size() && i < limit; ++i)
+        out.push_back(v[i].second);
     return out;
 }
 
@@ -298,8 +368,9 @@ std::vector<int> RecentlyPlayedTracks(const LibrarySnapshot& snap, const UserDat
     }
     std::stable_sort(v.begin(), v.end(), [](auto& a, auto& b) { return a.first > b.first; });
     std::vector<int> out;
-    for (size_t i = 0; i < v.size() && i < limit; ++i) out.push_back(v[i].second);
+    for (size_t i = 0; i < v.size() && i < limit; ++i)
+        out.push_back(v[i].second);
     return out;
 }
 
-} // namespace vw
+}  // namespace vw

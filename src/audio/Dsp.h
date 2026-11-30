@@ -31,9 +31,9 @@ public:
     static constexpr int kFft = 1024;
 
     void init(float sampleRate);
-    void push(const float* mono, int n);                 // audio thread
-    void read(float* out, int count) const;              // any thread
-    void decay(float amount);                            // audio thread, when nothing is playing
+    void push(const float* mono, int n);     // audio thread
+    void read(float* out, int count) const;  // any thread
+    void decay(float amount);                // audio thread, when nothing is playing
 
 private:
     void compute();
@@ -47,4 +47,4 @@ private:
     std::atomic<float> m_bands[kBands];
 };
 
-} // namespace vw
+}  // namespace vw

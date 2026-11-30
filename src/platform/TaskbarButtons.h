@@ -1,5 +1,6 @@
 #pragma once
 #include "platform/Smtc.h"
+
 #include <windows.h>
 
 struct ITaskbarList3;
@@ -24,4 +25,4 @@ private:
     bool m_playing = false, m_added = false;
 };
 
-} // namespace vw
+}  // namespace vw

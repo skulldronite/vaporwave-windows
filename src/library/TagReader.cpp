@@ -1,9 +1,11 @@
 #include "library/TagReader.h"
+
 #include "library/Genres.h"
 #include "util/Text.h"
+
+#include <algorithm>
 #include <cstdio>
 #include <cstring>
-#include <algorithm>
 #include <functional>
 #include <map>
 
@@ -27,7 +29,9 @@ struct FileReader {
             _fseeki64(f, 0, SEEK_SET);
         }
     }
-    ~FileReader() { if (f) fclose(f); }
+    ~FileReader() {
+        if (f) fclose(f);
+    }
     FileReader(const FileReader&) = delete;
     FileReader& operator=(const FileReader&) = delete;
     bool ok() const { return f != nullptr; }
@@ -45,24 +49,42 @@ struct FileReader {
     }
 };
 
-inline uint32_t be32(const uint8_t* p) { return ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) | ((uint32_t)p[2] << 8) | p[3]; }
-inline uint32_t be24(const uint8_t* p) { return ((uint32_t)p[0] << 16) | ((uint32_t)p[1] << 8) | p[2]; }
-inline uint32_t be16(const uint8_t* p) { return ((uint32_t)p[0] << 8) | p[1]; }
-inline uint32_t le32(const uint8_t* p) { return ((uint32_t)p[3] << 24) | ((uint32_t)p[2] << 16) | ((uint32_t)p[1] << 8) | p[0]; }
-inline uint32_t le16(const uint8_t* p) { return ((uint32_t)p[1] << 8) | p[0]; }
-inline uint32_t synchsafe(const uint8_t* p) { return ((p[0] & 0x7Fu) << 21) | ((p[1] & 0x7Fu) << 14) | ((p[2] & 0x7Fu) << 7) | (p[3] & 0x7Fu); }
+inline uint32_t be32(const uint8_t* p) {
+    return ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) | ((uint32_t)p[2] << 8) | p[3];
+}
+inline uint32_t be24(const uint8_t* p) {
+    return ((uint32_t)p[0] << 16) | ((uint32_t)p[1] << 8) | p[2];
+}
+inline uint32_t be16(const uint8_t* p) {
+    return ((uint32_t)p[0] << 8) | p[1];
+}
+inline uint32_t le32(const uint8_t* p) {
+    return ((uint32_t)p[3] << 24) | ((uint32_t)p[2] << 16) | ((uint32_t)p[1] << 8) | p[0];
+}
+inline uint32_t le16(const uint8_t* p) {
+    return ((uint32_t)p[1] << 8) | p[0];
+}
+inline uint32_t synchsafe(const uint8_t* p) {
+    return ((p[0] & 0x7Fu) << 21) | ((p[1] & 0x7Fu) << 14) | ((p[2] & 0x7Fu) << 7) | (p[3] & 0x7Fu);
+}
 
 int LeadingInt(const std::string& s) {
     int v = 0;
     size_t i = 0;
-    while (i < s.size() && (s[i] == ' ')) ++i;
+    while (i < s.size() && (s[i] == ' '))
+        ++i;
     bool any = false;
-    for (; i < s.size() && s[i] >= '0' && s[i] <= '9'; ++i) { v = v * 10 + (s[i] - '0'); any = true; if (v > 100000) break; }
+    for (; i < s.size() && s[i] >= '0' && s[i] <= '9'; ++i) {
+        v = v * 10 + (s[i] - '0');
+        any = true;
+        if (v > 100000) break;
+    }
     return any ? v : 0;
 }
 
 std::string StripNuls(std::string s) {
-    while (!s.empty() && s.back() == '\0') s.pop_back();
+    while (!s.empty() && s.back() == '\0')
+        s.pop_back();
     return s;
 }
 
@@ -85,19 +107,23 @@ using Comments = std::vector<std::pair<std::string, std::string>>;
 bool ParseVorbisComments(const uint8_t* d, size_t n, Comments& out) {
     size_t p = 0;
     if (n < 8) return false;
-    uint32_t vendor = le32(d); p = 4 + (size_t)vendor;
+    uint32_t vendor = le32(d);
+    p = 4 + (size_t)vendor;
     if (p + 4 > n) return false;
-    uint32_t count = le32(d + p); p += 4;
+    uint32_t count = le32(d + p);
+    p += 4;
     for (uint32_t i = 0; i < count; ++i) {
         if (p + 4 > n) break;
-        uint32_t len = le32(d + p); p += 4;
+        uint32_t len = le32(d + p);
+        p += 4;
         if (len > n - p) break;
         std::string c((const char*)d + p, len);
         p += len;
         size_t eq = c.find('=');
         if (eq == std::string::npos || eq == 0) continue;
         std::string key = c.substr(0, eq);
-        for (auto& ch : key) if (ch >= 'a' && ch <= 'z') ch = (char)(ch - 32);
+        for (auto& ch : key)
+            if (ch >= 'a' && ch <= 'z') ch = (char)(ch - 32);
         out.emplace_back(key, c.substr(eq + 1));
     }
     return true;
@@ -105,11 +131,13 @@ bool ParseVorbisComments(const uint8_t* d, size_t n, Comments& out) {
 
 std::vector<std::string> CommentAll(const Comments& c, const char* key) {
     std::vector<std::string> v;
-    for (auto& kv : c) if (kv.first == key) v.push_back(kv.second);
+    for (auto& kv : c)
+        if (kv.first == key) v.push_back(kv.second);
     return v;
 }
 std::string CommentFirst(const Comments& c, const char* key) {
-    for (auto& kv : c) if (kv.first == key) return kv.second;
+    for (auto& kv : c)
+        if (kv.first == key) return kv.second;
     return {};
 }
 
@@ -138,7 +166,7 @@ struct Id3Tag {
     bool ok = false;
     int ver = 0;
     uint8_t flags = 0;
-    uint64_t end = 0;   // first byte after the tag (including padding)
+    uint64_t end = 0;  // first byte after the tag (including padding)
 };
 
 Id3Tag ParseId3Header(FileReader& r, uint64_t at = 0) {
@@ -166,7 +194,7 @@ std::vector<uint8_t> Deunsync(const std::vector<uint8_t>& in) {
 }
 
 struct Id3FrameInfo {
-    std::string id;       // normalised to 4 chars when possible (v2.2 ids are mapped)
+    std::string id;  // normalised to 4 chars when possible (v2.2 ids are mapped)
     uint64_t dataOff = 0;
     uint32_t size = 0;
     bool unsync = false;
@@ -183,7 +211,7 @@ std::string MapV22(const std::string& id) {
 template <class F>
 void ForEachId3Frame(FileReader& r, const Id3Tag& tag, F&& cb) {
     uint64_t pos = 10;
-    if (tag.flags & 0x40) { // extended header
+    if (tag.flags & 0x40) {  // extended header
         uint8_t e[4];
         if (!r.read(10, e, 4)) return;
         pos = 10 + (tag.ver == 4 ? synchsafe(e) : be32(e) + 4);
@@ -192,7 +220,7 @@ void ForEachId3Frame(FileReader& r, const Id3Tag& tag, F&& cb) {
     while (pos + hdr <= tag.end) {
         uint8_t h[10];
         if (!r.read(pos, h, hdr)) break;
-        if (h[0] == 0) break; // padding
+        if (h[0] == 0) break;  // padding
         Id3FrameInfo f;
         uint32_t flags = 0;
         if (tag.ver == 2) {
@@ -209,12 +237,21 @@ void ForEachId3Frame(FileReader& r, const Id3Tag& tag, F&& cb) {
 
         bool skip = false;
         if (tag.ver == 3) {
-            if (flags & 0x00C0) skip = true;             // compressed / encrypted
-            if (flags & 0x0020) { f.dataOff += 1; if (f.size) f.size -= 1; } // grouping byte
+            if (flags & 0x00C0) skip = true;  // compressed / encrypted
+            if (flags & 0x0020) {
+                f.dataOff += 1;
+                if (f.size) f.size -= 1;
+            }  // grouping byte
         } else if (tag.ver == 4) {
-            if (flags & 0x000C) skip = true;             // compressed / encrypted
-            if (flags & 0x0040) { f.dataOff += 1; if (f.size) f.size -= 1; } // grouping byte
-            if (flags & 0x0001) { f.dataOff += 4; f.size = f.size > 4 ? f.size - 4 : 0; } // data length indicator
+            if (flags & 0x000C) skip = true;  // compressed / encrypted
+            if (flags & 0x0040) {
+                f.dataOff += 1;
+                if (f.size) f.size -= 1;
+            }  // grouping byte
+            if (flags & 0x0001) {
+                f.dataOff += 4;
+                f.size = f.size > 4 ? f.size - 4 : 0;
+            }  // data length indicator
             if (flags & 0x0002) f.unsync = true;
         }
         if (tag.ver == 3 && (tag.flags & 0x80)) f.unsync = true;
@@ -248,14 +285,22 @@ std::vector<std::string> DecodeId3Strings(const uint8_t* d, size_t n, size_t sta
             size_t s = a;
             bool be = (enc == 2);
             if (b - s >= 2) {
-                if (d[s] == 0xFF && d[s + 1] == 0xFE) { be = false; s += 2; }
-                else if (d[s] == 0xFE && d[s + 1] == 0xFF) { be = true; s += 2; }
+                if (d[s] == 0xFF && d[s + 1] == 0xFE) {
+                    be = false;
+                    s += 2;
+                } else if (d[s] == 0xFE && d[s + 1] == 0xFF) {
+                    be = true;
+                    s += 2;
+                }
             }
             if (b > s) out.push_back(StripNuls(Utf16ToUtf8((const char*)d + s, (b - s) & ~(size_t)1, be)));
         };
         size_t a = p;
         for (size_t i = p; i + 1 < n; i += 2) {
-            if (d[i] == 0 && d[i + 1] == 0) { emit16(a, i); a = i + 2; }
+            if (d[i] == 0 && d[i + 1] == 0) {
+                emit16(a, i);
+                a = i + 2;
+            }
         }
         if (a + 1 < n) emit16(a, n);
     }
@@ -265,14 +310,19 @@ std::vector<std::string> DecodeId3Strings(const uint8_t* d, size_t n, size_t sta
 // Skips an encoded, terminated string starting at `p`; returns the offset after the terminator.
 size_t SkipId3String(const uint8_t* d, size_t n, size_t p, uint8_t enc) {
     if (enc == 1 || enc == 2) {
-        for (size_t i = p; i + 1 < n; i += 2) if (d[i] == 0 && d[i + 1] == 0) return i + 2;
+        for (size_t i = p; i + 1 < n; i += 2)
+            if (d[i] == 0 && d[i + 1] == 0) return i + 2;
         return n;
     }
-    for (size_t i = p; i < n; ++i) if (d[i] == 0) return i + 1;
+    for (size_t i = p; i < n; ++i)
+        if (d[i] == 0) return i + 1;
     return n;
 }
 
-struct MpegHeader { int version = 0, layer = 0, bitrate = 0, sampleRate = 0, channels = 2, spf = 0, frameSize = 0; bool crc = false; };
+struct MpegHeader {
+    int version = 0, layer = 0, bitrate = 0, sampleRate = 0, channels = 2, spf = 0, frameSize = 0;
+    bool crc = false;
+};
 
 bool ParseMpegHeader(uint32_t h, MpegHeader& m) {
     if ((h & 0xFFE00000u) != 0xFFE00000u) return false;
@@ -280,14 +330,12 @@ bool ParseMpegHeader(uint32_t h, MpegHeader& m) {
     if (vbits == 1 || lbits == 0 || br == 0 || br == 15 || sr == 3) return false;
     m.version = vbits == 3 ? 1 : (vbits == 2 ? 2 : 25);
     m.layer = 4 - lbits;
-    static const int br1[3][15] = {
-        {0, 32, 64, 96, 128, 160, 192, 224, 256, 288, 320, 352, 384, 416, 448},
-        {0, 32, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384},
-        {0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320}};
-    static const int br2[3][15] = {
-        {0, 32, 48, 56, 64, 80, 96, 112, 128, 144, 160, 176, 192, 224, 256},
-        {0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160},
-        {0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160}};
+    static const int br1[3][15] = {{0, 32, 64, 96, 128, 160, 192, 224, 256, 288, 320, 352, 384, 416, 448},
+                                   {0, 32, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384},
+                                   {0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320}};
+    static const int br2[3][15] = {{0, 32, 48, 56, 64, 80, 96, 112, 128, 144, 160, 176, 192, 224, 256},
+                                   {0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160},
+                                   {0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160}};
     m.bitrate = (m.version == 1 ? br1 : br2)[m.layer - 1][br];
     static const int sr1[3] = {44100, 48000, 32000};
     int base = sr1[sr];
@@ -295,9 +343,13 @@ bool ParseMpegHeader(uint32_t h, MpegHeader& m) {
     bool pad = (h >> 9) & 1;
     m.channels = (((h >> 6) & 3) == 3) ? 1 : 2;
     m.crc = ((h >> 16) & 1) == 0;
-    if (m.layer == 1) { m.spf = 384; m.frameSize = (12 * m.bitrate * 1000 / m.sampleRate + (pad ? 1 : 0)) * 4; }
-    else if (m.layer == 2) { m.spf = 1152; m.frameSize = 144 * m.bitrate * 1000 / m.sampleRate + (pad ? 1 : 0); }
-    else {
+    if (m.layer == 1) {
+        m.spf = 384;
+        m.frameSize = (12 * m.bitrate * 1000 / m.sampleRate + (pad ? 1 : 0)) * 4;
+    } else if (m.layer == 2) {
+        m.spf = 1152;
+        m.frameSize = 144 * m.bitrate * 1000 / m.sampleRate + (pad ? 1 : 0);
+    } else {
         m.spf = m.version == 1 ? 1152 : 576;
         m.frameSize = (m.version == 1 ? 144 : 72) * m.bitrate * 1000 / m.sampleRate + (pad ? 1 : 0);
     }
@@ -314,7 +366,8 @@ void ReadMpegAudioInfo(FileReader& r, uint64_t audioStart, uint64_t audioEnd, Tr
         size_t next = i + (size_t)m.frameSize;
         if (next + 4 <= buf.size()) {
             MpegHeader m2;
-            if (!ParseMpegHeader(be32(&buf[next]), m2) || m2.sampleRate != m.sampleRate || m2.layer != m.layer) continue;
+            if (!ParseMpegHeader(be32(&buf[next]), m2) || m2.sampleRate != m.sampleRate || m2.layer != m.layer)
+                continue;
         }
         t.sampleRate = m.sampleRate;
         t.channels = m.channels;
@@ -329,8 +382,14 @@ void ReadMpegAudioInfo(FileReader& r, uint64_t audioStart, uint64_t audioEnd, Tr
         if (xo + 12 <= buf.size() && (std::memcmp(&buf[xo], "Xing", 4) == 0 || std::memcmp(&buf[xo], "Info", 4) == 0)) {
             uint32_t fl = be32(&buf[xo + 4]);
             size_t q = xo + 8;
-            if ((fl & 1) && q + 4 <= buf.size()) { frames = be32(&buf[q]); q += 4; }
-            if ((fl & 2) && q + 4 <= buf.size()) { uint32_t b = be32(&buf[q]); if (b > 0 && b < audioBytes) audioBytes = b; }
+            if ((fl & 1) && q + 4 <= buf.size()) {
+                frames = be32(&buf[q]);
+                q += 4;
+            }
+            if ((fl & 2) && q + 4 <= buf.size()) {
+                uint32_t b = be32(&buf[q]);
+                if (b > 0 && b < audioBytes) audioBytes = b;
+            }
         } else if (i + 36 + 18 <= buf.size() && std::memcmp(&buf[i + 36], "VBRI", 4) == 0) {
             uint32_t b = be32(&buf[i + 36 + 10]);
             frames = be32(&buf[i + 36 + 14]);
@@ -363,31 +422,42 @@ void ReadMp3(FileReader& r, Track& t) {
                 if (f.unsync) d = Deunsync(d);
                 return DecodeId3Strings(d.data(), d.size());
             };
-            if (id == "TIT2") t.title = Trim(JoinNonEmpty(textOf(), " / "));
-            else if (id == "TPE1") t.artist = JoinNonEmpty(textOf(), ", ");
-            else if (id == "TALB") t.album = Trim(JoinNonEmpty(textOf(), " "));
-            else if (id == "TPE2") t.albumArtist = JoinNonEmpty(textOf(), ", ");
+            if (id == "TIT2")
+                t.title = Trim(JoinNonEmpty(textOf(), " / "));
+            else if (id == "TPE1")
+                t.artist = JoinNonEmpty(textOf(), ", ");
+            else if (id == "TALB")
+                t.album = Trim(JoinNonEmpty(textOf(), " "));
+            else if (id == "TPE2")
+                t.albumArtist = JoinNonEmpty(textOf(), ", ");
             else if (id == "TCON") {
                 std::vector<std::string> parts;
-                for (auto& v : textOf()) parts.push_back(ResolveId3Genre(v));
+                for (auto& v : textOf())
+                    parts.push_back(ResolveId3Genre(v));
                 t.genreRaw = JoinNonEmpty(parts, ";");
-            }
-            else if (id == "TYER" || id == "TDRC" || id == "TORY" || id == "TDRL") {
+            } else if (id == "TYER" || id == "TDRC" || id == "TORY" || id == "TDRL") {
                 auto v = textOf();
                 if (!v.empty() && year.empty() && LeadingInt(v[0]) >= 1000) year = v[0];
-            }
-            else if (id == "TRCK") { auto v = textOf(); if (!v.empty()) t.trackNo = LeadingInt(v[0]); }
-            else if (id == "TPOS") { auto v = textOf(); if (!v.empty()) t.discNo = LeadingInt(v[0]); }
-            else if (id == "USLT") {
+            } else if (id == "TRCK") {
+                auto v = textOf();
+                if (!v.empty()) t.trackNo = LeadingInt(v[0]);
+            } else if (id == "TPOS") {
+                auto v = textOf();
+                if (!v.empty()) t.discNo = LeadingInt(v[0]);
+            } else if (id == "USLT") {
                 if (f.size > 8) t.hasLyrics = true;
-            }
-            else if (id == "APIC" && !f.unsync && f.size > 16) {
+            } else if (id == "APIC" && !f.unsync && f.size > 16) {
                 std::vector<uint8_t> d = r.bytes(f.dataOff, std::min<size_t>(f.size, 600));
                 if (d.size() < 8) return true;
                 uint8_t enc = d[0];
                 size_t p = 1;
-                if (tag.ver == 2) p += 3;                       // 3 char image format
-                else { while (p < d.size() && d[p] != 0) ++p; ++p; } // MIME + NUL
+                if (tag.ver == 2)
+                    p += 3;  // 3 char image format
+                else {
+                    while (p < d.size() && d[p] != 0)
+                        ++p;
+                    ++p;
+                }  // MIME + NUL
                 if (p >= d.size()) return true;
                 int picType = d[p++];
                 p = SkipId3String(d.data(), d.size(), p, enc);
@@ -413,7 +483,8 @@ void ReadMp3(FileReader& r, Track& t) {
             auto field = [&](int off, int len) {
                 std::string s((const char*)v1 + off, len);
                 s = StripNuls(s);
-                size_t nul = s.find('\0'); if (nul != std::string::npos) s.resize(nul);
+                size_t nul = s.find('\0');
+                if (nul != std::string::npos) s.resize(nul);
                 if (!IsValidUtf8(s.data(), s.size())) s = Latin1ToUtf8(s.data(), s.size());
                 return Trim(s);
             };
@@ -447,9 +518,15 @@ std::string ReadId3Lyrics(FileReader& r) {
         auto v = DecodeId3Strings(text.data(), text.size());
         // A lyrics body may legitimately contain NULs only at the end, so everything is one value.
         std::string joined;
-        for (size_t i = 0; i < v.size(); ++i) { if (i) joined += "\n"; joined += v[i]; }
+        for (size_t i = 0; i < v.size(); ++i) {
+            if (i) joined += "\n";
+            joined += v[i];
+        }
         joined = Trim(joined);
-        if (!joined.empty()) { result = joined; return false; }
+        if (!joined.empty()) {
+            result = joined;
+            return false;
+        }
         return true;
     });
     return result;
@@ -482,7 +559,8 @@ bool ReadFlac(FileReader& r, Track& t, std::string* lyricsOut = nullptr) {
                 t.sampleRate = (int)((b[0] << 12) | (b[1] << 4) | (b[2] >> 4));
                 t.channels = ((b[2] >> 1) & 7) + 1;
                 t.bitDepth = (int)((((b[2] & 1) << 4) | (b[3] >> 4)) + 1);
-                uint64_t total = ((uint64_t)(b[3] & 0xF) << 32) | ((uint64_t)b[4] << 24) | ((uint64_t)b[5] << 16) | ((uint64_t)b[6] << 8) | b[7];
+                uint64_t total = ((uint64_t)(b[3] & 0xF) << 32) | ((uint64_t)b[4] << 24) | ((uint64_t)b[5] << 16) |
+                                 ((uint64_t)b[6] << 8) | b[7];
                 if (t.sampleRate > 0 && total > 0) t.durationSec = (double)total / t.sampleRate;
             }
         } else if (type == 4 && len > 8 && len < 8u * 1024 * 1024) {
@@ -510,7 +588,12 @@ bool ReadFlac(FileReader& r, Track& t, std::string* lyricsOut = nullptr) {
                         p += 4;
                         if (p + dataLen <= len && dataLen > 0) {
                             bool better = !coverFound || (picType == 3 && coverType != 3);
-                            if (better) { t.cover.offset = dataOff + p; t.cover.size = dataLen; coverFound = true; coverType = (int)picType; }
+                            if (better) {
+                                t.cover.offset = dataOff + p;
+                                t.cover.size = dataLen;
+                                coverFound = true;
+                                coverType = (int)picType;
+                            }
                         }
                     }
                 }
@@ -561,12 +644,18 @@ bool ReadWav(FileReader& r, Track& t) {
                     std::string val((const char*)&d[p + 8], l);
                     val = Trim(StripNuls(val));
                     if (!IsValidUtf8(val.data(), val.size())) val = Latin1ToUtf8(val.data(), val.size());
-                    if (std::memcmp(&d[p], "INAM", 4) == 0) t.title = val;
-                    else if (std::memcmp(&d[p], "IART", 4) == 0) t.artist = val;
-                    else if (std::memcmp(&d[p], "IPRD", 4) == 0) t.album = val;
-                    else if (std::memcmp(&d[p], "IGNR", 4) == 0) t.genreRaw = val;
-                    else if (std::memcmp(&d[p], "ICRD", 4) == 0) t.year = LeadingInt(val);
-                    else if (std::memcmp(&d[p], "ITRK", 4) == 0) t.trackNo = LeadingInt(val);
+                    if (std::memcmp(&d[p], "INAM", 4) == 0)
+                        t.title = val;
+                    else if (std::memcmp(&d[p], "IART", 4) == 0)
+                        t.artist = val;
+                    else if (std::memcmp(&d[p], "IPRD", 4) == 0)
+                        t.album = val;
+                    else if (std::memcmp(&d[p], "IGNR", 4) == 0)
+                        t.genreRaw = val;
+                    else if (std::memcmp(&d[p], "ICRD", 4) == 0)
+                        t.year = LeadingInt(val);
+                    else if (std::memcmp(&d[p], "ITRK", 4) == 0)
+                        t.trackNo = LeadingInt(val);
                     p += 8 + l + (l & 1);
                 }
             }
@@ -584,7 +673,11 @@ bool ReadWav(FileReader& r, Track& t) {
 // ---------------------------------------------------------------------------------------------
 // MP4 / M4A
 // ---------------------------------------------------------------------------------------------
-struct Mp4Box { std::string type; size_t start; size_t end; }; // content range inside the buffer
+struct Mp4Box {
+    std::string type;
+    size_t start;
+    size_t end;
+};  // content range inside the buffer
 
 void ListBoxes(const uint8_t* buf, size_t from, size_t to, std::vector<Mp4Box>& out) {
     size_t p = from;
@@ -609,7 +702,8 @@ void ListBoxes(const uint8_t* buf, size_t from, size_t to, std::vector<Mp4Box>& 
 }
 
 const Mp4Box* FindBox(const std::vector<Mp4Box>& v, const char* type) {
-    for (auto& b : v) if (b.type == type) return &b;
+    for (auto& b : v)
+        if (b.type == type) return &b;
     return nullptr;
 }
 
@@ -630,8 +724,12 @@ bool ReadMp4(FileReader& r, Track& t, std::string* lyricsOut = nullptr) {
         if (!r.read(pos, h, 8)) break;
         uint64_t size = be32(h);
         size_t hdr = 8;
-        if (size == 1) { if (!r.read(pos + 8, h + 8, 8)) break; size = ((uint64_t)be32(h + 8) << 32) | be32(h + 12); hdr = 16; }
-        else if (size == 0) size = r.size - pos;
+        if (size == 1) {
+            if (!r.read(pos + 8, h + 8, 8)) break;
+            size = ((uint64_t)be32(h + 8) << 32) | be32(h + 12);
+            hdr = 16;
+        } else if (size == 0)
+            size = r.size - pos;
         if (size < hdr) break;
         std::string type((char*)h + 4, 4);
         if (type == "ftyp") ftyp = true;
@@ -672,7 +770,7 @@ bool ReadMp4(FileReader& r, Track& t, std::string* lyricsOut = nullptr) {
         if (gotAudio || depth > 6) return;
         for (auto& c : Children(buf, parent)) {
             if (c.type == "stsd") {
-                size_t p = c.start + 8; // version/flags + entry count
+                size_t p = c.start + 8;  // version/flags + entry count
                 if (p + 8 <= c.end) {
                     uint32_t esize = be32(buf + p);
                     std::string etype((const char*)buf + p + 4, 4);
@@ -691,7 +789,8 @@ bool ReadMp4(FileReader& r, Track& t, std::string* lyricsOut = nullptr) {
         }
     };
     if (const Mp4Box* trak = FindBox(top, "trak")) {
-        for (auto& b : top) if (b.type == "trak" && !gotAudio) findAudio(b, 0);
+        for (auto& b : top)
+            if (b.type == "trak" && !gotAudio) findAudio(b, 0);
         (void)trak;
     }
     if (t.bitDepth == 16 || t.bitDepth == 0) t.bitDepth = 16;
@@ -701,9 +800,15 @@ bool ReadMp4(FileReader& r, Track& t, std::string* lyricsOut = nullptr) {
     std::vector<Mp4Box> metaKids, udtaKids;
     const Mp4Box* udta = FindBox(top, "udta");
     const Mp4Box* meta = nullptr;
-    if (udta) { udtaKids = Children(buf, *udta); meta = FindBox(udtaKids, "meta"); }
+    if (udta) {
+        udtaKids = Children(buf, *udta);
+        meta = FindBox(udtaKids, "meta");
+    }
     if (!meta) meta = FindBox(top, "meta");
-    if (meta) { metaKids = Children(buf, *meta, 4); ilst = FindBox(metaKids, "ilst"); }
+    if (meta) {
+        metaKids = Children(buf, *meta, 4);
+        ilst = FindBox(metaKids, "ilst");
+    }
 
     uint64_t coverBytes = 0;
     if (ilst) {
@@ -717,23 +822,40 @@ bool ReadMp4(FileReader& r, Track& t, std::string* lyricsOut = nullptr) {
             uint32_t dtype = be32(d) & 0xFFFFFF;
             const uint8_t* payload = d + 8;
             size_t plen = len - 8;
-            auto text = [&]() { std::string s((const char*)payload, plen); return Trim(s); };
+            auto text = [&]() {
+                std::string s((const char*)payload, plen);
+                return Trim(s);
+            };
             const std::string& ty = item.type;
             auto is = [&](const char* a) { return ty.size() == 4 && std::memcmp(ty.data(), a, 4) == 0; };
-            if (is("\xA9nam")) t.title = text();
-            else if (is("\xA9" "ART")) t.artist = text();
-            else if (is("\xA9" "alb")) t.album = text();
-            else if (is("aART")) t.albumArtist = text();
-            else if (is("\xA9" "gen")) t.genreRaw = text();
-            else if (is("gnre") && plen >= 2) { int g = (int)be16(payload) - 1; if (t.genreRaw.empty()) t.genreRaw = Id3v1GenreName(g); }
-            else if (is("\xA9" "day")) t.year = LeadingInt(text());
-            else if (is("trkn") && plen >= 4) t.trackNo = (int)be16(payload + 2);
-            else if (is("disk") && plen >= 4) t.discNo = (int)be16(payload + 2);
-            else if (is("\xA9" "lyr")) {
+            if (is("\xA9nam"))
+                t.title = text();
+            else if (is("\xA9"
+                        "ART"))
+                t.artist = text();
+            else if (is("\xA9"
+                        "alb"))
+                t.album = text();
+            else if (is("aART"))
+                t.albumArtist = text();
+            else if (is("\xA9"
+                        "gen"))
+                t.genreRaw = text();
+            else if (is("gnre") && plen >= 2) {
+                int g = (int)be16(payload) - 1;
+                if (t.genreRaw.empty()) t.genreRaw = Id3v1GenreName(g);
+            } else if (is("\xA9"
+                          "day"))
+                t.year = LeadingInt(text());
+            else if (is("trkn") && plen >= 4)
+                t.trackNo = (int)be16(payload + 2);
+            else if (is("disk") && plen >= 4)
+                t.discNo = (int)be16(payload + 2);
+            else if (is("\xA9"
+                        "lyr")) {
                 t.hasLyrics = plen > 8;
                 if (lyricsOut) *lyricsOut = text();
-            }
-            else if (is("covr") && plen > 8 && (dtype == 13 || dtype == 14)) {
+            } else if (is("covr") && plen > 8 && (dtype == 13 || dtype == 14)) {
                 t.cover.offset = moovFileOff + data->start + 8;
                 t.cover.size = (uint32_t)plen;
                 coverBytes = plen;
@@ -765,13 +887,17 @@ bool ReadOgg(FileReader& r, Track& t, std::string* lyricsOut = nullptr) {
             std::vector<uint8_t> seg = r.bytes(body, segs[i]);
             body += segs[i];
             packet.insert(packet.end(), seg.begin(), seg.end());
-            if (segs[i] < 255) { packets.push_back(std::move(packet)); packet.clear(); if (packets.size() >= 2) break; }
+            if (segs[i] < 255) {
+                packets.push_back(std::move(packet));
+                packet.clear();
+                if (packets.size() >= 2) break;
+            }
         }
         pos = body;
     }
     if (packets.size() < 2) return false;
     const auto& id = packets[0];
-    if (id.size() >= 8 && std::memcmp(id.data(), "OpusHead", 8) == 0) return false; // Opus: not playable yet
+    if (id.size() >= 8 && std::memcmp(id.data(), "OpusHead", 8) == 0) return false;  // Opus: not playable yet
     if (id.size() < 30 || id[0] != 1 || std::memcmp(&id[1], "vorbis", 6) != 0) return false;
     t.channels = id[11];
     t.sampleRate = (int)le32(&id[12]);
@@ -781,7 +907,10 @@ bool ReadOgg(FileReader& r, Track& t, std::string* lyricsOut = nullptr) {
         Comments c;
         if (ParseVorbisComments(cm.data() + 7, cm.size() - 7, c)) {
             ApplyComments(c, t);
-            if (lyricsOut) { *lyricsOut = Trim(CommentFirst(c, "LYRICS")); if (lyricsOut->empty()) *lyricsOut = Trim(CommentFirst(c, "UNSYNCEDLYRICS")); }
+            if (lyricsOut) {
+                *lyricsOut = Trim(CommentFirst(c, "LYRICS"));
+                if (lyricsOut->empty()) *lyricsOut = Trim(CommentFirst(c, "UNSYNCEDLYRICS"));
+            }
         }
     }
     // Duration: granule position of the last page.
@@ -802,11 +931,12 @@ bool ReadOgg(FileReader& r, Track& t, std::string* lyricsOut = nullptr) {
 
 std::wstring LowerExt(const fs::path& p) {
     std::wstring e = p.extension().wstring();
-    for (auto& c : e) c = (wchar_t)towlower(c);
+    for (auto& c : e)
+        c = (wchar_t)towlower(c);
     return e;
 }
 
-} // namespace
+}  // namespace
 
 // -------------------------------------------------------------------------------------------------
 bool IsScannableExtension(const std::wstring& e) {
@@ -825,14 +955,30 @@ bool ReadTrackInfo(const fs::path& file, Track& t) {
     t.sizeBytes = r.size;
 
     bool ok = false;
-    if (ext == L".mp3") { t.format = "MP3"; ReadMp3(r, t); ok = true; }
-    else if (ext == L".flac") { t.format = "FLAC"; ok = ReadFlac(r, t); }
-    else if (ext == L".wav") { t.format = "WAV"; ok = ReadWav(r, t); }
-    else if (ext == L".m4a" || ext == L".mp4") { t.format = "M4A"; ok = ReadMp4(r, t); }
-    else if (ext == L".ogg" || ext == L".oga") { t.format = "OGG"; ok = ReadOgg(r, t); }
-    else if (ext == L".aac") { t.format = "AAC"; ok = true; }
-    else if (ext == L".wma") { t.format = "WMA"; ok = true; }
-    else ok = false;
+    if (ext == L".mp3") {
+        t.format = "MP3";
+        ReadMp3(r, t);
+        ok = true;
+    } else if (ext == L".flac") {
+        t.format = "FLAC";
+        ok = ReadFlac(r, t);
+    } else if (ext == L".wav") {
+        t.format = "WAV";
+        ok = ReadWav(r, t);
+    } else if (ext == L".m4a" || ext == L".mp4") {
+        t.format = "M4A";
+        ok = ReadMp4(r, t);
+    } else if (ext == L".ogg" || ext == L".oga") {
+        t.format = "OGG";
+        ok = ReadOgg(r, t);
+    } else if (ext == L".aac") {
+        t.format = "AAC";
+        ok = true;
+    } else if (ext == L".wma") {
+        t.format = "WMA";
+        ok = true;
+    } else
+        ok = false;
     if (!ok) return false;
 
     if (t.title.empty()) t.title = PathToUtf8(file.stem());
@@ -853,9 +999,18 @@ std::string ReadEmbeddedLyrics(const fs::path& file) {
     Track scratch;
     std::string lyrics;
     if (ext == L".mp3") return ReadId3Lyrics(r);
-    if (ext == L".flac") { ReadFlac(r, scratch, &lyrics); return lyrics; }
-    if (ext == L".m4a" || ext == L".mp4") { ReadMp4(r, scratch, &lyrics); return lyrics; }
-    if (ext == L".ogg" || ext == L".oga") { ReadOgg(r, scratch, &lyrics); return lyrics; }
+    if (ext == L".flac") {
+        ReadFlac(r, scratch, &lyrics);
+        return lyrics;
+    }
+    if (ext == L".m4a" || ext == L".mp4") {
+        ReadMp4(r, scratch, &lyrics);
+        return lyrics;
+    }
+    if (ext == L".ogg" || ext == L".oga") {
+        ReadOgg(r, scratch, &lyrics);
+        return lyrics;
+    }
     return {};
 }
 
@@ -872,7 +1027,8 @@ std::vector<uint8_t> ReadCoverBytes(const Track& t) {
 }
 
 std::string FindFolderCover(const fs::path& audioFile) {
-    static const wchar_t* names[] = {L"cover", L"folder", L"front", L"album", L"albumart", L"albumartsmall", L"artwork"};
+    static const wchar_t* names[] = {L"cover",    L"folder",        L"front",  L"album",
+                                     L"albumart", L"albumartsmall", L"artwork"};
     static const wchar_t* exts[] = {L".jpg", L".jpeg", L".png"};
     std::error_code ec;
     fs::path dir = audioFile.parent_path();
@@ -884,4 +1040,4 @@ std::string FindFolderCover(const fs::path& audioFile) {
     return {};
 }
 
-} // namespace vw
+}  // namespace vw

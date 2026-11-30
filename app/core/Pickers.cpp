@@ -1,12 +1,18 @@
 #include "core/Pickers.h"
+
 #include <shobjidl.h>
+
 #include <cstdlib>
 
 namespace cr {
 
 std::vector<std::wstring> PickPaths(HWND owner, bool folder, bool multi, bool images) {
     std::vector<std::wstring> out;
-    if (images && !folder) if (const wchar_t* t = _wgetenv(L"VW_TESTIMG")) { out.push_back(t); return out; }       // tests: no dialog
+    if (images && !folder)
+        if (const wchar_t* t = _wgetenv(L"VW_TESTIMG")) {
+            out.push_back(t);
+            return out;
+        }  // tests: no dialog
     IFileOpenDialog* dlg = nullptr;
     if (FAILED(CoCreateInstance(CLSID_FileOpenDialog, nullptr, CLSCTX_ALL, IID_PPV_ARGS(&dlg)))) return out;
     DWORD opts = 0;
@@ -16,7 +22,8 @@ std::vector<std::wstring> PickPaths(HWND owner, bool folder, bool multi, bool im
     if (multi) opts |= FOS_ALLOWMULTISELECT;
     dlg->SetOptions(opts);
     if (!folder) {
-        COMDLG_FILTERSPEC audio[] = {{L"Audio files", L"*.mp3;*.flac;*.wav;*.m4a;*.ogg;*.aac;*.mp4;*.wma;*.oga"}, {L"All files", L"*.*"}};
+        COMDLG_FILTERSPEC audio[] = {{L"Audio files", L"*.mp3;*.flac;*.wav;*.m4a;*.ogg;*.aac;*.mp4;*.wma;*.oga"},
+                                     {L"All files", L"*.*"}};
         COMDLG_FILTERSPEC pics[] = {{L"Pictures", L"*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp"}, {L"All files", L"*.*"}};
         dlg->SetFileTypes(2, images ? pics : audio);
     }
@@ -29,7 +36,10 @@ std::vector<std::wstring> PickPaths(HWND owner, bool folder, bool multi, bool im
                 IShellItem* it = nullptr;
                 if (SUCCEEDED(items->GetItemAt(i, &it)) && it) {
                     PWSTR p = nullptr;
-                    if (SUCCEEDED(it->GetDisplayName(SIGDN_FILESYSPATH, &p)) && p) { out.push_back(p); CoTaskMemFree(p); }
+                    if (SUCCEEDED(it->GetDisplayName(SIGDN_FILESYSPATH, &p)) && p) {
+                        out.push_back(p);
+                        CoTaskMemFree(p);
+                    }
                     it->Release();
                 }
             }
@@ -40,4 +50,4 @@ std::vector<std::wstring> PickPaths(HWND owner, bool folder, bool multi, bool im
     return out;
 }
 
-} // namespace cr
+}  // namespace cr

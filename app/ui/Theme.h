@@ -22,7 +22,7 @@ struct Palette {
     Color text, textDim, outline, outlineVar;
     Color primary, onPrimary, secondary, onSecondary, tertiary, onTertiary;
     Color glowA, glowB;
-    Color primarySoft, primaryFaint, hover, pressed, scrim;     // derived
+    Color primarySoft, primaryFaint, hover, pressed, scrim;  // derived
 };
 
 enum class ColorKind { Default = 0, NeonPink = 1, Custom = 2 };
@@ -33,4 +33,4 @@ const Palette& Pal();
 void SetPalette(const Palette& p);
 bool SystemPrefersDark();
 
-} // namespace cr
+}  // namespace cr

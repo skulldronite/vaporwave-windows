@@ -17,4 +17,4 @@ const char* Id3v1GenreName(int id);
 // Resolves "(17)", "(17)Rock", "17", "(RX)" style TCON values into plain text.
 std::string ResolveId3Genre(const std::string& raw);
 
-} // namespace vw
+}  // namespace vw

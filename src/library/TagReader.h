@@ -1,8 +1,9 @@
 #pragma once
 #include "library/Track.h"
+
 #include <filesystem>
-#include <vector>
 #include <string>
+#include <vector>
 
 namespace vw {
 
@@ -25,4 +26,4 @@ std::vector<uint8_t> ReadCoverBytes(const Track& track);
 // Finds folder.jpg / cover.png / front.jpg ... next to an audio file.
 std::string FindFolderCover(const std::filesystem::path& audioFile);
 
-} // namespace vw
+}  // namespace vw

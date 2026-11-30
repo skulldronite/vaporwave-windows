@@ -1,7 +1,9 @@
 #include "app/Controller.h"
+
 #include "library/TagReader.h"
 #include "util/Log.h"
 #include "util/Text.h"
+
 #include <algorithm>
 #include <random>
 
@@ -37,7 +39,8 @@ void Controller::applySettingsToEngine() {
     audio.setSpeed(s.speed);
     audio.setPitch(s.pitch);
     audio.setEqEnabled(s.eqEnabled);
-    for (int i = 0; i < AudioEngine::kEqBands; ++i) audio.setEqGain(i, s.eqGains[(size_t)i]);
+    for (int i = 0; i < AudioEngine::kEqBands; ++i)
+        audio.setEqGain(i, s.eqGains[(size_t)i]);
     queue.setShuffle(s.shuffle);
     queue.setRepeat((RepeatMode)std::clamp(s.repeatMode, 0, 2));
 }
@@ -60,7 +63,7 @@ void Controller::restoreLastSession() {
         ids.push_back(t.id);
     }
     bool sh = queue.shuffle();
-    queue.setShuffle(false);            // restore in list order, then re-apply shuffle for what comes next
+    queue.setShuffle(false);  // restore in list order, then re-apply shuffle for what comes next
     queue.setQueue(ids, start);
     queue.setShuffle(sh);
     ++queueSerial;
@@ -70,7 +73,8 @@ void Controller::restoreLastSession() {
 std::vector<TrackId> Controller::idsOf(const std::vector<int>& idx) const {
     std::vector<TrackId> ids;
     ids.reserve(idx.size());
-    for (int i : idx) if (const Track* t = trackAt(i)) ids.push_back(t->id);
+    for (int i : idx)
+        if (const Track* t = trackAt(i)) ids.push_back(t->id);
     return ids;
 }
 
@@ -98,14 +102,20 @@ void Controller::shuffleIndices(const std::vector<int>& idx) {
 }
 
 void Controller::playQueuePosition(int pos) {
-    if (queue.jumpTo(pos)) { ++queueSerial; loadCurrent(true); }
+    if (queue.jumpTo(pos)) {
+        ++queueSerial;
+        loadCurrent(true);
+    }
 }
 
 void Controller::loadCurrent(bool autoplay, double startSec) {
     bool found = false;
     for (int guard = 0; guard < 64; ++guard) {
         TrackId id = queue.currentId();
-        if (!id) { hasCur = false; return; }
+        if (!id) {
+            hasCur = false;
+            return;
+        }
         Track t;
         if (resolve(id, t)) {
             cur = t;
@@ -116,12 +126,16 @@ void Controller::loadCurrent(bool autoplay, double startSec) {
         // The file vanished from the library (a rescan removed it): drop it from the queue and move on.
         queue.remove(queue.current());
         ++queueSerial;
-        if (queue.empty()) { hasCur = false; return; }
+        if (queue.empty()) {
+            hasCur = false;
+            return;
+        }
     }
     if (!found) return;
     audio.load(cur.path, cur.durationSec, startSec, autoplay);
     lyrics = LoadLyrics(cur);
-    Log("lyrics for '%s': hasTag=%d has=%d synced=%d lines=%zu plain=%zu", cur.title.c_str(), (int)cur.hasLyrics, (int)lyrics.has, (int)lyrics.synced, lyrics.lines.size(), lyrics.plain.size());
+    Log("lyrics for '%s': hasTag=%d has=%d synced=%d lines=%zu plain=%zu", cur.title.c_str(), (int)cur.hasLyrics,
+        (int)lyrics.has, (int)lyrics.synced, lyrics.lines.size(), lyrics.plain.size());
     m_playedSec = 0;
     m_credited = false;
     user.settings.lastTrackId = cur.id;
@@ -139,10 +153,12 @@ void Controller::loadCurrent(bool autoplay, double startSec) {
 
 void Controller::togglePlay() {
     if (!hasCur) {
-        if (!queue.empty()) loadCurrent(true);
+        if (!queue.empty())
+            loadCurrent(true);
         else if (snap && !snap->tracks.empty()) {
             std::vector<TrackId> ids;
-            for (auto& t : snap->tracks) ids.push_back(t.id);
+            for (auto& t : snap->tracks)
+                ids.push_back(t.id);
             playIds(ids, 0, false);
         }
         return;
@@ -152,11 +168,18 @@ void Controller::togglePlay() {
 }
 
 void Controller::nextTrack() {
-    if (queue.next()) { ++queueSerial; loadCurrent(true); }
+    if (queue.next()) {
+        ++queueSerial;
+        loadCurrent(true);
+    }
 }
 
 void Controller::prevTrack() {
-    if (audio.position() > 3.0 || !queue.previous()) { audio.seek(0); audio.play(); return; }
+    if (audio.position() > 3.0 || !queue.previous()) {
+        audio.seek(0);
+        audio.play();
+        return;
+    }
     ++queueSerial;
     loadCurrent(true);
 }
@@ -173,7 +196,10 @@ void Controller::seekTo(double sec) {
 
 void Controller::queueTrack(TrackId id, bool playNext) {
     bool wasEmpty = queue.empty();
-    if (playNext) queue.playNext(id); else queue.addToQueue(id);
+    if (playNext)
+        queue.playNext(id);
+    else
+        queue.addToQueue(id);
     ++queueSerial;
     if (wasEmpty) loadCurrent(false);
     toast(playNext ? "Playing next" : "Added to queue");
@@ -182,22 +208,44 @@ void Controller::queueTrack(TrackId id, bool playNext) {
 void Controller::queueTracks(const std::vector<TrackId>& ids, bool playNext) {
     if (ids.empty()) return;
     bool wasEmpty = queue.empty();
-    if (playNext) for (auto it = ids.rbegin(); it != ids.rend(); ++it) queue.playNext(*it);
-    else for (TrackId id : ids) queue.addToQueue(id);
+    if (playNext)
+        for (auto it = ids.rbegin(); it != ids.rend(); ++it)
+            queue.playNext(*it);
+    else
+        for (TrackId id : ids)
+            queue.addToQueue(id);
     ++queueSerial;
     if (wasEmpty) loadCurrent(false);
-    toast(std::string(playNext ? "Playing next: " : "Added to queue: ") + std::to_string(ids.size()) + (ids.size() == 1 ? " song" : " songs"));
+    toast(std::string(playNext ? "Playing next: " : "Added to queue: ") + std::to_string(ids.size()) +
+          (ids.size() == 1 ? " song" : " songs"));
 }
 
 void Controller::command(MediaCommand cmd) {
     switch (cmd) {
-    case MediaCommand::Play: if (hasCur) audio.play(); else togglePlay(); break;
-    case MediaCommand::Pause: audio.pause(); break;
-    case MediaCommand::Toggle: togglePlay(); break;
-    case MediaCommand::Stop: audio.pause(); audio.seek(0); break;
-    case MediaCommand::Next: nextTrack(); break;
-    case MediaCommand::Prev: prevTrack(); break;
-    default: break;
+    case MediaCommand::Play:
+        if (hasCur)
+            audio.play();
+        else
+            togglePlay();
+        break;
+    case MediaCommand::Pause:
+        audio.pause();
+        break;
+    case MediaCommand::Toggle:
+        togglePlay();
+        break;
+    case MediaCommand::Stop:
+        audio.pause();
+        audio.seek(0);
+        break;
+    case MediaCommand::Next:
+        nextTrack();
+        break;
+    case MediaCommand::Prev:
+        prevTrack();
+        break;
+    default:
+        break;
     }
 }
 
@@ -226,8 +274,11 @@ void Controller::setVolume(float v) {
 void Controller::setMuted(bool m) {
     if (m == m_muted) return;
     m_muted = m;
-    if (m) { m_preMuteVolume = audio.volume() > 0.01f ? audio.volume() : 0.85f; audio.setVolume(0); }
-    else audio.setVolume(m_preMuteVolume);
+    if (m) {
+        m_preMuteVolume = audio.volume() > 0.01f ? audio.volume() : 0.85f;
+        audio.setVolume(0);
+    } else
+        audio.setVolume(m_preMuteVolume);
 }
 
 void Controller::toggleFavourite(TrackId id) {
@@ -255,12 +306,18 @@ void Controller::tick(double dt) {
     if (audio.consumeLoadFailed()) {
         ++m_failStreak;
         toast("Couldn't play \"" + cur.title + "\"");
-        if (m_failStreak < std::max(2, queue.size()) && queue.next()) { ++queueSerial; loadCurrent(true); }
-        else m_failStreak = 0;
+        if (m_failStreak < std::max(2, queue.size()) && queue.next()) {
+            ++queueSerial;
+            loadCurrent(true);
+        } else
+            m_failStreak = 0;
     }
     if (audio.consumeTrackEnded()) {
-        if (queue.onTrackEnded()) { ++queueSerial; loadCurrent(true); }
-        else audio.pause();
+        if (queue.onTrackEnded()) {
+            ++queueSerial;
+            loadCurrent(true);
+        } else
+            audio.pause();
     }
     bool playing = audio.playing();
     if (playing && audio.position() > 1.0) m_failStreak = 0;
@@ -292,7 +349,8 @@ void Controller::tick(double dt) {
 void Controller::addLibraryFolder(const std::string& dir) {
     auto& folders = user.settings.folders;
     bool known = false;
-    for (auto& f : folders) if (EqualsNoCase(f, dir)) known = true;
+    for (auto& f : folders)
+        if (EqualsNoCase(f, dir)) known = true;
     if (!known) folders.push_back(dir);
     user.markDirty();
     lib.setFolders(folders);
@@ -302,7 +360,9 @@ void Controller::addLibraryFolder(const std::string& dir) {
 
 void Controller::removeLibraryFolder(const std::string& dir) {
     auto& folders = user.settings.folders;
-    folders.erase(std::remove_if(folders.begin(), folders.end(), [&](const std::string& f) { return EqualsNoCase(f, dir); }), folders.end());
+    folders.erase(
+        std::remove_if(folders.begin(), folders.end(), [&](const std::string& f) { return EqualsNoCase(f, dir); }),
+        folders.end());
     user.markDirty();
     lib.setFolders(folders);
     lib.rescan(false);
@@ -318,18 +378,23 @@ void Controller::openPaths(const std::vector<std::string>& paths) {
             for (auto it = fs::recursive_directory_iterator(fp, fs::directory_options::skip_permission_denied, ec);
                  !ec && it != fs::recursive_directory_iterator(); it.increment(ec)) {
                 std::wstring e = it->path().extension().wstring();
-                for (auto& c : e) c = (wchar_t)towlower(c);
+                for (auto& c : e)
+                    c = (wchar_t)towlower(c);
                 if (it->is_regular_file(ec) && IsPlayableExtension(e)) inDir.push_back(PathToUtf8(it->path()));
             }
             std::sort(inDir.begin(), inDir.end());
             files.insert(files.end(), inDir.begin(), inDir.end());
         } else {
             std::wstring e = fp.extension().wstring();
-            for (auto& c : e) c = (wchar_t)towlower(c);
+            for (auto& c : e)
+                c = (wchar_t)towlower(c);
             if (IsPlayableExtension(e)) files.push_back(p);
         }
     }
-    if (files.empty()) { if (!paths.empty()) toast("No playable audio files found"); return; }
+    if (files.empty()) {
+        if (!paths.empty()) toast("No playable audio files found");
+        return;
+    }
     std::string first = files[0];
     files.erase(files.begin());
     playExternal(first, files);
@@ -337,7 +402,10 @@ void Controller::openPaths(const std::vector<std::string>& paths) {
 
 void Controller::playExternal(const std::string& path, const std::vector<std::string>& more) {
     Track t;
-    if (!lib.openExternal(path, t)) { toast("Couldn't open that file"); return; }
+    if (!lib.openExternal(path, t)) {
+        toast("Couldn't open that file");
+        return;
+    }
     user.addRecent(path, t.title, t.sizeBytes);
     ++userSerial;
     std::vector<TrackId> ids{t.id};
@@ -349,4 +417,4 @@ void Controller::playExternal(const std::string& path, const std::vector<std::st
     toast(ids.size() > 1 ? "Playing " + std::to_string(ids.size()) + " files" : "Playing " + t.title);
 }
 
-} // namespace vw
+}  // namespace vw

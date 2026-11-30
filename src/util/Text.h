@@ -1,10 +1,10 @@
 #pragma once
 // Small UTF-8 / UTF-16 / case-folding helpers. Every string in the app is UTF-8; only the Win32 and
 // file APIs ever see wide strings.
-#include <string>
-#include <filesystem>
-#include <vector>
 #include <cstdint>
+#include <filesystem>
+#include <string>
+#include <vector>
 
 namespace vw {
 
@@ -14,8 +14,12 @@ std::string Narrow(const std::wstring& wide);
 // Unicode-aware lower casing (via the OS), used for sorting, searching and grouping keys.
 std::string Lower(const std::string& utf8);
 
-inline std::filesystem::path PathFromUtf8(const std::string& utf8) { return std::filesystem::path(Widen(utf8)); }
-inline std::string PathToUtf8(const std::filesystem::path& p) { return Narrow(p.wstring()); }
+inline std::filesystem::path PathFromUtf8(const std::string& utf8) {
+    return std::filesystem::path(Widen(utf8));
+}
+inline std::string PathToUtf8(const std::filesystem::path& p) {
+    return Narrow(p.wstring());
+}
 
 // Converts text in a legacy single byte code page (ISO-8859-1 / Windows-1252) to UTF-8.
 bool IsValidUtf8(const char* data, size_t len);
@@ -38,4 +42,4 @@ std::string FormatDuration(double seconds);
 std::string FormatTotalDuration(double seconds);
 std::string FormatFileSize(uint64_t bytes);
 
-} // namespace vw
+}  // namespace vw

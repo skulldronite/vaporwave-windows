@@ -1,5 +1,6 @@
 #pragma once
-// Reusable item widgets: a picture with rounded corners, an album / artist card (picture, title, subtitle), and a track row.
+// Reusable item widgets: a picture with rounded corners, an album / artist card (picture, title, subtitle), and a track
+// row.
 #include "ui/Widget.h"
 
 namespace cr {
@@ -12,8 +13,8 @@ public:
     void paint(Painter& p) override;
     float radius;
     bool circle = false;
-    const wchar_t* placeholder = nullptr;          // an icon-font glyph drawn on the quiet tile while there is no picture
-    bool noArt = false;                            // the item has no cover at all: draw the outlined note
+    const wchar_t* placeholder = nullptr;  // an icon-font glyph drawn on the quiet tile while there is no picture
+    bool noArt = false;                    // the item has no cover at all: draw the outlined note
 
 private:
     ComPtr<ID2D1Bitmap1> m_bmp;
@@ -24,8 +25,8 @@ private:
 // what to show for an item and how to get its picture
 struct ItemData {
     std::wstring title, subtitle, extra, duration;
-    std::string imageKey;                          // cache key of the picture ("" = none)
-    std::function<DecodedImage()> imageLoader;     // decodes the picture on a worker thread
+    std::string imageKey;                       // cache key of the picture ("" = none)
+    std::function<DecodedImage()> imageLoader;  // decodes the picture on a worker thread
 };
 
 class CoverCard : public Widget {
@@ -37,9 +38,11 @@ public:
     bool pointer(const PointerEvent& e) override;
     void setData(const ItemData& d);
     bool invokable() const override { return (bool)onClick; }
-    void invoke() override { if (onClick) onClick(); }
+    void invoke() override {
+        if (onClick) onClick();
+    }
     std::function<void()> onClick;
-    std::function<void(Point windowDip)> onContext;   // right click
+    std::function<void(Point windowDip)> onContext;  // right click
 
 private:
     std::shared_ptr<ImageView> m_img;
@@ -57,15 +60,17 @@ public:
     void hover(bool on) override;
     bool pointer(const PointerEvent& e) override;
     void setData(const ItemData& d, bool favourite);
-    void setCurrent(bool current);                 // the playing song: accent colour and a soft background
+    void setCurrent(bool current);  // the playing song: accent colour and a soft background
     // Favourites page: a heart on the right; ringStartMs > 0 while its removal is counting down (kRingMs)
     void setHeart(bool show, bool filled, double ringStartMs);
     static constexpr double kRingMs = 5000;
     std::function<void()> onHeart;
     bool invokable() const override { return (bool)onClick; }
-    void invoke() override { if (onClick) onClick(); }
+    void invoke() override {
+        if (onClick) onClick();
+    }
     std::function<void()> onClick;
-    std::function<void(Point windowDip)> onContext;   // right click
+    std::function<void(Point windowDip)> onContext;  // right click
 
 private:
     std::shared_ptr<ImageView> m_img;
@@ -78,4 +83,4 @@ private:
     uint64_t m_token = 0;
 };
 
-} // namespace cr
+}  // namespace cr

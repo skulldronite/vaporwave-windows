@@ -1,14 +1,17 @@
 #include "audio/Decoder.h"
+
+#include "miniaudio.h"
 #include "util/Log.h"
 #include "util/Text.h"
-#include "miniaudio.h"
+
 #include <windows.h>
 #include <mfapi.h>
+#include <mferror.h>
 #include <mfidl.h>
 #include <mfreadwrite.h>
-#include <mferror.h>
 #include <propvarutil.h>
 #include <wrl/client.h>
+
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
@@ -29,7 +32,8 @@ static std::wstring ExtOf(const std::wstring& path) {
     size_t sep = path.find_last_of(L"\\/");
     if (dot == std::wstring::npos || (sep != std::wstring::npos && dot < sep)) return L"";
     std::wstring e = path.substr(dot);
-    for (auto& c : e) c = (wchar_t)towlower(c);
+    for (auto& c : e)
+        c = (wchar_t)towlower(c);
     return e;
 }
 
@@ -38,7 +42,9 @@ static std::wstring ExtOf(const std::wstring& path) {
 // -------------------------------------------------------------------------------------------------
 class MaDecoder : public IDecoder {
 public:
-    ~MaDecoder() override { if (m_open) ma_decoder_uninit(&m_dec); }
+    ~MaDecoder() override {
+        if (m_open) ma_decoder_uninit(&m_dec);
+    }
 
     bool open(const std::wstring& path, uint32_t outRate) override {
         ma_decoder_config cfg = ma_decoder_config_init(ma_format_f32, 2, outRate);
@@ -73,13 +79,15 @@ private:
 // -------------------------------------------------------------------------------------------------
 class VorbisDecoder : public IDecoder {
 public:
-    ~VorbisDecoder() override { if (m_v) stb_vorbis_close(m_v); }
+    ~VorbisDecoder() override {
+        if (m_v) stb_vorbis_close(m_v);
+    }
 
     bool open(const std::wstring& path, uint32_t outRate) override {
         FILE* f = _wfopen(path.c_str(), L"rb");
         if (!f) return false;
         int err = 0;
-        m_v = stb_vorbis_open_file(f, 1, &err, nullptr);   // closes the FILE for us
+        m_v = stb_vorbis_open_file(f, 1, &err, nullptr);  // closes the FILE for us
         if (!m_v) return false;
         stb_vorbis_info info = stb_vorbis_get_info(m_v);
         m_srcRate = info.sample_rate;
@@ -116,7 +124,10 @@ public:
 
     bool seek(uint64_t frame) override {
         unsigned int srcFrame = (unsigned int)((double)frame * m_ratio);
-        m_buf.clear(); m_bufFrames = 0; m_bufStart = srcFrame; m_phase = (double)srcFrame;
+        m_buf.clear();
+        m_bufFrames = 0;
+        m_bufStart = srcFrame;
+        m_phase = (double)srcFrame;
         return stb_vorbis_seek(m_v, srcFrame) != 0;
     }
     uint64_t totalFrames() const override { return m_total; }
@@ -146,8 +157,8 @@ private:
     uint64_t m_total = 0;
     std::vector<float> m_buf;
     size_t m_bufFrames = 0;
-    uint64_t m_bufStart = 0;      // source frame index of m_buf[0]
-    double m_phase = 0.0;         // source frame position of the next output sample
+    uint64_t m_bufStart = 0;  // source frame index of m_buf[0]
+    double m_phase = 0.0;     // source frame position of the next output sample
 };
 
 // -------------------------------------------------------------------------------------------------
@@ -177,11 +188,13 @@ public:
         type->SetUINT32(MF_MT_AUDIO_BLOCK_ALIGNMENT, 8);
         type->SetUINT32(MF_MT_AUDIO_AVG_BYTES_PER_SECOND, outRate * 8);
         type->SetUINT32(MF_MT_ALL_SAMPLES_INDEPENDENT, TRUE);
-        if (FAILED(m_reader->SetCurrentMediaType((DWORD)MF_SOURCE_READER_FIRST_AUDIO_STREAM, nullptr, type.Get()))) return false;
+        if (FAILED(m_reader->SetCurrentMediaType((DWORD)MF_SOURCE_READER_FIRST_AUDIO_STREAM, nullptr, type.Get())))
+            return false;
 
         PROPVARIANT pv;
         PropVariantInit(&pv);
-        if (SUCCEEDED(m_reader->GetPresentationAttribute((DWORD)MF_SOURCE_READER_MEDIASOURCE, MF_PD_DURATION, &pv)) && pv.vt == VT_UI8)
+        if (SUCCEEDED(m_reader->GetPresentationAttribute((DWORD)MF_SOURCE_READER_MEDIASOURCE, MF_PD_DURATION, &pv)) &&
+            pv.vt == VT_UI8)
             m_total = (uint64_t)((double)pv.uhVal.QuadPart / 1e7 * outRate);
         PropVariantClear(&pv);
         return true;
@@ -221,9 +234,16 @@ private:
         for (int attempts = 0; attempts < 64; ++attempts) {
             DWORD flags = 0;
             ComPtr<IMFSample> sample;
-            HRESULT hr = m_reader->ReadSample((DWORD)MF_SOURCE_READER_FIRST_AUDIO_STREAM, 0, nullptr, &flags, nullptr, &sample);
-            if (FAILED(hr)) { m_eof = true; return false; }
-            if (flags & MF_SOURCE_READERF_ENDOFSTREAM) { m_eof = true; if (!sample) return false; }
+            HRESULT hr =
+                m_reader->ReadSample((DWORD)MF_SOURCE_READER_FIRST_AUDIO_STREAM, 0, nullptr, &flags, nullptr, &sample);
+            if (FAILED(hr)) {
+                m_eof = true;
+                return false;
+            }
+            if (flags & MF_SOURCE_READERF_ENDOFSTREAM) {
+                m_eof = true;
+                if (!sample) return false;
+            }
             if (flags & MF_SOURCE_READERF_CURRENTMEDIATYPECHANGED) continue;
             if (!sample) continue;
             ComPtr<IMFMediaBuffer> buf;
@@ -251,10 +271,13 @@ private:
 std::unique_ptr<IDecoder> CreateDecoderFor(const std::wstring& path) {
     std::wstring ext = ExtOf(path);
     std::unique_ptr<IDecoder> d;
-    if (ext == L".mp3" || ext == L".flac" || ext == L".wav") d = std::make_unique<MaDecoder>();
-    else if (ext == L".ogg" || ext == L".oga") d = std::make_unique<VorbisDecoder>();
-    else d = std::make_unique<MfDecoder>();
+    if (ext == L".mp3" || ext == L".flac" || ext == L".wav")
+        d = std::make_unique<MaDecoder>();
+    else if (ext == L".ogg" || ext == L".oga")
+        d = std::make_unique<VorbisDecoder>();
+    else
+        d = std::make_unique<MfDecoder>();
     return d;
 }
 
-} // namespace vw
+}  // namespace vw

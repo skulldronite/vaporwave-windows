@@ -1,7 +1,8 @@
 #pragma once
-// The full-screen player: a carousel of covers (the playing song large, the previous and next smaller at the sides) with a soft glow
-// in the cover's colour, the song's name, seek bar, transport and volume, and a side panel with the queue (drag to re-order) and the
-// synced lyrics. It slides up from the bottom; dragging the player bar up opens it, dragging it down closes it.
+// The full-screen player: a carousel of covers (the playing song large, the previous and next smaller at the sides)
+// with a soft glow in the cover's colour, the song's name, seek bar, transport and volume, and a side panel with the
+// queue (drag to re-order) and the synced lyrics. It slides up from the bottom; dragging the player bar up opens it,
+// dragging it down closes it.
 #include "ui/Cards.h"
 #include "ui/Controls.h"
 #include "ui/Scroll.h"
@@ -26,9 +27,9 @@ public:
     void dragTo(float openness);
     void endDrag(float speedUp);
     void showPanel(bool on);
-    void openPanel(int tab);                       // opens the player with the side panel on a tab (0 queue, 1 lyrics)
+    void openPanel(int tab);  // opens the player with the side panel on a tab (0 queue, 1 lyrics)
 
-    void tick();                                   // ~30 Hz: follows the controller
+    void tick();  // ~30 Hz: follows the controller
     Size measure(Size avail) override { return avail; }
     void arrange(Rect r) override;
     void paint(Painter& p) override;
@@ -48,4 +49,4 @@ private:
     friend struct Impl;
 };
 
-} // namespace cr
+}  // namespace cr

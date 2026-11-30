@@ -1,10 +1,12 @@
 #include "util/Log.h"
+
 #include <windows.h>
 #include <shlobj.h>
+
+#include <chrono>
 #include <cstdarg>
 #include <cstdio>
 #include <mutex>
-#include <chrono>
 
 namespace vw {
 
@@ -46,8 +48,10 @@ void SetLogFile(const fs::path& file) {
     g_logFile = nullptr;
     g_logOpened = true;
     g_logPath = file;
-    if (file.empty()) g_logFile = stdout;
-    else g_logFile = _wfopen(file.c_str(), L"wb");
+    if (file.empty())
+        g_logFile = stdout;
+    else
+        g_logFile = _wfopen(file.c_str(), L"wb");
 }
 
 void Log(const char* fmt, ...) {
@@ -72,4 +76,4 @@ void Log(const char* fmt, ...) {
     OutputDebugStringA("\n");
 }
 
-} // namespace vw
+}  // namespace vw

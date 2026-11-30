@@ -1,6 +1,8 @@
 #include "library/Lyrics.h"
+
 #include "library/TagReader.h"
 #include "util/Text.h"
+
 #include <algorithm>
 #include <cstdio>
 #include <cstdlib>
@@ -15,7 +17,11 @@ int Lyrics::activeIndex(double t) const {
     int lo = 0, hi = (int)lines.size() - 1, ans = -1;
     while (lo <= hi) {
         int mid = (lo + hi) / 2;
-        if (lines[mid].timeSec <= t) { ans = mid; lo = mid + 1; } else hi = mid - 1;
+        if (lines[mid].timeSec <= t) {
+            ans = mid;
+            lo = mid + 1;
+        } else
+            hi = mid - 1;
     }
     return ans;
 }
@@ -24,11 +30,19 @@ static bool ParseTimeTag(const std::string& in, double& out) {
     // mm:ss, mm:ss.x, mm:ss.xx, mm:ss.xxx (also ':' as the fraction separator), 1-3 digit minutes.
     size_t i = 0, n = in.size();
     int minutes = 0, md = 0;
-    while (i < n && in[i] >= '0' && in[i] <= '9' && md < 4) { minutes = minutes * 10 + (in[i] - '0'); ++i; ++md; }
+    while (i < n && in[i] >= '0' && in[i] <= '9' && md < 4) {
+        minutes = minutes * 10 + (in[i] - '0');
+        ++i;
+        ++md;
+    }
     if (md == 0 || i >= n || in[i] != ':') return false;
     ++i;
     int sd = 0, seconds = 0;
-    while (i < n && in[i] >= '0' && in[i] <= '9' && sd < 2) { seconds = seconds * 10 + (in[i] - '0'); ++i; ++sd; }
+    while (i < n && in[i] >= '0' && in[i] <= '9' && sd < 2) {
+        seconds = seconds * 10 + (in[i] - '0');
+        ++i;
+        ++sd;
+    }
     if (sd != 2) return false;
     double frac = 0;
     if (i < n) {
@@ -36,7 +50,12 @@ static bool ParseTimeTag(const std::string& in, double& out) {
         ++i;
         double scale = 0.1;
         int fd = 0;
-        while (i < n && in[i] >= '0' && in[i] <= '9' && fd < 3) { frac += (in[i] - '0') * scale; scale /= 10; ++i; ++fd; }
+        while (i < n && in[i] >= '0' && in[i] <= '9' && fd < 3) {
+            frac += (in[i] - '0') * scale;
+            scale /= 10;
+            ++i;
+            ++fd;
+        }
         if (fd == 0 || i != n) return false;
     }
     out = minutes * 60.0 + seconds + frac;
@@ -55,18 +74,23 @@ std::vector<LyricLine> ParseLrc(const std::string& text) {
         std::vector<double> times;
         size_t i = 0;
         for (;;) {
-            while (i < line.size() && (line[i] == ' ' || line[i] == '\t' || line[i] == '\r')) ++i;
+            while (i < line.size() && (line[i] == ' ' || line[i] == '\t' || line[i] == '\r'))
+                ++i;
             if (i >= line.size() || line[i] != '[') break;
             size_t close = line.find(']', i);
             if (close == std::string::npos) break;
             std::string inner = line.substr(i + 1, close - i - 1);
             double t;
-            if (ParseTimeTag(inner, t)) times.push_back(t);
+            if (ParseTimeTag(inner, t))
+                times.push_back(t);
             else {
                 std::string low = Lower(inner);
                 if (low.rfind("offset:", 0) == 0) offsetSec = std::atof(inner.c_str() + 7) / 1000.0;
                 // other metadata tags are ignored
-                if (times.empty()) { i = close + 1; continue; }
+                if (times.empty()) {
+                    i = close + 1;
+                    continue;
+                }
             }
             i = close + 1;
         }
@@ -77,23 +101,32 @@ std::vector<LyricLine> ParseLrc(const std::string& text) {
         for (size_t k = 0; k < body.size(); ++k) {
             if (body[k] == '<') {
                 size_t e = body.find('>', k);
-                if (e != std::string::npos && e - k <= 10) { k = e; continue; }
+                if (e != std::string::npos && e - k <= 10) {
+                    k = e;
+                    continue;
+                }
             }
             clean.push_back(body[k]);
         }
         clean = Trim(clean);
         if (clean.empty()) continue;
-        for (double t : times) out.push_back({t, clean});
+        for (double t : times)
+            out.push_back({t, clean});
     }
-    for (auto& l : out) l.timeSec = std::max(0.0, l.timeSec + offsetSec);
-    std::stable_sort(out.begin(), out.end(), [](const LyricLine& a, const LyricLine& b) { return a.timeSec < b.timeSec; });
+    for (auto& l : out)
+        l.timeSec = std::max(0.0, l.timeSec + offsetSec);
+    std::stable_sort(out.begin(), out.end(),
+                     [](const LyricLine& a, const LyricLine& b) { return a.timeSec < b.timeSec; });
     return out;
 }
 
 std::string DecodeTextFile(const std::vector<uint8_t>& b) {
-    if (b.size() >= 3 && b[0] == 0xEF && b[1] == 0xBB && b[2] == 0xBF) return std::string((const char*)b.data() + 3, b.size() - 3);
-    if (b.size() >= 2 && b[0] == 0xFF && b[1] == 0xFE) return Utf16ToUtf8((const char*)b.data() + 2, b.size() - 2, false);
-    if (b.size() >= 2 && b[0] == 0xFE && b[1] == 0xFF) return Utf16ToUtf8((const char*)b.data() + 2, b.size() - 2, true);
+    if (b.size() >= 3 && b[0] == 0xEF && b[1] == 0xBB && b[2] == 0xBF)
+        return std::string((const char*)b.data() + 3, b.size() - 3);
+    if (b.size() >= 2 && b[0] == 0xFF && b[1] == 0xFE)
+        return Utf16ToUtf8((const char*)b.data() + 2, b.size() - 2, false);
+    if (b.size() >= 2 && b[0] == 0xFE && b[1] == 0xFF)
+        return Utf16ToUtf8((const char*)b.data() + 2, b.size() - 2, true);
     std::string s((const char*)b.data(), b.size());
     bool valid = IsValidUtf8(s.data(), s.size());
     return valid ? s : Latin1ToUtf8(s.data(), s.size());
@@ -108,7 +141,10 @@ static Lyrics FromText(const std::string& text) {
         return l;
     }
     std::string plain = Trim(text);
-    if (!plain.empty()) { l.has = true; l.plain = plain; }
+    if (!plain.empty()) {
+        l.has = true;
+        l.plain = plain;
+    }
     return l;
 }
 
@@ -132,4 +168,4 @@ Lyrics LoadLyrics(const Track& t) {
     return {};
 }
 
-} // namespace vw
+}  // namespace vw

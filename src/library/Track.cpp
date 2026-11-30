@@ -1,6 +1,8 @@
 #include "library/Track.h"
+
 #include "library/Genres.h"
 #include "util/Text.h"
+
 #include <cstdio>
 
 namespace vw {
@@ -9,7 +11,9 @@ namespace vw {
 static std::string FirstArtist(const std::string& credit) {
     std::string s = credit;
     size_t cut = std::string::npos;
-    auto consider = [&](size_t p) { if (p != std::string::npos && p > 0 && p < cut) cut = p; };
+    auto consider = [&](size_t p) {
+        if (p != std::string::npos && p > 0 && p < cut) cut = p;
+    };
     consider(s.find(';'));
     consider(s.find(", "));
     std::string low = Lower(s);
@@ -38,11 +42,16 @@ void FinalizeTrack(Track& t) {
 std::string TechnicalDetails(const Track& t) {
     std::string s = t.format;
     char buf[48];
-    if (t.bitDepth > 16) { std::snprintf(buf, sizeof buf, " \xC2\xB7 %d-bit", t.bitDepth); s += buf; }
+    if (t.bitDepth > 16) {
+        std::snprintf(buf, sizeof buf, " \xC2\xB7 %d-bit", t.bitDepth);
+        s += buf;
+    }
     if (t.sampleRate > 0) {
         double khz = t.sampleRate / 1000.0;
-        if (khz == (int)khz) std::snprintf(buf, sizeof buf, " \xC2\xB7 %d kHz", (int)khz);
-        else                 std::snprintf(buf, sizeof buf, " \xC2\xB7 %.1f kHz", khz);
+        if (khz == (int)khz)
+            std::snprintf(buf, sizeof buf, " \xC2\xB7 %d kHz", (int)khz);
+        else
+            std::snprintf(buf, sizeof buf, " \xC2\xB7 %.1f kHz", khz);
         s += buf;
     }
     if (t.bitrateKbps > 0 && t.format != "FLAC" && t.format != "WAV") {
@@ -54,4 +63,4 @@ std::string TechnicalDetails(const Track& t) {
     return s;
 }
 
-} // namespace vw
+}  // namespace vw

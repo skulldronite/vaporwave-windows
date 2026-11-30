@@ -1,7 +1,9 @@
 #include "ui/Panels.h"
-#include "core/App.h"
+
 #include "core/Anim.h"
+#include "core/App.h"
 #include "util/Text.h"
+
 #include <algorithm>
 #include <cmath>
 
@@ -11,7 +13,9 @@ namespace cr {
 void Panel::paint(Painter& p) {
     const Palette& pal = Pal();
     Rect r = localBounds();
-    Color c = level == Container ? pal.high : level == High ? pal.highest : pal.primaryFaint;       // the page area itself is the container colour
+    Color c = level == Container ? pal.high
+              : level == High    ? pal.highest
+                                 : pal.primaryFaint;  // the page area itself is the container colour
     p.fillRound(r, radius, c);
     if (outline) p.strokeRound(r, radius, 1, pal.primarySoft);
     paintChildren(p);
@@ -25,12 +29,22 @@ void ClickPanel::paint(Painter& p) {
 }
 bool ClickPanel::pointer(const PointerEvent& e) {
     if (e.type == PointerEvent::Down && e.button == 1) return true;
-    if (e.type == PointerEvent::Up && e.button == 1 && localBounds().contains(e.pos)) { if (onClick) onClick(); return true; }
+    if (e.type == PointerEvent::Up && e.button == 1 && localBounds().contains(e.pos)) {
+        if (onClick) onClick();
+        return true;
+    }
     return false;
 }
-void ClickPanel::hover(bool on) { m_hover.animateTo(on ? 1.0f : 0.0f, 120); H()->setCursor(on ? IDC_HAND : IDC_ARROW); invalidate(); }
+void ClickPanel::hover(bool on) {
+    m_hover.animateTo(on ? 1.0f : 0.0f, 120);
+    H()->setCursor(on ? IDC_HAND : IDC_ARROW);
+    invalidate();
+}
 bool ClickPanel::key(const KeyEvent& e) {
-    if (e.vk == VK_RETURN || e.vk == VK_SPACE) { if (onClick) onClick(); return true; }
+    if (e.vk == VK_RETURN || e.vk == VK_SPACE) {
+        if (onClick) onClick();
+        return true;
+    }
     return false;
 }
 
@@ -38,7 +52,8 @@ bool ClickPanel::key(const KeyEvent& e) {
 std::shared_ptr<Label> IconGlyph(const wchar_t* glyph, float size, bool accent) {
     TextStyle s;
     s.family = H()->text().hasSystemFont(L"Segoe Fluent Icons") ? L"Segoe Fluent Icons" : L"Segoe MDL2 Assets";
-    s.size = size; s.trim = false;
+    s.size = size;
+    s.trim = false;
     auto l = std::make_shared<Label>(glyph, s, !accent);
     l->accent = accent;
     l->a11y.role = Role::None;
@@ -46,7 +61,10 @@ std::shared_ptr<Label> IconGlyph(const wchar_t* glyph, float size, bool accent) 
     return l;
 }
 std::shared_ptr<Label> DimLabel(const std::wstring& text, float size, int weight) {
-    TextStyle s; s.size = size; s.weight = weight; s.trim = false;
+    TextStyle s;
+    s.size = size;
+    s.weight = weight;
+    s.trim = false;
     return std::make_shared<Label>(text, s, true);
 }
 std::shared_ptr<Stack> SectionHead(const wchar_t* glyph, const std::wstring& title, std::shared_ptr<Widget> right) {
@@ -54,22 +72,31 @@ std::shared_ptr<Stack> SectionHead(const wchar_t* glyph, const std::wstring& tit
     row->cross = Align::Center;
     row->spacing = 12;
     row->add(IconGlyph(glyph, 18));
-    TextStyle t; t.size = 17; t.weight = 700; t.trim = false;
+    TextStyle t;
+    t.size = 17;
+    t.weight = 700;
+    t.trim = false;
     auto l = std::make_shared<Label>(title, t);
     l->flex = 1;
     row->add(l);
     if (right) row->add(right);
     return row;
 }
-std::shared_ptr<Stack> SwitchRow(const std::wstring& title, const std::wstring& desc, bool on, std::function<void(bool)> onChange, std::shared_ptr<Switch>* out) {
+std::shared_ptr<Stack> SwitchRow(const std::wstring& title, const std::wstring& desc, bool on,
+                                 std::function<void(bool)> onChange, std::shared_ptr<Switch>* out) {
     auto row = std::make_shared<Stack>(false);
     row->cross = Align::Center;
     row->spacing = 16;
     auto texts = std::make_shared<Stack>(true);
     texts->flex = 1;
     texts->spacing = 2;
-    TextStyle t; t.size = 14.5f; t.weight = 600; t.trim = false;
-    TextStyle d; d.size = 12.5f; d.trim = false;
+    TextStyle t;
+    t.size = 14.5f;
+    t.weight = 600;
+    t.trim = false;
+    TextStyle d;
+    d.size = 12.5f;
+    d.trim = false;
     texts->add(std::make_shared<Label>(title, t));
     texts->add(std::make_shared<Label>(desc, d, true));
     row->add(texts);
@@ -86,35 +113,54 @@ Pills::Pills(const std::vector<std::wstring>& names, std::function<void(int)> on
     cross = Align::Center;
     for (size_t i = 0; i < names.size(); ++i) {
         int idx = (int)i;
-        auto b = std::make_shared<Button>(names[i], [this, idx, onPick] { select(idx); if (onPick) onPick(idx); }, false);
+        auto b = std::make_shared<Button>(
+            names[i],
+            [this, idx, onPick] {
+                select(idx);
+                if (onPick) onPick(idx);
+            },
+            false);
         add(b);
         m_btns.push_back(b);
     }
 }
 void Pills::select(int i) {
     m_sel = i;
-    for (size_t k = 0; k < m_btns.size(); ++k) m_btns[k]->setFilled((int)k == i);
+    for (size_t k = 0; k < m_btns.size(); ++k)
+        m_btns[k]->setFilled((int)k == i);
 }
 
 // ------------------------------------------------------------------------------------------------ slider row
-SliderRow::SliderRow(const wchar_t* glyph, const std::wstring& label, double lo, double hi, double step, double def, std::function<std::wstring(double)> fmt,
-                     std::function<void(double)> onChange)
-    : Stack(true), m_lo(lo), m_hi(hi), m_step(step), m_def(def), m_x(def), m_fmt(std::move(fmt)), m_onChange(std::move(onChange)) {
+SliderRow::SliderRow(const wchar_t* glyph, const std::wstring& label, double lo, double hi, double step, double def,
+                     std::function<std::wstring(double)> fmt, std::function<void(double)> onChange)
+    : Stack(true), m_lo(lo), m_hi(hi), m_step(step), m_def(def), m_x(def), m_fmt(std::move(fmt)),
+      m_onChange(std::move(onChange)) {
     spacing = 6;
     cross = Align::Stretch;
     auto head = std::make_shared<Stack>(false);
     head->cross = Align::Center;
     head->spacing = 10;
     head->add(IconGlyph(glyph, 16));
-    TextStyle t; t.size = 14.5f; t.weight = 600;
+    TextStyle t;
+    t.size = 14.5f;
+    t.weight = 600;
     auto l = std::make_shared<Label>(label, t);
     l->flex = 1;
     head->add(l);
-    m_reset = std::make_shared<IconButton>(L"\xE72C", 12, 30, [this] { set(m_def); if (m_onChange) m_onChange(m_def); }, false, L"Segoe Fluent Icons");
+    m_reset = std::make_shared<IconButton>(
+        L"\xE72C", 12, 30,
+        [this] {
+            set(m_def);
+            if (m_onChange) m_onChange(m_def);
+        },
+        false, L"Segoe Fluent Icons");
     m_reset->a11y.name = L"Reset " + label;
     m_reset->tooltip = L"Reset";
     head->add(m_reset);
-    TextStyle v; v.size = 14; v.weight = 700; v.align = DWRITE_TEXT_ALIGNMENT_TRAILING;
+    TextStyle v;
+    v.size = 14;
+    v.weight = 700;
+    v.align = DWRITE_TEXT_ALIGNMENT_TRAILING;
     m_value = std::make_shared<Label>(L"", v);
     m_value->accent = true;
     m_value->width = 64;
@@ -128,7 +174,7 @@ SliderRow::SliderRow(const wchar_t* glyph, const std::wstring& label, double lo,
         double x = m_lo + v * (m_hi - m_lo);
         if (m_step > 0) x = m_lo + std::round((x - m_lo) / m_step) * m_step;
         changed(std::clamp(x, m_lo, m_hi), true);
-        (void)final;
+        (void) final;
     };
     add(m_slider);
     set(def);
@@ -137,14 +183,22 @@ void SliderRow::changed(double x, bool fromUser) {
     m_x = x;
     m_value->setText(m_fmt(x));
     bool off = std::abs(x - m_def) > m_step * 0.4;
-    if (m_reset->visible != off) { m_reset->visible = off; invalidateLayout(); }
+    if (m_reset->visible != off) {
+        m_reset->visible = off;
+        invalidateLayout();
+    }
     m_slider->setValue((float)((x - m_lo) / (m_hi - m_lo)));
     if (fromUser && m_onChange) m_onChange(x);
 }
-void SliderRow::set(double x) { changed(std::clamp(x, m_lo, m_hi), false); }
+void SliderRow::set(double x) {
+    changed(std::clamp(x, m_lo, m_hi), false);
+}
 
 // ------------------------------------------------------------------------------------------------ colour picker
-ColorPicker::ColorPicker() { a11y.role = Role::Slider; a11y.name = L"Colour"; }
+ColorPicker::ColorPicker() {
+    a11y.role = Role::Slider;
+    a11y.name = L"Colour";
+}
 void ColorPicker::paint(Painter& p) {
     float w = m_bounds.w;
     Rect sq{0, 0, w, kSquare};
@@ -158,7 +212,8 @@ void ColorPicker::paint(Painter& p) {
     float sy = kSquare + 12;
     Rect strip{0, sy + (kStrip - 14) / 2, w, 14};
     std::vector<std::pair<float, Color>> stops;
-    for (int i = 0; i <= 6; ++i) stops.push_back({i / 6.0f, FromHsv(i * 60.0f, 0.65f, 0.95f)});
+    for (int i = 0; i <= 6; ++i)
+        stops.push_back({i / 6.0f, FromHsv(i * 60.0f, 0.65f, 0.95f)});
     p.gradient(strip, 7, stops, Point{0, 0}, Point{1, 0});
     float x = 13 + (w - 26) * (hue / 359.0f);
     p.fillEllipse(Point{x, sy + kStrip / 2}, 13, 13, Color{1, 1, 1, 1});
@@ -182,13 +237,24 @@ bool ColorPicker::pointer(const PointerEvent& e) {
         drag(e.pos, false);
         return true;
     }
-    if (e.type == PointerEvent::Move && m_mode) { drag(e.pos, false); return true; }
-    if (e.type == PointerEvent::Up && e.button == 1 && m_mode) { drag(e.pos, true); m_mode = 0; H()->capture(nullptr); return true; }
+    if (e.type == PointerEvent::Move && m_mode) {
+        drag(e.pos, false);
+        return true;
+    }
+    if (e.type == PointerEvent::Up && e.button == 1 && m_mode) {
+        drag(e.pos, true);
+        m_mode = 0;
+        H()->capture(nullptr);
+        return true;
+    }
     return false;
 }
 
 ColorDot::ColorDot(Color c, float size, std::function<void()> click) : onClick(std::move(click)), m_c(c), m_size(size) {
-    if (onClick) { focusable = true; a11y.role = Role::Button; }
+    if (onClick) {
+        focusable = true;
+        a11y.role = Role::Button;
+    }
 }
 void ColorDot::paint(Painter& p) {
     float r = m_size / 2;
@@ -198,7 +264,10 @@ void ColorDot::paint(Painter& p) {
 bool ColorDot::pointer(const PointerEvent& e) {
     if (!onClick) return false;
     if (e.type == PointerEvent::Down && e.button == 1) return true;
-    if (e.type == PointerEvent::Up && e.button == 1 && localBounds().contains(e.pos)) { onClick(); return true; }
+    if (e.type == PointerEvent::Up && e.button == 1 && localBounds().contains(e.pos)) {
+        onClick();
+        return true;
+    }
     return false;
 }
 
@@ -209,7 +278,10 @@ void Spectrum::paint(Painter& p) {
     m_last = now;
     float spec[kBars];
     bool playing = HasCtl() && Ctl().audio.playing();
-    if (HasCtl()) Ctl().audio.spectrum(spec, kBars); else std::fill(spec, spec + kBars, 0.0f);
+    if (HasCtl())
+        Ctl().audio.spectrum(spec, kBars);
+    else
+        std::fill(spec, spec + kBars, 0.0f);
     const Palette& pal = Pal();
     float W = m_bounds.w, Ht = m_bounds.h, slot = W / kBars, bw = std::max(1.0f, slot - 4);
     bool moving = false;
@@ -217,14 +289,19 @@ void Spectrum::paint(Painter& p) {
         float target = playing ? std::clamp(spec[i], 0.0f, 1.0f) : 0.0f;
         float tau = target > m_level[i] ? 0.03f : 0.12f;
         m_level[i] += (target - m_level[i]) * (1 - std::exp(-dt / tau));
-        if (std::abs(target - m_level[i]) < 0.003f) m_level[i] = target; else moving = true;
+        if (std::abs(target - m_level[i]) < 0.003f)
+            m_level[i] = target;
+        else
+            moving = true;
         float lv = m_level[i];
         float bh = std::max(4.0f, (Ht - 4) * (0.04f + 0.96f * lv));
         Color c = Mix(pal.primary, pal.secondary, i / (float)(kBars - 1));
         p.fillRound(Rect{slot * i + 2, Ht - bh, bw, bh}, 3, WithAlpha(c, 0.9f * (0.45f + 0.55f * lv)));
     }
-    if (moving || playing) invalidate();
-    else m_last = 0;
+    if (moving || playing)
+        invalidate();
+    else
+        m_last = 0;
 }
 
 float WrapRow::flow(float w, bool place) {
@@ -232,7 +309,11 @@ float WrapRow::flow(float w, bool place) {
     for (auto& k : m_kids) {
         if (!k->visible) continue;
         Size d = k->desired(Size{w, 1e6f});
-        if (x > 0 && x + d.w > w) { x = 0; y += lineH + vGap; lineH = 0; }
+        if (x > 0 && x + d.w > w) {
+            x = 0;
+            y += lineH + vGap;
+            lineH = 0;
+        }
         if (place) k->arrange(Rect{x, y, d.w, d.h});
         x += d.w + hGap;
         lineH = std::max(lineH, d.h);
@@ -246,7 +327,7 @@ float FoldGrid::layoutFor(float w, bool place) {
     float colW = two ? (w - gap) / 2 : std::min(w, singleMax);
     float y[2] = {0, 0};
     float total = 0;
-    float ox = (w - (two ? w : colW)) / 2;                      // the block sits in the middle while it is narrower than the page
+    float ox = (w - (two ? w : colW)) / 2;  // the block sits in the middle while it is narrower than the page
     for (size_t i = 0; i < m_kids.size(); ++i) {
         Widget* k = m_kids[i].get();
         if (!k->visible) continue;
@@ -258,7 +339,9 @@ float FoldGrid::layoutFor(float w, bool place) {
             if (place) k->arrange(Rect{ox, top, two ? w : colW, d.h});
             y[0] = y[1] = top + d.h + gap;
         } else {
-            int c = two && y[0] > y[1] ? 1 : 0;          // the next section goes to the shorter column (always the one column while narrow)
+            int c = two && y[0] > y[1]
+                        ? 1
+                        : 0;  // the next section goes to the shorter column (always the one column while narrow)
             if (place) k->arrange(Rect{ox + c * (colW + gap), y[c], colW, d.h});
             y[c] += d.h + gap;
         }
@@ -273,8 +356,13 @@ ColumnPage::ColumnPage(const std::wstring& title, const std::wstring& subtitle, 
     auto head = std::make_shared<Stack>(true);
     head->padding = Insets(0, 22, 0, 4);
     head->spacing = 2;
-    TextStyle t; t.size = 28; t.weight = 700; t.trim = false;
-    TextStyle s; s.size = 13.5f; s.trim = false;
+    TextStyle t;
+    t.size = 28;
+    t.weight = 700;
+    t.trim = false;
+    TextStyle s;
+    s.size = 13.5f;
+    s.trim = false;
     head->add(std::make_shared<Label>(title, t));
     head->add(std::make_shared<Label>(subtitle, s, true));
     column = std::make_shared<Stack>(true);
@@ -283,14 +371,14 @@ ColumnPage::ColumnPage(const std::wstring& title, const std::wstring& subtitle, 
     column->cross = Align::Stretch;
     column->maxWidth = 1700;
     fold = std::make_shared<FoldGrid>();
-    fold->minTwoColumn = 976;                      // two columns of at least 480
+    fold->minTwoColumn = 976;  // two columns of at least 480
     fold->singleMax = maxWidth;
     column->add(fold);
-    fold->addSection(head, true);                   // the title sits in the same centred block as the sections
+    fold->addSection(head, true);  // the title sits in the same centred block as the sections
     scroll = std::make_shared<ScrollView>();
     scroll->flex = 1;
     scroll->setContent(column);
     add(scroll);
 }
 
-} // namespace cr
+}  // namespace cr

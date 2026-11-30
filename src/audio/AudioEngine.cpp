@@ -1,11 +1,14 @@
 #include "audio/AudioEngine.h"
+
 #include "audio/Decoder.h"
 #include "audio/Dsp.h"
-#include "util/Log.h"
-#include "util/Text.h"
 #include "miniaudio.h"
 #include "signalsmith-stretch.h"
+#include "util/Log.h"
+#include "util/Text.h"
+
 #include <windows.h>
+
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -14,10 +17,10 @@
 namespace vw {
 
 namespace {
-constexpr uint32_t kBlock = 1024;        // frames processed per inner block
-constexpr size_t kChunk = 4096;          // frames decoded per read
-constexpr size_t kRingFrames = 1u << 17; // ~2.7 s at 48 kHz
-}
+constexpr uint32_t kBlock = 1024;         // frames processed per inner block
+constexpr size_t kChunk = 4096;           // frames decoded per read
+constexpr size_t kRingFrames = 1u << 17;  // ~2.7 s at 48 kHz
+}  // namespace
 
 struct AudioEngine::Impl {
     ma_device device{};
@@ -44,20 +47,34 @@ static void DataCallback(ma_device* dev, void* out, const void*, ma_uint32 frame
 
 static void NotificationCallback(const ma_device_notification* n) {
     switch (n->type) {
-    case ma_device_notification_type_started: Log("audio device started"); break;
-    case ma_device_notification_type_stopped: Log("audio device stopped"); break;
-    case ma_device_notification_type_rerouted: Log("audio device re-routed (default output changed)"); break;
-    case ma_device_notification_type_interruption_began: Log("audio interruption began"); break;
-    case ma_device_notification_type_interruption_ended: Log("audio interruption ended"); break;
-    default: break;
+    case ma_device_notification_type_started:
+        Log("audio device started");
+        break;
+    case ma_device_notification_type_stopped:
+        Log("audio device stopped");
+        break;
+    case ma_device_notification_type_rerouted:
+        Log("audio device re-routed (default output changed)");
+        break;
+    case ma_device_notification_type_interruption_began:
+        Log("audio interruption began");
+        break;
+    case ma_device_notification_type_interruption_ended:
+        Log("audio interruption ended");
+        break;
+    default:
+        break;
     }
 }
 
 AudioEngine::AudioEngine() : m(std::make_unique<Impl>()) {
-    for (auto& g : m_eqGain) g.store(0.0f);
+    for (auto& g : m_eqGain)
+        g.store(0.0f);
 }
 
-AudioEngine::~AudioEngine() { shutdown(); }
+AudioEngine::~AudioEngine() {
+    shutdown();
+}
 
 bool AudioEngine::init(bool headless, uint32_t headlessRate) {
     if (m_initialised) return true;
@@ -69,7 +86,7 @@ bool AudioEngine::init(bool headless, uint32_t headlessRate) {
         ma_device_config cfg = ma_device_config_init(ma_device_type_playback);
         cfg.playback.format = ma_format_f32;
         cfg.playback.channels = 2;
-        cfg.sampleRate = 0;                       // the device's native rate: no extra OS-level resampling
+        cfg.sampleRate = 0;  // the device's native rate: no extra OS-level resampling
         cfg.dataCallback = DataCallback;
         cfg.notificationCallback = NotificationCallback;
         cfg.pUserData = this;
@@ -83,24 +100,35 @@ bool AudioEngine::init(bool headless, uint32_t headlessRate) {
         m_rate = m->device.sampleRate;
     }
 
-    m->inL.assign(8192, 0); m->inR.assign(8192, 0);
-    m->outL.assign(kBlock, 0); m->outR.assign(kBlock, 0);
-    m->tmp.assign(32768 * 2, 0); m->mono.assign(kBlock, 0);
-    m->seekL.assign(32768, 0); m->seekR.assign(32768, 0);
+    m->inL.assign(8192, 0);
+    m->inR.assign(8192, 0);
+    m->outL.assign(kBlock, 0);
+    m->outR.assign(kBlock, 0);
+    m->tmp.assign(32768 * 2, 0);
+    m->mono.assign(kBlock, 0);
+    m->seekL.assign(32768, 0);
+    m->seekR.assign(32768, 0);
 
     m->stretch.presetDefault(2, (float)m_rate, true);
     // Warm the stretcher up on noise so any lazy allocation happens now, not on the audio thread.
     {
         std::vector<float> a(4096), b(4096);
         uint32_t seed = 12345;
-        for (auto& v : a) { seed = seed * 1664525u + 1013904223u; v = ((int32_t)seed / 2147483648.0f) * 0.2f; }
+        for (auto& v : a) {
+            seed = seed * 1664525u + 1013904223u;
+            v = ((int32_t)seed / 2147483648.0f) * 0.2f;
+        }
         float* ip[2] = {a.data(), a.data()};
         float* op[2] = {b.data(), b.data()};
         m->stretch.setTransposeFactor(1.1f);
-        for (int i = 0; i < 4; ++i) m->stretch.process(ip, 3000, op, 2400);
+        for (int i = 0; i < 4; ++i)
+            m->stretch.process(ip, 3000, op, 2400);
         // and the pre-roll path (it allocates on first use)
         std::vector<float> c(32768, 0.0f);
-        for (auto& v : c) { seed = seed * 1664525u + 1013904223u; v = ((int32_t)seed / 2147483648.0f) * 0.2f; }
+        for (auto& v : c) {
+            seed = seed * 1664525u + 1013904223u;
+            v = ((int32_t)seed / 2147483648.0f) * 0.2f;
+        }
         float* sp[2] = {c.data(), c.data()};
         int L = m->stretch.outputSeekLength(1.1f);
         if (L > 0 && L <= (int)c.size()) m->stretch.outputSeek(sp, L);
@@ -128,7 +156,10 @@ bool AudioEngine::init(bool headless, uint32_t headlessRate) {
 void AudioEngine::shutdown() {
     if (!m_initialised) return;
     m_initialised = false;
-    if (m->deviceInit) { ma_device_uninit(&m->device); m->deviceInit = false; }
+    if (m->deviceInit) {
+        ma_device_uninit(&m->device);
+        m->deviceInit = false;
+    }
     m_quit = true;
     m_cv.notify_all();
     if (m_thread.joinable()) m_thread.join();
@@ -157,9 +188,18 @@ void AudioEngine::load(const std::string& path, double hint, double startSec, bo
     m_cv.notify_one();
 }
 
-void AudioEngine::play() { if (m_hasTrack.load()) m_playing = true; }
-void AudioEngine::pause() { m_playing = false; }
-void AudioEngine::togglePlay() { if (m_playing.load()) pause(); else play(); }
+void AudioEngine::play() {
+    if (m_hasTrack.load()) m_playing = true;
+}
+void AudioEngine::pause() {
+    m_playing = false;
+}
+void AudioEngine::togglePlay() {
+    if (m_playing.load())
+        pause();
+    else
+        play();
+}
 
 void AudioEngine::seek(double sec) {
     double dur = m_durationSec.load();
@@ -178,21 +218,33 @@ void AudioEngine::seek(double sec) {
 // -------------------------------------------------------------------------------------------------
 // Parameters
 // -------------------------------------------------------------------------------------------------
-void AudioEngine::setVolume(float v) { m_volume = std::clamp(v, 0.0f, 1.0f); }
-void AudioEngine::setSpeed(float s) { m_speed = std::clamp(s, 0.25f, 2.5f); }
-void AudioEngine::setPitch(float p) { m_pitch = std::clamp(p, 0.5f, 2.0f); }
-void AudioEngine::setEqEnabled(bool on) { m_eqEnabled = on; }
+void AudioEngine::setVolume(float v) {
+    m_volume = std::clamp(v, 0.0f, 1.0f);
+}
+void AudioEngine::setSpeed(float s) {
+    m_speed = std::clamp(s, 0.25f, 2.5f);
+}
+void AudioEngine::setPitch(float p) {
+    m_pitch = std::clamp(p, 0.5f, 2.0f);
+}
+void AudioEngine::setEqEnabled(bool on) {
+    m_eqEnabled = on;
+}
 void AudioEngine::setEqGain(int band, float db) {
     if (band < 0 || band >= kEqBands) return;
     m_eqGain[band] = std::clamp(db, -12.0f, 12.0f);
     ++m_eqVersion;
 }
-float AudioEngine::eqGain(int band) const { return (band >= 0 && band < kEqBands) ? m_eqGain[band].load() : 0.0f; }
+float AudioEngine::eqGain(int band) const {
+    return (band >= 0 && band < kEqBands) ? m_eqGain[band].load() : 0.0f;
+}
 float AudioEngine::eqFrequency(int band) {
     static const float f[kEqBands] = {32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 16000};
     return (band >= 0 && band < kEqBands) ? f[band] : 1000.0f;
 }
-void AudioEngine::spectrum(float* out, int count) const { m->spectrum.read(out, count); }
+void AudioEngine::spectrum(float* out, int count) const {
+    m->spectrum.read(out, count);
+}
 
 // -------------------------------------------------------------------------------------------------
 // Decoder thread
@@ -220,7 +272,11 @@ void AudioEngine::decoderLoop() {
             std::unique_lock<std::mutex> lk(m_cmdMutex);
             bool canFill = dec && !eof && m_ring.writable() >= kChunk;
             if (!m_pending.hasLoad && !m_pending.hasSeek && !canFill) m_cv.wait_for(lk, std::chrono::milliseconds(5));
-            if (m_pending.hasLoad || m_pending.hasSeek) { p = m_pending; m_pending = Pending{}; have = true; }
+            if (m_pending.hasLoad || m_pending.hasSeek) {
+                p = m_pending;
+                m_pending = Pending{};
+                have = true;
+            }
         }
         if (m_quit.load()) break;
 
@@ -238,13 +294,17 @@ void AudioEngine::decoderLoop() {
                 if (start > 0) {
                     uint64_t frame = (uint64_t)(start * m_rate);
                     if (total && frame >= total) frame = 0, start = 0;
-                    if (frame) dec->seek(frame); else start = 0;
+                    if (frame)
+                        dec->seek(frame);
+                    else
+                        start = 0;
                 }
                 decoded = 0;
                 epochBase = start;
                 startEpoch(start);
                 m_loading = false;
-                auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t0).count();
+                auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t0)
+                              .count();
                 Log("loaded %s (%lld ms to open)", Narrow(p.path).c_str(), (long long)ms);
             } else {
                 Log("could not open %s", Narrow(p.path).c_str());
@@ -298,7 +358,10 @@ void AudioEngine::decoderLoop() {
 // Audio callback
 // -------------------------------------------------------------------------------------------------
 void AudioEngine::render(float* out, uint32_t frames) {
-    if (!m_initialised) { std::memset(out, 0, (size_t)frames * 2 * sizeof(float)); return; }
+    if (!m_initialised) {
+        std::memset(out, 0, (size_t)frames * 2 * sizeof(float));
+        return;
+    }
     uint32_t done = 0;
     while (done < frames) {
         uint32_t n = std::min(frames - done, kBlock);
@@ -340,7 +403,10 @@ void AudioEngine::renderBlock(float* out, uint32_t n) {
     bool tempo = std::fabs(speed - 1.0f) > 0.0005f || std::fabs(pitch - 1.0f) > 0.0005f;
     if (tempo != m_tempoActive) {
         m_tempoActive = tempo;
-        if (tempo) { I.stretch.reset(); m_primeStretch = true; }
+        if (tempo) {
+            I.stretch.reset();
+            m_primeStretch = true;
+        }
     }
     uint32_t need = n;
     if (tempo) {
@@ -354,15 +420,21 @@ void AudioEngine::renderBlock(float* out, uint32_t n) {
     uint64_t eofIdx = m_eofIdx.load(std::memory_order_acquire);
     bool atEof = eofIdx != ~0ull;
     size_t avail = m_ring.readable();
-    if (atEof) { uint64_t left = eofIdx > m_ring.readPos() ? eofIdx - m_ring.readPos() : 0; avail = (size_t)std::min<uint64_t>(avail, left); }
+    if (atEof) {
+        uint64_t left = eofIdx > m_ring.readPos() ? eofIdx - m_ring.readPos() : 0;
+        avail = (size_t)std::min<uint64_t>(avail, left);
+    }
     if (m_primeStretch && tempo) {
-        // switching the stretcher on (or after a seek): feed it the start of the audio as pre-roll so its output begins at once
-        // instead of after its latency of silence
+        // switching the stretcher on (or after a seek): feed it the start of the audio as pre-roll so its output begins
+        // at once instead of after its latency of silence
         m_primeStretch = false;
         int L = I.stretch.outputSeekLength(speed);
         if (L > 0 && L <= (int)I.seekL.size() && avail >= (size_t)L + need) {
             m_ring.read(I.tmp.data(), (size_t)L);
-            for (int i = 0; i < L; ++i) { I.seekL[(size_t)i] = I.tmp[(size_t)i * 2]; I.seekR[(size_t)i] = I.tmp[(size_t)i * 2 + 1]; }
+            for (int i = 0; i < L; ++i) {
+                I.seekL[(size_t)i] = I.tmp[(size_t)i * 2];
+                I.seekR[(size_t)i] = I.tmp[(size_t)i * 2 + 1];
+            }
             float* sp[2] = {I.seekL.data(), I.seekR.data()};
             I.stretch.outputSeek(sp, L);
             m_consumed += (uint64_t)L;
@@ -375,8 +447,14 @@ void AudioEngine::renderBlock(float* out, uint32_t n) {
 
     // Pausing fades out over the ramp instead of cutting: keep consuming while the gain is still > 0.
     m_ring.read(I.tmp.data(), toRead);
-    for (uint32_t i = 0; i < toRead; ++i) { I.inL[i] = I.tmp[(size_t)i * 2]; I.inR[i] = I.tmp[(size_t)i * 2 + 1]; }
-    for (uint32_t i = toRead; i < need; ++i) { I.inL[i] = 0; I.inR[i] = 0; }
+    for (uint32_t i = 0; i < toRead; ++i) {
+        I.inL[i] = I.tmp[(size_t)i * 2];
+        I.inR[i] = I.tmp[(size_t)i * 2 + 1];
+    }
+    for (uint32_t i = toRead; i < need; ++i) {
+        I.inL[i] = 0;
+        I.inR[i] = 0;
+    }
     if (toRead < need && !atEof && m_consumed > 0 && wantPlay) m_underruns.fetch_add(1, std::memory_order_relaxed);
 
     m_consumed += toRead;
@@ -403,7 +481,8 @@ void AudioEngine::renderBlock(float* out, uint32_t n) {
             for (int b = 0; b < kEqBands; ++b) {
                 float g = m_eqGain[b].load(std::memory_order_relaxed);
                 m_eqActive[(size_t)b] = std::fabs(g) >= 0.05f;
-                for (int c = 0; c < 2; ++c) I.eq[c][b].setPeaking(eqFrequency(b), 1.414f, g, (float)m_rate);
+                for (int c = 0; c < 2; ++c)
+                    I.eq[c][b].setPeaking(eqFrequency(b), 1.414f, g, (float)m_rate);
             }
         }
         for (int b = 0; b < kEqBands; ++b) {
@@ -419,8 +498,10 @@ void AudioEngine::renderBlock(float* out, uint32_t n) {
     float volK = 1.0f - std::exp(-1.0f / (0.015f * (float)m_rate));
     for (uint32_t i = 0; i < n; ++i) {
         m_volSmoothed += (vol - m_volSmoothed) * volK;
-        if (m_pauseGain < targetGain) m_pauseGain = std::min(targetGain, m_pauseGain + rampStep);
-        else if (m_pauseGain > targetGain) m_pauseGain = std::max(targetGain, m_pauseGain - rampStep);
+        if (m_pauseGain < targetGain)
+            m_pauseGain = std::min(targetGain, m_pauseGain + rampStep);
+        else if (m_pauseGain > targetGain)
+            m_pauseGain = std::max(targetGain, m_pauseGain - rampStep);
         float g = m_volSmoothed * m_volSmoothed * m_pauseGain;
         float l = SoftClip(I.outL[i] * g);
         float r = SoftClip(I.outR[i] * g);
@@ -447,4 +528,4 @@ void AudioEngine::renderBlock(float* out, uint32_t n) {
     }
 }
 
-} // namespace vw
+}  // namespace vw

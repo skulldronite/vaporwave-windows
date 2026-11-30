@@ -1,13 +1,19 @@
 #include "core/App.h"
+
 #include "library/TagReader.h"
 #include "util/Text.h"
+
 #include <algorithm>
 
 namespace cr {
 
 static vw::Controller* g_ctl = nullptr;
-vw::Controller& Ctl() { return *g_ctl; }
-bool HasCtl() { return g_ctl != nullptr; }
+vw::Controller& Ctl() {
+    return *g_ctl;
+}
+bool HasCtl() {
+    return g_ctl != nullptr;
+}
 const wchar_t* SortGlyph(const wchar_t* label) {
     std::wstring l = label;
     if (l == L"Title" || l == L"Name") return L"\xE8D2";
@@ -17,10 +23,16 @@ const wchar_t* SortGlyph(const wchar_t* label) {
     if (l == L"Year" || l == L"Date added") return L"\xE787";
     return L"\xE8CB";
 }
-void SetController(vw::Controller* c) { g_ctl = c; }
+void SetController(vw::Controller* c) {
+    g_ctl = c;
+}
 
-std::wstring Wide(const std::string& s) { return vw::Widen(s); }
-bool IsCurrent(vw::TrackId id) { return Ctl().hasCur && Ctl().cur.id == id; }
+std::wstring Wide(const std::string& s) {
+    return vw::Widen(s);
+}
+bool IsCurrent(vw::TrackId id) {
+    return Ctl().hasCur && Ctl().cur.id == id;
+}
 
 char JumpLetter(const std::string& s) {
     for (unsigned char c : s) {
@@ -33,12 +45,18 @@ char JumpLetter(const std::string& s) {
 
 const wchar_t* TrackSortName(TrackSort s) {
     switch (s) {
-    case TrackSort::Title: return L"Title";
-    case TrackSort::Artist: return L"Artist";
-    case TrackSort::Album: return L"Album";
-    case TrackSort::DateAdded: return L"Date added";
-    case TrackSort::Duration: return L"Length";
-    case TrackSort::Year: return L"Year";
+    case TrackSort::Title:
+        return L"Title";
+    case TrackSort::Artist:
+        return L"Artist";
+    case TrackSort::Album:
+        return L"Album";
+    case TrackSort::DateAdded:
+        return L"Date added";
+    case TrackSort::Duration:
+        return L"Length";
+    case TrackSort::Year:
+        return L"Year";
     }
     return L"";
 }
@@ -47,7 +65,8 @@ std::vector<int> AllTrackIndices() {
     std::vector<int> v;
     if (!Ctl().snap) return v;
     v.resize(Ctl().snap->tracks.size());
-    for (size_t i = 0; i < v.size(); ++i) v[i] = (int)i;
+    for (size_t i = 0; i < v.size(); ++i)
+        v[i] = (int)i;
     return v;
 }
 
@@ -65,21 +84,33 @@ std::vector<int> SortedTracks(const std::vector<int>& source, TrackSort sort, bo
         const vw::Track& b = tr[(size_t)ib];
         int c = 0;
         switch (sort) {
-        case TrackSort::Title: c = tie(a, b); break;
+        case TrackSort::Title:
+            c = tie(a, b);
+            break;
         case TrackSort::Artist:
             c = vw::CompareNoCase(a.primaryArtist, b.primaryArtist);
             if (!c) c = vw::CompareNoCase(a.album, b.album);
-            if (!c) c = (a.discNo != b.discNo) ? (a.discNo < b.discNo ? -1 : 1) : (a.trackNo != b.trackNo ? (a.trackNo < b.trackNo ? -1 : 1) : 0);
+            if (!c)
+                c = (a.discNo != b.discNo) ? (a.discNo < b.discNo ? -1 : 1)
+                                           : (a.trackNo != b.trackNo ? (a.trackNo < b.trackNo ? -1 : 1) : 0);
             if (!c) c = tie(a, b);
             break;
         case TrackSort::Album:
             c = vw::CompareNoCase(a.album, b.album);
-            if (!c) c = (a.discNo != b.discNo) ? (a.discNo < b.discNo ? -1 : 1) : (a.trackNo != b.trackNo ? (a.trackNo < b.trackNo ? -1 : 1) : 0);
+            if (!c)
+                c = (a.discNo != b.discNo) ? (a.discNo < b.discNo ? -1 : 1)
+                                           : (a.trackNo != b.trackNo ? (a.trackNo < b.trackNo ? -1 : 1) : 0);
             if (!c) c = tie(a, b);
             break;
-        case TrackSort::DateAdded: c = a.dateAdded < b.dateAdded ? -1 : (a.dateAdded > b.dateAdded ? 1 : tie(a, b)); break;
-        case TrackSort::Duration: c = a.durationSec < b.durationSec ? -1 : (a.durationSec > b.durationSec ? 1 : tie(a, b)); break;
-        case TrackSort::Year: c = a.year < b.year ? -1 : (a.year > b.year ? 1 : tie(a, b)); break;
+        case TrackSort::DateAdded:
+            c = a.dateAdded < b.dateAdded ? -1 : (a.dateAdded > b.dateAdded ? 1 : tie(a, b));
+            break;
+        case TrackSort::Duration:
+            c = a.durationSec < b.durationSec ? -1 : (a.durationSec > b.durationSec ? 1 : tie(a, b));
+            break;
+        case TrackSort::Year:
+            c = a.year < b.year ? -1 : (a.year > b.year ? 1 : tie(a, b));
+            break;
         }
         return asc ? c < 0 : c > 0;
     });
@@ -111,7 +142,11 @@ static std::string CoverKey(const vw::Track& t) {
 }
 
 void FillCover(ItemData& d, const vw::Track& t, int px) {
-    if (!t.cover.valid()) { d.imageKey.clear(); d.imageLoader = nullptr; return; }
+    if (!t.cover.valid()) {
+        d.imageKey.clear();
+        d.imageLoader = nullptr;
+        return;
+    }
     d.imageKey = CoverKey(t) + "|" + std::to_string(px);
     d.imageLoader = [t, px]() -> DecodedImage {
         if (!t.cover.externalPath.empty()) return DecodeImageFile(vw::Widen(t.cover.externalPath).c_str(), (UINT)px);
@@ -121,4 +156,4 @@ void FillCover(ItemData& d, const vw::Track& t, int px) {
     };
 }
 
-} // namespace cr
+}  // namespace cr

@@ -56,4 +56,4 @@ constexpr const wchar_t* Clock = L"";
 constexpr const wchar_t* Calendar = L"";
 constexpr const wchar_t* Rewind = L"";
 constexpr const wchar_t* Forward = L"";
-}
+}  // namespace cr::icon

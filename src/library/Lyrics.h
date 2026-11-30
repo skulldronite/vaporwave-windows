@@ -1,5 +1,6 @@
 #pragma once
 #include "library/Track.h"
+
 #include <string>
 #include <vector>
 
@@ -12,9 +13,9 @@ struct LyricLine {
 
 struct Lyrics {
     bool has = false;
-    bool synced = false;            // true when lines carry timestamps
-    std::vector<LyricLine> lines;   // sorted by time (synced only)
-    std::string plain;              // unsynced text
+    bool synced = false;           // true when lines carry timestamps
+    std::vector<LyricLine> lines;  // sorted by time (synced only)
+    std::string plain;             // unsynced text
 
     // Index of the line that should be highlighted at `timeSec`, or -1 before the first line.
     int activeIndex(double timeSec) const;
@@ -30,4 +31,4 @@ std::string DecodeTextFile(const std::vector<uint8_t>& bytes);
 // Synced lyrics from a sibling .lrc first, otherwise embedded lyrics in the file's own tags.
 Lyrics LoadLyrics(const Track& track);
 
-} // namespace vw
+}  // namespace vw

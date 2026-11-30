@@ -1,12 +1,13 @@
 #pragma once
 #include "library/Track.h"
+
 #include <atomic>
+#include <filesystem>
 #include <memory>
 #include <mutex>
 #include <thread>
 #include <unordered_map>
 #include <vector>
-#include <filesystem>
 
 namespace vw {
 
@@ -14,7 +15,7 @@ struct AlbumInfo {
     std::string name;
     std::string artist;
     int year = 0;
-    std::vector<int> tracks;      // indices into LibrarySnapshot::tracks
+    std::vector<int> tracks;  // indices into LibrarySnapshot::tracks
     double duration = 0;
     int64_t latestAdded = 0;
     int coverTrack = -1;
@@ -40,9 +41,9 @@ struct GenreInfo {
 struct LibrarySnapshot {
     std::vector<Track> tracks;
     std::unordered_map<TrackId, int> byId;
-    std::vector<AlbumInfo> albums;     // sorted by name
-    std::vector<ArtistInfo> artists;   // sorted by name
-    std::vector<GenreInfo> genres;     // sorted by name
+    std::vector<AlbumInfo> albums;    // sorted by name
+    std::vector<ArtistInfo> artists;  // sorted by name
+    std::vector<GenreInfo> genres;    // sorted by name
     uint64_t version = 0;
 
     int indexOf(TrackId id) const {
@@ -95,7 +96,7 @@ private:
     mutable std::mutex m_mutex;
     std::shared_ptr<const LibrarySnapshot> m_snapshot;
     std::vector<std::string> m_folders;
-    std::unordered_map<TrackId, Track> m_cache;     // previous scan results (path hash -> track)
+    std::unordered_map<TrackId, Track> m_cache;  // previous scan results (path hash -> track)
     std::unordered_map<TrackId, Track> m_external;
 
     std::thread m_thread;
@@ -106,4 +107,4 @@ private:
     std::atomic<uint64_t> m_version{0};
 };
 
-} // namespace vw
+}  // namespace vw
