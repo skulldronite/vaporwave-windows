@@ -1,11 +1,8 @@
-# Build output (MSBuild and CMake)
+# Build output (CMake)
 /build/
 /build-*/
 /out/
 compile_commands.json
-
-# Compiled tools (built from their sources by the build)
-/tools/perf/framerec.exe
 
 # Compiler and IDE by-products
 *.obj
@@ -13,8 +10,6 @@ compile_commands.json
 *.ilk
 *.exp
 *.lib
-*.tlog
-*.vcxproj.user
 .vs/
 .vscode/
 .cache/

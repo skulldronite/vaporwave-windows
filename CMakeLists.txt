@@ -6,7 +6,7 @@
 # Targets
 #   VaporwaveCore   the UI-free core in src/ (audio engine, decoder, tags, library, user data, playback, SMTC, taskbar)
 #   Vaporwave       the app in app/ (window, renderer, widget kit, pages)
-#   framerec        tools/perf/framerec.exe, the screen-change recorder used by tools/perf/perf.ps1
+#   framerec        build/<config>/tools/framerec.exe, the screen-change recorder used by tools/perf/perf.ps1
 
 cmake_minimum_required(VERSION 3.28...4.5)
 project(Vaporwave VERSION 1.0.0 DESCRIPTION "Vaporwave music player for Windows" LANGUAGES C CXX RC)
