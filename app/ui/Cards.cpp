@@ -1,6 +1,7 @@
 #include "ui/Cards.h"
 
 #include "ui/DefaultArt.h"
+#include "ui/Icons.h"
 
 #include <algorithm>
 
@@ -147,20 +148,33 @@ TrackRow::TrackRow() {
     add(m_sub);
     add(m_album);
     add(m_dur);
+    m_more = std::make_shared<IconButton>(
+        icon::More, 16.0f, 36.0f,
+        [this] {
+            if (onContext) onContext(m_more->toWindow(Point{.x = 0, .y = 36}));
+        },
+        false, L"Segoe Fluent Icons");
+    m_more->a11y.name = L"More";
+    m_more->tooltip = L"More";
+    add(m_more);
     a11y.role = Role::ListItem;
     focusable = true;
 }
 void TrackRow::arrange(Rect r) {
     m_bounds = r;
     m_img->arrange(Rect{.x = 12, .y = 8, .w = 40, .h = 40});
-    float const right = r.w - 16;
-    m_dur->arrange(Rect{.x = right - 56, .y = 18, .w = 56, .h = 20});
+    m_more->arrange(Rect{.x = r.w - 48, .y = 10, .w = 36, .h = 36});
+    float const right = r.w - 56;
+    m_dur->arrange(Rect{.x = right - 56 - (m_showHeart ? 40.0f : 0.0f), .y = 18, .w = 56, .h = 20});
     float const albumX = std::max(r.w * 0.52f, 380.0f);
     bool const showAlbum = r.w > 760;
     m_album->visible = showAlbum;
     if (showAlbum)
-        m_album->arrange(Rect{.x = albumX, .y = 17, .w = std::max(40.0f, right - 56 - 60 - albumX), .h = 20});
-    float const tw = (showAlbum ? albumX - 24 : right - 56 - 24) - 64;
+        m_album->arrange(Rect{.x = albumX,
+                              .y = 17,
+                              .w = std::max(40.0f, right - 56 - (m_showHeart ? 40.0f : 0.0f) - 24 - albumX),
+                              .h = 20});
+    float const tw = (showAlbum ? albumX - 24 : right - 56 - (m_showHeart ? 40.0f : 0.0f) - 24) - 64;
     m_title->arrange(Rect{.x = 64, .y = 8, .w = std::max(40.0f, tw), .h = 20});
     m_sub->arrange(Rect{.x = 64, .y = 29, .w = std::max(40.0f, tw), .h = 18});
 }
@@ -224,6 +238,7 @@ bool TrackRow::pointer(const PointerEvent& e) {
     return e.type == PointerEvent::Down && (e.button == 1 || e.button == 2);
 }
 void TrackRow::setHeart(bool show, bool filled, double ringStartMs) {
+    if (m_showHeart != show) invalidateLayout();
     m_showHeart = show;
     m_fav = filled;
     m_ringStart = ringStartMs;

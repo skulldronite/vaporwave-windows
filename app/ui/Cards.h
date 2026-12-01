@@ -1,7 +1,7 @@
 #pragma once
 // Reusable item widgets: a picture with rounded corners, an album / artist card (picture, title, subtitle), and a track
 // row.
-#include "ui/Widget.h"
+#include "ui/Controls.h"
 
 namespace cr {
 
@@ -75,10 +75,11 @@ public:
 private:
     std::shared_ptr<ImageView> m_img;
     std::shared_ptr<Label> m_title, m_sub, m_album, m_dur;
+    std::shared_ptr<IconButton> m_more;
     AnimatedFloat m_hover{0};
     bool m_fav = false, m_current = false, m_showHeart = false;
     double m_ringStart = 0;
-    Rect heartRect() const { return Rect{.x = m_bounds.w - 92, .y = 12, .w = 32, .h = 32}; }
+    Rect heartRect() const { return Rect{.x = m_bounds.w - 88, .y = 12, .w = 32, .h = 32}; }
     std::string m_key;
     uint64_t m_token = 0;
 };

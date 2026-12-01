@@ -9,78 +9,6 @@
 
 namespace cr {
 
-// ------------------------------------------------------------------------------------------------ menus
-void ShowAddToPlaylistMenu(vw::TrackId id, Point at) {
-    std::vector<MenuItem> items;
-    MenuItem const make{.label = L"New playlist...", .glyph = mat::AddCircle, .shortcut = L"", .onClick = [id] {
-                            ShowTextDialog(L"New playlist", L"Playlist name", L"", L"Create",
-                                           [id](const std::wstring& name) {
-                                               std::string const n = vw::Narrow(name);
-                                               if (Ctl().user.playlistNameTaken(n)) {
-                                                   H()->showToast(L"A playlist with that name already exists");
-                                                   return;
-                                               }
-                                               uint64_t const pid = Ctl().user.createPlaylist(n);
-                                               Ctl().user.addToPlaylist(pid, id);
-                                               Ctl().notifyUserChanged();
-                                               H()->showToast(L"Added to " + name);
-                                           });
-                        }};
-    items.push_back(make);
-    if (!Ctl().user.playlists.empty()) {
-        MenuItem sep;
-        sep.separator = true;
-        items.push_back(sep);
-    }
-    for (auto const& pl : Ctl().user.playlists) {
-        uint64_t const pid = pl.id;
-        std::wstring const name = Wide(pl.name);
-        items.push_back({.label = name, .glyph = L"", .shortcut = L"", .onClick = [pid, id, name = name] {
-                             if (Ctl().user.addToPlaylist(pid, id)) {
-                                 Ctl().notifyUserChanged();
-                                 H()->showToast(L"Added to " + name);
-                             } else
-                                 H()->showToast(L"Already in " + name);
-                         }});
-    }
-    ShowMenu(items, at);
-}
-
-void ShowTrackMenu(vw::TrackId id, Point at, uint64_t playlistId, std::optional<size_t> playlistPosition) {
-    std::vector<MenuItem> items;
-    items.push_back({.label = L"Play next", .glyph = mat::SkipNext, .shortcut = L"", .onClick = [id] {
-                         Ctl().queueTrack(id, true);
-                         H()->showToast(L"Playing next");
-                     }});
-    items.push_back({.label = L"Add to queue", .glyph = mat::QueueMusic, .shortcut = L"", .onClick = [id] {
-                         Ctl().queueTrack(id, false);
-                         H()->showToast(L"Added to the queue");
-                     }});
-    items.push_back({.label = L"Add to playlist", .glyph = mat::AddCircle, .shortcut = L"", .onClick = [id, at] {
-                         ShowAddToPlaylistMenu(id, at);
-                     }});
-    bool const fav = Ctl().user.isFavourite(id);
-    items.push_back({.label = fav ? L"Remove from favourites" : L"Add to favourites",
-                     .glyph = fav ? mat::Favorite : mat::FavoriteBorder,
-                     .shortcut = L"",
-                     .onClick = [id] { Ctl().toggleFavourite(id); }});
-    if (playlistId != 0u && playlistPosition) {
-        MenuItem sep;
-        sep.separator = true;
-        items.push_back(sep);
-        items.push_back({.label = L"Remove from playlist",
-                         .glyph = L"",
-                         .shortcut = L"",
-                         .onClick = [id, playlistId, position = *playlistPosition] {
-                             auto const* pl = Ctl().user.findPlaylist(playlistId);
-                             if (pl == nullptr || position >= pl->tracks.size() || pl->tracks[position] != id) return;
-                             Ctl().user.removeFromPlaylist(playlistId, position);
-                             Ctl().notifyUserChanged();
-                         }});
-    }
-    ShowMenu(items, at);
-}
-
 // ------------------------------------------------------------------------------------------------ the list
 TrackList::TrackList() {
     flex = 1;
@@ -137,8 +65,8 @@ void TrackList::bindRow(TrackRow& row, int pos) {
     std::optional<size_t> playlistPosition;
     if (std::cmp_less(pos, m_playlistPositions.size()))
         playlistPosition = m_playlistPositions[static_cast<size_t>(pos)];
-    row.onContext = [id, pid = playlistId, playlistPosition](Point at) {
-        ShowTrackMenu(id, at, pid, playlistPosition);
+    row.onContext = [id, pid = playlistId, playlistPosition, hideGoTo = hideGoTo](Point at) {
+        ShowTrackMenu(id, at, pid, playlistPosition, hideGoTo);
     };
 }
 

@@ -87,6 +87,7 @@ public:
         add(head);
 
         m_list = std::make_shared<TrackList>();
+        m_list->hideGoTo = d.kind == Detail::Album;
         if (d.kind == Detail::Playlist) m_list->playlistId = d.id;
         add(m_list);
         build();

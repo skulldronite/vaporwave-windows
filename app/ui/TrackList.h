@@ -20,6 +20,7 @@ public:
     void rebind();  // favourites / playing song changed: refill the visible rows
 
     // options
+    bool hideGoTo = false;                           // album pages omit the album/artist navigation actions
     bool showHeart = false;                          // Favourites: a heart on every row
     uint64_t playlistId = 0;                         // inside a playlist: the menu gets "Remove from playlist"
     std::function<void(vw::TrackId)> onHeart;        // the heart was clicked
@@ -36,7 +37,7 @@ private:
 
 // the standard menus
 void ShowTrackMenu(vw::TrackId id, Point at, uint64_t playlistId = 0,
-                   std::optional<size_t> playlistPosition = std::nullopt);
+                   std::optional<size_t> playlistPosition = std::nullopt, bool hideGoTo = false);
 void ShowAddToPlaylistMenu(vw::TrackId id, Point at);
 
 }  // namespace cr
