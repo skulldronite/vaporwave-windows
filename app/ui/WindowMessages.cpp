@@ -100,8 +100,9 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
     }
     case WM_GETMINMAXINFO: {
         auto* mm = reinterpret_cast<MINMAXINFO*>(l);
-        mm->ptMinTrackSize.x = MulDiv(640, static_cast<int>(m_dpi), 96);
-        mm->ptMinTrackSize.y = MulDiv(420, static_cast<int>(m_dpi), 96);
+        UINT const dpi = GetDpiForWindow(h);
+        mm->ptMinTrackSize.x = MulDiv(800, static_cast<int>(dpi), 96);
+        mm->ptMinTrackSize.y = MulDiv(600, static_cast<int>(dpi), 96);
         return 0;
     }
     case WM_SIZE:
