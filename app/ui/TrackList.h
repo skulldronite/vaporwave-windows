@@ -7,12 +7,15 @@
 #include "ui/Controls.h"
 #include "ui/Scroll.h"
 
+#include <cstddef>
+#include <optional>
+
 namespace cr {
 
 class TrackList : public ScrollView {
 public:
     TrackList();
-    void setIndices(std::vector<int> idx, bool keepScroll = false);
+    void setIndices(std::vector<int> idx, bool keepScroll = false, std::vector<size_t> playlistPositions = {});
     const std::vector<int>& indices() const { return m_idx; }
     void rebind();  // favourites / playing song changed: refill the visible rows
 
@@ -28,10 +31,12 @@ private:
     void bindRow(TrackRow& row, int pos);
     std::shared_ptr<VirtualItems> m_items;
     std::vector<int> m_idx;
+    std::vector<size_t> m_playlistPositions;  // displayed row -> original position, including missing playlist tracks
 };
 
 // the standard menus
-void ShowTrackMenu(vw::TrackId id, Point at, uint64_t playlistId = 0);
+void ShowTrackMenu(vw::TrackId id, Point at, uint64_t playlistId = 0,
+                   std::optional<size_t> playlistPosition = std::nullopt);
 void ShowAddToPlaylistMenu(vw::TrackId id, Point at);
 
 }  // namespace cr

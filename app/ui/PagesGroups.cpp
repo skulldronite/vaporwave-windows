@@ -209,7 +209,7 @@ private:
             for (const auto& a : snap->genres) {
                 Group g;
                 g.title = a.name;
-                g.subtitle = std::to_string(a.tracks.size()) + " songs";
+                g.subtitle = std::to_string(a.tracks.size()) + (a.tracks.size() == 1 ? " song" : " songs");
                 g.coverTrack = a.coverTrack;
                 g.count = static_cast<int>(a.tracks.size());
                 g.added = a.latestAdded;
@@ -344,8 +344,13 @@ private:
     }
 
     static void playPlaylist(uint64_t id, bool shuffle) {
-        if (const auto* pl = Ctl().user.findPlaylist(id); pl != nullptr && !pl->tracks.empty())
-            Ctl().playIds(pl->tracks, 0, shuffle);
+        auto const* pl = Ctl().user.findPlaylist(id);
+        if (pl == nullptr) return;
+        if (pl->tracks.empty()) {
+            H()->showToast(L"This playlist is empty");
+            return;
+        }
+        Ctl().playIds(pl->tracks, 0, shuffle);
     }
 
     static void newPlaylist() {

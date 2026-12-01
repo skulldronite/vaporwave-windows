@@ -46,7 +46,7 @@ void ShowAddToPlaylistMenu(vw::TrackId id, Point at) {
     ShowMenu(items, at);
 }
 
-void ShowTrackMenu(vw::TrackId id, Point at, uint64_t playlistId) {
+void ShowTrackMenu(vw::TrackId id, Point at, uint64_t playlistId, std::optional<size_t> playlistPosition) {
     std::vector<MenuItem> items;
     items.push_back({.label = L"Play next", .glyph = mat::SkipNext, .shortcut = L"", .onClick = [id] {
                          Ctl().queueTrack(id, true);
@@ -64,20 +64,18 @@ void ShowTrackMenu(vw::TrackId id, Point at, uint64_t playlistId) {
                      .glyph = fav ? mat::Favorite : mat::FavoriteBorder,
                      .shortcut = L"",
                      .onClick = [id] { Ctl().toggleFavourite(id); }});
-    if (playlistId != 0u) {
+    if (playlistId != 0u && playlistPosition) {
         MenuItem sep;
         sep.separator = true;
         items.push_back(sep);
-        items.push_back({.label = L"Remove from playlist", .glyph = L"", .shortcut = L"", .onClick = [id, playlistId] {
-                             if (auto* pl = Ctl().user.findPlaylist(playlistId)) {
-                                 for (size_t i = 0; i < pl->tracks.size(); ++i)
-                                     if (pl->tracks[i] == id) {
-                                         Ctl().user.removeFromPlaylist(playlistId, i);
-                                         break;
-                                     }
-                                 Ctl().notifyUserChanged();
-                                 ++Ctl().libSerial;  // lists built from the playlist refresh
-                             }
+        items.push_back({.label = L"Remove from playlist",
+                         .glyph = L"",
+                         .shortcut = L"",
+                         .onClick = [id, playlistId, position = *playlistPosition] {
+                             auto const* pl = Ctl().user.findPlaylist(playlistId);
+                             if (pl == nullptr || position >= pl->tracks.size() || pl->tracks[position] != id) return;
+                             Ctl().user.removeFromPlaylist(playlistId, position);
+                             Ctl().notifyUserChanged();
                          }});
     }
     ShowMenu(items, at);
@@ -102,9 +100,10 @@ TrackList::TrackList() {
     };
 }
 
-void TrackList::setIndices(std::vector<int> idx, bool keepScroll) {
+void TrackList::setIndices(std::vector<int> idx, bool keepScroll, std::vector<size_t> playlistPositions) {
     float const off = offset();
     m_idx = std::move(idx);
+    m_playlistPositions = std::move(playlistPositions);
     m_items->setCount(static_cast<int>(m_idx.size()));
     scrollTo(keepScroll ? off : 0, false);
 }
@@ -135,7 +134,12 @@ void TrackList::bindRow(TrackRow& row, int pos) {
     row.onHeart = [this, id] {
         if (onHeart) onHeart(id);
     };
-    row.onContext = [this, id](Point at) { ShowTrackMenu(id, at, playlistId); };
+    std::optional<size_t> playlistPosition;
+    if (std::cmp_less(pos, m_playlistPositions.size()))
+        playlistPosition = m_playlistPositions[static_cast<size_t>(pos)];
+    row.onContext = [id, pid = playlistId, playlistPosition](Point at) {
+        ShowTrackMenu(id, at, pid, playlistPosition);
+    };
 }
 
 }  // namespace cr

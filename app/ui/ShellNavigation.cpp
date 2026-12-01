@@ -104,11 +104,18 @@ void Shell::tick(double dt) {
 
 bool Shell::key(const KeyEvent& e) {
     auto& c = Ctl();
-    if (m_np && m_np->openness() > 0.01f) {
-        if (e.vk == VK_ESCAPE) {
+    if (e.vk == VK_ESCAPE) {
+        if (m_np && m_np->openness() > 0.01f) {
             m_np->close();
             return true;
         }
+        if (m_search && (!m_search->text().empty() || H()->focus() == m_search.get())) {
+            m_search->setText(L"");
+            if (m_current != nullptr) m_current->setFilter(L"");
+            H()->setFocus(nullptr);
+            return true;
+        }
+        return false;
     }
     if (e.vk == VK_BROWSER_BACK || (e.alt && e.vk == VK_LEFT) || (e.vk == VK_BACK && !m_stack.empty())) {
         back();

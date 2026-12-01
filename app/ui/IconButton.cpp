@@ -16,6 +16,22 @@ IconButton::IconButton(std::wstring glyph, float iconSize, float box, std::funct
     height = box;
     a11y.role = Role::Button;
 }
+void IconButton::setEnabled(bool on) {
+    if (a11y.enabled == on) return;
+    a11y.enabled = on;
+    if (!on) {
+        if (m_down && H() != nullptr) H()->capture(nullptr);
+        m_down = false;
+        m_kbFocus = false;
+        m_hover.set(0);
+        m_press.set(0);
+        m_scale.set(1);
+        m_fx.set(1);
+        m_spin.set(m_spinTarget);
+        if (H() != nullptr && H()->focus() == this) H()->setFocus(nullptr);
+    }
+    invalidate();
+}
 void IconButton::paint(Painter& p) {
     const Palette& pal = Pal();
     Rect const r = localBounds();
@@ -103,6 +119,7 @@ void IconButton::paint(Painter& p) {
     }
 }
 bool IconButton::pointer(const PointerEvent& e) {
+    if (!a11y.enabled) return e.type == PointerEvent::Down || e.type == PointerEvent::Up;
     if (e.button == 1 && e.type == PointerEvent::Down) {
         m_down = true;
         m_press.animateTo(1, 70);
@@ -146,11 +163,13 @@ void IconButton::setPlaying(bool playing, bool animate) {
     invalidate();
 }
 void IconButton::hover(bool on) {
+    on = on && a11y.enabled;
     m_hover.animateTo(on ? 1.0f : 0.0f, 110);
     H()->setCursor(on ? IDC_HAND : IDC_ARROW);
     invalidate();
 }
 bool IconButton::key(const KeyEvent& e) {
+    if (!a11y.enabled) return false;
     if (e.vk == VK_SPACE || e.vk == VK_RETURN) {
         fire();
         return true;
@@ -158,7 +177,7 @@ bool IconButton::key(const KeyEvent& e) {
     return false;
 }
 void IconButton::focusChanged(bool f) {
-    m_kbFocus = f && H()->focusVisible();
+    m_kbFocus = f && a11y.enabled && H()->focusVisible();
     invalidate();
 }
 

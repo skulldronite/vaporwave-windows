@@ -24,12 +24,16 @@ void SettingsPage::buildShortcuts() {
     card->add(SectionHead(L"\xE765", L"Shortcuts"));
     const wchar_t* const rows[][2] = {
         {L"Space", L"Play / pause"},
+        {L"Ctrl + Right / Left", L"Next / previous song"},
         {L"N / P", L"Next / previous song"},
         {L"Right / Left", L"Skip 5 seconds"},
+        {L"Up / Down", L"Volume"},
         {L"M", L"Mute"},
         {L"S / R", L"Shuffle / repeat"},
-        {L"Esc", L"Close Now Playing"},
+        {L"Ctrl + F or /", L"Search"},
+        {L"Esc", L"Close Now Playing or clear search"},
         {L"Alt + Left", L"Back"},
+        {L"Backspace", L"Back"},
         {L"Media keys", L"Work even when the app is in the background"},
     };
     for (auto const& row : rows) {

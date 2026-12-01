@@ -34,6 +34,7 @@ HRESULT STDMETHODCALLTYPE Elem::get_ToggleState(ToggleState* s) {
 HRESULT STDMETHODCALLTYPE Elem::SetValue(double v) {
     auto* sl = dynamic_cast<Slider*>(widget());
     if (sl == nullptr) return UIA_E_ELEMENTNOTAVAILABLE;
+    if (!sl->a11y.enabled) return UIA_E_ELEMENTNOTENABLED;
     sl->setValue(static_cast<float>(v));
     if (sl->onChange) sl->onChange(sl->value(), true);
     return S_OK;

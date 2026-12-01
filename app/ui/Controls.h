@@ -13,6 +13,7 @@ class IconButton : public Widget {
 public:
     IconButton(std::wstring glyph, float iconSize, float box, std::function<void()> onClick, bool filled = false,
                const wchar_t* family = L"Vaporwave Icons");
+    void setEnabled(bool on);
     void setGlyph(std::wstring g) {
         if (g != m_glyph) {
             m_glyph = std::move(g);
@@ -62,12 +63,13 @@ public:
 
 private:
     void fire() {
-        if (m_clickFx == 1 && a11y.enabled) play(Fx::Bump);
+        if (!a11y.enabled) return;
+        if (m_clickFx == 1) play(Fx::Bump);
         if (m_spinDir != 0) {
             m_spinTarget += 360.0f * m_spinDir;
             m_spin.animateTo(m_spinTarget, 500);
         }
-        if (a11y.enabled && onClick) onClick();
+        if (onClick) onClick();
     }
     std::wstring m_glyph, m_badge;
     const wchar_t* m_family;
@@ -85,6 +87,7 @@ private:
 class Slider : public Widget {
 public:
     Slider();
+    void setEnabled(bool on);
     void paint(Painter& p) override;
     bool pointer(const PointerEvent& e) override;
     void hover(bool on) override;

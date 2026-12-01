@@ -57,14 +57,22 @@ public:
         auto const play = std::make_shared<Button>(
             L"Play",
             [this] {
-                if (!m_list->indices().empty()) Ctl().playIndices(m_list->indices(), 0);
+                if (m_list->indices().empty()) {
+                    if (m_d.kind == Detail::Playlist) H()->showToast(L"This playlist is empty");
+                    return;
+                }
+                Ctl().playIndices(m_list->indices(), 0);
             },
             true);
         play->a11y.name = L"Play all";
         auto const shuffle = std::make_shared<Button>(
             L"Shuffle",
             [this] {
-                if (!m_list->indices().empty()) Ctl().shuffleIndices(m_list->indices());
+                if (m_list->indices().empty()) {
+                    if (m_d.kind == Detail::Playlist) H()->showToast(L"This playlist is empty");
+                    return;
+                }
+                Ctl().shuffleIndices(m_list->indices());
             },
             false);
         buttons->add(play);
@@ -107,6 +115,7 @@ private:
         auto const snap = Ctl().snap;
         if (!snap) return;
         std::vector<int> idx;
+        std::vector<size_t> playlistPositions;
         std::string title, meta;
         int cover = -1;
         std::string customArt;
@@ -144,9 +153,12 @@ private:
             if (auto const* pl = Ctl().user.findPlaylist(m_d.id)) {
                 title = pl->name;
                 customArt = pl->customArt;
-                for (auto const id : pl->tracks) {
-                    int const i = snap->indexOf(id);
-                    if (i >= 0) idx.push_back(i);
+                for (size_t position = 0; position < pl->tracks.size(); ++position) {
+                    int const i = snap->indexOf(pl->tracks[position]);
+                    if (i >= 0) {
+                        idx.push_back(i);
+                        playlistPositions.push_back(position);
+                    }
                 }
                 int const ci = (pl->coverTrack != 0u) ? snap->indexOf(pl->coverTrack) : -1;
                 cover = idx.empty() ? -1 : idx.front();
@@ -164,7 +176,7 @@ private:
         m_meta->setText(Wide(line));
         a11y.name = Wide(title);
         m_list->a11y.name = Wide(title) + L" songs";
-        m_list->setIndices(idx, keepScroll);
+        m_list->setIndices(idx, keepScroll, std::move(playlistPositions));
         // the big picture
         ItemData d;
         if (!customArt.empty()) {

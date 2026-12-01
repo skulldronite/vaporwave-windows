@@ -82,11 +82,7 @@ Shell::Shell(Window& w) : m_win(w) {
             navigate(Dest::Tracks);
         if (m_current) m_current->setFilter(q);
     };
-    m_search->onEscape = [this] {
-        m_search->setText(L"");
-        if (m_current) m_current->setFilter(L"");
-        H()->setFocus(nullptr);
-    };
+    m_search->onEscape = [this] { key(KeyEvent{.vk = VK_ESCAPE}); };
     caption->setCenter(m_search);
     root->add(caption);
 

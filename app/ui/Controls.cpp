@@ -14,6 +14,18 @@ Slider::Slider() {
     a11y.role = Role::Slider;
     a11y.name = L"Slider";
 }
+void Slider::setEnabled(bool on) {
+    if (a11y.enabled == on) return;
+    a11y.enabled = on;
+    if (!on) {
+        if (m_drag && H() != nullptr) H()->capture(nullptr);
+        m_drag = false;
+        m_kbFocus = false;
+        m_hover.set(0);
+        if (H() != nullptr && H()->focus() == this) H()->setFocus(nullptr);
+    }
+    invalidate();
+}
 void Slider::setValue(float v) {
     v = std::clamp(v, 0.0f, 1.0f);
     if (v == m_value) return;
@@ -23,19 +35,24 @@ void Slider::setValue(float v) {
 void Slider::paint(Painter& p) {
     const Palette& pal = Pal();
     Rect const r = localBounds();
-    float const hv = m_hover.value();
+    float const hv = a11y.enabled ? m_hover.value() : 0.0f;
     float const th = 4 + 2 * hv;  // the track thickens a little on hover
-    Color const f = fill.r < 0 ? pal.primary : fill;
-    float const showThumb = alwaysShowThumb ? 1.0f : std::max(hv, m_drag ? 1.0f : 0.0f);
+    float const opacity = a11y.enabled ? 1.0f : 0.45f;
+    Color const tint = fill.r < 0 ? pal.primary : fill;
+    Color const f = WithAlpha(tint, tint.a * opacity);
+    Color const trackColor = WithAlpha(pal.text, 0.16f * opacity);
+    bool const showFocus = a11y.enabled && m_kbFocus;
+    float const thumbVisibility = alwaysShowThumb ? 1.0f : std::max(hv, m_drag ? 1.0f : 0.0f);
+    float const showThumb = a11y.enabled ? thumbVisibility : 0.0f;
     float const rad = (6.0f + 1.5f * (m_drag ? 1.0f : 0.0f)) * (alwaysShowThumb ? 1.0f : std::max(0.4f, showThumb));
     if (vertical) {
         const float cx = r.w / 2, y = r.h * (1 - m_value);
-        p.fillRound(Rect{.x = cx - th / 2, .y = 0, .w = th, .h = r.h}, th / 2, WithAlpha(pal.text, 0.16f));
+        p.fillRound(Rect{.x = cx - th / 2, .y = 0, .w = th, .h = r.h}, th / 2, trackColor);
         p.fillRound(Rect{.x = cx - th / 2, .y = std::min(y, r.h - th), .w = th, .h = std::max(th, r.h - y)}, th / 2, f);
-        if (showThumb > 0.01f || m_kbFocus) {
+        if (showThumb > 0.01f || showFocus) {
             float const ty = std::clamp(y, rad, r.h - rad);
             p.fillEllipse(Point{.x = cx, .y = ty}, rad, rad, pal.dark ? Color{.r = 1, .g = 1, .b = 1, .a = 1} : f);
-            if (m_kbFocus)
+            if (showFocus)
                 p.strokeRound(Rect{.x = cx - rad - 3, .y = ty - rad - 3, .w = 2 * rad + 6, .h = 2 * rad + 6}, rad + 3,
                               2, pal.primary);
         }
@@ -43,24 +60,27 @@ void Slider::paint(Painter& p) {
     }
     float const cy = r.h / 2;
     Rect const track{.x = 0, .y = cy - th / 2, .w = r.w, .h = th};
-    p.fillRound(track, th / 2, WithAlpha(pal.text, 0.16f));
+    p.fillRound(track, th / 2, trackColor);
     float const x = r.w * m_value;
     p.fillRound(Rect{.x = 0, .y = cy - th / 2, .w = std::max(th, x), .h = th}, th / 2, f);
-    if (showThumb > 0.01f || m_kbFocus) {
+    if (showThumb > 0.01f || showFocus) {
         p.fillEllipse(Point{.x = std::clamp(x, rad, r.w - rad), .y = cy}, rad, rad,
                       pal.dark ? Color{.r = 1, .g = 1, .b = 1, .a = 1} : f);
-        if (m_kbFocus)
+        if (showFocus)
             p.strokeRound(Rect{.x = x - rad - 3, .y = cy - rad - 3, .w = 2 * rad + 6, .h = 2 * rad + 6}, rad + 3, 2,
                           pal.primary);
     }
 }
 void Slider::setFromX(float x, bool final) {
+    if (!a11y.enabled) return;
     float const v = std::clamp(x / std::max(1.0f, len()), 0.0f, 1.0f);
     m_value = v;
     invalidate();
     if (onChange) onChange(v, final);
 }
 bool Slider::pointer(const PointerEvent& e) {
+    if (!a11y.enabled)
+        return e.type == PointerEvent::Down || e.type == PointerEvent::Up || e.type == PointerEvent::Wheel;
     if (e.type == PointerEvent::Down && e.button == 1) {
         m_drag = true;
         H()->capture(this);
@@ -85,11 +105,13 @@ bool Slider::pointer(const PointerEvent& e) {
     return false;
 }
 void Slider::hover(bool on) {
+    on = on && a11y.enabled;
     m_hover.animateTo(on ? 1.0f : 0.0f, 110);
     H()->setCursor(on ? IDC_HAND : IDC_ARROW);
     invalidate();
 }
 bool Slider::key(const KeyEvent& e) {
+    if (!a11y.enabled) return false;
     if (e.vk == VK_LEFT || e.vk == VK_DOWN) {
         setFromX(len() * std::clamp(m_value - step, 0.0f, 1.0f), true);
         return true;
@@ -101,7 +123,7 @@ bool Slider::key(const KeyEvent& e) {
     return false;
 }
 void Slider::focusChanged(bool f) {
-    m_kbFocus = f && H()->focusVisible();
+    m_kbFocus = f && a11y.enabled && H()->focusVisible();
     invalidate();
 }
 

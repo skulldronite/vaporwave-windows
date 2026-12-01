@@ -27,7 +27,7 @@ void NowPlayingView::Impl::build() {
     tm.size = 12.5f;
     tm.trim = false;
     title = std::make_shared<Label>(L"Nothing playing", t);
-    sub = std::make_shared<Label>(L"", s, true);
+    sub = std::make_shared<Label>(L"Pick a song to start", s, true);
     pos = std::make_shared<Label>(L"0:00", tm, true);
     TextStyle right = tm;
     right.align = DWRITE_TEXT_ALIGNMENT_TRAILING;

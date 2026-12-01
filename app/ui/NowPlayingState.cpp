@@ -20,7 +20,7 @@ void NowPlayingView::Impl::sideCover(bool prevSide) {
     int side = cur + (prevSide ? -1 : 1);  // queue index of the neighbouring song
     if ((side < 0 || side >= n) && n > 1 && c.queue.repeat() == vw::RepeatMode::All) side = prevSide ? n - 1 : 0;
     auto const img = prevSide ? prevCover : nextCover;
-    bool const ok = cur >= 0 && side >= 0 && side < n && side != cur && c.snap;
+    bool const ok = c.hasCur && cur >= 0 && side >= 0 && side < n && side != cur && c.snap;
     const vw::Track* t = ok ? c.snap->find(items[static_cast<size_t>(side)].id) : nullptr;
     (prevSide ? hasPrev : hasNext) = t != nullptr;
     img->setBitmap(nullptr);
@@ -42,9 +42,12 @@ void NowPlayingView::Impl::sideCover(bool prevSide) {
 
 void NowPlayingView::Impl::updateTrack() {
     auto const& c = Ctl();
+    for (auto* button : {prev.get(), next.get(), back5.get(), fwd5.get(), heart.get(), addPl.get()})
+        button->setEnabled(c.hasCur);
+    seek->setEnabled(c.hasCur);
     if (!c.hasCur) {
         title->setTextNoLayout(L"Nothing playing");
-        sub->setTextNoLayout(L"");
+        sub->setTextNoLayout(L"Pick a song to start");
         cover->setBitmap(nullptr);
         cover->noArt = false;
         setAccent(Pal().primary);
@@ -138,7 +141,7 @@ void NowPlayingView::Impl::updateLyrics(double posSec) {
 void NowPlayingView::tick() {
     auto const& c = Ctl();
     auto& im = *m;
-    if (c.trackSerial != im.seenTrack) {
+    if (c.trackSerial != im.seenTrack || im.seek->a11y.enabled != c.hasCur) {
         im.seenTrack = c.trackSerial;
         im.updateTrack();
         im.plainLabel->setText(Wide(c.lyrics.plain));
@@ -206,7 +209,7 @@ void NowPlayingView::tick() {
             if (std::abs(sp - 1.25f) < 0.01f) im.nightcore->play(IconButton::Fx::Bump);
         }
     }
-    const double posSec = c.audio.position(), d = c.audio.duration();
+    const double posSec = c.hasCur ? c.audio.position() : 0.0, d = c.hasCur ? c.audio.duration() : 0.0;
     if (!im.seek->dragging()) {
         float const v = d > 0 ? static_cast<float>(posSec / d) : 0.0f;
         if (std::fabs(v - im.seek->value()) > 0.0004f) im.seek->setValue(v);

@@ -11,6 +11,9 @@ namespace cr {
 
 void PlayerBar::updateTrack() {
     auto const& c = Ctl();
+    for (auto* button : {m_prev.get(), m_next.get(), m_heart.get()})
+        button->setEnabled(c.hasCur);
+    m_seek->setEnabled(c.hasCur);
     if (!c.hasCur) {
         m_title->setTextNoLayout(L"Nothing playing");
         m_artist->setTextNoLayout(L"Pick a song to start");
@@ -120,7 +123,7 @@ void PlayerBar::tick() {
         dirty = true;
     }
     m_ready = true;
-    const double pos = c.audio.position(), dur = c.audio.duration();
+    const double pos = c.hasCur ? c.audio.position() : 0.0, dur = c.hasCur ? c.audio.duration() : 0.0;
     if (!m_seek->dragging()) {
         float const v = dur > 0 ? static_cast<float>(pos / dur) : 0.0f;
         if (std::fabs(v - m_seek->value()) > 0.0004f) {
