@@ -61,11 +61,9 @@ private:
             presets->add(
                 std::make_shared<Button>(name, [this, speed, pitch] { applySpeedPitch(speed, pitch); }, false));
         };
-        add(L"Slower", 0.70f, 0.70f);
         add(L"Slowed", 0.85f, 0.85f);
         add(L"Normal", 1.0f, 1.0f);
         add(L"Nightcore", 1.25f, 1.25f);
-        add(L"Faster", 1.50f, 1.50f);
         card->add(presets);
         auto const fmt = [](double v) { return std::format(L"{:.2f}x", v); };
         m_tempo = std::make_shared<SliderRow>(L"\xE945", L"Tempo / speed", 0.5, 2.0, 0.05, 1.0, fmt, [this](double v) {
