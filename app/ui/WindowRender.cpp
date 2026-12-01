@@ -79,6 +79,17 @@ void Window::layout() {
     if (!m_root) return;
     m_root->measure(Size{.w = w, .h = h});
     m_root->arrange(Rect{.x = 0, .y = 0, .w = w, .h = h});
+    // Popups must keep their content and buttons inside the window after a resize or DPI change too.
+    for (auto const& popup : m_popups) {
+        Size const size = popup->w->desired(Size{.w = w, .h = h});
+        Rect const old = popup->w->bounds();
+        float const x = popup->modal ? (w - size.w) / 2 : old.x;
+        float const y = popup->modal ? (h - size.h) / 2 - 20 : old.y;
+        popup->w->arrange(Rect{.x = std::clamp(x, 8.0f, std::max(8.0f, w - size.w - 8)),
+                               .y = std::clamp(y, 8.0f, std::max(8.0f, h - size.h - 8)),
+                               .w = size.w,
+                               .h = size.h});
+    }
     for (auto& e : m_edits)
         e.second->place();
 }

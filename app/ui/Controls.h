@@ -138,7 +138,8 @@ struct MenuItem {
     bool separator = false;
     bool enabled = true;
     bool checked = false;
-    bool systemIcon = false;  // the glyph is from Segoe Fluent Icons / MDL2 instead of the app's own icon font
+    bool systemIcon = false;         // the glyph is from Segoe Fluent Icons / MDL2 instead of the app's own icon font
+    std::vector<MenuItem> children;  // nonempty: opens an adjacent submenu
 };
 
 // shows a context menu with its top-left at `at` (window DIPs); it closes when an item is chosen or you click elsewhere

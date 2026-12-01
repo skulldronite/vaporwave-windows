@@ -9,40 +9,59 @@
 namespace cr {
 
 // ------------------------------------------------------------------------------------------------ menus
-void ShowAddToPlaylistMenu(vw::TrackId id, Point at) {
+namespace {
+std::vector<MenuItem> PlaylistItems(vw::TrackId id) {
     std::vector<MenuItem> items;
-    MenuItem const make{.label = L"New playlist...", .glyph = mat::AddCircle, .shortcut = L"", .onClick = [id] {
-                            ShowTextDialog(L"New playlist", L"Playlist name", L"", L"Create",
-                                           [id](const std::wstring& name) {
-                                               std::string const n = vw::Narrow(name);
-                                               if (Ctl().user.playlistNameTaken(n)) {
-                                                   H()->showToast(L"A playlist with that name already exists");
-                                                   return;
-                                               }
-                                               uint64_t const pid = Ctl().user.createPlaylist(n);
-                                               Ctl().user.addToPlaylist(pid, id);
-                                               Ctl().notifyUserChanged();
-                                               H()->showToast(L"Added to " + name);
-                                           });
-                        }};
-    items.push_back(make);
-    if (!Ctl().user.playlists.empty()) {
-        MenuItem sep;
-        sep.separator = true;
-        items.push_back(sep);
+    for (auto const& playlist : Ctl().user.playlists) {
+        uint64_t const pid = playlist.id;
+        std::wstring const name = Wide(playlist.name);
+        items.push_back({.label = name,
+                         .glyph = icon::Playlist,
+                         .shortcut = L"",
+                         .onClick =
+                             [pid, id, name = name] {
+                                 if (Ctl().user.findPlaylist(pid) == nullptr) {
+                                     H()->showToast(L"This playlist no longer exists");
+                                     return;
+                                 }
+                                 if (Ctl().user.addToPlaylist(pid, id)) {
+                                     Ctl().notifyUserChanged();
+                                     H()->showToast(L"Added to " + name);
+                                 } else
+                                     H()->showToast(L"Already in " + name);
+                             },
+                         .systemIcon = true});
     }
-    for (auto const& pl : Ctl().user.playlists) {
-        uint64_t const pid = pl.id;
-        std::wstring const name = Wide(pl.name);
-        items.push_back({.label = name, .glyph = L"", .shortcut = L"", .onClick = [pid, id, name = name] {
-                             if (Ctl().user.addToPlaylist(pid, id)) {
-                                 Ctl().notifyUserChanged();
-                                 H()->showToast(L"Added to " + name);
-                             } else
-                                 H()->showToast(L"Already in " + name);
-                         }});
+    if (!items.empty()) {
+        MenuItem separator;
+        separator.separator = true;
+        items.push_back(separator);
     }
-    ShowMenu(items, at);
+    items.push_back({.label = L"New playlist...",
+                     .glyph = icon::Add,
+                     .shortcut = L"",
+                     .onClick =
+                         [id] {
+                             ShowTextDialog(L"New playlist", L"Playlist name", L"", L"Create",
+                                            [id](const std::wstring& name) {
+                                                std::string const n = vw::Narrow(name);
+                                                if (Ctl().user.playlistNameTaken(n)) {
+                                                    H()->showToast(L"A playlist with that name already exists");
+                                                    return;
+                                                }
+                                                uint64_t const pid = Ctl().user.createPlaylist(n);
+                                                Ctl().user.addToPlaylist(pid, id);
+                                                Ctl().notifyUserChanged();
+                                                H()->showToast(L"Created \"" + name + L"\"");
+                                            });
+                         },
+                     .systemIcon = true});
+    return items;
+}
+}  // namespace
+
+void ShowAddToPlaylistMenu(vw::TrackId id, Point at) {
+    ShowMenu(PlaylistItems(id), at);
 }
 
 void ShowTrackMenu(vw::TrackId id, Point at, uint64_t playlistId, std::optional<size_t> playlistPosition,
@@ -56,9 +75,12 @@ void ShowTrackMenu(vw::TrackId id, Point at, uint64_t playlistId, std::optional<
                          Ctl().queueTrack(id, false);
                          H()->showToast(L"Added to the queue");
                      }});
-    items.push_back({.label = L"Add to playlist", .glyph = mat::AddCircle, .shortcut = L"", .onClick = [id, at] {
-                         ShowAddToPlaylistMenu(id, at);
-                     }});
+    items.push_back({.label = L"Add to playlist",
+                     .glyph = icon::PlaylistAdd,
+                     .shortcut = L"",
+                     .onClick = {},
+                     .systemIcon = true,
+                     .children = PlaylistItems(id)});
     bool const fav = Ctl().user.isFavourite(id);
     items.push_back({.label = fav ? L"Remove from favourites" : L"Add to favourites",
                      .glyph = fav ? mat::Favorite : mat::FavoriteBorder,

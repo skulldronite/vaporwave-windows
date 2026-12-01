@@ -105,6 +105,7 @@ struct Host {
     // and blocks input behind it; any other popup closes when you click outside it or press Esc.
     virtual void showPopup(std::shared_ptr<Widget> w, Point at, bool modal) = 0;
     virtual void closePopups() = 0;
+    virtual void closePopupsAfter(Widget* popup) = 0;  // close descendants, retaining the parent menu
     virtual void showToast(const std::wstring& text) = 0;
     // runs on the next ~30 Hz tick, outside painting and input handling
     virtual void defer(std::function<void()> fn) = 0;

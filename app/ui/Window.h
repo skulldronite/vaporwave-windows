@@ -87,6 +87,7 @@ public:
     ImageCache& images() override { return m_images; }
     void showPopup(std::shared_ptr<Widget> w, Point at, bool modal) override;
     void closePopups() override;
+    void closePopupsAfter(Widget* popup) override;
     void showToast(const std::wstring& text) override;
     void applyTheme() override;
     Widget* topWidgetAt(Point dip) override {

@@ -167,6 +167,7 @@ int Window::hitCode(POINT c) {
         if (B) return HTBOTTOM;
     }
     const Point dip = toDip(c);
+    if (!m_popups.empty() && topWidgetAt(dip) != nullptr) return HTCLIENT;
     if (m_root)
         if (Widget* w = m_root->hitTest(dip)) return w->ncHit(w->toLocal(dip));
     return HTCLIENT;

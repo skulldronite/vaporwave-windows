@@ -18,6 +18,7 @@
 #include <cmath>
 #include <cstdio>
 #include <format>
+#include <iterator>
 #include <limits>
 
 #pragma comment(lib, "dwmapi.lib")
@@ -73,6 +74,21 @@ void Window::closePopups() {
     requestFrame();
     m_hover = nullptr;
     m_hoverChain.clear();
+    setFocus(restore);
+    requestFrame();
+}
+
+void Window::closePopupsAfter(Widget* popup) {
+    auto const it = std::ranges::find_if(m_popups, [popup](auto const& p) { return p->w.get() == popup; });
+    if (it == m_popups.end() || std::next(it) == m_popups.end()) return;
+    auto const first = std::next(it);
+    Widget* restore = (*first)->prevFocus;
+    for (auto closing = first; closing != m_popups.end(); ++closing) {
+        (*closing)->appear.animateTo(0, 120);
+        m_closing.push_back(*closing);
+    }
+    m_popups.erase(first, m_popups.end());
+    setHover(nullptr);
     setFocus(restore);
     requestFrame();
 }

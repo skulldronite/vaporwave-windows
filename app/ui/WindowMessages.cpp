@@ -220,6 +220,7 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
         e.alt = GetKeyState(VK_MENU) < 0;
         hideTip();
         if (e.vk == VK_ESCAPE && !m_popups.empty()) {
+            if ((m_focus != nullptr) && m_focus->key(e)) return 0;
             closePopups();
             return 0;
         }
