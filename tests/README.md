@@ -1,0 +1,73 @@
+# Core regression tests
+
+Verified on 2026-12-01: Release build without warnings/errors; five CTest suites / 33 cases passed in 0.80 seconds.
+Full first-party static analysis plus focused corrections/rechecks passed; no checks were disabled. The direct
+all-suites mode passed, and an unknown suite returned failure as intended. This is the first batch, not complete
+core or application coverage.
+
+`VaporwaveTests` links the real `VaporwaveCore`. It needs no test-framework download, visible app, audio device,
+music collection or registry registration. Checks remain active in Release builds. CMake's standard
+`BUILD_TESTING` option defaults to ON. The test target uses the same compiler warnings, security options and
+static analysis as the other first-party targets.
+
+After an approved build:
+
+```powershell
+ctest --test-dir build/release --output-on-failure -L core
+```
+
+CTest registers five independent test processes, each with a 30-second timeout. The executable can also run a
+single suite (`VaporwaveTests.exe queue`) or all suites (`VaporwaveTests.exe all`). An unknown suite fails rather
+than reporting a successful run of zero tests. Each case prints its name; failures include the source location.
+
+Each process creates a unique `vaporwave-core-{GUID}` directory under the Windows temporary directory. Before
+calling any core code that obtains the data path, it overrides `VAPORWAVE_DATA_DIR`, sets `VW_NOREG=1` and sends
+logs to stdout. An inherited data-directory override is replaced. Synthetic files are generated at runtime;
+no media fixtures or generated state live in the repository. Normal cleanup is checked and affects only that
+process's newly created directory. Separate processes allow parallel CTest runs without shared state.
+
+## First batch
+
+33 named cases across five suites:
+
+| Suite | Cases | Behaviour protected |
+|---|---:|---|
+| queue | 7 | Empty queues, invalid edits, repeat/manual navigation, duplicate occurrence identity, 32 seeded shuffle cycles, insertion order, removal and all 125 move/current combinations. |
+| userdata | 8 | Settings and collections round trips, 64-bit IDs, Unicode, missing/broken state, legacy themes, failed writes preserving prior data, playlist occurrence edits, artwork lifecycle, history/recents limits and play statistics. |
+| library | 5 | Track identity/search keys/defaults, empty snapshots, group counts, cover selection, compilation album artists, spotlight ordering and limits. |
+| text-lyrics | 6 | Unicode and malformed UTF-8, natural sorting, formatting boundaries, persisted hash vectors, genre parsing, LRC ordering/offsets/ties, active-line boundaries and text encodings. |
+| tags | 7 | Synthetic WAV metadata/padding/truncation/invalid rates, ID3 text encodings and frame bounds, Vorbis comment lengths, file/cover bounds, invalid containers and extension policies. |
+
+The file-based cases are small integration checks alongside pure unit tests. The WAV fixture contains one second
+of silent PCM and metadata; it is parsed, never played. The tag tests are representative, not complete coverage
+of every format, decoder or malformed input.
+
+The broken-state test exposed an existing Windows bug: `UserData::load()` attempted to rename `state.json`
+while its input stream was still open. The production fix closes that stream before the recovery rename.
+
+## Further opportunities from the read-only scan
+
+These are proposals, not implemented tests or approval to build more:
+
+- Persistence: errors after partial parsing, repeated loads, failed final replacement, cache versions and malformed
+  cached entries; time-controlled delayed saves.
+- Queue: longer mixed-operation sequences and shuffle transitions after many manual insertions/reorders.
+- Tag readers: valid FLAC/Ogg/MP4/MP3 fixtures, all supported ID3 variants, embedded lyrics/artwork and a wider
+  malformed-file corpus. Use explicit expected results, not just "did not crash".
+- Audio: ring-buffer wraparound/stereo ordering and producer/consumer rules; equaliser response, spectrum bounds,
+  deterministic headless decode, seek, pause/resume, load failure and end-of-track handling.
+- Controller: missing-only queues, more than 64 missing entries, session recovery, load failures and play-credit
+  thresholds. A controllable audio/library boundary would avoid requiring a real sound device.
+- Library scanning: incremental cache reuse, modified/deleted files, cancellation, overlapping folders and safe
+  snapshot publication. These require temporary directory integration tests.
+- UI logic: slider limits, disabled input and capture cancellation; layout sizing, fixed columns and breakpoints;
+  virtual item recycling, coordinate conversion and hit testing. Some tests need a fake widget host or extracted
+  calculations; no UI refactoring is included in this batch.
+- Artwork: request deduplication, decode failure, LRU eviction, stale recycled-row callbacks and shutdown with work
+  pending. A controllable decoder/bitmap boundary would make the asynchronous cases repeatable.
+- Accessibility: disabled/unavailable Invoke/Toggle/Value/RangeValue commands and object lifetime. COM/UI tests
+  should supplement the underlying control tests.
+
+Real output-device behaviour, system media controls, taskbar controls, DPI changes, device loss, rendering,
+keyboard focus and visible animations still need integration or on-screen checks. They cannot be established by
+these core tests. Existing historical audio tests in the WinUI reference have not been ported in this batch.

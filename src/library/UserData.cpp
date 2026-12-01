@@ -126,6 +126,7 @@ void UserData::load() {
     } catch (const std::exception& e) {
         Log("state.json unreadable ({}); starting with defaults", e.what());
         // Keep the broken file around for inspection instead of silently overwriting it.
+        f.close();  // Windows cannot rename the file while this input stream holds it open.
         std::error_code ec;
         fs::rename(StatePath(), AppDataDir() / L"state.json.broken", ec);
     }

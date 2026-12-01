@@ -7,6 +7,7 @@
 #   VaporwaveCore   the UI-free core in src/ (audio engine, decoder, tags, library, user data, playback, SMTC, taskbar)
 #   Vaporwave       the app in app/ (window, renderer, widget kit, pages)
 #   framerec        build/<config>/tools/framerec.exe, the screen-change recorder used by tools/perf/perf.ps1
+#   VaporwaveTests  core regression tests, registered with CTest when BUILD_TESTING is enabled
 
 cmake_minimum_required(VERSION 3.28...4.5)
 project(Vaporwave VERSION 1.0.0 DESCRIPTION "Vaporwave music player for Windows" LANGUAGES C CXX RC)
@@ -77,3 +78,8 @@ vw_apply_project_options(framerec)
 target_include_directories(framerec PRIVATE "${PROJECT_SOURCE_DIR}/src")
 target_link_libraries(framerec PRIVATE user32 d3d11 windowsapp)
 set_target_properties(framerec PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/tools")
+
+include(CTest)
+if(BUILD_TESTING)
+    add_subdirectory(tests)
+endif()
