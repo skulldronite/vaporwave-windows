@@ -1,5 +1,60 @@
 # Core regression tests
 
+## PLAYLIST POLISH COMMITTED; SPOTLIGHT NEXT (2026-12-02; latest state)
+
+Playlist source commit: d724e67bd416b7caa74005af322180dc1ec848bf (Polish playlist actions and artwork parity).
+All normal installed source hooks passed, including full 112-source first-party C++ analysis; nothing bypassed.
+Exact source and document hashes matched the pre-hook checkpoint after normal unstaged-file restoration.
+No historical patch needs applying. Genre commits f5c8fef and b07274a remain complete; do not restart them.
+This separate documentation checkpoint follows the playlist source commit under existing broad approval.
+
+Implemented in six source files: PlaylistActions.h/.cpp, ArtDialogs.h/.cpp, PagesDetail.cpp, PagesGroups.cpp.
+Shared current-ID Rename/Delete; header Rename/confirmed Delete/back; dark-disc artwork pencil with tooltip
+and keyboard focus; shared Choose from songs / Choose an image... / conditional Remove artwork menu;
+empty/missing-only Add some songs first guidance; immutable picker snapshot and current identity/membership
+checks; obsolete artwork callback guard; cropper deletion guards. Cards show stored count and available-song
+duration, first valid fallback cover, hover Play, random-start Shuffle, and icons on all menu actions.
+Existing Artwork button, Name/Songs sorting and cropper 1-4x behavior retained. Default/minimum size unchanged.
+
+Verification:
+- Final warning-free Release build: %TEMP%/vaporwave-playlist-callback-final-build-20261202.log.
+- Existing five core suites / 33 cases passed in 0.35 seconds; core unchanged since that pass.
+- Final corrected production checker: 220 assertions passed, exit 0, empty stderr. Evidence under
+  %TEMP%/vaporwave-playlist-component-20261202/callback-final-results.log and callback-final-errors.log.
+  Includes 48 Shuffle trials, queue identity/order, stale picker/member/library/deletion guards, latest names,
+  cancellations/back exactly once, card count/duration/hover, empty actions and three header widths.
+- Isolated GUI: 96 DPI; 800x600 minimum, 1280x800 default, 1600x860 maximized; dark/light. Header/actions fit,
+  rename persisted, delete Cancel/confirm/back passed; menu icons and Shuffle passed (six valid songs,
+  Synthetic 06 first, missing track excluded). Empty/missing-only artwork toasts without a blank picker.
+  Native image picker, crop zoom/save, artwork selection/removal passed; saved PNG verified 512x512.
+  Tab/Shift+Tab focus and Enter pencil menu passed. Normal Alt+F4 shutdown, zero audio underruns and media
+  transport controls ready observed. Saved fake state matches rename/deletion/artwork actions.
+  Evidence: %TEMP%/vaporwave-playlist-fixture-20261202/gui-final-evidence.json, gui-data/state.json and log.
+- Normal commit hooks passed: %TEMP%/vaporwave-playlist-source-commit-retry-20261202.log.
+
+Rejected runs are recorded, not passes: preserved draft mtimes initially skipped PagesDetail and the checker
+caught missing pencil; refreshed timestamps, rebuilt and relinked. First full scan found seven explicit-null
+and callback-copy findings, all fixed at cause. Focused follow-up found one further callback copy; Back now
+owns its callback and deletion retains that action. Final focused scans/build/checker and installed full scan
+passed. Git's five-document LF/CRLF checkout conversion was verified as content-identical and normalized.
+No suppressions, relaxed checks, permanent tests or third_party changes. Other DPI/cross-monitor, touch,
+Narrator/IME and forced decoder races remain untested. Historical genre SMTC diagnostic is not repaired here.
+
+NEXT: continue approved Recently added / Most played / Recently played spotlight stage automatically.
+Seven external source/header drafts and verification-plan.txt exist at
+%TEMP%/vaporwave-spotlight-draft-20261202; no spotlight source applied to project at this checkpoint.
+All five draft implementation files compiled warning-free; 96 preliminary external component assertions
+passed (draft-results.log, empty draft-errors.log, exit zero). A draft integer-grid-layout analysis finding
+was clarified with explicit discrete row/column indexes; final draft analysis status must be checked freshly.
+These are preliminary external results, not final production/GUI verification. Fixtures prepared at
+%TEMP%/vaporwave-spotlight-fixture-20261202 (component-data/gui-populated/gui-empty); never use real data.
+Integrate fresh file bytes/timestamps after this documentation commit. Rebuild, core, final production
+component/GUI verification, normal hooks and logical commits remain necessary for that next batch.
+Broad approval covers later compact layout, player polish, remaining parity, intro and final review.
+Keep tracked files frozen during builds/hooks; warnings/findings fail; 450 code lines/120 columns; isolated
+data with VW_NOREG=1 and zero volume; scratch outside project; never push/pull or add attribution.
+Beep when finished or needing the owner. Earlier checkpoint/WAIT text below is historical where superseded.
+
 ## RESUMED GENRE CHECKPOINT (2026-12-02; authoritative current state)
 
 The owner resumed the approved parity sequence. Genre sorting is saved in source commit f5c8fef9870edf1652d9edd23a4c72747cd6aecc:
