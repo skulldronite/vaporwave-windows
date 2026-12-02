@@ -63,6 +63,10 @@ These are proposals, not implemented tests or approval to build more:
 - UI logic: slider limits, disabled input and capture cancellation; layout sizing, fixed columns and breakpoints;
   virtual item recycling, coordinate conversion and hit testing. Some tests need a fake widget host or extracted
   calculations; no UI refactoring is included in this batch.
+- Song menus (scan-only follow-up after the UI batch): submenu placement and caption hit testing; stationary
+  pointer versus keyboard selection after scrolling; parent focus restoration; popup clamping after resize;
+  selectable metadata hit testing and clipboard failure paths. These need a controllable host/COM boundary or
+  on-screen integration checks. No additional tests are implemented or authorized by this list.
 - Artwork: request deduplication, decode failure, LRU eviction, stale recycled-row callbacks and shutdown with work
   pending. A controllable decoder/bitmap boundary would make the asynchronous cases repeatable.
 - Accessibility: disabled/unavailable Invoke/Toggle/Value/RangeValue commands and object lifetime. COM/UI tests
