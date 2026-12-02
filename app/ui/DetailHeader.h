@@ -1,0 +1,8 @@
+#pragma once
+#include "ui/Widget.h"
+
+namespace cr {
+// Back, artwork, text and actions; action rows wrap beneath the artwork on narrow pages.
+std::shared_ptr<Widget> MakeDetailHeader();
+std::shared_ptr<Widget> MakeDetailActions();
+}  // namespace cr

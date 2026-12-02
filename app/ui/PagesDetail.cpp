@@ -4,10 +4,12 @@
 #include "ui/ArtistAlbums.h"
 #include "ui/Cards.h"
 #include "ui/Controls.h"
+#include "ui/DetailHeader.h"
 #include "ui/EmptyState.h"
 #include "ui/Icons.h"
 #include "ui/Shell.h"
 #include "ui/TrackList.h"
+#include "ui/TrackSortControls.h"
 #include "util/Text.h"
 
 #include <algorithm>
@@ -17,32 +19,10 @@ namespace cr {
 
 namespace {
 
-// Reserve readable title space before moving actions below the artwork on narrow pages.
-class DetailHeader : public Widget {
-public:
-    Size measure(Size avail) override {
-        float const actionWidth = m_kids[3]->desired(avail).w;
-        return Size{.w = avail.w, .h = avail.w >= actionWidth + 592 ? 180.0f : 224.0f};
-    }
-    void arrange(Rect r) override {
-        m_bounds = r;
-        Size const actions = m_kids[3]->desired(Size{.w = r.w, .h = r.h});
-        bool const wide = r.w >= actions.w + 592;
-        float const infoWidth = std::max(1.0f, r.w - 264 - (wide ? actions.w + 8 : 0));
-        m_kids[0]->arrange(Rect{.x = 16, .y = 70, .w = 40, .h = 40});
-        m_kids[1]->arrange(Rect{.x = 72, .y = 16, .w = 148, .h = 148});
-        m_kids[2]->arrange(Rect{.x = 240, .y = 16, .w = infoWidth, .h = 148});
-        m_kids[3]->arrange(Rect{.x = wide ? r.w - 24 - actions.w : 72,
-                                .y = wide ? (180 - actions.h) / 2 : 176,
-                                .w = actions.w,
-                                .h = actions.h});
-    }
-};
-
 class DetailPage : public Page {
 public:
     DetailPage(const Detail& d, std::function<void()> back) : m_d(d) {
-        auto const head = std::make_shared<DetailHeader>();
+        auto const head = MakeDetailHeader();
         auto const backBtn =
             std::make_shared<IconButton>(L"\xE72B", 18.0f, 40.0f, std::move(back), false, L"Segoe Fluent Icons");
         backBtn->a11y.name = L"Back";
@@ -81,8 +61,7 @@ public:
         }
         col->add(m_meta);
         head->add(col);
-        auto const buttons = std::make_shared<Stack>(false);
-        buttons->spacing = 8;
+        auto const buttons = MakeDetailActions();
         auto const play = std::make_shared<Button>(
             L"Play",
             [this] {
@@ -106,6 +85,25 @@ public:
             false);
         buttons->add(play);
         buttons->add(shuffle);
+        if (d.kind == Detail::Genre) {
+            m_sort = std::make_shared<TrackSortButton>(
+                [this] {
+                    ShowTrackSortMenu(*m_sort, m_sortKey, [this](TrackSort key) {
+                        m_sortKey = key;
+                        build();
+                    });
+                },
+                false);
+            m_direction = std::make_shared<TrackSortButton>(
+                [this] {
+                    m_sortAscending = !m_sortAscending;
+                    build();
+                },
+                true);
+            UpdateTrackSortButtons(*m_sort, *m_direction, m_sortKey, m_sortAscending);
+            buttons->add(m_sort);
+            buttons->add(m_direction);
+        }
         if (d.kind == Detail::Playlist) {
             uint64_t const pid = d.id;
             auto const art = std::make_shared<Button>(L"Artwork", [pid] { ShowPlaylistArtwork(pid); }, false);
@@ -150,6 +148,7 @@ private:
     void build(bool keepScroll = false) {
         auto const snap = Ctl().snap;
         if (!snap) return;
+        if (m_sort) UpdateTrackSortButtons(*m_sort, *m_direction, m_sortKey, m_sortAscending);
         m_artKey.reset();  // Cancel callbacks belonging to the previous detail content.
         std::vector<int> idx;
         std::vector<size_t> playlistPositions;
@@ -201,7 +200,7 @@ private:
             for (const auto& g : snap->genres)
                 if (g.name == m_d.key) {
                     found = true;
-                    idx = SortedTracks(g.tracks, TrackSort::Title, true);
+                    idx = SortedTracks(g.tracks, m_sortKey, m_sortAscending);
                     title = g.name;
                     cover = g.coverTrack;
                     break;
@@ -290,7 +289,9 @@ private:
     std::shared_ptr<EmptyState> m_empty;
     std::shared_ptr<ImageView> m_cover;
     std::shared_ptr<Label> m_title, m_meta;
-    std::shared_ptr<Button> m_artist;
+    std::shared_ptr<Button> m_artist, m_sort, m_direction;
+    TrackSort m_sortKey = TrackSort::Title;
+    bool m_sortAscending = true;
     std::shared_ptr<ArtistAlbums> m_artistAlbums;
     std::shared_ptr<TrackList> m_list;
     uint64_t m_seenLib = 0, m_seenUser = 0, m_seenTrack = 0;

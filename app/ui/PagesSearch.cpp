@@ -4,6 +4,7 @@
 #include "ui/Icons.h"
 #include "ui/Shell.h"
 #include "ui/TrackList.h"
+#include "ui/TrackSortControls.h"
 #include "util/Text.h"
 
 #include <algorithm>
@@ -50,33 +51,6 @@ private:
     }
 };
 
-class SearchSortButton : public Button {
-public:
-    SearchSortButton(std::function<void()> click, bool direction)
-        : Button(L"", std::move(click)), m_direction(direction) {
-        style.size = 13.5f;
-        style.weight = 500;
-    }
-    void paint(Painter& p) override {
-        if (m_direction) p.fillRound(localBounds(), m_bounds.h / 2, Pal().primaryFaint);
-        Button::paint(p);
-        if (m_direction) {
-            p.strokeRound(localBounds(), m_bounds.h / 2, 1, Pal().primarySoft);
-            return;
-        }
-        TextStyle glyph;
-        glyph.family = H()->text().hasSystemFont(L"Segoe Fluent Icons") ? L"Segoe Fluent Icons" : L"Segoe MDL2 Assets";
-        glyph.size = 14;
-        p.drawText(p.text().layout(icon::Sort, glyph, 20, 22).Get(), Point{.x = 12, .y = 12}, Pal().textDim);
-        glyph.size = 10;
-        p.drawText(p.text().layout(icon::Down, glyph, 14, 20).Get(), Point{.x = m_bounds.w - 23, .y = 14},
-                   Pal().textDim);
-    }
-
-private:
-    bool m_direction;
-};
-
 class SearchPage : public Page {
 public:
     SearchPage() {
@@ -110,9 +84,9 @@ public:
             true);
         shuffle->setDice(true);
         shuffle->tooltip = L"Play a random song and keep shuffling";
-        m_sort = std::make_shared<SearchSortButton>([this] { sortMenu(); }, false);
+        m_sort = std::make_shared<TrackSortButton>([this] { sortMenu(); }, false);
         m_sort->tooltip = L"Sort by";
-        m_direction = std::make_shared<SearchSortButton>(
+        m_direction = std::make_shared<TrackSortButton>(
             [this] {
                 m_asc = !m_asc;
                 recompute();
@@ -168,21 +142,10 @@ private:
         return 1;
     }
     void sortMenu() {
-        std::vector<MenuItem> items;
-        for (TrackSort const key : {TrackSort::Title, TrackSort::Artist, TrackSort::Album, TrackSort::DateAdded,
-                                    TrackSort::Duration, TrackSort::Year}) {
-            MenuItem item;
-            item.label = TrackSortName(key);
-            item.glyph = SortGlyph(item.label.c_str());
-            item.systemIcon = true;
-            item.checked = key == m_key;
-            item.onClick = [this, key] {
-                m_key = key;
-                recompute();
-            };
-            items.push_back(item);
-        }
-        ShowMenu(items, m_sort->toWindow(Point{.x = 0, .y = m_sort->bounds().h + 4}));
+        ShowTrackSortMenu(*m_sort, m_key, [this](TrackSort key) {
+            m_key = key;
+            recompute();
+        });
     }
     void recompute() {
         auto const& c = Ctl();
@@ -218,16 +181,7 @@ private:
         }
         m_title->setText(L"Results for \"" + Wide(m_query) + L"\"");
         m_sub->setText(Wide(std::to_string(m_idx.size()) + (m_idx.size() == 1 ? " song" : " songs")));
-        m_sort->setLabel(L"\u2003 " + std::wstring(TrackSortName(m_key)) + L" \u2003");
-        m_sort->a11y.name = TrackSortName(m_key);
-        std::wstring order;
-        if (m_key == TrackSort::Duration)
-            order = m_asc ? L"Shortest first" : L"Longest first";
-        else if (m_key == TrackSort::DateAdded || m_key == TrackSort::Year)
-            order = m_asc ? L"Oldest first" : L"Newest first";
-        else
-            order = m_asc ? L"A to Z" : L"Z to A";
-        m_direction->setLabel((m_asc ? L"\u2191 " : L"\u2193 ") + order);
+        UpdateTrackSortButtons(*m_sort, *m_direction, m_key, m_asc);
         m_seenLib = c.libSerial;
         invalidateLayout();
         UiaStructureChanged();
