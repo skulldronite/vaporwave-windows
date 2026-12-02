@@ -87,12 +87,11 @@ PlayerBar::PlayerBar() {
     m_lyrics->a11y.name = L"Lyrics";
     m_lyrics->tooltip = L"Lyrics";
     m_queue = std::make_shared<IconButton>(mat::QueueMusic, 22.0f, 40.0f, [this] {
-        if (onOpenPanel) onOpenPanel(Ctl().lyrics.has ? 1 : 0);
+        if (onOpenPanel) onOpenPanel(0);
     });
     m_queue->a11y.name = L"Queue";
     m_queue->tooltip = L"Queue";
-    m_mute = std::make_shared<IconButton>(
-        L"\xE767", 20.0f, 40.0f, [] { Ctl().setMuted(!Ctl().muted()); }, false, L"Segoe Fluent Icons");
+    m_mute = std::make_shared<VolumeButton>(20.0f, 40.0f, [] { Ctl().setMuted(!Ctl().muted()); });
     m_mute->a11y.name = L"Mute";
     m_mute->tooltip = L"Mute";
 

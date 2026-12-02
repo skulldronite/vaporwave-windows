@@ -8,163 +8,212 @@ namespace cr::now_playing_detail {
 
 Color& Accent();
 
-// one row of the queue: grip, cover, title, artist, remove button
+class QueueGrip : public Widget {
+public:
+    QueueGrip() {
+        focusable = true;
+        a11y.role = Role::Button;
+        a11y.name = L"Reorder queue item";
+        a11y.description = L"Drag to reorder, or use Alt+Up and Alt+Down.";
+        tooltip = L"Drag to reorder";
+    }
+    void paint(Painter& painter) override {
+        float const hover = m_hover.value();
+        Color const ink = WithAlpha(Pal().textDim, 0.25f + 0.65f * hover);
+        for (int line = 0; line < 3; ++line)
+            painter.fillRound(Rect{.x = (m_bounds.w - 16) / 2,
+                                    .y = m_bounds.h / 2 - 5 + static_cast<float>(line) * 5,
+                                    .w = 16, .h = 1.8f}, 0.9f, ink);
+        if (H()->focus() == this && H()->focusVisible())
+            painter.strokeRound(localBounds(), 8, 2, Pal().primary);
+    }
+    bool pointer(const PointerEvent& event) override {
+        if (event.type == PointerEvent::Down && event.button == 1) H()->setFocus(this);
+        return onPointer && onPointer(event);
+    }
+    bool key(const KeyEvent& event) override {
+        if (event.alt && (event.vk == VK_UP || event.vk == VK_DOWN)) {
+            if (onStep) onStep(event.vk == VK_UP ? -1 : 1);
+            return true;
+        }
+        return false;
+    }
+    void focusChanged(bool) override { invalidate(); }
+    void hover(bool on) override {
+        m_hover.animateTo(on ? 1.0f : 0.0f, 110);
+        H()->setCursor(on ? IDC_SIZENS : IDC_ARROW);
+        invalidate();
+    }
+    std::function<bool(const PointerEvent&)> onPointer;
+    std::function<void(int)> onStep;
+
+private:
+    AnimatedFloat m_hover{0};
+};
+
+// Cover and names on the left, remove and drag handle on the right.
 class QueueRow : public Widget {
 public:
     QueueRow() {
         m_img = std::make_shared<ImageView>(8.0f);
         m_img->placeholder = mat::MusicNote;
-        TextStyle t;
-        t.size = 14;
-        t.weight = 600;
-        TextStyle s;
-        s.size = 12.5f;
-        m_title = std::make_shared<Label>(L"", t);
-        m_sub = std::make_shared<Label>(L"", s, true);
-        add(m_img);
-        add(m_title);
-        add(m_sub);
+        TextStyle title;
+        title.size = 14;
+        title.weight = 600;
+        TextStyle subtitle;
+        subtitle.size = 12.5f;
+        m_title = std::make_shared<Label>(L"", title);
+        m_sub = std::make_shared<Label>(L"", subtitle, true);
+        m_remove = std::make_shared<IconButton>(L"\xE711", 12.0f, 32.0f, [this] {
+            if (onRemove) onRemove(m_pos);
+        }, false, L"Segoe Fluent Icons");
+        m_remove->a11y.name = L"Remove from queue";
+        m_remove->tooltip = L"Remove from queue";
+        m_grip = std::make_shared<QueueGrip>();
+        m_grip->onPointer = [this](const PointerEvent& event) {
+            PointerEvent forwarded = event;
+            forwarded.pos.x += m_grip->bounds().x;
+            forwarded.pos.y += m_grip->bounds().y;
+            return pointer(forwarded);
+        };
+        m_grip->onStep = [this](int step) {
+            if (dragEnd) dragEnd(m_pos, static_cast<float>(step) * 58);
+        };
+        for (auto const& child : std::initializer_list<std::shared_ptr<Widget>>{
+                 m_img, m_title, m_sub, m_remove, m_grip}) add(child);
         a11y.role = Role::ListItem;
         focusable = true;
     }
-    void arrange(Rect r) override {
-        m_bounds = r;
-        m_img->arrange(Rect{.x = 46, .y = 8, .w = 40, .h = 40});
-        float const w = std::max(40.0f, r.w - 96 - 52);
-        m_title->arrange(Rect{.x = 98, .y = 8, .w = w, .h = 20});
-        m_sub->arrange(Rect{.x = 98, .y = 29, .w = w, .h = 18});
+    void arrange(Rect rect) override {
+        m_bounds = rect;
+        m_img->arrange(Rect{.x = 10, .y = 8, .w = 40, .h = 40});
+        float const textWidth = std::max(1.0f, rect.w - 150);
+        m_title->arrange(Rect{.x = 62, .y = 8, .w = textWidth, .h = 20});
+        m_sub->arrange(Rect{.x = 62, .y = 29, .w = textWidth, .h = 18});
+        m_remove->arrange(Rect{.x = rect.w - 80, .y = 12, .w = 32, .h = 32});
+        m_grip->arrange(Rect{.x = rect.w - 40, .y = 8, .w = 32, .h = 40});
     }
-    void paint(Painter& p) override {
-        const Palette& pal = Pal();
-        float const hv = m_hover.value();
-        p.save();
-        if (m_dragging) p.translate(0, m_dy);
-        Rect const r = localBounds();
+    void paint(Painter& painter) override {
+        const Palette& palette = Pal();
+        float const hover = m_hover.value();
+        painter.save();
+        if (m_dragging) painter.translate(0, m_dy);
+        Rect const rect = localBounds();
         if (m_dragging) {
-            p.fillRound(Rect{.x = r.x - 2, .y = r.y - 2, .w = r.w + 4, .h = r.h + 4}, 14,
-                        Color{.r = 0, .g = 0, .b = 0, .a = 0.25f});
-            p.fillRound(r, 12, pal.highest);
-        } else if (m_current)
-            p.fillRound(r, 12, pal.primaryFaint);
-        else if (hv > 0.01f)
-            p.fillRound(
-                r, 12,
-                WithAlpha(pal.dark ? Color{.r = 1, .g = 1, .b = 1, .a = 1} : Color{.r = 0, .g = 0, .b = 0, .a = 1},
-                          0.06f * hv));
-        paintChildren(p);
-        // grip (three short lines) and the remove cross
-        Color const gc = WithAlpha(pal.textDim, 0.5f + 0.4f * hv);
-        for (int i = 0; i < 3; ++i)
-            p.fillRound(Rect{.x = 16, .y = 20 + static_cast<float>(i) * 5.0f, .w = 16, .h = 1.8f}, 0.9f, gc);
-        if (hv > 0.01f && !m_dragging) {
-            TextStyle ic;
-            ic.family = H()->text().hasSystemFont(L"Segoe Fluent Icons") ? L"Segoe Fluent Icons" : L"Segoe MDL2 Assets";
-            ic.size = 12;
-            ic.trim = false;
-            ic.align = DWRITE_TEXT_ALIGNMENT_CENTER;
-            auto const l = p.text().layout(L"\xE711", ic, 32, 32);
-            p.drawText(l.Get(), Point{.x = r.w - 44, .y = 16}, WithAlpha(m_overRemove ? pal.text : pal.textDim, hv));
+            painter.fillRound(Rect{.x = -2, .y = -2, .w = rect.w + 4, .h = rect.h + 4}, 14,
+                              Color{.r = 0, .g = 0, .b = 0, .a = 0.25f});
+            painter.fillRound(rect, 12, palette.highest);
+        } else if (m_current) {
+            painter.fillRound(rect, 12, palette.primaryFaint);
+        } else if (hover > 0.01f) {
+            Color const tint = palette.dark ? Color{.r = 1, .g = 1, .b = 1, .a = 1}
+                                           : Color{.r = 0, .g = 0, .b = 0, .a = 1};
+            painter.fillRound(rect, 12, WithAlpha(tint, 0.06f * hover));
         }
-        p.restore();
+        if (H()->focus() == this && H()->focusVisible())
+            painter.strokeRound(rect, 12, 2, palette.primary);
+        m_remove->setPresence(m_dragging ? 0.0f : (H()->focus() == m_remove.get() ? 1.0f : hover));
+        paintChildren(painter);
+        painter.restore();
         if (m_mark != 0)
-            p.fillRound(Rect{.x = 8, .y = m_mark < 0 ? -2.0f : r.h, .w = r.w - 16, .h = 3}, 1.5f, pal.primary);
+            painter.fillRound(Rect{.x = 8, .y = m_mark < 0 ? -2.0f : rect.h, .w = rect.w - 16, .h = 3},
+                              1.5f, palette.primary);
     }
-    bool pointer(const PointerEvent& e) override {
-        const bool inGrip = e.pos.x < 44;                 // the drag handle on the left
-        const bool inRemove = e.pos.x > m_bounds.w - 52;  // the remove button on the right
-        if (e.type == PointerEvent::Move && !m_dragging) {
-            bool const over = inRemove;
-            if (over != m_overRemove) {
-                m_overRemove = over;
-                invalidate();
-            }
-            return false;
-        }
+    bool pointer(const PointerEvent& event) override {
         if (m_dragging) {
-            if (e.type == PointerEvent::Move) {
-                m_dy = e.pos.y - m_grabY;
+            if (event.type == PointerEvent::Move) {
+                m_dy = event.pos.y - m_grabY;
                 invalidate();
                 if (dragMove) dragMove(m_pos, m_dy);
-                return true;
-            }
-            if (e.type == PointerEvent::Up) {
+            } else if (event.type == PointerEvent::Up) {
                 m_dragging = false;
                 H()->capture(nullptr);
-                invalidate();
-                if (dragEnd) dragEnd(m_pos, m_dy);
+                float const delta = m_dy;
                 m_dy = 0;
-                return true;
+                invalidate();
+                if (dragEnd) dragEnd(m_pos, delta);
             }
             return true;
         }
-        if (e.type == PointerEvent::Down && e.button == 1) {
-            if (inGrip) {
+        if (event.type == PointerEvent::Down && event.button == 1) {
+            if (m_grip->bounds().contains(event.pos)) {
                 m_dragging = true;
-                m_grabY = e.pos.y;
+                m_grabY = event.pos.y;
                 m_dy = 0;
                 H()->capture(this);
-                invalidate();
-                return true;
+            } else {
+                m_pressed = true;
+                H()->setFocus(this);
             }
+            invalidate();
             return true;
         }
-        if (e.type == PointerEvent::Up && e.button == 1 && localBounds().contains(e.pos)) {
-            if (inRemove) {
-                if (onRemove) onRemove(m_pos);
-            } else if (onPlay)
-                onPlay(m_pos);
+        if (event.type == PointerEvent::Up && event.button == 1 && m_pressed) {
+            m_pressed = false;
+            if (localBounds().contains(event.pos) && onPlay) onPlay(m_pos);
             return true;
         }
         return false;
     }
+    bool key(const KeyEvent& event) override {
+        if (event.vk == VK_RETURN || event.vk == VK_SPACE) {
+            invoke();
+            return true;
+        }
+        return false;
+    }
+    void focusChanged(bool) override { invalidate(); }
+    bool invokable() const override { return static_cast<bool>(onPlay); }
+    void invoke() override { if (onPlay) onPlay(m_pos); }
     void hover(bool on) override {
         m_hover.animateTo(on ? 1.0f : 0.0f, 110);
-        if (!on) m_overRemove = false;
         invalidate();
     }
-    void setData(int pos, const vw::Track* t, bool current) {
-        m_pos = pos;
+    void setData(int position, const vw::Track* track, bool current) {
+        if (m_dragging) H()->capture(nullptr);
+        m_pos = position;
         m_current = current;
-        ItemData d;
-        if (t != nullptr) {
-            m_title->setTextNoLayout(Wide(t->title));
-            m_sub->setTextNoLayout(Wide(t->artist));
-            FillCover(d, *t, 96);
-            a11y.name = Wide(t->title) + L", " + Wide(t->artist);
+        ItemData data;
+        if (track != nullptr) {
+            m_title->setTextNoLayout(Wide(track->title));
+            m_sub->setTextNoLayout(Wide(track->artist));
+            FillCover(data, *track, 96);
+            a11y.name = Wide(track->title) + L", " + Wide(track->artist);
         } else {
-            m_title->setTextNoLayout(L"");
+            m_title->setTextNoLayout(L"(missing file)");
             m_sub->setTextNoLayout(L"");
+            a11y.name = L"(missing file)";
         }
-        const Color highlight = Accent().r >= 0 ? Accent() : Pal().primary;
+        Color const highlight = Accent().r >= 0 ? Accent() : Pal().primary;
         m_title->setColor(current ? highlight : Pal().text);
-        m_img->noArt = d.imageKey.empty();
+        m_img->noArt = data.imageKey.empty();
         m_img->setBitmap(nullptr);
         m_mark = 0;
-        m_dragging = false;
+        m_dragging = m_pressed = false;
         m_dy = 0;
-        if (!d.imageKey.empty()) {
-            std::weak_ptr<ImageView> const wk = m_img;
-            std::string const key = d.imageKey;
-            int const token = ++m_token;
-            if (auto const b = H()->images().peek(key))
-                m_img->setBitmap(b);
-            else {
+        int const token = ++m_token;
+        if (!data.imageKey.empty()) {
+            std::weak_ptr<ImageView> const image = m_img;
+            std::string const key = data.imageKey;
+            if (auto const bitmap = H()->images().peek(key)) {
+                m_img->setBitmap(bitmap);
+            } else {
                 std::weak_ptr<QueueRow> const self = std::static_pointer_cast<QueueRow>(shared_from_this());
-                H()->images().request(key, d.imageLoader, [self, wk, key = key, token]() {
-                    auto const s = self.lock();
-                    if (s && s->m_token == token)
-                        if (auto const v = wk.lock()) v->setBitmap(H()->images().peek(key));
+                H()->images().request(key, data.imageLoader, [self, image, key, token] {
+                    auto const row = self.lock();
+                    if (row && row->m_token == token)
+                        if (auto const view = image.lock()) view->setBitmap(H()->images().peek(key));
                 });
             }
         }
         invalidate();
     }
-    void setMark(int m) {
-        if (m != m_mark) {
-            m_mark = m;
+    void setMark(int mark) {
+        if (mark != m_mark) {
+            m_mark = mark;
             invalidate();
         }
-    }  // -1: drop line above, +1: below
+    }
     int pos() const { return m_pos; }
     std::function<void(int)> onPlay, onRemove;
     std::function<void(int, float)> dragMove, dragEnd;
@@ -172,54 +221,30 @@ public:
 private:
     std::shared_ptr<ImageView> m_img;
     std::shared_ptr<Label> m_title, m_sub;
+    std::shared_ptr<IconButton> m_remove;
+    std::shared_ptr<QueueGrip> m_grip;
     AnimatedFloat m_hover{0};
     int m_pos = 0, m_mark = 0, m_token = 0;
     float m_dy = 0, m_grabY = 0;
-    bool m_current = false, m_dragging = false, m_overRemove = false;
+    bool m_current = false, m_dragging = false, m_pressed = false;
 };
 
-class LyricRow : public Widget {
+class QueueClearButton : public Button {
 public:
-    LyricRow() { a11y.role = Role::ListItem; }
-    void paint(Painter& p) override {
-        TextStyle s;
-        s.size = m_active ? 22.0f : 19.0f;
-        s.weight = m_active ? 700 : 500;
-        s.trim = false;
-        auto const l = p.text().layout(m_text, s, std::max(10.0f, m_bounds.w - 32));
-        DWRITE_TEXT_METRICS tm{};
-        l->GetMetrics(&tm);
-        float const hv = m_hover.value();
-        const Color highlight = Accent().r >= 0 ? Accent() : Pal().primary;
-        const Color c = m_active ? highlight : WithAlpha(Pal().textDim, 0.55f + 0.35f * hv);
-        p.drawText(l.Get(), Point{.x = 16, .y = (m_bounds.h - tm.height) / 2}, c);
+    explicit QueueClearButton(std::function<void()> click) : Button(L"\u2003 Clear upcoming", std::move(click)) {
+        a11y.name = L"Clear upcoming";
     }
-    bool pointer(const PointerEvent& e) override {
-        if (e.type == PointerEvent::Up && e.button == 1 && localBounds().contains(e.pos)) {
-            if (onClick) onClick(m_index);
-            return true;
-        }
-        return e.type == PointerEvent::Down && e.button == 1;
+    void paint(Painter& painter) override {
+        Button::paint(painter);
+        TextStyle glyph;
+        glyph.family = H()->text().hasSystemFont(L"Segoe Fluent Icons") ? L"Segoe Fluent Icons" : L"Segoe MDL2 Assets";
+        glyph.size = 14;
+        glyph.trim = false;
+        auto const layout = painter.text().layout(L"\xE74D", glyph, 20);
+        DWRITE_TEXT_METRICS metrics{};
+        layout->GetMetrics(&metrics);
+        painter.drawText(layout.Get(), Point{.x = 12, .y = (m_bounds.h - metrics.height) / 2}, Pal().textDim);
     }
-    void hover(bool on) override {
-        m_hover.animateTo(on ? 1.0f : 0.0f, 110);
-        H()->setCursor(on ? IDC_HAND : IDC_ARROW);
-        invalidate();
-    }
-    void setLine(int index, const std::wstring& text, bool active) {
-        m_index = index;
-        m_text = text;
-        m_active = active;
-        a11y.name = text;
-        invalidate();
-    }
-    std::function<void(int)> onClick;
-
-private:
-    std::wstring m_text;
-    int m_index = 0;
-    bool m_active = false;
-    AnimatedFloat m_hover{0};
 };
 
 }  // namespace cr::now_playing_detail

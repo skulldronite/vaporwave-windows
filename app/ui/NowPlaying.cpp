@@ -56,6 +56,7 @@ void NowPlayingView::open() {
     if (m_wantOpen) return;
     m_wantOpen = true;
     visible = true;
+    m->lastQueuePos = -1;
     m->ready = false;  // the first tick after opening syncs the buttons without playing their effects
     m_open.animateTo(1, 320);
     invalidateLayout();

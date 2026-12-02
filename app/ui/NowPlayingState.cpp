@@ -63,11 +63,13 @@ void NowPlayingView::Impl::updateTrack() {
         if (c.cur.id !=
             shownId) {  // a different song: the cover slides in (not when the view merely re-reads the same song)
             shownId = c.cur.id;
-            slideDir = 1;
+            int const position = c.queue.current();
+            slideDir = lastQueuePos >= 0 && position >= 0 && position < lastQueuePos ? -1.0f : 1.0f;
             slide.set(0);
             slide.animateTo(1, 320);
         }
     }
+    lastQueuePos = c.hasCur ? c.queue.current() : -1;
     sideCover(true);
     sideCover(false);
     geomDirty = true;
@@ -130,10 +132,10 @@ void NowPlayingView::Impl::updateLyrics(double posSec) {
         int const active = L.activeIndex(posSec);
         if (active != lastLine) {
             lastLine = active;
-            lyItems->rebind();
+            lyItems->setActive(active);
             if (active >= 0)
                 lyScroll->scrollTo(
-                    std::max(0.0f, static_cast<float>(active) * 48.0f + 120.0f - lyScroll->bounds().h / 2 + 24), true);
+                    std::max(0.0f, lyItems->centreFor(active) - lyScroll->bounds().h / 2), true);
         }
     }
 }
@@ -144,8 +146,13 @@ void NowPlayingView::tick() {
     if (c.trackSerial != im.seenTrack || im.seek->a11y.enabled != c.hasCur) {
         im.seenTrack = c.trackSerial;
         im.updateTrack();
-        im.plainLabel->setText(Wide(c.lyrics.plain));
-        im.lyItems->setCount(static_cast<int>(c.lyrics.lines.size()));
+        im.plainLabel->setContent(Wide(c.lyrics.plain));
+        std::vector<std::wstring> lines;
+        lines.reserve(c.lyrics.lines.size());
+        for (auto const& line : c.lyrics.lines) lines.push_back(Wide(line.text));
+        im.lyItems->setLines(std::move(lines));
+        im.lyScroll->scrollTo(0, false);
+        im.plainScroll->scrollTo(0, false);
         im.lastLyrics = !c.lyrics.has;
         im.lastLine = -2;
     }
@@ -192,12 +199,14 @@ void NowPlayingView::tick() {
     bool const muted = c.muted();
     if (muted != im.lastMuted) {
         im.lastMuted = muted;
-        im.mute->setGlyph(muted ? L"\xE74F" : L"\xE767");
+        im.mute->a11y.name = muted ? L"Unmute" : L"Mute";
+        im.mute->tooltip = im.mute->a11y.name;
     }
     float const vol = muted ? 0.0f : c.audio.volume();
     if (vol != im.lastVol) {
         im.lastVol = vol;
         im.volume->setValue(vol);
+        im.mute->setLevel(vol);
     }
     float const sp = c.audio.speed();
     if (sp != im.lastSpeed) {

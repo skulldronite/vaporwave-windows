@@ -6,6 +6,7 @@ namespace cr {
 class SelectableText : public Label {
 public:
     explicit SelectableText(std::wstring text);
+    void setContent(std::wstring text);
     void paint(Painter& p) override;
     bool pointer(const PointerEvent& e) override;
     bool key(const KeyEvent& e) override;

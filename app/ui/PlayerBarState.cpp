@@ -95,13 +95,15 @@ void PlayerBar::tick() {
     bool const muted = c.muted();
     if (muted != m_lastMuted) {
         m_lastMuted = muted;
-        m_mute->setGlyph(muted ? L"\xE74F" : L"\xE767");
+        m_mute->a11y.name = muted ? L"Unmute" : L"Mute";
+        m_mute->tooltip = m_mute->a11y.name;
         dirty = true;
     }
     float const vol = muted ? 0.0f : c.audio.volume();
     if (vol != m_lastVol) {
         m_lastVol = vol;
         m_volume->setValue(vol);
+        m_mute->setLevel(vol);
         dirty = true;
     }
     float const sp = c.audio.speed();

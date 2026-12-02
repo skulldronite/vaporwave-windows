@@ -2,6 +2,9 @@
 
 #include "ui/NowPlaying.h"
 #include "ui/NowPlayingRows.h"
+#include "ui/SelectableText.h"
+#include "ui/SyncedLyrics.h"
+#include "ui/VolumeButton.h"
 
 namespace cr {
 
@@ -39,14 +42,17 @@ struct NowPlayingView::Impl {
     explicit Impl(NowPlayingView& n) : np(n) {}
 
     std::shared_ptr<IconButton> closeBtn, panelBtn, shuffle, prev, back5, play, fwd5, next, repeat, addPl, slowed,
-        heart, nightcore, mute;
+        heart, nightcore, fxBtn;
+    std::shared_ptr<VolumeButton> mute;
     std::shared_ptr<Slider> seek, volume;
-    std::shared_ptr<Label> title, sub, pos, dur, panelTitle, plainLabel, lyricsNone;
+    std::shared_ptr<Label> title, sub, pos, dur, panelTitle;
+    std::shared_ptr<SelectableText> plainLabel;
     std::shared_ptr<now_playing_detail::ClickImage> cover, prevCover, nextCover;
     std::shared_ptr<Widget> panel;
     std::shared_ptr<Button> tabQueue, tabLyrics, clear;
-    std::shared_ptr<VirtualItems> qItems, lyItems;
-    std::shared_ptr<ScrollView> qScroll, lyScroll, plainScroll;
+    std::shared_ptr<VirtualItems> qItems;
+    std::shared_ptr<SyncedLyrics> lyItems;
+    std::shared_ptr<ScrollView> qScroll, lyScroll, plainScroll, lyricsNone;
 
     bool panelOpen = false, geomDirty = true;
     int tab = 0;  // 0 queue, 1 lyrics
@@ -54,7 +60,7 @@ struct NowPlayingView::Impl {
     float slideDir = 1;
     Color accA, accB;
     uint64_t seenTrack = ~0ull, seenQueue = ~0ull, seenUser = ~0ull;
-    int lastSec = -1, lastDur = -1, lastRepeat = -1, lastLine = -2;
+    int lastSec = -1, lastDur = -1, lastRepeat = -1, lastLine = -2, lastQueuePos = -1;
     bool ready = false;
     vw::TrackId shownId = 0;
     bool lastPlaying = false, lastShuffle = false, lastFav = false, lastMuted = false, hasPrev = false, hasNext = false,

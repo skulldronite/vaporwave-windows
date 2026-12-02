@@ -49,7 +49,8 @@ bool TextEngine::hasSystemFont(const wchar_t* family) {
 }
 
 IDWriteTextFormat* TextEngine::format(const TextStyle& s) {
-    const auto key = std::format(L"{}|{:.2f}|{}|{}|{}", s.family, s.size, s.weight, static_cast<int>(s.align), s.trim);
+    const auto key = std::format(L"{}|{:.2f}|{}|{}|{}|{:.2f}", s.family, s.size, s.weight,
+                                 static_cast<int>(s.align), s.trim, s.lineHeight);
     auto const it = m_formats.find(key);
     if (it != m_formats.end()) return it->second.Get();
     IDWriteFontCollection* col = nullptr;
@@ -61,6 +62,8 @@ IDWriteTextFormat* TextEngine::format(const TextStyle& s) {
                                              &f)))
         return nullptr;
     f->SetTextAlignment(s.align);
+    if (s.lineHeight > 0)
+        f->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, s.lineHeight, s.lineHeight * 0.8f);
     if (s.trim) {
         f->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
         if (m_ellipsis == nullptr) m_gfx->dw()->CreateEllipsisTrimmingSign(f.Get(), &m_ellipsis);
@@ -75,8 +78,8 @@ IDWriteTextFormat* TextEngine::format(const TextStyle& s) {
 ComPtr<IDWriteTextLayout> TextEngine::layout(const std::wstring& text, const TextStyle& style, float maxWidth,
                                              float maxHeight) {
     if (text.size() > std::numeric_limits<UINT32>::max()) return nullptr;
-    const auto key = std::format(L"{}|{:.2f}|{}|{}|{}|{:.1f}|{:.1f}|{}", style.family, style.size, style.weight,
-                                 static_cast<int>(style.align), style.trim, maxWidth, maxHeight, text);
+    const auto key = std::format(L"{}|{:.2f}|{}|{}|{}|{:.2f}|{:.1f}|{:.1f}|{}", style.family, style.size, style.weight,
+                                 static_cast<int>(style.align), style.trim, style.lineHeight, maxWidth, maxHeight, text);
     auto const it = m_layouts.find(key);
     if (it != m_layouts.end()) {
         m_lru.erase(it->second.it);

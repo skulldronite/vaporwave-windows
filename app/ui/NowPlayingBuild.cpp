@@ -54,6 +54,13 @@ void NowPlayingView::Impl::build() {
     panelBtn->a11y.name = L"Queue and lyrics";
     panelBtn->tooltip = L"Queue and lyrics";
 
+    fxBtn = std::make_shared<IconButton>(mat::Equalizer, 24.0f, 44.0f, [this] {
+        np.close();
+        if (np.onOpenEffects) np.onOpenEffects();
+    });
+    fxBtn->a11y.name = L"FX Studio";
+    fxBtn->tooltip = L"FX Studio";
+
     shuffle =
         std::make_shared<IconButton>(mat::Shuffle, 24.0f, 44.0f, [] { Ctl().setShuffle(!Ctl().queue.shuffle()); });
     shuffle->a11y.name = L"Shuffle";
@@ -121,8 +128,7 @@ void NowPlayingView::Impl::build() {
     });
     nightcore->a11y.name = L"Nightcore (1.25x)";
     nightcore->tooltip = L"Nightcore (1.25x)";
-    mute = std::make_shared<IconButton>(
-        L"\xE767", 20.0f, 40.0f, [] { Ctl().setMuted(!Ctl().muted()); }, false, L"Segoe Fluent Icons");
+    mute = std::make_shared<VolumeButton>(24.0f, 40.0f, [] { Ctl().setMuted(!Ctl().muted()); });
     mute->a11y.name = L"Mute";
     mute->tooltip = L"Mute";
     seek = std::make_shared<Slider>();
@@ -145,13 +151,11 @@ void NowPlayingView::Impl::build() {
     panel->a11y.name = L"Queue and lyrics";
     tabQueue = std::make_shared<Button>(L"Queue", [this] { setTab(0); }, true);
     tabLyrics = std::make_shared<Button>(L"Lyrics", [this] { setTab(1); }, false);
-    clear = std::make_shared<Button>(
-        L"Clear upcoming",
+    clear = std::make_shared<QueueClearButton>(
         [] {
             Ctl().queue.clearUpcoming();
             ++Ctl().queueSerial;
-        },
-        false);
+        });
     TextStyle pt;
     pt.size = 15;
     pt.weight = 600;
@@ -180,52 +184,61 @@ void NowPlayingView::Impl::build() {
     qScroll->setContent(qItems);
     qScroll->a11y.role = Role::List;
     qScroll->a11y.name = L"Queue";
-    lyItems = std::make_shared<VirtualItems>();
-    lyItems->itemHeight = 48;
-    lyItems->gapY = 0;
-    lyItems->padding = Insets(8, 120, 8, 160);
-    lyItems->create = [this] {
-        auto r = std::make_shared<LyricRow>();
-        r->onClick = [](int i) {
-            auto& L = Ctl().lyrics;
-            if (i >= 0 && std::cmp_less(i, L.lines.size())) Ctl().seekTo(L.lines[static_cast<size_t>(i)].timeSec);
-        };
-        return r;
-    };
-    lyItems->bind = [this](Widget& w, int i) {
-        auto& L = Ctl().lyrics;
-        if (i < 0 || std::cmp_greater_equal(i, L.lines.size())) return;
-        int const active = L.activeIndex(Ctl().audio.position());
-        dynamic_cast<LyricRow&>(w).setLine(i, Wide(L.lines[static_cast<size_t>(i)].text), i == active);
+    lyItems = std::make_shared<SyncedLyrics>();
+    lyItems->onSeek = [](int index) {
+        auto const& lyrics = Ctl().lyrics;
+        if (index >= 0 && std::cmp_less(index, lyrics.lines.size()))
+            Ctl().seekTo(lyrics.lines[static_cast<size_t>(index)].timeSec);
     };
     lyScroll = std::make_shared<ScrollView>();
     lyScroll->setContent(lyItems);
     lyScroll->a11y.role = Role::List;
     lyScroll->a11y.name = L"Lyrics";
     TextStyle pl;
-    pl.size = 17;
+    pl.size = 18;
+    pl.weight = 500;
+    pl.lineHeight = 30;
+    pl.align = DWRITE_TEXT_ALIGNMENT_CENTER;
     pl.trim = false;
-    plainLabel = std::make_shared<Label>(L"", pl, true);
+    plainLabel = std::make_shared<SelectableText>(L"");
+    plainLabel->style = pl;
     auto const plainBox = std::make_shared<Stack>(true);
-    plainBox->padding = Insets(20, 12, 20, 28);
+    plainBox->padding = Insets(26, 16, 26, 40);
     plainBox->cross = Align::Stretch;
     plainBox->add(plainLabel);
     plainScroll = std::make_shared<ScrollView>();
     plainScroll->setContent(plainBox);
     plainScroll->a11y.role = Role::Pane;
     plainScroll->a11y.name = L"Lyrics";
+    auto const empty = std::make_shared<Stack>(true);
+    empty->spacing = 8;
+    empty->cross = Align::Stretch;
+    empty->maxWidth = 340;
+    empty->padding = Insets(4, 8, 4, 8);
     TextStyle ln;
-    ln.size = 15;
-    ln.trim = false;
+    ln.family = L"Vaporwave Icons";
+    ln.size = 54;
     ln.align = DWRITE_TEXT_ALIGNMENT_CENTER;
-    lyricsNone = std::make_shared<Label>(L"No lyrics for this song", ln, true);
+    empty->add(std::make_shared<Label>(mat::Lyrics, ln, true));
+    ln.family = L"Segoe UI Variable Text";
+    ln.size = 18;
+    ln.weight = 650;
+    ln.trim = false;
+    empty->add(std::make_shared<Label>(L"No lyrics for this song", ln));
+    ln.size = 13.5f;
+    ln.weight = 400;
+    empty->add(std::make_shared<Label>(
+        L"Put a .lrc file with the same name next to the song, or embed lyrics in its tags.", ln, true));
+    lyricsNone = std::make_shared<ScrollView>();
+    lyricsNone->centerVertically = true;
+    lyricsNone->setContent(empty);
     for (const auto& w : std::initializer_list<std::shared_ptr<Widget>>{tabQueue, tabLyrics, clear, panelTitle, qScroll,
                                                                         lyScroll, plainScroll, lyricsNone})
         panel->add(w);
 
     for (const auto& w : std::initializer_list<std::shared_ptr<Widget>>{
              prevCover, nextCover, cover,  title, sub,    pos,   seek,      dur,  shuffle, prev,     back5,    play,
-             fwd5,      next,      repeat, addPl, slowed, heart, nightcore, mute, volume,  closeBtn, panelBtn, panel})
+             fwd5,      next,      repeat, addPl, slowed, heart, nightcore, mute, volume,  closeBtn, panelBtn, fxBtn, panel})
         addTo(w);
     panel->visible = false;
     accA = accB = Pal().primary;

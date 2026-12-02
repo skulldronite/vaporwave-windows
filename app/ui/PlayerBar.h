@@ -3,6 +3,7 @@
 #include "ui/Cards.h"
 #include "ui/Controls.h"
 #include "ui/Widget.h"
+#include "ui/VolumeButton.h"
 
 namespace cr {
 
@@ -28,7 +29,8 @@ private:
     std::shared_ptr<ImageView> m_cover;
     std::shared_ptr<Label> m_title, m_artist, m_pos, m_dur;
     std::shared_ptr<IconButton> m_expand, m_slow, m_fast, m_shuffle, m_prev, m_play, m_next, m_repeat, m_heart, m_queue,
-        m_lyrics, m_mute;
+        m_lyrics;
+    std::shared_ptr<VolumeButton> m_mute;
     std::shared_ptr<Slider> m_seek, m_volume;
     uint64_t m_seenTrack = ~0ull, m_seenUser = ~0ull;
     int m_lastSec = -1, m_lastDur = -1, m_lastRepeat = -1;

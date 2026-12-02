@@ -111,7 +111,9 @@ void NowPlayingView::Impl::place() {
     put(*mute, vr - 96 - 22, 40);
 
     closeBtn->arrange(Rect{.x = 20, .y = 14, .w = 48, .h = 48});
-    panelBtn->arrange(Rect{.x = W - 24 - 44, .y = 16, .w = 44, .h = 44});
+    panelBtn->arrange(Rect{.x = W - 24 - 92, .y = 16, .w = 44, .h = 44});
+
+    fxBtn->arrange(Rect{.x = W - 24 - 44, .y = 16, .w = 44, .h = 44});
 
     // the panel: to the right of the column (or over the covers when the window is narrow)
     if (narrow)
@@ -129,10 +131,11 @@ void NowPlayingView::Impl::place() {
                         .h = 40});
     panelTitle->arrange(Rect{.x = 20, .y = 62, .w = pw - 40, .h = 20});
     Rect const body{.x = 4, .y = 88, .w = pw - 8, .h = std::max(40.0f, ph - 88 - 6)};
+    if (lyScroll->bounds().w != body.w || lyScroll->bounds().h != body.h) lastLine = -2;
     qScroll->arrange(body);
     lyScroll->arrange(body);
     plainScroll->arrange(body);
-    lyricsNone->arrange(Rect{.x = 16, .y = body.y + body.h / 2 - 12, .w = pw - 32, .h = 24});
+    lyricsNone->arrange(body);
 }
 
 }  // namespace cr

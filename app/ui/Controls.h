@@ -61,6 +61,9 @@ public:
     void invoke() override { fire(); }
     std::function<void()> onClick;
 
+protected:
+    virtual void paintGlyph(Painter& painter, Rect rect, Color ink);
+
 private:
     void fire() {
         if (!a11y.enabled) return;

@@ -51,13 +51,6 @@ void IconButton::paint(Painter& p) {
         p.fillRound(r, rad, WithAlpha(tint, 0.08f * hv + 0.08f * pr));
     }
     if (m_kbFocus) p.strokeRound(Rect{.x = -3, .y = -3, .w = r.w + 6, .h = r.h + 6}, rad + 3, 2, pal.primary);
-    TextStyle s;
-    s.family = m_family;
-    if (wcscmp(m_family, L"Segoe Fluent Icons") == 0 && !H()->text().hasSystemFont(L"Segoe Fluent Icons"))
-        s.family = L"Segoe MDL2 Assets";  // Windows 10 only has the older one
-    s.size = m_icon;
-    s.trim = false;
-    s.align = DWRITE_TEXT_ALIGNMENT_CENTER;
     Color fg = m_active ? pc : pal.text;
     if (m_filled) fg = onPc;
     if (!a11y.enabled) fg = WithAlpha(fg, 0.4f);
@@ -100,10 +93,7 @@ void IconButton::paint(Painter& p) {
             p.fillPolygon(pts, ink);
         }
     } else {
-        auto const l = p.text().layout(m_glyph, s, r.w, r.h);
-        DWRITE_TEXT_METRICS tm{};
-        l->GetMetrics(&tm);
-        p.drawText(l.Get(), Point{.x = 0, .y = (r.h - tm.height) / 2}, ink);
+        paintGlyph(p, r, ink);
     }
     p.restore();
     if (!m_badge.empty()) {
@@ -117,6 +107,19 @@ void IconButton::paint(Painter& p) {
         bl->GetMetrics(&bm);
         p.drawText(bl.Get(), Point{.x = 0, .y = (r.h - bm.height) / 2}, fg);
     }
+}
+void IconButton::paintGlyph(Painter& painter, Rect rect, Color ink) {
+    TextStyle style;
+    style.family = m_family;
+    if (wcscmp(m_family, L"Segoe Fluent Icons") == 0 && !H()->text().hasSystemFont(L"Segoe Fluent Icons"))
+        style.family = L"Segoe MDL2 Assets";
+    style.size = m_icon;
+    style.trim = false;
+    style.align = DWRITE_TEXT_ALIGNMENT_CENTER;
+    auto const layout = painter.text().layout(m_glyph, style, rect.w, rect.h);
+    DWRITE_TEXT_METRICS metrics{};
+    layout->GetMetrics(&metrics);
+    painter.drawText(layout.Get(), Point{.x = 0, .y = (rect.h - metrics.height) / 2}, ink);
 }
 bool IconButton::pointer(const PointerEvent& e) {
     if (!a11y.enabled) return e.type == PointerEvent::Down || e.type == PointerEvent::Up;

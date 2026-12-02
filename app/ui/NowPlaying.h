@@ -33,6 +33,8 @@ public:
     void showPanel(bool on);
     void openPanel(int tab);  // opens the player with the side panel on a tab (0 queue, 1 lyrics)
 
+    std::function<void()> onOpenEffects;
+
     void tick();  // ~30 Hz: follows the controller
     Size measure(Size avail) override { return avail; }
     void arrange(Rect r) override;

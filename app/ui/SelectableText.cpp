@@ -17,6 +17,12 @@ SelectableText::SelectableText(std::wstring text) : Label(std::move(text), Metad
     focusable = true;
     a11y.description = L"Selectable text. Drag to select, Ctrl+A to select all, Ctrl+C to copy.";
 }
+void SelectableText::setContent(std::wstring text) {
+    if (m_selecting) H()->capture(nullptr);
+    m_selecting = false;
+    m_anchor = m_end = 0;
+    setText(std::move(text));
+}
 ComPtr<IDWriteTextLayout> SelectableText::layout() const {
     return H()->text().layout(text(), style, std::max(1.0f, bounds().w));
 }
