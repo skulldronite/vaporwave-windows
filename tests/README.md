@@ -1,5 +1,19 @@
 # Core regression tests
 
+Completed empty/not-found commits (2026-12-02): cd09fe5 saves the six-file behaviour change; a449baf separately
+saves the responsive detail header. Both passed every applicable installed commit hook, including full
+104-source analysis for the first and focused detail analysis for the second. Final source hashes match the
+verified external snapshots. This approved documentation checkpoint follows them. The earlier interrupted
+commit scan and staging split are historical; do not restore old patches or repeat completed tests.
+
+Empty/not-found batch (2026-12-02): existing five suites / 33 cases passed in 0.28 seconds. No subsequent core
+changes and no new permanent tests. Final warning-free Release build and applicable source hooks passed,
+including the full 104-source analysis and focused corrections. Temporary external component checks against
+final Release objects passed 65 assertions (transitions, missing keys, playlists, focus, geometry, scanning and
+search); these are not permanent core cases. Isolated GUI checks passed at 96 DPI, including the corrected
+800 x 600 detail header, native import actions, wrapped messages and last-favourite countdown. HANDOFF.md
+records exact evidence and limits. Further test opportunities below remain scan-only proposals.
+
 Verified on 2026-12-01: Release build without warnings/errors; five CTest suites / 33 cases passed in 0.80 seconds.
 Full first-party static analysis plus focused corrections/rechecks passed; no checks were disabled. The direct
 all-suites mode passed, and an unknown suite returned failure as intended. This is the first batch, not complete
@@ -75,6 +89,11 @@ These are proposals, not implemented tests or approval to build more:
   narrow header sizing, album-column breakpoint and recycled highlight reset. Native edit Alt+F4 needs a visible
   integration check with both query text and empty history; headless core tests cannot establish Windows focus or
   helper-window close routing. No permanent tests or UI refactoring are authorized by this proposal.
+- Empty/not-found states (scan-only follow-up, 2026-12-02): scanning start/finish without new tracks or a new
+  snapshot; list empty/populated transitions; missing-only versus deleted playlists; disappearing/reappearing
+  detail keys; stale accessible names/focus after hiding a header; wrapped messages/action rows at minimum size.
+  Pure state selection may be tested separately from visible focus, layout and file-picker integration. These
+  are proposals only; no new permanent tests were added or authorized by this review.
 - Artwork: request deduplication, decode failure, LRU eviction, stale recycled-row callbacks and shutdown with work
   pending. A controllable decoder/bitmap boundary would make the asynchronous cases repeatable.
 - Accessibility: disabled/unavailable Invoke/Toggle/Value/RangeValue commands and object lifetime. COM/UI tests
