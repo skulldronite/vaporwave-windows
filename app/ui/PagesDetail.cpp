@@ -1,6 +1,7 @@
 // The detail pages: one album, artist, genre or playlist, with its songs.
 #include "core/App.h"
 #include "ui/ArtDialogs.h"
+#include "ui/ArtistAlbums.h"
 #include "ui/Cards.h"
 #include "ui/Controls.h"
 #include "ui/EmptyState.h"
@@ -115,7 +116,8 @@ public:
         m_head = head;
         add(head);
 
-        m_list = std::make_shared<TrackList>(d.kind == Detail::Album);
+        if (d.kind == Detail::Artist) m_artistAlbums = std::make_shared<ArtistAlbums>();
+        m_list = std::make_shared<TrackList>(d.kind == Detail::Album, m_artistAlbums);
         m_list->hideGoTo = d.kind == Detail::Album;
         if (d.kind == Detail::Playlist) m_list->playlistId = d.id;
         add(m_list);
@@ -224,6 +226,7 @@ private:
             break;
         }
         SetPageSectionVisible(*m_head, found);
+        if (m_artistAlbums) m_artistAlbums->setArtist(found ? m_d.key : std::string{}, idx.size());
         SetPageSectionVisible(*m_list, found && !idx.empty());
         SetPageSectionVisible(*m_empty, !found || idx.empty());
         if (!found) {
@@ -253,7 +256,7 @@ private:
         m_title->setText(Wide(title));
         m_meta->setText(Wide(line));
         a11y.name = Wide(title);
-        m_list->a11y.name = Wide(title) + L" songs";
+        m_list->a11y.name = Wide(title) + (m_d.kind == Detail::Artist ? L" albums and songs" : L" songs");
         m_list->setIndices(idx, keepScroll, std::move(playlistPositions));
         // the big picture
         ItemData d;
@@ -288,6 +291,7 @@ private:
     std::shared_ptr<ImageView> m_cover;
     std::shared_ptr<Label> m_title, m_meta;
     std::shared_ptr<Button> m_artist;
+    std::shared_ptr<ArtistAlbums> m_artistAlbums;
     std::shared_ptr<TrackList> m_list;
     uint64_t m_seenLib = 0, m_seenUser = 0, m_seenTrack = 0;
 };

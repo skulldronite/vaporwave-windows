@@ -15,7 +15,7 @@ namespace cr {
 
 class TrackList : public ScrollView {
 public:
-    explicit TrackList(bool album = false);
+    explicit TrackList(bool album = false, std::shared_ptr<Widget> leading = nullptr);
     void setIndices(std::vector<int> idx, bool keepScroll = false, std::vector<size_t> playlistPositions = {});
     const std::vector<int>& indices() const { return m_idx; }
     void rebind();  // favourites / playing song changed: refill the visible rows

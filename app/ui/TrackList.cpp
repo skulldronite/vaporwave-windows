@@ -2,6 +2,7 @@
 
 #include "core/App.h"
 #include "ui/MatIcons.h"
+#include "ui/TrackSections.h"
 #include "util/Text.h"
 
 #include <algorithm>
@@ -10,7 +11,7 @@
 namespace cr {
 
 // ------------------------------------------------------------------------------------------------ the list
-TrackList::TrackList(bool album) : m_album(album) {
+TrackList::TrackList(bool album, std::shared_ptr<Widget> leading) : m_album(album) {
     flex = 1;
     m_items = std::make_shared<VirtualItems>();
     m_items->itemHeight = 56;
@@ -29,12 +30,21 @@ TrackList::TrackList(bool album) : m_album(album) {
         m_items->create = [] { return std::make_shared<TrackRow>(); };
         m_items->bind = [this](Widget& w, int i) { bindRow(dynamic_cast<TrackRow&>(w), i); };
     }
-    setContent(m_items);
-    a11y.role = Role::List;
+    if (leading) {
+        setContent(MakeTrackSections(std::move(leading), m_items));
+        a11y.role = Role::Pane;
+        m_items->a11y.role = Role::List;
+        m_items->a11y.name = L"All songs";
+    } else {
+        setContent(m_items);
+        a11y.role = Role::List;
+    }
     a11y.name = L"Tracks";
     bubbleText = [this](float offset) -> std::wstring {
         if (m_album || m_idx.empty() || !bubbleFor) return L"";
-        int const pos = std::clamp(static_cast<int>((offset - 4) / 58.0f), 0, static_cast<int>(m_idx.size()) - 1);
+        float const leadingHeight = m_items->parent() == this ? 0.0f : m_items->bounds().y;
+        int const pos =
+            std::clamp(static_cast<int>((offset - leadingHeight - 4) / 58.0f), 0, static_cast<int>(m_idx.size()) - 1);
         return bubbleFor(pos);
     };
 }
