@@ -1,5 +1,52 @@
 # Core regression tests
 
+## SPOTLIGHT SOURCE COMMITTED; COMPACT LAYOUT NEXT (2026-12-02)
+
+The approved spotlight batch is saved in source commit 0e3d2feda7cfcd172a53a8f7f3862f4da2e63f68.
+All normal installed hooks passed, including full first-party C++ analysis. No bypasses.
+All nine source hashes match the verified pre-hook snapshot. This documentation checkpoint follows.
+Recently added / Most played / Recently played tiles precede Your playlists in one shared scroll tree;
+responsive wrapping, cached detail pages, counts/duration, Play/dice Shuffle, first-song artwork and empty
+messages are implemented. Most played artwork has hover Play, keyboard focus/Enter and the 0-2.2 percent /
+2600 ms pulse. Current-query playback and stale artwork callback guards are retained. Empty artwork is an
+image, not an actionable button. Shared Button::setEnabled resets focus/capture/press/hover/dice state;
+disabled controls paint at 40 percent opacity and reject input. Default/minimum opening sizes unchanged.
+
+Completed verification:
+- Final warning-free Release build: %TEMP%/vaporwave-spotlight-disabled-final-build-20261202.log.
+- Five existing core suites / 33 cases passed earlier; unchanged core did not require another run.
+- Final three-source focused analysis passed: vaporwave-spotlight-disabled-final-analysis-20261202.log.
+  Earlier five spotlight source scans passed. Installed full commit analysis also passed; see
+  %TEMP%/vaporwave-spotlight-source-commit-20261202.log.
+- Final production-object checker: 112 assertions, exit 0, empty stderr; component directory
+  %TEMP%/vaporwave-spotlight-component-20261202/disabled-final-results.log and disabled-final-errors.log.
+  Covers membership/limits, refresh, empty recovery, Back, current-query artwork, header sizes and disabled
+  button Invoke/key/pointer/focus/cancellation/reenabling. No permanent tests added.
+- Isolated GUI at 96 DPI: populated default/minimum/maximized, dark/light; shared scroll, picture and keyboard
+  navigation, weighted Most played and timestamp order, Play/Shuffle, hero hover/Enter, album menu/Back.
+  Final correction retest: all three empty pages fit at 800x600/light; disabled Play/Shuffle ignore clicks,
+  Most played empty art is nonactionable, Recently played also fits maximized; populated Play starts
+  Synthetic 06 and completed dice Shuffle starts Synthetic 05. Normal shutdown, zero underruns.
+  Fixture/evidence: %TEMP%/vaporwave-spotlight-fixture-20261202, populated-evidence.json and GUI session logs.
+  VW_NOREG=1 and volume zero used throughout. Synthetic metadata caches do not test fresh tag parsing.
+
+Interrupted/rejected attempts are not passes: declaration parameter mismatch corrected at cause; a running
+Vaporwave locked the executable during one link attempt, then closed normally before successful rebuild.
+Initial hidden fixture had no targetable window and was identity-checked/stopped before visible restart.
+One checker invocation while the GUI was running forwarded to the existing instance and ran no assertions;
+the exclusive final invocation above actually ran all 112. No suppressions or relaxed checks.
+Exact pulse amplitude was reviewed in code/frame-loop, not instrumented visually. Other DPI/cross-monitor,
+Narrator, touch/IME and forced decoder races remain untested. No standalone SMTC repair claimed.
+
+Next: save this approved documentation checkpoint, then automatically continue compact sidebar/player.
+Four external drafts, a not-yet-run component checker and private synthetic-lyrics fixture are prepared in
+%TEMP%/vaporwave-compact-draft-20261202, vaporwave-compact-component-20261202 and
+vaporwave-compact-fixture-20261202. No compact source is applied yet. Broad approval includes
+verification and logical commits; no repeated approval needed. Keep tracked files frozen during hooks.
+Latest source snapshot/hashes: %TEMP%/vaporwave-spotlight-commit-checkpoint-20261202. No old patch to reapply.
+Never modify third_party, push/pull or add attribution; 450 code lines/120 columns; warnings/findings fail.
+Beep when finished or needing the owner. Earlier progress passages below are historical where superseded.
+
 ## PLAYLIST POLISH COMMITTED; SPOTLIGHT NEXT (2026-12-02; latest state)
 
 Playlist source commit: d724e67bd416b7caa74005af322180dc1ec848bf (Polish playlist actions and artwork parity).
