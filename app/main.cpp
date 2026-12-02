@@ -3,8 +3,8 @@
 #include "core/FileAssoc.h"
 #include "platform/Smtc.h"
 #include "platform/TaskbarButtons.h"
-#include "ui/Shell.h"
 #include "ui/Intro.h"
+#include "ui/Shell.h"
 #include "ui/Window.h"
 #include "util/CommandLine.h"
 #include "util/Env.h"
@@ -151,9 +151,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
                     if (startup.destination == n.first) shell->navigate(n.second);
             }
             w.onTick = [&](double dt) { shell->tick(dt); };
-            w.onKey = [&](const KeyEvent& e) {
-                return intro && intro->active() ? intro->key(e) : shell->key(e);
-            };
+            w.onKey = [&](const KeyEvent& e) { return intro && intro->active() ? intro->key(e) : shell->key(e); };
             ctl.onToast = [](const std::string& t) {
                 if (H()) H()->showToast(Wide(t));
             };

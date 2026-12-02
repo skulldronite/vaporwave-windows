@@ -22,10 +22,11 @@ public:
         Color const ink = WithAlpha(Pal().textDim, 0.25f + 0.65f * hover);
         for (int line = 0; line < 3; ++line)
             painter.fillRound(Rect{.x = (m_bounds.w - 16) / 2,
-                                    .y = m_bounds.h / 2 - 5 + static_cast<float>(line) * 5,
-                                    .w = 16, .h = 1.8f}, 0.9f, ink);
-        if (H()->focus() == this && H()->focusVisible())
-            painter.strokeRound(localBounds(), 8, 2, Pal().primary);
+                                   .y = m_bounds.h / 2 - 5 + static_cast<float>(line) * 5,
+                                   .w = 16,
+                                   .h = 1.8f},
+                              0.9f, ink);
+        if (H()->focus() == this && H()->focusVisible()) painter.strokeRound(localBounds(), 8, 2, Pal().primary);
     }
     bool pointer(const PointerEvent& event) override {
         if (event.type == PointerEvent::Down && event.button == 1) H()->setFocus(this);
@@ -64,9 +65,12 @@ public:
         subtitle.size = 12.5f;
         m_title = std::make_shared<Label>(L"", title);
         m_sub = std::make_shared<Label>(L"", subtitle, true);
-        m_remove = std::make_shared<IconButton>(L"\xE711", 12.0f, 32.0f, [this] {
-            if (onRemove) onRemove(m_pos);
-        }, false, L"Segoe Fluent Icons");
+        m_remove = std::make_shared<IconButton>(
+            L"\xE711", 12.0f, 32.0f,
+            [this] {
+                if (onRemove) onRemove(m_pos);
+            },
+            false, L"Segoe Fluent Icons");
         m_remove->a11y.name = L"Remove from queue";
         m_remove->tooltip = L"Remove from queue";
         m_grip = std::make_shared<QueueGrip>();
@@ -79,8 +83,9 @@ public:
         m_grip->onStep = [this](int step) {
             if (dragEnd) dragEnd(m_pos, static_cast<float>(step) * 58);
         };
-        for (auto const& child : std::initializer_list<std::shared_ptr<Widget>>{
-                 m_img, m_title, m_sub, m_remove, m_grip}) add(child);
+        for (auto const& child :
+             std::initializer_list<std::shared_ptr<Widget>>{m_img, m_title, m_sub, m_remove, m_grip})
+            add(child);
         a11y.role = Role::ListItem;
         focusable = true;
     }
@@ -106,18 +111,19 @@ public:
         } else if (m_current) {
             painter.fillRound(rect, 12, palette.primaryFaint);
         } else if (hover > 0.01f) {
-            Color const tint = palette.dark ? Color{.r = 1, .g = 1, .b = 1, .a = 1}
-                                           : Color{.r = 0, .g = 0, .b = 0, .a = 1};
+            Color const tint =
+                palette.dark ? Color{.r = 1, .g = 1, .b = 1, .a = 1} : Color{.r = 0, .g = 0, .b = 0, .a = 1};
             painter.fillRound(rect, 12, WithAlpha(tint, 0.06f * hover));
         }
-        if (H()->focus() == this && H()->focusVisible())
-            painter.strokeRound(rect, 12, 2, palette.primary);
-        m_remove->setPresence(m_dragging ? 0.0f : (H()->focus() == m_remove.get() ? 1.0f : hover));
+        if (H()->focus() == this && H()->focusVisible()) painter.strokeRound(rect, 12, 2, palette.primary);
+        float presence = H()->focus() == m_remove.get() ? 1.0f : hover;
+        if (m_dragging) presence = 0;
+        m_remove->setPresence(presence);
         paintChildren(painter);
         painter.restore();
         if (m_mark != 0)
-            painter.fillRound(Rect{.x = 8, .y = m_mark < 0 ? -2.0f : rect.h, .w = rect.w - 16, .h = 3},
-                              1.5f, palette.primary);
+            painter.fillRound(Rect{.x = 8, .y = m_mark < 0 ? -2.0f : rect.h, .w = rect.w - 16, .h = 3}, 1.5f,
+                              palette.primary);
     }
     bool pointer(const PointerEvent& event) override {
         if (m_dragging) {
@@ -164,8 +170,11 @@ public:
     }
     void focusChanged(bool) override { invalidate(); }
     bool invokable() const override { return static_cast<bool>(onPlay); }
-    void invoke() override { if (onPlay) onPlay(m_pos); }
+    void invoke() override {
+        if (onPlay) onPlay(m_pos);
+    }
     void hover(bool on) override {
+        if (!on) m_pressed = false;
         m_hover.animateTo(on ? 1.0f : 0.0f, 110);
         invalidate();
     }
@@ -199,10 +208,11 @@ public:
                 m_img->setBitmap(bitmap);
             } else {
                 std::weak_ptr<QueueRow> const self = std::static_pointer_cast<QueueRow>(shared_from_this());
-                H()->images().request(key, data.imageLoader, [self, image, key, token] {
+                auto const requestedKey = std::make_shared<const std::string>(key);
+                H()->images().request(key, data.imageLoader, [self, image, requestedKey, token] {
                     auto const row = self.lock();
                     if (row && row->m_token == token)
-                        if (auto const view = image.lock()) view->setBitmap(H()->images().peek(key));
+                        if (auto const view = image.lock()) view->setBitmap(H()->images().peek(*requestedKey));
                 });
             }
         }

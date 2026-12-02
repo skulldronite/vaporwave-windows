@@ -30,12 +30,18 @@ void DescribeDrop(IDataObject* data, bool play) {
     HGLOBAL const memory = GlobalAlloc(GMEM_MOVEABLE | GMEM_ZEROINIT, sizeof(DROPDESCRIPTION));
     if (memory == nullptr) return;
     auto* description = static_cast<DROPDESCRIPTION*>(GlobalLock(memory));
-    if (description == nullptr) { GlobalFree(memory); return; }
+    if (description == nullptr) {
+        GlobalFree(memory);
+        return;
+    }
     description->type = play ? DROPIMAGE_COPY : DROPIMAGE_INVALID;
     if (play) wcscpy_s(description->szMessage, L"Play");
     GlobalUnlock(memory);
     FORMATETC format{.cfFormat = static_cast<CLIPFORMAT>(RegisterClipboardFormatW(CFSTR_DROPDESCRIPTION)),
-                      .ptd = nullptr, .dwAspect = DVASPECT_CONTENT, .lindex = -1, .tymed = TYMED_HGLOBAL};
+                     .ptd = nullptr,
+                     .dwAspect = DVASPECT_CONTENT,
+                     .lindex = -1,
+                     .tymed = TYMED_HGLOBAL};
     STGMEDIUM medium{};
     medium.tymed = TYMED_HGLOBAL;
     medium.hGlobal = memory;
@@ -78,7 +84,7 @@ HRESULT STDMETHODCALLTYPE FileDropTarget::DragEnter(IDataObject* data, DWORD /*k
     m_data = data;
     DescribeDrop(data, *effect != DROPEFFECT_NONE);
     POINT position{.x = point.x, .y = point.y};
-    if (m_helper) m_helper->DragEnter(m_window, data, &position, *effect);
+    if (m_helper != nullptr) m_helper->DragEnter(m_window, data, &position, *effect);
     return S_OK;
 }
 
@@ -86,12 +92,12 @@ HRESULT STDMETHODCALLTYPE FileDropTarget::DragOver(DWORD /*keyState*/, POINTL po
     if (effect == nullptr) return E_INVALIDARG;
     *effect = ChooseEffect(m_hasFiles, *effect);
     POINT position{.x = point.x, .y = point.y};
-    if (m_helper) m_helper->DragOver(&position, *effect);
+    if (m_helper != nullptr) m_helper->DragOver(&position, *effect);
     return S_OK;
 }
 
 HRESULT STDMETHODCALLTYPE FileDropTarget::DragLeave() {
-    if (m_helper) m_helper->DragLeave();
+    if (m_helper != nullptr) m_helper->DragLeave();
     DescribeDrop(m_data.Get(), false);
     m_data.Reset();
     m_hasFiles = false;
@@ -104,7 +110,7 @@ HRESULT STDMETHODCALLTYPE FileDropTarget::Drop(IDataObject* data, DWORD /*keySta
     *effect = DROPEFFECT_NONE;
     m_hasFiles = false;
     POINT position{.x = point.x, .y = point.y};
-    if (m_helper) m_helper->Drop(data, &position, ChooseEffect(OffersFiles(data), allowed));
+    if (m_helper != nullptr) m_helper->Drop(data, &position, ChooseEffect(OffersFiles(data), allowed));
     DescribeDrop(m_data.Get(), false);
     m_data.Reset();
     if (data == nullptr) return E_INVALIDARG;
@@ -132,6 +138,7 @@ HRESULT STDMETHODCALLTYPE FileDropTarget::Drop(IDataObject* data, DWORD /*keySta
     if (FAILED(result) || paths.empty()) return result;
 
     *effect = ChooseEffect(true, allowed);
+    if (*effect == DROPEFFECT_NONE) return S_OK;
     try {
         if (m_onDrop) m_onDrop(paths);
     } catch (const std::exception& error) {

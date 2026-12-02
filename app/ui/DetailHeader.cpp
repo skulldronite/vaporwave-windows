@@ -1,4 +1,5 @@
 #include "ui/DetailHeader.h"
+
 #include "ui/Icons.h"
 
 #include <algorithm>
@@ -8,7 +9,10 @@ namespace {
 class ArtistLink : public Button {
 public:
     ArtistLink() : Button(L"", nullptr) { style.size = 13; }
-    void setName(const std::wstring& name) { m_name = name; setLabel(L"\u2003 " + name); }
+    void setName(const std::wstring& name) {
+        m_name = name;
+        setLabel(L"\u2003 " + name);
+    }
     void paint(Painter& painter) override {
         TextStyle glyph;
         glyph.family = H()->text().hasSystemFont(L"Segoe Fluent Icons") ? L"Segoe Fluent Icons" : L"Segoe MDL2 Assets";
@@ -18,6 +22,7 @@ public:
                          Point{.x = 26, .y = 4}, Pal().primary);
         if (H()->focus() == this && H()->focusVisible()) painter.strokeRound(localBounds(), 6, 2, Pal().primary);
     }
+
 private:
     std::wstring m_name;
 };
@@ -91,6 +96,6 @@ std::shared_ptr<Button> MakeArtistLink() {
     return std::make_shared<ArtistLink>();
 }
 void SetArtistLinkText(Button& link, const std::wstring& name) {
-    static_cast<ArtistLink&>(link).setName(name);
+    dynamic_cast<ArtistLink&>(link).setName(name);
 }
 }  // namespace cr

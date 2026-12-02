@@ -101,10 +101,12 @@ public:
             }
             ShowMenu(items, sb->toWindow(Point{.x = 0, .y = sb->bounds().h + 4}));
         };
-        m_dirBtn = std::make_shared<TrackSortButton>([this] {
-            m_asc = !m_asc;
-            recompute();
-        }, true);
+        m_dirBtn = std::make_shared<TrackSortButton>(
+            [this] {
+                m_asc = !m_asc;
+                recompute();
+            },
+            true);
         controls->add(m_sortBtn);
         controls->add(m_dirBtn);
         head->add(controls);
@@ -133,8 +135,7 @@ public:
             int const row = std::max(0, static_cast<int>((offset - 4) / std::max(1.0f, rowH)));
             int const idx = std::clamp(row * std::max(1, m_cols()), 0, static_cast<int>(m_groups.size()) - 1);
             Group const& group = m_groups[static_cast<size_t>(idx)];
-            if (m_kind == Kind::Albums && m_sort == 1)
-                return {1, static_cast<wchar_t>(JumpLetter(group.artistLower))};
+            if (m_kind == Kind::Albums && m_sort == 1) return {1, static_cast<wchar_t>(JumpLetter(group.artistLower))};
             return m_sort == 0 ? std::wstring(1, static_cast<wchar_t>(JumpLetter(group.title))) : L"";
         };
         add(m_scroll);
@@ -335,9 +336,11 @@ private:
         SetPageSectionVisible(*m_dirBtn, !fixed);
         bool const count = sort == L"Songs" || sort == L"Albums";
         bool const mostFirst = sort == L"Albums" ? m_asc : !m_asc;
-        std::wstring const order = count ? (mostFirst ? L"Most first" : L"Least first")
-            : sort == L"Year" || sort == L"Date added" ? (m_asc ? L"Oldest first" : L"Newest first")
-            : (m_asc ? L"A to Z" : L"Z to A");
+        std::wstring order = m_asc ? L"A to Z" : L"Z to A";
+        if (count)
+            order = mostFirst ? L"Most first" : L"Least first";
+        else if (sort == L"Year" || sort == L"Date added")
+            order = m_asc ? L"Oldest first" : L"Newest first";
         UpdateSortButtons(*m_sortBtn, *m_dirBtn, sort, order, m_asc);
         static const char* unit[] = {"album", "artist", "genre", "playlist"};
         std::string s =

@@ -53,16 +53,20 @@ public:
         shuffle->setDice(true);
         shuffle->a11y.name = L"Shuffle";
         shuffle->tooltip = L"Play a random song and keep shuffling";
-        m_sortBtn = std::make_shared<TrackSortButton>([this] {
-            ShowTrackSortMenu(*m_sortBtn, m_key, [this](TrackSort key) {
-                m_key = key;
+        m_sortBtn = std::make_shared<TrackSortButton>(
+            [this] {
+                ShowTrackSortMenu(*m_sortBtn, m_key, [this](TrackSort key) {
+                    m_key = key;
+                    recompute();
+                });
+            },
+            false);
+        m_dirBtn = std::make_shared<TrackSortButton>(
+            [this] {
+                m_asc = !m_asc;
                 recompute();
-            });
-        }, false);
-        m_dirBtn = std::make_shared<TrackSortButton>([this] {
-            m_asc = !m_asc;
-            recompute();
-        }, true);
+            },
+            true);
         controls->add(shuffle);
         controls->add(m_sortBtn);
         controls->add(m_dirBtn);
@@ -120,7 +124,7 @@ public:
     void shown() override { tick(); }
 
     void tick() override {
-        auto& c = Ctl();
+        const auto& c = Ctl();
         if (m_seenLib != c.libSerial) {
             m_seenLib = c.libSerial;
             m_seenUser = c.userSerial;
@@ -141,7 +145,8 @@ public:
             std::vector<vw::TrackId> due;
             for (auto const& kv : m_pending)
                 if (now - kv.second >= TrackRow::kRingMs) due.push_back(kv.first);
-            for (auto const id : due) finishCountdown(id);
+            for (auto const id : due)
+                finishCountdown(id);
         }
         if (!m_favs && m_scanning != c.lib.scanning()) {
             updateEmpty();
@@ -175,7 +180,8 @@ private:
         for (int const index : m_idx)
             if (controller.user.isFavourite(controller.snap->tracks[static_cast<size_t>(index)].id))
                 remaining.push_back(index);
-        if (!remaining.empty()) controller.playIndices(remaining, std::min(next, static_cast<int>(remaining.size()) - 1));
+        if (!remaining.empty())
+            controller.playIndices(remaining, std::min(next, static_cast<int>(remaining.size()) - 1));
     }
 
     void recompute(bool keepScroll = false) {

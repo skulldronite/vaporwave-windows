@@ -6,7 +6,7 @@
 namespace cr {
 namespace now_playing_detail {
 Color& Accent();
-}
+}  // namespace now_playing_detail
 namespace {
 TextStyle LyricStyle() {
     TextStyle style;
@@ -32,14 +32,18 @@ public:
         a11y.name = m_text;
         invalidate();
     }
-    void setActive(bool active) { m_active = active; invalidate(); }
+    void setActive(bool active) {
+        m_active = active;
+        invalidate();
+    }
     void paint(Painter& painter) override {
         Rect const rect = localBounds();
         if (m_hover) painter.fillRound(rect, 12, Pal().hover);
         auto const layout = painter.text().layout(m_text, LyricStyle(), std::max(1.0f, rect.w - 36));
         Color const accent = now_playing_detail::Accent();
-        Color const ink = m_active ? (accent.r >= 0 ? accent : Pal().primary) : WithAlpha(Pal().text, 0.42f);
-        if (layout) painter.drawText(layout.Get(), Point{.x = 18, .y = 9}, ink);
+        Color ink = WithAlpha(Pal().text, 0.42f);
+        if (m_active) ink = accent.r >= 0 ? accent : Pal().primary;
+        if (layout != nullptr) painter.drawText(layout.Get(), Point{.x = 18, .y = 9}, ink);
         if (H()->focus() == this && H()->focusVisible()) painter.strokeRound(rect, 12, 2, Pal().primary);
     }
     bool pointer(const PointerEvent& event) override {
@@ -61,10 +65,16 @@ public:
         invoke();
         return true;
     }
-    void hover(bool on) override { m_hover = on; if (!on) m_pressed = false; invalidate(); }
+    void hover(bool on) override {
+        m_hover = on;
+        if (!on) m_pressed = false;
+        invalidate();
+    }
     void focusChanged(bool) override { invalidate(); }
     bool invokable() const override { return static_cast<bool>(m_seek); }
-    void invoke() override { if (m_seek) m_seek(); }
+    void invoke() override {
+        if (m_seek) m_seek();
+    }
 
 private:
     std::wstring m_text;
@@ -98,8 +108,8 @@ void SyncedLyrics::compute(float availableWidth) {
     float offset = 90;
     m_offsets.push_back(offset);
     for (auto const& line : m_lines) {
-        auto const metrics = H()->text().measure(line.empty() ? L"♪" : line, LyricStyle(),
-                                               std::max(1.0f, availableWidth - 76));
+        auto const metrics =
+            H()->text().measure(line.empty() ? L"♪" : line, LyricStyle(), std::max(1.0f, availableWidth - 76));
         offset += std::max(48.0f, metrics.height + 18);
         m_offsets.push_back(offset);
     }
@@ -123,22 +133,25 @@ void SyncedLyrics::setActive(int index) {
     if (index == m_active) return;
     m_active = index;
     for (auto const& [position, row] : m_live)
-        static_cast<LyricLine&>(*row).setActive(position == index);
+        dynamic_cast<LyricLine&>(*row).setActive(position == index);
 }
 float SyncedLyrics::centreFor(int index) const {
     if (index < 0 || static_cast<size_t>(index) + 1 >= m_offsets.size()) return 0;
-    size_t const position = static_cast<size_t>(index);
+    auto const position = static_cast<size_t>(index);
     return (m_offsets[position] + m_offsets[position + 1]) / 2;
 }
 void SyncedLyrics::realize() {
     if (m_offsets.size() != m_lines.size() + 1) return;
-    auto const firstOffset = std::upper_bound(m_offsets.begin(), m_offsets.end(), m_top);
-    auto const lastOffset = std::lower_bound(m_offsets.begin(), m_offsets.end(), m_top + m_viewHeight);
+    auto const firstOffset = std::ranges::upper_bound(m_offsets, m_top);
+    auto const lastOffset = std::ranges::lower_bound(m_offsets, m_top + m_viewHeight);
     int const count = static_cast<int>(m_lines.size());
     int const first = std::clamp(static_cast<int>(firstOffset - m_offsets.begin()) - 2, 0, count);
     int const last = std::clamp(static_cast<int>(lastOffset - m_offsets.begin()) + 1, first, count);
     for (auto it = m_live.begin(); it != m_live.end();) {
-        if (it->first >= first && it->first < last) { ++it; continue; }
+        if (it->first >= first && it->first < last) {
+            ++it;
+            continue;
+        }
         if (H()->focus() == it->second.get()) H()->setFocus(nullptr);
         it->second->setParentRaw(nullptr);
         m_pool.push_back(it->second);
@@ -148,20 +161,30 @@ void SyncedLyrics::realize() {
         auto found = m_live.find(index);
         if (found == m_live.end()) {
             std::shared_ptr<Widget> row;
-            if (m_pool.empty()) row = std::make_shared<LyricLine>();
-            else { row = m_pool.back(); m_pool.pop_back(); }
-            static_cast<LyricLine&>(*row).bind(m_lines[static_cast<size_t>(index)], index == m_active,
-                                             [this, index] { if (onSeek) onSeek(index); });
+            if (m_pool.empty())
+                row = std::make_shared<LyricLine>();
+            else {
+                row = m_pool.back();
+                m_pool.pop_back();
+            }
+            dynamic_cast<LyricLine&>(*row).bind(m_lines[static_cast<size_t>(index)], index == m_active, [this, index] {
+                if (onSeek) onSeek(index);
+            });
             row->setParentRaw(this);
             found = m_live.emplace(index, std::move(row)).first;
         }
-        size_t const position = static_cast<size_t>(index);
-        found->second->arrange(Rect{.x = 20, .y = m_offsets[position], .w = std::max(1.0f, m_width - 40),
+        auto const position = static_cast<size_t>(index);
+        found->second->arrange(Rect{.x = 20,
+                                    .y = m_offsets[position],
+                                    .w = std::max(1.0f, m_width - 40),
                                     .h = m_offsets[position + 1] - m_offsets[position]});
     }
     // Keep keyboard/UIA traversal in lyric order even after row recycling while scrolling backwards.
     m_kids.clear();
-    for (auto const& [index, row] : m_live) { (void)index; m_kids.push_back(row); }
+    for (auto const& [index, row] : m_live) {
+        (void)index;
+        m_kids.push_back(row);
+    }
 }
 
 }  // namespace cr

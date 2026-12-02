@@ -36,8 +36,8 @@ void UpdateTrackSortButtons(Button& chip, Button& direction, TrackSort key, bool
         order = ascending ? L"A to Z" : L"Z to A";
     UpdateSortButtons(chip, direction, TrackSortName(key), order, ascending);
 }
-void UpdateSortButtons(Button& chip, Button& direction, const std::wstring& name,
-                       const std::wstring& order, bool ascending) {
+void UpdateSortButtons(Button& chip, Button& direction, const std::wstring& name, const std::wstring& order,
+                       bool ascending) {
     chip.setLabel(L"\u2003 " + name + L" \u2003");
     chip.a11y.name = name;
     direction.setLabel((ascending ? L"\u2191 " : L"\u2193 ") + order);

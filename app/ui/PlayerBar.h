@@ -2,8 +2,8 @@
 // The bar at the bottom: the playing song (cover, title, artist), the transport buttons, the seek bar and the volume.
 #include "ui/Cards.h"
 #include "ui/Controls.h"
-#include "ui/Widget.h"
 #include "ui/VolumeButton.h"
+#include "ui/Widget.h"
 
 namespace cr {
 

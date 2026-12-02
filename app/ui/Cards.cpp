@@ -129,7 +129,8 @@ void TrackRow::paint(Painter& p) {
         auto const l = p.text().layout(m_fav ? L"\xE00B" : L"\xE00C", s, h.w, h.h);
         DWRITE_TEXT_METRICS tm{};
         l->GetMetrics(&tm);
-        p.drawText(l.Get(), Point{.x = h.x, .y = h.y + (h.h - tm.height) / 2}, m_fav ? Pal().primary : WithAlpha(Pal().textDim, 0.55f + 0.45f * hv));
+        p.drawText(l.Get(), Point{.x = h.x, .y = h.y + (h.h - tm.height) / 2},
+                   m_fav ? Pal().primary : WithAlpha(Pal().textDim, 0.55f + 0.45f * hv));
         if (m_ringStart > 0) {  // un-favouriting: a ring runs round the heart; click again to keep it
             float const prog = static_cast<float>(std::clamp((FrameTimeMs() - m_ringStart) / kRingMs, 0.0, 1.0));
             const float cx = h.x + h.w / 2, cy = h.y + h.h / 2, rad = h.w / 2 - 1;

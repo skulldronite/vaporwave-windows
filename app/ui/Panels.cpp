@@ -354,7 +354,11 @@ float FoldGrid::layoutFor(float w, bool place) {
             y[0] = y[1] = top + d.h + gap;
         } else {
             int const preferred = i < m_columns.size() ? m_columns[i] : -1;
-            int const c = !two ? 0 : (preferred >= 0 ? std::clamp(preferred, 0, 1) : (y[0] > y[1] ? 1 : 0));
+            int c = 0;
+            if (two) {
+                c = y[0] > y[1] ? 1 : 0;
+                if (preferred >= 0) c = std::clamp(preferred, 0, 1);
+            }
             if (place) k->arrange(Rect{.x = ox + (c == 0 ? 0.0f : colW + gap), .y = y[c], .w = colW, .h = d.h});
             y[c] += d.h + gap;
         }

@@ -16,7 +16,10 @@ float Ease(float x) {
         t = (lo + hi) / 2;
         float const u = 1 - t;
         float const horizontal = 3 * u * u * t * 0.4f + 3 * u * t * t * 0.2f + t * t * t;
-        if (horizontal < x) lo = t; else hi = t;
+        if (horizontal < x)
+            lo = t;
+        else
+            hi = t;
     }
     return 3 * (1 - t) * t * t + t * t * t;
 }
@@ -61,14 +64,21 @@ Intro::Intro(std::shared_ptr<Widget> content) : m_content(std::move(content)) {
     m_content->visible = false;
     add(m_content);
 }
-Size Intro::measure(Size avail) { m_content->measure(avail); return avail; }
+Size Intro::measure(Size avail) {
+    m_content->measure(avail);
+    return avail;
+}
 void Intro::arrange(Rect rect) {
     m_bounds = rect;
     m_content->arrange(Rect{.x = 0, .y = 0, .w = rect.w, .h = rect.h});
 }
 bool Intro::build() {
-    try { return intro_detail::BuildLettering(m_word); }
-    catch (std::bad_alloc const&) { vw::Log("intro: insufficient memory for lettering"); return false; }
+    try {
+        return intro_detail::BuildLettering(m_word);
+    } catch (std::bad_alloc const&) {
+        vw::Log("intro: insufficient memory for lettering");
+        return false;
+    }
 }
 void Intro::finish() {
     if (m_finished) return;
@@ -78,7 +88,8 @@ void Intro::finish() {
     invalidateLayout();
 }
 Widget* Intro::hitTest(Point point) {
-    return m_finished ? Widget::hitTest(point) : (localBounds().contains(point) ? this : nullptr);
+    if (m_finished) return Widget::hitTest(point);
+    return localBounds().contains(point) ? this : nullptr;
 }
 bool Intro::pointer(const PointerEvent& event) {
     if (m_finished) return false;
@@ -92,19 +103,33 @@ bool Intro::key(const KeyEvent& event) {
     return true;
 }
 void Intro::paint(Painter& painter) {
-    if (m_finished) { m_content->paint(painter); return; }
+    if (m_finished) {
+        m_content->paint(painter);
+        return;
+    }
     if (!m_built) {
         m_built = true;
-        if (!build()) { vw::Log("intro: lettering unavailable; showing library"); finish(); return; }
+        if (!build()) {
+            vw::Log("intro: lettering unavailable; showing library");
+            finish();
+            return;
+        }
         m_start = FrameTimeMs();
     }
-    float const seconds = static_cast<float>((FrameTimeMs() - m_start) / 1000);
-    if (seconds >= 1.875f) { finish(); m_content->paint(painter); return; }
+    auto const seconds = static_cast<float>((FrameTimeMs() - m_start) / 1000);
+    if (seconds >= 1.875f) {
+        finish();
+        m_content->paint(painter);
+        return;
+    }
     float const fade = Ease((seconds - 1.525f) / 0.35f);
     if (fade > 0) m_content->paint(painter);
     painter.fillRect(localBounds(), WithAlpha(Pal().bg, 1 - fade));
     auto const geometry = Trace(m_word, Ease(seconds / 1.1f));
-    if (!geometry) { finish(); return; }
+    if (geometry == nullptr) {
+        finish();
+        return;
+    }
     Rect const bounds = m_word.bounds;
     float const scale = std::min(m_bounds.w * 0.5f / bounds.w, m_bounds.h * 0.4f / bounds.h);
     float const x = (m_bounds.w - bounds.w * scale) / 2 - bounds.x * scale;
@@ -113,30 +138,36 @@ void Intro::paint(Painter& painter) {
     float const glow = Brightness(seconds) * (1 - fade);
     ComPtr<ID2D1StrokeStyle> stroke;
     auto const properties = D2D1::StrokeStyleProperties(D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND,
-        D2D1_CAP_STYLE_ROUND, D2D1_LINE_JOIN_ROUND);
+                                                        D2D1_CAP_STYLE_ROUND, D2D1_LINE_JOIN_ROUND);
     H()->gfx().d2d()->CreateStrokeStyle(properties, nullptr, 0, &stroke);
     ComPtr<ID2D1GradientStopCollection> stops;
-    D2D1_GRADIENT_STOP const colors[] = {
-        D2D1::GradientStop(0, D2D1::ColorF(0xFF71CE)), D2D1::GradientStop(0.5f, D2D1::ColorF(0xD44BFF)),
-        D2D1::GradientStop(1, D2D1::ColorF(0x01CDFE))};
+    D2D1_GRADIENT_STOP const colors[] = {D2D1::GradientStop(0, D2D1::ColorF(0xFF71CE)),
+                                         D2D1::GradientStop(0.5f, D2D1::ColorF(0xD44BFF)),
+                                         D2D1::GradientStop(1, D2D1::ColorF(0x01CDFE))};
     ComPtr<ID2D1LinearGradientBrush> gradient;
     ComPtr<ID2D1SolidColorBrush> solid;
     auto* const dc = painter.dc();
     if (Pal().dark && SUCCEEDED(dc->CreateGradientStopCollection(colors, 3, &stops)))
-        dc->CreateLinearGradientBrush(D2D1::LinearGradientBrushProperties(
-            D2D1::Point2F(-x / scale, -y / scale), D2D1::Point2F((m_bounds.w - x) / scale,
-            (m_bounds.h - y) / scale)), stops.Get(), &gradient);
+        dc->CreateLinearGradientBrush(
+            D2D1::LinearGradientBrushProperties(D2D1::Point2F(-x / scale, -y / scale),
+                                                D2D1::Point2F((m_bounds.w - x) / scale, (m_bounds.h - y) / scale)),
+            stops.Get(), &gradient);
     dc->CreateSolidColorBrush(D2D1::ColorF(0xFF1FA8), &solid);
-    if (!solid) { finish(); return; }
+    if (solid == nullptr) {
+        finish();
+        return;
+    }
     D2D1_MATRIX_3X2_F previous;
     dc->GetTransform(&previous);
     dc->SetTransform(D2D1::Matrix3x2F::Scale(scale, scale) * D2D1::Matrix3x2F::Translation(x, y) * previous);
     float const widths[] = {36, 26, 18, 11, 4, 1.4f};
     float const alphas[] = {0.05f, 0.09f, 0.16f, 0.26f, 1, 0.8f};
     for (size_t layer = 0; layer < std::size(widths); ++layer) {
-        ID2D1Brush* brush = gradient ? static_cast<ID2D1Brush*>(gradient.Get()) : solid.Get();
+        ID2D1Brush* brush = gradient != nullptr ? static_cast<ID2D1Brush*>(gradient.Get()) : solid.Get();
         if (layer == 5 || !Pal().dark) {
-            solid->SetColor(D2D1::ColorF(layer == 5 ? 0xFFFFFF : (layer < 4 ? 0xFF9FE0 : 0xFF1FA8)));
+            unsigned int color = layer < 4 ? 0xFF9FE0 : 0xFF1FA8;
+            if (layer == 5) color = 0xFFFFFF;
+            solid->SetColor(D2D1::ColorF(color));
             brush = solid.Get();
         }
         brush->SetOpacity(alphas[layer] * glow);

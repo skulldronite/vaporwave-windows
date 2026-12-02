@@ -7,8 +7,8 @@
 #include <windows.h>
 #include <oleidl.h>
 #include <shobjidl.h>
-#include <wrl/implements.h>
 #include <wrl/client.h>
+#include <wrl/implements.h>
 
 #include <functional>
 #include <string>

@@ -218,8 +218,7 @@ void MenuRow::paint(Painter& p) {
     glyph.size = item.systemIcon ? 16.0f : 18.0f;
     glyph.trim = false;
     Color const fg = item.enabled ? Pal().text : WithAlpha(Pal().text, 0.4f);
-    auto const icon = p.text().layout(item.glyph,
-                                      item.glyph.empty() ? text : glyph, 24, 24);
+    auto const icon = p.text().layout(item.glyph, item.glyph.empty() ? text : glyph, 24, 24);
     p.drawText(icon.Get(), Point{.x = 12, .y = 8}, item.checked ? Pal().primary : fg);
     float const hintWidth =
         item.shortcut.empty() ? 0 : H()->text().measure(item.shortcut, text).widthIncludingTrailingWhitespace + 20;

@@ -51,8 +51,8 @@ bool TextEngine::hasSystemFont(const wchar_t* family) {
 }
 
 IDWriteTextFormat* TextEngine::format(const TextStyle& s) {
-    const auto key = std::format(L"{}|{:.2f}|{}|{}|{}|{:.2f}|{}", s.family, s.size, s.weight,
-                                 static_cast<int>(s.align), s.trim, s.lineHeight, s.maxLines);
+    const auto key = std::format(L"{}|{:.2f}|{}|{}|{}|{:.2f}|{}", s.family, s.size, s.weight, static_cast<int>(s.align),
+                                 s.trim, s.lineHeight, s.maxLines);
     auto const it = m_formats.find(key);
     if (it != m_formats.end()) return it->second.Get();
     IDWriteFontCollection* col = nullptr;
@@ -64,8 +64,7 @@ IDWriteTextFormat* TextEngine::format(const TextStyle& s) {
                                              &f)))
         return nullptr;
     f->SetTextAlignment(s.align);
-    if (s.lineHeight > 0)
-        f->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, s.lineHeight, s.lineHeight * 0.8f);
+    if (s.lineHeight > 0) f->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, s.lineHeight, s.lineHeight * 0.8f);
     if (s.trim || s.maxLines > 0) {
         if (s.trim) f->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
         if (m_ellipsis == nullptr) m_gfx->dw()->CreateEllipsisTrimmingSign(f.Get(), &m_ellipsis);
@@ -99,8 +98,9 @@ ComPtr<IDWriteTextLayout> TextEngine::layout(const std::wstring& text, const Tex
     if (style.tracking != 0) {
         ComPtr<IDWriteTextLayout1> spaced;
         if (SUCCEEDED(l.As(&spaced)))
-            spaced->SetCharacterSpacing(style.tracking / 2, style.tracking / 2, 0,
-                                         DWRITE_TEXT_RANGE{.startPosition = 0, .length = static_cast<UINT32>(text.size())});
+            spaced->SetCharacterSpacing(
+                style.tracking / 2, style.tracking / 2, 0,
+                DWRITE_TEXT_RANGE{.startPosition = 0, .length = static_cast<UINT32>(text.size())});
     }
     if (style.maxLines > 0) {
         UINT32 count = 0;
@@ -108,7 +108,8 @@ ComPtr<IDWriteTextLayout> TextEngine::layout(const std::wstring& text, const Tex
         std::vector<DWRITE_LINE_METRICS> lines(count);
         if (count > style.maxLines && SUCCEEDED(l->GetLineMetrics(lines.data(), count, &count))) {
             float height = 0;
-            for (unsigned index = 0; index < style.maxLines; ++index) height += lines[index].height;
+            for (unsigned index = 0; index < style.maxLines; ++index)
+                height += lines[index].height;
             l->SetMaxHeight(std::min(maxHeight, height));
         }
     }

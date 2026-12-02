@@ -151,11 +151,10 @@ void NowPlayingView::Impl::build() {
     panel->a11y.name = L"Queue and lyrics";
     tabQueue = std::make_shared<Button>(L"Queue", [this] { setTab(0); }, true);
     tabLyrics = std::make_shared<Button>(L"Lyrics", [this] { setTab(1); }, false);
-    clear = std::make_shared<QueueClearButton>(
-        [] {
-            Ctl().queue.clearUpcoming();
-            ++Ctl().queueSerial;
-        });
+    clear = std::make_shared<QueueClearButton>([] {
+        Ctl().queue.clearUpcoming();
+        ++Ctl().queueSerial;
+    });
     TextStyle pt;
     pt.size = 15;
     pt.weight = 600;
@@ -237,8 +236,8 @@ void NowPlayingView::Impl::build() {
         panel->add(w);
 
     for (const auto& w : std::initializer_list<std::shared_ptr<Widget>>{
-             prevCover, nextCover, cover,  title, sub,    pos,   seek,      dur,  shuffle, prev,     back5,    play,
-             fwd5,      next,      repeat, addPl, slowed, heart, nightcore, mute, volume,  closeBtn, panelBtn, fxBtn, panel})
+             prevCover, nextCover, cover, title,  sub,   pos,       seek, dur,    shuffle,  prev,     back5, play, fwd5,
+             next,      repeat,    addPl, slowed, heart, nightcore, mute, volume, closeBtn, panelBtn, fxBtn, panel})
         addTo(w);
     panel->visible = false;
     accA = accB = Pal().primary;
