@@ -53,6 +53,11 @@ LRESULT CALLBACK EditHostProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         return DefWindowProcW(h, m, w, l);
     }
     if (TextInput* t = FromHost(h); t != nullptr) {
+        if (m == WM_CLOSE) {
+            // Alt+F4 on the native edit must close the app, not destroy only this owned helper window.
+            H()->sysCommand(SC_CLOSE);
+            return 0;
+        }
         if (m == WM_CTLCOLOREDIT) return t->controlColors(reinterpret_cast<HDC>(w));
         // A control's WM_COMMAND carries the sender's handle in lParam: compare it with the edit box's handle.
         if (m == WM_COMMAND && l == reinterpret_cast<LPARAM>(t->m_edit)) {
