@@ -65,6 +65,7 @@ public:
     void hover(bool on) override;
     bool pointer(const PointerEvent& e) override;
     void setData(const ItemData& d, bool favourite);
+    void setNumber(const std::wstring& number);  // album rows replace artwork with the file's track number
     void setHighlight(bool on) {
         m_highlight = on;
         invalidate();
@@ -84,7 +85,7 @@ public:
 
 private:
     std::shared_ptr<ImageView> m_img;
-    std::shared_ptr<Label> m_title, m_sub, m_album, m_dur;
+    std::shared_ptr<Label> m_title, m_sub, m_album, m_dur, m_number;
     std::shared_ptr<IconButton> m_more;
     AnimatedFloat m_hover{0};
     bool m_highlight = false;

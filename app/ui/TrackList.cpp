@@ -10,19 +10,30 @@
 namespace cr {
 
 // ------------------------------------------------------------------------------------------------ the list
-TrackList::TrackList() {
+TrackList::TrackList(bool album) : m_album(album) {
     flex = 1;
     m_items = std::make_shared<VirtualItems>();
     m_items->itemHeight = 56;
     m_items->gapY = 2;
     m_items->padding = Insets(16, 4, 8, 20);
-    m_items->create = [] { return std::make_shared<TrackRow>(); };
-    m_items->bind = [this](Widget& w, int i) { bindRow(dynamic_cast<TrackRow&>(w), i); };
+    if (m_album) {
+        albumColumn = false;
+        m_items->create = [] { return std::make_shared<AlbumListRow>(); };
+        m_items->bind = [this](Widget& w, int i) {
+            auto& row = dynamic_cast<AlbumListRow&>(w);
+            auto const& entry = m_albumRows[static_cast<size_t>(i)];
+            row.setEntry(entry);
+            if (entry.position >= 0) bindRow(row.track(), entry.position);
+        };
+    } else {
+        m_items->create = [] { return std::make_shared<TrackRow>(); };
+        m_items->bind = [this](Widget& w, int i) { bindRow(dynamic_cast<TrackRow&>(w), i); };
+    }
     setContent(m_items);
     a11y.role = Role::List;
     a11y.name = L"Tracks";
     bubbleText = [this](float offset) -> std::wstring {
-        if (m_idx.empty() || !bubbleFor) return L"";
+        if (m_album || m_idx.empty() || !bubbleFor) return L"";
         int const pos = std::clamp(static_cast<int>((offset - 4) / 58.0f), 0, static_cast<int>(m_idx.size()) - 1);
         return bubbleFor(pos);
     };
@@ -32,7 +43,8 @@ void TrackList::setIndices(std::vector<int> idx, bool keepScroll, std::vector<si
     float const off = offset();
     m_idx = std::move(idx);
     m_playlistPositions = std::move(playlistPositions);
-    m_items->setCount(static_cast<int>(m_idx.size()));
+    m_albumRows = m_album && Ctl().snap ? BuildAlbumRows(*Ctl().snap, m_idx) : std::vector<AlbumRowEntry>{};
+    m_items->setCount(static_cast<int>(m_album ? m_albumRows.size() : m_idx.size()));
     scrollTo(keepScroll ? off : 0, false);
 }
 
@@ -48,7 +60,7 @@ void TrackList::bindRow(TrackRow& row, int pos) {
     d.subtitle = Wide(t.artist);
     d.extra = Wide(t.album);
     d.duration = Wide(vw::FormatDuration(t.durationSec));
-    FillCover(d, t, 96);
+    if (!m_album) FillCover(d, t, 96);
     row.setData(d, false);
     row.albumColumn = albumColumn;
     row.setHighlight(pos == highlightRow);

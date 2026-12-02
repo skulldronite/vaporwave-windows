@@ -3,6 +3,7 @@
 // onto a list of library indices, plays from a row when it is clicked, highlights the playing song, and has the
 // standard right-click menu.
 #include "app/Controller.h"
+#include "ui/AlbumRows.h"
 #include "ui/Cards.h"
 #include "ui/Controls.h"
 #include "ui/Scroll.h"
@@ -14,7 +15,7 @@ namespace cr {
 
 class TrackList : public ScrollView {
 public:
-    TrackList();
+    explicit TrackList(bool album = false);
     void setIndices(std::vector<int> idx, bool keepScroll = false, std::vector<size_t> playlistPositions = {});
     const std::vector<int>& indices() const { return m_idx; }
     void rebind();  // favourites / playing song changed: refill the visible rows
@@ -34,6 +35,8 @@ private:
     void bindRow(TrackRow& row, int pos);
     std::shared_ptr<VirtualItems> m_items;
     std::vector<int> m_idx;
+    bool m_album;
+    std::vector<AlbumRowEntry> m_albumRows;
     std::vector<size_t> m_playlistPositions;  // displayed row -> original position, including missing playlist tracks
 };
 

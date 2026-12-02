@@ -72,6 +72,12 @@ public:
         m_title = std::make_shared<Label>(L"", t);
         m_meta = std::make_shared<Label>(L"", s, true);
         col->add(m_title);
+        if (d.kind == Detail::Album) {
+            m_artist = std::make_shared<Button>(L"", nullptr, false);
+            m_artist->height = 28;
+            m_artist->style.size = 13;
+            col->add(m_artist);
+        }
         col->add(m_meta);
         head->add(col);
         auto const buttons = std::make_shared<Stack>(false);
@@ -109,7 +115,7 @@ public:
         m_head = head;
         add(head);
 
-        m_list = std::make_shared<TrackList>();
+        m_list = std::make_shared<TrackList>(d.kind == Detail::Album);
         m_list->hideGoTo = d.kind == Detail::Album;
         if (d.kind == Detail::Playlist) m_list->playlistId = d.id;
         add(m_list);
@@ -149,6 +155,11 @@ private:
         int cover = -1;
         std::string customArt;
         bool found = false;
+        if (m_artist) {
+            SetPageSectionVisible(*m_artist, false);
+            m_artist->onClick = {};
+            m_artist->setLabel(L"");
+        }
         switch (m_d.kind) {
         case Detail::Album:
             for (const auto& a : snap->albums)
@@ -156,7 +167,19 @@ private:
                     found = true;
                     idx = OrderedAlbumTracks(a);
                     title = a.name;
-                    meta = a.artist + ((a.year != 0) ? "  -  " + std::to_string(a.year) : "");
+                    meta = a.year != 0 ? std::to_string(a.year) : "";
+                    if (!a.artist.empty()) {
+                        auto const artist = snap->tracks[static_cast<size_t>(a.tracks[0])].primaryArtist;
+                        m_artist->setLabel(Wide(a.artist));
+                        m_artist->a11y.name = L"Go to artist: " + Wide(a.artist);
+                        m_artist->tooltip = Wide(a.artist);
+                        m_artist->maxWidth = -1;
+                        m_artist->maxWidth = m_artist->desired(Size{.w = 10000, .h = 28}).w;
+                        m_artist->onClick = [detail = Detail{.kind = Detail::Artist, .key = artist}] {
+                            OpenDetail(detail);
+                        };
+                        SetPageSectionVisible(*m_artist, true);
+                    }
                     cover = a.coverTrack;
                     break;
                 }
@@ -264,6 +287,7 @@ private:
     std::shared_ptr<EmptyState> m_empty;
     std::shared_ptr<ImageView> m_cover;
     std::shared_ptr<Label> m_title, m_meta;
+    std::shared_ptr<Button> m_artist;
     std::shared_ptr<TrackList> m_list;
     uint64_t m_seenLib = 0, m_seenUser = 0, m_seenTrack = 0;
 };

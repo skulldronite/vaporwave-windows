@@ -69,7 +69,11 @@ TrackRow::TrackRow() {
     m_sub = std::make_shared<Label>(L"", s, true);
     m_album = std::make_shared<Label>(L"", d, true);
     m_dur = std::make_shared<Label>(L"", r, true);
+    r.align = DWRITE_TEXT_ALIGNMENT_CENTER;
+    m_number = std::make_shared<Label>(L"", r, true);
+    m_number->visible = false;
     add(m_img);
+    add(m_number);
     add(m_title);
     add(m_sub);
     add(m_album);
@@ -89,6 +93,7 @@ TrackRow::TrackRow() {
 void TrackRow::arrange(Rect r) {
     m_bounds = r;
     m_img->arrange(Rect{.x = 12, .y = 8, .w = 40, .h = 40});
+    m_number->arrange(Rect{.x = 12, .y = 18, .w = 40, .h = 20});
     m_more->arrange(Rect{.x = r.w - 48, .y = 10, .w = 36, .h = 36});
     float const right = r.w - 56;
     m_dur->arrange(Rect{.x = right - 56 - (m_showHeart ? 40.0f : 0.0f), .y = 18, .w = 56, .h = 20});
@@ -174,11 +179,19 @@ void TrackRow::setHeart(bool show, bool filled, double ringStartMs) {
 void TrackRow::setCurrent(bool cur) {
     if (cur == m_current) return;
     m_current = cur;
-    if (cur)
+    m_number->style.weight = cur ? 700 : 400;
+    m_number->accent = cur;
+    if (cur) {
         m_title->setColor(Pal().primary);
-    else
+    } else {
         m_title->resetColor();
+    }
     invalidate();
+}
+void TrackRow::setNumber(const std::wstring& number) {
+    m_number->setTextNoLayout(number);
+    m_number->visible = !number.empty();
+    m_img->visible = number.empty();
 }
 void TrackRow::setData(const ItemData& d, bool fav) {
     m_title->setTextNoLayout(d.title);
@@ -187,6 +200,7 @@ void TrackRow::setData(const ItemData& d, bool fav) {
     m_dur->setTextNoLayout(d.duration);
     m_fav = fav;
     a11y.name = d.title + L", " + d.subtitle;
+    if (m_number->visible) a11y.name = L"Track " + m_number->text() + L", " + a11y.name;
     m_key = d.imageKey;
     uint64_t const token = ++m_token;
     m_img->setBitmap(nullptr);
