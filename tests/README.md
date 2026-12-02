@@ -1,5 +1,57 @@
 # Core regression tests
 
+## Completed artist-section source commits (2026-12-02; current)
+
+The owner resumed and explicitly authorized all three logical commits. Both source commits are complete:
+- 88ff444dcd7e9379065cb8d3147c095aa39df436: Fix singular song count on artist cards (PagesGroups.cpp only).
+- b89a3ce655fe701419a9eab2001d5e1b037a812a: Add album sections to artist detail pages (the other seven sources,
+  including the ordinary/nested A-Z offset correction). This approved documentation checkpoint follows them.
+Every applicable installed commit hook passed: focused caption analysis and full 109-source feature analysis,
+formatting, limits and preliminary checks. No hooks were bypassed. Normal pre-commit temporary isolation restored
+all thirteen source/document files unchanged, confirmed against the compaction SHA-256 manifest after each commit.
+No historical patch needs restoring. No implementation changes were needed while committing.
+Logs: %TEMP%/vaporwave-artist-albums-caption-commit-20261202.log and
+vaporwave-artist-albums-feature-commit-20261202.log; this documentation commit uses
+vaporwave-artist-albums-doc-commit-20261202.log. Source hashes still match the verified checkpoint.
+Earlier completed verification remains valid: warning-free final Release build, five core suites / 33 cases,
+182 temporary component assertions and isolated GUI at minimum/default/maximized sizes at 96 DPI. Those checks
+were not repeated unnecessarily. Other DPI/cross-monitor, touch/Narrator/IME and documented race/rescan limits
+remain untested. Exact evidence and implementation details are preserved in the historical checkpoint below.
+
+Next proposal, REVIEW ONLY: add six genre-detail sorts (Title, Artist, Album, Date added, Length, Year) and a
+labelled direction capsule. Current detail code fixes genres to Title ascending; matching WinUI detail/widget
+code and both sorting helpers were read fully. Existing SortedTracks comparison/tie rules match the reference.
+Keep selection/direction local to each cached detail page, retained through Back and library refresh, with
+row/header Play using the displayed order and Shuffle using the same genre membership. Sorting must not start
+playback. Retain missing/recovery focus cleanup, song menus and artwork callback cancellation.
+Reuse/extract existing search sort rendering into a small shared helper, preserving search behaviour; measure
+and wrap genre header actions at 800 x 600 so Play/Shuffle/sort/direction all fit without changing default/minimum
+window size. Verify six sorts/both directions/ties, queue identity, refresh/recovery and search regression using
+applicable build/hooks, existing core cases, temporary assertions and isolated GUI. No new permanent tests.
+This is a proposal: WAIT for implementation/verification approval. No genre source changes have started.
+Playlist header/artwork and spotlights remain later. Commit approval is consumed by these three logical commits.
+Keep scratch outside the project, never modify third_party, push/pull or add attribution. Beep when complete or
+needing help, and proactively recommend next steps. The older pause instructions below are historical.
+
+## Historical verification before artist commits (2026-12-02)
+
+Warning-free final Release build, full 109-source analysis and focused TrackList follow-up passed.
+Existing five core suites / 33 cases passed (1.45 seconds); unchanged core was not retested unnecessarily.
+Temporary final Release-object checker passed 182 assertions, exit 0, empty stderr; no permanent tests added.
+Coverage includes compilation membership, stable card Open/Play, album-wide versus artist-only queues, captions,
+refresh/recovery/focus, bounded virtualization, three layout widths and direct/nested A-Z scroll offsets.
+The old artist-grid singular caption and an initial ordinary-list A-Z offset regression were corrected at cause.
+Final evidence: %TEMP%/vaporwave-artist-albums-component-20261202/final-results.log. Failed/stalled launcher
+attempts are documented in HANDOFF.md; successful final compile/link used unchanged production flags and tools.
+Isolated GUI at 96 DPI passed default/minimum/maximized layout, Tab/Enter Open/Back, row Play/More placement
+and singular caption. Standalone final GUI registered media controls and closed with zero underruns.
+No alternate DPI, cross-monitor, touch/Narrator/IME, forced artwork race or fresh GUI rescan claim.
+Full details/limitations and saved snapshots are in HANDOFF.md/pause.txt. Owner approved the three logical
+commits, explicitly deferred until after compaction; do not commit or repeat checks during this pause.
+Implementation verification is complete. Normal commit hooks remain required after resume.
+Latest approval/document snapshots: %TEMP%/vaporwave-artist-albums-compaction-checkpoint-20261202.
+Further permanent artist-section tests remain proposals only; the 182 checks are external temporary coverage.
+
 Album-detail feature commit 3332bd6 passed all installed hooks, including full 107-source analysis.
 This approved documentation checkpoint follows it. Album-detail batch (2026-12-02): warning-free final Release
 build; existing five core suites / 33 cases passed in 0.24 seconds. Full 107-source analysis completed with
