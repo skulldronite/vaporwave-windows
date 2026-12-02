@@ -3,6 +3,7 @@
 #include "ui/MatIcons.h"
 #include "ui/Shell.h"
 #include "ui/TrackActions.h"
+#include "ui/TrackDetails.h"
 #include "ui/TrackList.h"
 #include "util/Text.h"
 
@@ -124,6 +125,11 @@ void ShowTrackMenu(vw::TrackId id, Point at, uint64_t playlistId, std::optional<
                  .onClick = [key = track.primaryArtist] { OpenDetail(Detail{.kind = Detail::Artist, .key = key}); },
                  .systemIcon = true});
         }
+        items.push_back({.label = L"Track details",
+                         .glyph = icon::Info,
+                         .shortcut = L"",
+                         .onClick = [track = track] { ShowTrackDetails(track); },
+                         .systemIcon = true});
         items.push_back({.label = L"Show in File Explorer",
                          .glyph = icon::Folder,
                          .shortcut = L"",
