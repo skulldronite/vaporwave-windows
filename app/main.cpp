@@ -4,6 +4,7 @@
 #include "platform/Smtc.h"
 #include "platform/TaskbarButtons.h"
 #include "ui/Shell.h"
+#include "ui/Intro.h"
 #include "ui/Window.h"
 #include "util/CommandLine.h"
 #include "util/Env.h"
@@ -136,9 +137,11 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
         smtc.init(w.hwnd());
         ctl.setSmtc(&smtc);
         std::unique_ptr<Shell> shell;
+        std::shared_ptr<Intro> intro;
         if (!opt.gallery) {
             shell = std::make_unique<Shell>(w);
-            w.setRoot(shell->root());
+            if (!testRun && !ctl.user.settings.skipSplash) intro = std::make_shared<Intro>(shell->root());
+            w.setRoot(intro ? std::static_pointer_cast<Widget>(intro) : shell->root());
             if (!startup.destination.empty()) {  // tests: open a page at start-up
                 static const std::pair<const wchar_t*, Dest> names[] = {
                     {L"tracks", Dest::Tracks}, {L"albums", Dest::Albums},       {L"artists", Dest::Artists},
@@ -148,7 +151,9 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
                     if (startup.destination == n.first) shell->navigate(n.second);
             }
             w.onTick = [&](double dt) { shell->tick(dt); };
-            w.onKey = [&](const KeyEvent& e) { return shell->key(e); };
+            w.onKey = [&](const KeyEvent& e) {
+                return intro && intro->active() ? intro->key(e) : shell->key(e);
+            };
             ctl.onToast = [](const std::string& t) {
                 if (H()) H()->showToast(Wide(t));
             };
