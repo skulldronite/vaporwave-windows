@@ -36,7 +36,10 @@ public:
     void paint(Painter& p) override;
     void hover(bool on) override;
     bool pointer(const PointerEvent& e) override;
+    bool key(const KeyEvent& e) override;
+    void focusChanged(bool focused) override;
     void setData(const ItemData& d);
+    void setPlayAction(std::function<void()> action);
     bool invokable() const override { return static_cast<bool>(onClick); }
     void invoke() override {
         if (onClick) onClick();
@@ -45,6 +48,8 @@ public:
     std::function<void(Point windowDip)> onContext;  // right click
 
 private:
+    class PlayButton;
+    std::shared_ptr<PlayButton> m_play;
     std::shared_ptr<ImageView> m_img;
     std::shared_ptr<Label> m_title, m_sub;
     AnimatedFloat m_hover{0};

@@ -4,6 +4,7 @@
 #include "ui/Cards.h"
 #include "ui/Controls.h"
 #include "ui/EmptyState.h"
+#include "ui/GroupActions.h"
 #include "ui/Icons.h"
 #include "ui/MatIcons.h"
 #include "ui/Scroll.h"
@@ -316,6 +317,7 @@ private:
         card.setData(d);
         Detail const det = g.detail;
         card.onClick = [detail = det] { OpenDetail(detail); };
+        card.setPlayAction(m_kind == Kind::Playlists ? std::function<void()>{} : [detail = det] { PlayGroup(detail); });
         if (m_kind == Kind::Playlists) {
             uint64_t const id = det.id;
             std::wstring const name = Wide(g.title);
@@ -353,7 +355,7 @@ private:
                 ShowMenu(items, at);
             };
         } else
-            card.onContext = nullptr;
+            card.onContext = [detail = det](Point at) { ShowGroupMenu(detail, at); };
     }
 
     static void playPlaylist(uint64_t id, bool shuffle) {
