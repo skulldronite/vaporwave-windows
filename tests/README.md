@@ -1,5 +1,133 @@
 # Core regression tests
 
+## Final approved parity checkpoint (2026-12-03)
+
+The approved functional UI parity sequence is complete. Owner choices remain settled: separate search;
+Slowed/Normal/Nightcore FX presets; 800x600 logical minimum with normal Windows scaling; count sorts;
+responsive FX/Files; fixed Settings columns; right-side queue grip; no new permanent tests.
+The default opening size remains 1280x800. Unrelated features and third_party were preserved.
+
+Deferred implementation commits: 7c2aa45 compact, fa922d7 player, 05e67c2 library, 35d2355 Settings,
+0222bd0 presentation, 58f852b drop feedback, 5408005 intro. Final corrections are 12885bf
+(analysis/formatting and rejected-drop handling) and 4e2fc99 (responsive controls/cropper).
+Original installed hooks are enabled; no check was deleted, suppressed or relaxed. The temporary local
+core.hooksPath override was removed before final verification. Normal source commit hooks passed.
+
+Final evidence:
+
+- Warning-free Release builds, including the final square-preview build; resumed build reports no work.
+- Existing five core suites /33 cases passed. No core code changed after that result.
+- All 5,169 temporary production-object component assertions passed. Breakpoints at 800,1049,1050,
+  1119,1120,1280,1600 cover geometry, navigation, lyrics visibility and focus/drag cancellation.
+- Measured lyrics virtualization, wrapping, note placeholders, seek mapping, recycling, text metrics,
+  queue remove/reorder/missing captions and fixed/custom Settings layout passed component checks.
+- Favourite countdown cancellation/removal and next-remaining-song playback passed. Both player
+  sliders reconcile idle values after rapid controller changes. Move-only drops cannot open files.
+- Explorer's actual IDataObject exposes Play, clears on leaving, opens an exact synthetic file once,
+  and rejects move-only sources. This is component evidence; no continuous Explorer drag was captured.
+- Intro outlines from the shipped font and rendering across trace/flicker/hold/fade times passed in
+  light/dark and minimum/default widths; skip/Alt+F4/input ownership passed. Normal startup completed.
+- Isolated GUI checks at 96 DPI covered minimum/default/maximized layouts, compact navigation/player,
+  Queue versus Lyrics, synced highlight, plain lyric Ctrl+A selection, volume states, FX navigation,
+  fixed Settings columns, long two-line album heading, square cropper resizing/zoom and saving artwork.
+- Restored all-files quality checks, including full 118-source clang-tidy, passed. Formatting, limits,
+  EOF/trailing whitespace, mixed endings, JSON/YAML and repository checks passed.
+
+Earlier failed runs are retained in external logs and working.patch; they are not passes. Initialization, analysis,
+2px title/expand overlap, cached slider state, custom colour overflow and stretched crop preview were
+fixed at their causes. A temporary checker frame-clock assumption was corrected in scratch only.
+A Windows inherited empty Git-config issue was handled by preserving the same settings in process-local
+GIT_CONFIG_PARAMETERS; repository/global Git configuration and hooks were not changed. No push/pull.
+
+Evidence outside project:
+%TEMP%/vaporwave-final-parity-component-20261202 (checker, final-results4.log: 5169, final-errors4.log empty).
+%TEMP%/vaporwave-final-parity-checkpoint-20261203 (hashes, patch, messages, final documentation drafts).
+TEMP logs: vaporwave-final-parity-all-checks-20261203.log, vaporwave-final-parity-resume-build-20261203.log,
+vaporwave-final-parity-build7-20261202.log, vaporwave-final-parity-core-20261202.log and source commit logs.
+Use isolated %TEMP%/vaporwave-compact-fixture-20261202 and VW_NOREG=1 for any necessary app work.
+The test app was closed normally. Never assume old process/window handles remain valid.
+
+Limits: other DPI scales and real cross-monitor transitions, full Narrator/high-contrast sessions,
+touch/precision touchpad and prolonged audio/device-loss stress remain untested. Temporary component
+checks are not committed tests or complete platform coverage. Lazy-page prewarming remains a measured
+performance proposal, not a missing functional feature. SMTC cleanup, performance, ARM64 and packaging
+are separate scopes. No further unrelated implementation is authorized by this checkpoint.
+
+Recommended next step: a separately approved multi-DPI and accessibility verification batch, then the
+already documented SMTC startup/apartment-cleanup bug. Keep logical commits; never push/pull or add
+co-author/attribution. Beep on completion or when help/input is required. Keep documentation current.
+
+Older dated checkpoints below are historical; use this checkpoint and the final parity checklist first.
+
+## FEATURE IMPLEMENTATION PHASE FINISHED; RESTORE CHECKS NEXT (2026-12-02)
+
+Implemented under the owner's explicit deferred-check workflow (none of these has a verification pass yet):
+- Compact layout: 7c2aa45; workflow documentation: 5282049.
+- Player volume/queue/lyrics/FX shortcut: fa922d7.
+- Library sort controls/favourite continuation: 05e67c2.
+- Fixed Settings columns: 35d2355.
+- Pending logical source commits: larger responsive detail headers / two-line titles / accent spaced kind
+  labels / artist icon link / dice Shuffle, cropper 1-6x with title/hint/centred zoom, sidebar reference icons
+  and label weight, 14px fading slider thumb; Explorer drag helper with Play drop description; startup intro.
+- Intro uses shipped Alex Brush outlines (capital 1.05x on shared baseline), flattened curves, -15-degree
+  tilt, contour tracing, six glow layers, dark gradient/light pink, 1100ms trace +225ms flicker +200ms hold
+  +350ms fade. Resize/DPI geometry remains logical. Click/Escape/Space/Enter skips; closing destroys it.
+  skipSplash and all -- test runs bypass it; no downloads/assets/third_party changes. Native edit controls
+  stay hidden while intro owns input; shell content paints beneath the fade and becomes interactive at finish.
+- Owner-approved extras retained: six song sorts, responsive FX/Files columns, player tempo shortcuts,
+  navigation keys, toasts, opening/minimum sizes. Lazy-page prewarming remains a performance proposal
+  requiring measurement, and unrelated SMTC/audio/performance/packaging/test-expansion work stays outside scope.
+
+Next save the remaining logical source commits, restore the exact original hooksPath from
+%TEMP%/vaporwave-deferred-quality-20261202/restore-hooks.json, then run final formatting/limits, Release,
+33 core cases, full installed all-files checks/analysis and temporary component/isolated GUI coverage.
+Fix every finding at its cause. Keep documents current. Do NOT claim final completion until checks are
+restored and verification finishes. No new permanent tests were created.
+
+
+## REMAINING PARITY IMPLEMENTATION IN PROGRESS (2026-12-02)
+
+Player parity is saved in fa922d7; checks intentionally deferred. Current additional edits implement
+favourite countdown playback continuation, the shared labelled sort chips/capsules on Tracks/Favourites
+and group grids, right-hand selected-menu checks/accent labels, album Artist-sort scroll letters,
+55-percent inactive favourite hearts, and the reference dice tooltip. Settings sections now have explicit
+column assignments (Appearance/About left, Library/Default player/Shortcuts right), with original narrow
+reading order retained; FX Studio/Files keep their owner-approved responsive columns.
+These edits are not yet verified or committed. Detail styling, cropper/sidebar/drop presentation and intro
+remain implementation work. Quality checks/hooks stay disabled until feature completion. Do not claim passes.
+Git emitted LF-to-CRLF notices when adding the new lyric files; those working files were normalized to CRLF.
+
+
+## PLAYER PARITY IMPLEMENTED; VERIFICATION DEFERRED (2026-12-02)
+
+Player implementation is ready for its logical source commit, with no quality pass claimed. Changes:
+- Shared VolumeButton draws a speaker and animated three-bar/mute-cross icon in both player surfaces.
+  Thresholds are 0/30/70 percent, unlit bars 25 percent; shared button tint/press/focus handling remains.
+- Queue shortcut always opens Queue; Now Playing gains an FX Studio shortcut and directional cover entry.
+- Queue remove cross precedes the right-hand grip, with names/tooltips, keyboard Alt+Up/Down reorder,
+  a missing-file caption, stale-art token guard, and Clear upcoming delete icon.
+- New SyncedLyrics measures wrapped 24px/650 centred rows, retains viewport virtualization, uses 42-percent
+  inactive ink / accent active ink, music-note blanks, click/keyboard seek and measured follow positions.
+- Plain lyrics are centred 18px/500 with 30px spacing and selection/copy. Shared TextStyle cache keys include
+  optional lineHeight; its zero default preserves existing spacing. SelectableText can reset selection on track changes.
+- No-lyrics panel includes the lyrics icon, title and sidecar/tag hint inside a centred scrollable body.
+No build, tests, analysis, formatting or GUI checks have run for this player implementation. Compact layout
+also remains unverified. All checks/hooks remain temporarily disabled under the owner's explicit workflow
+change, with original hook configuration saved externally as documented below. Next: remaining parity gaps,
+then intro, then restore checks and verify/fix all deferred features. No permanent tests were added.
+
+
+## PLAYER CONTROLS IMPLEMENTATION IN PROGRESS; CHECKS DEFERRED (2026-12-02)
+
+Compact source is 7c2aa45; its documentation/workflow checkpoint is saved. The next approved player
+control changes are applied but not yet committed: shared animated volume speaker/bars/mute morph,
+0/30/70 percent thresholds and 25-percent unlit bars; both player surfaces use it. IconButton gains a
+protected glyph painter so its input/focus/press/tint behaviour stays shared. Queue now always opens
+Queue, and Now Playing has an FX Studio button connected through Shell navigation. Cover slide direction
+now follows backward/forward queue position. Queue-row and lyrics work follows within this player stage.
+No quality checks are running or claimed for these edits. All verification waits until feature completion
+under the latest owner instruction; hooks remain temporarily disabled with the restoration record above.
+
 ## OWNER QUALITY-CHECK DEFERRAL RULE (2026-12-02; ACTIVE)
 
 The owner explicitly changed the workflow: temporarily DISABLE (do not delete) quality checks and
