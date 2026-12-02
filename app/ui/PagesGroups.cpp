@@ -213,7 +213,7 @@ private:
                 Group g;
                 g.title = a.name;
                 g.subtitle = std::to_string(a.albumCount) + (a.albumCount == 1 ? " album" : " albums") + "  -  " +
-                             std::to_string(a.tracks.size()) + " songs";
+                             std::to_string(a.tracks.size()) + (a.tracks.size() == 1 ? " song" : " songs");
                 g.coverTrack = a.coverTrack;
                 g.count = static_cast<int>(a.tracks.size());
                 g.albumCount = a.albumCount;
