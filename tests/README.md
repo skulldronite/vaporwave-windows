@@ -1,5 +1,86 @@
 # Core regression tests
 
+## RESUMED GENRE CHECKPOINT (2026-12-02; authoritative current state)
+
+The owner resumed the approved parity sequence. Genre sorting is saved in source commit f5c8fef9870edf1652d9edd23a4c72747cd6aecc:
+Add genre detail sorting and responsive actions. All normal installed commit hooks passed, including the full
+111-source first-party analysis, formatting, size limits and preliminary checks. Nothing was bypassed.
+Commit log: %TEMP%/vaporwave-genre-resumed-source-commit-20261202.log. The earlier interrupted scan is historical.
+The const-correctness finding was fixed in declaration/definition before this successful scan.
+
+Completed verification remains: warning-free final Release build, five core suites / 33 cases, 427 temporary
+assertions against final Release objects, and isolated GUI at minimum/default/maximized sizes at 96 DPI.
+Those finished checks were not repeated unnecessarily. Source hashes still match the authoritative pause
+snapshot after the commit; pre-commit restored all five unstaged documents normally. No old patch needs applying.
+Six source files: DetailHeader.h/.cpp, TrackSortControls.h/.cpp, PagesDetail.cpp and PagesSearch.cpp.
+Genre retains six sorts and meaningful directions, displayed-order Play, membership-only Shuffle, cached state,
+refresh/recovery and no playback on sorting. Search shares the controls without changing matching/history.
+Detail actions wrap at minimum width. Default 1280 x 800 and minimum 800 x 600 logical sizes stay unchanged.
+
+This separate approved documentation checkpoint follows the source commit. NEXT: continue playlist polish under
+the existing broad approval, including implementation, verification, documentation and logical commits; no new
+approval question is required. Tracked files stay frozen during hooks/builds. No permanent tests authorized.
+The later approved stages are three spotlight lists/pages, compact layout, player polish, remaining parity gaps,
+intro animation and final parity review. Unrelated SMTC repair, performance, packaging and downloads stay later.
+
+Playlist preparation is still EXTERNAL ONLY at this checkpoint: %TEMP%/vaporwave-playlist-draft-20261202 contains
+six reviewed draft files; no playlist code is applied to the project yet. Revised external checker ran and
+passed 212 assertions (exit 0; empty stderr), including corrected Shuffle membership/start-song expectations.
+Evidence: %TEMP%/vaporwave-playlist-component-20261202/revised-draft-results.log and revised-draft-errors.log.
+This is preliminary draft coverage, not final production verification. Afterwards the artwork pencil was fixed
+to a filled dark-disc IconButton for white contrast in both themes; final build/component/GUI checks are pending.
+Drafts pass explicit project formatting and 450-line/120-column limits before that small paint-style correction;
+rerun applicable checks after integration. Current and matching WinUI detail/group/artwork files reviewed fully.
+Isolated GUI fixture now has populated, empty and missing-only playlists; gui-fixture-plan.json records IDs,
+duration and image. Fixtures and scripts remain under %TEMP%; VW_NOREG=1 and volume zero are mandatory.
+
+Known limits remain: other DPI/cross-monitor, touch/Narrator/IME and forced artwork decoder races are untested.
+The genre GUI log reports the known media-control registration conflict, not an SMTC pass; repair is outside
+scope. Generic sort-menu right checkmarks/detail-header styling remain later parity work.
+Keep scratch outside project except pause.txt; never modify third_party, push/pull or add attribution lines.
+Every warning/finding fails: fix causes without suppressing or relaxing checks. Code max 450 lines/120 columns.
+Keep documents current, beep when finished or needing help, and proactively recommend next steps.
+All older pause/current/WAIT passages below are historical where superseded by this section and broad approval.
+
+## Historical genre verification before the final source commit (2026-12-02)
+
+Genre implementation and behavioural verification are complete; normal commit-time analysis retry is pending.
+The initial full 111-source scan found one misc-const-correctness issue in ShowTrackSortMenu: its read-only
+anchor was mutable. Corrected declaration/definition to const Button&, rebuilt without warnings and reran all
+427 assertions against final Release objects successfully. Core is unchanged; its completed 33 cases remain valid.
+The first commit was blocked correctly and created no commit; no finding was suppressed or check relaxed.
+Six source files: DetailHeader.h/.cpp and TrackSortControls.h/.cpp (new), PagesDetail.cpp and PagesSearch.cpp.
+Genre pages offer Title, Artist, Album, Date added, Length and Year, initially Title ascending. Direction labels
+match the key; changing the key retains direction. Cached page state survives Back/search and library refresh.
+Play/row Play use displayed order; Shuffle uses the same membership. Sorting does not start playback.
+Search reuses the extracted controls without changing matching, best-result highlighting or history behaviour.
+Detail actions measure and wrap into extra rows when needed, retaining usable song space at 800 x 600.
+
+Completed: warning-free final Release build (vaporwave-genre-final-build-20261202.log), existing five suites / 33 core cases
+(vaporwave-genre-core-20261202.log), formatting and limits, and 427 external temporary component assertions
+against final Release objects (vaporwave-genre-component-20261202/final-results.log; empty final-errors.log). Assertions
+cover all six explicitly expected sort permutations in both directions and ties, every popup choice, captions,
+header/row queue identity, Shuffle membership, three layout widths, refresh/reindex/missing/recovery/focus,
+retained selection and Search/artist regression. No permanent tests were added. Compiler/link flags remain
+production warnings-as-errors; external compile/link logs are in that component directory.
+
+Isolated GUI passed at 96 DPI, default/minimum/maximized sizes: six menu choices, long direction captions,
+minimum header fit, visible keyboard focus/Enter reversal, correct row More menu placement, header Play starts
+the first displayed song, Search Length sorting/direction/highlighting and clearing Search restores genre order.
+GUI closed normally with zero audio underruns. The initial session logged the known media-control service
+registration conflict; this is NOT a media-control pass. A fresh hidden standalone follow-up reproduced the registration conflict (standalone-attempt.log);
+its invisible test process was identity-checked and stopped after the bounded follow-up. No SMTC pass claimed;
+standalone SMTC repair remains outside this authorization. Do not alter unrelated platform code to hide it.
+Fixture and original session log: %TEMP%/vaporwave-genre-fixture-20261202 (gui-session.log).
+Metadata is injected into isolated caches backed by existing synthetic WAVs, not fresh tag parsing coverage.
+Other DPI/cross-monitor, touch/Narrator/IME and forced artwork races remain untested. Generic sort-menu visual
+checkmarks and remaining detail-header visual differences remain later parity work; do not claim full parity.
+
+Next: finish normal installed source commit hooks, verify source integrity, save the documentation checkpoint
+with the actual source ID, then automatically continue the authorized playlist-polish stage. Broad approval
+covers verification and logical commits throughout the eight-stage sequence; do not ask again for those.
+Keep tracked files frozen while hooks run. No historical pre-commit patch needs restoring.
+
 ## Completed artist-section source commits (2026-12-02; current)
 
 The owner resumed and explicitly authorized all three logical commits. Both source commits are complete:
