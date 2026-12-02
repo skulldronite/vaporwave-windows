@@ -3,6 +3,8 @@
 #include "ui/ArtDialogs.h"
 #include "ui/Cards.h"
 #include "ui/Controls.h"
+#include "ui/EmptyState.h"
+#include "ui/Icons.h"
 #include "ui/Shell.h"
 #include "ui/TrackList.h"
 #include "util/Text.h"
@@ -84,17 +86,22 @@ public:
             buttons->add(art);
         }
         head->add(buttons);
+        m_head = head;
         add(head);
 
         m_list = std::make_shared<TrackList>();
         m_list->hideGoTo = d.kind == Detail::Album;
         if (d.kind == Detail::Playlist) m_list->playlistId = d.id;
         add(m_list);
+        m_empty = std::make_shared<EmptyState>(icon::Music, L"", L"");
+        add(m_empty);
         build();
         m_seenLib = Ctl().libSerial;
         m_seenUser = Ctl().userSerial;
         m_seenTrack = Ctl().trackSerial;
     }
+
+    void shown() override { tick(); }
 
     void tick() override {
         auto const& c = Ctl();
@@ -115,15 +122,18 @@ private:
     void build(bool keepScroll = false) {
         auto const snap = Ctl().snap;
         if (!snap) return;
+        m_artKey.reset();  // Cancel callbacks belonging to the previous detail content.
         std::vector<int> idx;
         std::vector<size_t> playlistPositions;
         std::string title, meta;
         int cover = -1;
         std::string customArt;
+        bool found = false;
         switch (m_d.kind) {
         case Detail::Album:
             for (const auto& a : snap->albums)
                 if (!a.tracks.empty() && snap->tracks[static_cast<size_t>(a.tracks[0])].albumKey == m_d.key) {
+                    found = true;
                     idx = OrderedAlbumTracks(a);
                     title = a.name;
                     meta = a.artist + ((a.year != 0) ? "  -  " + std::to_string(a.year) : "");
@@ -134,6 +144,7 @@ private:
         case Detail::Artist:
             for (const auto& a : snap->artists)
                 if (a.name == m_d.key) {
+                    found = true;
                     idx = SortedTracks(a.tracks, TrackSort::Album, true);
                     title = a.name;
                     meta = std::to_string(a.albumCount) + (a.albumCount == 1 ? " album" : " albums");
@@ -144,6 +155,7 @@ private:
         case Detail::Genre:
             for (const auto& g : snap->genres)
                 if (g.name == m_d.key) {
+                    found = true;
                     idx = SortedTracks(g.tracks, TrackSort::Title, true);
                     title = g.name;
                     cover = g.coverTrack;
@@ -152,6 +164,7 @@ private:
             break;
         case Detail::Playlist:
             if (auto const* pl = Ctl().user.findPlaylist(m_d.id)) {
+                found = true;
                 title = pl->name;
                 customArt = pl->customArt;
                 for (size_t position = 0; position < pl->tracks.size(); ++position) {
@@ -167,6 +180,27 @@ private:
             }
             break;
         }
+        SetPageSectionVisible(*m_head, found);
+        SetPageSectionVisible(*m_list, found && !idx.empty());
+        SetPageSectionVisible(*m_empty, !found || idx.empty());
+        if (!found) {
+            static const wchar_t* glyphs[] = {icon::Album, icon::Artist, icon::Genre, icon::Playlist};
+            static const wchar_t* missing[] = {L"Album not found", L"Artist not found", L"Genre not found",
+                                               L"Playlist not found"};
+            auto const kind = static_cast<size_t>(m_d.kind);
+            m_empty->setContent(glyphs[kind], missing[kind],
+                                m_d.kind == Detail::Playlist ? L"It may have been deleted."
+                                                             : L"It may have been removed from the library.");
+            m_title->setText(L"");
+            m_meta->setText(L"");
+            a11y.name = missing[kind];
+            m_list->a11y.name.clear();
+            m_list->setIndices({});
+            m_cover->setBitmap(nullptr);
+            m_cover->noArt = true;
+            return;
+        }
+        m_empty->setContent(icon::Music, L"This playlist is empty", L"Use \"Add to playlist\" on any song to fill it.");
         double total = 0;
         for (int const i : idx)
             total += snap->tracks[static_cast<size_t>(i)].durationSec;
@@ -192,15 +226,22 @@ private:
             std::string const key = d.imageKey;
             if (auto const b = H()->images().peek(key))
                 m_cover->setBitmap(b);
-            else
-                H()->images().request(key, d.imageLoader, [wk, key = key]() {
-                    if (auto const v = wk.lock()) v->setBitmap(H()->images().peek(key));
+            else {
+                m_artKey = std::make_shared<const std::string>(key);
+                std::weak_ptr<const std::string> const request = m_artKey;
+                H()->images().request(key, d.imageLoader, [wk, request]() {
+                    if (auto const currentKey = request.lock())
+                        if (auto const v = wk.lock()) v->setBitmap(H()->images().peek(*currentKey));
                 });
+            }
         }
         invalidateLayout();
     }
 
     Detail m_d;
+    std::shared_ptr<const std::string> m_artKey;
+    std::shared_ptr<Widget> m_head;
+    std::shared_ptr<EmptyState> m_empty;
     std::shared_ptr<ImageView> m_cover;
     std::shared_ptr<Label> m_title, m_meta;
     std::shared_ptr<TrackList> m_list;

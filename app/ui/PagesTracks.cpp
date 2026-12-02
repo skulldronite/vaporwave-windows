@@ -1,7 +1,10 @@
 // The Tracks page (every song) and the Favourites page (the hearted songs, with the 5-second un-favourite countdown).
 #include "core/App.h"
+#include "core/Pickers.h"
 #include "ui/Cards.h"
 #include "ui/Controls.h"
+#include "ui/EmptyState.h"
+#include "ui/Icons.h"
 #include "ui/MatIcons.h"
 #include "ui/Shell.h"
 #include "ui/TrackList.h"
@@ -100,6 +103,25 @@ public:
             return {1, static_cast<wchar_t>(JumpLetter(m_key == TrackSort::Artist ? t.primaryArtist : t.title))};
         };
         add(m_list);
+        auto const folder = std::make_shared<Button>(
+            L"Add music folder",
+            [] {
+                auto const paths = PickPaths(H()->hwnd(), true, false);
+                if (!paths.empty()) Ctl().addLibraryFolder(vw::Narrow(paths.front()));
+            },
+            true);
+        auto const open = std::make_shared<Button>(L"Open files", [] {
+            auto const paths = PickPaths(H()->hwnd(), false, true);
+            std::vector<std::string> files;
+            files.reserve(paths.size());
+            for (auto const& path : paths)
+                files.push_back(vw::Narrow(path));
+            if (!files.empty()) Ctl().openPaths(files);
+        });
+        std::vector<std::shared_ptr<Widget>> actions;
+        if (!favourites) actions = {folder, open};
+        m_empty = std::make_shared<EmptyState>(icon::Music, L"", L"", actions);
+        add(m_empty);
         recompute();
         m_seenLib = Ctl().libSerial;
         m_seenUser = Ctl().userSerial;
@@ -112,6 +134,8 @@ public:
         m_filter = n;
         recompute();
     }
+
+    void shown() override { tick(); }
 
     void tick() override {
         auto& c = Ctl();
@@ -139,6 +163,10 @@ public:
                 m_pending.erase(id);
                 if (c.user.isFavourite(id)) c.toggleFavourite(id);
             }
+        }
+        if (!m_favs && m_scanning != c.lib.scanning()) {
+            updateEmpty();
+            updateSubtitle();
         }
         if (!m_favs && c.lib.scanning()) updateSubtitle();
     }
@@ -180,7 +208,23 @@ private:
         m_sortBtn->setLabel(TrackSortName(m_key));
         m_dirBtn->setGlyph(m_asc ? L"\xE74A" : L"\xE74B");
         updateSubtitle();
+        updateEmpty();
         invalidateLayout();
+    }
+
+    void updateEmpty() {
+        m_scanning = Ctl().lib.scanning();
+        if (m_favs)
+            m_empty->setContent(icon::Heart, L"No favourites yet",
+                                L"Favourite a song from the Now Playing screen or its menu and it will show up here.");
+        else
+            m_empty->setContent(icon::Music, m_scanning ? L"Scanning your music..." : L"Your library is empty",
+                                m_scanning
+                                    ? L"Songs appear here as they are found."
+                                    : L"Add the folder that holds your music, or drop audio files onto the window.");
+        m_empty->setActionsVisible(!m_favs && !m_scanning);
+        SetPageSectionVisible(*m_list, !m_idx.empty());
+        SetPageSectionVisible(*m_empty, m_idx.empty());
     }
 
     void updateSubtitle() {
@@ -199,6 +243,8 @@ private:
     }
 
     bool m_favs;
+    bool m_scanning = false;
+    std::shared_ptr<EmptyState> m_empty;
     std::shared_ptr<Label> m_title, m_sub;
     std::shared_ptr<Button> m_sortBtn;
     std::shared_ptr<IconButton> m_dirBtn;

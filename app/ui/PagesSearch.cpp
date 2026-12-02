@@ -1,5 +1,6 @@
 #include "core/App.h"
 #include "ui/Automation.h"
+#include "ui/EmptyState.h"
 #include "ui/Icons.h"
 #include "ui/Shell.h"
 #include "ui/TrackList.h"
@@ -46,41 +47,6 @@ private:
             rowHeight = std::max(rowHeight, size.h);
         }
         return std::max(y + rowHeight, 22 + ts.h) + 8;
-    }
-};
-
-class SearchEmpty : public Widget {
-public:
-    explicit SearchEmpty(const std::wstring& query) {
-        TextStyle glyph;
-        glyph.family = H()->text().hasSystemFont(L"Segoe Fluent Icons") ? L"Segoe Fluent Icons" : L"Segoe MDL2 Assets";
-        glyph.size = 52;
-        glyph.align = DWRITE_TEXT_ALIGNMENT_CENTER;
-        auto const icon = std::make_shared<Label>(icon::Search, glyph, true);
-        TextStyle title;
-        title.size = 20;
-        title.weight = 650;
-        title.align = DWRITE_TEXT_ALIGNMENT_CENTER;
-        TextStyle note;
-        note.size = 14;
-        note.trim = false;
-        note.align = DWRITE_TEXT_ALIGNMENT_CENTER;
-        auto const text = std::make_shared<Stack>(true);
-        text->spacing = 12;
-        text->cross = Align::Stretch;
-        text->add(icon);
-        text->add(std::make_shared<Label>(L"No songs match", title));
-        text->add(std::make_shared<Label>(L"Nothing found for \"" + query + L"\". Try fewer or different words.", note,
-                                          true));
-        add(text);
-        flex = 1;
-    }
-    void arrange(Rect r) override {
-        m_bounds = r;
-        float const textWidth = std::min(420.0f, std::max(1.0f, r.w - 40));
-        Size const size = m_kids.front()->desired(Size{.w = textWidth, .h = r.h});
-        m_kids.front()->arrange(
-            Rect{.x = (r.w - textWidth) / 2, .y = std::max(8.0f, (r.h - size.h) / 2), .w = textWidth, .h = size.h});
     }
 };
 
@@ -245,7 +211,9 @@ private:
         if (m_empty) remove(m_empty.get());
         m_empty.reset();
         if (m_idx.empty()) {
-            m_empty = std::make_shared<SearchEmpty>(Wide(m_query));
+            m_empty = std::make_shared<EmptyState>(icon::Search, L"No songs match",
+                                                   L"Nothing found for \"" + Wide(m_query) +
+                                                       L"\". Try fewer or different words.");
             add(m_empty);
         }
         m_title->setText(L"Results for \"" + Wide(m_query) + L"\"");

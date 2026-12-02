@@ -3,6 +3,8 @@
 #include "ui/ArtDialogs.h"
 #include "ui/Cards.h"
 #include "ui/Controls.h"
+#include "ui/EmptyState.h"
+#include "ui/Icons.h"
 #include "ui/MatIcons.h"
 #include "ui/Scroll.h"
 #include "ui/Shell.h"
@@ -130,6 +132,13 @@ public:
             return {1, static_cast<wchar_t>(JumpLetter(m_groups[static_cast<size_t>(idx)].title))};
         };
         add(m_scroll);
+        static const wchar_t* glyphs[] = {icon::Album, icon::Artist, icon::Genre, icon::Playlist};
+        bool const playlists = kind == Kind::Playlists;
+        m_empty = std::make_shared<EmptyState>(
+            glyphs[static_cast<size_t>(kind)], playlists ? L"No playlists yet" : L"Nothing here yet",
+            playlists ? L"Create one here, or use \"Add to playlist\" on any song."
+                      : L"Add your music folder in Settings and your library will fill in.");
+        add(m_empty);
         recompute();
         m_seenLib = Ctl().libSerial;
         m_seenUser = Ctl().userSerial;
@@ -141,6 +150,8 @@ public:
         m_filter = n;
         recompute();
     }
+    void shown() override { tick(); }
+
     void tick() override {
         auto const& c = Ctl();
         if (m_seenLib != c.libSerial || (m_kind == Kind::Playlists && m_seenUser != c.userSerial)) {
@@ -284,6 +295,8 @@ private:
             std::to_string(m_groups.size()) + " " + unit[static_cast<int>(m_kind)] + (m_groups.size() == 1 ? "" : "s");
         if (m_kind == Kind::Playlists && m_groups.empty() && m_filter.empty()) s = "No playlists yet";
         m_sub->setTextNoLayout(Wide(s));
+        SetPageSectionVisible(*m_scroll, !m_groups.empty());
+        SetPageSectionVisible(*m_empty, m_groups.empty());
         invalidateLayout();
     }
 
@@ -366,6 +379,7 @@ private:
     }
 
     Kind m_kind;
+    std::shared_ptr<EmptyState> m_empty;
     std::shared_ptr<Label> m_title, m_sub;
     std::shared_ptr<Button> m_sortBtn;
     std::shared_ptr<IconButton> m_dirBtn;
