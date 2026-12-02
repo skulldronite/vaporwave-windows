@@ -218,7 +218,7 @@ void MenuRow::paint(Painter& p) {
     glyph.size = item.systemIcon ? 16.0f : 18.0f;
     glyph.trim = false;
     Color const fg = item.enabled ? Pal().text : WithAlpha(Pal().text, 0.4f);
-    auto const icon = p.text().layout(item.glyph.empty() && item.checked ? L"✓" : item.glyph,
+    auto const icon = p.text().layout(item.glyph,
                                       item.glyph.empty() ? text : glyph, 24, 24);
     p.drawText(icon.Get(), Point{.x = 12, .y = 8}, item.checked ? Pal().primary : fg);
     float const hintWidth =
@@ -226,7 +226,11 @@ void MenuRow::paint(Painter& p) {
     auto const label = p.text().layout(item.label, text, std::max(1.0f, r.w - 64 - hintWidth), 36);
     DWRITE_TEXT_METRICS metrics{};
     label->GetMetrics(&metrics);
-    p.drawText(label.Get(), Point{.x = 40, .y = (36 - metrics.height) / 2}, fg);
+    p.drawText(label.Get(), Point{.x = 40, .y = (36 - metrics.height) / 2}, item.checked ? Pal().primary : fg);
+    if (item.checked) {
+        auto const check = p.text().layout(L"✓", text, 20, 24);
+        p.drawText(check.Get(), Point{.x = r.w - hintWidth - 24, .y = (36 - metrics.height) / 2}, Pal().primary);
+    }
     if (!item.children.empty() || !item.shortcut.empty()) {
         TextStyle hint = text;
         hint.align = DWRITE_TEXT_ALIGNMENT_TRAILING;

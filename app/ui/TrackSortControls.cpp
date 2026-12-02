@@ -27,8 +27,6 @@ void TrackSortButton::paint(Painter& p) {
 }
 
 void UpdateTrackSortButtons(Button& chip, Button& direction, TrackSort key, bool ascending) {
-    chip.setLabel(L"\u2003 " + std::wstring(TrackSortName(key)) + L" \u2003");
-    chip.a11y.name = TrackSortName(key);
     std::wstring order;
     if (key == TrackSort::Duration)
         order = ascending ? L"Shortest first" : L"Longest first";
@@ -36,7 +34,14 @@ void UpdateTrackSortButtons(Button& chip, Button& direction, TrackSort key, bool
         order = ascending ? L"Oldest first" : L"Newest first";
     else
         order = ascending ? L"A to Z" : L"Z to A";
+    UpdateSortButtons(chip, direction, TrackSortName(key), order, ascending);
+}
+void UpdateSortButtons(Button& chip, Button& direction, const std::wstring& name,
+                       const std::wstring& order, bool ascending) {
+    chip.setLabel(L"\u2003 " + name + L" \u2003");
+    chip.a11y.name = name;
     direction.setLabel((ascending ? L"\u2191 " : L"\u2193 ") + order);
+    direction.a11y.name = order;
 }
 
 void ShowTrackSortMenu(const Button& anchor, TrackSort selected, const std::function<void(TrackSort)>& choose) {

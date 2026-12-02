@@ -11,6 +11,7 @@
 #include "ui/Shell.h"
 #include "ui/Spotlights.h"
 #include "ui/TrackSections.h"
+#include "ui/TrackSortControls.h"
 #include "util/Text.h"
 
 #include <algorithm>
@@ -78,7 +79,7 @@ public:
             shuffle->tooltip = L"Play your whole library in a random order";
             controls->add(shuffle);
         }
-        m_sortBtn = std::make_shared<Button>(L"Name", nullptr, false);
+        m_sortBtn = std::make_shared<TrackSortButton>(nullptr, false);
         m_sortBtn->tooltip = L"Sort by";
         Button const* sb = m_sortBtn.get();
         m_sortBtn->onClick = [this, sb] {
@@ -100,15 +101,10 @@ public:
             }
             ShowMenu(items, sb->toWindow(Point{.x = 0, .y = sb->bounds().h + 4}));
         };
-        m_dirBtn = std::make_shared<IconButton>(
-            L"\xE74A", 16.0f, 40.0f,
-            [this] {
-                m_asc = !m_asc;
-                recompute();
-            },
-            false, L"Segoe Fluent Icons");
-        m_dirBtn->a11y.name = L"Sort direction";
-        m_dirBtn->tooltip = L"Sort direction";
+        m_dirBtn = std::make_shared<TrackSortButton>([this] {
+            m_asc = !m_asc;
+            recompute();
+        }, true);
         controls->add(m_sortBtn);
         controls->add(m_dirBtn);
         head->add(controls);
@@ -136,8 +132,10 @@ public:
             float const rowH = m_items->itemHeight + m_items->gapY;
             int const row = std::max(0, static_cast<int>((offset - 4) / std::max(1.0f, rowH)));
             int const idx = std::clamp(row * std::max(1, m_cols()), 0, static_cast<int>(m_groups.size()) - 1);
-            if (m_sort != 0) return L"";
-            return {1, static_cast<wchar_t>(JumpLetter(m_groups[static_cast<size_t>(idx)].title))};
+            Group const& group = m_groups[static_cast<size_t>(idx)];
+            if (m_kind == Kind::Albums && m_sort == 1)
+                return {1, static_cast<wchar_t>(JumpLetter(group.artistLower))};
+            return m_sort == 0 ? std::wstring(1, static_cast<wchar_t>(JumpLetter(group.title))) : L"";
         };
         add(m_scroll);
         static const wchar_t* glyphs[] = {icon::Album, icon::Artist, icon::Genre, icon::Playlist};
@@ -332,10 +330,15 @@ private:
         float const off = m_scroll->offset();
         m_items->setCount(static_cast<int>(m_groups.size()));
         m_scroll->scrollTo(keepScroll ? off : 0, false);
-        m_sortBtn->setLabel(
-            sortNames()[static_cast<size_t>(std::min(m_sort, static_cast<int>(sortNames().size()) - 1))]);
-        SetPageSectionVisible(*m_dirBtn, m_kind != Kind::Albums || m_sort < 4);
-        m_dirBtn->setGlyph(m_asc ? L"\xE74A" : L"\xE74B");
+        std::wstring const sort = sortNames()[static_cast<size_t>(m_sort)];
+        bool const fixed = m_kind == Kind::Albums && m_sort >= 4;
+        SetPageSectionVisible(*m_dirBtn, !fixed);
+        bool const count = sort == L"Songs" || sort == L"Albums";
+        bool const mostFirst = sort == L"Albums" ? m_asc : !m_asc;
+        std::wstring const order = count ? (mostFirst ? L"Most first" : L"Least first")
+            : sort == L"Year" || sort == L"Date added" ? (m_asc ? L"Oldest first" : L"Newest first")
+            : (m_asc ? L"A to Z" : L"Z to A");
+        UpdateSortButtons(*m_sortBtn, *m_dirBtn, sort, order, m_asc);
         static const char* unit[] = {"album", "artist", "genre", "playlist"};
         std::string s =
             std::to_string(m_groups.size()) + " " + unit[static_cast<int>(m_kind)] + (m_groups.size() == 1 ? "" : "s");
@@ -417,8 +420,7 @@ private:
     std::shared_ptr<Widget> m_spotlights;
     std::shared_ptr<EmptyState> m_empty;
     std::shared_ptr<Label> m_title, m_sub;
-    std::shared_ptr<Button> m_sortBtn;
-    std::shared_ptr<IconButton> m_dirBtn;
+    std::shared_ptr<Button> m_sortBtn, m_dirBtn;
     std::shared_ptr<VirtualItems> m_items;
     std::shared_ptr<ScrollView> m_scroll;
     std::vector<Group> m_groups;

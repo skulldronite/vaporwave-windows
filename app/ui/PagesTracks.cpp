@@ -8,6 +8,7 @@
 #include "ui/MatIcons.h"
 #include "ui/Shell.h"
 #include "ui/TrackList.h"
+#include "ui/TrackSortControls.h"
 #include "util/Text.h"
 
 #include <unordered_map>
@@ -51,36 +52,17 @@ public:
             true);
         shuffle->setDice(true);
         shuffle->a11y.name = L"Shuffle";
-        shuffle->tooltip = L"Play in a random order";
-        m_sortBtn = std::make_shared<Button>(L"Title", nullptr, false);
-        m_sortBtn->tooltip = L"Sort by";
-        Button const* sb = m_sortBtn.get();
-        m_sortBtn->onClick = [this, sb] {
-            std::vector<MenuItem> items;
-            for (TrackSort const k : {TrackSort::Title, TrackSort::Artist, TrackSort::Album, TrackSort::DateAdded,
-                                      TrackSort::Duration, TrackSort::Year}) {
-                MenuItem it;
-                it.label = TrackSortName(k);
-                it.glyph = SortGlyph(it.label.c_str());
-                it.systemIcon = true;
-                it.checked = k == m_key;
-                it.onClick = [this, k] {
-                    m_key = k;
-                    recompute();
-                };
-                items.push_back(it);
-            }
-            ShowMenu(items, sb->toWindow(Point{.x = 0, .y = sb->bounds().h + 4}));
-        };
-        m_dirBtn = std::make_shared<IconButton>(
-            L"\xE74B", 16.0f, 40.0f,
-            [this] {
-                m_asc = !m_asc;
+        shuffle->tooltip = L"Play a random song and keep shuffling";
+        m_sortBtn = std::make_shared<TrackSortButton>([this] {
+            ShowTrackSortMenu(*m_sortBtn, m_key, [this](TrackSort key) {
+                m_key = key;
                 recompute();
-            },
-            false, L"Segoe Fluent Icons");
-        m_dirBtn->a11y.name = L"Sort direction";
-        m_dirBtn->tooltip = L"Sort direction";
+            });
+        }, false);
+        m_dirBtn = std::make_shared<TrackSortButton>([this] {
+            m_asc = !m_asc;
+            recompute();
+        }, true);
         controls->add(shuffle);
         controls->add(m_sortBtn);
         controls->add(m_dirBtn);
@@ -159,10 +141,7 @@ public:
             std::vector<vw::TrackId> due;
             for (auto const& kv : m_pending)
                 if (now - kv.second >= TrackRow::kRingMs) due.push_back(kv.first);
-            for (auto const id : due) {
-                m_pending.erase(id);
-                if (c.user.isFavourite(id)) c.toggleFavourite(id);
-            }
+            for (auto const id : due) finishCountdown(id);
         }
         if (!m_favs && m_scanning != c.lib.scanning()) {
             updateEmpty();
@@ -179,6 +158,24 @@ private:
         else
             m_pending[id] = NowMs();
         m_list->rebind();
+    }
+
+    void finishCountdown(vw::TrackId id) {
+        m_pending.erase(id);
+        auto& controller = Ctl();
+        if (!controller.user.isFavourite(id)) return;
+        auto const position = std::ranges::find_if(m_idx, [&](int index) {
+            return controller.snap && controller.snap->tracks[static_cast<size_t>(index)].id == id;
+        });
+        int const next = static_cast<int>(position - m_idx.begin());
+        bool const advance = controller.hasCur && controller.cur.id == id && position != m_idx.end();
+        controller.toggleFavourite(id);
+        if (!advance) return;
+        std::vector<int> remaining;
+        for (int const index : m_idx)
+            if (controller.user.isFavourite(controller.snap->tracks[static_cast<size_t>(index)].id))
+                remaining.push_back(index);
+        if (!remaining.empty()) controller.playIndices(remaining, std::min(next, static_cast<int>(remaining.size()) - 1));
     }
 
     void recompute(bool keepScroll = false) {
@@ -205,8 +202,7 @@ private:
         }
         m_idx = SortedTracks(src, m_key, m_asc);
         m_list->setIndices(m_idx, keepScroll);
-        m_sortBtn->setLabel(TrackSortName(m_key));
-        m_dirBtn->setGlyph(m_asc ? L"\xE74A" : L"\xE74B");
+        UpdateTrackSortButtons(*m_sortBtn, *m_dirBtn, m_key, m_asc);
         updateSubtitle();
         updateEmpty();
         invalidateLayout();
@@ -246,8 +242,7 @@ private:
     bool m_scanning = false;
     std::shared_ptr<EmptyState> m_empty;
     std::shared_ptr<Label> m_title, m_sub;
-    std::shared_ptr<Button> m_sortBtn;
-    std::shared_ptr<IconButton> m_dirBtn;
+    std::shared_ptr<Button> m_sortBtn, m_dirBtn;
     std::shared_ptr<TrackList> m_list;
     std::vector<int> m_idx;
     TrackSort m_key = TrackSort::Title;
