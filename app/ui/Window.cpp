@@ -131,7 +131,7 @@ bool Window::setFileDropHandler(std::function<void(const std::vector<std::wstrin
         m_dropTarget.Reset();
     }
     if (!handler) return true;  // no handler: the window no longer accepts drops
-    auto target = Microsoft::WRL::Make<FileDropTarget>(std::move(handler));
+    auto target = Microsoft::WRL::Make<FileDropTarget>(m_hwnd, std::move(handler));
     if (target == nullptr) return false;
     const HRESULT registered = RegisterDragDrop(m_hwnd, target.Get());
     if (FAILED(registered)) {

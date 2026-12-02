@@ -6,7 +6,9 @@
 // is destroyed (Window does both, see Window::setFileDropHandler).
 #include <windows.h>
 #include <oleidl.h>
+#include <shobjidl.h>
 #include <wrl/implements.h>
+#include <wrl/client.h>
 
 #include <functional>
 #include <string>
@@ -19,7 +21,7 @@ class FileDropTarget final
 public:
     using DropHandler = std::function<void(const std::vector<std::wstring>& paths)>;
 
-    explicit FileDropTarget(DropHandler onDrop);
+    FileDropTarget(HWND window, DropHandler onDrop);
 
     HRESULT STDMETHODCALLTYPE DragEnter(IDataObject* data, DWORD keyState, POINTL point, DWORD* effect) override;
     HRESULT STDMETHODCALLTYPE DragOver(DWORD keyState, POINTL point, DWORD* effect) override;
@@ -28,6 +30,9 @@ public:
 
 private:
     DropHandler m_onDrop;
+    HWND m_window;
+    Microsoft::WRL::ComPtr<IDropTargetHelper> m_helper;
+    Microsoft::WRL::ComPtr<IDataObject> m_data;
     bool m_hasFiles = false;  // the data being dragged over the window carries a file list
 };
 
