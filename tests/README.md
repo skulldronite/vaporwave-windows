@@ -1,5 +1,51 @@
 # Core regression tests
 
+## OWNER QUALITY-CHECK DEFERRAL RULE (2026-12-02; ACTIVE)
+
+The owner explicitly changed the workflow: temporarily DISABLE (do not delete) quality checks and
+commit hooks; finish all approved feature implementation first, then ENABLE all checks, perform full
+verification and fix every finding before declaring completion. This supersedes earlier instructions
+to run analysis/tests/formatting/normal hooks at each batch during this implementation phase.
+Necessary compilation remains available; compiler warning/error policies have not been relaxed.
+Do not claim unverified features are verified. Keep logical implementation commits and record that their
+checks are deferred. No new permanent tests, downloads, unrelated changes, third_party modifications,
+push/pull or attribution lines are authorized. All prior scope/design/isolation/size/beep rules remain.
+
+Git hooks are temporarily switched off through repository-local core.hooksPath pointing to an empty
+external directory. Original setting and exact repository identity are saved in:
+%TEMP%/vaporwave-deferred-quality-20261202/restore-hooks.json.
+At final feature completion, restore previous_value if was_set is true; otherwise unset only the local
+core.hooksPath override. Preserve installed hook files and .pre-commit-config.yaml. Then run the complete
+installed checks over all files, Release build, existing core tests and appropriate temporary component/
+isolated GUI verification for all deferred batches. Fix causes, never suppress or relax checks.
+Do not leave hooks disabled when claiming the approved work is finished. Keep this restore record safe.
+
+Spotlights are already fully verified and committed (0e3d2fe / 4944a81). Compact layout has four source
+files saved in implementation commit 7c2aa45 (hooks intentionally disabled under this rule). Its initial build found a shadowing parameter in ShellBody::adapt; renamed it to
+availableWidth at the cause. A successful compact build is still pending. Formatting/limits completed
+before this new rule; compact analysis/component/GUI/full hooks are now deferred, not claimed passed.
+Continue compact implementation, then player polish, remaining parity, intro and final parity review;
+perform the restored complete verification only after feature implementation is complete.
+
+## COMPACT LAYOUT IMPLEMENTED; VERIFICATION DEFERRED (2026-12-02)
+
+Spotlights are complete: source 0e3d2fe, documentation 4944a81; all applicable installed hooks passed.
+The clean tree was verified before applying four reviewed compact-layout drafts: Shell.cpp,
+ShellInternal.h, PlayerBar.cpp and PlayerBar.h. Below 1120 logical pixels the sidebar is 76 pixels,
+LIBRARY/visual labels collapse, full accessible names and compact tooltips remain. At 1120 and above
+its previous 232-pixel layout returns. Below 1050 the player hides mute/volume, cancels their focus/
+capture and reclaims that space while retaining tempo, transport, seek, heart, lyrics and queue.
+Default/minimum window sizes are unchanged. No compact verification pass is claimed yet.
+
+Source commit: 7c2aa45. Its hooks were intentionally disabled under the newer owner rule above.
+Next: implement player polish. Defer Release rebuild, boundary/geometry/focus/capture/lyrics assertions,
+isolated GUI and full checks until all approved features are implemented. No compact pass is claimed.
+Core remains unchanged since the completed 33-case spotlight run. Broad approval covers this work.
+Draft/checker/fixture: %TEMP%/vaporwave-compact-draft-20261202, vaporwave-compact-component-20261202,
+vaporwave-compact-fixture-20261202. Checker is prepared but has NOT run. Private copied synthetic WAVs
+and a three-line timed LRC sidecar are isolated, VW_NOREG=1 and volume zero required. No permanent tests.
+Keep tracked files frozen during builds/hooks; all warnings/findings fail. Later player polish follows.
+
 ## SPOTLIGHT SOURCE COMMITTED; COMPACT LAYOUT NEXT (2026-12-02)
 
 The approved spotlight batch is saved in source commit 0e3d2feda7cfcd172a53a8f7f3862f4da2e63f68.
