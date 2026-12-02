@@ -1,5 +1,17 @@
 # Core regression tests
 
+Library-card source commits: ab8976e (hover correction), 1f47128 (menus/Play). Both passed all
+applicable installed commit hooks, including full 106-source analysis for the latter.
+
+Library-card batch (2026-12-02): final warning-free Release build passed; five core suites / 33 cases
+passed (0.42 seconds). Full 106-source analysis plus focused cause corrections passed applicable checks.
+Temporary component checks against final Release objects passed 180 assertions: group queue order/insertion,
+Shuffle membership, disc ordering, menu identities across snapshot changes/removal/recovery, sorting, pooling,
+keyboard and focus. Final checker compile/link used production warnings-as-errors; stderr is empty, exit 0.
+Isolated GUI checks at 96 DPI passed, including 800 x 600, recycled hover correction and a 72-track rescan.
+HANDOFF.md records evidence, corrected external fixture mistakes and limits. These are temporary component
+checks, not additional permanent tests or complete UI/platform coverage. No new permanent tests were added.
+
 Completed empty/not-found commits (2026-12-02): cd09fe5 saves the six-file behaviour change; a449baf separately
 saves the responsive detail header. Both passed every applicable installed commit hook, including full
 104-source analysis for the first and focused detail analysis for the second. Final source hashes match the
