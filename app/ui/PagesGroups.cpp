@@ -6,7 +6,7 @@
 #include "ui/EmptyState.h"
 #include "ui/GroupActions.h"
 #include "ui/Icons.h"
-#include "ui/MatIcons.h"
+#include "ui/PlaylistActions.h"
 #include "ui/Scroll.h"
 #include "ui/Shell.h"
 #include "util/Text.h"
@@ -240,9 +240,18 @@ private:
                 g.title = p.name;
                 g.subtitle = std::to_string(p.tracks.size()) + (p.tracks.size() == 1 ? " song" : " songs");
                 g.count = static_cast<int>(p.tracks.size());
+                double duration = 0;
+                int first = -1;
+                for (auto const id : p.tracks) {
+                    int const index = snap->indexOf(id);
+                    if (index < 0) continue;
+                    duration += snap->tracks[static_cast<size_t>(index)].durationSec;
+                    if (first < 0) first = index;
+                }
+                if (duration > 0) g.subtitle += "  -  " + vw::FormatTotalDuration(duration);
                 g.customArt = p.customArt;
                 int ci = (p.coverTrack != 0u) ? snap->indexOf(p.coverTrack) : -1;
-                if (ci < 0 && !p.tracks.empty()) ci = snap->indexOf(p.tracks.front());
+                if (ci < 0) ci = first;
                 g.coverTrack = ci;
                 g.detail = Detail{.kind = Detail::Playlist, .key = "", .id = p.id};
                 m_groups.push_back(std::move(g));
@@ -331,55 +340,41 @@ private:
         card.setData(d);
         Detail const det = g.detail;
         card.onClick = [detail = det] { OpenDetail(detail); };
-        card.setPlayAction(m_kind == Kind::Playlists ? std::function<void()>{} : [detail = det] { PlayGroup(detail); });
+        card.setPlayAction(m_kind == Kind::Playlists ? [id = det.id] { PlayPlaylist(id); }
+                                                     : std::function<void()>{[detail = det] { PlayGroup(detail); }});
         if (m_kind == Kind::Playlists) {
             uint64_t const id = det.id;
-            std::wstring const name = Wide(g.title);
-            card.onContext = [this, id, name = name](Point at) {
-                std::vector<MenuItem> items;
-                items.push_back({.label = L"Play", .glyph = mat::Play, .shortcut = L"", .onClick = [id] {
-                                     playPlaylist(id, false);
-                                 }});
-                items.push_back({.label = L"Shuffle", .glyph = mat::Shuffle, .shortcut = L"", .onClick = [id] {
-                                     playPlaylist(id, true);
-                                 }});
-                MenuItem sep;
-                sep.separator = true;
-                items.push_back(sep);
-                items.push_back({.label = L"Change artwork...", .glyph = L"", .shortcut = L"", .onClick = [id] {
-                                     ShowPlaylistArtwork(id);
-                                 }});
-                items.push_back({.label = L"Rename", .glyph = L"", .shortcut = L"", .onClick = [id, name = name] {
-                                     ShowTextDialog(L"Rename playlist", L"Playlist name", name, L"Rename",
-                                                    [id](const std::wstring& n) {
-                                                        Ctl().user.renamePlaylist(id, vw::Narrow(n));
-                                                        Ctl().notifyUserChanged();
-                                                    });
-                                 }});
-                items.push_back({.label = L"Delete", .glyph = L"", .shortcut = L"", .onClick = [id, name = name] {
-                                     ShowDialog(L"Delete playlist?",
-                                                L"\"" + name + L"\" will be removed. Your songs stay in the library.",
-                                                {{.label = L"Cancel", .primary = false, .onClick = nullptr},
-                                                 {.label = L"Delete", .primary = true, .onClick = [id] {
-                                                      Ctl().user.deletePlaylist(id);
-                                                      Ctl().notifyUserChanged();
-                                                      H()->showToast(L"Playlist deleted");
-                                                  }}});
-                                 }});
-                ShowMenu(items, at);
+            card.onContext = [id](Point at) {
+                ShowMenu({{.label = L"Play",
+                           .glyph = icon::Play,
+                           .shortcut = L"",
+                           .onClick = [id] { PlayPlaylist(id); },
+                           .systemIcon = true},
+                          {.label = L"Shuffle",
+                           .glyph = icon::Shuffle,
+                           .shortcut = L"",
+                           .onClick = [id] { PlayPlaylist(id, true); },
+                           .systemIcon = true},
+                          {.separator = true},
+                          {.label = L"Change artwork...",
+                           .glyph = icon::Edit,
+                           .shortcut = L"",
+                           .onClick = [id] { ShowPlaylistArtwork(id); },
+                           .systemIcon = true},
+                          {.label = L"Rename",
+                           .glyph = icon::Edit,
+                           .shortcut = L"",
+                           .onClick = [id] { RenamePlaylist(id); },
+                           .systemIcon = true},
+                          {.label = L"Delete",
+                           .glyph = icon::Delete,
+                           .shortcut = L"",
+                           .onClick = [id] { DeletePlaylist(id); },
+                           .systemIcon = true}},
+                         at);
             };
         } else
             card.onContext = [detail = det](Point at) { ShowGroupMenu(detail, at); };
-    }
-
-    static void playPlaylist(uint64_t id, bool shuffle) {
-        auto const* pl = Ctl().user.findPlaylist(id);
-        if (pl == nullptr) return;
-        if (pl->tracks.empty()) {
-            H()->showToast(L"This playlist is empty");
-            return;
-        }
-        Ctl().playIds(pl->tracks, 0, shuffle);
     }
 
     static void newPlaylist() {

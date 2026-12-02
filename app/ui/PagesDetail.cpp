@@ -7,6 +7,7 @@
 #include "ui/DetailHeader.h"
 #include "ui/EmptyState.h"
 #include "ui/Icons.h"
+#include "ui/PlaylistActions.h"
 #include "ui/Shell.h"
 #include "ui/TrackList.h"
 #include "ui/TrackSortControls.h"
@@ -33,7 +34,7 @@ public:
         m_cover->width = 148;
         m_cover->height = 148;
         m_cover->margin = Insets(8, 0, 12, 0);
-        head->add(m_cover);
+        head->add(d.kind == Detail::Playlist ? MakePlaylistCover(m_cover, d.id) : m_cover);
         auto const col = std::make_shared<Stack>(true);
         col->flex = 1;
         col->spacing = 4;
@@ -109,6 +110,7 @@ public:
             auto const art = std::make_shared<Button>(L"Artwork", [pid] { ShowPlaylistArtwork(pid); }, false);
             art->tooltip = L"Change the playlist's picture";
             buttons->add(art);
+            AddPlaylistActions(*buttons, pid, backBtn->onClick);
         }
         head->add(buttons);
         m_head = head;

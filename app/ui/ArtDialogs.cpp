@@ -6,6 +6,7 @@
 #include "ui/ArtImage.h"
 #include "ui/Cards.h"
 #include "ui/Controls.h"
+#include "ui/Icons.h"
 #include "ui/Panels.h"
 #include "util/Log.h"
 #include "util/Text.h"
@@ -93,6 +94,7 @@ public:
         add(t);
     }
     void setTrack(const vw::Track& tr) {
+        m_artKey.reset();
         m_title->setTextNoLayout(Wide(tr.title));
         m_sub->setTextNoLayout(Wide(tr.artist));
         a11y.name = Wide(tr.title) + L", " + Wide(tr.artist);
@@ -105,13 +107,18 @@ public:
         std::string const key = d.imageKey;
         if (auto const b = H()->images().peek(key))
             m_img->setBitmap(b);
-        else
-            H()->images().request(key, d.imageLoader, [wk, key = key] {
-                if (auto const v = wk.lock()) v->setBitmap(H()->images().peek(key));
+        else {
+            m_artKey = std::make_shared<const std::string>(key);
+            std::weak_ptr<const std::string> const request = m_artKey;
+            H()->images().request(key, d.imageLoader, [wk, request] {
+                if (auto const current = request.lock())
+                    if (auto const view = wk.lock()) view->setBitmap(H()->images().peek(*current));
             });
+        }
     }
 
 private:
+    std::shared_ptr<const std::string> m_artKey;
     std::shared_ptr<ImageView> m_img;
     std::shared_ptr<Label> m_title, m_sub;
 };
@@ -119,10 +126,13 @@ private:
 void ShowSongPicker(uint64_t pid) {
     auto const* pl = Ctl().user.findPlaylist(pid);
     if ((pl == nullptr) || !Ctl().snap) return;
-    auto const songs = std::make_shared<std::vector<int>>();
-    for (auto const id : pl->tracks) {
-        int const i = Ctl().snap->indexOf(id);
-        if (i >= 0) songs->push_back(i);
+    auto const snapshot = Ctl().snap;
+    auto const songs = std::make_shared<std::vector<vw::TrackId>>();
+    for (auto const id : pl->tracks)
+        if (snapshot->indexOf(id) >= 0) songs->push_back(id);
+    if (songs->empty()) {
+        H()->showToast(L"Add some songs first");
+        return;
     }
     auto const card = std::make_shared<ModalCard>(L"Pick a song's cover", 480.0f);
     auto const items = std::make_shared<VirtualItems>();
@@ -130,15 +140,26 @@ void ShowSongPicker(uint64_t pid) {
     items->gapY = 2;
     items->padding = Insets(0, 2, 0, 2);
     items->create = [] { return std::make_shared<ArtRow>(); };
-    items->bind = [songs, pid](Widget& w, int i) {
+    items->bind = [songs, snapshot, pid](Widget& w, int i) {
         if (i < 0 || std::cmp_greater_equal(i, songs->size())) return;
-        const vw::Track* t = Ctl().trackAt((*songs)[static_cast<size_t>(i)]);
+        int const index = snapshot->indexOf((*songs)[static_cast<size_t>(i)]);
+        const vw::Track* t = index >= 0 ? &snapshot->tracks[static_cast<size_t>(index)] : nullptr;
         if (!t) return;
         auto& row = dynamic_cast<ArtRow&>(w);
         row.setTrack(*t);
         vw::TrackId const id = t->id;
         row.onClick = [pid, id] {
             H()->closePopups();
+            auto const* current = Ctl().user.findPlaylist(pid);
+            if (current == nullptr) return;
+            if (std::ranges::find(current->tracks, id) == current->tracks.end()) {
+                H()->showToast(L"That song is no longer in the playlist");
+                return;
+            }
+            if (!Ctl().snap || Ctl().snap->indexOf(id) < 0) {
+                H()->showToast(L"That song is no longer in the library");
+                return;
+            }
             Ctl().user.setPlaylistCover(pid, id);
             Ctl().notifyUserChanged();
         };
@@ -257,6 +278,7 @@ private:
 };
 
 void ShowCropper(uint64_t pid, const std::wstring& file) {
+    if (Ctl().user.findPlaylist(pid) == nullptr) return;
     DecodedImage img = DecodeImageFile(file.c_str(), 2048);
     if (!img.ok()) {
         H()->showToast(L"That picture could not be opened");
@@ -292,6 +314,10 @@ void ShowCropper(uint64_t pid, const std::wstring& file) {
              [pid, wv] {
                  auto const v = wv.lock();
                  if (!v) return;
+                 if (Ctl().user.findPlaylist(pid) == nullptr) {
+                     H()->closePopups();
+                     return;
+                 }
                  float sx = NAN, sy = NAN, side = NAN;
                  if (!v->cropRect(sx, sy, side)) return;
                  fs::path const out =
@@ -314,23 +340,39 @@ void ShowCropper(uint64_t pid, const std::wstring& file) {
 
 }  // namespace
 
+void ShowPlaylistArtworkMenu(uint64_t pid, Point at) {
+    auto const* playlist = Ctl().user.findPlaylist(pid);
+    if (playlist == nullptr) return;
+    std::vector<MenuItem> items = {{.label = L"Choose from the songs in this playlist",
+                                    .glyph = icon::Music,
+                                    .shortcut = L"",
+                                    .onClick = [pid] { ShowSongPicker(pid); },
+                                    .systemIcon = true},
+                                   {.label = L"Choose an image...",
+                                    .glyph = icon::File,
+                                    .shortcut = L"",
+                                    .onClick =
+                                        [pid] {
+                                            auto const files = PickPaths(H()->hwnd(), false, false, true);
+                                            if (!files.empty()) ShowCropper(pid, files.front());
+                                        },
+                                    .systemIcon = true}};
+    if (!playlist->customArt.empty() || playlist->coverTrack != 0)
+        items.push_back({.label = L"Remove artwork",
+                         .glyph = icon::Delete,
+                         .shortcut = L"",
+                         .onClick =
+                             [pid] {
+                                 if (Ctl().user.findPlaylist(pid) == nullptr) return;
+                                 Ctl().user.clearPlaylistArt(pid);
+                                 Ctl().notifyUserChanged();
+                             },
+                         .systemIcon = true});
+    ShowMenu(items, at);
+}
+
 void ShowPlaylistArtwork(uint64_t pid) {
-    auto const* pl = Ctl().user.findPlaylist(pid);
-    if (pl == nullptr) return;
-    bool const has = !pl->customArt.empty() || pl->coverTrack != 0;
-    std::vector<DialogButton> b;
-    b.push_back({.label = L"Cancel", .primary = false, .onClick = nullptr});
-    if (has)
-        b.push_back({.label = L"Remove artwork", .primary = false, .onClick = [pid] {
-                         Ctl().user.clearPlaylistArt(pid);
-                         Ctl().notifyUserChanged();
-                     }});
-    b.push_back({.label = L"Pick from songs", .primary = false, .onClick = [pid] { ShowSongPicker(pid); }});
-    b.push_back({.label = L"Choose image...", .primary = true, .onClick = [pid] {
-                     auto files = PickPaths(H()->hwnd(), false, false, true);
-                     if (!files.empty()) ShowCropper(pid, files[0]);
-                 }});
-    ShowDialog(L"Playlist artwork", L"Use the cover of one of the songs, or crop your own picture to a square.", b);
+    ShowPlaylistArtworkMenu(pid, Point{.x = -1, .y = -1});
 }
 
 }  // namespace cr

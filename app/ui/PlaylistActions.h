@@ -1,0 +1,10 @@
+#pragma once
+#include "ui/Cards.h"
+
+namespace cr {
+void PlayPlaylist(uint64_t id, bool shuffle = false);
+void RenamePlaylist(uint64_t id);
+void DeletePlaylist(uint64_t id, const std::function<void()>& onDeleted = {});
+void AddPlaylistActions(Widget& actions, uint64_t id, const std::function<void()>& onDeleted);
+std::shared_ptr<Widget> MakePlaylistCover(std::shared_ptr<ImageView> image, uint64_t id);
+}  // namespace cr
