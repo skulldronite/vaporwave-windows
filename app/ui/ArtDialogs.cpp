@@ -295,7 +295,10 @@ void ShowCropper(uint64_t pid, const std::wstring& file) {
         return;
     }
     view->margin = Insets(0);
-    card->add(view);
+    auto const preview = std::make_shared<Stack>(true);
+    preview->cross = Align::Center;
+    preview->add(view);
+    card->add(preview);
     auto const zoomRow = std::make_shared<Stack>(false);
     zoomRow->cross = Align::Center;
     zoomRow->spacing = 12;

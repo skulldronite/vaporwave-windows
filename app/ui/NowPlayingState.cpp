@@ -134,8 +134,7 @@ void NowPlayingView::Impl::updateLyrics(double posSec) {
             lastLine = active;
             lyItems->setActive(active);
             if (active >= 0)
-                lyScroll->scrollTo(
-                    std::max(0.0f, lyItems->centreFor(active) - lyScroll->bounds().h / 2), true);
+                lyScroll->scrollTo(std::max(0.0f, lyItems->centreFor(active) - lyScroll->bounds().h / 2), true);
         }
     }
 }
@@ -149,7 +148,8 @@ void NowPlayingView::tick() {
         im.plainLabel->setContent(Wide(c.lyrics.plain));
         std::vector<std::wstring> lines;
         lines.reserve(c.lyrics.lines.size());
-        for (auto const& line : c.lyrics.lines) lines.push_back(Wide(line.text));
+        for (auto const& line : c.lyrics.lines)
+            lines.push_back(Wide(line.text));
         im.lyItems->setLines(std::move(lines));
         im.lyScroll->scrollTo(0, false);
         im.plainScroll->scrollTo(0, false);
@@ -203,7 +203,7 @@ void NowPlayingView::tick() {
         im.mute->tooltip = im.mute->a11y.name;
     }
     float const vol = muted ? 0.0f : c.audio.volume();
-    if (vol != im.lastVol) {
+    if (vol != im.lastVol || (!im.volume->dragging() && im.volume->value() != vol)) {
         im.lastVol = vol;
         im.volume->setValue(vol);
         im.mute->setLevel(vol);

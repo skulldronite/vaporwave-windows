@@ -139,8 +139,8 @@ void PlayerBar::arrange(Rect r) {
     s.size = 12.5f;
     float const aw =
         std::min(tw - 28, std::ceil(H()->text().measure(m_artist->text(), s, tw).widthIncludingTrailingWhitespace));
-    m_artist->arrange(Rect{.x = tx, .y = 46, .w = std::max(20.0f, aw), .h = 18});
-    m_expand->arrange(Rect{.x = tx + std::max(20.0f, aw) + 4, .y = 42, .w = 26, .h = 26});
+    m_artist->arrange(Rect{.x = tx, .y = 48, .w = std::max(20.0f, aw), .h = 18});
+    m_expand->arrange(Rect{.x = tx + std::max(20.0f, aw) + 4, .y = 44, .w = 26, .h = 26});
     // centre: transport row, then the seek bar
     float const bx = cx0 + cw / 2;
     float const gap = 8;

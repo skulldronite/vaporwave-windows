@@ -64,9 +64,9 @@ void SettingsPage::buildAppearance() {
         applyCustom(final, true);
     };
     m_custom->add(m_picker);
-    auto const pick = std::make_shared<Stack>(false);
-    pick->cross = Align::Center;
-    pick->spacing = 12;
+    auto const pick = std::make_shared<WrapRow>();
+    pick->hGap = 12;
+    pick->vGap = 8;
     m_swatch = std::make_shared<ColorDot>(Color{.r = 0.3f, .g = 0.5f, .b = 0.85f, .a = 1}, 40.0f, nullptr);
     pick->add(m_swatch);
     m_hex = std::make_shared<TextInput>(L"#RRGGBB");
@@ -89,7 +89,7 @@ void SettingsPage::buildAppearance() {
     auto const presets = std::make_shared<Stack>(false);
     presets->spacing = 8;
     presets->cross = Align::Center;
-    presets->flex = 1;
+    presets->height = 40;
     const uint32_t pre[] = {0xFF71CE, 0x01CDFE, 0x05FFA1, 0xB967FF, 0xFF9F43, 0xFF4D6D, 0xFFE66D, 0x4D7CFF};
     for (uint32_t const rgb : pre) {
         auto const d = std::make_shared<ColorDot>(Rgb(rgb), 28.0f, [this, rgb] {

@@ -100,7 +100,7 @@ void PlayerBar::tick() {
         dirty = true;
     }
     float const vol = muted ? 0.0f : c.audio.volume();
-    if (vol != m_lastVol) {
+    if (vol != m_lastVol || (!m_volume->dragging() && m_volume->value() != vol)) {
         m_lastVol = vol;
         m_volume->setValue(vol);
         m_mute->setLevel(vol);
