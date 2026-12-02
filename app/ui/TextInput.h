@@ -27,6 +27,9 @@ public:
         m_placeholder = std::move(p);
         invalidate();
     }
+    void caretToEnd();
+    float trailingInset = 0;
+    std::function<void()> onActivate;                   // deliberate pointer click, including the native edit
     void focusField();                                  // puts the caret in the field
     std::function<void(const std::wstring&)> onChange;  // every edit
     std::function<void(const std::wstring&)> onSubmit;  // Enter

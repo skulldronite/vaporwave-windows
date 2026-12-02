@@ -50,6 +50,8 @@ void TrackList::bindRow(TrackRow& row, int pos) {
     d.duration = Wide(vw::FormatDuration(t.durationSec));
     FillCover(d, t, 96);
     row.setData(d, false);
+    row.albumColumn = albumColumn;
+    row.setHighlight(pos == highlightRow);
     row.setCurrent(IsCurrent(t.id));
     vw::TrackId const id = t.id;
     row.setHeart(showHeart, Ctl().user.isFavourite(id), ringStart ? ringStart(id) : 0.0);

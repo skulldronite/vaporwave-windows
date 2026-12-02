@@ -29,7 +29,13 @@ LRESULT CALLBACK EditProc(HWND h, UINT m, WPARAM w, LPARAM l, UINT_PTR /*id*/, D
     // The edit box is the only child of its host window, which carries the link to the TextInput.
     TextInput const* t = FromHost(GetParent(h));
     if (t == nullptr) return DefSubclassProc(h, m, w, l);
+    if (m == WM_LBUTTONDOWN && t->onActivate) t->onActivate();
     if (m == WM_KEYDOWN) {
+        if (w == 'F' && GetKeyState(VK_CONTROL) < 0 && t->onActivate) {
+            SendMessageW(h, EM_SETSEL, 0, -1);
+            t->onActivate();
+            return 0;
+        }
         if (w == VK_RETURN) {
             if (t->onSubmit) t->onSubmit(t->text());
             return 0;
@@ -43,7 +49,8 @@ LRESULT CALLBACK EditProc(HWND h, UINT m, WPARAM w, LPARAM l, UINT_PTR /*id*/, D
             return 0;
         }
     }
-    if (m == WM_CHAR && (w == VK_RETURN || w == VK_ESCAPE || w == VK_TAB)) return 0;  // no beep
+    if (m == WM_CHAR && (w == VK_RETURN || w == VK_ESCAPE || w == VK_TAB || (w == 6 && t->onActivate)))
+        return 0;  // no beep
     return DefSubclassProc(h, m, w, l);
 }
 
@@ -160,7 +167,7 @@ void TextInput::place() {
     Point const tl = toWindow(Point{.x = inset, .y = (m_bounds.h - 22) / 2});
     POINT pt{.x = static_cast<LONG>(std::lround(tl.x * s)), .y = static_cast<LONG>(std::lround(tl.y * s))};
     ClientToScreen(H()->hwnd(), &pt);
-    const int w = static_cast<int>(std::lround(std::max(10.0f, m_bounds.w - inset - 14) * s)),
+    const int w = static_cast<int>(std::lround(std::max(10.0f, m_bounds.w - inset - 14 - trailingInset) * s)),
               h = static_cast<int>(std::lround(22 * s));
     SetWindowPos(m_host, HWND_TOP, pt.x, pt.y, w, h, SWP_NOACTIVATE | SWP_SHOWWINDOW);
 }
@@ -190,6 +197,11 @@ std::wstring TextInput::text() const {
     GetWindowTextW(m_edit, s.data(), n + 1);
     s.resize(static_cast<size_t>(n));
     return s;
+}
+void TextInput::caretToEnd() {
+    if (m_edit == nullptr) return;
+    int const end = GetWindowTextLengthW(m_edit);
+    SendMessageW(m_edit, EM_SETSEL, end, end);
 }
 void TextInput::focusField() {
     ensureEdit();
@@ -231,6 +243,7 @@ void TextInput::paint(Painter& p) {
 bool TextInput::pointer(const PointerEvent& e) {
     if (e.type == PointerEvent::Down && e.button == 1) {
         H()->setFocus(this);
+        if (onActivate) onActivate();
         return true;
     }
     return false;

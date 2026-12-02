@@ -60,6 +60,11 @@ public:
     void hover(bool on) override;
     bool pointer(const PointerEvent& e) override;
     void setData(const ItemData& d, bool favourite);
+    void setHighlight(bool on) {
+        m_highlight = on;
+        invalidate();
+    }
+    bool albumColumn = true;
     void setCurrent(bool current);  // the playing song: accent colour and a soft background
     // Favourites page: a heart on the right; ringStartMs > 0 while its removal is counting down (kRingMs)
     void setHeart(bool show, bool filled, double ringStartMs);
@@ -77,6 +82,7 @@ private:
     std::shared_ptr<Label> m_title, m_sub, m_album, m_dur;
     std::shared_ptr<IconButton> m_more;
     AnimatedFloat m_hover{0};
+    bool m_highlight = false;
     bool m_fav = false, m_current = false, m_showHeart = false;
     double m_ringStart = 0;
     Rect heartRect() const { return Rect{.x = m_bounds.w - 88, .y = 12, .w = 32, .h = 32}; }

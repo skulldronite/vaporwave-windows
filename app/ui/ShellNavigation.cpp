@@ -46,7 +46,9 @@ void Shell::show(Page* next) {
         kv.second->visible = kv.second.get() == next;
     for (auto const& s : m_stack)
         s->visible = s.get() == next;
+    if (m_searchPage) m_searchPage->visible = m_searchPage.get() == next;
     m_current = next;
+    updateNavigation();
     next->shown();
     m_fade.set(0);
     m_fade.animateTo(1, 180);
@@ -55,6 +57,10 @@ void Shell::show(Page* next) {
 }
 
 void Shell::openDetail(const Detail& d) {
+    if (m_searching) clearSearch();
+    m_historyWanted = false;
+    updateHistory();
+    m_np->close();
     auto const p = MakeDetailPage(d, [] { GoBack(); });
     p->flex = 1;
     m_stack.push_back(p);
@@ -63,6 +69,10 @@ void Shell::openDetail(const Detail& d) {
 }
 
 void Shell::back() {
+    if (m_searching) {
+        clearSearch();
+        return;
+    }
     if (m_stack.empty()) return;
     m_dead.push_back(m_stack.back());
     m_pageHost->remove(m_stack.back().get());
@@ -71,6 +81,10 @@ void Shell::back() {
 }
 
 void Shell::navigate(Dest d) {
+    if (m_searching) clearSearch();
+    m_historyWanted = false;
+    updateHistory();
+    m_np->close();
     if ((m_current != nullptr) && d == m_dest && m_stack.empty()) return;  // already there: nothing to reload
     for (auto const& s : m_stack) {
         m_dead.push_back(s);
@@ -82,12 +96,7 @@ void Shell::navigate(Dest d) {
         kv.second->visible = kv.second.get() == next;
     m_dest = d;
     m_current = next;
-    for (size_t i = 0; i < m_nav.size(); ++i) {
-        static const Dest order[] = {Dest::Tracks,     Dest::Albums,  Dest::Artists, Dest::Genres,  Dest::Playlists,
-                                     Dest::Favourites, Dest::Effects, Dest::Files,   Dest::Settings};
-        m_nav[i]->setSelected(order[i] == d);
-    }
-    next->setFilter(m_search ? m_search->text() : L"");
+    updateNavigation();
     next->shown();
     m_fade.set(0);
     m_fade.animateTo(1, 180);
@@ -100,6 +109,7 @@ void Shell::tick(double dt) {
     if (m_bar) m_bar->tick();
     if (m_np) m_np->tick();
     if (m_current != nullptr) m_current->tick();
+    updateHistory();
 }
 
 bool Shell::key(const KeyEvent& e) {
@@ -110,20 +120,20 @@ bool Shell::key(const KeyEvent& e) {
             return true;
         }
         if (m_search && (!m_search->text().empty() || H()->focus() == m_search.get())) {
-            m_search->setText(L"");
-            if (m_current != nullptr) m_current->setFilter(L"");
+            clearSearch();
             H()->setFocus(nullptr);
             return true;
         }
         return false;
     }
-    if (e.vk == VK_BROWSER_BACK || (e.alt && e.vk == VK_LEFT) || (e.vk == VK_BACK && !m_stack.empty())) {
+    if (e.vk == VK_BROWSER_BACK || (e.alt && e.vk == VK_LEFT) ||
+        (e.vk == VK_BACK && (m_searching || !m_stack.empty()))) {
         back();
         return true;
     }
     if (e.ctrl && !e.alt) {
         if (e.vk == 'F') {
-            m_search->focusField();
+            focusSearch();
             return true;
         }
         if (e.vk == VK_RIGHT) {
@@ -138,7 +148,7 @@ bool Shell::key(const KeyEvent& e) {
     if (e.ctrl || e.alt) return false;
     switch (e.vk) {
     case VK_OEM_2:
-        m_search->focusField();
+        focusSearch();
         return true;  // "/"
     case VK_UP:
         c.setVolume(std::min(1.0f, c.audio.volume() + 0.05f));

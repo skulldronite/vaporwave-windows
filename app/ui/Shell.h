@@ -32,6 +32,7 @@ public:
     virtual void setFilter(const std::wstring&) {}  // the search box text
 };
 
+std::shared_ptr<Page> MakeSearchPage();
 std::shared_ptr<Page> MakeTracksPage(bool favourites);
 std::shared_ptr<Page> MakeGroupsPage(int kind);  // 0 albums, 1 artists, 2 genres, 3 playlists
 std::shared_ptr<Page> MakeDetailPage(const Detail& d, std::function<void()> back);
@@ -54,6 +55,12 @@ public:
 
 private:
     Page* page(Dest d);
+    void buildSearch(const std::shared_ptr<class CaptionBar>& caption);
+    void searchChanged();
+    void clearSearch();
+    void focusSearch();
+    void updateHistory(bool deliberate = false);
+    void updateNavigation();
     Window& m_win;
     std::shared_ptr<Widget> m_root;
     std::shared_ptr<class NowPlayingView> m_np;
@@ -68,6 +75,10 @@ private:
     Dest m_dest = Dest::Tracks;
     Page* m_current = nullptr;
     std::shared_ptr<class TextInput> m_search;
+    std::shared_ptr<class SearchHistory> m_history;
+    std::shared_ptr<IconButton> m_back;
+    std::shared_ptr<Page> m_searchPage;
+    bool m_searching = false, m_historyWanted = false;
     AnimatedFloat m_fade{1};
     friend class PageHost;
 };

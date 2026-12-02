@@ -167,7 +167,7 @@ void TrackRow::arrange(Rect r) {
     float const right = r.w - 56;
     m_dur->arrange(Rect{.x = right - 56 - (m_showHeart ? 40.0f : 0.0f), .y = 18, .w = 56, .h = 20});
     float const albumX = std::max(r.w * 0.52f, 380.0f);
-    bool const showAlbum = r.w > 760;
+    bool const showAlbum = albumColumn && r.w > 760;
     m_album->visible = showAlbum;
     if (showAlbum)
         m_album->arrange(Rect{.x = albumX,
@@ -180,6 +180,7 @@ void TrackRow::arrange(Rect r) {
 }
 void TrackRow::paint(Painter& p) {
     float const hv = m_hover.value();
+    if (m_highlight) p.fillRound(localBounds(), 12, Pal().primarySoft);
     if (m_current) p.fillRound(localBounds(), 12, Pal().primaryFaint);
     if (hv > 0.01f)
         p.fillRound(

@@ -5,6 +5,7 @@
 #include "ui/Controls.h"
 #include "ui/Icons.h"
 #include "ui/NowPlaying.h"
+#include "ui/SearchHistory.h"
 #include "ui/ShellInternal.h"
 #include "ui/TextInput.h"
 
@@ -53,6 +54,7 @@ void GoBack() {
 namespace {
 class Overlay : public Widget {
 public:
+    std::shared_ptr<TextInput> search;
     Size measure(Size avail) override { return avail; }
     void arrange(Rect r) override {
         m_bounds = r;
@@ -60,6 +62,11 @@ public:
         if (m_kids.size() > 1)
             m_kids[1]->arrange(
                 Rect{.x = 0, .y = CaptionBar::kHeight, .w = r.w, .h = std::max(0.0f, r.h - CaptionBar::kHeight)});
+        if (m_kids.size() > 2 && m_kids[2]->visible) {
+            Size const size = m_kids[2]->desired(Size{.w = search->bounds().w, .h = r.h - 48});
+            Point const at = search->toWindow(Point{.x = 0, .y = search->bounds().h + 6});
+            m_kids[2]->arrange(Rect{.x = at.x, .y = at.y, .w = search->bounds().w, .h = size.h});
+        }
     }
 };
 
@@ -73,17 +80,7 @@ Shell::Shell(Window& w) : m_win(w) {
     root->a11y.name = L"Vaporwave";
 
     auto const caption = std::make_shared<CaptionBar>(L"");
-    m_search = std::make_shared<TextInput>(L"Search songs, artists or albums");
-    m_search->a11y.name = L"Search";
-    m_search->onChange = [this](const std::wstring& q) {
-        // searching from a detail page or a page without lists goes to the songs page first
-        if (!q.empty() &&
-            (!m_stack.empty() || m_dest == Dest::Effects || m_dest == Dest::Files || m_dest == Dest::Settings))
-            navigate(Dest::Tracks);
-        if (m_current) m_current->setFilter(q);
-    };
-    m_search->onEscape = [this] { key(KeyEvent{.vk = VK_ESCAPE}); };
-    caption->setCenter(m_search);
+    buildSearch(caption);
     root->add(caption);
 
     auto const mid = std::make_shared<Stack>(false);
@@ -151,6 +148,8 @@ Shell::Shell(Window& w) : m_win(w) {
     auto const ov = std::make_shared<Overlay>();
     ov->add(root);
     ov->add(m_np);
+    ov->search = m_search;
+    ov->add(m_history);
     m_root = ov;
     navigate(Dest::Tracks);
 }

@@ -20,6 +20,8 @@ public:
     void rebind();  // favourites / playing song changed: refill the visible rows
 
     // options
+    int highlightRow = -1;
+    bool albumColumn = true;
     bool hideGoTo = false;                           // album pages omit the album/artist navigation actions
     bool showHeart = false;                          // Favourites: a heart on every row
     uint64_t playlistId = 0;                         // inside a playlist: the menu gets "Remove from playlist"

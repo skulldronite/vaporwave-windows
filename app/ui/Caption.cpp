@@ -117,6 +117,7 @@ void CaptionBar::arrange(Rect r) {
         x -= b->width;
         b->arrange(Rect{.x = x, .y = 0, .w = b->width, .h = r.h});
     }
+    if (m_back) m_back->arrange(Rect{.x = 12, .y = 3, .w = 30, .h = 30});
     if (m_center) {
         float const w = std::clamp(r.w - 2 * 170.0f, 160.0f, 560.0f);
         float const h = 30;

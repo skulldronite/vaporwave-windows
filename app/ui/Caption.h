@@ -37,12 +37,16 @@ public:
         m_center = w;
         add(w);
     }
+    void setBack(const std::shared_ptr<Widget>& w) {
+        m_back = w;
+        add(w);
+    }
     static constexpr float kHeight = 36;
 
 private:
     std::wstring m_title;
     std::shared_ptr<CaptionButton> m_min, m_max, m_close;
-    std::shared_ptr<Widget> m_center;
+    std::shared_ptr<Widget> m_center, m_back;
 };
 
 }  // namespace cr

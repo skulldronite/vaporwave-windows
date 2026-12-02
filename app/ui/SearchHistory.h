@@ -1,0 +1,18 @@
+#pragma once
+#include "ui/Widget.h"
+
+namespace cr {
+
+// An in-tree dropdown: its pointer targets leave the native search edit focused.
+class SearchHistory : public Stack {
+public:
+    SearchHistory();
+    void refresh(const std::vector<std::string>& history);
+    void paint(Painter& p) override;
+    std::function<void(const std::string&)> onPick, onRemove;
+
+private:
+    std::vector<std::string> m_shown;
+};
+
+}  // namespace cr
