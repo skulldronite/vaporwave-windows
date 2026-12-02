@@ -9,19 +9,39 @@
 #include "ui/TrackList.h"
 #include "util/Text.h"
 
+#include <algorithm>
 #include <utility>
 
 namespace cr {
 
 namespace {
 
+// Reserve readable title space before moving actions below the artwork on narrow pages.
+class DetailHeader : public Widget {
+public:
+    Size measure(Size avail) override {
+        float const actionWidth = m_kids[3]->desired(avail).w;
+        return Size{.w = avail.w, .h = avail.w >= actionWidth + 592 ? 180.0f : 224.0f};
+    }
+    void arrange(Rect r) override {
+        m_bounds = r;
+        Size const actions = m_kids[3]->desired(Size{.w = r.w, .h = r.h});
+        bool const wide = r.w >= actions.w + 592;
+        float const infoWidth = std::max(1.0f, r.w - 264 - (wide ? actions.w + 8 : 0));
+        m_kids[0]->arrange(Rect{.x = 16, .y = 70, .w = 40, .h = 40});
+        m_kids[1]->arrange(Rect{.x = 72, .y = 16, .w = 148, .h = 148});
+        m_kids[2]->arrange(Rect{.x = 240, .y = 16, .w = infoWidth, .h = 148});
+        m_kids[3]->arrange(Rect{.x = wide ? r.w - 24 - actions.w : 72,
+                                .y = wide ? (180 - actions.h) / 2 : 176,
+                                .w = actions.w,
+                                .h = actions.h});
+    }
+};
+
 class DetailPage : public Page {
 public:
     DetailPage(const Detail& d, std::function<void()> back) : m_d(d) {
-        auto const head = std::make_shared<Stack>(false);
-        head->padding = Insets(16, 16, 24, 8);
-        head->cross = Align::Center;
-        head->spacing = 8;
+        auto const head = std::make_shared<DetailHeader>();
         auto const backBtn =
             std::make_shared<IconButton>(L"\xE72B", 18.0f, 40.0f, std::move(back), false, L"Segoe Fluent Icons");
         backBtn->a11y.name = L"Back";
