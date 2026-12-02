@@ -172,6 +172,14 @@ void Window::render() {
         }
     }
     m_gfx.end();
+    // Layout and scrolling can move a different item under a stationary pointer.
+    if (m_trackingClient && m_capture == nullptr) {
+        Widget* const under = topWidgetAt(m_lastPointer);
+        if (under != m_hover) {
+            hideTip();
+            setHover(under);
+        }
+    }
     m_animating = Animator::I().tick();
     if (m_toast.value() > 0.01f && m_toastUntil > 0) {}
 }
