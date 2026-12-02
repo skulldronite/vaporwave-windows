@@ -163,8 +163,9 @@ public:
     float minTwoColumn = 1000;  // content width from which two columns are used
     float gap = 16;
     float singleMax = 820;  // the column's width while narrow
-    void addSection(std::shared_ptr<Widget> w, bool fullWidth = false) {
+    void addSection(std::shared_ptr<Widget> w, bool fullWidth = false, int column = -1) {
         m_span.push_back(fullWidth);
+        m_columns.push_back(column);
         add(std::move(w));
     }
     Size measure(Size avail) override { return Size{.w = avail.w, .h = layoutFor(avail.w, false)}; }
@@ -176,6 +177,7 @@ public:
 private:
     float layoutFor(float w, bool place);
     std::vector<bool> m_span;
+    std::vector<int> m_columns;
 };
 
 // a page: title + subtitle on top and a scrolling column below

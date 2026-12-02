@@ -46,7 +46,7 @@ void SettingsPage::buildLibrary() {
     card->add(actions);
     m_scanInfo = DimLabel(L"", 13, 400);
     card->add(m_scanInfo);
-    fold->addSection(card);
+    fold->addSection(card, false, 1);
 }
 
 void SettingsPage::refreshFolders() {

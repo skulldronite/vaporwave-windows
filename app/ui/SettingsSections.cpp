@@ -13,7 +13,7 @@ void SettingsPage::buildDefaultPlayer() {
                        13.5f, 400));
     auto const b = std::make_shared<Button>(L"Set as default player", [] { OpenDefaultAppsSettings(); }, true);
     card->add(b);
-    fold->addSection(card);
+    fold->addSection(card, false, 1);
 }
 
 void SettingsPage::buildShortcuts() {
@@ -57,7 +57,7 @@ void SettingsPage::buildShortcuts() {
         r->add(d);
         card->add(r);
     }
-    fold->addSection(card);
+    fold->addSection(card, false, 1);
 }
 
 void SettingsPage::buildAbout() {
@@ -78,7 +78,7 @@ void SettingsPage::buildAbout() {
     card->add(std::make_shared<Button>(
         L"Open data folder",
         [] { ShellExecuteW(nullptr, L"open", vw::AppDataDir().c_str(), nullptr, nullptr, SW_SHOWNORMAL); }, false));
-    fold->addSection(card);
+    fold->addSection(card, false, 0);
 }
 
 }  // namespace cr::settings_detail

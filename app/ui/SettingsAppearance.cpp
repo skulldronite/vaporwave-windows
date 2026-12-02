@@ -121,7 +121,7 @@ void SettingsPage::buildAppearance() {
                             Ctl().user.settings.skipSplash = on;
                             Ctl().user.markDirty();
                         }));
-    fold->addSection(card);
+    fold->addSection(card, false, 0);
     loadEditedColour();
 }
 

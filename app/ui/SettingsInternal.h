@@ -16,6 +16,7 @@ namespace cr::settings_detail {
 class SettingsPage : public ColumnPage {
 public:
     SettingsPage() : ColumnPage(L"Settings", L"Make Vaporwave look and sound the way you like", 820) {
+        fold->minTwoColumn = 1180;
         buildAppearance();
         buildLibrary();
         buildDefaultPlayer();
