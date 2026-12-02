@@ -25,6 +25,12 @@ public:
             invalidate();
         }
     }
+    void setCompact(bool compact) {
+        if (m_compact == compact) return;
+        m_compact = compact;
+        tooltip = compact ? m_label : L"";
+        invalidate();
+    }
     void paint(Painter& p) override {
         const Palette& pal = Pal();
         Rect const r = localBounds();
@@ -37,15 +43,18 @@ public:
         ic.family = H()->text().hasSystemFont(L"Segoe Fluent Icons") ? L"Segoe Fluent Icons" : L"Segoe MDL2 Assets";
         ic.size = 17;
         ic.trim = false;
+        ic.align = m_compact ? DWRITE_TEXT_ALIGNMENT_CENTER : DWRITE_TEXT_ALIGNMENT_LEADING;
         auto const g = p.text().layout(m_glyph, ic, 28, 28);
-        p.drawText(g.Get(), Point{.x = 16, .y = 12}, Mix(pal.textDim, pal.primary, sv));
-        TextStyle ts;
-        ts.size = 14.5f;
-        ts.weight = 600;
-        auto const l = p.text().layout(m_label, ts, r.w - 64);
-        DWRITE_TEXT_METRICS tm{};
-        l->GetMetrics(&tm);
-        p.drawText(l.Get(), Point{.x = 52, .y = (r.h - tm.height) / 2}, Mix(pal.text, pal.primary, sv));
+        p.drawText(g.Get(), Point{.x = m_compact ? (r.w - 28) / 2 : 16, .y = 12}, Mix(pal.textDim, pal.primary, sv));
+        if (!m_compact) {
+            TextStyle ts;
+            ts.size = 14.5f;
+            ts.weight = 600;
+            auto const l = p.text().layout(m_label, ts, r.w - 64);
+            DWRITE_TEXT_METRICS tm{};
+            l->GetMetrics(&tm);
+            p.drawText(l.Get(), Point{.x = 52, .y = (r.h - tm.height) / 2}, Mix(pal.text, pal.primary, sv));
+        }
         // the accent bar on the left edge of the selected row
         if (sv > 0.01f) p.fillRound(Rect{.x = 0, .y = r.h / 2 - 11 * sv, .w = 3, .h = 22 * sv}, 1.5f, pal.primary);
     }
@@ -84,8 +93,38 @@ public:
 
 private:
     std::wstring m_glyph, m_label;
-    bool m_selected = false, m_kbFocus = false;
+    bool m_selected = false, m_kbFocus = false, m_compact = false;
     AnimatedFloat m_hover{0}, m_sel{0};
+};
+
+// The breakpoint uses the full body width in logical pixels, before the sidebar consumes its share.
+class ShellBody : public Stack {
+public:
+    ShellBody(std::shared_ptr<Stack> sidebar, std::shared_ptr<Label> heading)
+        : Stack(false), m_sidebar(std::move(sidebar)), m_heading(std::move(heading)) {
+        flex = 1;
+        cross = Align::Stretch;
+        add(m_sidebar);
+    }
+    Size measure(Size avail) override {
+        adapt(avail.w);
+        return Stack::measure(avail);
+    }
+    void arrange(Rect rect) override {
+        adapt(rect.w);
+        Stack::arrange(rect);
+    }
+
+private:
+    void adapt(float availableWidth) {
+        bool const compact = availableWidth < 1120;
+        m_sidebar->width = compact ? 76.0f : 232.0f;
+        m_heading->visible = !compact;
+        for (auto const& child : m_sidebar->children())
+            if (auto* button = dynamic_cast<NavButton*>(child.get())) button->setCompact(compact);
+    }
+    std::shared_ptr<Stack> m_sidebar;
+    std::shared_ptr<Label> m_heading;
 };
 
 // ------------------------------------------------------------------------------------------------ the page area

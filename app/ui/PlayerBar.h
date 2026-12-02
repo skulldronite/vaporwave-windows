@@ -36,7 +36,7 @@ private:
     float m_lastVol = -1, m_lastSpeed = -1;
     uint64_t m_coverToken = 0;
     AnimatedFloat m_lyricsSlot{0};
-    bool m_lastLyrics = false, m_ready = false;
+    bool m_lastLyrics = false, m_ready = false, m_compact = false;
     bool m_pressed = false, m_pulling = false;
     float m_pressY = 0, m_lastY = 0, m_speed = 0;
     double m_lastT = 0;

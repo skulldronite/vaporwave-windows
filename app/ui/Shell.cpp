@@ -83,10 +83,6 @@ Shell::Shell(Window& w) : m_win(w) {
     buildSearch(caption);
     root->add(caption);
 
-    auto const mid = std::make_shared<Stack>(false);
-    mid->flex = 1;
-    mid->cross = Align::Stretch;
-
     // sidebar
     auto side = std::make_shared<Stack>(true);
     side->width = 232;
@@ -127,7 +123,7 @@ Shell::Shell(Window& w) : m_win(w) {
     side->add(std::make_shared<Spacer>(0.0f, 0.0f, 1.0f));
     for (const auto& it : bottom)
         addNav(it);
-    mid->add(side);
+    auto const mid = std::make_shared<ShellBody>(side, libLabel);
 
     // page area
     m_pageHost = std::make_shared<PageHost>(this);

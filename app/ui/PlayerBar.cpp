@@ -120,9 +120,16 @@ PlayerBar::PlayerBar() {
 
 void PlayerBar::arrange(Rect r) {
     m_bounds = r;
+    bool const compact = r.w < 1050;
+    if (compact != m_compact) {
+        m_compact = compact;
+        m_volume->setEnabled(!compact);
+        m_mute->setEnabled(!compact);
+        m_volume->visible = m_mute->visible = !compact;
+    }
     const float pad = 16;
     float const leftW = std::clamp(r.w * 0.27f, 220.0f, 380.0f);
-    float const rightW = std::clamp(r.w * 0.24f, 220.0f, 340.0f);
+    float const rightW = m_compact ? 120.0f : std::clamp(r.w * 0.24f, 220.0f, 340.0f);
     const float cx0 = pad + leftW + 12, cx1 = r.w - pad - rightW - 12;
     float const cw = std::max(200.0f, cx1 - cx0);
     // left: cover + text
@@ -167,11 +174,15 @@ void PlayerBar::arrange(Rect r) {
 // right cluster: [lyrics] heart  queue  mute  volume. The lyrics slot opens / closes, the heart slides with it.
 void PlayerBar::layoutRight() {
     float rx = m_bounds.w - 16;
-    m_volume->arrange(Rect{.x = rx - 104, .y = 34 + kShift, .w = 104, .h = 24});
-    rx -= 104 + 4;
-    for (auto* b : {m_mute.get(), m_queue.get(), m_heart.get()}) {
+    if (!m_compact) {
+        m_volume->arrange(Rect{.x = rx - 104, .y = 34 + kShift, .w = 104, .h = 24});
+        rx -= 104 + 4;
         rx -= 40;
-        b->arrange(Rect{.x = rx, .y = 26 + kShift, .w = 40, .h = 40});
+        m_mute->arrange(Rect{.x = rx, .y = 26 + kShift, .w = 40, .h = 40});
+    }
+    for (auto* button : {m_queue.get(), m_heart.get()}) {
+        rx -= 40;
+        button->arrange(Rect{.x = rx, .y = 26 + kShift, .w = 40, .h = 40});
     }
     float const slot = m_lyricsSlot.value();
     m_lyrics->visible = slot > 0.002f;
