@@ -1,5 +1,16 @@
 # Core regression tests
 
+Count-sort source commit c309626 passed all applicable installed commit hooks, including focused
+PagesGroups.cpp analysis. This documentation checkpoint follows the verified feature.
+
+Count-sort batch (2026-12-02): warning-free Release build, applicable hooks/focused analysis and existing
+five core suites / 33 cases passed (0.27 seconds). Temporary component assertions against Release objects
+passed 118 checks: explicit unequal counts/ties, direction/visibility/focus, sorted Play identity, changed
+snapshots and empty/recovery. Isolated GUI passed at 96 DPI, including 800 x 600. Run app-entry-point component
+checks and GUI sequentially: overlapping registrations caused a Windows media-control conflict in the first
+GUI session; final standalone recheck registered successfully and closed cleanly. HANDOFF.md records evidence
+and limits. No new permanent tests were added; broader test areas remain proposals.
+
 Library-card source commits: ab8976e (hover correction), 1f47128 (menus/Play). Both passed all
 applicable installed commit hooks, including full 106-source analysis for the latter.
 
