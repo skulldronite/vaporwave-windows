@@ -26,6 +26,9 @@ logs to stdout. An inherited data-directory override is replaced. Synthetic file
 no media fixtures or generated state live in the repository. Normal cleanup is checked and affects only that
 process's newly created directory. Separate processes allow parallel CTest runs without shared state.
 
+Search parity recheck (2026-12-02): all five existing suites / 33 cases passed in 0.49 seconds. No additional
+permanent tests were added. Search GUI checks used isolated synthetic data; HANDOFF.md records evidence and limits.
+
 ## First batch
 
 33 named cases across five suites:
@@ -67,6 +70,11 @@ These are proposals, not implemented tests or approval to build more:
   pointer versus keyboard selection after scrolling; parent focus restoration; popup clamping after resize;
   selectable metadata hit testing and clipboard failure paths. These need a controllable host/COM boundary or
   on-screen integration checks. No additional tests are implemented or authorized by this list.
+- Search (scan-only follow-up): cross-field token matching, Unicode, best-score ties after sorting, history's
+  eight-row display and persistence, deferred pick/remove lifetime and focus restoration, preserving detail stacks,
+  narrow header sizing, album-column breakpoint and recycled highlight reset. Native edit Alt+F4 needs a visible
+  integration check with both query text and empty history; headless core tests cannot establish Windows focus or
+  helper-window close routing. No permanent tests or UI refactoring are authorized by this proposal.
 - Artwork: request deduplication, decode failure, LRU eviction, stale recycled-row callbacks and shutdown with work
   pending. A controllable decoder/bitmap boundary would make the asynchronous cases repeatable.
 - Accessibility: disabled/unavailable Invoke/Toggle/Value/RangeValue commands and object lifetime. COM/UI tests
