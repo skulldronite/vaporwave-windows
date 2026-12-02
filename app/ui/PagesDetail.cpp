@@ -30,10 +30,10 @@ public:
         backBtn->a11y.name = L"Back";
         backBtn->tooltip = L"Back";
         head->add(backBtn);
-        m_cover = std::make_shared<ImageView>(d.kind == Detail::Artist ? 74.0f : 16.0f);
+        m_cover = std::make_shared<ImageView>(d.kind == Detail::Artist ? 105.0f : 20.0f);
         m_cover->circle = d.kind == Detail::Artist;
-        m_cover->width = 148;
-        m_cover->height = 148;
+        m_cover->width = 210;
+        m_cover->height = 210;
         m_cover->margin = Insets(8, 0, 12, 0);
         head->add(d.kind == Detail::Playlist ? MakePlaylistCover(m_cover, d.id) : m_cover);
         auto const col = std::make_shared<Stack>(true);
@@ -41,22 +41,27 @@ public:
         col->spacing = 4;
         col->centerMain = true;
         TextStyle k;
-        k.size = 11.5f;
+        k.size = 12;
+        k.tracking = 1.68f;
         k.weight = 700;
         k.trim = false;
         TextStyle t;
-        t.size = 32;
-        t.weight = 700;
+        t.size = 38;
+        t.trim = false;
+        t.maxLines = 2;
+        t.weight = 750;
         TextStyle s;
         s.size = 14;
         s.trim = false;
         static const wchar_t* kinds[] = {L"ALBUM", L"ARTIST", L"GENRE", L"PLAYLIST"};
-        col->add(std::make_shared<Label>(kinds[static_cast<size_t>(d.kind)], k, true));
+        auto const kind = std::make_shared<Label>(kinds[static_cast<size_t>(d.kind)], k);
+        kind->accent = true;
+        col->add(kind);
         m_title = std::make_shared<Label>(L"", t);
         m_meta = std::make_shared<Label>(L"", s, true);
         col->add(m_title);
         if (d.kind == Detail::Album) {
-            m_artist = std::make_shared<Button>(L"", nullptr, false);
+            m_artist = MakeArtistLink();
             m_artist->height = 28;
             m_artist->style.size = 13;
             col->add(m_artist);
@@ -86,6 +91,8 @@ public:
             },
             false);
         buttons->add(play);
+        shuffle->setDice(true);
+        shuffle->tooltip = L"Play a random song and keep shuffling";
         buttons->add(shuffle);
         if (d.kind == Detail::Genre) {
             m_sort = std::make_shared<TrackSortButton>(
@@ -176,7 +183,7 @@ private:
                     meta = a.year != 0 ? std::to_string(a.year) : "";
                     if (!a.artist.empty()) {
                         auto const artist = snap->tracks[static_cast<size_t>(a.tracks[0])].primaryArtist;
-                        m_artist->setLabel(Wide(a.artist));
+                        SetArtistLinkText(*m_artist, Wide(a.artist));
                         m_artist->a11y.name = L"Go to artist: " + Wide(a.artist);
                         m_artist->tooltip = Wide(a.artist);
                         m_artist->maxWidth = -1;

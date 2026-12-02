@@ -2,8 +2,10 @@
 
 #include "util/Log.h"
 
+#include <algorithm>
 #include <format>
 #include <limits>
+#include <vector>
 
 namespace cr {
 
@@ -49,8 +51,8 @@ bool TextEngine::hasSystemFont(const wchar_t* family) {
 }
 
 IDWriteTextFormat* TextEngine::format(const TextStyle& s) {
-    const auto key = std::format(L"{}|{:.2f}|{}|{}|{}|{:.2f}", s.family, s.size, s.weight,
-                                 static_cast<int>(s.align), s.trim, s.lineHeight);
+    const auto key = std::format(L"{}|{:.2f}|{}|{}|{}|{:.2f}|{}", s.family, s.size, s.weight,
+                                 static_cast<int>(s.align), s.trim, s.lineHeight, s.maxLines);
     auto const it = m_formats.find(key);
     if (it != m_formats.end()) return it->second.Get();
     IDWriteFontCollection* col = nullptr;
@@ -64,8 +66,8 @@ IDWriteTextFormat* TextEngine::format(const TextStyle& s) {
     f->SetTextAlignment(s.align);
     if (s.lineHeight > 0)
         f->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, s.lineHeight, s.lineHeight * 0.8f);
-    if (s.trim) {
-        f->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
+    if (s.trim || s.maxLines > 0) {
+        if (s.trim) f->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
         if (m_ellipsis == nullptr) m_gfx->dw()->CreateEllipsisTrimmingSign(f.Get(), &m_ellipsis);
         DWRITE_TRIMMING const t{
             .granularity = DWRITE_TRIMMING_GRANULARITY_CHARACTER, .delimiter = 0, .delimiterCount = 0};
@@ -78,8 +80,9 @@ IDWriteTextFormat* TextEngine::format(const TextStyle& s) {
 ComPtr<IDWriteTextLayout> TextEngine::layout(const std::wstring& text, const TextStyle& style, float maxWidth,
                                              float maxHeight) {
     if (text.size() > std::numeric_limits<UINT32>::max()) return nullptr;
-    const auto key = std::format(L"{}|{:.2f}|{}|{}|{}|{:.2f}|{:.1f}|{:.1f}|{}", style.family, style.size, style.weight,
-                                 static_cast<int>(style.align), style.trim, style.lineHeight, maxWidth, maxHeight, text);
+    const auto key = std::format(L"{}|{:.2f}|{}|{}|{}|{:.2f}|{:.2f}|{}|{:.1f}|{:.1f}|{}", style.family, style.size,
+                                 style.weight, static_cast<int>(style.align), style.trim, style.lineHeight,
+                                 style.tracking, style.maxLines, maxWidth, maxHeight, text);
     auto const it = m_layouts.find(key);
     if (it != m_layouts.end()) {
         m_lru.erase(it->second.it);
@@ -93,6 +96,22 @@ ComPtr<IDWriteTextLayout> TextEngine::layout(const std::wstring& text, const Tex
     if (FAILED(
             m_gfx->dw()->CreateTextLayout(text.c_str(), static_cast<UINT32>(text.size()), f, maxWidth, maxHeight, &l)))
         return nullptr;
+    if (style.tracking != 0) {
+        ComPtr<IDWriteTextLayout1> spaced;
+        if (SUCCEEDED(l.As(&spaced)))
+            spaced->SetCharacterSpacing(style.tracking / 2, style.tracking / 2, 0,
+                                         DWRITE_TEXT_RANGE{.startPosition = 0, .length = static_cast<UINT32>(text.size())});
+    }
+    if (style.maxLines > 0) {
+        UINT32 count = 0;
+        l->GetLineMetrics(nullptr, 0, &count);
+        std::vector<DWRITE_LINE_METRICS> lines(count);
+        if (count > style.maxLines && SUCCEEDED(l->GetLineMetrics(lines.data(), count, &count))) {
+            float height = 0;
+            for (unsigned index = 0; index < style.maxLines; ++index) height += lines[index].height;
+            l->SetMaxHeight(std::min(maxHeight, height));
+        }
+    }
     m_lru.push_front(key);
     m_layouts[key] = Entry{.layout = l, .it = m_lru.begin()};
     while (m_layouts.size() > m_cap) {
@@ -104,7 +123,10 @@ ComPtr<IDWriteTextLayout> TextEngine::layout(const std::wstring& text, const Tex
 
 DWRITE_TEXT_METRICS TextEngine::measure(const std::wstring& text, const TextStyle& style, float maxWidth) {
     DWRITE_TEXT_METRICS m{};
-    if (auto const l = layout(text, style, maxWidth)) l->GetMetrics(&m);
+    if (auto const l = layout(text, style, maxWidth)) {
+        l->GetMetrics(&m);
+        if (style.maxLines > 0) m.height = std::min(m.height, l->GetMaxHeight());
+    }
     return m;
 }
 

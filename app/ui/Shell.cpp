@@ -109,8 +109,8 @@ Shell::Shell(Window& w) : m_win(w) {
                         {.d = Dest::Genres, .glyph = icon::Genre, .name = L"Genres"},
                         {.d = Dest::Playlists, .glyph = icon::Playlist, .name = L"Playlists"},
                         {.d = Dest::Favourites, .glyph = icon::Heart, .name = L"Favourites"}};
-    const Item bottom[] = {{.d = Dest::Effects, .glyph = icon::Equalizer, .name = L"FX Studio"},
-                           {.d = Dest::Files, .glyph = icon::File, .name = L"Files"},
+    const Item bottom[] = {{.d = Dest::Effects, .glyph = icon::Bolt, .name = L"FX Studio"},
+                           {.d = Dest::Files, .glyph = icon::FolderOpen, .name = L"Files"},
                            {.d = Dest::Settings, .glyph = icon::Settings, .name = L"Settings"}};
     auto const addNav = [&](const Item& it) {
         Dest const d = it.d;

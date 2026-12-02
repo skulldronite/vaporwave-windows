@@ -187,7 +187,11 @@ public:
     bool ok() const { return m_bmp != nullptr; }
     Size measure(Size) override { return Size{.w = kSize, .h = kSize}; }
     void setZoom(float z) {
-        m_zoom = std::clamp(z, 1.0f, 4.0f);
+        float const zoom = std::clamp(z, 1.0f, 6.0f);
+        float const ratio = zoom / m_zoom;
+        m_ox *= ratio;
+        m_oy *= ratio;
+        m_zoom = zoom;
         clampOffset();
         invalidate();
     }
@@ -284,7 +288,7 @@ void ShowCropper(uint64_t pid, const std::wstring& file) {
         H()->showToast(L"That picture could not be opened");
         return;
     }
-    auto const card = std::make_shared<ModalCard>(L"Crop the picture", 400.0f);
+    auto const card = std::make_shared<ModalCard>(L"Crop artwork", 400.0f);
     auto const view = std::make_shared<CropView>(std::move(img));
     if (!view->ok()) {
         H()->showToast(L"That picture could not be shown");
@@ -301,10 +305,11 @@ void ShowCropper(uint64_t pid, const std::wstring& file) {
     zoom->height = 24;
     zoom->alwaysShowThumb = true;
     zoom->a11y.name = L"Zoom";
-    zoom->onChange = [v = view.get()](float val, bool) { v->setZoom(1 + 3 * val); };
-    view->onZoom = [z = zoom.get()](float zm) { z->setValue((zm - 1) / 3); };
+    zoom->onChange = [v = view.get()](float val, bool) { v->setZoom(1 + 5 * val); };
+    view->onZoom = [z = zoom.get()](float zm) { z->setValue((zm - 1) / 5); };
     zoomRow->add(zoom);
     card->add(zoomRow);
+    card->add(DimLabel(L"Drag to move the picture, scroll or use the slider to zoom.", 12.5f, 400));
     std::weak_ptr<CropView> const wv = view;
     card->add(ButtonRow(
         {std::make_shared<Button>(

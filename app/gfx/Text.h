@@ -15,6 +15,8 @@ struct TextStyle {
     const wchar_t* family = L"Segoe UI Variable Text";
     float size = 14;
     float lineHeight = 0;  // zero uses the font's natural line spacing
+    float tracking = 0;    // extra space between characters, in logical pixels
+    unsigned maxLines = 0;  // zero allows all lines
     int weight = 400;  // 400 normal, 600 semi-bold, 700 bold
     DWRITE_TEXT_ALIGNMENT align = DWRITE_TEXT_ALIGNMENT_LEADING;
     bool trim = true;  // single line, "..." when it does not fit

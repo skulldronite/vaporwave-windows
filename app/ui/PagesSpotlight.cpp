@@ -27,7 +27,8 @@ public:
         text->spacing = 4;
         text->centerMain = true;
         TextStyle label;
-        label.size = 11.5f;
+        label.size = 12;
+        label.tracking = 1.68f;
         label.weight = 700;
         label.trim = false;
         static const wchar_t* kinds[] = {L"RECENTLY ADDED", L"MOST PLAYED", L"RECENTLY PLAYED"};
@@ -35,8 +36,10 @@ public:
         category->accent = true;
         text->add(category);
         TextStyle title;
-        title.size = 32;
-        title.weight = 700;
+        title.size = 38;
+        title.trim = false;
+        title.maxLines = 2;
+        title.weight = 750;
         text->add(std::make_shared<Label>(SpotlightTitle(kind), title));
         TextStyle meta;
         meta.size = 14;

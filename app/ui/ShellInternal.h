@@ -49,7 +49,7 @@ public:
         if (!m_compact) {
             TextStyle ts;
             ts.size = 14.5f;
-            ts.weight = 600;
+            ts.weight = 500;
             auto const l = p.text().layout(m_label, ts, r.w - 64);
             DWRITE_TEXT_METRICS tm{};
             l->GetMetrics(&tm);

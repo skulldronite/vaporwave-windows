@@ -44,14 +44,16 @@ void Slider::paint(Painter& p) {
     bool const showFocus = a11y.enabled && m_kbFocus;
     float const thumbVisibility = alwaysShowThumb ? 1.0f : std::max(hv, m_drag ? 1.0f : 0.0f);
     float const showThumb = a11y.enabled ? thumbVisibility : 0.0f;
-    float const rad = (6.0f + 1.5f * (m_drag ? 1.0f : 0.0f)) * (alwaysShowThumb ? 1.0f : std::max(0.4f, showThumb));
+    float const rad = 7.0f + (m_drag ? 0.5f : 0.0f);
+    float const thumbAlpha = showFocus ? 1.0f : showThumb;
+    Color const thumbInk = WithAlpha(pal.dark ? Color{.r = 1, .g = 1, .b = 1, .a = 1} : f, opacity * thumbAlpha);
     if (vertical) {
         const float cx = r.w / 2, y = r.h * (1 - m_value);
         p.fillRound(Rect{.x = cx - th / 2, .y = 0, .w = th, .h = r.h}, th / 2, trackColor);
         p.fillRound(Rect{.x = cx - th / 2, .y = std::min(y, r.h - th), .w = th, .h = std::max(th, r.h - y)}, th / 2, f);
         if (showThumb > 0.01f || showFocus) {
             float const ty = std::clamp(y, rad, r.h - rad);
-            p.fillEllipse(Point{.x = cx, .y = ty}, rad, rad, pal.dark ? Color{.r = 1, .g = 1, .b = 1, .a = 1} : f);
+            p.fillEllipse(Point{.x = cx, .y = ty}, rad, rad, thumbInk);
             if (showFocus)
                 p.strokeRound(Rect{.x = cx - rad - 3, .y = ty - rad - 3, .w = 2 * rad + 6, .h = 2 * rad + 6}, rad + 3,
                               2, pal.primary);
@@ -64,8 +66,7 @@ void Slider::paint(Painter& p) {
     float const x = r.w * m_value;
     p.fillRound(Rect{.x = 0, .y = cy - th / 2, .w = std::max(th, x), .h = th}, th / 2, f);
     if (showThumb > 0.01f || showFocus) {
-        p.fillEllipse(Point{.x = std::clamp(x, rad, r.w - rad), .y = cy}, rad, rad,
-                      pal.dark ? Color{.r = 1, .g = 1, .b = 1, .a = 1} : f);
+        p.fillEllipse(Point{.x = std::clamp(x, rad, r.w - rad), .y = cy}, rad, rad, thumbInk);
         if (showFocus)
             p.strokeRound(Rect{.x = x - rad - 3, .y = cy - rad - 3, .w = 2 * rad + 6, .h = 2 * rad + 6}, rad + 3, 2,
                           pal.primary);

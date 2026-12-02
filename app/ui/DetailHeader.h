@@ -5,4 +5,6 @@ namespace cr {
 // Back, artwork, text and actions; action rows wrap beneath the artwork on narrow pages.
 std::shared_ptr<Widget> MakeDetailHeader();
 std::shared_ptr<Widget> MakeDetailActions();
+std::shared_ptr<Button> MakeArtistLink();
+void SetArtistLinkText(Button& link, const std::wstring& name);
 }  // namespace cr
