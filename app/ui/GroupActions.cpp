@@ -24,6 +24,7 @@ std::vector<int> GroupTracks(const Detail& group) {
         for (auto const& genre : snapshot->genres)
             if (genre.name == group.key) return SortedTracks(genre.tracks, TrackSort::Artist, true);
         break;
+    case Detail::Spotlight:
     case Detail::Playlist:
         break;
     }

@@ -316,6 +316,7 @@ public:
     bool key(const KeyEvent& e) override;
     void focusChanged(bool f) override;
     void setLabel(std::wstring l);
+    void setEnabled(bool on);
     void setDice(bool on) {
         m_dice = on;
         invalidateLayout();

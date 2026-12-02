@@ -11,13 +11,13 @@ namespace cr {
 
 enum class Dest : std::uint8_t { Tracks, Albums, Artists, Genres, Playlists, Favourites, Effects, Files, Settings };
 
-// one album / artist / genre / playlist opened from a grid
+// One library group, playlist or spotlight opened from its overview.
 struct Detail {
-    enum class Kind : std::uint8_t { Album, Artist, Genre, Playlist };
+    enum class Kind : std::uint8_t { Album, Artist, Genre, Playlist, Spotlight };
     using enum Kind;
     Kind kind = Album;
     std::string key;  // album key, artist name or genre name
-    uint64_t id = 0;  // playlist id
+    uint64_t id = 0;  // playlist id or SpotlightKind value
 };
 
 // something shown in the page area

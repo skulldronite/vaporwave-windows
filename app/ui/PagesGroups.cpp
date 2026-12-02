@@ -9,6 +9,8 @@
 #include "ui/PlaylistActions.h"
 #include "ui/Scroll.h"
 #include "ui/Shell.h"
+#include "ui/Spotlights.h"
+#include "ui/TrackSections.h"
 #include "util/Text.h"
 
 #include <algorithm>
@@ -124,11 +126,13 @@ public:
         m_items->bind = [this](Widget& w, int i) { bindCard(dynamic_cast<CoverCard&>(w), i); };
         m_scroll = std::make_shared<ScrollView>();
         m_scroll->flex = 1;
-        m_scroll->setContent(m_items);
         m_scroll->a11y.role = Role::List;
         m_scroll->a11y.name = names[static_cast<int>(kind)];
         m_scroll->bubbleText = [this](float offset) -> std::wstring {
             if (m_groups.empty()) return L"";
+            float const leadingHeight = m_leading ? m_leading->bounds().h : 0.0f;
+            offset -= leadingHeight;
+            if (offset < 0) return L"";
             float const rowH = m_items->itemHeight + m_items->gapY;
             int const row = std::max(0, static_cast<int>((offset - 4) / std::max(1.0f, rowH)));
             int const idx = std::clamp(row * std::max(1, m_cols()), 0, static_cast<int>(m_groups.size()) - 1);
@@ -142,7 +146,25 @@ public:
             glyphs[static_cast<size_t>(kind)], playlists ? L"No playlists yet" : L"Nothing here yet",
             playlists ? L"Create one here, or use \"Add to playlist\" on any song."
                       : L"Add your music folder in Settings and your library will fill in.");
-        add(m_empty);
+        if (playlists) {
+            m_leading = std::make_shared<Stack>(true);
+            m_leading->cross = Align::Stretch;
+            m_leading->padding = Insets(24, 8, 24, 0);
+            m_leading->spacing = 16;
+            m_spotlights = MakeSpotlightTiles();
+            m_leading->add(m_spotlights);
+            TextStyle heading;
+            heading.size = 18;
+            heading.weight = 650;
+            m_leading->add(std::make_shared<Label>(L"Your playlists", heading));
+            m_empty->height = 200;
+            m_empty->flex = 0;
+            m_leading->add(m_empty);
+            m_scroll->setContent(MakeTrackSections(m_leading, m_items));
+        } else {
+            add(m_empty);
+            m_scroll->setContent(m_items);
+        }
         recompute();
         m_seenLib = Ctl().libSerial;
         m_seenUser = Ctl().userSerial;
@@ -319,7 +341,8 @@ private:
             std::to_string(m_groups.size()) + " " + unit[static_cast<int>(m_kind)] + (m_groups.size() == 1 ? "" : "s");
         if (m_kind == Kind::Playlists && m_groups.empty() && m_filter.empty()) s = "No playlists yet";
         m_sub->setTextNoLayout(Wide(s));
-        SetPageSectionVisible(*m_scroll, !m_groups.empty());
+        if (m_spotlights) RefreshSpotlightTiles(*m_spotlights);
+        SetPageSectionVisible(*m_scroll, m_kind == Kind::Playlists || !m_groups.empty());
         SetPageSectionVisible(*m_empty, m_groups.empty());
         invalidateLayout();
     }
@@ -390,6 +413,8 @@ private:
     }
 
     Kind m_kind;
+    std::shared_ptr<Stack> m_leading;
+    std::shared_ptr<Widget> m_spotlights;
     std::shared_ptr<EmptyState> m_empty;
     std::shared_ptr<Label> m_title, m_sub;
     std::shared_ptr<Button> m_sortBtn;

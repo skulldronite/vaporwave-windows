@@ -18,15 +18,33 @@ void Button::setLabel(std::wstring l) {
     a11y.name = m_label;
     invalidateLayout();
 }
+void Button::setEnabled(bool on) {
+    if (a11y.enabled == on) return;
+    a11y.enabled = on;
+    if (!on) {
+        if (H() != nullptr) {
+            if (m_down) H()->capture(nullptr);
+            if (H()->focus() == this) H()->setFocus(nullptr);
+            if (m_isHover) H()->setCursor(IDC_ARROW);
+        }
+        m_down = m_isHover = m_kbFocus = m_rolling = false;
+        m_rollStep = -1;
+        m_hover.set(0);
+        m_press.set(0);
+    }
+    invalidate();
+}
 Size Button::measure(Size) {
     auto const m = H()->text().measure(m_label, style);
     return Size{.w = std::ceil(m.widthIncludingTrailingWhitespace) + 36 + (m_dice ? 29.0f : 0.0f), .h = 40};
 }
 void Button::paint(Painter& p) {
+    bool const enabled = a11y.enabled;
+    if (!enabled) p.pushOpacity(0.4f);
     const Palette& pal = Pal();
     Rect const r = localBounds();
     float const rad = r.h / 2;
-    const float hv = m_hover.value(), pr = m_press.value();
+    const float hv = enabled ? m_hover.value() : 0.0f, pr = enabled ? m_press.value() : 0.0f;
     if (filled) {
         p.fillRound(r, rad, pal.primary);
         p.fillRound(r, rad, WithAlpha(pal.onPrimary, 0.10f * hv + 0.12f * pr));
@@ -35,7 +53,8 @@ void Button::paint(Painter& p) {
                     WithAlpha(pal.dark ? Color{.r = 1, .g = 1, .b = 1, .a = 1} : Color{.r = 0, .g = 0, .b = 0, .a = 1},
                               0.07f + 0.07f * hv + 0.08f * pr));
     }
-    if (m_kbFocus) p.strokeRound(Rect{.x = r.x - 3, .y = r.y - 3, .w = r.w + 6, .h = r.h + 6}, rad + 3, 2, pal.primary);
+    if (enabled && m_kbFocus)
+        p.strokeRound(Rect{.x = r.x - 3, .y = r.y - 3, .w = r.w + 6, .h = r.h + 6}, rad + 3, 2, pal.primary);
     TextStyle s = style;
     s.align = DWRITE_TEXT_ALIGNMENT_CENTER;
     auto const l = p.text().layout(m_label, s, r.w - (m_dice ? 29.0f : 0.0f));
@@ -87,14 +106,17 @@ void Button::paint(Painter& p) {
                 invalidate();
         }
     }
+    if (!enabled) p.popOpacity();
 }
 void Button::hover(bool on) {
+    on = on && a11y.enabled;
     m_isHover = on;
     m_hover.animateTo(on ? 1.0f : 0.0f, 120);
     H()->setCursor(on ? IDC_HAND : IDC_ARROW);
     invalidate();
 }
 bool Button::pointer(const PointerEvent& e) {
+    if (!a11y.enabled) return e.type == PointerEvent::Down || e.type == PointerEvent::Up;
     if (e.button == 1 && e.type == PointerEvent::Down) {
         m_down = true;
         m_press.animateTo(1, 80);
@@ -114,6 +136,7 @@ bool Button::pointer(const PointerEvent& e) {
     return e.type == PointerEvent::Down || e.type == PointerEvent::Up;
 }
 bool Button::key(const KeyEvent& e) {
+    if (!a11y.enabled) return false;
     if (e.vk == VK_SPACE || e.vk == VK_RETURN) {
         m_kbFocus = true;
         m_press.animateTo(1, 60);
@@ -125,7 +148,7 @@ bool Button::key(const KeyEvent& e) {
     return false;
 }
 void Button::focusChanged(bool f) {
-    m_kbFocus = f && H()->focusVisible();
+    m_kbFocus = f && a11y.enabled && H()->focusVisible();
     invalidate();
 }
 void Button::fire() {

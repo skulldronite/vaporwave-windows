@@ -9,6 +9,7 @@
 #include "ui/Icons.h"
 #include "ui/PlaylistActions.h"
 #include "ui/Shell.h"
+#include "ui/Spotlights.h"
 #include "ui/TrackList.h"
 #include "ui/TrackSortControls.h"
 #include "util/Text.h"
@@ -164,6 +165,8 @@ private:
             m_artist->setLabel(L"");
         }
         switch (m_d.kind) {
+        case Detail::Spotlight:
+            break;
         case Detail::Album:
             for (const auto& a : snap->albums)
                 if (!a.tracks.empty() && snap->tracks[static_cast<size_t>(a.tracks[0])].albumKey == m_d.key) {
@@ -302,6 +305,10 @@ private:
 }  // namespace
 
 std::shared_ptr<Page> MakeDetailPage(const Detail& d, std::function<void()> back) {
+    if (d.kind == Detail::Spotlight) {
+        auto const kind = d.id < 3 ? static_cast<SpotlightKind>(d.id) : SpotlightKind::RecentlyAdded;
+        return MakeSpotlightPage(kind, std::move(back));
+    }
     return std::make_shared<DetailPage>(d, std::move(back));
 }
 
