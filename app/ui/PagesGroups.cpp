@@ -22,7 +22,7 @@ struct Group {
     std::string title, subtitle, artistLower, titleLower;
     int coverTrack = -1;    // snapshot index of the song whose cover is shown
     std::string customArt;  // a playlist's own picture
-    int count = 0, year = 0;
+    int count = 0, albumCount = 0, year = 0;
     int64_t added = 0;
     Detail detail;
 };
@@ -85,6 +85,9 @@ public:
                 MenuItem it;
                 it.label = sortNames()[static_cast<size_t>(k)];
                 it.glyph = SortGlyph(it.label.c_str());
+                if (it.label == L"Most Tracks") it.glyph = icon::Up;
+                if (it.label == L"Least Tracks") it.glyph = icon::Down;
+                if (it.label == L"Albums") it.glyph = icon::Album;
                 it.systemIcon = true;
                 it.checked = k == m_sort;
                 it.onClick = [this, k] {
@@ -167,8 +170,9 @@ private:
         return std::max(1, static_cast<int>(std::floor((m_scroll->bounds().w - 12 - 24 + 4) / (190.0f + 4))));
     }
     const std::vector<const wchar_t*>& sortNames() const {
-        static const std::vector<const wchar_t*> albums = {L"Name", L"Artist", L"Year", L"Date added"};
-        static const std::vector<const wchar_t*> artists = {L"Name", L"Songs", L"Date added"};
+        static const std::vector<const wchar_t*> albums = {L"Name",       L"Artist",      L"Year",
+                                                           L"Date added", L"Most Tracks", L"Least Tracks"};
+        static const std::vector<const wchar_t*> artists = {L"Name", L"Songs", L"Date added", L"Albums"};
         static const std::vector<const wchar_t*> genres = {L"Name", L"Songs"};
         static const std::vector<const wchar_t*> lists = {L"Name", L"Songs"};
         switch (m_kind) {
@@ -212,6 +216,7 @@ private:
                              std::to_string(a.tracks.size()) + " songs";
                 g.coverTrack = a.coverTrack;
                 g.count = static_cast<int>(a.tracks.size());
+                g.albumCount = a.albumCount;
                 g.added = a.latestAdded;
                 g.detail = Detail{.kind = Detail::Artist, .key = a.name, .id = 0};
                 m_groups.push_back(std::move(g));
@@ -268,6 +273,14 @@ private:
                     c = a.year < b.year ? -1 : 1;
                 else
                     c = vw::CompareNoCase(a.title, b.title);
+            } else if (!wcscmp(name, L"Most Tracks") || !wcscmp(name, L"Least Tracks")) {
+                if (a.count == b.count) return vw::CompareNoCase(a.title, b.title) < 0;
+                return !wcscmp(name, L"Most Tracks") ? a.count > b.count : a.count < b.count;
+            } else if (!wcscmp(name, L"Albums")) {
+                if (a.albumCount != b.albumCount)
+                    c = a.albumCount > b.albumCount ? -1 : 1;
+                else
+                    c = vw::CompareNoCase(a.title, b.title);
             } else if (!wcscmp(name, L"Songs")) {
                 if (a.count != b.count)
                     c = a.count < b.count ? -1 : 1;
@@ -290,6 +303,7 @@ private:
         m_scroll->scrollTo(keepScroll ? off : 0, false);
         m_sortBtn->setLabel(
             sortNames()[static_cast<size_t>(std::min(m_sort, static_cast<int>(sortNames().size()) - 1))]);
+        SetPageSectionVisible(*m_dirBtn, m_kind != Kind::Albums || m_sort < 4);
         m_dirBtn->setGlyph(m_asc ? L"\xE74A" : L"\xE74B");
         static const char* unit[] = {"album", "artist", "genre", "playlist"};
         std::string s =
