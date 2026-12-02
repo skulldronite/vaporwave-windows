@@ -1,5 +1,16 @@
 # Core regression tests
 
+Album-detail feature commit 3332bd6 passed all installed hooks, including full 107-source analysis.
+This approved documentation checkpoint follows it. Album-detail batch (2026-12-02): warning-free final Release
+build; existing five core suites / 33 cases passed in 0.24 seconds. Full 107-source analysis completed with
+one capture finding, corrected at its cause; all installed hooks/focused analysis for corrected sources passed.
+Temporary checks against final Release objects passed 220 assertions, including the exact minimum content
+width and a long artist caption. Isolated GUI at 96 DPI passed at 1280 x 800, 800 x 600 and maximized 1600 x 860, including disc
+boundaries, numbers, correct disc-2 playback, More menus, artist navigation by click and keyboard, and single-disc
+heading omission. HANDOFF.md records exact evidence, initial corrected findings and limits. No permanent tests.
+Further permanent-test proposal only: disc/display-row mapping, per-disc number fallback and header geometry
+could receive focused regression coverage later; none is authorized or added in this batch.
+
 Count-sort source commit c309626 passed all applicable installed commit hooks, including focused
 PagesGroups.cpp analysis. This documentation checkpoint follows the verified feature.
 
