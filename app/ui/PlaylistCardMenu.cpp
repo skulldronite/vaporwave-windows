@@ -1,0 +1,46 @@
+#include "ui/ArtDialogs.h"
+#include "ui/Controls.h"
+#include "ui/Icons.h"
+#include "ui/PlaylistActions.h"
+
+namespace cr {
+void ShowPlaylistCardMenu(uint64_t id, Point at) {
+  ShowMenu({{.label = L"Play",
+             .glyph = icon::Play,
+             .shortcut = L"",
+             .onClick = [id] { PlayPlaylist(id); },
+             .systemIcon = true,
+             .children = {}},
+            {.label = L"Shuffle",
+             .glyph = icon::Shuffle,
+             .shortcut = L"",
+             .onClick = [id] { PlayPlaylist(id, true); },
+             .systemIcon = true,
+             .children = {}},
+            {.label = {},
+             .glyph = {},
+             .shortcut = {},
+             .onClick = nullptr,
+             .separator = true,
+             .children = {}},
+            {.label = L"Change artwork...",
+             .glyph = icon::Edit,
+             .shortcut = L"",
+             .onClick = [id] { ShowPlaylistArtwork(id); },
+             .systemIcon = true,
+             .children = {}},
+            {.label = L"Rename",
+             .glyph = icon::Edit,
+             .shortcut = L"",
+             .onClick = [id] { RenamePlaylist(id); },
+             .systemIcon = true,
+             .children = {}},
+            {.label = L"Delete",
+             .glyph = icon::Delete,
+             .shortcut = L"",
+             .onClick = [id] { DeletePlaylist(id); },
+             .systemIcon = true,
+             .children = {}}},
+           at);
+}
+}  // namespace cr

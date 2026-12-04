@@ -15,10 +15,10 @@ std::string Narrow(const std::wstring& w);
 std::string Lower(const std::string& s);
 
 inline std::filesystem::path PathFromUtf8(const std::string& utf8) {
-    return {Widen(utf8)};
+  return {Widen(utf8)};
 }
 inline std::string PathToUtf8(const std::filesystem::path& p) {
-    return Narrow(p.wstring());
+  return Narrow(p.wstring());
 }
 
 // Converts text in a legacy single byte code page (ISO-8859-1 / Windows-1252) to UTF-8.

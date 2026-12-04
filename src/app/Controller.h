@@ -18,98 +18,100 @@
 namespace vw {
 
 class Controller {
-public:
-    Controller();
-    ~Controller();
-    Controller(const Controller&) = delete;
-    Controller& operator=(const Controller&) = delete;
-    Controller(Controller&&) = delete;
-    Controller& operator=(Controller&&) = delete;
+ public:
+  Controller();
+  ~Controller();
+  Controller(const Controller&) = delete;
+  Controller& operator=(const Controller&) = delete;
+  Controller(Controller&&) = delete;
+  Controller& operator=(Controller&&) = delete;
 
-    void init();  // loads user data + library cache, starts audio, restores the last track
-    void shutdown();
+  void init();  // loads user data + library cache, starts audio, restores the last track
+  void shutdown();
 
-    // Called regularly by the UI (about 30 times a second): polls the engine, advances the queue,
-    // credits plays, flushes saved data.
-    void tick(double dtSec);
+  // Called regularly by the UI (about 30 times a second): polls the engine, advances the queue,
+  // credits plays, flushes saved data.
+  void tick(double);
 
-    // ---- state (read-only for the UI) ----
-    AudioEngine audio;
-    Library lib;
-    UserData user;
-    PlaybackQueue queue;
-    std::shared_ptr<const LibrarySnapshot> snap;
-    Track cur;
-    bool hasCur = false;
-    Lyrics lyrics;
-    uint64_t trackSerial = 0;  // bumps every time a different/new track is loaded
-    uint64_t queueSerial = 0;  // bumps whenever the queue changes
-    uint64_t libSerial = 0;    // bumps whenever the library snapshot was replaced
-    uint64_t userSerial = 0;   // bumps on favourite / playlist / stats changes made through the controller
+  // state (read-only for the UI)
+  AudioEngine audio;
+  Library lib;
+  UserData user;
+  PlaybackQueue queue;
+  std::shared_ptr<const LibrarySnapshot> snap;
+  Track cur;
+  bool hasCur = false;
+  Lyrics lyrics;
+  uint64_t trackSerial = 0;  // bumps every time a different/new track is loaded
+  uint64_t queueSerial = 0;  // bumps whenever the queue changes
+  uint64_t libSerial = 0;    // bumps whenever the library snapshot was replaced
+  uint64_t userSerial =
+      0;  // bumps on favourite / playlist / stats changes made through the controller
 
-    // ---- notifications ----
-    std::function<void(const std::string&)> onToast;
+  // notifications
+  std::function<void(const std::string&)> onToast;
 
-    // ---- actions ----
-    void playIds(const std::vector<TrackId>& ids, int start, bool shuffle);
-    void playIndices(const std::vector<int>& snapIdx, int startPos, bool shuffle = false);
-    void shuffleIndices(const std::vector<int>& snapIdx);
-    void playQueuePosition(int pos);
-    void togglePlay();
-    void nextTrack();
-    void prevTrack();
-    void seekRelative(double sec);
-    void seekTo(double sec);
-    void queueTrack(TrackId id, bool playNext);
-    void queueTracks(const std::vector<TrackId>& ids, bool playNext);
-    void command(MediaCommand cmd);
-    void setSmtc(Smtc* smtc);
+  // actions
+  void playIds(const std::vector<TrackId>& ids, int start, bool shuffle);
+  void playIndices(const std::vector<int>& idx, int startPos, bool shuffle = false);
+  void shuffleIndices(const std::vector<int>& idx);
+  void playQueuePosition(int pos);
+  void togglePlay();
+  void nextTrack();
+  void prevTrack();
+  void seekRelative(double sec);
+  void seekTo(double sec);
+  void queueTrack(TrackId id, bool playNext);
+  void queueTracks(const std::vector<TrackId>& ids, bool playNext);
+  void command(MediaCommand cmd);
+  void setSmtc(Smtc* smtc);
 
-    void setShuffle(bool on);
-    RepeatMode cycleRepeat();
-    void setVolume(float v);
-    void setMuted(bool m);
-    bool muted() const { return m_muted; }
-    void applySettingsToEngine();
+  void setShuffle(bool on);
+  RepeatMode cycleRepeat();
+  void setVolume(float v);
+  void setMuted(bool m);
+  bool muted() const { return m_muted; }
+  void applySettingsToEngine();
 
-    void toggleFavourite(TrackId id);
-    void notifyUserChanged() {
-        ++userSerial;
-        user.markDirty();
-    }
+  void toggleFavourite(TrackId id);
+  void notifyUserChanged() {
+    ++userSerial;
+    user.markDirty();
+  }
 
-    // Opens files / folders dropped on the window or chosen in a dialog (plays the first, queues the rest).
-    void openPaths(const std::vector<std::string>& paths);
-    void addLibraryFolder(const std::string& dirUtf8);
-    void removeLibraryFolder(const std::string& dirUtf8);
+  // Opens files / folders dropped on the window or chosen in a dialog (plays the first, queues the
+  // rest).
+  void openPaths(const std::vector<std::string>& paths);
+  void addLibraryFolder(const std::string& dir);
+  void removeLibraryFolder(const std::string& dir);
 
-    std::vector<TrackId> idsOf(const std::vector<int>& idx) const;
-    bool resolve(TrackId id, Track& out) const { return lib.resolve(id, out); }
-    const Track* trackAt(int snapIndex) const {
-        return snap && snapIndex >= 0 && std::cmp_less(snapIndex, snap->tracks.size())
-                   ? &snap->tracks[static_cast<size_t>(snapIndex)]
-                   : nullptr;
-    }
-    void toast(const std::string& text) {
-        if (onToast) onToast(text);
-    }
-    void saveSession();
+  std::vector<TrackId> idsOf(const std::vector<int>& idx) const;
+  bool resolve(TrackId id, Track& out) const { return lib.resolve(id, out); }
+  const Track* trackAt(int snapIndex) const {
+    return snap && snapIndex >= 0 && std::cmp_less(snapIndex, snap->tracks.size())
+               ? &snap->tracks[static_cast<size_t>(snapIndex)]
+               : nullptr;
+  }
+  void toast(const std::string& text) {
+    if (onToast) onToast(text);
+  }
+  void saveSession();
 
-private:
-    void loadCurrent(bool autoplay, double startSec = 0.0);
-    void clearCurrent();
-    void creditPlayback();
-    void restoreLastSession();
-    void playExternal(const std::string& path, const std::vector<std::string>& more);
+ private:
+  void loadCurrent(bool autoplay, double startSec = 0.0);
+  void clearCurrent();
+  void creditPlayback();
+  void restoreLastSession();
+  void playExternal(const std::string& path, const std::vector<std::string>& more);
 
-    Smtc* m_smtc = nullptr;
-    double m_playedSec = 0, m_lastRenderedSec = 0;
-    bool m_credited = false;
-    int m_failStreak = 0;
-    double m_lastSavedPos = 0;
-    bool m_muted = false;
-    float m_preMuteVolume = 0.85f;
-    bool m_wasPlaying = false;
+  Smtc* m_smtc = nullptr;
+  double m_playedSec = 0, m_lastRenderedSec = 0;
+  bool m_credited = false;
+  int m_failStreak = 0;
+  double m_lastSavedPos = 0;
+  bool m_muted = false;
+  float m_preMuteVolume = 0.85f;
+  bool m_wasPlaying = false;
 };
 
 }  // namespace vw

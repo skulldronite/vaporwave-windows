@@ -1,7 +1,7 @@
 #pragma once
 #include <cstdint>
-// Building blocks shared by the Settings, FX Studio and Files pages: cards, section headings, switch rows, pill
-// choices, a labelled slider, the colour picker and the live spectrum.
+// Building blocks shared by the Settings, FX Studio and Files pages: cards, section headings,
+// switch rows, pill choices, a labelled slider, the colour picker and the live spectrum.
 #include "ui/Controls.h"
 #include "ui/Scroll.h"
 #include "ui/Shell.h"
@@ -17,176 +17,178 @@ namespace cr {
 
 // a rounded panel behind its children
 class Panel : public Stack {
-public:
-    enum class Level : std::uint8_t { Container, High, PrimaryFaint };
-    using enum Level;
-    explicit Panel(bool vertical, Level level = Container, float radius = 18)
-        : Stack(vertical), level(level), radius(radius) {}
-    void paint(Painter& p) override;
-    Level level;
-    float radius;
-    bool outline = false;  // a thin accent border (the Files hero)
+ public:
+  enum class Level : std::uint8_t { Container, High, PrimaryFaint };
+  using enum Level;
+  explicit Panel(bool vertical, Level level = Container, float radius = 18)
+      : Stack(vertical), level(level), radius(radius) {}
+  void paint(Painter& p) override;
+  Level level;
+  float radius;
+  bool outline = false;  // a thin accent border (the Files hero)
 };
 
 // a Panel that can be clicked (the recent-files rows)
 class ClickPanel : public Panel {
-public:
-    ClickPanel() : Panel(false, Container, 14) {
-        focusable = true;
-        a11y.role = Role::Button;
-    }
-    void paint(Painter& p) override;
-    bool pointer(const PointerEvent& e) override;
-    void hover(bool on) override;
-    bool key(const KeyEvent& e) override;
-    bool invokable() const override { return true; }
-    void invoke() override {
-        if (onClick) onClick();
-    }
-    std::function<void()> onClick;
+ public:
+  ClickPanel() : Panel(false, Container, 14) {
+    focusable = true;
+    a11y.role = Role::Button;
+  }
+  void paint(Painter& p) override;
+  bool pointer(const PointerEvent& e) override;
+  void hover(bool on) override;
+  bool key(const KeyEvent& e) override;
+  bool invokable() const override { return true; }
+  void invoke() override {
+    if (onClick) onClick();
+  }
+  std::function<void()> onClick;
 
-private:
-    AnimatedFloat m_hover{0};
+ private:
+  AnimatedFloat m_hover{0};
 };
 
 std::shared_ptr<Label> IconGlyph(const wchar_t* glyph, float size, bool accent = true);
 std::shared_ptr<Stack> SectionHead(const wchar_t* glyph, const std::wstring& title,
                                    const std::shared_ptr<Widget>& right = nullptr);
 std::shared_ptr<Stack> SwitchRow(const std::wstring& title, const std::wstring& desc, bool on,
-                                 std::function<void(bool)> onChange, std::shared_ptr<Switch>* out = nullptr);
+                                 std::function<void(bool)> onChange,
+                                 std::shared_ptr<Switch>* out = nullptr);
 std::shared_ptr<Label> DimLabel(const std::wstring& text, float size = 13, int weight = 600);
 
 // a row of choices; the chosen one is filled
 class Pills : public Stack {
-public:
-    Pills(const std::vector<std::wstring>& names, const std::function<void(int)>& onPick);
-    void select(int i);
-    int selected() const { return m_sel; }
+ public:
+  Pills(const std::vector<std::wstring>& names, const std::function<void(int)>& onPick);
+  void select(int i);
 
-private:
-    std::vector<std::shared_ptr<Button>> m_btns;
-    int m_sel = -1;
+ private:
+  std::vector<std::shared_ptr<Button>> m_btns;
+  int m_sel = -1;
 };
 
 // "icon  Label ......... [reset] 1.25x" with the slider underneath
 class SliderRow : public Stack {
-public:
-    SliderRow(const wchar_t* glyph, const std::wstring& label, double lo, double hi, double step, double def,
-              std::function<std::wstring(double)> fmt, std::function<void(double)> onChange);
-    void set(double x);  // from code: no callback
-    double value() const { return m_x; }
+ public:
+  SliderRow(const wchar_t* glyph, const std::wstring& label, double lo, double hi, double step,
+            double def, std::function<std::wstring(double)> fmt,
+            std::function<void(double)> onChange);
+  void set(double x);  // from code: no callback
+  double value() const { return m_x; }
 
-private:
-    void changed(double x, bool fromUser);
-    std::shared_ptr<Slider> m_slider;
-    std::shared_ptr<Label> m_value;
-    std::shared_ptr<IconButton> m_reset;
-    double m_lo, m_hi, m_step, m_def, m_x;
-    std::function<std::wstring(double)> m_fmt;
-    std::function<void(double)> m_onChange;
+ private:
+  void changed(double x, bool fromUser);
+  std::shared_ptr<Slider> m_slider;
+  std::shared_ptr<Label> m_value;
+  std::shared_ptr<IconButton> m_reset;
+  double m_lo, m_hi, m_step, m_def, m_x;
+  std::function<std::wstring(double)> m_fmt;
+  std::function<void(double)> m_onChange;
 };
 
 // saturation / brightness square with a hue strip underneath
 class ColorPicker : public Widget {
-public:
-    ColorPicker();
-    Size measure(Size avail) override { return Size{.w = avail.w, .h = kSquare + 12 + kStrip}; }
-    void paint(Painter& p) override;
-    bool pointer(const PointerEvent& e) override;
-    void set(float h, float s, float v) {
-        hue = h;
-        sat = s;
-        val = v;
-        invalidate();
-    }
-    float hue = 330, sat = 0.65f, val = 0.85f;
-    std::function<void(float h, float s, float v, bool final)> onChange;
-    static constexpr float kSquare = 150, kStrip = 30;
+ public:
+  ColorPicker();
+  Size measure(Size avail) override { return Size{.w = avail.w, .h = kSquare + 12 + kStrip}; }
+  void paint(Painter& p) override;
+  bool pointer(const PointerEvent& e) override;
+  void set(float h, float s, float v) {
+    hue = h;
+    sat = s;
+    val = v;
+    invalidate();
+  }
+  float hue = 330, sat = 0.65f, val = 0.85f;
+  std::function<void(float h, float s, float v, bool final)> onChange;
+  static constexpr float kSquare = 150, kStrip = 30;
 
-private:
-    void drag(Point pos, bool final);
-    int m_mode = 0;  // 0 none, 1 square, 2 strip
+ private:
+  void drag(Point pos, bool final);
+  int m_mode = 0;  // 0 none, 1 square, 2 strip
 };
 
 // a small round colour sample (preset colours, the chosen colour)
 class ColorDot : public Widget {
-public:
-    ColorDot(Color c, float size, std::function<void()> onClick);
-    Size measure(Size) override { return Size{.w = m_size, .h = m_size}; }
-    void paint(Painter& p) override;
-    bool pointer(const PointerEvent& e) override;
-    void hover(bool on) override { H()->setCursor(on && onClick ? IDC_HAND : IDC_ARROW); }
-    void setColor(Color c) {
-        m_c = c;
-        invalidate();
-    }
-    std::function<void()> onClick;
+ public:
+  ColorDot(Color c, float size, std::function<void()> click);
+  Size measure(Size) override { return Size{.w = m_size, .h = m_size}; }
+  void paint(Painter& p) override;
+  bool pointer(const PointerEvent& e) override;
+  void hover(bool on) override { H()->setCursor(on && onClick ? IDC_HAND : IDC_ARROW); }
+  void setColor(Color c) {
+    m_c = c;
+    invalidate();
+  }
+  std::function<void()> onClick;
 
-private:
-    Color m_c;
-    float m_size;
+ private:
+  Color m_c;
+  float m_size;
 };
 
 // the live spectrum of what is playing
 class Spectrum : public Widget {
-public:
-    static constexpr int kBars = 40;
-    Spectrum() {
-        a11y.role = Role::Image;
-        a11y.name = L"Spectrum of the playing song";
-    }
-    Size measure(Size avail) override { return Size{.w = avail.w, .h = 96}; }
-    void paint(Painter& p) override;
+ public:
+  static constexpr int kBars = 40;
+  Spectrum() {
+    a11y.role = Role::Image;
+    a11y.name = L"Spectrum of the playing song";
+  }
+  Size measure(Size avail) override { return Size{.w = avail.w, .h = 96}; }
+  void paint(Painter& p) override;
 
-private:
-    float m_level[kBars] = {};
-    double m_last = 0;
+ private:
+  float m_level[kBars] = {};
+  double m_last = 0;
 };
 
 // children in a row that wraps onto the next line when it runs out of width (preset buttons)
 class WrapRow : public Widget {
-public:
-    float hGap = 6, vGap = 6;
-    Size measure(Size avail) override { return Size{.w = avail.w, .h = flow(avail.w, false)}; }
-    void arrange(Rect r) override {
-        m_bounds = r;
-        flow(r.w, true);
-    }
+ public:
+  float hGap = 6, vGap = 6;
+  Size measure(Size avail) override { return Size{.w = avail.w, .h = flow(avail.w, false)}; }
+  void arrange(Rect r) override {
+    m_bounds = r;
+    flow(r.w, true);
+  }
 
-private:
-    float flow(float w, bool place);
+ private:
+  float flow(float w, bool place);
 };
 
-// sections that sit in one column when narrow and fold into two side by side when the window is wide
+// sections that sit in one column when narrow and fold into two side by side when the window is
+// wide
 class FoldGrid : public Widget {
-public:
-    float minTwoColumn = 1000;  // content width from which two columns are used
-    float gap = 16;
-    float singleMax = 820;  // the column's width while narrow
-    void addSection(std::shared_ptr<Widget> w, bool fullWidth = false, int column = -1) {
-        m_span.push_back(fullWidth);
-        m_columns.push_back(column);
-        add(std::move(w));
-    }
-    Size measure(Size avail) override { return Size{.w = avail.w, .h = layoutFor(avail.w, false)}; }
-    void arrange(Rect r) override {
-        m_bounds = r;
-        layoutFor(r.w, true);
-    }
+ public:
+  float minTwoColumn = 1000;  // content width from which two columns are used
+  float gap = 16;
+  float singleMax = 820;  // the column's width while narrow
+  void addSection(std::shared_ptr<Widget> w, bool fullWidth = false, int column = -1) {
+    m_span.push_back(fullWidth);
+    m_columns.push_back(column);
+    add(std::move(w));
+  }
+  Size measure(Size avail) override { return Size{.w = avail.w, .h = layoutFor(avail.w, false)}; }
+  void arrange(Rect r) override {
+    m_bounds = r;
+    layoutFor(r.w, true);
+  }
 
-private:
-    float layoutFor(float w, bool place);
-    std::vector<bool> m_span;
-    std::vector<int> m_columns;
+ private:
+  float layoutFor(float w, bool place);
+  std::vector<bool> m_span;
+  std::vector<int> m_columns;
 };
 
 // a page: title + subtitle on top and a scrolling column below
 class ColumnPage : public Page {
-public:
-    ColumnPage(const std::wstring& title, const std::wstring& subtitle, float maxWidth);
-    std::shared_ptr<Stack> column;
-    std::shared_ptr<FoldGrid> fold;  // the sections go in here
-    std::shared_ptr<ScrollView> scroll;
+ public:
+  ColumnPage(const std::wstring& title, const std::wstring& subtitle, float maxWidth);
+  std::shared_ptr<Stack> column;
+  std::shared_ptr<FoldGrid> fold;  // the sections go in here
+  std::shared_ptr<ScrollView> scroll;
 };
 
 }  // namespace cr

@@ -2,6 +2,7 @@
 #include "ui/Cards.h"
 
 namespace cr {
+void ShowPlaylistCardMenu(uint64_t id, Point at);
 void PlayPlaylist(uint64_t id, bool shuffle = false);
 void RenamePlaylist(uint64_t id);
 void DeletePlaylist(uint64_t id, const std::function<void()>& onDeleted = {});

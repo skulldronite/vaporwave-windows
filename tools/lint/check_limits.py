@@ -1,8 +1,10 @@
 """Checks the project's size limits on the files it is given (used as a pre-commit hook).
 
 Rules:
-  * no file longer than 450 lines;
-  * no line longer than 120 characters (line endings not counted; tabs count as one character).
+  * production C++: 400 lines / 100 characters;
+  * headers and inline implementations: 300 lines / 100 characters;
+  * test C++: 500 lines / 120 characters;
+  * build/configuration scripts: 450 lines / 120 characters.
 
 Exit code 0 when every file passes, 1 otherwise. Each problem is printed as <path>:<line>: <message>.
 """
@@ -13,8 +15,13 @@ import argparse
 import sys
 from pathlib import Path
 
-MAX_LINES = 450
-MAX_COLUMNS = 120
+def limits(path: Path) -> tuple[int, int]:
+    suffix = path.suffix.lower()
+    if suffix in {".h", ".hpp", ".tpp", ".inl"}:
+        return 300, 100
+    if suffix in {".c", ".cpp"}:
+        return (500, 120) if "tests" in path.parts else (400, 100)
+    return 450, 120
 
 
 def check_file(path: Path) -> list[str]:
@@ -27,11 +34,12 @@ def check_file(path: Path) -> list[str]:
         return [f"{path}:1: cannot be read ({err.strerror})"]
 
     lines = text.splitlines()
-    if len(lines) > MAX_LINES:
-        problems.append(f"{path}:{MAX_LINES + 1}: file has {len(lines)} lines (limit {MAX_LINES})")
+    max_lines, max_columns = limits(path)
+    if len(lines) > max_lines:
+        problems.append(f"{path}:{max_lines + 1}: file has {len(lines)} lines (limit {max_lines})")
     for number, line in enumerate(lines, start=1):
-        if len(line) > MAX_COLUMNS:
-            problems.append(f"{path}:{number}: line is {len(line)} characters (limit {MAX_COLUMNS})")
+        if len(line) > max_columns:
+            problems.append(f"{path}:{number}: line is {len(line)} characters (limit {max_columns})")
     return problems
 
 

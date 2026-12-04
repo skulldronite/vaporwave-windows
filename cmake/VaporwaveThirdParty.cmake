@@ -1,40 +1,35 @@
-# Vendored third-party code (third_party/). It is kept byte-for-byte as published upstream so it can be updated by
-# replacing the files; it is therefore not held to the project's warning rules.
+# Vendored third-party code (third_party/). It is kept byte-for-byte as published upstream so it can
+# be updated by replacing the files; it is therefore not held to the project's warning rules.
 #
-#   vw_third_party   header-only libraries (miniaudio, nlohmann/json, stb, Signalsmith Stretch / Linear). Included as
-#                    SYSTEM, which CMake turns into MSVC's /external:I with /external:W0. Diagnostics inside these
-#                    headers
-#                    are not reported, while our own code that includes them is still compiled at /W4 /WX.
-#   vw_stb_vorbis    the Ogg Vorbis decoder, the one vendored file that is a compiled source rather than a header. It is
-#                    built on its own at the compiler's default warning level, outside our /W4 /WX rules.
+# vw_third_party   header-only libraries (miniaudio, nlohmann/json, stb, Signalsmith Stretch /
+# Linear). Included as SYSTEM, which CMake turns into MSVC's /external:I with /external:W0.
+# Diagnostics inside these headers are not reported, while our own code that includes them is still
+# compiled at /W4 /WX. vw_stb_vorbis    the Ogg Vorbis decoder, the one vendored file that is a
+# compiled source rather than a header. It is built on its own at the compiler's default warning
+# level, outside our /W4 /WX rules.
 
 include_guard(GLOBAL)
 
 set(VW_THIRD_PARTY_DIR "${PROJECT_SOURCE_DIR}/third_party")
 
 add_library(vw_third_party INTERFACE)
-target_include_directories(vw_third_party SYSTEM INTERFACE
-    "${VW_THIRD_PARTY_DIR}"
-    "${VW_THIRD_PARTY_DIR}/miniaudio"
-    "${VW_THIRD_PARTY_DIR}/stb"
-    "${VW_THIRD_PARTY_DIR}/signalsmith-stretch"
-    "${VW_THIRD_PARTY_DIR}/signalsmith-linear/include"
-)
-# miniaudio's configuration changes its structures, so every file that includes miniaudio.h must see the same set.
-target_compile_definitions(vw_third_party INTERFACE
-    MA_NO_ENCODING
-    MA_NO_GENERATION
-    MA_NO_ENGINE
-    MA_NO_NODE_GRAPH
-    MA_NO_RESOURCE_MANAGER
-)
+target_include_directories(
+  vw_third_party SYSTEM
+  INTERFACE "${VW_THIRD_PARTY_DIR}" "${VW_THIRD_PARTY_DIR}/miniaudio" "${VW_THIRD_PARTY_DIR}/stb"
+            "${VW_THIRD_PARTY_DIR}/signalsmith-stretch"
+            "${VW_THIRD_PARTY_DIR}/signalsmith-linear/include")
+# miniaudio's configuration changes its structures, so every file that includes miniaudio.h must see
+# the same set.
+target_compile_definitions(vw_third_party INTERFACE MA_NO_ENCODING MA_NO_GENERATION MA_NO_ENGINE
+                                                    MA_NO_NODE_GRAPH MA_NO_RESOURCE_MANAGER)
 
 add_library(vw_stb_vorbis STATIC "${VW_THIRD_PARTY_DIR}/stb/stb_vorbis.c")
 set_target_properties(vw_stb_vorbis PROPERTIES LINKER_LANGUAGE C)
 target_compile_options(vw_stb_vorbis PRIVATE /utf-8 /guard:cf)
 
-# stb distributes its declarations and implementation together. Expose an unchanged copy with a header suffix
-# for consumers of STB_VORBIS_HEADER_ONLY; the C target still compiles the upstream source directly.
+# stb distributes its declarations and implementation together. Expose an unchanged copy with a
+# header suffix for consumers of STB_VORBIS_HEADER_ONLY; the C target still compiles the upstream
+# source directly.
 configure_file("${VW_THIRD_PARTY_DIR}/stb/stb_vorbis.c"
-    "${PROJECT_BINARY_DIR}/generated/stb_vorbis.h" COPYONLY)
+               "${PROJECT_BINARY_DIR}/generated/stb_vorbis.h" COPYONLY)
 target_include_directories(vw_stb_vorbis SYSTEM PUBLIC "${PROJECT_BINARY_DIR}/generated")

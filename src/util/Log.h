@@ -12,7 +12,7 @@ void WriteLog(std::string_view message);
 
 template <class... Args>
 void Log(std::format_string<Args...> format, Args&&... args) {
-    WriteLog(std::format(format, std::forward<Args>(args)...));
+  WriteLog(std::format(format, std::forward<Args>(args)...));
 }
 
 // An empty path sends logging to stdout.

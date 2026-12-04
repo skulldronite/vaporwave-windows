@@ -1,6 +1,6 @@
 #pragma once
-// Decoding images (PNG, JPEG, ...) into Direct2D bitmaps. Decoding is the slow part and can run on any thread; the
-// bitmap itself is created on the UI thread from the decoded pixels.
+// Decoding images (PNG, JPEG, ...) into Direct2D bitmaps. Decoding is the slow part and can run on
+// any thread; the bitmap itself is created on the UI thread from the decoded pixels.
 #include "gfx/Gfx.h"
 
 #include <string>
@@ -9,10 +9,10 @@
 namespace cr {
 
 struct DecodedImage {
-    UINT width = 0, height = 0;
-    std::vector<uint8_t> bgra;     // premultiplied, 4 bytes per pixel
-    float accent[3] = {-1, 0, 0};  // the picture's dominant colour (r, g, b 0..1); [0] < 0: unknown
-    [[nodiscard]] bool ok() const { return width > 0 && height > 0; }
+  UINT width = 0, height = 0;
+  std::vector<uint8_t> bgra;     // premultiplied, 4 bytes per pixel
+  float accent[3] = {-1, 0, 0};  // the picture's dominant colour (r, g, b 0..1); [0] < 0: unknown
+  [[nodiscard]] bool ok() const { return width > 0 && height > 0; }
 };
 
 // any thread (needs COM initialised on that thread); targetWidth > 0 scales down while decoding

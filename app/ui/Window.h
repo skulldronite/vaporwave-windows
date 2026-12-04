@@ -1,7 +1,9 @@
+#include <algorithm>
+#include <iterator>
 #pragma once
-// The application window: a Win32 window with our own title bar, the graphics device, the widget tree, input routing,
-// focus, DPI, and the frame loop. The loop only draws while something is animating or changed; otherwise the thread
-// sleeps (0 % CPU).
+// The application window: a Win32 window with our own title bar, the graphics device, the widget
+// tree, input routing, focus, DPI, and the frame loop. The loop only draws while something is
+// animating or changed; otherwise the thread sleeps (0 % CPU).
 #include "gfx/Gfx.h"
 #include "gfx/Text.h"
 #include "ui/Automation.h"
@@ -19,168 +21,181 @@
 namespace cr {
 
 struct WindowOptions {
-    std::wstring title = L"Vaporwave";
-    int width = 1280, height = 800;  // in DIPs
-    int theme = 0;                   // 0 system, 1 light, 2 dark
-    int page = 0;                    // 0 basics, 1 grid, 2 list
-    bool noLeave = false;            // tests only: posted mouse messages must not be followed by a 'pointer left'
-    bool topmost = false;            // tests only: keep the window above others so a screen capture sees only it
-    bool warp = false;               // force the software renderer (tests the fallback used when there is no GPU)
-    bool hidden = false;             // owned component-test window; never affects normal app startup
-    bool gallery = false;            // the phase-1 widget gallery instead of the app
-    bool hud = false;                // frame counter in the corner
-    double autotestSeconds = 0;      // > 0: run the gallery's moving bar that long, log its time span, quit
-    bool idletest = false;           // measure the CPU used by an idle open window, log it, quit
-    std::wstring out = L"cr_result.txt";
+  std::wstring title = L"Vaporwave";
+  int width = 1280, height = 800;  // in DIPs
+  int theme = 0;                   // 0 system, 1 light, 2 dark
+  int page = 0;                    // 0 basics, 1 grid, 2 list
+  bool noLeave =
+      false;  // tests only: posted mouse messages must not be followed by a 'pointer left'
+  bool topmost =
+      false;          // tests only: keep the window above others so a screen capture sees only it
+  bool warp = false;  // force the software renderer (tests the fallback used when there is no GPU)
+  bool hidden = false;   // owned component-test window; never affects normal app startup
+  bool gallery = false;  // the phase-1 widget gallery instead of the app
+  bool hud = false;      // frame counter in the corner
+  double autotestSeconds =
+      0;                  // > 0: run the gallery's moving bar that long, log its time span, quit
+  bool idletest = false;  // measure the CPU used by an idle open window, log it, quit
+  std::wstring out = L"cr_result.txt";
 };
 
 class Window : public Host, public UiaHost {
-public:
-    Window() = default;
-    ~Window() override;
-    Window(const Window&) = delete;
-    Window& operator=(const Window&) = delete;
-    Window(Window&&) = delete;
-    Window& operator=(Window&&) = delete;
+ public:
+  Window() = default;
+  ~Window() override;
+  Window(const Window&) = delete;
+  Window& operator=(const Window&) = delete;
+  Window(Window&&) = delete;
+  Window& operator=(Window&&) = delete;
 
-    bool create(HINSTANCE inst, const WindowOptions& opt);
-    int run();
-    void setRoot(std::shared_ptr<Widget> root);
-    std::function<bool(UINT msg, WPARAM w, LPARAM l, LRESULT& result)>
-        onMessage;  // first look at every window message (platform integration)
-    std::function<void(double dt)>
-        onTick;  // about 30 times a second, from a timer (the controller and the visible state)
-    std::function<bool(const KeyEvent&)> onKey;  // keys the focused widget did not use (shortcuts)
-    double tickInterval = 33;                    // ms
-    // Accepts files dragged onto the window (OLE drag and drop; the thread must have called OleInitialize). The
-    // handler receives the dropped paths on the UI thread. Returns false when the window cannot accept drops.
-    bool setFileDropHandler(std::function<void(const std::vector<std::wstring>& paths)> handler);
+  bool create(HINSTANCE inst, const WindowOptions& opt);
+  int run();
+  void setRoot(std::shared_ptr<Widget> root);
+  std::function<bool(UINT msg, WPARAM w, LPARAM l, LRESULT& result)>
+      onMessage;  // first look at every window message (platform integration)
+  std::function<void(double dt)>
+      onTick;  // about 30 times a second, from a timer (the controller and the visible state)
+  std::function<bool(const KeyEvent&)> onKey;  // keys the focused widget did not use (shortcuts)
+  double tickInterval = 33;                    // ms
+  // Accepts files dragged onto the window (OLE drag and drop; the thread must have called
+  // OleInitialize). The handler receives the dropped paths on the UI thread. Returns false when the
+  // window cannot accept drops.
+  bool setFileDropHandler(std::function<void(const std::vector<std::wstring>& paths)> handler);
 
-    // Host
-    void requestFrame() override { m_dirty = true; }
-    void requestLayout() override {
-        m_dirty = true;
-        m_layoutDirty = true;
+  // Host
+  void requestFrame() override { m_dirty = true; }
+  void requestLayout() override {
+    m_dirty = true;
+    m_layoutDirty = true;
+  }
+  void setFocus(Widget* w) override;
+  [[nodiscard]] Widget* focus() const override { return m_focus; }
+  [[nodiscard]] bool focusVisible() const override { return m_kbFocus; }
+  void capture(Widget* w) override;
+  void forget(Widget* w) override;
+  void setCursor(LPCWSTR c) override { m_cursor = c; }
+  [[nodiscard]] float scale() const override { return m_dpi / 96.0f; }
+  [[nodiscard]] bool maximized() const override {
+    return (m_hwnd != nullptr) && (IsZoomed(m_hwnd) != 0);
+  }
+  void sysCommand(int sc) override {
+    PostMessageW(m_hwnd, WM_SYSCOMMAND, static_cast<WPARAM>(sc), 0);
+  }
+  Gfx& gfx() override { return m_gfx; }
+  // UiaHost
+  [[nodiscard]] HWND uiaHwnd() const override { return m_hwnd; }
+  [[nodiscard]] Widget* uiaRoot() const override { return m_root.get(); }
+  [[nodiscard]] std::vector<Widget*> uiaPopups() const override {
+    std::vector<Widget*> v;
+    v.reserve(m_popups.size());
+    std::ranges::transform(m_popups, std::back_inserter(v),
+                           [](const auto& popup) { return popup->w.get(); });
+    return v;
+  }
+  [[nodiscard]] float uiaScale() const override { return m_dpi / 96.0f; }
+  [[nodiscard]] Widget* uiaFocus() const override { return m_focus; }
+  TextEngine& text() override { return m_text; }
+  ImageCache& images() override { return m_images; }
+  void showPopup(std::shared_ptr<Widget> w, Point at, bool modal) override;
+  void closePopups() override;
+  void closePopupsAfter(Widget* popup) override;
+  void showToast(const std::wstring& toastText) override;
+  void applyTheme() override;
+  Widget* topWidgetAt(Point dip) override {
+    if (!m_popups.empty()) {
+      for (size_t i = m_popups.size(); i-- > 0;) {
+        Rect const b = m_popups[i]->w->bounds();
+        if (b.contains(dip))
+          return m_popups[i]->w->hitTest(Point{.x = dip.x - b.x, .y = dip.y - b.y});
+      }
+      return nullptr;
     }
-    void setFocus(Widget* w) override;
-    [[nodiscard]] Widget* focus() const override { return m_focus; }
-    [[nodiscard]] bool focusVisible() const override { return m_kbFocus; }
-    void capture(Widget* w) override;
-    void forget(Widget* w) override;
-    void setCursor(LPCWSTR c) override { m_cursor = c; }
-    [[nodiscard]] float scale() const override { return m_dpi / 96.0f; }
-    [[nodiscard]] bool maximized() const override { return (m_hwnd != nullptr) && (IsZoomed(m_hwnd) != 0); }
-    void sysCommand(int sc) override { PostMessageW(m_hwnd, WM_SYSCOMMAND, static_cast<WPARAM>(sc), 0); }
-    Gfx& gfx() override { return m_gfx; }
-    // UiaHost
-    [[nodiscard]] HWND uiaHwnd() const override { return m_hwnd; }
-    [[nodiscard]] Widget* uiaRoot() const override { return m_root.get(); }
-    [[nodiscard]] std::vector<Widget*> uiaPopups() const override {
-        std::vector<Widget*> v;
-        v.reserve(m_popups.size());
-        for (const auto& p : m_popups)
-            v.push_back(p->w.get());
-        return v;
-    }
-    [[nodiscard]] float uiaScale() const override { return m_dpi / 96.0f; }
-    [[nodiscard]] Widget* uiaFocus() const override { return m_focus; }
-    TextEngine& text() override { return m_text; }
-    ImageCache& images() override { return m_images; }
-    void showPopup(std::shared_ptr<Widget> w, Point at, bool modal) override;
-    void closePopups() override;
-    void closePopupsAfter(Widget* popup) override;
-    void showToast(const std::wstring& text) override;
-    void applyTheme() override;
-    Widget* topWidgetAt(Point dip) override {
-        if (!m_popups.empty()) {
-            for (size_t i = m_popups.size(); i-- > 0;) {
-                Rect const b = m_popups[i]->w->bounds();
-                if (b.contains(dip)) return m_popups[i]->w->hitTest(Point{.x = dip.x - b.x, .y = dip.y - b.y});
-            }
-            return nullptr;
-        }
-        return m_root ? m_root->hitTest(dip) : nullptr;
-    }
-    void defer(std::function<void()> fn) override {
-        m_deferred.push_back(std::move(fn));
-        requestFrame();
-    }
-    [[nodiscard]] HWND hwnd() const override { return m_hwnd; }
-    void moveFocus(bool back) override {
-        m_kbFocus = true;
-        focusNext(back);
-    }
-    void registerEdit(HWND e, TextInput* t) override { m_edits[e] = t; }
-    void unregisterEdit(HWND e) override { m_edits.erase(e); }
+    return m_root ? m_root->hitTest(dip) : nullptr;
+  }
+  void defer(std::function<void()> fn) override {
+    m_deferred.push_back(std::move(fn));
+    requestFrame();
+  }
+  [[nodiscard]] HWND hwnd() const override { return m_hwnd; }
+  void moveFocus(bool back) override {
+    m_kbFocus = true;
+    focusNext(back);
+  }
+  void registerEdit(HWND e, TextInput* t) override { m_edits[e] = t; }
+  void unregisterEdit(HWND e) override { m_edits.erase(e); }
 
-private:
-    static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l);
-    LRESULT handle(HWND h, UINT m, WPARAM w, LPARAM l);
-    void buildUi();
-    void layout();
-    // Win32/D3D dimensions are physical pixels; widget geometry uses floating-point DIPs.
-    [[nodiscard]] Size clientSize() const {
-        return Size{.w = static_cast<float>(m_gfx.width()) / scale(),
-                    .h = static_cast<float>(m_gfx.height()) / scale()};
-    }
-    [[nodiscard]] Point toDip(POINT pixel) const {
-        return Point{.x = static_cast<float>(pixel.x) / scale(), .y = static_cast<float>(pixel.y) / scale()};
-    }
-    void render();
-    void onSize();
-    void pump(bool& quit);
-    void setHover(Widget* w);
-    void pointerEvent(PointerEvent::Type t, Point winPx, int button, float wheel = 0);
-    void focusNext(bool back);
-    int hitCode(POINT clientPx);
-    void finishAutotest();
-    void onTimer(WPARAM w);
+ private:
+  static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l);
+  LRESULT handle(HWND h, UINT m, WPARAM w, LPARAM l);
+  void buildUi();
+  void layout();
+  // Win32/D3D dimensions are physical pixels; widget geometry uses floating-point DIPs.
+  [[nodiscard]] Size clientSize() const {
+    return Size{.w = static_cast<float>(m_gfx.width()) / scale(),
+                .h = static_cast<float>(m_gfx.height()) / scale()};
+  }
+  [[nodiscard]] Point toDip(POINT pixel) const {
+    return Point{.x = static_cast<float>(pixel.x) / scale(),
+                 .y = static_cast<float>(pixel.y) / scale()};
+  }
+  void render();
+  void onSize();
+  void pump(bool& quit);
+  void setHover(Widget* w);
+  void pointerEvent(PointerEvent::Type t, Point px, int button, float wheel = 0);
+  void focusNext(bool back);
+  int hitCode(POINT c);
+  void finishAutotest();
+  void onTimer(WPARAM w);
 
-    HWND m_hwnd = nullptr;
-    WindowOptions m_opt;
-    Gfx m_gfx;
-    TextEngine m_text;
-    ImageCache m_images;
-    std::shared_ptr<Widget> m_root;
-    std::vector<std::function<void()>> m_deferred;
-    // the hovered widget and its ancestors (like CSS :hover): a row stays lit while the pointer is over its labels
-    std::vector<Widget*> m_hoverChain;
-    Widget *m_hover = nullptr, *m_capture = nullptr, *m_focus = nullptr;
-    CaptionButton* m_ncPressed = nullptr;
-    LPCWSTR m_cursor = IDC_ARROW;
-    float m_dpi = 96;
-    bool m_systemDark = false;  // the system light / dark choice when the palette was last built
-    bool m_kbFocus = false;
-    bool m_dirty = true, m_layoutDirty = true, m_animating = false, m_inSizeLoop = false, m_trackingNc = false,
-         m_trackingClient = false;
-    uint32_t m_gfxGen = 0;
-    std::vector<double> m_frameTimes;  // for the HUD
-    std::shared_ptr<class BenchBar> m_bench;
-    std::vector<std::shared_ptr<Widget>> m_pages;
-    std::vector<std::shared_ptr<Button>> m_tabs;
-    int m_page = 0;
-    void showPage(int i);
-    struct Popup {
-        std::shared_ptr<Widget> w;
-        bool modal = false;
-        Widget* prevFocus = nullptr;
-        AnimatedFloat appear{0};
-    };
-    std::vector<std::shared_ptr<Popup>> m_popups, m_dead, m_closing;  // m_closing: fading out, no longer taking input
-    std::unordered_map<HWND, class TextInput*> m_edits;
-    Microsoft::WRL::ComPtr<IDropTarget> m_dropTarget;  // registered with RegisterDragDrop, revoked in WM_DESTROY
-    std::shared_ptr<Popup> m_tip;                      // the tooltip, drawn above everything and never hit-tested
-    Point m_lastPointer;                               // window DIPs
-    std::wstring m_toastText;
-    double m_toastUntil = 0;
-    AnimatedFloat m_toast{0};
-    void hideTip();
-    void showTip();
-    static Widget* tipSource(Widget* w);
-    double m_autotestT0 = 0;
-    double m_lastTick = 0;
-    double m_cpu0Ms = 0, m_wallStart = 0;
-    friend class BenchBar;
+  HWND m_hwnd = nullptr;
+  WindowOptions m_opt;
+  Gfx m_gfx;
+  TextEngine m_text;
+  ImageCache m_images;
+  std::shared_ptr<Widget> m_root;
+  std::vector<std::function<void()>> m_deferred;
+  // the hovered widget and its ancestors (like CSS :hover): a row stays lit while the pointer is
+  // over its labels
+  std::vector<Widget*> m_hoverChain;
+  Widget *m_hover = nullptr, *m_capture = nullptr, *m_focus = nullptr;
+  CaptionButton* m_ncPressed = nullptr;
+  LPCWSTR m_cursor = IDC_ARROW;
+  float m_dpi = 96;
+  bool m_systemDark = false;  // the system light / dark choice when the palette was last built
+  bool m_kbFocus = false;
+  bool m_dirty = true, m_layoutDirty = true, m_animating = false, m_inSizeLoop = false,
+       m_trackingNc = false, m_trackingClient = false;
+  uint32_t m_gfxGen = 0;
+  std::vector<double> m_frameTimes;  // for the HUD
+  std::shared_ptr<class BenchBar> m_bench;
+  std::vector<std::shared_ptr<Widget>> m_pages;
+  std::vector<std::shared_ptr<Button>> m_tabs;
+  int m_page = 0;
+  void showPage(int i);
+  struct Popup {
+    std::shared_ptr<Widget> w;
+    bool modal = false;
+    Widget* prevFocus = nullptr;
+    AnimatedFloat appear{0};
+  };
+  std::vector<std::shared_ptr<Popup>> m_popups, m_dead,
+      m_closing;  // m_closing: fading out, no longer taking input
+  std::unordered_map<HWND, class TextInput*> m_edits;
+  Microsoft::WRL::ComPtr<IDropTarget>
+      m_dropTarget;              // registered with RegisterDragDrop, revoked in WM_DESTROY
+  std::shared_ptr<Popup> m_tip;  // the tooltip, drawn above everything and never hit-tested
+  Point m_lastPointer;           // window DIPs
+  std::wstring m_toastText;
+  double m_toastUntil = 0;
+  AnimatedFloat m_toast{0};
+  void hideTip();
+  void showTip();
+  static Widget* tipSource(Widget* w);
+  double m_autotestT0 = 0;
+  double m_lastTick = 0;
+  double m_cpu0Ms = 0, m_wallStart = 0;
+  friend class BenchBar;
 };
 
 }  // namespace cr

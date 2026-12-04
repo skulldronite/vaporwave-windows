@@ -23,10 +23,10 @@ repos:
   - repo: local
     hooks:
       - id: size-limits
-        name: file and line length limits (450 lines, 120 columns)
+        name: per-language file and line length limits
         entry: python -I tools/lint/check_limits.py
         language: system
-        files: (\.(c|cpp|h|hpp|cmake|ps1|py|json|ya?ml)|CMakeLists\.txt|\.clang-(format|tidy))$
+        files: (\.(c|cpp|h|hpp|tpp|inl|cmake|ps1|py|json|ya?ml)|CMakeLists\.txt|\.clang-(format|tidy))$
 
       - id: clang-format
         name: clang-format
@@ -39,4 +39,40 @@ repos:
         entry: powershell -NoProfile -ExecutionPolicy Bypass -File tools/lint/Invoke-ClangTidy.ps1
         language: system
         types_or: [c, c++]
+        require_serial: true
+
+      - id: cmake-format
+        name: CMake formatting
+        entry: python -I tools/lint/cmake_quality.py format
+        language: python
+        language_version: python3.12
+        additional_dependencies: ["cmakelang[yaml]==0.6.13"]
+        files: (CMakeLists\.txt|\.cmake|\.cmake-format\.yaml)$
+        require_serial: true
+        pass_filenames: false
+
+      - id: cmake-lint
+        name: CMake lint
+        entry: python -I tools/lint/cmake_quality.py lint
+        language: python
+        language_version: python3.12
+        additional_dependencies: ["cmakelang[yaml]==0.6.13"]
+        files: (CMakeLists\.txt|\.cmake|\.cmake-format\.yaml)$
+        require_serial: true
+        pass_filenames: false
+
+      - id: cppcheck
+        name: Cppcheck full project
+        entry: powershell -NoProfile -ExecutionPolicy Bypass -File tools/lint/Invoke-Cppcheck.ps1
+        language: system
+        types_or: [c, c++]
+        pass_filenames: false
+        require_serial: true
+
+      - id: llvm-release
+        name: LLVM optimized Release and ThinLTO
+        entry: powershell -NoProfile -ExecutionPolicy Bypass -File tools/Build-Llvm.ps1
+        language: system
+        types_or: [c, c++]
+        pass_filenames: false
         require_serial: true

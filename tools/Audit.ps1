@@ -1,9 +1,11 @@
 # Final local audit. Run only after implementation and after restoring installed Git hooks.
 [CmdletBinding()]
-param([string]$EvidenceDir = '', [switch]$IncludeArm64, [switch]$IncludeIntegration)
+param([string]$EvidenceDir = '', [switch]$IncludeArm64, [switch]$IncludeIntegration,
+      [switch]$ReleaseOnly)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
+. (Join-Path $PSScriptRoot 'lint\QualityEnvironment.ps1')
 if (-not $EvidenceDir) {
     $EvidenceDir = Join-Path $env:TEMP ('vaporwave-audit-' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss'))
 }
@@ -38,7 +40,8 @@ Push-Location $root
 try {
     $powershell = (Get-Command powershell.exe -ErrorAction Stop).Source
     $cmake = (Get-Command cmake.exe -ErrorAction Stop).Source
-    foreach ($config in 'Release', 'Debug') {
+    $configurations = if ($ReleaseOnly) { @('Release') } else { @('Release', 'Debug') }
+    foreach ($config in $configurations) {
         $built = Invoke-AuditStep ($config + '-build') $powershell @(
             '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $root 'build.ps1'), '-Config', $config)
         if ($built) {
@@ -48,13 +51,13 @@ try {
             $results.Add([pscustomobject]@{ name = $config + '-tests'; exit = -1; log = 'Blocked by failed build' })
         }
     }
-    [void](Invoke-AuditStep 'full-analysis' $powershell @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
-        (Join-Path $root 'tools\lint\Invoke-ClangTidy.ps1')))
+    # Every installed gate runs once: this includes full clang-tidy, Cppcheck and LLVM Release/LTO.
+    [void](Invoke-AuditStep 'all-file-hooks' 'python' @('-I', (Join-Path $root 'tools\lint\run_all_hooks.py')))
     $testArguments = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
         (Join-Path $root 'tools\release\Test-Installation.ps1'))
     if ($IncludeIntegration) { $testArguments += '-IncludeIntegration' }
     [void](Invoke-AuditStep 'installation' $powershell $testArguments)
-    if ($IncludeArm64) {
+    if ($IncludeArm64 -and -not $ReleaseOnly) {
         [void](Invoke-AuditStep 'ARM64-build' $powershell @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
             (Join-Path $root 'build.ps1'), '-Architecture', 'arm64'))
     }
@@ -66,7 +69,7 @@ try {
     }
     $failed = @($results | Where-Object { $_.exit -ne 0 })
     @{ checks = $results.ToArray(); failedChecks = $failed.Count; complete = $completed -and $failed.Count -eq 0;
-       limitations = 'Manual GUI, real hardware, signing and all-file hooks are recorded separately.' } |
+       limitations = 'Manual GUI, real hardware and signing are recorded separately.' } |
         ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $resultsPath -Encoding UTF8
 }
 if ($failed.Count -gt 0) { throw "$($failed.Count) audit checks failed. Correct all findings before repeating." }

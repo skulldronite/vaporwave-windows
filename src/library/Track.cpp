@@ -11,53 +11,55 @@ namespace vw {
 namespace {
 
 std::string FirstArtist(const std::string& credit) {
-    std::string s = credit;
-    size_t cut = std::string::npos;
-    auto const consider = [&](size_t p) {
-        if (p != std::string::npos && p > 0 && p < cut) cut = p;
-    };
-    consider(s.find(';'));
-    consider(s.find(", "));
-    std::string const low = Lower(s);
-    consider(low.find(" feat"));
-    consider(low.find(" ft."));
-    consider(low.find(" featuring"));
-    consider(low.find(" (feat"));
-    consider(low.find(" with "));
-    if (cut != std::string::npos) s = s.substr(0, cut);
-    s = Trim(s);
-    return s.empty() ? credit : s;
+  std::string s = credit;
+  size_t cut = std::string::npos;
+  auto const consider = [&](size_t p) {
+    if (p != std::string::npos && p > 0 && p < cut) cut = p;
+  };
+  consider(s.find(';'));
+  consider(s.find(", "));
+  std::string const low = Lower(s);
+  consider(low.find(" feat"));
+  consider(low.find(" ft."));
+  consider(low.find(" featuring"));
+  consider(low.find(" (feat"));
+  consider(low.find(" with "));
+  if (cut != std::string::npos) s.resize(cut);
+  s = Trim(s);
+  return s.empty() ? credit : s;
 }
 
 }  // namespace
 
 void FinalizeTrack(Track& t) {
-    if (t.id == 0) t.id = Fnv1a64(Lower(t.path));
-    if (t.title.empty()) t.title = "Unknown Title";
-    if (t.artist.empty()) t.artist = "Unknown Artist";
-    if (t.album.empty()) t.album = "Unknown Album";
-    if (t.genres.empty()) t.genres = ParseGenres(t.genreRaw);
-    t.primaryArtist = FirstArtist(t.artist);
-    std::string const albumOwner = t.albumArtist.empty() ? t.primaryArtist : FirstArtist(t.albumArtist);
-    t.albumKey = Lower(t.album) + "\x1f" + Lower(albumOwner);
-    t.searchBlob = Lower(t.title) + "\x1f" + Lower(t.artist) + "\x1f" + Lower(t.album) + "\x1f" + Lower(t.format);
+  if (t.id == 0) t.id = Fnv1a64(Lower(t.path));
+  if (t.title.empty()) t.title = "Unknown Title";
+  if (t.artist.empty()) t.artist = "Unknown Artist";
+  if (t.album.empty()) t.album = "Unknown Album";
+  if (t.genres.empty()) t.genres = ParseGenres(t.genreRaw);
+  t.primaryArtist = FirstArtist(t.artist);
+  std::string const albumOwner =
+      t.albumArtist.empty() ? t.primaryArtist : FirstArtist(t.albumArtist);
+  t.albumKey = Lower(t.album) + "\x1f" + Lower(albumOwner);
+  t.searchBlob = Lower(t.title) + "\x1f" + Lower(t.artist) + "\x1f" + Lower(t.album) + "\x1f" +
+                 Lower(t.format);
 }
 
 std::string TechnicalDetails(const Track& t) {
-    std::string s = t.format;
-    if (t.bitDepth > 16) s += std::format(" \xC2\xB7 {}-bit", t.bitDepth);
-    if (t.sampleRate > 0) {
-        if (t.sampleRate % 1000 == 0)
-            s += std::format(" \xC2\xB7 {} kHz", t.sampleRate / 1000);
-        else
-            s += std::format(" \xC2\xB7 {:.1f} kHz", t.sampleRate / 1000.0);
-    }
-    if (t.bitrateKbps > 0 && t.format != "FLAC" && t.format != "WAV") {
-        s += std::format(" \xC2\xB7 {} kbps", t.bitrateKbps);
-    } else if (t.format == "FLAC" || t.format == "WAV") {
-        s += " \xC2\xB7 Lossless";
-    }
-    return s;
+  std::string s = t.format;
+  if (t.bitDepth > 16) s += std::format(" \xC2\xB7 {}-bit", t.bitDepth);
+  if (t.sampleRate > 0) {
+    if (t.sampleRate % 1000 == 0)
+      s += std::format(" \xC2\xB7 {} kHz", t.sampleRate / 1000);
+    else
+      s += std::format(" \xC2\xB7 {:.1f} kHz", t.sampleRate / 1000.0);
+  }
+  if (t.bitrateKbps > 0 && t.format != "FLAC" && t.format != "WAV") {
+    s += std::format(" \xC2\xB7 {} kbps", t.bitrateKbps);
+  } else if (t.format == "FLAC" || t.format == "WAV") {
+    s += " \xC2\xB7 Lossless";
+  }
+  return s;
 }
 
 }  // namespace vw

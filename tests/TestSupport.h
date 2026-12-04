@@ -8,12 +8,13 @@
 namespace vw::tests {
 
 struct Case {
-    std::string_view name;
-    void (*run)();
+  std::string_view name;
+  void (*run)() = nullptr;
 };
 
 // Checks remain active in Release builds. A failed prerequisite stops only its own case.
-void Check(bool condition, std::string_view message, std::source_location location = std::source_location::current());
+void Check(bool condition, std::string_view message,
+           std::source_location location = std::source_location::current());
 void Near(double actual, double expected, double tolerance,
           std::source_location location = std::source_location::current());
 void WriteText(const std::filesystem::path& path, std::string_view text);

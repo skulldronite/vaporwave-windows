@@ -16,6 +16,7 @@ $ErrorActionPreference = 'Stop'
 
 $root = Resolve-Path (Join-Path $PSScriptRoot '..\..')
 $database = Join-Path $root 'build\lint'
+. (Join-Path $PSScriptRoot 'QualityEnvironment.ps1')
 
 # The installed LLVM, resolved before the MSVC environment can put anything else first on PATH.
 $clangTidy = Get-Command 'clang-tidy.exe' -CommandType Application -ErrorAction SilentlyContinue |

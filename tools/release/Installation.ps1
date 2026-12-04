@@ -1,3 +1,4 @@
+Import-Module (Join-Path $PSHOME 'Modules\Microsoft.PowerShell.Utility') -ErrorAction Stop
 # Shared installation helpers. All filesystem and registry operations are constrained to owned entries.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'

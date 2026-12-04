@@ -1,7 +1,8 @@
 #pragma once
 #include <cstdint>
-// The bridge between the interface and the application core (src/): the controller that owns the audio engine, library,
-// user data and queue, plus the small helpers every screen uses (sorting, "is this the playing track", cover pictures).
+// The bridge between the interface and the application core (src/): the controller that owns the
+// audio engine, library, user data and queue, plus the small helpers every screen uses (sorting,
+// "is this the playing track", cover pictures).
 #include "app/Controller.h"
 #include "gfx/Image.h"
 #include "ui/Cards.h"
@@ -26,7 +27,8 @@ bool IsCurrent(vw::TrackId id);
 
 std::wstring Wide(const std::string& s);
 
-// the picture of a track at about `px` pixels wide: the key to cache it under and how to decode it on a worker thread
+// the picture of a track at about `px` pixels wide: the key to cache it under and how to decode it
+// on a worker thread
 void FillCover(ItemData& d, const vw::Track& t, int px);
 
 }  // namespace cr

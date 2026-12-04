@@ -1,12 +1,13 @@
 #pragma once
-// Colours and the palette the whole interface reads from. The palettes are the same ones the WinUI app uses
-// (Material 3 style: bg / surface / container levels, text, outline, primary / secondary / tertiary).
+// Colours and the palette the whole interface reads from. The palettes are the same ones the WinUI
+// app uses (Material 3 style: bg / surface / container levels, text, outline, primary / secondary /
+// tertiary).
 #include <cstdint>
 
 namespace cr {
 
 struct Color {
-    float r = 0, g = 0, b = 0, a = 1;
+  float r = 0, g = 0, b = 0, a = 1;
 };
 
 Color Rgb(uint32_t hex, float a = 1.0f);
@@ -17,19 +18,20 @@ void ToHsv(Color c, float& h, float& s, float& v);
 float Luminance(Color c);
 
 struct Palette {
-    bool dark = true;
-    bool highContrast = false;
-    Color bg, surface, container, high, highest;
-    Color text, textDim, outline, outlineVar;
-    Color primary, onPrimary, secondary, onSecondary, tertiary, onTertiary;
-    Color glowA, glowB;
-    Color primarySoft, primaryFaint, hover, pressed, scrim;  // derived
+  bool dark = true;
+  bool highContrast = false;
+  Color bg, surface, container, high, highest;
+  Color text, textDim, outline, outlineVar;
+  Color primary, onPrimary, secondary, onSecondary, tertiary, onTertiary;
+  Color glowA, glowB;
+  Color primarySoft, primaryFaint, hover, pressed, scrim;  // derived
 };
 
 enum class ColorKind : std::uint8_t { Default = 0, NeonPink = 1, Custom = 2 };
 
 Palette BuildPalette(bool dark, bool oled, ColorKind kind, Color custom);
-Palette BuildHighContrastPalette(Color background, Color text, Color highlight, Color onHighlight, Color disabled);
+Palette BuildHighContrastPalette(Color background, Color text, Color highlight, Color onHighlight,
+                                 Color disabled);
 
 const Palette& Pal();
 void SetPalette(const Palette& p);

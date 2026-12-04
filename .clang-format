@@ -2,14 +2,14 @@
 # third_party/ is excluded by its own .clang-format (DisableFormat), so vendored files stay as published upstream.
 ---
 Language: Cpp
-BasedOnStyle: LLVM
+BasedOnStyle: Google
 Standard: c++20
 
 # Layout
-ColumnLimit: 120
-IndentWidth: 4
+ColumnLimit: 100
+IndentWidth: 2
 ContinuationIndentWidth: 4
-AccessModifierOffset: -4
+AccessModifierOffset: -1
 UseTab: Never
 LineEnding: DeriveCRLF  # keep each file's line ending (Git checks out CRLF on Windows; see .gitattributes)
 InsertNewlineAtEOF: true
@@ -45,7 +45,7 @@ AlignTrailingComments:
   Kind: Always
   OverEmptyLines: 0
 SpacesBeforeTrailingComments: 2
-ReflowComments: IndentOnly  # never re-wrap comment text; long comments are rewritten by hand
+ReflowComments: Always
 
 # Includes: own header first, then project headers, then <windows.h> ahead of the other Windows SDK headers that
 # depend on it, then the C++ standard library.
