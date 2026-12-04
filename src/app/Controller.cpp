@@ -109,10 +109,11 @@ void Controller::playQueuePosition(int pos) {
 
 void Controller::loadCurrent(bool autoplay, double startSec) {
     bool found = false;
-    for (int guard = 0; guard < 64; ++guard) {
+    // Each unsuccessful iteration removes one occurrence, so the queue itself bounds the search.
+    while (!queue.empty()) {
         TrackId const id = queue.currentId();
         if (id == 0u) {
-            hasCur = false;
+            clearCurrent();
             return;
         }
         Track t;
@@ -126,17 +127,21 @@ void Controller::loadCurrent(bool autoplay, double startSec) {
         queue.remove(queue.current());
         ++queueSerial;
         if (queue.empty()) {
-            hasCur = false;
+            clearCurrent();
             return;
         }
     }
-    if (!found) return;
+    if (!found) {
+        clearCurrent();
+        return;
+    }
     audio.load(cur.path, cur.durationSec, startSec, autoplay);
     lyrics = LoadLyrics(cur);
     Log("lyrics for '{}': hasTag={} has={} synced={} lines={} plain={}", cur.title.c_str(),
         static_cast<int>(cur.hasLyrics), static_cast<int>(lyrics.has), static_cast<int>(lyrics.synced),
         lyrics.lines.size(), lyrics.plain.size());
     m_playedSec = 0;
+    m_lastRenderedSec = audio.renderedSeconds();
     m_credited = false;
     user.settings.lastTrackId = cur.id;
     user.settings.lastTrackPath = cur.fromLibrary ? std::string() : cur.path;
@@ -149,6 +154,36 @@ void Controller::loadCurrent(bool autoplay, double startSec) {
         m_smtc->setTrack(cur, std::move(cover));
         m_smtc->setPlaying(autoplay);
     }
+}
+
+void Controller::clearCurrent() {
+    hasCur = false;
+    cur = Track{};
+    lyrics = Lyrics{};
+    audio.clear();
+    m_playedSec = 0;
+    m_lastRenderedSec = audio.renderedSeconds();
+    m_credited = false;
+    m_lastSavedPos = 0;
+    user.settings.lastTrackId = 0;
+    user.settings.lastTrackPath.clear();
+    user.settings.lastPositionSec = 0;
+    user.markDirty();
+    ++trackSerial;
+    if (m_smtc != nullptr) m_smtc->clearTrack();
+}
+
+void Controller::setSmtc(Smtc* smtc) {
+    m_smtc = smtc;
+    if (smtc == nullptr) return;
+    if (!hasCur) {
+        smtc->clearTrack();
+        return;
+    }
+    auto cover = ReadCoverBytes(cur);
+    if (cover.size() > size_t{4} * 1024 * 1024) cover.clear();
+    smtc->setTrack(cur, std::move(cover));
+    smtc->setPlaying(audio.playing());
 }
 
 void Controller::togglePlay() {
@@ -293,7 +328,22 @@ void Controller::saveSession() {
     }
 }
 
-void Controller::tick(double dt) {
+void Controller::creditPlayback() {
+    double const rendered = audio.renderedSeconds();
+    double const elapsed = std::max(0.0, rendered - m_lastRenderedSec);
+    m_lastRenderedSec = rendered;
+    if (!hasCur) return;
+    m_playedSec += elapsed;
+    double const need = std::min(20.0, std::max(5.0, cur.durationSec * 0.5));
+    if (!m_credited && m_playedSec >= need) {
+        m_credited = true;
+        user.recordPlay(cur.id);
+        ++userSerial;
+    }
+}
+
+void Controller::tick(double) {
+    creditPlayback();  // account for delivered audio before advancing an ended queue occurrence
     if (m_smtc != nullptr) {
         MediaCommand const c = m_smtc->poll();
         if (c != MediaCommand::None) command(c);
@@ -326,19 +376,10 @@ void Controller::tick(double dt) {
         if ((m_smtc != nullptr) && hasCur) m_smtc->setPlaying(playing);
         if (!playing) saveSession();
     }
-    if (playing && hasCur) {
-        m_playedSec += dt;
-        double const need = std::min(20.0, std::max(5.0, cur.durationSec * 0.5));
-        if (!m_credited && m_playedSec >= need) {
-            m_credited = true;
-            user.recordPlay(cur.id);
-            ++userSerial;
-        }
-        if (audio.position() - m_lastSavedPos > 10.0 || audio.position() < m_lastSavedPos) {
-            m_lastSavedPos = audio.position();
-            user.settings.lastPositionSec = m_lastSavedPos;
-            user.markDirty();
-        }
+    if (playing && hasCur && (audio.position() - m_lastSavedPos > 10.0 || audio.position() < m_lastSavedPos)) {
+        m_lastSavedPos = audio.position();
+        user.settings.lastPositionSec = m_lastSavedPos;
+        user.markDirty();
     }
     user.flushIfDue();
 }

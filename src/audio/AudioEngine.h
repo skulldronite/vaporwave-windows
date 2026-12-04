@@ -35,6 +35,7 @@ public:
 
     // ---- transport (UI thread) ----
     void load(const std::string& pathUtf8, double hint, double startSec, bool autoplay);
+    void clear();  // discard the current decoder and buffered audio without reporting a load failure
     void play();
     void pause();
     void togglePlay();
@@ -68,6 +69,8 @@ public:
     // ---- diagnostics ----
     uint32_t sampleRate() const { return m_rate; }
     uint64_t underruns() const { return m_underruns.load(); }
+    // Delivered music duration since init, excluding pauses, loading and underrun silence.
+    double renderedSeconds() const { return static_cast<double>(m_outputFrames.load()) / m_rate; }
 
     // Audio callback body; public so headless callers can pull audio.
     void render(float* out, uint32_t frames);
@@ -78,6 +81,7 @@ private:
         bool hasLoad = false, hasSeek = false;
         std::wstring path;
         double hint = 0, seekSec = 0;
+        uint64_t serial = 0;
     };
 
     void decoderLoop();
@@ -87,7 +91,7 @@ private:
     std::unique_ptr<Impl> m;
     RingBuffer m_ring;
     uint32_t m_rate = 48000;
-    bool m_initialised = false;
+    std::atomic<bool> m_initialised{false};
 
     // producer -> consumer hand-off for discontinuities (load / seek)
     std::atomic<uint32_t> m_epoch{0};
@@ -116,6 +120,7 @@ private:
     std::atomic<float> m_eqGain[kEqBands];
     std::atomic<uint32_t> m_eqVersion{1};
     std::atomic<uint64_t> m_serial{0}, m_underruns{0};
+    std::atomic<uint64_t> m_outputFrames{0};
 
     // decoder thread plumbing
     std::thread m_thread;

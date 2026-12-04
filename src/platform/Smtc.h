@@ -35,9 +35,9 @@ public:
 
     // Button presses made in the system UI (polled by the UI thread once per frame).
     MediaCommand poll();
+    bool ready() const { return m_ready.load(); }
 
 private:
-    struct Impl;
     void threadMain(HWND hwnd);
     struct Job {
         enum class Kind : std::uint8_t { None, Track, Clear, Status };
@@ -48,13 +48,16 @@ private:
         bool playing = false;
     };
 
-    std::unique_ptr<Impl> m_impl;
+    void enqueue(Job job);
     std::thread m_thread;
     std::mutex m_mutex;
     std::condition_variable m_cv;
     std::vector<Job> m_jobs;
     std::atomic<bool> m_quit{false};
-    std::atomic<int> m_command{0};
+    bool m_acceptJobs = false;  // protected by m_mutex, also false after asynchronous startup failure
+    std::atomic<bool> m_ready{false};
+    // In-flight WinRT callbacks own the mailbox rather than borrowing the Smtc object's lifetime.
+    std::shared_ptr<std::atomic<int>> m_command = std::make_shared<std::atomic<int>>(0);
 };
 
 }  // namespace vw

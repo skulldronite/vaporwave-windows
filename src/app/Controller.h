@@ -63,7 +63,7 @@ public:
     void queueTrack(TrackId id, bool playNext);
     void queueTracks(const std::vector<TrackId>& ids, bool playNext);
     void command(MediaCommand cmd);
-    void setSmtc(Smtc* s) { m_smtc = s; }
+    void setSmtc(Smtc* smtc);
 
     void setShuffle(bool on);
     RepeatMode cycleRepeat();
@@ -97,11 +97,13 @@ public:
 
 private:
     void loadCurrent(bool autoplay, double startSec = 0.0);
+    void clearCurrent();
+    void creditPlayback();
     void restoreLastSession();
     void playExternal(const std::string& path, const std::vector<std::string>& more);
 
     Smtc* m_smtc = nullptr;
-    double m_playedSec = 0;
+    double m_playedSec = 0, m_lastRenderedSec = 0;
     bool m_credited = false;
     int m_failStreak = 0;
     double m_lastSavedPos = 0;

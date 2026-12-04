@@ -1,5 +1,6 @@
 #include "audio/AudioEngineInternal.h"
 #include "audio/Decoder.h"
+#include "util/Apartment.h"
 #include "util/Log.h"
 #include "util/Text.h"
 
@@ -27,7 +28,13 @@ void AudioEngine::startEpoch(double baseSec) {
 }
 
 void AudioEngine::decoderLoop() {
-    CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+    const ComApartment apartment;
+    if (!apartment.ok()) {
+        m_playing = false;
+        m_loadFailed = true;
+        m_loading = false;
+        return;
+    }
     SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_ABOVE_NORMAL);
     std::unique_ptr<IDecoder> dec;
     bool eof = false;
@@ -54,9 +61,20 @@ void AudioEngine::decoderLoop() {
             dec.reset();
             eof = false;
             total = 0;
+            if (p.path.empty()) {
+                std::scoped_lock const commandLock(m_cmdMutex);
+                if (p.serial != m_serial.load()) continue;
+                m_hasTrack = false;
+                startEpoch(0);
+                m_loading = false;
+                continue;
+            }
             auto const t0 = std::chrono::steady_clock::now();
             auto d = CreateDecoderFor(p.path);
-            if (d && d->open(p.path, m_rate)) {
+            bool const opened = d && d->open(p.path, m_rate);
+            std::scoped_lock const commandLock(m_cmdMutex);
+            if (p.serial != m_serial.load()) continue;  // a newer load/clear owns all published transport state
+            if (opened) {
                 dec = std::move(d);
                 total = dec->totalFrames();
                 m_durationSec = (total != 0u) ? static_cast<double>(total) / m_rate : p.hint;
@@ -64,11 +82,26 @@ void AudioEngine::decoderLoop() {
                 if (start > 0) {
                     auto frame = static_cast<uint64_t>(start * m_rate);
                     if ((total != 0u) && frame >= total) frame = 0, start = 0;
-                    if (frame != 0u)
-                        dec->seek(frame);
-                    else
+                    if (frame != 0u) {
+                        if (!dec->seek(frame)) {
+                            Log("audio: resume seek rejected; starting at the beginning");
+                            if (!dec->open(p.path, m_rate)) {
+                                dec.reset();
+                                m_hasTrack = false;
+                                m_playing = false;
+                                m_loadFailed = true;
+                                m_posSec = 0;
+                                m_durationSec = 0;
+                                startEpoch(0);
+                                m_loading = false;
+                                continue;
+                            }
+                            start = 0;
+                        }
+                    } else
                         start = 0;
                 }
+                m_posSec = start;
                 decoded = 0;
                 epochBase = start;
                 startEpoch(start);
@@ -81,12 +114,13 @@ void AudioEngine::decoderLoop() {
                 Log("could not open {}", Narrow(p.path).c_str());
                 m_hasTrack = false;
                 m_playing = false;
-                m_loading = false;
                 m_loadFailed = true;
+                m_posSec = 0;
+                m_durationSec = 0;
                 startEpoch(0);
+                m_loading = false;
             }
         } else if (have && p.hasSeek && dec) {
-            double const dur = m_durationSec.load();
             double const sec = std::max(0.0, p.seekSec);
             auto const frame = static_cast<uint64_t>(sec * m_rate);
             if ((total != 0u) && frame >= total) {
@@ -97,13 +131,15 @@ void AudioEngine::decoderLoop() {
                 startEpoch(epochBase);
                 m_eofIdx.store(m_ring.writePos(), std::memory_order_release);
             } else {
-                dec->seek(frame);
+                if (!dec->seek(frame)) {
+                    Log("audio: seek rejected by decoder");
+                    continue;
+                }
                 eof = false;
                 decoded = 0;
                 epochBase = sec;
                 startEpoch(sec);
             }
-            (void)dur;
         }
 
         if (dec && !eof) {
@@ -122,7 +158,6 @@ void AudioEngine::decoderLoop() {
             }
         }
     }
-    CoUninitialize();
 }
 
 }  // namespace vw

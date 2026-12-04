@@ -9,6 +9,7 @@
 
 #include <algorithm>
 #include <chrono>
+#include <cmath>
 #include <fstream>
 #include <map>
 #include <optional>
@@ -74,6 +75,9 @@ bool TrackFromJson(const json& j, Track& t) {
         t.cover.size = j.value("cs", static_cast<uint32_t>(0));
         t.cover.externalPath = j.value("cx", "");
         t.hasLyrics = j.value("l", false);
+        if (t.path.empty() || !std::isfinite(t.durationSec) || t.durationSec < 0 || t.sampleRate < 0 ||
+            t.channels < 0 || t.bitDepth < 0 || t.bitrateKbps < 0)
+            return false;
         t.genres.clear();
         t.id = 0;
         FinalizeTrack(t);
@@ -166,6 +170,9 @@ void Library::saveCache(const LibrarySnapshot& snap) {
 }
 
 void Library::cancelScan() {
+    std::scoped_lock const lock(m_mutex);
+    m_rescanRequested = false;
+    m_fullRequested = false;
     m_cancel = true;
 }
 
@@ -174,156 +181,43 @@ void Library::waitForScan() {
 }
 
 void Library::rescan(bool full) {
-    if (m_scanning.exchange(true)) return;
+    std::scoped_lock const lock(m_mutex);
+    if (m_scanning) {
+        m_rescanRequested = true;
+        m_fullRequested = m_fullRequested || full;
+        m_cancel = true;
+        return;
+    }
     if (m_thread.joinable()) m_thread.join();
+    m_scanning = true;
     m_cancel = false;
     m_scanDone = 0;
     m_scanTotal = 0;
-    m_thread = std::thread([this, full] { scanThread(full); });
-}
-
-namespace {
-
-int64_t CreationUnixSeconds(const fs::path& p) {
-    WIN32_FILE_ATTRIBUTE_DATA d;
-    if (GetFileAttributesExW(p.c_str(), GetFileExInfoStandard, &d) == 0) return 0;
-    ULARGE_INTEGER u;
-    u.LowPart = d.ftCreationTime.dwLowDateTime;
-    u.HighPart = d.ftCreationTime.dwHighDateTime;
-    // FILETIME is 100ns since 1601.
-    return static_cast<int64_t>(u.QuadPart / 10000000ULL) - 11644473600LL;
-}
-
-}  // namespace
-
-void Library::scanThread(bool full) {
-    CoInitializeEx(nullptr, COINIT_MULTITHREADED);
-    auto const t0 = std::chrono::steady_clock::now();
-    std::vector<std::string> folders;
-    std::unordered_map<TrackId, Track> cache;
-    {
-        std::scoped_lock const lock(m_mutex);
-        folders = m_folders;
-        if (!full) cache = m_cache;
-    }
-
-    struct Item {
-        fs::path path;
-        uint64_t size{};
-        int64_t mtime{};
-    };
-    std::vector<Item> items;
-    std::error_code ec;
-    for (const std::string& folder : folders) {
-        fs::path const root = PathFromUtf8(folder);
-        if (!fs::exists(root, ec)) continue;
-        fs::recursive_directory_iterator it(root, fs::directory_options::skip_permission_denied, ec), end;
-        for (; !ec && it != end; it.increment(ec)) {
-            if (m_cancel) break;
-            std::error_code e2;
-            if (!it->is_regular_file(e2)) continue;
-            std::wstring ext = it->path().extension().wstring();
-            for (auto& c : ext)
-                c = static_cast<wchar_t>(towlower(c));
-            if (!IsScannableExtension(ext)) continue;
-            Item item;
-            item.path = it->path();
-            item.size = it->file_size(e2);
-            item.mtime = static_cast<int64_t>(it->last_write_time(e2).time_since_epoch().count());
-            items.push_back(std::move(item));
-        }
-        ec.clear();
-    }
-    m_scanTotal = static_cast<int>(items.size());
-
-    const bool progressive = cache.empty();
-    std::vector<std::optional<Track>> results(items.size());
-    auto ready = std::make_unique<std::atomic<uint8_t>[]>(items.size());
-    for (size_t i = 0; i < items.size(); ++i)
-        ready[i].store(0);
-    std::atomic<size_t> next{0};
-    std::atomic<int> parsed{0};
-
-    auto const worker = [&] {
-        CoInitializeEx(nullptr, COINIT_MULTITHREADED);
-        for (;;) {
-            if (m_cancel) break;
-            size_t const i = next.fetch_add(1);
-            if (i >= items.size()) break;
-            const Item& it = items[i];
-            TrackId const id = Fnv1a64(Lower(PathToUtf8(it.path)));
-            auto const c = cache.find(id);
-            if (c != cache.end() && c->second.sizeBytes == it.size && c->second.mtime == it.mtime) {
-                results[i] = c->second;
-            } else {
-                Track t;
-                if (ReadTrackInfo(it.path, t)) {
-                    t.sizeBytes = it.size;
-                    t.mtime = it.mtime;
-                    t.dateAdded =
-                        (c != cache.end() && c->second.dateAdded) ? c->second.dateAdded : CreationUnixSeconds(it.path);
-                    if (t.dateAdded == 0)
-                        t.dateAdded = static_cast<int64_t>(std::chrono::duration_cast<std::chrono::seconds>(
-                                                               std::chrono::system_clock::now().time_since_epoch())
-                                                               .count());
-                    results[i] = std::move(t);
-                } else {
-                    Log("skipped (unreadable/unsupported): {}", PathToUtf8(it.path).c_str());
+    try {
+        m_thread = std::thread([this, full] {
+            bool nextFull = full;
+            for (;;) {
+                try {
+                    scanThread(nextFull);
+                } catch (const std::exception& error) {
+                    Log("library scan failed: {}", error.what());
                 }
-                ++parsed;
+                std::scoped_lock const nextLock(m_mutex);
+                if (!m_rescanRequested) {
+                    m_scanning = false;
+                    break;
+                }
+                nextFull = m_fullRequested;
+                m_rescanRequested = m_fullRequested = false;
+                m_cancel = false;
+                m_scanDone = 0;
+                m_scanTotal = 0;
             }
-            ready[i].store(1, std::memory_order_release);
-            ++m_scanDone;
-        }
-        CoUninitialize();
-    };
-
-    unsigned const hw = std::max(1u, std::thread::hardware_concurrency());
-    unsigned const nthreads = std::min(hw, 4u);
-    std::vector<std::thread> pool;
-    pool.reserve(nthreads);
-    for (unsigned i = 0; i < nthreads; ++i)
-        pool.emplace_back(worker);
-
-    // First run (no cache): show tracks as they are found. Done from this thread only; a slot is read
-    // only after its worker flagged it ready.
-    if (progressive) {
-        while (!m_cancel && m_scanDone.load() < static_cast<int>(items.size())) {
-            std::this_thread::sleep_for(std::chrono::milliseconds(500));
-            if (m_scanDone.load() < 48) continue;
-            std::vector<Track> partial;
-            for (size_t i = 0; i < items.size(); ++i)
-                if (ready[i].load(std::memory_order_acquire) != 0) {
-                    const auto& result = results[i];
-                    if (result.has_value()) partial.push_back(result.value());
-                }
-            if (!partial.empty()) publish(BuildSnapshot(std::move(partial), ++m_version));
-        }
+        });
+    } catch (...) {
+        m_scanning = false;
+        throw;
     }
-    for (auto& th : pool)
-        th.join();
-
-    if (!m_cancel) {
-        std::vector<Track> tracks;
-        tracks.reserve(results.size());
-        for (auto& r : results)
-            if (r) tracks.push_back(std::move(*r));
-        auto const snap = BuildSnapshot(std::move(tracks), ++m_version);
-        {
-            std::scoped_lock const lock(m_mutex);
-            m_cache.clear();
-            for (const Track& t : snap->tracks)
-                m_cache[t.id] = t;
-            m_snapshot = snap;
-        }
-        saveCache(*snap);
-        auto const ms =
-            std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t0).count();
-        Log("scan finished: {} tracks ({} parsed fresh) in {} ms", snap->tracks.size(), parsed.load(),
-            static_cast<long long>(ms));
-    }
-    CoUninitialize();
-    m_scanning = false;
 }
 
 bool Library::openExternal(const std::string& path, Track& out) {

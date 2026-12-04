@@ -61,7 +61,7 @@ void AudioEngine::renderBlock(float* out, uint32_t n) {
         m_posSec.store(m_base, std::memory_order_relaxed);
     }
 
-    bool const wantPlay = m_playing.load(std::memory_order_relaxed) && m_localEpoch != 0;
+    bool const wantPlay = m_playing.load(std::memory_order_relaxed) && !m_loading && m_localEpoch != 0;
     const float rampStep = 1.0f / (0.010f * static_cast<float>(m_rate));
 
     if (!wantPlay && m_pauseGain <= 0.0f) {
@@ -183,6 +183,10 @@ void AudioEngine::renderBlock(float* out, uint32_t n) {
         impl.mono[i] = (l + r) * 0.5f;
     }
     impl.spectrum.push(impl.mono.data(), static_cast<int>(n));
+    if (wantPlay) {
+        uint64_t const delivered = need == 0 ? n : (uint64_t{toRead} * n) / need;
+        m_outputFrames.fetch_add(delivered, std::memory_order_relaxed);
+    }
 
     // 7. End of track: let the stretcher's pipeline flush, then flag it for the UI thread.
     if (exhausted && !m_localEnded) {

@@ -74,7 +74,7 @@ public:
     // Loads the cache from disk so the library is available instantly at start-up.
     void loadCache();
 
-    // Starts a background scan (no-op when one is running). `full` forgets the cache and re-reads every file.
+    // Starts a scan, or supersedes a running scan with one for the latest folders. Full requests are retained.
     void rescan(bool full = false);
     void cancelScan();
 
@@ -104,6 +104,7 @@ private:
     std::unordered_map<TrackId, Track> m_external;
 
     std::thread m_thread;
+    bool m_rescanRequested = false, m_fullRequested = false;  // protected by m_mutex
     std::atomic<bool> m_scanning{false};
     std::atomic<bool> m_cancel{false};
     std::atomic<int> m_scanTotal{0};

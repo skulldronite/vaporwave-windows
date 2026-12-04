@@ -27,5 +27,7 @@ public:
 // Picks the decoder by file extension: MP3/FLAC/WAV via miniaudio, OGG via stb_vorbis, everything else
 // (M4A, AAC, WMA, ...) through Windows Media Foundation, which carries the platform's codec licences.
 std::unique_ptr<IDecoder> CreateDecoderFor(const std::wstring& path);
+// Shared by the extension dispatcher and Media Foundation implementation.
+std::unique_ptr<IDecoder> CreateMediaFoundationDecoder();
 
 }  // namespace vw

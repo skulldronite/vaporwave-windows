@@ -23,13 +23,13 @@ bool ReadFlac(const FileReader& r, Track& t, std::string* lyricsOut) {
     int coverType = -1;
     for (;;) {
         uint8_t h[4];
-        if (!r.read(pos, h, 4)) break;
+        if (!r.read(pos, h, 4)) return false;
         bool const last = (h[0] & 0x80u) != 0;
         const auto type = h[0] & 0x7Fu;
         uint32_t const len = be24(h + 1);
         uint64_t const dataOff = pos + 4;
-        if (dataOff + len > r.size) break;
-        if (type == 0 && len >= 18) {
+        if (dataOff + len > r.size) return false;
+        if (type == 0 && len == 34) {
             uint8_t s[18];
             if (r.read(dataOff, s, 18)) {
                 const uint8_t* b = s + 10;
@@ -91,13 +91,14 @@ bool ReadOgg(const FileReader& r, Track& t, std::string* lyricsOut) {
     std::vector<std::vector<uint8_t>> packets;
     while (packets.size() < 2 && pos + 27 <= r.size && pos < static_cast<uint64_t>(16u * 1024 * 1024)) {
         uint8_t h[27];
-        if (!r.read(pos, h, 27) || std::memcmp(h, "OggS", 4) != 0) break;
+        if (!r.read(pos, h, 27) || std::memcmp(h, "OggS", 4) != 0 || h[4] != 0) return false;
         int const nseg = h[26];
         uint8_t segs[255];
         if (!r.read(pos + 27, segs, nseg)) break;
         uint64_t body = pos + 27 + nseg;
         for (int i = 0; i < nseg; ++i) {
             std::vector<uint8_t> seg = r.bytes(body, segs[i]);
+            if (seg.size() != segs[i] || packet.size() + seg.size() > size_t{8} * 1024 * 1024) return false;
             body += segs[i];
             packet.insert(packet.end(), seg.begin(), seg.end());
             if (segs[i] < 255) {

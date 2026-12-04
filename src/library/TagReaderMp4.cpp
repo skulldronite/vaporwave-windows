@@ -72,7 +72,7 @@ bool ReadMp4(const FileReader& r, Track& t, std::string* lyricsOut) {
             hdr = 16;
         } else if (size == 0)
             size = r.size - pos;
-        if (size < hdr) break;
+        if (size < hdr || size > r.size - pos) return false;
         std::string const type(reinterpret_cast<char*>(h) + 4, 4);
         if (type == "ftyp") ftyp = true;
         if (type == "moov") {
@@ -99,7 +99,7 @@ bool ReadMp4(const FileReader& r, Track& t, std::string* lyricsOut) {
                 uint32_t const ts = be32(d + 20);
                 uint64_t const dur = (static_cast<uint64_t>(be32(d + 24)) << 32u) | be32(d + 28);
                 if (ts != 0u) t.durationSec = static_cast<double>(dur) / ts;
-            } else {
+            } else if (d[0] == 0) {
                 const uint32_t ts = be32(d + 12), dur = be32(d + 16);
                 if (ts != 0u) t.durationSec = static_cast<double>(dur) / ts;
             }
@@ -208,7 +208,7 @@ bool ReadMp4(const FileReader& r, Track& t, std::string* lyricsOut) {
         uint64_t const audioBytes = r.size > coverBytes ? r.size - coverBytes : r.size;
         t.bitrateKbps = BitrateKbps(audioBytes, t.durationSec);
     }
-    return true;
+    return gotAudio && t.sampleRate > 0 && t.channels > 0;
 }
 
 }  // namespace vw::tags

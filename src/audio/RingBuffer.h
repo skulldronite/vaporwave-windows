@@ -1,8 +1,10 @@
 #pragma once
 #include <algorithm>
 #include <atomic>
+#include <bit>
 #include <cstdint>
 #include <cstring>
+#include <stdexcept>
 #include <vector>
 
 namespace vw {
@@ -12,6 +14,8 @@ namespace vw {
 class RingBuffer {
 public:
     void init(size_t frameCapacityPow2) {
+        if (!std::has_single_bit(frameCapacityPow2) || frameCapacityPow2 > m_buf.max_size() / 2)
+            throw std::invalid_argument("ring capacity must be a representable power of two");
         m_cap = frameCapacityPow2;
         m_buf.assign(m_cap * 2, 0.0f);
         m_w.store(0);
@@ -25,6 +29,7 @@ public:
 
     // Producer only.
     void write(const float* src, size_t frames) {
+        if (frames == 0) return;
         uint64_t const w = m_w.load(std::memory_order_relaxed);
         auto const pos = static_cast<size_t>(w & (m_cap - 1));
         size_t const first = std::min(frames, m_cap - pos);
@@ -35,6 +40,7 @@ public:
 
     // Consumer only.
     void read(float* dst, size_t frames) {
+        if (frames == 0) return;
         uint64_t const r = m_r.load(std::memory_order_relaxed);
         auto const pos = static_cast<size_t>(r & (m_cap - 1));
         size_t const first = std::min(frames, m_cap - pos);

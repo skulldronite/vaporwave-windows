@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <map>
+#include <unordered_set>
 #include <utility>
 
 namespace vw {
@@ -32,6 +33,8 @@ std::shared_ptr<LibrarySnapshot> BuildSnapshot(std::vector<Track> tracks, uint64
     snap->tracks = std::move(tracks);
     auto& T = snap->tracks;
     std::ranges::sort(T, [](const Track& a, const Track& b) { return a.path < b.path; });
+    std::unordered_set<TrackId> seen;
+    std::erase_if(T, [&](const Track& track) { return !seen.insert(track.id).second; });
     snap->byId.reserve(T.size());
     for (size_t i = 0; i < T.size(); ++i)
         snap->byId[T[i].id] = static_cast<int>(i);

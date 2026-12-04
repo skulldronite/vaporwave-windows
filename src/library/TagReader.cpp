@@ -26,9 +26,10 @@ bool IsPlayableExtension(const std::wstring& e) {
     return IsScannableExtension(e) || e == L".aac" || e == L".mp4" || e == L".wma" || e == L".oga";
 }
 
-bool ReadTrackInfo(const fs::path& file, Track& t) {
+bool ReadTrackInfo(const fs::path& file, Track& output) {
     const FileReader r(file);
     if (!r.ok()) return false;
+    Track t;
     std::wstring const ext = LowerExt(file);
     t.path = PathToUtf8(file);
     t.sizeBytes = r.size;
@@ -68,6 +69,7 @@ bool ReadTrackInfo(const fs::path& file, Track& t) {
     if (!ec) t.mtime = static_cast<int64_t>(ft.time_since_epoch().count());
     t.genres.clear();
     FinalizeTrack(t);
+    output = std::move(t);
     return true;
 }
 
@@ -101,7 +103,9 @@ std::vector<uint8_t> ReadCoverBytes(const Track& t) {
     }
     if (t.cover.size == 0) return {};
     const FileReader r(PathFromUtf8(t.path));
-    if (!r.ok() || t.cover.size > 32u * 1024 * 1024) return {};
+    if (!r.ok() || t.cover.size > 32u * 1024 * 1024 || t.cover.offset > r.size ||
+        t.cover.size > r.size - t.cover.offset)
+        return {};
     return r.bytes(t.cover.offset, t.cover.size);
 }
 
