@@ -1,6 +1,6 @@
 # Checks run on every commit (install once with: pre-commit install). Run them all by hand with:
 #   pre-commit run --all-files
-# Vendored code in third_party/ is kept exactly as published upstream and is never checked or changed.
+# Vendored code in third_party/ is replaced only with approved upstream versions, never locally patched or linted.
 minimum_pre_commit_version: "4.0.0"
 exclude: ^third_party/
 

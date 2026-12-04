@@ -13,7 +13,7 @@ cmake_minimum_required(VERSION 3.28...4.5)
 project(Vaporwave VERSION 1.0.0 DESCRIPTION "Vaporwave music player for Windows" LANGUAGES C CXX RC)
 
 if(NOT MSVC)
-    message(FATAL_ERROR "Vaporwave is built with the MSVC compiler (Visual Studio 2022 Build Tools). Use build.ps1.")
+    message(FATAL_ERROR "Vaporwave is built with the MSVC compiler (Visual Studio 2026 Build Tools). Use build.ps1.")
 endif()
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)   # compile_commands.json, read by clang-tidy

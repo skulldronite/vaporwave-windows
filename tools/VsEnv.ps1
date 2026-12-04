@@ -13,21 +13,16 @@ function Import-VsDevEnvironment([string]$TargetArchitecture) {
     $ErrorActionPreference = 'Stop'
 
     $expected = '\Hostx64\' + $TargetArchitecture + '\cl.exe'
-    $loaded = Get-Command cl.exe -ErrorAction SilentlyContinue
-    if ($env:VSCMD_ARG_TGT_ARCH -eq $TargetArchitecture -and $loaded -and
-        $loaded.Source.EndsWith($expected, [StringComparison]::OrdinalIgnoreCase)) {
-        return
-    }
-
     $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
     if (-not (Test-Path -LiteralPath $vswhere)) {
-        throw "vswhere.exe not found at '$vswhere'. Install Visual Studio 2022 or its Build Tools (C++ workload)."
+        throw "vswhere.exe not found at '$vswhere'. Install Visual Studio 2026 Build Tools (C++ workload)."
     }
 
-    $install = & $vswhere -latest -products '*' -requires 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64' `
+    $install = & $vswhere -latest -version '[18.12,)' -products '*' `
+        -requires 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64' `
         -property installationPath
     if (-not $install) {
-        throw 'No Visual Studio installation with the C++ x64 build tools was found.'
+        throw 'Visual Studio 2026 18.12 or newer stable Build Tools with C++ x64 tools are required.'
     }
 
     $vcvars = Join-Path $install 'VC\Auxiliary\Build\vcvarsall.bat'
@@ -37,7 +32,7 @@ function Import-VsDevEnvironment([string]$TargetArchitecture) {
 
     $target = if ($TargetArchitecture -eq 'arm64') { 'amd64_arm64' } else { 'amd64' }
     # Use the fixed vcvars argument, never user-provided shell text.
-    $lines = & cmd.exe /d /s /c "`"$vcvars`" $target >nul 2>&1 && set"
+    $lines = & cmd.exe /d /s /c "`"$vcvars`" $target 10.0.28000.0 >nul 2>&1 && set"
     if ($LASTEXITCODE -ne 0) {
         throw "MSVC environment for $TargetArchitecture failed (exit $LASTEXITCODE). Install its C++ tools."
     }
@@ -55,6 +50,9 @@ function Import-VsDevEnvironment([string]$TargetArchitecture) {
     if (-not $compiler.Source.EndsWith($expected, [StringComparison]::OrdinalIgnoreCase) -or
         $env:VSCMD_ARG_TGT_ARCH -ne $TargetArchitecture) {
         throw "The $TargetArchitecture C++ compiler is unavailable. Install its Visual Studio build tools."
+    }
+    if ([version]$env:VCToolsVersion -lt [version]'14.52' -or $env:WindowsSDKVersion -ne '10.0.28000.0\') {
+        throw 'MSVC 14.52 or newer and Windows SDK 10.0.28000.0 are required.'
     }
 }
 

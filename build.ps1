@@ -48,7 +48,9 @@ if ($Clean -and (Test-Path -LiteralPath $buildDir)) {
 
 Push-Location $root
 try {
-    & $cmake --preset $preset "-DCMAKE_MAKE_PROGRAM=$ninja"
+    # Rediscover every tool from the selected environment; an old cache can retain a different SDK/linker.
+    # Ninja still reuses compatible outputs, so this does not remove the build directory.
+    & $cmake --fresh --preset $preset "-DCMAKE_MAKE_PROGRAM=$ninja"
     if ($LASTEXITCODE -ne 0) { throw "CMake configure failed (exit code $LASTEXITCODE)." }
 
     & $cmake --build --preset $preset
