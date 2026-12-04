@@ -177,12 +177,13 @@ private:
     bool refill() {
         // Keep the last frame so interpolation is continuous across chunks.
         std::vector<float> next;
+        uint64_t nextStart = m_bufStart;
         if (m_bufFrames > 0) {
             size_t drop = static_cast<size_t>(std::max(0.0, std::floor(m_phase - static_cast<double>(m_bufStart))));
             if (drop >= m_bufFrames) drop = m_bufFrames - 1;
             const auto retained = std::span{m_buf}.subspan(drop * 2);
             next.assign(retained.begin(), retained.end());
-            m_bufStart += drop;
+            nextStart += drop;
         }
         std::vector<float> chunk(size_t{4096} * 2);
         int const n = stb_vorbis_get_samples_float_interleaved(m_v, 2, chunk.data(), 4096 * 2);
@@ -190,6 +191,7 @@ private:
         const auto samples = std::span{chunk}.first(static_cast<size_t>(n) * 2);
         next.insert(next.end(), samples.begin(), samples.end());
         m_buf = std::move(next);
+        m_bufStart = nextStart;
         m_bufFrames = m_buf.size() / 2;
         return true;
     }
