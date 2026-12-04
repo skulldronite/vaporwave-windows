@@ -55,29 +55,39 @@ OS contrast session. Graphics recovery is forced through the production recovery
 Navigation timing covers cold/warm production construction/layout with 10,000 synthetic tracks and a stall bound;
 it is not a complete GPU frame-rate or long-duration memory benchmark.
 
-## Latest results
+## Latest stable-upgrade results
 
-Audit 4 (2026-12-04): warning-free Release and Debug builds; all 62 cases passed in both CTest configurations
-and both all-suites runs. Full 128-source analysis passed with zero findings. Earlier failed runs are retained
-externally and are not passes. EOL-only normalization afterward preserved canonical C++ content.
-Evidence: %TEMP%/vaporwave-expanded-work-20261204/audit-4 and audit-4-*-all.log.
+Final upgrade audit 3: **0 findings** in the completed software scope.
 
-The separate tools/release/Test-Installation.ps1 suite passed 15 assertions with -IncludeIntegration.
-It uses a private payload/installation, captures and restores its exact owned HKCU values, preserves extra files,
-rejects tampering/traversal/changed payloads and does not alter Windows default-app choices.
-Without integration it tests filesystem behaviour only. Its fixture executable is text and is never launched.
+- Warning-free x64 Release and Debug builds, and ARM64 Release cross-build.
+- All 62 maintained cases passed in each x64 CTest configuration; both combined modes also passed.
+- Full 128-source clang-tidy analysis passed; formatting, limits and installed quality hooks passed.
+- 132 external real-file decoder checks passed: Ogg/FLAC, four rates, repeated EOF, seek and reopen.
+- 15 integrated installer assertions passed; original owned registry values were restored.
+- x64 and ARM64 ZIP/payload hashes, eight license notices, PE architecture and private payload
+  install/uninstall passed. ARM64 executable was not run. RequireSigned rejected unsigned output.
+- Audit-reporting regression checks passed: native stderr / exit 37, next-stage continuation, missing command,
+  all seven failed/blocked stages and early orchestration failure. Failure reports remain non-successful.
+- Isolated visible GUI: 24 synthetic WAV tracks/covers, default 1280x800 and minimum 800x600,
+  Slowed 0.85 / Normal 1.00 / Nightcore 1.25, track advancement and zero-underrun shutdown at 96 DPI.
+  This GUI check preceded the decoder-only EOF correction; final component/tests cover that correction.
 
-Full audit entry point: tools/Audit.ps1 -IncludeIntegration (after implementation and restored normal gates).
-Final all-file installed hooks passed, including full analysis. Package archive/payload hashes,
-required notices, x64 identity and actual isolated install/uninstall passed. Normal hooks also passed
-for 608cc7e (core), 8dfdef3 (UI/tests) and abbef3f (release). Exact logs are under the evidence root.
+Evidence: %TEMP%/vaporwave-stable-updates-20261204. Primary logs: audit-3/results.json, audit-3.log,
+release-combined-final.log, debug-combined-final.log, decoder-check-final.log,
+audit-reporting-proof.log, final-all-hooks.log, final-package-proof.log and commit-*.log.
+Audit 1 failed and its old summary omitted a native failure; it is not a pass. Audit 2 completed all seven
+stages successfully before the reporting correction. The final audit 3 uses the corrected reporting.
+
+The installer fixture suite uses private data, captures/restores its owned HKCU values and never launches
+its text fixture executable. The real package proof separately installs/uninstalls actual payload files.
+Full audit: tools/Audit.ps1 -IncludeIntegration -IncludeArm64. No permanent tests were added in this upgrade.
 
 ## Remaining coverage
 
-The owner has accepted code-review assumptions for unavailable ARM64/cross-monitor hardware.
-A Narrator keyboard coexistence smoke check passed Tab/Albums activation after the owner cleared startup;
-spoken announcements and full screen-reader focus behaviour were not validated from available captures.
-Actual ARM64 build/runtime, physical monitor changes, full Narrator speech/system contrast, touch/IME and forced
-output-device/sleep transitions have not passed hardware tests. Signing waits for a later certificate.
-Further malformed-media fuzzing, artwork race/eviction stress and prolonged performance are opportunities,
-not evidence supplied by these 62 cases. Never turn an unexecuted check into a zero-finding pass.
+No ARM64 Windows PC or second monitor is available. ARM64 compilation passed; actual ARM64 execution
+and physical cross-monitor transitions remain untested. Owner accepts code-reviewed assumptions for those
+hardware areas. DPI/device injection tests are component evidence, not actual monitor/device transitions.
+Full Narrator speech/focus, full OS contrast, touch/IME and physical device/sleep stress remain unexecuted.
+The earlier Narrator check established keyboard coexistence only. Narrator was not activated in this upgrade
+batch; no shortcuts, key bindings or startup entries were added.
+Signing awaits the owner's certificate; no substitute was created. No upload/publication or push/pull occurred.

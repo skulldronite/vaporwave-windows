@@ -1,0 +1,137 @@
+[
+  {
+    "path": "third_party/miniaudio/miniaudio.h",
+    "url": "https://raw.githubusercontent.com/mackron/miniaudio/0.11.26/miniaudio.h",
+    "sha256": "6b376c7fbb1352ba1e0e432ab66069b335ea9405e45cb6c30b97ef0f3c9c3e0e"
+  },
+  {
+    "path": "third_party/json/json.hpp",
+    "url": "https://raw.githubusercontent.com/nlohmann/json/v3.12.0/single_include/nlohmann/json.hpp",
+    "sha256": "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63"
+  },
+  {
+    "path": "third_party/stb/stb_vorbis.c",
+    "url": "https://raw.githubusercontent.com/nothings/stb/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_vorbis.c",
+    "sha256": "97a8febc738e6a29fafc8d8bc557c7f17ad3db7ba6544485f59395cc6008b764"
+  },
+  {
+    "path": "third_party/stb/stb_image_write.h",
+    "url": "https://raw.githubusercontent.com/nothings/stb/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h",
+    "sha256": "5d89edc8bffd848f3e138b2a1dbec67aadbed591894bde16ade7c83dc233af9b"
+  },
+  {
+    "path": "third_party/signalsmith-linear/approx.h",
+    "url": "https://api.github.com/repos/Signalsmith-Audio/linear/zipball/0.6.6",
+    "sha256": "bf6f703193253a241e7a80d44547bb73c383a9a1f1ebe1f7fefdcf3d234515bd"
+  },
+  {
+    "path": "third_party/signalsmith-linear/fft.h",
+    "url": "https://api.github.com/repos/Signalsmith-Audio/linear/zipball/0.6.6",
+    "sha256": "fb55f69ac14cdbac66b9c76053069ff63bc36d18af20d8c028b9acc0aad6516a"
+  },
+  {
+    "path": "third_party/signalsmith-linear/LICENSE.txt",
+    "url": "https://api.github.com/repos/Signalsmith-Audio/linear/zipball/0.6.6",
+    "sha256": "072b5e9eb5b22880bdf6256324654cf3ce53dba828edb911921121e1be09d9c3"
+  },
+  {
+    "path": "third_party/signalsmith-linear/linear.h",
+    "url": "https://api.github.com/repos/Signalsmith-Audio/linear/zipball/0.6.6",
+    "sha256": "bf0d23a37efd4d89e5baf2b2969374748f23690697a5158774feb0d00cf9502b"
+  },
+  {
+    "path": "third_party/signalsmith-linear/stft.h",
+    "url": "https://api.github.com/repos/Signalsmith-Audio/linear/zipball/0.6.6",
+    "sha256": "20f3695bb8d162cf4b3f1aacdca477f0c8a301ffebd6fec53b437e9ce623462b"
+  },
+  {
+    "path": "third_party/signalsmith-linear/platform/approx-cmsisdsp.h",
+    "url": "https://api.github.com/repos/Signalsmith-Audio/linear/zipball/0.6.6",
+    "sha256": "ec2e21691147246ad3a1ae95804decdc6adba6197596b38aac4e2cc2de64feb4"
+  },
+  {
+    "path": "third_party/signalsmith-linear/platform/basic-fill-warnings.h",
+    "url": "https://api.github.com/repos/Signalsmith-Audio/linear/zipball/0.6.6",
+    "sha256": "c2ebbedbbbcf4b13fa236404a249d418a07f6edfc5ef2effd08d8be1e594b02e"
+  },
+  {
+    "path": "third_party/signalsmith-linear/platform/fft-accelerate.h",
+    "url": "https://api.github.com/repos/Signalsmith-Audio/linear/zipball/0.6.6",
+    "sha256": "969751cc7f800bf83bd5511a9e9293172465d931f6f3a8adec4ddca15c859fa0"
+  },
+  {
+    "path": "third_party/signalsmith-linear/platform/fft-cmsisdsp.h",
+    "url": "https://api.github.com/repos/Signalsmith-Audio/linear/zipball/0.6.6",
+    "sha256": "def81ee9bdf261c39b44bef8d2e2e6873844f5d7b02373fe6b8b845685a02f54"
+  },
+  {
+    "path": "third_party/signalsmith-linear/platform/fft-ipp.h",
+    "url": "https://api.github.com/repos/Signalsmith-Audio/linear/zipball/0.6.6",
+    "sha256": "e0c212f625b7990d520b45d22120d409d535989caf4c92e5fb874dc06adcaab7"
+  },
+  {
+    "path": "third_party/signalsmith-linear/platform/fft-linear.h",
+    "url": "https://api.github.com/repos/Signalsmith-Audio/linear/zipball/0.6.6",
+    "sha256": "7c2ed61df7895af7b1a37f1073f833abdc971953277ece58128c9c7b4ca6cef2"
+  },
+  {
+    "path": "third_party/signalsmith-linear/platform/fft-pffft-double.h",
+    "url": "https://api.github.com/repos/Signalsmith-Audio/linear/zipball/0.6.6",
+    "sha256": "359cd0108c2e470b3641aea216747b18bd56a367615fbb185bbbe5d1ab23566b"
+  },
+  {
+    "path": "third_party/signalsmith-linear/platform/fft-pffft.h",
+    "url": "https://api.github.com/repos/Signalsmith-Audio/linear/zipball/0.6.6",
+    "sha256": "28b83cc0d5b680b1f85915a5ea9ddd97308a106e8632a797d360b423e6bc62b2"
+  },
+  {
+    "path": "third_party/signalsmith-linear/platform/linear-accelerate.h",
+    "url": "https://api.github.com/repos/Signalsmith-Audio/linear/zipball/0.6.6",
+    "sha256": "36fdc4a431847cdfdb23c80f7331b4e41a438a6274efcf1d112d5d7baa240283"
+  },
+  {
+    "path": "third_party/signalsmith-linear/platform/linear-cmsisdsp.h",
+    "url": "https://api.github.com/repos/Signalsmith-Audio/linear/zipball/0.6.6",
+    "sha256": "d21a8491444b2d00425c684a10eabc33c5504b3549d604fae1c34a409e6a2549"
+  },
+  {
+    "path": "third_party/signalsmith-linear/platform/linear-xsimd-dispatch.cpp",
+    "url": "https://api.github.com/repos/Signalsmith-Audio/linear/zipball/0.6.6",
+    "sha256": "c2a2b8c657be023aaefa1ff0003643c7dd9f4e0d6db588279dd481e2932ee86b"
+  },
+  {
+    "path": "third_party/signalsmith-linear/platform/linear-xsimd.h",
+    "url": "https://api.github.com/repos/Signalsmith-Audio/linear/zipball/0.6.6",
+    "sha256": "bf99af5932b37960c49c68af32ff19dfc7ff648e44d76799259fbdbbbaef483e"
+  },
+  {
+    "path": "third_party/signalsmith-linear/include/signalsmith-linear/approx.h",
+    "url": "https://api.github.com/repos/Signalsmith-Audio/linear/zipball/0.6.6",
+    "sha256": "55c090c621657ee1fbe23a8c582811e103acf8ba10263c4a6d9b66a62809fa1a"
+  },
+  {
+    "path": "third_party/signalsmith-linear/include/signalsmith-linear/fft.h",
+    "url": "https://api.github.com/repos/Signalsmith-Audio/linear/zipball/0.6.6",
+    "sha256": "98e7e64093b6fc8ccbba31f710370d5548243bad35beb489e8282de4dc25d76d"
+  },
+  {
+    "path": "third_party/signalsmith-linear/include/signalsmith-linear/linear.h",
+    "url": "https://api.github.com/repos/Signalsmith-Audio/linear/zipball/0.6.6",
+    "sha256": "5c5d55810af0b7f8c8fe27ef1a36a87a4529f95cbebbb5e49f39845f6a2a0d5e"
+  },
+  {
+    "path": "third_party/signalsmith-linear/include/signalsmith-linear/stft.h",
+    "url": "https://api.github.com/repos/Signalsmith-Audio/linear/zipball/0.6.6",
+    "sha256": "a323656e5ed80b271262106ea782d6150ef2f1c8b2f3c5896552b90b2ad6c17e"
+  },
+  {
+    "path": "third_party/json/LICENSE.MIT",
+    "url": "https://raw.githubusercontent.com/nlohmann/json/v3.12.0/LICENSE.MIT",
+    "sha256": "46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603"
+  },
+  {
+    "path": "third_party/stb/LICENSE",
+    "url": "https://raw.githubusercontent.com/nothings/stb/6b5799bae8a1fe3792691ef4b72ae26434c3e799/LICENSE",
+    "sha256": "eb36e45c704dd0b59730115523e089b051852625b4db0a6fe76c991900af20e7"
+  }
+]
