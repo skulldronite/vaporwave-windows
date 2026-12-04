@@ -46,6 +46,26 @@
         "CMAKE_BUILD_TYPE": "RelWithDebInfo",
         "CMAKE_CXX_SCAN_FOR_MODULES": "OFF"
       }
+    },
+    {
+      "name": "release-arm64",
+      "displayName": "Release (ARM64, MSVC cross compiler)",
+      "inherits": "msvc-base",
+      "cacheVariables": {
+        "CMAKE_SYSTEM_PROCESSOR": "ARM64",
+        "CMAKE_SYSTEM_NAME": "Windows",
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "debug-arm64",
+      "displayName": "Debug (ARM64, MSVC cross compiler)",
+      "inherits": "msvc-base",
+      "cacheVariables": {
+        "CMAKE_SYSTEM_PROCESSOR": "ARM64",
+        "CMAKE_SYSTEM_NAME": "Windows",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
     }
   ],
   "buildPresets": [
@@ -60,6 +80,14 @@
     {
       "name": "lint",
       "configurePreset": "lint"
+    },
+    {
+      "name": "release-arm64",
+      "configurePreset": "release-arm64"
+    },
+    {
+      "name": "debug-arm64",
+      "configurePreset": "debug-arm64"
     }
   ]
 }

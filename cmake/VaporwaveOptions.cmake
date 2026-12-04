@@ -41,10 +41,12 @@ function(vw_apply_project_options target)
 
     target_link_options(${target} PRIVATE
         /guard:cf
-        /CETCOMPAT          # hardware-enforced stack protection where the CPU supports it
         /DEBUG              # write the .pdb
         $<$<CONFIG:Release>:/OPT:REF>
         $<$<CONFIG:Release>:/OPT:ICF>
         $<$<CONFIG:Release>:/INCREMENTAL:NO>
     )
+    if(NOT CMAKE_SYSTEM_PROCESSOR STREQUAL "ARM64")
+        target_link_options(${target} PRIVATE /CETCOMPAT)
+    endif()
 endfunction()

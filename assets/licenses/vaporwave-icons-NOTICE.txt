@@ -1,0 +1,24 @@
+Vaporwave Icons provenance
+
+assets/vw_icons.ttf contains 24 glyphs. Its SHA-256 is:
+0fa126acc57aae48cad13e68adaa1158dc10dbce3a8ba24695d1e651d20c760b
+It is byte-identical to the deprecated WinUI project's font.
+
+The reference tools/gen_icons.py generates this font by extracting vector paths from
+AndroidX Compose material-icons-core/material-icons-extended and rebuilding the project's
+hand-drawn player outlines. Shapes are converted to TrueType outlines in a 2400-unit em;
+this is a generated subset/composite font, not Google's original icon-font binary.
+
+Material glyphs: Shuffle, Repeat, SkipNext, SkipPrevious, Bedtime, Bolt, AddCircle,
+MusicNote, Lyrics, Equalizer, OpenInFull, Favorite, FavoriteBorder, KeyboardArrowDown,
+and QueueMusic (auto-mirrored).
+Project outlines: Play, Pause, SeekForward, SeekBack, VolumeAll and Volume0 through Volume3.
+
+Material Design icons are supplied under Apache License 2.0. The license is included in
+material-icons-LICENSE.txt. This notice does not assign a new license to project-owned outlines.
+Official upstream: https://github.com/google/material-design-icons
+License: https://raw.githubusercontent.com/google/material-design-icons/master/LICENSE
+Local generation evidence: ../Vaporwave - Windows WinUI - Deprecated/tools/gen_icons.py
+Reference generator SHA-256:
+1108b3ef49388d46ec8abc13cbb1d9feaa2f678fc25f0a052c9f1318f6163a1f
+Provenance recorded on 2026-12-04; no font or third_party source was modified.

@@ -1,35 +1,83 @@
-# Makes a portable zip of the release build: Vaporwave.exe and the fonts it loads from the assets folder next to it.
-#   powershell -ExecutionPolicy Bypass -File tools\package.ps1
-# Build first (powershell -ExecutionPolicy Bypass -File build.ps1). Output: build\Vaporwave-portable.zip, holding a
-# Vaporwave folder with the exe and its assets.
+# Builds a portable/installable bundle from an existing build; never rebuilds or publishes it.
 [CmdletBinding()]
-param()
-
+param(
+    [ValidateSet('x64', 'arm64')]
+    [string]$Architecture = 'x64',
+    [string]$OutputDir = '',
+    [string]$CertificateThumbprint = '',
+    [string]$TimestampServer = '',
+    [switch]$RequireSigned
+)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
-
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
-$release = Join-Path $root 'build\release'
+$preset = if ($Architecture -eq 'arm64') { 'release-arm64' } else { 'release' }
+$release = Join-Path $root "build\$preset"
 $exe = Join-Path $release 'Vaporwave.exe'
-$assets = Join-Path $release 'assets'
-if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) {
-    throw "There is no release build at $exe. Run build.ps1 first."
+if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw "Build $preset before packaging." }
+if ([string]::IsNullOrWhiteSpace($OutputDir)) { $OutputDir = Join-Path $root 'build\packages' }
+$output = [IO.Path]::GetFullPath($OutputDir)
+New-Item -ItemType Directory -Path $output -Force | Out-Null
+$stageRoot = Join-Path $env:TEMP ('vaporwave-package-' + [guid]::NewGuid().ToString('N'))
+$stage = Join-Path $stageRoot 'Vaporwave'
+New-Item -ItemType Directory -Path $stage | Out-Null
+try {
+    Copy-Item -LiteralPath $exe -Destination $stage
+    $assets = Join-Path $stage 'assets'
+    New-Item -ItemType Directory -Path $assets | Out-Null
+    foreach ($font in 'vw_icons.ttf', 'alex_brush.ttf') {
+        Copy-Item -LiteralPath (Join-Path $release "assets\$font") -Destination $assets
+    }
+    foreach ($script in 'Install.ps1', 'Uninstall.ps1', 'Installation.ps1') {
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot "release\$script") -Destination $stage
+    }
+    $notices = Join-Path $stage 'licenses'
+    New-Item -ItemType Directory -Path $notices | Out-Null
+    $licenses = @{
+        'json-LICENSE.MIT' = 'third_party\json\LICENSE.MIT'
+        'signalsmith-stretch-LICENSE.txt' = 'third_party\signalsmith-stretch\LICENSE.txt'
+        'signalsmith-linear-LICENSE.txt' = 'third_party\signalsmith-linear\LICENSE.txt'
+        'stb-LICENSE.txt' = 'third_party\stb\LICENSE'
+    }
+    foreach ($name in $licenses.Keys) {
+        Copy-Item -LiteralPath (Join-Path $root $licenses[$name]) -Destination (Join-Path $notices $name)
+    }
+    foreach ($notice in 'alex-brush-OFL.txt', 'material-icons-LICENSE.txt', 'vaporwave-icons-NOTICE.txt') {
+        Copy-Item -LiteralPath (Join-Path $root "assets\licenses\$notice") -Destination $notices
+    }
+    $miniaudio = [IO.File]::ReadAllText((Join-Path $root 'third_party\miniaudio\miniaudio.h'))
+    $licenseStart = $miniaudio.LastIndexOf('This software is available as a choice of the following licenses.')
+    if ($licenseStart -lt 0) { throw 'The bundled miniaudio license block is missing.' }
+    $miniaudio.Substring($licenseStart).TrimEnd("*", "/", "`r", "`n") |
+        Set-Content -LiteralPath (Join-Path $notices 'miniaudio-LICENSE.txt') -Encoding UTF8
+    Copy-Item -LiteralPath (Join-Path $root 'RELEASE.md') -Destination (Join-Path $stage 'README.txt')
+    if ($CertificateThumbprint) {
+        & (Join-Path $PSScriptRoot 'release\Sign.ps1') -Directory $stage `
+            -CertificateThumbprint $CertificateThumbprint -TimestampServer $TimestampServer
+    }
+    if ($RequireSigned -or $CertificateThumbprint) {
+        $signedFiles = Get-ChildItem -LiteralPath $stage -Recurse -File |
+            Where-Object { $_.Extension -in '.exe', '.ps1' }
+        foreach ($file in $signedFiles) {
+            $signature = Get-AuthenticodeSignature -LiteralPath $file.FullName
+            if ($signature.Status -ne 'Valid') { throw "Invalid or absent release signature: $($file.Name)" }
+        }
+    }
+    $files = @(Get-ChildItem -LiteralPath $stage -Recurse -File | Sort-Object FullName | ForEach-Object {
+        @{ path = $_.FullName.Substring($stage.Length + 1).Replace('\', '/');
+           sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
+    })
+    $manifest = @{ schema = 1; product = 'Vaporwave'; version = '1.0.0'; architecture = $Architecture;
+                   signed = [bool]($RequireSigned -or $CertificateThumbprint); files = $files }
+    $manifest | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $stage 'package.json') -Encoding UTF8
+    $archive = Join-Path $output "Vaporwave-1.0.0-$Architecture.zip"
+    $temporaryArchive = Join-Path $stageRoot 'bundle.zip'
+    Compress-Archive -LiteralPath $stage -DestinationPath $temporaryArchive
+    Move-Item -LiteralPath $temporaryArchive -Destination $archive -Force
+    $hash = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+    "$hash  $([IO.Path]::GetFileName($archive))" | Set-Content -LiteralPath ($archive + '.sha256') -Encoding ascii
+    Write-Host "Created $archive"
+} finally {
+    . (Join-Path $PSScriptRoot 'release\Installation.ps1')
+    Remove-OwnedTree $stageRoot ([IO.Path]::GetFullPath($env:TEMP))
 }
-if (-not (Test-Path -LiteralPath $assets -PathType Container)) {
-    throw "The fonts folder $assets is missing, so the app could not draw its text. Run build.ps1 again."
-}
-
-$packageDir = Join-Path $root 'build\package'
-$stage = Join-Path $packageDir 'Vaporwave'
-$zip = Join-Path $root 'build\Vaporwave-portable.zip'
-
-# Start from nothing so no file from an earlier package ends up in this one.
-if (Test-Path -LiteralPath $packageDir) { Remove-Item -LiteralPath $packageDir -Recurse -Force }
-if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip -Force }
-
-New-Item -ItemType Directory -Path $stage -Force | Out-Null
-Copy-Item -LiteralPath $exe -Destination $stage
-Copy-Item -LiteralPath $assets -Destination $stage -Recurse
-Compress-Archive -LiteralPath $stage -DestinationPath $zip
-
-'{0}  {1:N1} MB' -f $zip, ((Get-Item -LiteralPath $zip).Length / 1MB)

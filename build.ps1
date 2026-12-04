@@ -8,6 +8,8 @@
 param(
     [ValidateSet('Release', 'Debug')]
     [string]$Config = 'Release',
+    [ValidateSet('x64', 'arm64')]
+    [string]$Architecture = 'x64',
     [switch]$Clean
 )
 
@@ -16,6 +18,7 @@ $ErrorActionPreference = 'Stop'
 
 $root = $PSScriptRoot
 $preset = $Config.ToLowerInvariant()
+if ($Architecture -eq 'arm64') { $preset += '-arm64' }
 $buildDir = Join-Path $root "build\$preset"
 
 # Visual Studio ships its own older CMake and Ninja and puts them first on PATH when its environment loads, so the
@@ -32,9 +35,14 @@ function Resolve-BuildTool([string]$name) {
 $cmake = Resolve-BuildTool 'cmake'
 $ninja = Resolve-BuildTool 'ninja'
 
-. (Join-Path $root 'tools\VsEnv.ps1')
+. (Join-Path $root 'tools\VsEnv.ps1') -Architecture $Architecture
 
 if ($Clean -and (Test-Path -LiteralPath $buildDir)) {
+    $resolvedBuild = (Resolve-Path -LiteralPath $buildDir).Path
+    $allowedRoot = [IO.Path]::GetFullPath((Join-Path $root 'build')) + [IO.Path]::DirectorySeparatorChar
+    if (-not $resolvedBuild.StartsWith($allowedRoot, [StringComparison]::OrdinalIgnoreCase)) {
+        throw 'Refusing to clean a directory outside the project build folder.'
+    }
     Remove-Item -LiteralPath $buildDir -Recurse -Force
 }
 
