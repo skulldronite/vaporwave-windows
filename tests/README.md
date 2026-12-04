@@ -1,9 +1,21 @@
 # Maintained regression tests
 
-## Completed quality migration
+## Completed Debug and ARM64 verification
 
-Quality migration completed locally on 2026-12-04: **0 first-party findings and 0 failed
-automated checks** in final x64 Release-only cycle 6. No Debug or ARM64 build ran in this migration.
+Follow-up verification completed locally on 2026-12-04: **0 first-party findings and
+0 failed automated checks** across the full audit plus the additional ARM64 Debug build.
+The owner explicitly authorized Debug and ARM64 verification after the earlier Release-only
+migration. That earlier restriction is superseded for this verification batch.
+
+- x64 Release and Debug builds passed, each with all 62 maintained cases / 12 CTest processes.
+- ARM64 Release and Debug cross-builds passed, including application and test executables.
+- All eight application/test PE headers match the intended x64 or ARM64 architecture.
+- No compiler, linker or CMake warnings were found in the completed build logs.
+- ARM64 executables were not run: no ARM64 hardware is available. Shared static-analysis gates
+  use their existing x64 configuration; both ARM64 compiler configurations passed /W4 /WX.
+- All 262 captured input files stayed unchanged during the complete audit/build cycle.
+
+The following quality-gate details remain applicable to this completed follow-up:
 
 - MSVC optimized Release build and all 62 maintained cases / 12 CTest processes passed.
 - All installed gates passed: basic hooks, per-language limits, Google clang-format, full
@@ -17,10 +29,11 @@ automated checks** in final x64 Release-only cycle 6. No Debug or ARM64 build ra
   std/windows model evidence. External SDK/STL implementation is modelled, not analysed by
   the native pass. Unresolved project headers, incomplete coverage and scanner failures fail.
 
-Evidence: `%TEMP%/vaporwave-quality-gates-20261204/fix-cycle-6/results.json` and its logs.
-Native evidence: `%TEMP%/vaporwave-cppcheck-58d4331177af42819644422ec41c4ee6/summary.json`,
+Evidence: `%TEMP%/vaporwave-debug-arm64-20261204/cycle-1/results.json`,
+`matrix-results.json`, `final-verification.json` and the per-stage build/test logs.
+Native evidence: `%TEMP%/vaporwave-cppcheck-78a296db2cbb4e8bb0664b1455f84b98/summary.json`,
 `results.xml`, `dependency-report.json`, `progress.log`, compiler macros and model hashes.
-Source hashes: `%TEMP%/vaporwave-quality-gates-20261204/cycle-6-verified-source-hashes.json`.
+Pre-cycle input hashes: `%TEMP%/vaporwave-debug-arm64-20261204/pre-cycle-hashes.json`.
 
 Implementation commit: `fa47a7019a206750b79e0e96d9771de99b76584f`.
 Its normal installed hooks all passed, including full clang-tidy, native Cppcheck and LLVM
@@ -33,8 +46,8 @@ Post-hook source hashes are in `post-implementation-commit-source-hashes.json` u
 quality-gates evidence directory. Two new config files were normalized to checkout CRLF before
 committing; no semantic source change followed the successful full audit.
 
-This is the separate documentation checkpoint following that implementation commit; inspect
-`git log -2` for both IDs. The owner authorized both local commits without attribution.
+The initial quality documentation checkpoint is `137e6ca`; this follow-up records the later
+Debug/ARM64 verification without source changes. Local commits contain no attribution.
 No staging split or historical patch restoration is needed. Keep normal installed hooks enabled.
 Next release step: sign and verify fresh packages when the owner supplies the certificate.
 No additional feature implementation is pending in the approved scope.
@@ -122,10 +135,11 @@ stages successfully before the reporting correction. The final audit 3 uses the 
 
 The installer fixture suite uses private data, captures/restores its owned HKCU values and never launches
 its text fixture executable. The real package proof separately installs/uninstalls actual payload files.
-Current quality audit: `tools/Audit.ps1 -ReleaseOnly -IncludeIntegration`.
-This runs MSVC Release/tests, every installed hook (including full clang-tidy, CMake checks,
-Cppcheck and LLVM optimized Release/LTO/tests), then installer integration. It includes new files.
-Debug and ARM64 builds are excluded by the owner's current instruction.
+Current quality audit: `tools/Audit.ps1 -IncludeArm64 -IncludeIntegration`.
+The follow-up also ran `build.ps1 -Config Debug -Architecture arm64` after the audit.
+This runs MSVC Release and Debug builds/tests, every installed hook (including full clang-tidy, CMake checks,
+Cppcheck and LLVM optimized Release/LTO/tests), installer integration and ARM64 Release cross-build. It includes new files.
+The owner authorized both Debug and ARM64 verification; ARM64 runtime remains unavailable.
 No permanent test cases were added in this migration; existing assertions were clarified.
 
 ## Remaining coverage
