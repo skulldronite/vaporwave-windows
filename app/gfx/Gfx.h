@@ -29,6 +29,7 @@ public:
     void resize(UINT pxW, UINT pxH);  // after the window's client size changed
     bool begin(float dpi);            // starts a frame (false: nothing to draw into)
     void end();                       // finishes the frame and presents it
+    bool recoverDevice();             // shared production recovery path; callable by owned device-loss tests
 
     [[nodiscard]] HANDLE frameWaitable() const {
         return m_waitable;
@@ -49,7 +50,6 @@ private:
     bool createSwapChain();
     void createTarget();
     void release();
-    void recreate();
 
     HWND m_hwnd = nullptr;
     ComPtr<ID3D11Device> m_dev;

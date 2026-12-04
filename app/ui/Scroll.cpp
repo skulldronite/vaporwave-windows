@@ -31,7 +31,14 @@ void ScrollView::arrange(Rect r) {
 
 void ScrollView::scrollTo(float y, bool animate) {
     m_target = std::clamp(y, 0.0f, maxOffset());
-    if (!animate) m_pos = m_target;
+    if (!animate) {
+        m_pos = m_target;
+        if (m_content) {
+            m_content->setPosition(m_offX, m_offY - m_pos);
+            if (auto* viewport = dynamic_cast<ViewportAware*>(m_content.get()))
+                viewport->setViewport(m_pos, m_bounds.h);
+        }
+    }
     m_last = NowMs();
     touch();
     invalidate();

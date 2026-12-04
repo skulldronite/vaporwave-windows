@@ -136,6 +136,10 @@ Shell::Shell(Window& w) : m_win(w) {
     root->add(m_bar);
 
     m_np = std::make_shared<NowPlayingView>();
+    m_np->onVisibilityChanged = [body = std::weak_ptr<Widget>(mid), bar = std::weak_ptr<Widget>(m_bar)](bool shown) {
+        if (auto const widget = body.lock()) widget->a11y.exposed = !shown;
+        if (auto const widget = bar.lock()) widget->a11y.exposed = !shown;
+    };
     m_np->onOpenEffects = [this] { navigate(Dest::Effects); };
     m_bar->onExpand = [this] { m_np->open(); };
     m_bar->onOpenPanel = [this](int tab) { m_np->openPanel(tab); };

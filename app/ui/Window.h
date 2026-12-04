@@ -26,6 +26,7 @@ struct WindowOptions {
     bool noLeave = false;            // tests only: posted mouse messages must not be followed by a 'pointer left'
     bool topmost = false;            // tests only: keep the window above others so a screen capture sees only it
     bool warp = false;               // force the software renderer (tests the fallback used when there is no GPU)
+    bool hidden = false;             // owned component-test window; never affects normal app startup
     bool gallery = false;            // the phase-1 widget gallery instead of the app
     bool hud = false;                // frame counter in the corner
     double autotestSeconds = 0;      // > 0: run the gallery's moving bar that long, log its time span, quit

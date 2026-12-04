@@ -45,17 +45,20 @@ file(GLOB_RECURSE VW_APP_SOURCES CONFIGURE_DEPENDS
     "${PROJECT_SOURCE_DIR}/app/*.cpp"
     "${PROJECT_SOURCE_DIR}/app/*.h"
 )
+list(FILTER VW_APP_SOURCES EXCLUDE REGEX "[/\\\\]main\\.cpp$")
+add_library(VaporwaveUi STATIC ${VW_APP_SOURCES})
+vw_apply_project_options(VaporwaveUi)
+target_include_directories(VaporwaveUi PUBLIC "${PROJECT_SOURCE_DIR}/app")
+target_link_libraries(VaporwaveUi PUBLIC VaporwaveCore user32 gdi32 dxguid comdlg32 comctl32)
+
 add_executable(Vaporwave WIN32
-    ${VW_APP_SOURCES}
+    "${PROJECT_SOURCE_DIR}/app/main.cpp"
     "${PROJECT_SOURCE_DIR}/app/app.rc"
     "${PROJECT_SOURCE_DIR}/app/app.manifest"
 )
 vw_apply_project_options(Vaporwave)
 target_include_directories(Vaporwave PRIVATE "${PROJECT_SOURCE_DIR}/app")
-target_link_libraries(Vaporwave PRIVATE
-    VaporwaveCore
-    user32 gdi32 dxguid comdlg32 comctl32
-)
+target_link_libraries(Vaporwave PRIVATE VaporwaveUi)
 set_target_properties(Vaporwave PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}")
 
 # The fonts are loaded from <exe folder>/assets at run time.

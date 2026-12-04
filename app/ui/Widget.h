@@ -59,6 +59,7 @@ struct A11y {
     std::wstring description;
     Role role = Role::None;
     bool enabled = true;
+    bool exposed = true;  // false while this subtree is covered by another view; painting is unaffected
 };
 
 // ---- input ----

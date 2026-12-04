@@ -11,8 +11,9 @@ namespace cr::uia_detail {
 // ------------------------------------------------------------------------------------------------ tree helpers
 // the widgets that appear in the automation tree: those with a role; containers without one are looked through
 void CollectChildren(Widget const* w, std::vector<Widget*>& out) {
+    if (w == nullptr || !w->visible || !w->a11y.exposed) return;
     for (const auto& k : w->children()) {
-        if (!k->visible) continue;
+        if (!k->visible || !k->a11y.exposed) continue;
         if (k->a11y.role != Role::None)
             out.push_back(k.get());
         else

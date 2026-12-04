@@ -1,4 +1,5 @@
 #include "core/App.h"
+#include "ui/Automation.h"
 #include "ui/DefaultArt.h"
 #include "ui/MatIcons.h"
 #include "ui/NowPlayingInternal.h"
@@ -275,6 +276,7 @@ void NowPlayingView::Impl::setPanel(bool on) {
         setTab(Ctl().lyrics.has && tab == 1 ? 1 : 0);
     }
     geomDirty = true;
+    UiaStructureChanged();
     cr::NowPlayingView::invalidate();
 }
 

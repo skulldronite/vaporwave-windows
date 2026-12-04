@@ -245,6 +245,11 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
         // palette was built for. Comparing the actual state does not depend on which name the broadcast carries.
         if (w == SPI_SETHIGHCONTRAST || SystemPrefersDark() != m_systemDark) applyTheme();
         break;
+    case WM_THEMECHANGED:
+    case WM_SYSCOLORCHANGE:
+        applyTheme();
+        requestLayout();
+        break;
     case WM_TIMER:
         onTimer(w);
         return 0;

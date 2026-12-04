@@ -197,7 +197,7 @@ void PlayerBar::paint(Painter& p) {
     {
         Color c{.r = -1, .g = 0, .b = 0, .a = 1};
         bool moving = false;
-        if (Ctl().user.settings.barArtColors && Ctl().hasCur && PlayerArtColor(c, moving)) {
+        if (!Pal().highContrast && Ctl().user.settings.barArtColors && Ctl().hasCur && PlayerArtColor(c, moving)) {
             if (moving) invalidate();
         } else
             c = Color{.r = -1, .g = 0, .b = 0, .a = 1};

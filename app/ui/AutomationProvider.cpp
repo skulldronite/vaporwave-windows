@@ -122,6 +122,7 @@ HRESULT STDMETHODCALLTYPE Elem::GetPropertyValue(PROPERTYID id, VARIANT* v) {
 
 HRESULT STDMETHODCALLTYPE Elem::get_HostRawElementProvider(IRawElementProviderSimple** p) {
     *p = nullptr;
+    if (CurrentState().host == nullptr) return UIA_E_ELEMENTNOTAVAILABLE;
     if (m_root) return UiaHostProviderFromHwnd(CurrentState().host->uiaHwnd(), p);
     return S_OK;
 }

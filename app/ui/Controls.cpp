@@ -3,6 +3,7 @@
 #include "ui/TextInput.h"
 
 #include <algorithm>
+#include <cmath>
 #include <cwchar>
 
 namespace cr {
@@ -27,6 +28,7 @@ void Slider::setEnabled(bool on) {
     invalidate();
 }
 void Slider::setValue(float v) {
+    if (!std::isfinite(v)) return;
     v = std::clamp(v, 0.0f, 1.0f);
     if (v == m_value) return;
     m_value = v;
@@ -143,6 +145,7 @@ void Switch::set(bool on, bool animate) {
     invalidate();
 }
 void Switch::toggle() {
+    if (!a11y.enabled) return;
     set(!m_on);
     if (onChange) onChange(m_on);
 }
@@ -159,6 +162,7 @@ void Switch::paint(Painter& p) {
     if (m_kbFocus) p.strokeRound(Rect{.x = -3, .y = -3, .w = r.w + 6, .h = r.h + 6}, r.h / 2 + 3, 2, pal.primary);
 }
 bool Switch::pointer(const PointerEvent& e) {
+    if (!a11y.enabled) return false;
     if (e.type == PointerEvent::Down && e.button == 1) {
         H()->setFocus(this);
         return true;
@@ -170,6 +174,7 @@ bool Switch::pointer(const PointerEvent& e) {
     return false;
 }
 bool Switch::key(const KeyEvent& e) {
+    if (!a11y.enabled) return false;
     if (e.vk == VK_SPACE || e.vk == VK_RETURN) {
         toggle();
         return true;
@@ -177,10 +182,11 @@ bool Switch::key(const KeyEvent& e) {
     return false;
 }
 void Switch::focusChanged(bool f) {
-    m_kbFocus = f && H()->focusVisible();
+    m_kbFocus = f && a11y.enabled && H()->focusVisible();
     invalidate();
 }
 void Switch::hover(bool on) {
+    on = on && a11y.enabled;
     m_hover.animateTo(on ? 1.0f : 0.0f, 110);
     H()->setCursor(on ? IDC_HAND : IDC_ARROW);
     invalidate();

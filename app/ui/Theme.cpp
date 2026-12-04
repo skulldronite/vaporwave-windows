@@ -218,6 +218,25 @@ Palette& CurrentPalette() {
 }
 
 }  // namespace
+
+Palette BuildHighContrastPalette(Color background, Color text, Color highlight, Color onHighlight, Color disabled) {
+    Palette palette;
+    palette.highContrast = true;
+    palette.dark = Luminance(background) < 0.5f;
+    palette.bg = palette.surface = palette.container = background;
+    palette.high = palette.highest = background;
+    palette.text = text;
+    palette.textDim = disabled;
+    palette.outline = palette.outlineVar = text;
+    palette.primary = palette.secondary = palette.tertiary = highlight;
+    palette.onPrimary = palette.onSecondary = palette.onTertiary = onHighlight;
+    palette.primarySoft = palette.primaryFaint = background;
+    palette.hover = palette.pressed = WithAlpha(text, 0.2f);
+    palette.scrim = WithAlpha(background, 0.9f);
+    palette.glowA = palette.glowB = WithAlpha(background, 0);
+    return palette;
+}
+
 const Palette& Pal() {
     return CurrentPalette();
 }

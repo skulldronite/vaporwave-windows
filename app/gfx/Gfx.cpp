@@ -109,7 +109,7 @@ void Gfx::resize(UINT w, UINT h) {
     HRESULT const hr =
         m_sc->ResizeBuffers(0, w, h, DXGI_FORMAT_UNKNOWN, DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT);
     if (FAILED(hr)) {
-        recreate();
+        recoverDevice();
         return;
     }
     ComPtr<IDXGISwapChain2> sc2;
@@ -133,26 +133,28 @@ void Gfx::end() {
     m_inFrame = false;
     HRESULT hr = m_dc->EndDraw();
     if (hr == D2DERR_RECREATE_TARGET) {
-        recreate();
+        recoverDevice();
         return;
     }
     hr = m_sc->Present(1, 0);
-    if (hr == DXGI_ERROR_DEVICE_REMOVED || hr == DXGI_ERROR_DEVICE_RESET) recreate();
+    if (hr == DXGI_ERROR_DEVICE_REMOVED || hr == DXGI_ERROR_DEVICE_RESET) recoverDevice();
 }
 
-void Gfx::recreate() {
+bool Gfx::recoverDevice() {
     vw::Log("gfx: device lost, recreating");
     bool const warp = m_software;
-    m_dc->SetTarget(nullptr);
+    m_inFrame = false;
+    if (m_dc != nullptr) m_dc->SetTarget(nullptr);
     m_target.Reset();
     m_sc.Reset();
     m_dc.Reset();
     m_d2dDev.Reset();
     m_ctx.Reset();
     m_dev.Reset();
-    if (!createDevice(warp) && !createDevice(true)) return;
-    createSwapChain();
+    if (!createDevice(warp) && !createDevice(true)) return false;
+    if (!createSwapChain()) return false;
     ++m_generation;
+    return true;
 }
 
 void Gfx::release() {

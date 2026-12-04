@@ -30,7 +30,7 @@ namespace cr {
 using namespace window_detail;
 
 void window_detail::CollectFocusable(Widget* w, std::vector<Widget*>& out) {
-    if (!w->visible) return;
+    if (!w->visible || !w->a11y.exposed) return;
     if (w->focusable && w->a11y.enabled) out.push_back(w);
     for (const auto& k : w->children())
         CollectFocusable(k.get(), out);
@@ -48,6 +48,20 @@ void Window::setFocus(Widget* w) {
     if (old != nullptr) old->focusChanged(false);
     if (m_focus != nullptr) {
         m_focus->focusChanged(true);
+        auto const target = m_focus->shared_from_this();
+        // Keep a keyboard or screen-reader focus target inside every enclosing scroll viewport.
+        for (Widget* ancestor = target->parent(); ancestor != nullptr; ancestor = ancestor->parent()) {
+            if (auto* scroll = dynamic_cast<ScrollView*>(ancestor)) {
+                Point const top = scroll->toWindow(Point{});
+                Point const at = target->toWindow(Point{});
+                float const bottom = at.y + target->bounds().h;
+                float const viewBottom = top.y + scroll->bounds().h;
+                if (at.y < top.y)
+                    scroll->scrollTo(scroll->offset() + at.y - top.y, false);
+                else if (bottom > viewBottom)
+                    scroll->scrollTo(scroll->offset() + std::min(at.y - top.y, bottom - viewBottom), false);
+            }
+        }
         UiaFocusChanged(m_focus);
     }
     requestFrame();

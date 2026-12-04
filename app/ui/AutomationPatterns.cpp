@@ -19,6 +19,7 @@ HRESULT STDMETHODCALLTYPE Elem::Invoke() {
 HRESULT STDMETHODCALLTYPE Elem::Toggle() {
     auto* sw = dynamic_cast<Switch*>(widget());
     if (sw == nullptr) return UIA_E_ELEMENTNOTAVAILABLE;
+    if (!sw->a11y.enabled) return UIA_E_ELEMENTNOTENABLED;
     sw->set(!sw->isOn());
     if (sw->onChange) sw->onChange(sw->isOn());
     return S_OK;
@@ -32,6 +33,7 @@ HRESULT STDMETHODCALLTYPE Elem::get_ToggleState(ToggleState* s) {
 }
 
 HRESULT STDMETHODCALLTYPE Elem::SetValue(double v) {
+    if (!std::isfinite(v) || v < 0 || v > 1) return E_INVALIDARG;
     auto* sl = dynamic_cast<Slider*>(widget());
     if (sl == nullptr) return UIA_E_ELEMENTNOTAVAILABLE;
     if (!sl->a11y.enabled) return UIA_E_ELEMENTNOTENABLED;
@@ -76,6 +78,8 @@ HRESULT STDMETHODCALLTYPE Elem::get_SmallChange(double* v) {
 HRESULT STDMETHODCALLTYPE Elem::SetValue(LPCWSTR s) {
     auto* t = dynamic_cast<TextInput*>(widget());
     if (t == nullptr) return UIA_E_ELEMENTNOTAVAILABLE;
+    if (s == nullptr) return E_INVALIDARG;
+    if (!t->a11y.enabled) return UIA_E_ELEMENTNOTENABLED;
     t->setText(s);
     if (t->onChange) t->onChange(s);
     return S_OK;
@@ -89,8 +93,15 @@ HRESULT STDMETHODCALLTYPE Elem::get_Value(BSTR* s) {
 }
 
 Widget* Elem::widget() const {
+    if (CurrentState().host == nullptr) return nullptr;
     auto const s = m_w.lock();
-    return s.get();
+    auto const* host = CurrentState().host;
+    auto const popups = host->uiaPopups();
+    for (Widget* ancestor = s.get(); ancestor != nullptr; ancestor = ancestor->parent()) {
+        if (!ancestor->visible || !ancestor->a11y.exposed) return nullptr;
+        if (ancestor == host->uiaRoot() || std::ranges::find(popups, ancestor) != popups.end()) return s.get();
+    }
+    return nullptr;
 }
 
 gsl::owner<IRawElementProviderFragment*> Elem::make(Widget* w) {

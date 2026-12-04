@@ -1,10 +1,12 @@
 #include "ui/ShellInternal.h"
+#include "util/Log.h"
 
 namespace cr {
 
 Page* Shell::page(Dest d) {
     auto const it = m_pages.find(d);
     if (it != m_pages.end()) return it->second.get();
+    double const started = NowMs();
     std::shared_ptr<Page> p;
     switch (d) {
     case Dest::Tracks:
@@ -38,6 +40,7 @@ Page* Shell::page(Dest d) {
     p->flex = 1;
     m_pages[d] = p;
     m_pageHost->add(p);
+    vw::Log("page constructed: {} in {:.3f} ms", static_cast<int>(d), NowMs() - started);
     return p.get();
 }
 

@@ -18,6 +18,7 @@ float Luminance(Color c);
 
 struct Palette {
     bool dark = true;
+    bool highContrast = false;
     Color bg, surface, container, high, highest;
     Color text, textDim, outline, outlineVar;
     Color primary, onPrimary, secondary, onSecondary, tertiary, onTertiary;
@@ -28,6 +29,7 @@ struct Palette {
 enum class ColorKind : std::uint8_t { Default = 0, NeonPink = 1, Custom = 2 };
 
 Palette BuildPalette(bool dark, bool oled, ColorKind kind, Color custom);
+Palette BuildHighContrastPalette(Color background, Color text, Color highlight, Color onHighlight, Color disabled);
 
 const Palette& Pal();
 void SetPalette(const Palette& p);

@@ -1,4 +1,5 @@
 #include "core/App.h"
+#include "ui/Automation.h"
 #include "ui/DefaultArt.h"
 #include "ui/MatIcons.h"
 #include "ui/NowPlayingInternal.h"
@@ -52,10 +53,29 @@ bool PlayerArtColor(Color& c, bool& moving) {
 }
 
 // ------------------------------------------------------------------------------------------ opening, closing, dragging
+void NowPlayingView::syncVisibility() {
+    bool const shown = openness() > 0.001f || m_dragging || m_wantOpen;
+    if (shown == visible) return;
+    visible = shown;
+    if (shown && H()->focus() != nullptr) m_restoreFocus = H()->focus()->weak_from_this();
+    if (onVisibilityChanged) onVisibilityChanged(shown);
+    UiaStructureChanged();
+    if (shown) {
+        H()->setFocus(m->closeBtn.get());
+    } else {
+        auto const previous = m_restoreFocus.lock();
+        bool available = previous != nullptr;
+        for (Widget const* ancestor = previous.get(); ancestor != nullptr; ancestor = ancestor->parent())
+            available = available && ancestor->visible && ancestor->a11y.enabled && ancestor->a11y.exposed;
+        H()->setFocus(available ? previous.get() : nullptr);
+        m_restoreFocus.reset();
+    }
+}
+
 void NowPlayingView::open() {
     if (m_wantOpen) return;
     m_wantOpen = true;
-    visible = true;
+    syncVisibility();
     m->lastQueuePos = -1;
     m->ready = false;  // the first tick after opening syncs the buttons without playing their effects
     m_open.animateTo(1, 320);
@@ -67,9 +87,10 @@ void NowPlayingView::close() {
     invalidate();
 }
 void NowPlayingView::beginDrag() {
+    float const previous = openness();
     m_dragging = true;
-    m_dragOpen = openness();
-    visible = true;
+    m_dragOpen = previous;
+    syncVisibility();
     m->ready = false;
     tick();
     invalidate();
@@ -141,14 +162,17 @@ bool NowPlayingView::key(const KeyEvent& e) {
 // ------------------------------------------------------------------------------------------------------------ painting
 void NowPlayingView::paint(Painter& p) {
     float const o = openness();
-    visible = o > 0.001f || m_dragging || m_wantOpen;
     if (!visible) return;
     if (m_open.moving()) invalidate();
     auto& im = *m;
     // follow the slide: the view sits below the title bar and rises from the bottom edge
     setPosition(m_bounds.x, m_baseY + (1 - o) * m_height);
     if (im.geomDirty || im.split.moving()) im.place();
-    im.panel->visible = im.panelOpen || im.split.value() > 0.001f;
+    bool const panelVisible = im.panelOpen || im.split.value() > 0.001f;
+    if (im.panel->visible != panelVisible) {
+        im.panel->visible = panelVisible;
+        UiaStructureChanged();
+    }
 
     // background
     p.save();
@@ -166,7 +190,7 @@ void NowPlayingView::paint(Painter& p) {
         b->setTint(acc);
     im.seek->fill = acc;
     im.volume->fill = acc;
-    if ((im.glow.wide != nullptr) && im.cover->bounds().w > 20) {
+    if (!Pal().highContrast && (im.glow.wide != nullptr) && im.cover->bounds().w > 20) {
         Rect const cb = im.cover->bounds();
         const float f = cb.w / GlowMasks::kCover, full = GlowMasks::kSize * f;
         const float cx = cb.x + cb.w / 2, cy = cb.y + cb.h / 2;

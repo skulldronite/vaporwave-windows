@@ -69,7 +69,14 @@ int Run(std::string_view selected) {
                             {.name = "userdata", .cases = UserDataCases},
                             {.name = "library", .cases = LibraryCases},
                             {.name = "text-lyrics", .cases = TextLyricsCases},
-                            {.name = "tags", .cases = TagReaderCases}};
+                            {.name = "tags", .cases = TagReaderCases},
+                            {.name = "audio-primitives", .cases = AudioPrimitiveCases},
+                            {.name = "audio-engine", .cases = AudioEngineCases},
+                            {.name = "scanning", .cases = LibraryScanCases},
+                            {.name = "controller", .cases = ControllerCases},
+                            {.name = "containers", .cases = ContainerCases},
+                            {.name = "codecs", .cases = CodecCases},
+                            {.name = "ui", .cases = UiCases}};
     int count = 0, failed = 0;
     for (const Suite& suite : suites) {
         if (selected != "all" && selected != suite.name) continue;
@@ -93,7 +100,7 @@ int Run(std::string_view selected) {
 
 int main(int argc, const char* const* argv) {
     try {
-        vw::tests::Check(argc <= 2, "usage: VaporwaveTests [all|queue|userdata|library|text-lyrics|tags]");
+        vw::tests::Check(argc <= 2, "usage: VaporwaveTests [all|suite-name]");
         const TestEnvironment environment;
         environment.activate();
         const int result = Run(argc == 2 ? std::string_view(argv[1]) : "all");

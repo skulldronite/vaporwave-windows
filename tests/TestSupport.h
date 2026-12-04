@@ -26,5 +26,12 @@ std::span<const Case> UserDataCases();
 std::span<const Case> LibraryCases();
 std::span<const Case> TextLyricsCases();
 std::span<const Case> TagReaderCases();
+std::span<const Case> AudioPrimitiveCases();
+std::span<const Case> AudioEngineCases();
+std::span<const Case> LibraryScanCases();
+std::span<const Case> ControllerCases();
+std::span<const Case> ContainerCases();
+std::span<const Case> CodecCases();
+std::span<const Case> UiCases();
 
 }  // namespace vw::tests

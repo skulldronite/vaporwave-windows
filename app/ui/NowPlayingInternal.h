@@ -89,7 +89,7 @@ struct NowPlayingView::Impl {
     void setTab(int t);
     void ensureGlow();
     [[nodiscard]] Color accent() const {
-        return Ctl().user.settings.artColors ? Mix(accA, accB, accT.value()) : Pal().primary;
+        return Ctl().user.settings.artColors && !Pal().highContrast ? Mix(accA, accB, accT.value()) : Pal().primary;
     }
     void setAccent(Color c) {
         accA = accent();

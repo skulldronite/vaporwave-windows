@@ -34,6 +34,7 @@ public:
     void openPanel(int tab);  // opens the player with the side panel on a tab (0 queue, 1 lyrics)
 
     std::function<void()> onOpenEffects;
+    std::function<void(bool)> onVisibilityChanged;
 
     void tick();  // ~30 Hz: follows the controller
     Size measure(Size avail) override { return avail; }
@@ -45,6 +46,8 @@ public:
 private:
     struct Impl;
     std::unique_ptr<Impl> m;
+    void syncVisibility();
+    std::weak_ptr<Widget> m_restoreFocus;
     bool m_wantOpen = false, m_dragging = false;
     float m_dragOpen = 0, m_baseY = 0, m_height = 0;
     AnimatedFloat m_open{0};

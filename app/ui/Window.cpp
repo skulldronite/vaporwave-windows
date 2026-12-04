@@ -32,6 +32,7 @@ using namespace window_detail;
 
 // ------------------------------------------------------------------------------------------------ setup
 Window::~Window() {
+    if (m_hwnd != nullptr && IsWindow(m_hwnd) != 0) DestroyWindow(m_hwnd);
     // Widgets call back into their host while they are destroyed (every widget calls forget(), a TextInput
     // unregisters its edit box). Members are destroyed in reverse order of declaration, which would tear down
     // m_edits and the focus state before m_root, so the widget tree is released here first, while everything it
@@ -110,7 +111,7 @@ bool Window::create(HINSTANCE inst, const WindowOptions& opt) {
     else
         m_root = std::make_shared<Widget>();
     UiaInit(this);
-    ShowWindow(m_hwnd, SW_SHOW);
+    ShowWindow(m_hwnd, m_opt.hidden ? SW_HIDE : SW_SHOW);
     if (m_opt.topmost) SetWindowPos(m_hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE);
     onSize();
     vw::Log("window: ready, dpi {:.0f}, {} renderer", m_dpi, m_gfx.software() ? "software" : "GPU");
@@ -172,18 +173,7 @@ void Window::applyTheme() {
         };
         const Color bg = sys(COLOR_WINDOW), fg = sys(COLOR_WINDOWTEXT), hi = sys(COLOR_HIGHLIGHT),
                     hit = sys(COLOR_HIGHLIGHTTEXT);
-        pal.dark = Luminance(bg) < 0.5f;
-        pal.bg = pal.surface = pal.container = bg;
-        pal.high = pal.highest = Mix(bg, fg, 0.12f);
-        pal.text = fg;
-        pal.textDim = sys(COLOR_GRAYTEXT);
-        pal.outline = pal.outlineVar = fg;
-        pal.primary = pal.secondary = pal.tertiary = hi;
-        pal.onPrimary = pal.onSecondary = pal.onTertiary = hit;
-        pal.primarySoft = WithAlpha(hi, 0.35f);
-        pal.primaryFaint = WithAlpha(hi, 0.18f);
-        pal.hover = WithAlpha(fg, 0.12f);
-        pal.pressed = WithAlpha(fg, 0.2f);
+        pal = BuildHighContrastPalette(bg, fg, hi, hit, sys(COLOR_GRAYTEXT));
         dark = pal.dark;
     }
     SetPalette(pal);

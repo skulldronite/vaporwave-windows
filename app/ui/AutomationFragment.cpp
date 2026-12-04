@@ -43,12 +43,15 @@ HRESULT STDMETHODCALLTYPE Elem::Navigate(NavigateDirection dir, gsl::owner<IRawE
 }
 
 HRESULT STDMETHODCALLTYPE Elem::GetRuntimeId(SAFEARRAY** out) {
+    if (out == nullptr) return E_POINTER;
+    *out = nullptr;
     Widget const* w = widget();
-    int ids[2] = {UiaAppendRuntimeId,
-                  m_root ? 1 : static_cast<int>(reinterpret_cast<uintptr_t>(w) & uintptr_t{0x7FFFFFFF})};
-    SAFEARRAY* sa = SafeArrayCreateVector(VT_I4, 0, 2);
+    if (w == nullptr) return UIA_E_ELEMENTNOTAVAILABLE;
+    uint64_t const identity = m_root ? 1 : reinterpret_cast<uintptr_t>(w);
+    int ids[3] = {UiaAppendRuntimeId, static_cast<int>(identity & 0x7FFFFFFFu), static_cast<int>(identity >> 31u)};
+    SAFEARRAY* sa = SafeArrayCreateVector(VT_I4, 0, 3);
     if (sa == nullptr) return E_OUTOFMEMORY;
-    for (LONG i = 0; i < 2; ++i)
+    for (LONG i = 0; i < 3; ++i)
         SafeArrayPutElement(sa, &i, &ids[i]);
     *out = sa;
     return S_OK;
@@ -56,6 +59,7 @@ HRESULT STDMETHODCALLTYPE Elem::GetRuntimeId(SAFEARRAY** out) {
 
 HRESULT STDMETHODCALLTYPE Elem::get_BoundingRectangle(UiaRect* r) {
     *r = UiaRect{};
+    if (CurrentState().host == nullptr) return UIA_E_ELEMENTNOTAVAILABLE;
     HWND h = CurrentState().host->uiaHwnd();
     float const s = CurrentState().host->uiaScale();
     if (m_root) {
@@ -87,6 +91,7 @@ HRESULT STDMETHODCALLTYPE Elem::GetEmbeddedFragmentRoots(SAFEARRAY** out) {
 HRESULT STDMETHODCALLTYPE Elem::SetFocus() {
     Widget* w = widget();
     if (w == nullptr) return UIA_E_ELEMENTNOTAVAILABLE;
+    if (!w->a11y.enabled) return UIA_E_ELEMENTNOTENABLED;
     if (w->focusable) H()->setFocus(w);
     return S_OK;
 }
@@ -99,6 +104,9 @@ HRESULT STDMETHODCALLTYPE Elem::get_FragmentRoot(IRawElementProviderFragmentRoot
 HRESULT STDMETHODCALLTYPE Elem::ElementProviderFromPoint(double x, double y,
                                                          gsl::owner<IRawElementProviderFragment*>* out) {
     *out = nullptr;
+    if (CurrentState().host == nullptr) return UIA_E_ELEMENTNOTAVAILABLE;
+    if (!std::isfinite(x) || !std::isfinite(y) || x < LONG_MIN || x > LONG_MAX || y < LONG_MIN || y > LONG_MAX)
+        return E_INVALIDARG;
     POINT p{.x = static_cast<LONG>(std::lround(x)), .y = static_cast<LONG>(std::lround(y))};
     ScreenToClient(CurrentState().host->uiaHwnd(), &p);
     float const s = CurrentState().host->uiaScale();
@@ -119,6 +127,7 @@ HRESULT STDMETHODCALLTYPE Elem::ElementProviderFromPoint(double x, double y,
 
 HRESULT STDMETHODCALLTYPE Elem::GetFocus(gsl::owner<IRawElementProviderFragment*>* out) {
     *out = nullptr;
+    if (CurrentState().host == nullptr) return UIA_E_ELEMENTNOTAVAILABLE;
     Widget* f = CurrentState().host->uiaFocus();
     while ((f != nullptr) && f->a11y.role == Role::None)
         f = f->parent();

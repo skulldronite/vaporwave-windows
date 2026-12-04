@@ -140,6 +140,7 @@ void NowPlayingView::Impl::updateLyrics(double posSec) {
 }
 
 void NowPlayingView::tick() {
+    syncVisibility();
     auto const& c = Ctl();
     auto& im = *m;
     if (c.trackSerial != im.seenTrack || im.seek->a11y.enabled != c.hasCur) {
