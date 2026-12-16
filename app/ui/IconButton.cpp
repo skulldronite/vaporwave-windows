@@ -1,4 +1,5 @@
 #include "ui/Controls.h"
+#include "ui/AccentRoles.h"
 #include "ui/TextInput.h"
 
 #include <algorithm>
@@ -41,24 +42,43 @@ void IconButton::paint(Painter& p) {
   Rect const r = localBounds();
   const float hv = m_hover.value(), pr = m_press.value();
   float const rad = r.w / 2;
-  Color const pc = m_tint.r >= 0 ? m_tint : pal.primary;
-  Color onPc = pal.onPrimary;
-  if (m_tint.r >= 0)
-    onPc = Luminance(pc) > 0.38f ? Color{.r = 0.08f, .g = 0.04f, .b = 0.08f, .a = 1}
-                                 : Color{.r = 1, .g = 1, .b = 1, .a = 1};
-  if (m_filled) {
+  // a cover colour is split into a fill (dark enough for the white icon) and an ink (light enough
+  // to show on the surface); colourless covers use the current theme accent
+  bool const tinted = m_hasRoleTint || m_tint.r >= 0;
+  AccentRoles const roles = m_hasRoleTint ? m_roleTint : tinted ? AccentRolesFor(m_tint) : AccentRoles{};
+  Color const pc = tinted ? roles.fill : pal.primary;
+  Color const onPc = tinted ? roles.onFill : pal.onPrimary;
+  Color chipInk = pal.text;
+  if (m_plain) {
+    // Tempo controls stay unframed on hover as well as at rest.
+  } else if (m_chip) {
+    Color const base = tinted ? roles.fill : pal.primary;
+    Color const white{.r = 1, .g = 1, .b = 1, .a = 1}, black{.r = 0, .g = 0, .b = 0, .a = 1};
+    Color const container = m_active ? Mix(pal.surface, base, pal.dark ? 0.42f : 0.24f) : pal.high;
+    chipInk = pal.textDim;
+    if (m_active) {
+      chipInk = pal.dark ? Mix(base, white, 0.80f) : Mix(base, black, 0.55f);
+      for (int i = 0; i < 12 && ContrastRatio(chipInk, container) < 4.5f; ++i)
+        chipInk = Mix(chipInk, pal.dark ? white : black, 0.2f);
+    }
+    Rect const disc{.x = 3, .y = 3, .w = r.w - 6, .h = r.h - 6};
+    p.fillRound(disc, disc.w / 2, container);
+    p.fillRound(disc, disc.w / 2, WithAlpha(pal.dark ? white : black, 0.08f * hv + 0.08f * pr));
+  } else if (m_filled) {
     p.fillRound(r, rad, pc);
     p.fillRound(r, rad, WithAlpha(onPc, 0.10f * hv + 0.14f * pr));
   } else {
     Color const tint =
         pal.dark ? Color{.r = 1, .g = 1, .b = 1, .a = 1} : Color{.r = 0, .g = 0, .b = 0, .a = 1};
-    if (m_active) p.fillRound(r, rad, WithAlpha(pc, pal.primarySoft.a));
+    if (m_active && m_activeCircle)
+      p.fillRound(r, rad, WithAlpha(pc, tinted ? 0.65f : pal.primarySoft.a));
     p.fillRound(r, rad, WithAlpha(tint, 0.08f * hv + 0.08f * pr));
   }
   if (m_kbFocus)
     p.strokeRound(Rect{.x = -3, .y = -3, .w = r.w + 6, .h = r.h + 6}, rad + 3, 2, pal.primary);
-  Color fg = m_active ? pc : pal.text;
+  Color fg = m_active ? (tinted ? roles.ink : pc) : pal.text;
   if (m_filled) fg = onPc;
+  if (m_chip) fg = chipInk;
   if (!a11y.enabled) fg = WithAlpha(fg, 0.4f);
   // the icon's own motion: press shrink + spring back, and the one-shot effects
   float sc = m_scale.value() * m_presence, sx = 1, rot = 0;
@@ -81,25 +101,12 @@ void IconButton::paint(Painter& p) {
   if (rot != 0.0f) p.rotate(rot, r.w / 2, r.h / 2);
   if (m_spinDir != 0) p.rotate(m_spin.value(), r.w / 2, r.h / 2);
   Color const ink = WithAlpha(fg, fg.a * (1.0f - 0.25f * pr) * m_presence);
-  if (m_morphOn) {
-    // two bars <-> one triangle, drawn in a 24-unit box
-    const float t = m_morph.value(), k = m_icon / 24.0f, ox = (r.w - m_icon) / 2,
-                oy = (r.h - m_icon) / 2;
-    static const float q1p[4][2] = {{4, 3}, {10, 3}, {10, 21}, {4, 21}},
-                       q1t[4][2] = {{7, 3}, {7, 12}, {19, 12}, {19, 12}};
-    static const float q2p[4][2] = {{20, 3}, {20, 21}, {14, 21}, {14, 3}},
-                       q2t[4][2] = {{19, 12}, {19, 12}, {7, 21}, {7, 12}};
-    for (int which = 0; which < 2; ++which) {
-      std::vector<Point> pts;
-      for (int i = 0; i < 4; ++i) {
-        float const px = (which != 0) ? q2p[i][0] + (q2t[i][0] - q2p[i][0]) * t
-                                      : q1p[i][0] + (q1t[i][0] - q1p[i][0]) * t;
-        float const py = (which != 0) ? q2p[i][1] + (q2t[i][1] - q2p[i][1]) * t
-                                      : q1p[i][1] + (q1t[i][1] - q1p[i][1]) * t;
-        pts.push_back(Point{.x = ox + px * k, .y = oy + py * k});
-      }
-      p.fillPolygon(pts, ink);
-    }
+  if (m_heartOn) {
+    paintHeart(p, r, ink);
+  } else if (m_transport != 0) {
+    paintTransport(p, r, ink);
+  } else if (m_morphOn) {
+    paintMorph(p, r, ink);
   } else {
     paintGlyph(p, r, ink);
   }
@@ -135,7 +142,8 @@ bool IconButton::pointer(const PointerEvent& e) {
   if (e.button == 1 && e.type == PointerEvent::Down) {
     m_down = true;
     m_press.animateTo(1, 70);
-    m_scale.animateTo(m_filled || m_icon >= 24 ? 0.82f : 0.93f, 90);
+    // the filled play button is pressed all the time: it only darkens, it does not shrink
+    if (!m_filled && !m_noShrink) m_scale.animateTo(m_icon >= 24 ? 0.82f : 0.93f, 90);
     H()->capture(this);
     H()->setFocus(this);
     invalidate();
@@ -168,6 +176,8 @@ void IconButton::enableMorph(bool playing) {
   m_morph.set(playing ? 0.0f : 1.0f);
 }  // 0 = the pause bars (playing), 1 = the play triangle
 void IconButton::setPlaying(bool playing, bool animate) {
+  float const target = playing ? 0.0f : 1.0f;
+  if (animate && m_morph.target() == target) return;
   if (animate)
     m_morph.animateTo(playing ? 0.0f : 1.0f, 260);
   else

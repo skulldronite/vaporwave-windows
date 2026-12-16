@@ -1,5 +1,7 @@
 #pragma once
 #include "library/Library.h"
+#include "library/Shortcuts.h"
+#include "library/VisualizerSettings.h"
 
 #include <array>
 #include <set>
@@ -29,22 +31,42 @@ struct RecentFile {
   uint64_t sizeBytes = 0;
 };
 
+// a saved equaliser setting of the user's own ("My presets")
+struct EqUserPreset {
+  std::string name;
+  std::array<float, 10> gains{};
+};
+
 struct Settings {
   int appearance = 0;  // 0 System (follows Windows), 1 Light, 2 Dark
   bool oled = false;   // pure black surfaces (only in dark)
   int colorKind[2] = {0,
-                      0};  // per mode [0 light, 1 dark]: 0 default colours, 1 Neon Pink, 2 custom
+                      0};  // per mode [0 light, 1 dark]: 0 default colours, 1 Vaporwave (the neon pink one), 2 custom
   float customRgb[2][3] = {{0.298f, 0.490f, 0.851f},
                            {0.298f, 0.490f, 0.851f}};  // the custom colour for each mode
   bool artColors = true;     // Now Playing takes its accent from the cover art
-  bool barArtColors = true;  // the player bar's buttons and sliders do too
+  bool barArtColors = false;  // opt in to artwork colours on the player bar
+  bool darkShuffleCards = false;  // charcoal card faces instead of white
+  ShortcutMap shortcuts = DefaultShortcuts();
   bool skipSplash = false;
+  uint64_t artworkCacheMiB = 0;  // 0 = unlimited disk artwork; RAM remains bounded
   float volume = 0.85f;
   float speed = 1.0f;
   float pitch = 1.0f;
   bool linkSpeedPitch = true;
+  struct TempoPreset {
+    float speed = 1, pitch = 1;
+    bool operator==(const TempoPreset&) const = default;
+  };
+  static constexpr std::array<TempoPreset, 4> factoryTempo{{
+      {0.85f, 0.85f}, {0.85f, 0.95f}, {1.25f, 1.05f}, {1.25f, 1.25f}}};
+  std::array<TempoPreset, 4> tempoPresets = factoryTempo;
+  bool fxVisualizerExpanded = false;
+  bool visualizerGradients = true;
+  VisualizerPreferences visualizer;
   bool eqEnabled = false;
   std::array<float, 10> eqGains{};
+  std::vector<EqUserPreset> eqPresets;
   int repeatMode = 1;  // 0 off, 1 all, 2 one
   bool shuffle = false;
   std::vector<std::string> folders;
@@ -65,6 +87,9 @@ class UserData {
 
   void load();
   void save();
+  // Only a real app launch consumes onboarding; test launches may load/save without doing so.
+  void initializeFirstLaunch();
+  [[nodiscard]] bool playIntro() const { return m_firstLaunchIntro || !settings.skipSplash; }
   void markDirty() {
     m_dirty = true;
     m_dirtySince = nowMs();
@@ -97,6 +122,8 @@ class UserData {
  private:
   static int64_t nowMs();
   bool m_dirty = false;
+  bool m_startupInitialized = false;
+  bool m_firstLaunchIntro = false;
   int64_t m_dirtySince = 0;
 };
 

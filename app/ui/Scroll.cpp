@@ -16,14 +16,21 @@ void ScrollView::setContent(const std::shared_ptr<Widget>& c) {
 void ScrollView::arrange(Rect r) {
   m_bounds = r;
   if (!m_content) return;
-  float w = r.w - 12;  // room for the scroll bar
+  float gutter = reserveScrollbar ? 12.0f : 0.0f;
+  float w = std::max(0.0f, r.w - gutter);
   if (m_content->maxWidth >= 0) w = std::min(w, m_content->maxWidth);
-  Size const d = m_content->desired(Size{.w = w, .h = 1e6f});
+  Size d = m_content->desired(Size{.w = w, .h = 1e6f});
+  if (!reserveScrollbar && d.h > r.h) {
+    gutter = 12;
+    w = std::max(0.0f, r.w - gutter);
+    if (m_content->maxWidth >= 0) w = std::min(w, m_content->maxWidth);
+    d = m_content->desired(Size{.w = w, .h = 1e6f});
+  }
   m_contentH = d.h;
   m_pos = std::clamp(m_pos, 0.0f, maxOffset());
   m_target = std::clamp(m_target, 0.0f, maxOffset());
   float const top = centerVertically && m_contentH < r.h ? (r.h - m_contentH) / 2 : 0.0f;
-  m_offX = (r.w - 12 - w) / 2;
+  m_offX = (r.w - gutter - w) / 2;
   m_offY = top;
   m_content->arrange(Rect{.x = m_offX,
                           .y = m_offY - m_pos,
@@ -167,6 +174,12 @@ bool ScrollView::pointer(const PointerEvent& e) {
   }
 }
 
+bool ScrollView::key(const KeyEvent& e) {
+  if (e.ctrl || e.alt || e.shift || (e.vk != VK_UP && e.vk != VK_DOWN)) return false;
+  scrollTo(m_target + (e.vk == VK_UP ? -58.0f : 58.0f));
+  return true;
+}
+
 void ScrollView::hover(bool on) {
   m_hovered = on;
   if (on) touch();
@@ -175,6 +188,10 @@ void ScrollView::hover(bool on) {
 
 // VirtualItems
 void VirtualItems::setCount(int n) {
+  m_keys.clear();
+  m_rowMotion.clear();
+  m_departing.clear();
+  m_filterEnter = false;
   m_count = std::max(0, n);
   std::ranges::transform(m_live, std::back_inserter(m_pool),
                          [](const auto& item) { return item.second; });
@@ -200,9 +217,27 @@ void VirtualItems::computeLayout(float availableWidth) {
   int const rows = m_count / m_cols + (m_count % m_cols != 0 ? 1 : 0);
   m_totalH = rows > 0 ? static_cast<float>(rows) * m_rowH - gapY : 0;
   m_totalH += padding.t + padding.b;
+  m_offsets.clear();
+  m_heights.clear();
+  if (!grid && itemScale) {
+    float y = padding.t;
+    float trailingGap = 0;
+    for (int i = 0; i < m_count; ++i) {
+      float const scale = std::clamp(itemScale(i), 0.0f, 1.0f);
+      m_offsets.push_back(y);
+      m_heights.push_back(itemHeight * scale);
+      trailingGap = gapY * scale;
+      y += m_heights.back() + trailingGap;
+    }
+    m_offsets.push_back(y);
+    m_totalH = y - trailingGap + padding.b;
+  }
 }
 
 Rect VirtualItems::cellRect(int index) const {
+  if (!m_heights.empty())
+    return Rect{.x = padding.l, .y = m_offsets[static_cast<size_t>(index)], .w = m_cellW,
+                .h = m_heights[static_cast<size_t>(index)]};
   const int row = index / m_cols, col = index % m_cols;
   return Rect{.x = padding.l + static_cast<float>(col) * (m_cellW + gapX),
               .y = padding.t + static_cast<float>(row) * m_rowH,
@@ -217,15 +252,26 @@ Size VirtualItems::measure(Size avail) {
 
 void VirtualItems::arrange(Rect r) {
   bool const widthChanged = std::fabs(r.w - m_bounds.w) > 0.5f;
+  bool const wasVariable = !m_offsets.empty();
   m_bounds = r;
   computeLayout(r.w);
-  if (widthChanged) {  // the columns changed: place every visible item again
+  if (widthChanged || wasVariable || !m_offsets.empty()) {
     for (auto const& kv : m_live)
       kv.second->arrange(cellRect(kv.first));
     m_first = 0;
     m_last = -1;
   }
   realize();
+}
+
+int VirtualItems::indexAtOffset(float offset) const {
+  if (!m_offsets.empty()) {
+    auto const end = std::upper_bound(m_offsets.begin(), m_offsets.end(), offset);
+    return std::clamp(static_cast<int>(end - m_offsets.begin()) - 1, 0,
+                      std::max(0, m_count - 1));
+  }
+  return std::max(0, static_cast<int>(std::floor((offset - padding.t) /
+                                               std::max(1.0f, m_rowH)))) * m_cols;
 }
 
 void VirtualItems::setViewport(float top, float viewHeight) {
@@ -250,8 +296,8 @@ void VirtualItems::realize() {
   if (!create || m_count <= 0 || m_rowH <= 0) {
     return;
   }
-  int const rowFirst = std::max(0, static_cast<int>(std::floor((m_vTop - padding.t) / m_rowH)) - 1);
-  int const rowLast = static_cast<int>(std::floor((m_vTop + m_vH - padding.t) / m_rowH)) + 1;
+  int const rowFirst = std::max(0, indexAtOffset(m_vTop) / m_cols - 1);
+  int const rowLast = indexAtOffset(m_vTop + m_vH) / m_cols + 1;
   const int first = rowFirst * m_cols, last = std::min(m_count - 1, (rowLast + 1) * m_cols - 1);
   if (first == m_first && last == m_last) return;
   // retire what scrolled away
@@ -259,6 +305,7 @@ void VirtualItems::realize() {
     if (it->first < first || it->first > last) {
       std::shared_ptr<Widget> const w = it->second;
       std::erase(m_kids, w);
+      m_rowMotion.erase(it->first);
       m_pool.push_back(w);
       it = m_live.erase(it);
     } else
@@ -278,7 +325,18 @@ void VirtualItems::realize() {
     m_live[i] = w;
     w->arrange(cellRect(i));
     if (bind) bind(*w, i);
+    if (m_filterEnter && static_cast<size_t>(i) < m_keys.size()) {
+      auto motion = std::make_shared<RowMotion>();
+      motion->key = m_keys[static_cast<size_t>(i)];
+      motion->row = w;
+      motion->y.set(cellRect(i).y + 12);
+      motion->y.animateTo(cellRect(i).y, 240);
+      motion->alpha.set(0);
+      motion->alpha.animateTo(1, 190);
+      m_rowMotion[i] = motion;
+    }
   }
+  m_filterEnter = false;
   m_first = first;
   m_last = last;
   invalidate();
@@ -296,8 +354,9 @@ Widget* VirtualItems::hitTest(Point local) {
     if (local.x < b.x - hx || local.x >= b.x + b.w + hx || local.y < b.y - hy ||
         local.y >= b.y + b.h + hy)
       continue;
-    Point const in{.x = std::clamp(local.x, b.x, b.x + b.w - 0.01f) - b.x,
-                   .y = std::clamp(local.y, b.y, b.y + b.h - 0.01f) - b.y};
+    // (a cell with no size must not give clamp a low bound above its high bound)
+    Point const in{.x = std::clamp(local.x, b.x, std::max(b.x, b.x + b.w - 0.01f)) - b.x,
+                   .y = std::clamp(local.y, b.y, std::max(b.y, b.y + b.h - 0.01f)) - b.y};
     if (Widget* h = k->hitTest(in)) return h;
     return k.get();
   }

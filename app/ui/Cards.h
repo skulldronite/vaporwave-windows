@@ -2,6 +2,7 @@
 // Reusable item widgets: a picture with rounded corners, an album / artist card (picture, title,
 // subtitle), and a track row.
 #include "ui/Controls.h"
+#include "ui/RowCache.h"
 
 namespace cr {
 
@@ -27,6 +28,7 @@ class ImageView : public Widget {
 // what to show for an item and how to get its picture
 struct ItemData {
   std::wstring title, subtitle, extra, duration;
+  uint64_t identity = 0;  // Stable track identity when a virtual row is rebound.
   std::string imageKey;                       // cache key of the picture ("" = none)
   std::function<DecodedImage()> imageLoader;  // decodes the picture on a worker thread
 };
@@ -55,6 +57,7 @@ class CoverCard : public Widget {
   std::shared_ptr<ImageView> m_img;
   std::shared_ptr<Label> m_title, m_sub;
   AnimatedFloat m_hover{0};
+  bool m_down = false;
   std::string m_key;
   uint64_t m_token = 0;
 };
@@ -71,6 +74,7 @@ class TrackRow : public Widget {
       const std::wstring& number);  // album rows replace artwork with the file's track number
   void setHighlight(bool on) {
     m_highlight = on;
+    m_cache.touch();
     invalidate();
   }
   bool albumColumn = true;
@@ -79,22 +83,34 @@ class TrackRow : public Widget {
   // (kRingMs)
   void setHeart(bool show, bool filled, double ringStartMs);
   static constexpr double kRingMs = 5000;
+  static constexpr double kRemovalMs = 300;
+  void setRemovalStart(double start);
+  Widget* hitTest(Point point) override;
   std::function<void()> onHeart;
-  bool invokable() const override { return static_cast<bool>(onClick); }
+  bool invokable() const override { return m_removalStart <= 0 && static_cast<bool>(onClick); }
   void invoke() override {
-    if (onClick) onClick();
+    if (invokable()) onClick();
   }
   std::function<void()> onClick;
   std::function<void(Point windowDip)> onContext;  // right click
 
  private:
+  void paintLive(Painter& p);  // the row itself, drawn from scratch
+  RowCache m_cache;            // a saved picture of the row while it sits still
   std::shared_ptr<ImageView> m_img;
   std::shared_ptr<Label> m_title, m_sub, m_album, m_dur, m_number;
   std::shared_ptr<IconButton> m_more;
   AnimatedFloat m_hover{0};
+  bool m_down = false;
   bool m_highlight = false;
   bool m_fav = false, m_current = false, m_showHeart = false;
+  AnimatedFloat m_currentAmount{0};
+  Color m_titleInk{.r = -1};
+  float m_paintedCurrent = -1;
+  uint64_t m_identity = 0;
+  bool m_currentReady = false;
   double m_ringStart = 0;
+  double m_removalStart = 0;
   Rect heartRect() const { return Rect{.x = m_bounds.w - 88, .y = 12, .w = 32, .h = 32}; }
   std::string m_key;
   uint64_t m_token = 0;

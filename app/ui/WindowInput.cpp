@@ -112,6 +112,9 @@ void Window::setHover(Widget* w) {
     if (std::ranges::find(now, x) == now.end()) x->hover(false);  // inner to outer
   for (size_t i = now.size(); i-- > 0;)
     if (std::ranges::find(old, now[i]) == old.end()) now[i]->hover(true);  // outer to inner
+  // Leaving a child can reset the cursor while its clickable parent stays hovered.
+  // Restore that surviving target's hover cursor after the child's leave notification.
+  if (w != nullptr && std::ranges::find(old, w) != old.end()) w->hover(true);
 }
 
 void Window::pointerEvent(PointerEvent::Type t, Point px, int button, float wheel) {
@@ -162,6 +165,10 @@ void Window::pointerEvent(PointerEvent::Type t, Point px, int button, float whee
     e.pos = w->toLocal(dip);
     if (w->pointer(e)) break;
   }
+  // WM_SETCURSOR precedes WM_MOUSEMOVE. Apply the newly chosen subregion cursor now,
+  // including when the pointer stops on the first frame over an inline control.
+  if (t == PointerEvent::Move && m_trackingClient)
+    SetCursor(LoadCursorW(nullptr, m_cursor));
 }
 
 int Window::hitCode(POINT c) {

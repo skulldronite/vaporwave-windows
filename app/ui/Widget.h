@@ -1,5 +1,6 @@
 #pragma once
 #include "ui/WidgetPrimitives.h"
+#include "ui/CardShuffle.h"
 
 namespace cr {
 // the widget
@@ -25,6 +26,7 @@ class Widget : public std::enable_shared_from_this<Widget> {
   // layout: measure() says how big the widget wants to be inside `avail`; arrange() places it (rect
   // is in the parent's coordinates)
   virtual Size measure(Size avail);
+  virtual float layoutPresence() const { return 1.0f; }
   virtual void arrange(Rect r);
   Rect bounds() const { return m_bounds; }  // in the parent's coordinates
   void setPosition(float x, float y) {
@@ -57,11 +59,16 @@ class Widget : public std::enable_shared_from_this<Widget> {
     (void)e;
     return false;
   }
+  virtual bool captureKey(const KeyEvent& e) {
+    (void)e;
+    return false;
+  }
   virtual bool character(wchar_t c) {
     (void)c;
     return false;
   }
   virtual void focusChanged(bool focused) { (void)focused; }
+  virtual void popupClosed() {}  // notified when a popup begins closing
   virtual bool invokable() const { return false; }  // can be activated by a screen reader ("click")
   virtual void invoke() {}
   // what the non-client hit test should say here (HTCLIENT by default; the caption bar answers
@@ -74,11 +81,20 @@ class Widget : public std::enable_shared_from_this<Widget> {
   virtual Widget* hitTest(Point local);  // deepest visible widget under `local`
   Point toLocal(Point wp) const;
   Point toWindow(Point lp) const;
+  virtual Rect tooltipAnchor() const {
+    Point const at = toWindow({});
+    return Rect{.x = at.x, .y = at.y, .w = m_bounds.w, .h = m_bounds.h};
+  }
 
   A11y a11y;
   std::wstring tooltip;  // shown after the pointer rests on the widget for a moment
   bool focusable = false;
   bool visible = true;
+  // Fully covered by something opaque drawn on top of it: the parent skips painting it (it still
+  // takes part in layout, input and accessibility).
+  bool occluded = false;
+  // Native child surfaces wait until a composited popup transition has finished.
+  bool nativeContentVisible = true;
 
  protected:
   Rect m_bounds;
@@ -152,10 +168,10 @@ class Button : public Widget {
   void focusChanged(bool f) override;
   void setLabel(std::wstring l);
   void setEnabled(bool on);
-  void setDice(bool on) {
-    m_dice = on;
+  void setCardShuffle(bool on) {
+    m_shuffle = on;
     invalidateLayout();
-  }  // a die on the left that rolls when clicked, then the click happens
+  }  // a deck on the left that shuffles before invoking the click
   void setFilled(bool f) {
     if (f != filled) {
       filled = f;
@@ -173,10 +189,10 @@ class Button : public Widget {
   std::wstring m_label;
   AnimatedFloat m_hover{0}, m_press{0}, m_focus{0};
   bool m_down = false, m_isHover = false, m_kbFocus = false;
-  bool m_dice = false, m_rolling = false;
-  double m_rollT0 = 0;
-  int m_dieValue = 5;
-  int m_rollStep = -1;
+  bool m_shuffle = false, m_shuffling = false;
+  double m_shuffleT0 = 0;
+  CardSuit m_cardSuit = CardSuit::Diamond;
+  CardSuit m_nextCardSuit = CardSuit::Diamond;
 };
 
 }  // namespace cr

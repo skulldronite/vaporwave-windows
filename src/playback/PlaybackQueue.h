@@ -17,8 +17,8 @@ struct QueueItem {
 };
 
 // The queue is kept in *play order*: items[0..cur-1] are history, items[cur] is playing now, the
-// rest is what comes next. Shuffling reorders the upcoming part; turning it off restores the
-// original order.
+// rest is what comes next. Turning shuffle on puts the playing track first and shuffles every other
+// track behind it; turning it off restores the original order.
 class PlaybackQueue {
  public:
   explicit PlaybackQueue(uint32_t seed = std::random_device{}()) : m_rng(seed) {}
@@ -57,7 +57,8 @@ class PlaybackQueue {
   cycleRepeat();  // Off -> One -> All -> Off is the Android order; here Off -> All -> One -> Off
 
  private:
-  void shuffleUpcoming();
+  void shuffleUpcoming();  // a new queue: the first track plays, the rest is shuffled
+  void shuffleAll();       // shuffle switched on: the current track first, all others shuffled
   void insertUserItem(TrackId id, int at);
 
   std::vector<QueueItem> m_items;

@@ -88,6 +88,7 @@ class Library {
   bool openExternal(const std::string& path, Track& out);
   // Finds a track by id in the library or among the externally opened ones.
   bool resolve(TrackId id, Track& out) const;
+  void metadataChanged(const Track& track);
 
   // Called by tests to wait for a running scan.
   void waitForScan();
@@ -100,7 +101,6 @@ class Library {
   mutable std::mutex m_mutex;
   std::shared_ptr<const LibrarySnapshot> m_snapshot;
   std::vector<std::string> m_folders;
-  std::unordered_map<TrackId, Track> m_cache;  // previous scan results (path hash -> track)
   std::unordered_map<TrackId, Track> m_external;
 
   std::thread m_thread;

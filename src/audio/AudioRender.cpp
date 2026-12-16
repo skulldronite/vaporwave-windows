@@ -35,7 +35,10 @@ void AudioEngine::render(float* out, uint32_t frames) {
   }
   uint32_t done = 0;
   while (done < frames) {
-    uint32_t const n = std::min(frames - done, kBlock);
+    bool const changing = m_speedRamp.moving() || m_pitchRamp.moving() ||
+                          m_speed.load(std::memory_order_relaxed) != m_speedRamp.target ||
+                          m_pitch.load(std::memory_order_relaxed) != m_pitchRamp.target;
+    uint32_t const n = std::min(frames - done, changing ? uint32_t{128} : kBlock);
     renderBlock(out + static_cast<size_t>(done) * 2, n);
     done += n;
   }
@@ -54,9 +57,11 @@ void AudioEngine::renderBlock(float* out, uint32_t n) {
     m_carry = 0;
     m_tail = -1;
     m_localEnded = false;
+    m_tempoActive = false;
     impl.stretch.reset();
     m_primeStretch = true;
     m_posSec.store(m_base, std::memory_order_relaxed);
+    markSeekApplied(m_epochSeekId.load(std::memory_order_relaxed));
   }
 
   bool const wantPlay =
@@ -64,16 +69,21 @@ void AudioEngine::renderBlock(float* out, uint32_t n) {
   const float rampStep = 1.0f / (0.010f * static_cast<float>(m_rate));
 
   if (!wantPlay && m_pauseGain <= 0.0f) {
+    m_speedRamp.reset(m_speed.load(std::memory_order_relaxed));
+    m_pitchRamp.reset(m_pitch.load(std::memory_order_relaxed));
     std::memset(out, 0, static_cast<size_t>(n) * 2 * sizeof(float));
     impl.spectrum.decay(0.92f);
     return;
   }
 
   // 2. How much source audio does this block consume?
-  float const playbackSpeed = m_speed.load(std::memory_order_relaxed);
-  float const playbackPitch = m_pitch.load(std::memory_order_relaxed);
-  bool const tempo =
-      std::fabs(playbackSpeed - 1.0f) > 0.0005f || std::fabs(playbackPitch - 1.0f) > 0.0005f;
+  float const playbackSpeed =
+      m_speedRamp.advance(m_speed.load(std::memory_order_relaxed), n, m_rate);
+  float const playbackPitch =
+      m_pitchRamp.advance(m_pitch.load(std::memory_order_relaxed), n, m_rate);
+  // Keep the established pipeline through unity to avoid dropping its buffered audio.
+  // A new track or seek can safely restore the normal-speed bypass.
+  bool const tempo = m_tempoActive || playbackSpeed != 1.0f || playbackPitch != 1.0f;
   if (tempo != m_tempoActive) {
     m_tempoActive = tempo;
     if (tempo) {
@@ -81,6 +91,7 @@ void AudioEngine::renderBlock(float* out, uint32_t n) {
       m_primeStretch = true;
     }
   }
+  if (tempo) impl.stretch.setTransposeFactor(playbackPitch);
   uint32_t need = n;
   if (tempo) {
     double const d = static_cast<double>(n) * playbackSpeed + m_carry;
@@ -138,12 +149,10 @@ void AudioEngine::renderBlock(float* out, uint32_t n) {
 
   bool const exhausted = atEof && m_ring.readPos() >= eofIdx;
 
-  // 3. Time-stretch / playbackPitch-shift (bypassed entirely at 1.0x / 1.0x for bit-transparent
-  // playback).
+  // 3. Time-stretch / pitch-shift. Untouched normal playback bypasses the stretcher.
   if (tempo) {
     float* ip[2] = {impl.inL.data(), impl.inR.data()};
     float* op[2] = {impl.outL.data(), impl.outR.data()};
-    impl.stretch.setTransposeFactor(playbackPitch);
     impl.stretch.process(ip, static_cast<int>(need), op, static_cast<int>(n));
   } else {
     std::memcpy(impl.outL.data(), impl.inL.data(), n * sizeof(float));
@@ -187,7 +196,12 @@ void AudioEngine::renderBlock(float* out, uint32_t n) {
     out[static_cast<size_t>(i) * 2 + 1] = r;
     impl.mono[i] = (l + r) * 0.5f;
   }
-  impl.spectrum.push(impl.mono.data(), static_cast<int>(n));
+  auto const now = SteadyMs();
+  if (now - m_spectrumReadMs.load(std::memory_order_relaxed) < 500) {
+    impl.spectrum.push(impl.mono.data(), static_cast<int>(n),
+        m_networkRequested.load(std::memory_order_acquire));
+  } else
+    impl.spectrum.decay(0.85f);
   if (wantPlay) {
     uint64_t const delivered = need == 0 ? n : (uint64_t{toRead} * n) / need;
     m_outputFrames.fetch_add(delivered, std::memory_order_relaxed);

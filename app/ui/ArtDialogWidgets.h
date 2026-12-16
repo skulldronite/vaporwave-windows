@@ -1,5 +1,6 @@
 #pragma once
 #include "ui/Panels.h"
+#include "gfx/Image.h"
 
 namespace cr::art_detail {
 // ---- a modal card with a title
@@ -41,4 +42,7 @@ inline std::shared_ptr<Stack> ButtonRow(const std::vector<std::shared_ptr<Button
 }
 
 void ShowCropper(uint64_t pid, const std::wstring& file);
+void ShowImageCropper(const std::wstring& file,
+                     std::function<void(const DecodedImage&, float, float, float)> use,
+                     std::function<void()> cancel);
 }  // namespace cr::art_detail

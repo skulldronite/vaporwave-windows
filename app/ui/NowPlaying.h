@@ -12,6 +12,7 @@ namespace cr {
 
 // the playing song's cover colour (smoothly changing); false before the player has seen a song
 bool PlayerArtColor(Color& c, bool& moving);
+bool PlayerArtRoles(AccentRoles& roles, bool& moving);
 
 class NowPlayingView : public Widget {
  public:

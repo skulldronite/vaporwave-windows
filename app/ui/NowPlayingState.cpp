@@ -2,6 +2,7 @@
 #include "ui/DefaultArt.h"
 #include "ui/MatIcons.h"
 #include "ui/NowPlayingInternal.h"
+#include "ui/TempoModes.h"
 #include "ui/TrackList.h"
 #include "util/Text.h"
 
@@ -12,6 +13,13 @@
 namespace cr {
 
 using namespace now_playing_detail;
+
+namespace {
+// the colour a picture reports, as a colour (the roles for fill and ink are derived where drawn)
+Color CoverColor(const float rgb[3]) {
+  return Color{.r = rgb[0], .g = rgb[1], .b = rgb[2], .a = 1};
+}
+}  // namespace
 
 // following the controller
 void NowPlayingView::Impl::sideCover(bool prevSide) {
@@ -44,7 +52,8 @@ void NowPlayingView::Impl::sideCover(bool prevSide) {
 
 void NowPlayingView::Impl::updateTrack() {
   auto const& c = Ctl();
-  for (auto* button : {prev.get(), next.get(), back5.get(), fwd5.get(), heart.get(), addPl.get()})
+  for (auto* button : {prev.get(), next.get(), back5.get(), fwd5.get(), heart.get(), addPl.get(),
+                       infoBtn.get()})
     button->setEnabled(c.hasCur);
   seek->setEnabled(c.hasCur);
   if (!c.hasCur) {
@@ -71,7 +80,14 @@ void NowPlayingView::Impl::updateTrack() {
       slide.animateTo(1, 320);
     }
   }
-  lastQueuePos = c.hasCur ? c.queue.current() : -1;
+  int const current = c.hasCur ? c.queue.current() : -1;
+  if (panelOpen && tab == 0 && current >= 0 && current != lastQueuePos) {
+    float const top = static_cast<float>(current) * 58.0f;
+    float const view = qScroll->bounds().h;
+    if (top < qScroll->offset() || top + 58.0f > qScroll->offset() + view)
+      qScroll->scrollTo(std::max(0.0f, top - 58.0f), true);
+  }
+  lastQueuePos = current;
   sideCover(true);
   sideCover(false);
   geomDirty = true;
@@ -88,8 +104,9 @@ void NowPlayingView::Impl::loadCover() {
   FillCover(d, c.cur, px);
   coverKey = d.imageKey;
   uint64_t const tk = ++token;
-  if (d.imageKey.empty()) {
-    setAccent(Pal().primary);
+  if (d.imageKey.empty()) {  // no cover: the colours of the picture shown instead
+    float rgb[3];
+    setAccent(NoArtAccent(rgb) ? CoverColor(rgb) : Pal().primary);
     return;
   }
   auto const apply = [this, tk, key = d.imageKey]() {
@@ -98,10 +115,7 @@ void NowPlayingView::Impl::loadCover() {
     float rgb[3];
     if (!accentSet && H()->images().accent(key, rgb)) {
       accentSet = true;
-      setAccent(Color{.r = std::clamp(rgb[0] * 1.15f, 0.0f, 1.0f),
-                      .g = std::clamp(rgb[1] * 1.15f, 0.0f, 1.0f),
-                      .b = std::clamp(rgb[2] * 1.15f, 0.0f, 1.0f),
-                      .a = 1});
+      setAccent(CoverColor(rgb));
     }
     cr::NowPlayingView::invalidate();
   };
@@ -112,10 +126,9 @@ void NowPlayingView::Impl::loadCover() {
 }
 
 void NowPlayingView::Impl::updateQueue() const {
-  qItems->setCount(queueCount());
+  if (qItems->count() != queueCount()) qItems->setCount(queueCount());
   qItems->rebind();
-  qScroll->scrollTo(qScroll->offset(), false);
-  if (tab == 0) panelTitle->setText(Wide("Queue  -  " + std::to_string(queueCount()) + " songs"));
+  if (tab == 0) panelTitle->setText(Wide(std::to_string(queueCount()) + " songs"));
 }
 
 void NowPlayingView::Impl::updateLyrics(double posSec) {
@@ -123,7 +136,7 @@ void NowPlayingView::Impl::updateLyrics(double posSec) {
   bool const has = L.has;
   if (has != lastLyrics) {
     lastLyrics = has;
-    tabLyrics->visible = has;
+    lyricsAnim.animateTo(has ? 1.0f : 0.0f, 260);
     if (!has && tab == 1)
       setTab(0);
     else
@@ -146,7 +159,8 @@ void NowPlayingView::tick() {
   syncVisibility();
   auto const& c = Ctl();
   auto& im = *m;
-  if (c.trackSerial != im.seenTrack || im.seek->a11y.enabled != c.hasCur) {
+  bool const trackChanged = c.trackSerial != im.seenTrack || im.seek->a11y.enabled != c.hasCur;
+  if (trackChanged) {
     im.seenTrack = c.trackSerial;
     im.updateTrack();
     im.plainLabel->setContent(Wide(c.lyrics.plain));
@@ -159,6 +173,14 @@ void NowPlayingView::tick() {
     im.plainScroll->scrollTo(0, false);
     im.lastLyrics = !c.lyrics.has;
     im.lastLine = -2;
+  }
+  if (c.hasCur && im.coverKey.empty()) {
+    float rgb[3];
+    if (NoArtAccent(rgb)) {
+      Color const next = CoverColor(rgb);
+      if (next.r != im.accB.r || next.g != im.accB.g || next.b != im.accB.b)
+        im.setAccent(next);
+    }
   }
   if (c.queueSerial != im.seenQueue) {
     im.seenQueue = c.queueSerial;
@@ -183,22 +205,18 @@ void NowPlayingView::tick() {
   bool const shuf = c.queue.shuffle();
   if (shuf != im.lastShuffle) {
     im.lastShuffle = shuf;
-    im.shuffle->setActive(shuf);
-    if (im.ready) im.shuffle->play(IconButton::Fx::Flip);
+    im.shuffle->setShuffleState(shuf, im.ready);
   }
   int const rep = static_cast<int>(c.queue.repeat());
   if (rep != im.lastRepeat) {
     im.lastRepeat = rep;
-    im.repeat->setActive(rep != 0);
-    im.repeat->setBadge(rep == 2 ? L"1" : L"");
-    if (im.ready) im.repeat->play(IconButton::Fx::Bump);
+    im.repeat->setRepeatState(rep, im.ready);
   }
   bool const fav = c.hasCur && c.user.isFavourite(c.cur.id);
+  im.heart->setHeartState(fav, im.ready && !trackChanged);
   if (fav != im.lastFav) {
     im.lastFav = fav;
-    im.heart->setGlyph(fav ? mat::Favorite : mat::FavoriteBorder);
-    im.heart->setActive(fav);
-    if (im.ready && fav) im.heart->play(IconButton::Fx::Pop);
+
   }
   bool const muted = c.muted();
   if (muted != im.lastMuted) {
@@ -212,21 +230,11 @@ void NowPlayingView::tick() {
     im.volume->setValue(vol);
     im.mute->setLevel(vol);
   }
-  float const sp = c.audio.speed();
-  if (sp != im.lastSpeed) {
-    im.lastSpeed = sp;
-    im.slowed->setActive(std::abs(sp - 0.85f) < 0.01f);
-    im.nightcore->setActive(std::abs(sp - 1.25f) < 0.01f);
-    if (im.ready) {
-      if (std::abs(sp - 0.85f) < 0.01f) im.slowed->play(IconButton::Fx::Bump);
-      if (std::abs(sp - 1.25f) < 0.01f) im.nightcore->play(IconButton::Fx::Bump);
-    }
-  }
   const double posSec = c.hasCur ? c.audio.position() : 0.0,
                d = c.hasCur ? c.audio.duration() : 0.0;
   if (!im.seek->dragging()) {
     float const v = d > 0 ? static_cast<float>(posSec / d) : 0.0f;
-    if (std::fabs(v - im.seek->value()) > 0.0004f) im.seek->setValue(v);
+    if (im.seek->movesVisibly(v)) im.seek->setValue(v);
     int const sec = static_cast<int>(posSec);
     if (sec != im.lastSec) {
       im.lastSec = sec;
@@ -238,10 +246,12 @@ void NowPlayingView::tick() {
     im.lastDur = di;
     im.dur->setTextNoLayout(Wide(vw::FormatDuration(d)));
   }
+  SyncTempoButton(*im.slowed);
+  SyncTempoButton(*im.nightcore);
   im.updateLyrics(posSec);
   im.ready = true;
   im.ensureGlow();
-  invalidate();
+  // No unconditional redraw here: every widget above asks for one itself when its value changes.
 }
 
 void NowPlayingView::Impl::queueDrag(int from, float dy, bool drop) const {

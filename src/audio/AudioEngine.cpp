@@ -70,6 +70,8 @@ bool AudioEngine::init(bool headless, uint32_t headlessRate) {
   m_base = m_carry = 0;
   m_tail = -1;
   m_localEnded = m_tempoActive = m_primeStretch = false;
+  m_speedRamp.reset(m_speed.load());
+  m_pitchRamp.reset(m_pitch.load());
   m_pauseGain = 0;
   m_hasTrack = false;
   m_playing = false;

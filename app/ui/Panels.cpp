@@ -2,13 +2,22 @@
 
 #include "core/Anim.h"
 #include "core/App.h"
+#include "audio/Dsp.h"
+#include "ui/VisualizerTuning.h"
+#include "ui/NetworkVisualizer.h"
+#include "ui/VisualizerTuningControls.h"
 #include "util/Text.h"
 
 #include <algorithm>
 #include <cmath>
+#include <format>
 #include <utility>
 
 namespace cr {
+
+namespace {
+constexpr double kSpectrumFrameMs = 16;  // the live spectrum repaints at about 60 fps at most
+}  // namespace
 
 // panels
 void Panel::paint(Painter& p) {
@@ -31,9 +40,27 @@ void ClickPanel::paint(Painter& p) {
   paintChildren(p);
 }
 bool ClickPanel::pointer(const PointerEvent& e) {
-  if (e.type == PointerEvent::Down && e.button == 1) return true;
-  if (e.type == PointerEvent::Up && e.button == 1 && localBounds().contains(e.pos)) {
-    if (onClick) onClick();
+  if (e.type == PointerEvent::Leave && m_down) {
+    m_down = false;
+    invalidate();
+    return true;
+  }
+  if (e.type == PointerEvent::Down && e.button == 1) {
+    m_down = true;
+    H()->capture(this);
+    H()->setFocus(this);
+    invalidate();
+    return true;
+  }
+  if (e.type == PointerEvent::Move && m_down) {
+    invalidate();
+    return true;
+  }
+  if (e.type == PointerEvent::Up && e.button == 1 && m_down) {
+    m_down = false;
+    H()->capture(nullptr);
+    invalidate();
+    if (localBounds().contains(e.pos) && onClick) onClick();
     return true;
   }
   return false;
@@ -136,42 +163,77 @@ void Pills::select(int i) {
     m_btns[k]->setFilled(std::cmp_equal(k, i));
 }
 
-// spectrum
+// Spectrum: both presentations read the preview-derived count; expansion preserves live levels.
+void Spectrum::arrange(Rect rect) {
+  m_bounds = rect;
+  auto const mode = LiveVisualizerMode();
+  int const bars = VisualizerBarCount(VisualizerPreviewWidth(), LiveVisualizerPreset().bars);
+  if (barCount() != bars) {
+    std::vector<float> levels(static_cast<size_t>(bars));
+    for (int i = 0; i < bars; ++i) {
+      float const at = (static_cast<float>(i) + 0.5f)
+          * static_cast<float>(barCount()) / static_cast<float>(bars) - 0.5f;
+      levels[static_cast<size_t>(i)] = SampleVisualizer(m_level, at);
+    }
+    m_level = std::move(levels);
+  }
+  if (m_networkFilter.size() != m_level.size() || mode != m_mode)
+    m_networkFilter.assign(m_level.size(), 0);
+  int const measured = mode == VisualizerMode::Resonance ? 256 : 24;
+  m_samples.resize(static_cast<size_t>(measured), 0);
+  a11y.description = std::format(L"{} displayed bars; {} measured frequency ranges", bars, measured);
+  m_mode = mode;
+}
 void Spectrum::paint(Painter& p) {
   double const now = FrameTimeMs();
-  float const dt =
-      m_last > 0 ? static_cast<float>(std::clamp((now - m_last) / 1000.0, 0.0, 0.1)) : 0.016f;
+  float const dt = m_last > 0
+      ? static_cast<float>(std::clamp((now - m_last) / 1000.0, 0.0, 0.1)) : 0.016f;
   m_last = now;
-  float spec[kBars];
+  auto const mode = LiveVisualizerMode();
+  if (mode != m_mode || barCount() != VisualizerBarCount(
+          VisualizerPreviewWidth(), LiveVisualizerPreset().bars)) arrange(m_bounds);
+  int const bars = barCount();
+  if (bars == 0) return;
+  bool const network = mode == VisualizerMode::Resonance;
   bool const playing = HasCtl() && Ctl().audio.playing();
-  if (HasCtl())
-    Ctl().audio.spectrum(spec, kBars);
-  else
-    std::fill(spec, spec + kBars, 0.0f);
-  const Palette& pal = Pal();
-  const float W = m_bounds.w, Ht = m_bounds.h, slot = W / kBars, bw = std::max(1.0f, slot - 4);
+  auto& spec = m_samples;
+  if (HasCtl()) {
+    if (network) Ctl().audio.networkSpectrum(spec.data(), static_cast<int>(spec.size()));
+    else Ctl().audio.spectrum(spec.data(), static_cast<int>(spec.size()));
+  } else std::fill(spec.begin(), spec.end(), 0.0f);
+  auto const tuning = RenderVisualizerTuning();
+  auto const& pal = Pal();
+  float const slot = m_bounds.w / static_cast<float>(bars), bw = std::max(1.0f, slot - 4);
   bool moving = false;
-  for (int i = 0; i < kBars; ++i) {
-    float const target = playing ? std::clamp(spec[i], 0.0f, 1.0f) : 0.0f;
-    float const tau = target > m_level[i] ? 0.03f : 0.12f;
-    m_level[i] += (target - m_level[i]) * (1 - std::exp(-dt / tau));
-    if (std::abs(target - m_level[i]) < 0.003f)
-      m_level[i] = target;
-    else
-      moving = true;
-    float const lv = m_level[i];
-    float const bh = std::max(4.0f, (Ht - 4) * (0.04f + 0.96f * lv));
-    Color const c =
-        Mix(pal.primary, pal.secondary, static_cast<float>(i) / static_cast<float>(kBars - 1));
-    p.fillRound(Rect{.x = slot * static_cast<float>(i) + 2, .y = Ht - bh, .w = bw, .h = bh}, 3,
-                WithAlpha(c, 0.9f * (0.45f + 0.55f * lv)));
+  p.pushClip(localBounds());
+  for (int i = 0; i < bars; ++i) {
+    float const position = (static_cast<float>(i) + 0.5f)
+        * static_cast<float>(spec.size()) / static_cast<float>(bars) - 0.5f;
+    float const source = network
+        ? NetworkBlendedLevel(spec, i, bars, tuning.blend, tuning.width)
+        : SampleVisualizer(spec, position);
+    float const raw = playing ? std::pow(std::clamp(source, 0.0f, 1.0f), 1.15f) : 0;
+    float const target = network
+        ? NetworkFlutter(m_networkFilter[static_cast<size_t>(i)], raw, dt, tuning.flutter) : raw;
+    m_networkFilter[static_cast<size_t>(i)] = target;
+    auto& level = m_level[static_cast<size_t>(i)];
+    level = VisualizerEnvelope(level, target, dt, tuning);
+    if (std::abs(target - level) < 0.003f) level = target;
+    else moving = true;
+    float const bh = network ? NetworkHeight(level, m_bounds.h, tuning.fullness)
+                            : VisualizerBarHeight(level, m_bounds.h, tuning);
+    float const across = static_cast<float>(i) / static_cast<float>(bars - 1);
+    bool const gradients = !HasCtl() || Ctl().user.settings.visualizerGradients;
+    Color const ink = gradients ? Mix(pal.primary, pal.secondary, across)
+        : Mix(pal.primary, across < 0.5f ? Rgb(0x000000) : Rgb(0xFFFFFF),
+              0.06f * std::abs(2 * across - 1));
+    p.fillRound(Rect{.x = slot * static_cast<float>(i) + 2, .y = m_bounds.h - bh, .w = bw, .h = bh},
+                3, WithAlpha(ink, 0.9f * (0.45f + 0.55f * level)));
   }
-  if (moving || playing)
-    invalidate();
-  else
-    m_last = 0;
+  p.popClip();
+  if (moving || playing) H()->requestFrameAfter(kSpectrumFrameMs);
+  else m_last = 0;
 }
-
 float WrapRow::flow(float w, bool place) {
   float x = 0, y = 0, lineH = 0;
   for (auto const& k : m_kids) {
@@ -189,40 +251,6 @@ float WrapRow::flow(float w, bool place) {
   return y + lineH;
 }
 
-// fold grid
-float FoldGrid::layoutFor(float w, bool place) {
-  bool const two = w >= minTwoColumn;
-  float const colW = two ? (w - gap) / 2 : std::min(w, singleMax);
-  float y[2] = {0, 0};
-  float total = 0;
-  float const ox = (w - (two ? w : colW)) /
-                   2;  // the block sits in the middle while it is narrower than the page
-  for (size_t i = 0; i < m_kids.size(); ++i) {
-    Widget* k = m_kids[i].get();
-    if (!k->visible) continue;
-    bool const full = two && i < m_span.size() && m_span[i];
-    float const cw = full ? w : colW;
-    Size const d = k->desired(Size{.w = cw, .h = 1e6f});
-    if (full) {
-      float const top = std::max(y[0], y[1]);
-      if (place) k->arrange(Rect{.x = ox, .y = top, .w = two ? w : colW, .h = d.h});
-      y[0] = y[1] = top + d.h + gap;
-    } else {
-      int const preferred = i < m_columns.size() ? m_columns[i] : -1;
-      int c = 0;
-      if (two) {
-        c = y[0] > y[1] ? 1 : 0;
-        if (preferred >= 0) c = std::clamp(preferred, 0, 1);
-      }
-      if (place)
-        k->arrange(Rect{.x = ox + (c == 0 ? 0.0f : colW + gap), .y = y[c], .w = colW, .h = d.h});
-      y[c] += d.h + gap;
-    }
-    total = std::max(y[0], y[1]);
-  }
-  return std::max(0.0f, total - gap);
-}
-
 // page frame
 ColumnPage::ColumnPage(const std::wstring& title, const std::wstring& subtitle, float maxWidth) {
   a11y.name = title;
@@ -237,7 +265,7 @@ ColumnPage::ColumnPage(const std::wstring& title, const std::wstring& subtitle, 
   s.size = 13.5f;
   s.trim = false;
   head->add(std::make_shared<Label>(title, t));
-  head->add(std::make_shared<Label>(subtitle, s, true));
+  if (!subtitle.empty()) head->add(std::make_shared<Label>(subtitle, s, true));
   column = std::make_shared<Stack>(true);
   column->padding = Insets(28, 0, 28, 36);
   column->spacing = 16;

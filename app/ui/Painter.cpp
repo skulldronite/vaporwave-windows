@@ -20,17 +20,26 @@ void Painter::fillRect(Rect r, Color c) {
   brush(c);
   m_dc->FillRectangle(D2D1::RectF(r.x, r.y, r.x + r.w, r.y + r.h), m_brush.Get());
 }
+void Painter::punch(Rect r) {
+  D2D1_ANTIALIAS_MODE const old = m_dc->GetAntialiasMode();
+  m_dc->SetAntialiasMode(D2D1_ANTIALIAS_MODE_ALIASED);
+  m_dc->SetPrimitiveBlend(D2D1_PRIMITIVE_BLEND_COPY);
+  brush(Color{.r = 0, .g = 0, .b = 0, .a = 0});
+  m_dc->FillRectangle(D2D1::RectF(r.x, r.y, r.x + r.w, r.y + r.h), m_brush.Get());
+  m_dc->SetPrimitiveBlend(D2D1_PRIMITIVE_BLEND_SOURCE_OVER);
+  m_dc->SetAntialiasMode(old);
+}
 void Painter::fillRound(Rect r, float rad, Color c) {
   brush(c);
   m_dc->FillRoundedRectangle(
       D2D1::RoundedRect(D2D1::RectF(r.x, r.y, r.x + r.w, r.y + r.h), rad, rad), m_brush.Get());
 }
-void Painter::strokeRound(Rect r, float rad, float width, Color c) {
+void Painter::strokeRound(Rect r, float rad, float width, Color c, ID2D1StrokeStyle* style) {
   brush(c);
   float const h = width / 2;
   m_dc->DrawRoundedRectangle(
       D2D1::RoundedRect(D2D1::RectF(r.x + h, r.y + h, r.x + r.w - h, r.y + r.h - h), rad, rad),
-      m_brush.Get(), width);
+      m_brush.Get(), width, style);
 }
 void Painter::gradient(Rect r, float radius, const std::vector<GradientStop>& stops, Point from,
                        Point to) {
@@ -58,7 +67,10 @@ void Painter::fillEllipse(Point centre, float rx, float ry, Color c) {
 void Painter::drawText(IDWriteTextLayout* l, Point at, Color c) {
   if (l == nullptr) return;
   brush(c);
-  m_dc->DrawTextLayout(D2D1::Point2F(at.x, at.y), l, m_brush.Get());
+  // Keep glyph baselines attached to fractional page/scroll transforms instead of hopping
+  // independently to the next physical pixel during an animation.
+  m_dc->DrawTextLayout(D2D1::Point2F(at.x, at.y), l, m_brush.Get(),
+                       D2D1_DRAW_TEXT_OPTIONS_NO_SNAP);
 }
 void Painter::bitmap(ID2D1Bitmap* b, Rect dst, float opacity) {
   if (b == nullptr) return;
@@ -104,10 +116,11 @@ void Painter::restore() {
     m_stack.pop_back();
   }
 }
-void Painter::pushOpacity(float a) {
+void Painter::pushOpacity(float a, Rect bounds) {
   m_dc->PushLayer(
-      D2D1::LayerParameters1(D2D1::InfiniteRect(), nullptr, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE,
-                             D2D1::IdentityMatrix(), a),
+      D2D1::LayerParameters1(
+          D2D1::RectF(bounds.x, bounds.y, bounds.x + bounds.w, bounds.y + bounds.h), nullptr,
+          D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1::IdentityMatrix(), a),
       nullptr);
 }
 void Painter::popOpacity() {
@@ -117,16 +130,6 @@ void Painter::rotate(float deg, float cx, float cy) {
   D2D1_MATRIX_3X2_F m;
   m_dc->GetTransform(&m);
   m_dc->SetTransform(D2D1::Matrix3x2F::Rotation(deg, D2D1::Point2F(cx, cy)) * m);
-}
-void Painter::maskFill(ID2D1Bitmap* mask, Rect d, Color c) {
-  if (mask == nullptr) return;
-  brush(c);
-  D2D1_RECT_F const dst = D2D1::RectF(d.x, d.y, d.x + d.w, d.y + d.h);
-  D2D1_ANTIALIAS_MODE const old = m_dc->GetAntialiasMode();
-  m_dc->SetAntialiasMode(D2D1_ANTIALIAS_MODE_ALIASED);  // FillOpacityMask fails (and poisons the
-                                                        // frame) in any other mode
-  m_dc->FillOpacityMask(mask, m_brush.Get(), &dst, nullptr);
-  m_dc->SetAntialiasMode(old);
 }
 void Painter::scale(float sx, float sy, float cx, float cy) {
   D2D1_MATRIX_3X2_F m;
@@ -148,6 +151,11 @@ void Painter::fillPolygon(const std::vector<Point>& pts, Color c) {
   sink->Close();
   brush(c);
   m_dc->FillGeometry(g.Get(), m_brush.Get());
+}
+void Painter::fillGeometry(ID2D1Geometry* g, Color c) {
+  if (g == nullptr) return;
+  brush(c);
+  m_dc->FillGeometry(g, m_brush.Get());
 }
 void Painter::translate(float x, float y) {
   D2D1_MATRIX_3X2_F m;

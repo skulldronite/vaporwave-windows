@@ -4,9 +4,11 @@ add_executable(
   TestSupport.cpp
   QueueTests.cpp
   UserDataTests.cpp
+  VisualizerPersistenceTests.cpp
   LibraryTests.cpp
   TextLyricsTests.cpp
   TagReaderTests.cpp
+  TrackEditorTests.cpp
   MediaFixtures.cpp
   AudioPrimitiveTests.cpp
   AudioEngineTests.cpp
@@ -14,9 +16,26 @@ add_executable(
   ControllerTests.cpp
   ContainerTests.cpp
   CodecTests.cpp
-  UiTests.cpp)
+  AccentTests.cpp
+  TempoTests.cpp
+  CoverCacheTests.cpp
+  UiTests.cpp
+  AppearanceTests.cpp
+  StoragePageTests.cpp
+  PlayerControlTests.cpp
+  InterfaceUpdateTests.cpp
+  FieldTests.cpp
+  FxMotionTests.cpp
+  VisualizerControlTests.cpp
+  LyricMotionTests.cpp
+  SpectrumDetailTests.cpp
+  ArchivedNetworkSpectrum.cpp
+  NetworkProfileTests.cpp
+  SpectrumResponseTests.cpp)
 vw_apply_project_options(VaporwaveTests)
 target_link_libraries(VaporwaveTests PRIVATE VaporwaveUi)
+target_compile_definitions(VaporwaveTests PRIVATE
+  VW_TAGLIB_FIXTURES=L"${PROJECT_SOURCE_DIR}/third_party/taglib-2.3.2/tests/data")
 set_target_properties(VaporwaveTests PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}")
 
 foreach(
@@ -26,18 +45,27 @@ foreach(
         library
         text-lyrics
         tags
+        track-editor
         audio-primitives
         audio-engine
         scanning
         controller
         containers
-        codecs)
+        codecs
+        covers
+        accent
+        tempo
+        spectrum-detail)
   add_test(NAME "core.${suite}" COMMAND VaporwaveTests "${suite}")
   set_tests_properties("core.${suite}" PROPERTIES TIMEOUT 30 LABELS core)
 endforeach()
 
 add_test(NAME ui.regression COMMAND VaporwaveTests ui)
 set_tests_properties(ui.regression PROPERTIES TIMEOUT 90 LABELS ui RUN_SERIAL TRUE)
+add_test(NAME ui.appearance COMMAND VaporwaveTests appearance)
+set_tests_properties(ui.appearance PROPERTIES TIMEOUT 90 LABELS ui RUN_SERIAL TRUE)
+add_test(NAME ui.storage-pages COMMAND VaporwaveTests storage-pages)
+set_tests_properties(ui.storage-pages PROPERTIES TIMEOUT 90 LABELS ui RUN_SERIAL TRUE)
 add_custom_command(
   TARGET VaporwaveTests
   POST_BUILD
@@ -46,3 +74,15 @@ add_custom_command(
           "$<TARGET_FILE_DIR:VaporwaveTests>/assets"
   COMMENT "Copying fonts next to VaporwaveTests.exe"
   VERBATIM)
+
+add_test(NAME ui.player-controls COMMAND VaporwaveTests player-controls)
+set_tests_properties(ui.player-controls PROPERTIES TIMEOUT 90 LABELS ui RUN_SERIAL TRUE)
+
+add_test(NAME ui.fields COMMAND VaporwaveTests fields)
+set_tests_properties(ui.fields PROPERTIES TIMEOUT 90 LABELS ui RUN_SERIAL TRUE)
+add_test(NAME ui.fx-motion COMMAND VaporwaveTests fx-motion)
+set_tests_properties(ui.fx-motion PROPERTIES TIMEOUT 90 LABELS ui RUN_SERIAL TRUE)
+add_test(NAME ui.lyric-motion COMMAND VaporwaveTests lyric-motion)
+set_tests_properties(ui.lyric-motion PROPERTIES TIMEOUT 90 LABELS ui RUN_SERIAL TRUE)
+add_test(NAME ui.spectrum-response COMMAND VaporwaveTests spectrum-response)
+set_tests_properties(ui.spectrum-response PROPERTIES TIMEOUT 30 LABELS ui RUN_SERIAL TRUE)

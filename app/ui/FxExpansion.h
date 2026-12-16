@@ -1,0 +1,26 @@
+#pragma once
+#include "ui/Panels.h"
+
+namespace cr {
+
+std::shared_ptr<Panel> MakeVisualizerCard(std::shared_ptr<Spectrum> spectrum,
+                                         std::function<void()> toggle);
+
+class FxExpansion {
+ public:
+  explicit FxExpansion(Panel& card);
+  void toggle();
+  void prepare(ColumnPage& page);
+  void arrange(ColumnPage& page, Rect bounds);
+  void paint(ColumnPage& page, Painter& painter);
+  Widget* hitTest(Point point);
+  float amount() const { return m_t.value(); }
+
+ private:
+  Panel& m_card;
+  AnimatedFloat m_t{0};
+  Rect m_frame;
+  float m_arranged = -1;
+};
+
+}  // namespace cr

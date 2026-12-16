@@ -1,0 +1,210 @@
+#include "ui/TextInput.h"
+
+#include "gfx/WindowTrace.h"
+
+#include <algorithm>
+#include <cmath>
+
+namespace cr {
+
+void TextInput::place(bool afterPresent) {
+  (void)afterPresent;
+  if (m_edit == nullptr) return;
+  float const scale = H()->scale();
+  if (m_fontScale != scale) {
+    if (m_font != nullptr) DeleteObject(m_font);
+    m_font = CreateFontW(-static_cast<int>(std::lround(14.5f * scale)), 0, 0, 0, FW_NORMAL,
+        FALSE, FALSE, FALSE, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
+        CLEARTYPE_QUALITY, DEFAULT_PITCH, L"Segoe UI");
+    SendMessageW(m_edit, WM_SETFONT, reinterpret_cast<WPARAM>(m_font), TRUE);
+    m_fontScale = scale;
+  }
+  HDC const dc = GetDC(m_edit);
+  HGDIOBJ const old = SelectObject(dc, m_font);
+  TEXTMETRICW metrics{};
+  GetTextMetricsW(dc, &metrics);
+  SelectObject(dc, old);
+  ReleaseDC(m_edit, dc);
+  float const textHeight = static_cast<float>(metrics.tmHeight) / scale;
+  float const inset = searchIcon ? (searchStyle ? 36.0f : 44.0f) : 16.0f;
+  m_inkBox = Rect{.x = inset, .y = (m_bounds.h - textHeight) / 2,
+                  .w = std::max(1.0f, m_bounds.w - inset - 14 - trailingInset), .h = textHeight};
+  Point const top = toWindow({m_inkBox.x, m_inkBox.y});
+  POINT pixel{static_cast<LONG>(std::lround(top.x * scale)),
+              static_cast<LONG>(std::lround(top.y * scale))};
+  bool const legacy = window_trace::LegacyEditHost();
+  if (legacy) ClientToScreen(H()->hwnd(), &pixel);
+  int const boxWidth = std::max(1, static_cast<int>(std::lround(m_inkBox.w * scale)));
+  RECT current{};
+  GetWindowRect(m_host, &current);
+  POINT currentTop{current.left, current.top};
+  if (!legacy) ScreenToClient(H()->hwnd(), &currentTop);
+  if (currentTop.x != pixel.x || currentTop.y != pixel.y ||
+      current.right - current.left != boxWidth || current.bottom - current.top != metrics.tmHeight)
+    SetWindowPos(m_host, nullptr, pixel.x, pixel.y, boxWidth, metrics.tmHeight,
+                 SWP_NOACTIVATE | SWP_NOZORDER);
+  // EDIT must remain visible to rasterize through WM_PRINTCLIENT, even when unfocused.
+  // The host has no visible region; only its composited snapshot reaches the screen.
+  bool const want = shown() && !IsIconic(H()->hwnd()) &&
+                    IsWindowVisible(H()->hwnd());
+  if (want != (IsWindowVisible(m_host) != FALSE))
+    ShowWindow(m_host, want ? SW_SHOWNOACTIVATE : SW_HIDE);
+  if (want && m_focused) {
+    SetTimer(m_host, 1, 250, nullptr);
+    HWND const foreground = GetForegroundWindow();
+    if (GetFocus() != m_edit && (foreground == H()->hwnd() || foreground == m_host))
+      SetFocus(m_edit);
+  } else {
+    KillTimer(m_host, 1);
+    if (!m_focused && GetFocus() == m_edit) SetFocus(H()->hwnd());
+  }
+}
+
+// The same native glyphs for focused and resting text, inside the page's clip and transform.
+// No opaque HWND pixels or grey background can lag behind a scrolling frame.
+void TextInput::paintInk(Painter& p) {
+  if (!m_edit || m_inkBox.w <= 0 || m_inkBox.h <= 0) return;
+  float const scale = H()->scale();
+  int const widthPx = std::max(1, static_cast<int>(std::lround(m_inkBox.w * scale)));
+  int const heightPx = std::max(1, static_cast<int>(std::lround(m_inkBox.h * scale)));
+  BITMAPINFO info{};
+  info.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+  info.bmiHeader.biWidth = widthPx;
+  info.bmiHeader.biHeight = -heightPx;
+  info.bmiHeader.biPlanes = 1;
+  info.bmiHeader.biBitCount = 32;
+  info.bmiHeader.biCompression = BI_RGB;
+  void* bits = nullptr;
+  HDC const dc = CreateCompatibleDC(nullptr);
+  HBITMAP const dib = CreateDIBSection(dc, &info, DIB_RGB_COLORS, &bits, nullptr, 0);
+  if (!dc || !dib || !bits) {
+    if (dib) DeleteObject(dib);
+    if (dc) DeleteDC(dc);
+    return;
+  }
+  auto const old = SelectObject(dc, dib);
+  RECT box{0, 0, widthPx, heightPx};
+  HBRUSH const brush = reinterpret_cast<HBRUSH>(controlColors(dc));
+  FillRect(dc, &box, brush);
+  if (!m_focused && text().empty()) {
+    auto const font = SelectObject(dc, m_font);
+    auto const c = Pal().textDim;
+    SetTextColor(dc, RGB(static_cast<BYTE>(c.r * 255), static_cast<BYTE>(c.g * 255),
+                         static_cast<BYTE>(c.b * 255)));
+    SetBkMode(dc, TRANSPARENT);
+    DrawTextW(dc, m_placeholder.c_str(), -1, &box, DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX);
+    SelectObject(dc, font);
+  } else {
+    SendMessageW(m_edit, WM_PRINTCLIENT, reinterpret_cast<WPARAM>(dc), PRF_CLIENT);
+  }
+  GdiFlush();
+  auto* pixels = static_cast<uint32_t*>(bits);
+  for (int i = 0; i < widthPx * heightPx; ++i) pixels[i] |= 0xFF000000u;
+  ComPtr<ID2D1Bitmap1> bitmap;
+  auto const props = D2D1::BitmapProperties1(D2D1_BITMAP_OPTIONS_NONE,
+      D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED), 96, 96);
+  if (SUCCEEDED(p.dc()->CreateBitmap(D2D1::SizeU(static_cast<UINT>(widthPx),
+                                                static_cast<UINT>(heightPx)),
+                                     bits, static_cast<UINT>(widthPx * 4), props, &bitmap))) {
+    std::wstring const current = text();
+    DWORD selectedStart = 0, selectedEnd = 0;
+    SendMessageW(m_edit, EM_GETSEL, reinterpret_cast<WPARAM>(&selectedStart),
+                 reinterpret_cast<LPARAM>(&selectedEnd));
+    bool const sameSize = m_inkWidth == static_cast<UINT>(widthPx) &&
+                          m_inkHeight == static_cast<UINT>(heightPx) &&
+                          m_inkGeneration == H()->gfx().generation();
+    if (!sameSize || !searchStyle || m_composing || selectedStart != selectedEnd) {
+      m_oldInk.Reset();
+      m_inkTransition.set(1);
+    } else if (m_lastInk && current != m_paintedText &&
+               ((current.size() > m_paintedText.size() &&
+                 current.size() - m_paintedText.size() <= 2 && current.starts_with(m_paintedText)) ||
+                (m_paintedText.size() > current.size() &&
+                 m_paintedText.size() - current.size() <= 2 && m_paintedText.starts_with(current)))) {
+      size_t prefix = 0;
+      while (prefix < current.size() && prefix < m_paintedText.size() &&
+             current[prefix] == m_paintedText[prefix]) ++prefix;
+      // Keep a UTF-16 surrogate pair together.
+      if (prefix && prefix < current.size() &&
+          current[prefix] >= 0xDC00 && current[prefix] <= 0xDFFF)
+        --prefix;
+      auto const font = SelectObject(dc, m_font);
+      SIZE extent{};
+      GetTextExtentPoint32W(dc, current.c_str(), static_cast<int>(prefix), &extent);
+      SelectObject(dc, font);
+      LRESULT const position = SendMessageW(m_edit, EM_POSFROMCHAR, 0, 0);
+      float const origin = static_cast<float>(static_cast<short>(LOWORD(position))) / scale;
+      m_changeX = std::clamp(origin + static_cast<float>(extent.cx) / scale - 1, 0.0f, m_inkBox.w);
+      auto const editFont = SelectObject(dc, m_font);
+      SIZE before{}, after{};
+      GetTextExtentPoint32W(dc, m_paintedText.c_str(),
+                           static_cast<int>(m_paintedText.size()), &before);
+      GetTextExtentPoint32W(dc, current.c_str(), static_cast<int>(current.size()), &after);
+      SelectObject(dc, editFont);
+      m_changeEnd = std::clamp(
+          origin + static_cast<float>(std::max(before.cx, after.cx)) / scale + 2,
+                               m_changeX, m_inkBox.w);
+      m_deleting = current.size() < m_paintedText.size();
+      m_oldBlank = m_paintedText.empty();
+      m_oldInk = m_lastInk;
+      // A local glyph wipe, not a delayed text layout. Native caret/input stay immediate.
+      // Limit it to a character so fast input never queues a long tail behind the caret.
+      m_inkTransition.set(0.20f);
+      m_inkTransition.animateTo(1, 120, EaseLinear);
+    } else if (current != m_paintedText) {
+      // Replacement, word deletion and paste keep glyphs and insertion point together.
+      m_oldInk.Reset();
+      m_inkTransition.set(1);
+    }
+    float const progress = m_inkTransition.value();
+    if (m_oldInk && progress < 1) {
+      Rect const changed{.x = m_inkBox.x + m_changeX, .y = m_inkBox.y,
+                         .w = m_inkBox.w - m_changeX, .h = m_inkBox.h};
+      p.bitmap(bitmap.Get(), m_inkBox);
+      p.pushClip(changed);
+      Color const background = Mix(Pal().high, Pal().highest,
+          std::max(m_hover.value() * 0.6f, m_focusA.value()));
+      p.fillRect(changed, background);
+      if (!m_oldBlank) p.bitmap(m_oldInk.Get(), m_inkBox);
+      float const edge = m_deleting
+          ? m_changeEnd - (m_changeEnd - m_changeX) * progress
+          : m_changeX + (m_changeEnd - m_changeX) * progress;
+      Rect const reveal{.x = m_inkBox.x + (m_deleting ? edge : m_changeX), .y = m_inkBox.y,
+                        .w = m_deleting ? m_inkBox.w - edge : edge - m_changeX,
+                        .h = m_inkBox.h};
+      p.pushClip(reveal);
+      p.bitmap(bitmap.Get(), m_inkBox);
+      p.popClip();
+      p.popClip();
+      invalidate();
+    } else {
+      p.bitmap(bitmap.Get(), m_inkBox);
+      m_oldInk.Reset();
+    }
+    m_lastInk = bitmap;
+    m_paintedText = current;
+    m_inkWidth = static_cast<UINT>(widthPx);
+    m_inkHeight = static_cast<UINT>(heightPx);
+    m_inkGeneration = H()->gfx().generation();
+  }
+  SelectObject(dc, old);
+  DeleteObject(dib);
+  DeleteDC(dc);
+  DWORD start = 0, end = 0;
+  SendMessageW(m_edit, EM_GETSEL, reinterpret_cast<WPARAM>(&start), reinterpret_cast<LPARAM>(&end));
+  UINT const blink = GetCaretBlinkTime();
+  if (m_focused && GetFocus() == m_edit && start == end) {
+    POINT caret{};
+    GetCaretPos(&caret);
+    float const x = static_cast<float>(caret.x) / scale;
+    // No independent caret easing: rapid edits must never accumulate a trailing gap.
+    double const idle = std::max(0.0, NowMs() - m_caretActivity);
+    if (blink == INFINITE || blink == 0 ||
+        static_cast<uint64_t>(idle) / blink % 2 == 0) {
+      p.pushClip(m_inkBox);
+      p.fillRect({m_inkBox.x + x, m_inkBox.y, 1 / scale, m_inkBox.h}, Pal().text);
+      p.popClip();
+    }
+  }
+}
+}  // namespace cr

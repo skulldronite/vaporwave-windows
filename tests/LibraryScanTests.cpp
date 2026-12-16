@@ -113,13 +113,26 @@ void CacheVersionAndMalformedEntries() {
   Check(broken.snapshot()->tracks.size() == 1, "full scan recovers from broken cache");
 }
 
+void ScanSkipsMp3WithoutAudio() {
+  auto const folder = TestPath("scan-frameless");
+  std::filesystem::create_directories(folder);
+  WriteBytes(folder / "good.wav", MakeWave());
+  WriteText(folder / "broken.mp3", "not MPEG audio");
+  Library library;
+  Scan(library, folder, true);
+  auto const snap = library.snapshot();
+  Check(snap->tracks.size() == 1 && snap->tracks[0].title == "good",
+        "an .mp3 with no audio frame is not added to the library");
+}
+
 }  // namespace
 
 std::span<const Case> LibraryScanCases() {
   static const Case cases[] = {
       {.name = "overlap-modify-rename-delete", .run = OverlapModifyRenameAndRemoval},
       {.name = "latest-request-cancel", .run = LatestScanRequestWins},
-      {.name = "cache-version-malformed", .run = CacheVersionAndMalformedEntries}};
+      {.name = "cache-version-malformed", .run = CacheVersionAndMalformedEntries},
+      {.name = "scan-skips-frameless-mp3", .run = ScanSkipsMp3WithoutAudio}};
   return cases;
 }
 

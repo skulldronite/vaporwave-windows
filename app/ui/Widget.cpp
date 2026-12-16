@@ -76,7 +76,7 @@ void Widget::paint(Painter& p) {
 }
 void Widget::paintChildren(Painter& p) const {
   for (auto const& k : m_kids) {
-    if (!k->visible) continue;
+    if (!k->visible || k->occluded) continue;
     p.save();
     p.translate(k->m_bounds.x, k->m_bounds.y);
     k->paint(p);

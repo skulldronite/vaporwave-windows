@@ -23,11 +23,11 @@ std::vector<int> SpotlightTracks(SpotlightKind kind) {
   if (!snapshot) return {};
   switch (kind) {
     case SpotlightKind::RecentlyAdded:
-      return vw::RecentlyAddedTracks(*snapshot);
+      return vw::RecentlyAddedTracks(*snapshot, snapshot->tracks.size());
     case SpotlightKind::MostPlayed:
-      return vw::MostPlayedTracks(*snapshot, Ctl().user);
+      return vw::MostPlayedTracks(*snapshot, Ctl().user, snapshot->tracks.size());
     case SpotlightKind::RecentlyPlayed:
-      return vw::RecentlyPlayedTracks(*snapshot, Ctl().user);
+      return vw::RecentlyPlayedTracks(*snapshot, Ctl().user, snapshot->tracks.size());
   }
   return {};
 }
@@ -59,7 +59,6 @@ class SpotlightArtwork : public ClickPanel {
       if (!current.empty()) Ctl().playIndices(current, 0);
     }}
                      : std::function<void()>{};
-    m_pulse = active;
     if (!Ctl().snap || tracks.empty()) return;
     ItemData data;
     FillCover(data, Ctl().snap->tracks[static_cast<size_t>(tracks.front())], m_hero ? 320 : 128);
@@ -96,30 +95,24 @@ class SpotlightArtwork : public ClickPanel {
   bool key(const KeyEvent& event) override { return onClick && ClickPanel::key(event); }
   bool invokable() const override { return static_cast<bool>(onClick); }
   void hover(bool on) override {
-    m_hover = on;
+    m_overlay.animateTo(on && onClick ? 1.0f : 0.0f, 180);
     ClickPanel::hover(on && (!m_hero || static_cast<bool>(onClick)));
   }
   void paint(Painter& painter) override {
     painter.save();
     painter.pushClip(localBounds());
-    if (m_pulse) {
-      float const scale =
-          1.0f + 0.011f * static_cast<float>(1.0 - std::cos(std::fmod(FrameTimeMs(), 2600.0) /
-                                                            2600.0 * 6.283185307179586));
-      painter.scale(scale, scale, m_bounds.w / 2, m_bounds.h / 2);
-      H()->requestFrame();
-    }
     paintChildren(painter);
     painter.popClip();
     painter.restore();
-    if (onClick && m_hover) {
-      painter.fillRound(localBounds(), 16, Color{.r = 0, .g = 0, .b = 0, .a = 0.22f});
+    float const hover = m_overlay.value();
+    if (onClick && hover > 0) {
+      painter.fillRound(localBounds(), 16, Color{.r = 0, .g = 0, .b = 0, .a = 0.22f * hover});
       Point const center{.x = m_bounds.w / 2, .y = m_bounds.h / 2};
-      painter.fillEllipse(center, 24, 24, Color{.r = 0, .g = 0, .b = 0, .a = 0.55f});
+      painter.fillEllipse(center, 24, 24, Color{.r = 0, .g = 0, .b = 0, .a = 0.55f * hover});
       painter.fillPolygon(
           {Point{.x = center.x - 5, .y = center.y - 9}, Point{.x = center.x + 10, .y = center.y},
            Point{.x = center.x - 5, .y = center.y + 9}},
-          Color{.r = 1, .g = 1, .b = 1, .a = 1});
+          Color{.r = 1, .g = 1, .b = 1, .a = hover});
     }
     if (focusable && H()->focus() == this && H()->focusVisible())
       painter.strokeRound(localBounds(), 16, 2, Pal().primary);
@@ -127,7 +120,8 @@ class SpotlightArtwork : public ClickPanel {
 
  private:
   SpotlightKind m_kind;
-  bool m_hero, m_pulse = false, m_hover = false;
+  bool m_hero;
+  AnimatedFloat m_overlay{0};
   std::shared_ptr<ImageView> m_image;
   std::shared_ptr<Label> m_placeholder;
   std::shared_ptr<const std::string> m_request;

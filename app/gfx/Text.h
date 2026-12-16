@@ -4,9 +4,12 @@
 // reused every frame - the test bench showed that rebuilding 400 layouts per frame drops a 144 Hz
 // scene to 59 fps, while cached layouts cost almost nothing.
 #include "gfx/Gfx.h"
+#include "gfx/TextKey.h"
 
+#include <functional>
 #include <list>
 #include <string>
+#include <string_view>
 #include <unordered_map>
 
 namespace cr {
@@ -45,12 +48,19 @@ class TextEngine {
   std::unordered_map<std::wstring, ComPtr<IDWriteFontCollection1>>
       m_collections;  // family -> collection
   std::unordered_map<std::wstring, ComPtr<IDWriteTextFormat>> m_formats;
+  // answers of hasSystemFont: asking DirectWrite for the system font set is far too slow to do for
+  // every icon on every frame
+  struct WideHash {  // lets the map be searched with a string_view: no string is built per lookup
+    using is_transparent = void;
+    size_t operator()(std::wstring_view s) const { return std::hash<std::wstring_view>{}(s); }
+  };
+  mutable std::unordered_map<std::wstring, bool, WideHash, std::equal_to<>> m_systemFonts;
   struct Entry {
     ComPtr<IDWriteTextLayout> layout;
-    std::list<std::wstring>::iterator it{};
+    std::list<const TextKey*>::iterator it{};
   };
-  std::unordered_map<std::wstring, Entry> m_layouts;
-  std::list<std::wstring> m_lru;
+  std::unordered_map<TextKey, Entry, TextKeyHash, TextKeyEqual> m_layouts;
+  std::list<const TextKey*> m_lru;  // newest first; points at the keys inside m_layouts
   ComPtr<IDWriteInlineObject> m_ellipsis;
   size_t m_cap = 4096;
 };

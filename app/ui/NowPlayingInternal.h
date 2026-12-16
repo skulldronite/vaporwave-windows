@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ui/NowPlaying.h"
+#include "ui/PanelDestination.h"
 #include "ui/NowPlayingRows.h"
 #include "ui/SelectableText.h"
 #include "ui/SyncedLyrics.h"
@@ -30,10 +31,15 @@ class ClickImage : public ImageView {
 struct GlowMasks {
   uint32_t gen = 0;
   ComPtr<ID2D1Bitmap1> wide, tight;
-  static constexpr float kCover = 400, kSize = 1000;
+  // The cover is 400 units wide in the mask. Windows blends every pixel of a layer, transparent or
+  // not, so each mask is only as big as its blur needs: the margin around the cover is about 3.5
+  // times the blur's spread, where the glow has faded to nothing.
+  static constexpr float kCover = 400;
+  static constexpr float kWideBlur = 60, kWideSize = 840;
+  static constexpr float kTightBlur = 18, kTightSize = 544;
 };
 
-ComPtr<ID2D1Bitmap1> MakeMask(Gfx const& g, float blur);
+ComPtr<ID2D1Bitmap1> MakeMask(Gfx const& g, float blur, float size);
 
 }  // namespace now_playing_detail
 
@@ -42,30 +48,34 @@ struct NowPlayingView::Impl {
   explicit Impl(NowPlayingView& n) : np(n) {}
 
   std::shared_ptr<IconButton> closeBtn, panelBtn, shuffle, prev, back5, play, fwd5, next, repeat,
-      addPl, slowed, heart, nightcore, fxBtn;
+      addPl, lyricsBtn, slowed, heart, nightcore, fxBtn, infoBtn;
   std::shared_ptr<VolumeButton> mute;
   std::shared_ptr<Slider> seek, volume;
   std::shared_ptr<Label> title, sub, pos, dur, panelTitle;
   std::shared_ptr<SelectableText> plainLabel;
   std::shared_ptr<now_playing_detail::ClickImage> cover, prevCover, nextCover;
   std::shared_ptr<Widget> panel;
-  std::shared_ptr<Button> tabQueue, tabLyrics, clear;
+  std::shared_ptr<Button> clear;
+  std::shared_ptr<PanelDestination> destination;
   std::shared_ptr<VirtualItems> qItems;
   std::shared_ptr<SyncedLyrics> lyItems;
   std::shared_ptr<ScrollView> qScroll, lyScroll, plainScroll, lyricsNone;
 
-  bool panelOpen = false, geomDirty = true;
+  bool panelOpen = false, geomDirty = true, queueRevealPending = false;
   int tab = 0;  // 0 queue, 1 lyrics
+  AnimatedFloat lyricsAnim{0};  // the lyrics button grows in for a song with lyrics
   AnimatedFloat split{0}, glowPlay{0}, slide{1}, accT{1};
   float slideDir = 1;
   Color accA, accB;
+  mutable AccentRoles roleA{}, roleB{};
+  mutable uint32_t roleVersion = ~0u;
   uint64_t seenTrack = ~0ull, seenQueue = ~0ull, seenUser = ~0ull;
   int lastSec = -1, lastDur = -1, lastRepeat = -1, lastLine = -2, lastQueuePos = -1;
   bool ready = false;
   vw::TrackId shownId = 0;
   bool lastPlaying = false, lastShuffle = false, lastFav = false, lastMuted = false,
        hasPrev = false, hasNext = false, lastLyrics = false;
-  float lastVol = -1, lastSpeed = -1;
+  float lastVol = -1, lastSpeed = -1, lastPitch = -1;
   std::string coverKey;
   int coverPx = 0;  // decode size of the big cover (about its on-screen size: the GPU shows
                     // minified pictures with sparkles)
@@ -85,18 +95,34 @@ struct NowPlayingView::Impl {
   void updateTrack();
   void updateQueue() const;
   void updateLyrics(double posSec);
-  void setPanel(bool on);
-  void setTab(int t);
+  void setPanel(bool on, bool animate = true);
+  void setTab(int t, bool animate = true);
   void ensureGlow();
+  // tells the compositor where and how the glow behind the cover looks (see gfx/Composition.h)
+  void showGlow(Color acc, float amp, float light);
   [[nodiscard]] Color accent() const {
     return Ctl().user.settings.artColors && !Pal().highContrast ? Mix(accA, accB, accT.value())
                                                                 : Pal().primary;
   }
+  [[nodiscard]] AccentRoles accentRoles() const {
+    if (roleVersion != PaletteVersion()) {
+      roleA = AccentRolesFor(accA);
+      roleB = AccentRolesFor(accB);
+      roleVersion = PaletteVersion();
+    }
+    return MixAccentRoles(roleA, roleB, accT.value());
+  }
   void setAccent(Color c) {
+    if (c.r == accB.r && c.g == accB.g && c.b == accB.b) return;
+    AccentRoles const current = accentRoles();
     accA = accent();
+    roleA = current;
+    roleB = AccentRolesFor(c);
+    roleVersion = PaletteVersion();
     accB = c;
     accT.set(0);
-    accT.animateTo(1, 500);
+    // Smoothstep spreads large colour changes more evenly than the former steep easing.
+    accT.animateTo(1, 500, [](float t) { return t * t * (3 - 2 * t); });
   }
   void sideCover(bool prevSide);
   [[nodiscard]] static int queueCount() { return static_cast<int>(Ctl().queue.items().size()); }

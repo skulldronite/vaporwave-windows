@@ -26,7 +26,7 @@ class Controller {
   Controller(Controller&&) = delete;
   Controller& operator=(Controller&&) = delete;
 
-  void init();  // loads user data + library cache, starts audio, restores the last track
+  void init(bool realLaunch = false);  // loads data, starts audio/scan, restores the last track
   void shutdown();
 
   // Called regularly by the UI (about 30 times a second): polls the engine, advances the queue,
@@ -96,6 +96,7 @@ class Controller {
     if (onToast) onToast(text);
   }
   void saveSession();
+  void metadataChanged(const Track& track);
 
  private:
   void loadCurrent(bool autoplay, double startSec = 0.0);

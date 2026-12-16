@@ -32,7 +32,7 @@ SliderRow::SliderRow(const wchar_t* glyph, const std::wstring& label, double lo,
   m_reset = std::make_shared<IconButton>(
       L"\xE72C", 12.0f, 30.0f,
       [this] {
-        set(m_def);
+        set(m_def, true);
         if (m_onChange) m_onChange(m_def);
       },
       false, L"Segoe Fluent Icons");
@@ -61,19 +61,39 @@ SliderRow::SliderRow(const wchar_t* glyph, const std::wstring& label, double lo,
   add(m_slider);
   set(def);
 }
-void SliderRow::changed(double x, bool fromUser) {
+void SliderRow::changed(double x, bool fromUser, bool animate) {
+  if (m_initialized && x == m_x && !fromUser) return;
   m_x = x;
-  m_value->setText(m_fmt(x));
   bool const off = std::abs(x - m_def) > m_step * 0.4;
-  if (m_reset->visible != off) {
-    m_reset->visible = off;
-    invalidateLayout();
-  }
-  m_slider->setValue(static_cast<float>((x - m_lo) / (m_hi - m_lo)));
+  if (m_initialized) m_resetPresence.animateTo(off ? 1.0f : 0.0f, 220);
+  else m_resetPresence.set(off ? 1.0f : 0.0f);
+  if (animate && m_initialized) m_display.animateTo(static_cast<float>(x), 300);
+  else m_display.set(static_cast<float>(x));
+  m_initialized = true;
+  m_reset->setEnabled(off || m_resetPresence.value() > 0.001f);
+  m_reset->setPresence(m_resetPresence.value());
+  m_reset->a11y.exposed = off;
+  m_value->setTextNoLayout(m_fmt(m_display.value()));
+  m_slider->setValue(static_cast<float>((m_display.value() - m_lo) / (m_hi - m_lo)));
   if (fromUser && m_onChange) m_onChange(x);
 }
-void SliderRow::set(double x) {
-  changed(std::clamp(x, m_lo, m_hi), false);
+void SliderRow::set(double x, bool animate) {
+  changed(std::clamp(x, m_lo, m_hi), false, animate);
+}
+void SliderRow::setDefault(double value) {
+  m_def = value;
+  bool const off = std::abs(m_x - m_def) > m_step * 0.4;
+  m_resetPresence.animateTo(off ? 1.0f : 0.0f, 220);
+  m_reset->a11y.exposed = off;
+  m_reset->setEnabled(off || m_resetPresence.value() > 0.001f);
+}
+void SliderRow::paint(Painter& p) {
+  m_value->setTextNoLayout(m_fmt(m_display.value()));
+  m_slider->setValue(static_cast<float>((m_display.value() - m_lo) / (m_hi - m_lo)));
+  m_reset->setPresence(m_resetPresence.value());
+  if (m_resetPresence.value() <= 0.001f && m_resetPresence.target() == 0)
+    m_reset->setEnabled(false);
+  Stack::paint(p);
 }
 
 }  // namespace cr

@@ -4,13 +4,10 @@
 #include <utility>
 
 namespace cr {
-namespace now_playing_detail {
-Color& Accent();
-}  // namespace now_playing_detail
 namespace {
 TextStyle LyricStyle() {
   TextStyle style;
-  style.size = 24;
+  style.size = 28;
   style.weight = 650;
   style.align = DWRITE_TEXT_ALIGNMENT_CENTER;
   style.trim = false;
@@ -25,25 +22,34 @@ class LyricLine : public Widget {
   }
   void bind(std::wstring text, bool active, std::function<void()> seek) {
     m_text = text.empty() ? L"♪" : std::move(text);
-    m_active = active;
+    m_active.set(active ? 1.0f : 0.0f);
     m_seek = std::move(seek);
     m_pressed = false;
-    m_hover = false;
+    m_hover.set(0);
     a11y.name = m_text;
     invalidate();
   }
   void setActive(bool active) {
-    m_active = active;
+    float const target = active ? 1.0f : 0.0f;
+    if (m_active.target() != target) m_active.animateTo(target, 320);
     invalidate();
   }
   void paint(Painter& painter) override {
     Rect const rect = localBounds();
-    if (m_hover) painter.fillRound(rect, 12, Pal().hover);
+    float const active = m_active.value();
+    painter.fillRound(rect, 12, WithAlpha(Pal().hover, Pal().hover.a * m_hover.value()));
     auto const layout = painter.text().layout(m_text, LyricStyle(), std::max(1.0f, rect.w - 36));
-    Color const accent = now_playing_detail::Accent();
-    Color ink = WithAlpha(Pal().text, 0.42f);
-    if (m_active) ink = accent.r >= 0 ? accent : Pal().primary;
-    if (layout != nullptr) painter.drawText(layout.Get(), Point{.x = 18, .y = 9}, ink);
+    Color const selected = Pal().dark && !Pal().highContrast ? Rgb(0xFFFFFF) : Pal().text;
+    Color const ink = Mix(WithAlpha(Pal().text, 0.42f), selected, active);
+    if (layout != nullptr) {
+      DWRITE_TEXT_METRICS metrics{};
+      layout->GetMetrics(&metrics);
+      float const scale = (23.0f + 5.0f * active) / 28.0f;
+      painter.save();
+      painter.scale(scale, scale, rect.w / 2, rect.h / 2);
+      painter.drawText(layout.Get(), Point{.x = 18, .y = (rect.h - metrics.height) / 2}, ink);
+      painter.restore();
+    }
     if (H()->focus() == this && H()->focusVisible())
       painter.strokeRound(rect, 12, 2, Pal().primary);
   }
@@ -67,7 +73,8 @@ class LyricLine : public Widget {
     return true;
   }
   void hover(bool on) override {
-    m_hover = on;
+    m_hover.animateTo(on ? 1.0f : 0.0f, 180);
+    H()->setCursor(on ? IDC_HAND : IDC_ARROW);
     if (!on) m_pressed = false;
     invalidate();
   }
@@ -80,7 +87,8 @@ class LyricLine : public Widget {
  private:
   std::wstring m_text;
   std::function<void()> m_seek;
-  bool m_active = false, m_hover = false, m_pressed = false;
+  AnimatedFloat m_active{0}, m_hover{0};
+  bool m_pressed = false;
 };
 }  // namespace
 

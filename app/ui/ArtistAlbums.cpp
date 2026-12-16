@@ -61,7 +61,8 @@ void ArtistAlbums::setArtist(const std::string& artist, size_t songCount) {
       item.data.subtitle = Wide(year + std::to_string(album.tracks.size()) +
                                 (album.tracks.size() == 1 ? " song" : " songs"));
       if (album.coverTrack >= 0 && std::cmp_less(album.coverTrack, snapshot->tracks.size()))
-        FillCover(item.data, snapshot->tracks[static_cast<size_t>(album.coverTrack)], 256);
+        FillCover(item.data, snapshot->tracks[static_cast<size_t>(album.coverTrack)], 256,
+                   CoverUse::Albums);
       item.detail =
           Detail{.kind = Detail::Album,
                  .key = snapshot->tracks[static_cast<size_t>(album.tracks.front())].albumKey};

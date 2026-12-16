@@ -23,7 +23,7 @@ class CoverCard::PlayButton final : public IconButton {
     updateFade();
   }
   void paint(Painter& p) override {
-    p.pushOpacity(m_opacity.value());
+    p.pushOpacity(m_opacity.value(), localBounds().inflated(6));
     IconButton::paint(p);
     p.popOpacity();
   }
@@ -104,12 +104,29 @@ void CoverCard::focusChanged(bool focused) {
 }
 
 bool CoverCard::pointer(const PointerEvent& e) {
-  if (e.type == PointerEvent::Down && (e.button == 1 || e.button == 2)) {
-    H()->setFocus(this);
+  if (e.type == PointerEvent::Leave && m_down) {
+    m_down = false;
+    invalidate();
     return true;
   }
-  if (e.type == PointerEvent::Up && e.button == 1 && localBounds().contains(e.pos)) {
-    if (onClick) onClick();
+  if (e.type == PointerEvent::Down && (e.button == 1 || e.button == 2)) {
+    H()->setFocus(this);
+    if (e.button == 1) {
+      m_down = true;
+      H()->capture(this);
+      invalidate();
+    }
+    return true;
+  }
+  if (e.type == PointerEvent::Move && m_down) {
+    invalidate();
+    return true;
+  }
+  if (e.type == PointerEvent::Up && e.button == 1 && m_down) {
+    m_down = false;
+    H()->capture(nullptr);
+    invalidate();
+    if (localBounds().contains(e.pos) && onClick) onClick();
     return true;
   }
   if (e.type == PointerEvent::Up && e.button == 2 && localBounds().contains(e.pos) && onContext) {
@@ -138,6 +155,8 @@ void CoverCard::setPlayAction(std::function<void()> action) {
 
 void CoverCard::setData(const ItemData& d) {
   if (H()->focus() == this || H()->focus() == m_play.get()) H()->setFocus(nullptr);
+  if (m_down) H()->capture(nullptr);
+  m_down = false;
   m_play->reset();
   m_title->setTextNoLayout(d.title);
   m_sub->setTextNoLayout(d.subtitle);

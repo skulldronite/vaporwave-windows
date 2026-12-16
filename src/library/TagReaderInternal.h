@@ -76,7 +76,8 @@ std::string MapV22(const std::string& id);
 std::vector<std::string> DecodeId3Strings(const uint8_t* d, size_t n, size_t start = 0);
 size_t SkipId3String(const uint8_t* d, size_t n, size_t p, uint8_t enc);
 std::string ReadId3Lyrics(const FileReader& r);
-void ReadMp3(const FileReader& r, Track& t);
+// false only when no MPEG frame was found although the whole audio part was searched
+bool ReadMp3(const FileReader& r, Track& t);
 bool ReadFlac(const FileReader& r, Track& t, std::string* lyricsOut = nullptr);
 bool ReadWav(const FileReader& r, Track& t);
 bool ReadMp4(const FileReader& r, Track& t, std::string* lyricsOut = nullptr);

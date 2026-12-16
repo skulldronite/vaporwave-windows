@@ -1,7 +1,7 @@
 #pragma once
+#include "audio/NetworkSpectrum.h"
 #include <atomic>
 #include <cmath>
-#include <complex>
 #include <vector>
 
 namespace vw {
@@ -24,27 +24,32 @@ struct Biquad {
   void reset() { z1 = z2 = 0; }
 };
 
-// Mono FFT analyser feeding the visualiser: kBands log-spaced bands, 0..1 each.
+// Mono FFT analyser feeding the visualiser: broad logarithmic peak bands, 0..1 each.
 class SpectrumAnalyzer {
  public:
   static constexpr int kBands = 24;
   static constexpr int kFft = 1024;
 
   void init(float sampleRate);
-  void push(const float* mono, int n);     // audio thread
-  void read(float* out, int count) const;  // any thread
+  void push(const float* mono, int n, bool network = false);  // audio thread
+  void read(float* out, int count) const;
+  uint64_t readNetwork(float* out, int count) const;
   void decay(float amount);                // audio thread, when nothing is playing
 
  private:
   void compute();
   float m_rate = 44100;
   std::vector<float> m_window, m_ring;
-  std::vector<std::complex<float>> m_tw, m_work;
+  // The FFT works on separate real and imaginary arrays: std::complex multiplication is much
+  // slower than plain arithmetic (it checks for infinities and NaNs on every product).
+  std::vector<float> m_twRe, m_twIm, m_re, m_im;
   std::vector<int> m_bitrev;
   std::vector<int> m_bandLo, m_bandHi;
   std::vector<float> m_bandTilt;
   int m_fill = 0;
   std::atomic<float> m_bands[kBands];
+  NetworkSpectrum m_network;
+  bool m_networkActive = false;
 };
 
 }  // namespace vw

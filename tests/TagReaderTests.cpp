@@ -2,8 +2,10 @@
 #include "library/TagReaderInternal.h"
 #include "util/Text.h"
 
+#include <algorithm>
 #include <array>
 #include <limits>
+#include <span>
 #include <string>
 #include <vector>
 
@@ -190,6 +192,134 @@ void FileAndCoverBounds() {
   Check(reader.bytes(3, 99) == Bytes({40, 50}), "byte request clamps to remaining file");
 }
 
+// One Ogg packet written as pages of at most 255 segments (a page's checksum is not checked).
+void AppendOggPacket(Bytes& out, const Bytes& packet, uint32_t& sequence, uint64_t granule) {
+  Bytes lacing(packet.size() / 255, 255);
+  lacing.push_back(static_cast<uint8_t>(packet.size() % 255));
+  size_t used = 0;
+  for (size_t first = 0; first < lacing.size(); first += 255) {
+    size_t const count = std::min<size_t>(255, lacing.size() - first);
+    size_t body = 0;
+    for (size_t i = 0; i < count; ++i)
+      body += lacing[first + i];
+    bool const last = first + count == lacing.size();
+    uint64_t const gp = last ? granule : ~uint64_t{0};
+    AppendText(out, "OggS");
+    out.push_back(0);
+    out.push_back(first == 0 ? 0 : 1);
+    Append32(out, static_cast<uint32_t>(gp & 0xffffffffu));
+    Append32(out, static_cast<uint32_t>(gp >> 32u));
+    Append32(out, 1);
+    Append32(out, sequence++);
+    Append32(out, 0);
+    out.push_back(static_cast<uint8_t>(count));
+    out.insert(out.end(), lacing.begin() + static_cast<std::ptrdiff_t>(first),
+               lacing.begin() + static_cast<std::ptrdiff_t>(first + count));
+    out.insert(out.end(), packet.begin() + static_cast<std::ptrdiff_t>(used),
+               packet.begin() + static_cast<std::ptrdiff_t>(used + body));
+    used += body;
+  }
+}
+
+Bytes VorbisCommentPacket(const std::vector<std::string>& entries) {
+  Bytes packet{3};
+  AppendText(packet, "vorbis");
+  Append32(packet, 3);
+  AppendText(packet, "vw!");
+  Append32(packet, static_cast<uint32_t>(entries.size()));
+  for (const std::string& entry : entries) {
+    Append32(packet, static_cast<uint32_t>(entry.size()));
+    AppendText(packet, entry);
+  }
+  packet.push_back(1);  // framing bit
+  return packet;
+}
+
+// identification, comment and one audio packet whose page says the stream is 2 s long
+Bytes OggFixture(const Bytes& comment) {
+  Bytes ident{1};
+  AppendText(ident, "vorbis");
+  Append32(ident, 0);
+  ident.push_back(2);       // channels
+  Append32(ident, 44100);   // sample rate
+  ident.resize(30, 0);
+  Bytes out;
+  uint32_t sequence = 0;
+  AppendOggPacket(out, ident, sequence, 0);
+  AppendOggPacket(out, comment, sequence, 0);
+  AppendOggPacket(out, Bytes(10, 0), sequence, 88200);
+  return out;
+}
+
+void OggTagsAndDuration() {
+  const auto path = TestPath("tags.ogg");
+  WriteBytes(path, OggFixture(VorbisCommentPacket({"TITLE=Song", "ARTIST=Band"})));
+  Track track;
+  Check(tags::ReadOgg(tags::FileReader(path), track), "read valid Ogg Vorbis");
+  Check(track.title == "Song" && track.artist == "Band", "Ogg comments applied");
+  Check(track.sampleRate == 44100 && track.channels == 2, "Ogg stream format");
+  Near(track.durationSec, 2, 0.000001);
+}
+
+// A comment packet over the 8 MB limit (big embedded art) is skipped, not fatal.
+void OggOversizeCommentIsSkipped() {
+  const auto path = TestPath("oversize.ogg");
+  std::string const art = "METADATA_BLOCK_PICTURE=" + std::string(9u * 1024 * 1024, 'a');
+  WriteBytes(path, OggFixture(VorbisCommentPacket({"TITLE=Song", art})));
+  Track track;
+  Check(tags::ReadOgg(tags::FileReader(path), track), "an oversize comment packet is not fatal");
+  Check(track.title.empty() && track.artist.empty(), "oversize packet tags are left out");
+  Check(track.sampleRate == 44100 && track.channels == 2, "stream format still read");
+  Near(track.durationSec, 2, 0.000001);
+  const auto cut = TestPath("oversize-cut.ogg");
+  Bytes const whole = OggFixture(VorbisCommentPacket({"TITLE=Song", art}));
+  WriteBytes(cut, std::span(whole).first(whole.size() / 2));
+  Track partial;
+  Check(!tags::ReadOgg(tags::FileReader(cut), partial), "a file cut inside the packet is rejected");
+}
+
+// Two MPEG-1 Layer III frames (44.1 kHz, 128 kbit/s, stereo): 417 bytes each.
+Bytes TwoMp3Frames() {
+  Bytes frames;
+  for (int i = 0; i < 2; ++i) {
+    frames.insert(frames.end(), {0xFF, 0xFB, 0x90, 0x00});
+    frames.resize(frames.size() + 413, 0);
+  }
+  return frames;
+}
+
+void Mp3WithoutFramesIsOnlyRejectedByTheScanner() {
+  const Bytes tagOnly{'I', 'D', '3', 3, 0, 0, 0, 0, 0, 15, 'T', 'I', 'T',
+                      '2', 0,   0,   0, 5, 0, 0, 3, 'S', 'o', 'n', 'g'};
+  Bytes tagAndPadding = tagOnly;  // more audio than the search window covers: cannot be judged
+  tagAndPadding.resize(tagOnly.size() + 70000, 0);
+  Bytes tagAndFrames = tagOnly;
+  Bytes const frames = TwoMp3Frames();
+  tagAndFrames.insert(tagAndFrames.end(), frames.begin(), frames.end());
+  struct Fixture {
+    const char* name;
+    Bytes bytes;
+    bool scannerAccepts;
+  };
+  const Fixture fixtures[] = {{"tag-only.mp3", tagOnly, false},
+                           {"not-audio.mp3", Bytes{'n', 'o', 'p', 'e'}, false},
+                           {"padded.mp3", tagAndPadding, true},
+                           {"real.mp3", tagAndFrames, true}};
+  for (const Fixture& c : fixtures) {
+    const auto path = TestPath(c.name);
+    WriteBytes(path, c.bytes);
+    Track direct;
+    Check(ReadTrackInfo(path, direct), "a file opened directly is always accepted");
+    Track scanned;
+    Check(ReadTrackInfo(path, scanned, true) == c.scannerAccepts,
+          "the scanner only drops an .mp3 with no frame in a fully searched file");
+  }
+  Track real;
+  Check(ReadTrackInfo(TestPath("real.mp3"), real, true), "frames found");
+  Check(real.sampleRate == 44100 && real.channels == 2 && real.title == "Song",
+        "frame header and tag read");
+}
+
 void InvalidContainersAndMissingFiles() {
   for (const std::string_view name : {"bad.flac", "bad.m4a", "bad.ogg", "unsupported.txt"}) {
     const auto path = TestPath(name);
@@ -216,6 +346,9 @@ std::span<const Case> TagReaderCases() {
       {.name = "id3-encodings", .run = Id3TextEncodingsAndSeparators},
       {.name = "id3-frames-truncation", .run = Id3FramesAndTruncation},
       {.name = "vorbis-comments-lengths", .run = VorbisCommentsAndMalformedLengths},
+      {.name = "ogg-tags-duration", .run = OggTagsAndDuration},
+      {.name = "ogg-oversize-comment", .run = OggOversizeCommentIsSkipped},
+      {.name = "mp3-without-frames", .run = Mp3WithoutFramesIsOnlyRejectedByTheScanner},
       {.name = "file-cover-bounds", .run = FileAndCoverBounds},
       {.name = "invalid-containers", .run = InvalidContainersAndMissingFiles}};
   return cases;

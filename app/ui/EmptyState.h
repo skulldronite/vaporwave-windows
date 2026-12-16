@@ -13,10 +13,15 @@ class EmptyState : public Widget {
   void setContent(const wchar_t* glyph, const std::wstring& title, const std::wstring& message);
   void setActionsVisible(bool showActions);
   void arrange(Rect r) override;
+  void fadeIn();
+  void setSearchReveal(float progress);  // Optional drawn magnifier for animated search states.
+  void paint(Painter& painter) override;
 
  private:
   std::shared_ptr<Stack> m_column, m_actions;
   std::shared_ptr<Label> m_glyph, m_title, m_message;
+  AnimatedFloat m_alpha{1};
+  float m_searchReveal = -1;
 };
 
 }  // namespace cr

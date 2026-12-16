@@ -64,7 +64,7 @@ class GroupsPage : public Page {
             if (!all.empty()) Ctl().shuffleIndices(all);
           },
           true);
-      shuffle->setDice(true);
+      shuffle->setCardShuffle(true);
       shuffle->tooltip = L"Play your whole library in a random order";
       controls->add(shuffle);
     }
@@ -126,8 +126,8 @@ class GroupsPage : public Page {
           std::clamp(row * std::max(1, m_cols()), 0, static_cast<int>(m_groups.size()) - 1);
       Group const& group = m_groups[static_cast<size_t>(idx)];
       if (m_kind == Kind::Albums && m_sort == 1)
-        return {1, static_cast<wchar_t>(JumpLetter(group.artistLower))};
-      return m_sort == 0 ? std::wstring(1, static_cast<wchar_t>(JumpLetter(group.title))) : L"";
+        return std::wstring(1, JumpLetter(group.artistLower));
+      return m_sort == 0 ? std::wstring(1, JumpLetter(group.title)) : L"";
     };
     add(m_scroll);
     static const wchar_t* glyphs[] = {icon::Album, icon::Artist, icon::Genre, icon::Playlist};
@@ -234,12 +234,11 @@ class GroupsPage : public Page {
     ItemData d;
     d.title = Wide(g.title);
     d.subtitle = Wide(g.subtitle);
+    auto const use = static_cast<CoverUse>(static_cast<unsigned>(m_kind) + 1);
     if (!g.customArt.empty()) {
-      std::string const path = g.customArt;
-      d.imageKey = "P|" + path + "|256";
-      d.imageLoader = [path = path] { return DecodeImageFile(vw::Widen(path).c_str(), 256); };
+      FillFileCover(d, g.customArt, 256, use);
     } else if (g.coverTrack >= 0 && std::cmp_less(g.coverTrack, Ctl().snap->tracks.size())) {
-      FillCover(d, Ctl().snap->tracks[static_cast<size_t>(g.coverTrack)], 256);
+      FillCover(d, Ctl().snap->tracks[static_cast<size_t>(g.coverTrack)], 256, use);
     }
     card.setData(d);
     Detail const det = g.detail;

@@ -8,9 +8,14 @@ class TrackSortButton : public Button {
  public:
   TrackSortButton(std::function<void()> click, bool direction);
   void paint(Painter& p) override;
+  Size measure(Size available) override;
+  void setOrder(const std::wstring& text, bool ascending);
 
  private:
   bool m_direction;
+  bool m_ascending = true;
+  std::wstring m_order, m_previous;
+  AnimatedFloat m_change{1}, m_width{0}, m_arrow{0};
 };
 void UpdateTrackSortButtons(Button& chip, Button& direction, TrackSort key, bool ascending);
 void UpdateSortButtons(Button& chip, Button& direction, const std::wstring& name,

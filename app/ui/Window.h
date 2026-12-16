@@ -1,5 +1,3 @@
-#include <algorithm>
-#include <iterator>
 #pragma once
 // The application window: a Win32 window with our own title bar, the graphics device, the widget
 // tree, input routing, focus, DPI, and the frame loop. The loop only draws while something is
@@ -8,12 +6,15 @@
 #include "gfx/Text.h"
 #include "ui/Automation.h"
 #include "ui/Caption.h"
+#include "ui/ThemeFade.h"
 #include "ui/Widget.h"
 
 #include <oleidl.h>
 #include <wrl/client.h>
 
+#include <algorithm>
 #include <functional>
+#include <iterator>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -67,6 +68,10 @@ class Window : public Host, public UiaHost {
   void requestLayout() override {
     m_dirty = true;
     m_layoutDirty = true;
+  }
+  void requestFrameAfter(double ms) override {
+    double const at = NowMs() + ms;
+    if (m_wakeAt <= 0 || at < m_wakeAt) m_wakeAt = at;
   }
   void setFocus(Widget* w) override;
   [[nodiscard]] Widget* focus() const override { return m_focus; }
@@ -131,8 +136,10 @@ class Window : public Host, public UiaHost {
   void layout();
   // Win32/D3D dimensions are physical pixels; widget geometry uses floating-point DIPs.
   [[nodiscard]] Size clientSize() const {
-    return Size{.w = static_cast<float>(m_gfx.width()) / scale(),
-                .h = static_cast<float>(m_gfx.height()) / scale()};
+    RECT pixels{};
+    GetClientRect(m_hwnd, &pixels);
+    return Size{.w = static_cast<float>(pixels.right - pixels.left) / scale(),
+                .h = static_cast<float>(pixels.bottom - pixels.top) / scale()};
   }
   [[nodiscard]] Point toDip(POINT pixel) const {
     return Point{.x = static_cast<float>(pixel.x) / scale(),
@@ -164,9 +171,12 @@ class Window : public Host, public UiaHost {
   float m_dpi = 96;
   bool m_systemDark = false;  // the system light / dark choice when the palette was last built
   bool m_kbFocus = false;
+  double m_gpuWaitSince = 0;  // when the frame loop began waiting for the GPU (0: not waiting)
   bool m_dirty = true, m_layoutDirty = true, m_animating = false, m_inSizeLoop = false,
        m_trackingNc = false, m_trackingClient = false;
   uint32_t m_gfxGen = 0;
+  int m_exitCode = 0;  // the value the message loop was told to quit with
+  double m_wakeAt = 0;  // when a paced animation wants its next frame (NowMs); 0: none
   std::vector<double> m_frameTimes;  // for the HUD
   std::shared_ptr<class BenchBar> m_bench;
   std::vector<std::shared_ptr<Widget>> m_pages;
@@ -189,6 +199,7 @@ class Window : public Host, public UiaHost {
   std::wstring m_toastText;
   double m_toastUntil = 0;
   AnimatedFloat m_toast{0};
+  ThemeFade m_themeFade;  // light <-> dark cross-fade
   void hideTip();
   void showTip();
   static Widget* tipSource(Widget* w);

@@ -12,7 +12,8 @@
 #include "ui/Shell.h"
 #include "ui/Spotlights.h"
 #include "ui/TrackList.h"
-#include "ui/TrackSortControls.h"
+#include "ui/TrackSections.h"
+#include "ui/TrackToolbar.h"
 #include "util/Text.h"
 
 #include <algorithm>
@@ -70,69 +71,38 @@ class DetailPage : public Page {
     col->add(m_meta);
     head->add(col);
     auto const buttons = MakeDetailActions();
-    auto const play = std::make_shared<Button>(
-        L"Play",
-        [this] {
-          if (m_list->indices().empty()) {
-            if (m_d.kind == Detail::Playlist) H()->showToast(L"This playlist is empty");
-            return;
-          }
-          Ctl().playIndices(m_list->indices(), 0);
-        },
-        true);
-    play->a11y.name = L"Play all";
-    auto const shuffle = std::make_shared<Button>(
-        L"Shuffle",
-        [this] {
-          if (m_list->indices().empty()) {
-            if (m_d.kind == Detail::Playlist) H()->showToast(L"This playlist is empty");
-            return;
-          }
-          Ctl().shuffleIndices(m_list->indices());
-        },
-        false);
-    buttons->add(play);
-    shuffle->setDice(true);
-    shuffle->tooltip = L"Play a random song and keep shuffling";
-    buttons->add(shuffle);
-    if (d.kind == Detail::Genre) {
-      m_sort = std::make_shared<TrackSortButton>(
-          [this] {
-            ShowTrackSortMenu(*m_sort, m_sortKey, [this](TrackSort key) {
-              m_sortKey = key;
-              build();
-            });
-          },
-          false);
-      m_direction = std::make_shared<TrackSortButton>(
-          [this] {
-            m_sortAscending = !m_sortAscending;
-            build();
-          },
-          true);
-      UpdateTrackSortButtons(*m_sort, *m_direction, m_sortKey, m_sortAscending);
-      buttons->add(m_sort);
-      buttons->add(m_direction);
-    }
+    auto const playTracks = [this](bool random) {
+      auto const& tracks = m_list->indices();
+      if (tracks.empty()) {
+        if (m_d.kind == Detail::Playlist) H()->showToast(L"This playlist is empty");
+        return;
+      }
+      if (random) Ctl().shuffleIndices(tracks);
+      else Ctl().playIndices(tracks, 0);
+    };
+    auto const natural = d.kind == Detail::Playlist ? L"Playlist order"
+        : d.kind == Detail::Genre ? L"Title" : L"Album order";
+    m_toolbar = std::make_shared<TrackToolbar>(natural, true, [this] {
+      build(true);
+      m_list->scrollTo(0, true);
+    }, playTracks);
     if (d.kind == Detail::Playlist) {
       uint64_t const pid = d.id;
-      auto const art =
-          std::make_shared<Button>(L"Artwork", [pid] { ShowPlaylistArtwork(pid); }, false);
-      art->tooltip = L"Change the playlist's picture";
-      buttons->add(art);
       AddPlaylistActions(*buttons, pid, backBtn->onClick);
     }
     head->add(buttons);
     m_head = head;
-    add(head);
-
     if (d.kind == Detail::Artist) m_artistAlbums = std::make_shared<ArtistAlbums>();
-    m_list = std::make_shared<TrackList>(d.kind == Detail::Album, m_artistAlbums);
+    m_list = std::make_shared<TrackList>(d.kind == Detail::Album);
     m_list->hideGoTo = d.kind == Detail::Album;
     if (d.kind == Detail::Playlist) m_list->playlistId = d.id;
-    add(m_list);
     m_empty = std::make_shared<EmptyState>(icon::Music, L"", L"");
-    add(m_empty);
+    m_empty->flex = 0;
+    m_empty->height = 220;
+    std::shared_ptr<Widget> leading = m_empty;
+    if (m_artistAlbums) leading = MakeTrackSections(m_artistAlbums, m_empty);
+    m_list->setSections(head, m_toolbar, leading);
+    add(m_list);
     build();
     m_seenLib = Ctl().libSerial;
     m_seenUser = Ctl().userSerial;
@@ -160,7 +130,7 @@ class DetailPage : public Page {
   void build(bool keepScroll = false) {
     auto const snap = Ctl().snap;
     if (!snap) return;
-    if (m_sort) UpdateTrackSortButtons(*m_sort, *m_direction, m_sortKey, m_sortAscending);
+
     m_artKey.reset();  // Cancel callbacks belonging to the previous detail content.
     std::vector<int> idx;
     std::vector<size_t> playlistPositions;
@@ -224,7 +194,7 @@ class DetailPage : public Page {
             foundGenre != snap->genres.end()) {
           auto const& g = *foundGenre;
           found = true;
-          idx = SortedTracks(g.tracks, m_sortKey, m_sortAscending);
+          idx = SortedTracks(g.tracks, TrackSort::Title, true);
           title = g.name;
           cover = g.coverTrack;
           break;
@@ -248,9 +218,17 @@ class DetailPage : public Page {
         }
         break;
     }
+    if (m_toolbar) {
+      if (m_d.kind == Detail::Playlist)
+        m_toolbar->orderPlaylist(idx, playlistPositions);
+      else
+        idx = m_toolbar->ordered(idx);
+      m_toolbar->setAvailable(!idx.empty());
+      m_list->groupDiscs = m_toolbar->naturalOrder();
+    }
     SetPageSectionVisible(*m_head, found);
     if (m_artistAlbums) m_artistAlbums->setArtist(found ? m_d.key : std::string{}, idx.size());
-    SetPageSectionVisible(*m_list, found && !idx.empty());
+    SetPageSectionVisible(*m_toolbar, found);
     SetPageSectionVisible(*m_empty, !found || idx.empty());
     if (!found) {
       static const wchar_t* glyphs[] = {icon::Album, icon::Artist, icon::Genre, icon::Playlist};
@@ -286,11 +264,11 @@ class DetailPage : public Page {
     m_list->setIndices(idx, keepScroll, std::move(playlistPositions));
     // the big picture
     ItemData d;
+    auto const use = static_cast<CoverUse>(static_cast<unsigned>(m_d.kind) + 1);
     if (!customArt.empty()) {
-      d.imageKey = "P|" + customArt + "|320";
-      d.imageLoader = [customArt] { return DecodeImageFile(vw::Widen(customArt).c_str(), 320); };
+      FillFileCover(d, customArt, 320, use);
     } else if (cover >= 0 && std::cmp_less(cover, snap->tracks.size()))
-      FillCover(d, snap->tracks[static_cast<size_t>(cover)], 320);
+      FillCover(d, snap->tracks[static_cast<size_t>(cover)], 320, use);
     m_cover->noArt = d.imageKey.empty();
     m_cover->setBitmap(nullptr);
     if (!d.imageKey.empty()) {
@@ -316,9 +294,8 @@ class DetailPage : public Page {
   std::shared_ptr<EmptyState> m_empty;
   std::shared_ptr<ImageView> m_cover;
   std::shared_ptr<Label> m_title, m_meta;
-  std::shared_ptr<Button> m_artist, m_sort, m_direction;
-  TrackSort m_sortKey = TrackSort::Title;
-  bool m_sortAscending = true;
+  std::shared_ptr<Button> m_artist;
+  std::shared_ptr<TrackToolbar> m_toolbar;
   std::shared_ptr<ArtistAlbums> m_artistAlbums;
   std::shared_ptr<TrackList> m_list;
   uint64_t m_seenLib = 0, m_seenUser = 0, m_seenTrack = 0;

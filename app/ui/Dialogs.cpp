@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <cwchar>
+#include <string_view>
 
 namespace cr {
 
@@ -87,8 +88,9 @@ class TextDialogWidget : public Widget {
     auto const submit = [this] {
       std::wstring t = m_input->text();
       auto const cb = m_onOk;
-      while (!t.empty() && t.back() == L' ')
-        t.pop_back();
+      constexpr std::wstring_view kBlank = L" \t\r\n";
+      t.erase(t.find_last_not_of(kBlank) + 1);  // trailing blanks (npos + 1 wraps to 0: all blank)
+      t.erase(0, t.find_first_not_of(kBlank));  // leading blanks
       if (t.empty()) return;
       H()->closePopups();
       if (cb) cb(t);

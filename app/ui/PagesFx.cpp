@@ -2,6 +2,13 @@
 // equaliser.
 #include "core/App.h"
 #include "ui/Panels.h"
+#include "ui/PresetButton.h"
+#include "ui/EqPresetIcons.h"
+#include "ui/EqUserPresets.h"
+#include "ui/TempoModes.h"
+#include "ui/FxLayout.h"
+#include "ui/FxExpansion.h"
+#include "ui/VisualizerTuning.h"
 
 #include <cmath>
 #include <format>
@@ -12,18 +19,18 @@ namespace {
 
 struct EqPreset {
   const wchar_t* name;
+  EqIcon icon;
   float g[10];
 };
 const EqPreset kEq[] = {
-    {.name = L"Flat", .g = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {.name = L"Bass boost", .g = {6, 5, 4, 2, 1, 0, 0, 0, 0, 0}},
-    {.name = L"Treble boost", .g = {0, 0, 0, 0, 0, 1, 2, 4, 5, 6}},
-    {.name = L"Vocal", .g = {-2, -2, -1, 1, 3, 4, 3, 1, 0, -1}},
-    {.name = L"Rock", .g = {5, 4, 2, -1, -2, -1, 2, 3, 4, 5}},
-    {.name = L"Pop", .g = {-1, 1, 3, 4, 3, 0, -1, -1, 1, 2}},
-    {.name = L"Electronic", .g = {5, 4, 1, 0, -2, 2, 1, 1, 4, 5}},
-    {.name = L"Classical", .g = {0, 0, 0, 0, 0, 0, -3, -3, -3, -5}},
-    {.name = L"Late night", .g = {3, 2, 0, -2, -3, -2, 0, 1, 2, 2}},
+    {.name = L"Flat", .icon = EqIcon::Flat, .g = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {.name = L"Bass Boost", .icon = EqIcon::Bass, .g = {6, 5, 4, 2, 1, 0, 0, 0, 0, 0}},
+    {.name = L"Treble Boost", .icon = EqIcon::Treble, .g = {0, 0, 0, 0, 0, 1, 2, 4, 5, 6}},
+    {.name = L"Vocal", .icon = EqIcon::Vocal, .g = {-2, -2, -1, 1, 3, 4, 3, 1, 0, -1}},
+    {.name = L"Rock", .icon = EqIcon::Rock, .g = {5, 4, 2, -1, -2, -1, 2, 3, 4, 5}},
+    {.name = L"Pop", .icon = EqIcon::Pop, .g = {-1, 1, 3, 4, 3, 0, -1, -1, 1, 2}},
+    {.name = L"Electronic", .icon = EqIcon::Electronic, .g = {5, 4, 1, 0, -2, 2, 1, 1, 4, 5}},
+    {.name = L"Classical", .icon = EqIcon::Classical, .g = {0, 0, 0, 0, 0, 0, -3, -3, -3, -5}},
 };
 
 std::shared_ptr<Panel> MakeCard(float spacing = 14) {
@@ -36,66 +43,107 @@ std::shared_ptr<Panel> MakeCard(float spacing = 14) {
 
 class FxPage : public ColumnPage {
  public:
-  FxPage() : ColumnPage(L"FX Studio", L"Shape the sound: tempo, pitch and the equaliser", 1020) {
-    auto const vis = MakeCard();
-    vis->padding = Insets(22, 18, 22, 14);
-    vis->add(std::make_shared<Spectrum>());
-    fold->addSection(vis, true);
+  FxPage() : ColumnPage(L"FX Studio", L"", 1020) {
+    fold->minTwoColumn = 0;
+    fold->equalColumnHeights = true;
+    m_spectrum = std::make_shared<Spectrum>();
+    m_spectrum->height = 180;
+    m_visualCard = MakeVisualizerCard(m_spectrum, [this] { m_expansion->toggle(); });
+    m_expansion = std::make_unique<FxExpansion>(*m_visualCard);
+    fold->addSection(m_visualCard, true);
     buildTempoPitch();
     buildEq();
     syncFromEngine();
   }
 
+  void arrange(Rect r) override {
+    m_bounds = r;
+    m_expansion->prepare(*this);
+    FxLayout{.page = *this, .visualCard = *m_visualCard, .tempoCard = *m_tempoCard,
+             .eqCard = *m_eqCard, .spectrum = *m_spectrum, .tempoRow = *m_tempoRow,
+             .tempoButtons = m_tempoButtons, .tempo = *m_tempo, .pitch = *m_pitch,
+             .bars = m_bars, .values = m_vals, .frequencies = m_frequencies}.arrange(r);
+    SetVisualizerPreviewWidth(m_spectrum->bounds().w);
+    m_expansion->arrange(*this, r);
+  }
+  void paint(Painter& painter) override { m_expansion->paint(*this, painter); }
+  Widget* hitTest(Point point) override {
+    if (auto* hit = m_expansion->hitTest(point)) return hit;
+    return m_expansion->amount() > 0.001f ? this : ColumnPage::hitTest(point);
+  }
+
   void shown() override { syncFromEngine(); }
   void tick() override {
     // the Now Playing quick buttons can change tempo / pitch behind our back
-    if (Ctl().audio.speed() != m_lastSpeed || Ctl().audio.pitch() != m_lastPitch) syncTempo();
+    if (Ctl().audio.speed() != m_lastSpeed || Ctl().audio.pitch() != m_lastPitch ||
+        Ctl().user.settings.tempoPresets != m_seenPresets) syncTempo();
+    syncPresets();
   }
 
  private:
   void buildTempoPitch() {
     auto const card = MakeCard(18);
-    card->add(SectionHead(L"\xE945", L"Tempo and pitch"));
-    auto presets = std::make_shared<WrapRow>();
-    presets->hGap = presets->vGap = 8;
-    auto const add = [&](const wchar_t* name, float speed, float pitch) {
-      presets->add(std::make_shared<Button>(
-          name, [this, speed, pitch] { applySpeedPitch(speed, pitch); }, false));
-    };
-    add(L"Slowed", 0.85f, 0.85f);
-    add(L"Normal", 1.0f, 1.0f);
-    add(L"Nightcore", 1.25f, 1.25f);
-    card->add(presets);
+    m_tempoCard = card;
+    // the link between the two sliders is one chain icon in the header (accent = linked)
+    m_link = std::make_shared<IconButton>(
+        L"\xE71B", 17.0f, 30.0f,
+        [this] {
+          Ctl().user.settings.linkSpeedPitch = !Ctl().user.settings.linkSpeedPitch;
+          Ctl().user.markDirty();
+          syncLink();
+        },
+        false, L"Segoe Fluent Icons");
+    m_link->setNoShrink();  // a toggle: it only changes colour, it does not wobble
+    syncLink();
+    auto const tools = std::make_shared<Stack>(false);
+    tools->spacing = 4;
+    auto const edit = std::make_shared<IconButton>(L"\xE70F", 16.0f, 30.0f,
+        [] { ShowTempoPresetEditor(); }, false, L"Segoe Fluent Icons");
+    edit->a11y.name = L"Edit playback presets";
+    edit->tooltip = L"Edit playback presets";
+    tools->add(edit);
+    tools->add(m_link);
+    card->add(SectionHead(L"\xE945", L"Tempo & Pitch", tools));
+    m_tempoRow = std::make_shared<PresetRow>();
+    for (int i = 0; i < 5; ++i) {
+      int const index = i == 2 ? -1 : i > 2 ? i - 1 : i;
+      auto const button = std::make_shared<PresetButton>(
+          index < 0 ? L"Normal" : kTempoNames[index], [this, index] {
+            ApplyTempoPreset(index);
+            syncTempo();
+          });
+      button->inactiveWeight = 550;
+      m_tempoRow->add(button);
+      m_tempoButtons.push_back(button);
+    }
+    card->add(m_tempoRow);
     auto const fmt = [](double v) { return std::format(L"{:.2f}x", v); };
     m_tempo = std::make_shared<SliderRow>(
-        L"\xE945", L"Tempo / speed", 0.5, 2.0, 0.05, 1.0, fmt, [this](double v) {
+        L"\xE916", L"Speed", 0.5, 2.0, 0.05, 1.0, fmt, [this](double v) {
           applySpeedPitch(static_cast<float>(v),
-                          m_link->isOn() ? static_cast<float>(v) : Ctl().audio.pitch());
+                          linked() ? static_cast<float>(v) : Ctl().audio.pitch(), false);
         });
     m_pitch = std::make_shared<SliderRow>(
         L"\xE8D6", L"Pitch", 0.5, 1.5, 0.05, 1.0, fmt, [this](double v) {
-          applySpeedPitch(m_link->isOn() ? static_cast<float>(v) : Ctl().audio.speed(),
-                          static_cast<float>(v));
+          applySpeedPitch(linked() ? static_cast<float>(v) : Ctl().audio.speed(),
+                          static_cast<float>(v), false);
         });
     card->add(m_tempo);
     card->add(m_pitch);
-    std::shared_ptr<Switch> sw;
-    card->add(SwitchRow(
-        L"Link tempo and pitch",
-        L"Moving one slider moves the other, like the classic vaporwave slow-down. Turn off to "
-        L"change them "
-        L"separately.",
-        Ctl().user.settings.linkSpeedPitch,
-        [](bool on) {
-          Ctl().user.settings.linkSpeedPitch = on;
-          Ctl().user.markDirty();
-        },
-        &sw));
-    m_link = std::move(sw);
     fold->addSection(card);
   }
 
-  void applySpeedPitch(float speed, float pitch) {
+  static bool linked() { return Ctl().user.settings.linkSpeedPitch; }
+
+  void syncLink() {
+    bool const on = linked();
+    m_link->setActive(on);
+    m_link->a11y.name = on ? L"Speed and pitch linked" : L"Speed and pitch not linked";
+    m_link->tooltip = on ? L"Linked: Moving one slider moves the other. Click to unlink."
+                         : L"Not linked: Speed and pitch move separately. Click to link.";
+  }
+
+  void applySpeedPitch(float speed, float pitch, bool animate) {
     speed = std::clamp(speed, 0.5f, 2.0f);
     pitch = std::clamp(pitch, 0.5f, 1.5f);
     Ctl().audio.setSpeed(speed);
@@ -103,35 +151,53 @@ class FxPage : public ColumnPage {
     Ctl().user.settings.speed = speed;
     Ctl().user.settings.pitch = pitch;
     Ctl().user.markDirty();
-    syncTempo();
+    syncTempo(animate);
   }
-  void syncTempo() {
+  void syncTempo(bool animate = true) {
+    m_seenPresets = Ctl().user.settings.tempoPresets;
     m_lastSpeed = Ctl().audio.speed();
     m_lastPitch = Ctl().audio.pitch();
-    m_tempo->set(m_lastSpeed);
-    m_pitch->set(m_lastPitch);
+    m_tempo->set(m_lastSpeed, animate);
+    m_pitch->set(m_lastPitch, animate);
+    int active = -1;
+    for (int i = 0; i < 5; ++i) {
+      auto const preset = TempoPresetAt(i == 2 ? -1 : i > 2 ? i - 1 : i);
+      if (IsTempo(m_lastSpeed, m_lastPitch, preset.speed, preset.pitch)) active = i;
+    }
+    for (int i = 0; i < static_cast<int>(m_tempoButtons.size()); ++i)
+      m_tempoButtons[static_cast<size_t>(i)]->setActive(i == active);
   }
 
   void buildEq() {
-    auto const card = MakeCard(16);
+    auto const card = MakeCard(18);
+    m_eqCard = card;
     m_eqSwitch = std::make_shared<Switch>(Ctl().audio.eqEnabled());
     m_eqSwitch->a11y.name = L"Equaliser on";
     m_eqSwitch->onChange = [this](bool on) { setEqEnabled(on); };
-    card->add(SectionHead(L"\xE9E9", L"Equaliser", m_eqSwitch));
     auto const presets = std::make_shared<WrapRow>();
+    presets->hGap = 2;
     for (const EqPreset& p : kEq) {
       const EqPreset* pp = &p;
-      auto const b = std::make_shared<Button>(
-          p.name,
+      auto const b = std::make_shared<EqPresetButton>(
+          p.icon,
           [this, pp] {
             for (int i = 0; i < 10; ++i)
               setBand(i, pp->g[i]);
+            m_customMode = false;
             setEqEnabled(true);
-          },
-          false);
+          });
+      b->a11y.name = p.name;
+      b->tooltip = p.name;
+      b->width = b->height = 32;
       presets->add(b);
+      m_presets.push_back(b);
     }
-    card->add(presets);
+    m_custom = std::make_shared<EqPresetButton>(EqIcon::Custom, [this] { showMyPresets(); });
+    m_custom->width = m_custom->height = 32;
+    m_custom->a11y.name = L"My equaliser presets";
+    m_custom->tooltip = L"My presets";
+    presets->add(m_custom);
+    card->add(std::make_shared<FxEqHeader>(presets, m_eqSwitch));
 
     auto const bands = std::make_shared<Stack>(false);
     bands->cross = Align::Stretch;
@@ -152,7 +218,7 @@ class FxPage : public ColumnPage {
       bar->vertical = true;
       bar->alwaysShowThumb = true;
       bar->width = 28;
-      bar->height = 150;
+      bar->height = 132;
       bar->step = 0.5f / 24.0f;
       float f = vw::AudioEngine::eqFrequency(i);
       std::wstring lbl;
@@ -176,6 +242,7 @@ class FxPage : public ColumnPage {
       auto const fl = std::make_shared<Label>(lbl, fs, true);
       fl->width = 48;
       one->add(fl);
+      m_frequencies.push_back(fl);
       bands->add(one);
       m_bars.push_back(bar);
       m_vals.push_back(val);
@@ -196,23 +263,66 @@ class FxPage : public ColumnPage {
     m_vals[static_cast<size_t>(i)]->setTextNoLayout(db > 0 ? std::format(L"+{:.1f}", db)
                                                            : std::format(L"{:.1f}", db));
   }
+  void syncPresets() {
+    bool anyBuiltIn = false;
+    for (size_t preset = 0; preset < m_presets.size(); ++preset) {
+      bool selected = Ctl().audio.eqEnabled() && !m_customMode;
+      for (int band = 0; band < vw::AudioEngine::kEqBands; ++band)
+        selected = selected && std::abs(Ctl().audio.eqGain(band) - kEq[preset].g[band]) < 0.05f;
+      m_presets[preset]->setActive(selected);
+      anyBuiltIn = anyBuiltIn || selected;
+    }
+    // any sound that is not one of the built-in presets is a custom one
+    bool const custom = Ctl().audio.eqEnabled() && !anyBuiltIn;
+    m_custom->setActive(custom);
+    EqGains gains{};
+    for (size_t band = 0; band < gains.size(); ++band)
+      gains[band] = Ctl().audio.eqGain(static_cast<int>(band));
+    std::wstring const name = EqPresetName(gains);
+    m_custom->tooltip = custom && !name.empty() ? L"My presets: " + name : L"My presets";
+  }
+  void showMyPresets() {
+    EqGains now{};
+    for (int band = 0; band < vw::AudioEngine::kEqBands; ++band)
+      now[static_cast<size_t>(band)] = Ctl().audio.eqGain(band);
+    ShowEqPresetMenu(m_custom->toWindow(Point{.x = 0, .y = m_custom->bounds().h + 4}), now,
+                     [this](const EqGains& gains) {
+                       for (int band = 0; band < vw::AudioEngine::kEqBands; ++band)
+                         setBand(band, gains[static_cast<size_t>(band)]);
+                       m_customMode = true;
+                       setEqEnabled(true);
+                     });
+  }
   void setEqEnabled(bool on) {
     Ctl().audio.setEqEnabled(on);
     Ctl().user.settings.eqEnabled = on;
     Ctl().user.markDirty();
     m_eqSwitch->set(on);
+    syncPresets();
   }
 
   void syncFromEngine() {
-    syncTempo();
+    syncTempo(false);
     for (int i = 0; i < 10; ++i)
       showBand(i, Ctl().audio.eqGain(i));
     m_eqSwitch->set(Ctl().audio.eqEnabled(), false);
-    m_link->set(Ctl().user.settings.linkSpeedPitch, false);
+    syncLink();
+    syncPresets();
   }
 
+  std::shared_ptr<Panel> m_visualCard, m_tempoCard, m_eqCard;
+  std::shared_ptr<PresetRow> m_tempoRow;
+  std::vector<std::shared_ptr<PresetButton>> m_tempoButtons;
+  std::vector<std::shared_ptr<Label>> m_frequencies;
+  std::shared_ptr<Spectrum> m_spectrum;
+  std::unique_ptr<FxExpansion> m_expansion;
+  std::array<vw::Settings::TempoPreset, 4> m_seenPresets{};
   std::shared_ptr<SliderRow> m_tempo, m_pitch;
-  std::shared_ptr<Switch> m_link, m_eqSwitch;
+  std::shared_ptr<IconButton> m_link;
+  std::shared_ptr<Switch> m_eqSwitch;
+  std::vector<std::shared_ptr<IconButton>> m_presets;
+  std::shared_ptr<EqPresetButton> m_custom;
+  bool m_customMode = false;  // a saved sound was chosen, including one matching a built-in
   std::vector<std::shared_ptr<Slider>> m_bars;
   std::vector<std::shared_ptr<Label>> m_vals;
   float m_lastSpeed = -1, m_lastPitch = -1;

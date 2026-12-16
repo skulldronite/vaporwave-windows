@@ -1,5 +1,7 @@
 #include "core/Anim.h"
 #include "core/App.h"
+#include "gfx/LagLog.h"
+#include "gfx/WindowTrace.h"
 #include "ui/Cards.h"
 #include "ui/Controls.h"
 #include "ui/Scroll.h"
@@ -15,6 +17,7 @@
 #include <windowsx.h>
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <cstddef>
 #include <cstdio>
@@ -32,29 +35,55 @@ using namespace window_detail;
 
 // frame loop
 int Window::run() {
-  MSG const msg{};
   bool quit = false;
   while (!quit) {
+    if (m_wakeAt > 0 && NowMs() >= m_wakeAt) {  // a paced animation is due its next frame
+      m_wakeAt = 0;
+      m_dirty = true;
+    }
     bool const want = (m_dirty || m_layoutDirty || m_animating) && (IsIconic(m_hwnd) == 0);
+    // Frames the GPU has not finished only pile up and show out of date: while it is behind, take
+    // input and draw once it has caught up (the latest state, not every state on the way). A GPU
+    // that never answers is not waited for beyond half a second.
+    bool const gpuBehind = want && m_gfx.gpuBusy();
+    if (!gpuBehind) m_gpuWaitSince = 0;
+    if (gpuBehind && m_gpuWaitSince == 0) m_gpuWaitSince = NowMs();
+    if (gpuBehind && NowMs() - m_gpuWaitSince < 500) {
+      MsgWaitForMultipleObjects(0, nullptr, FALSE, 2, QS_ALLINPUT);
+      pump(quit);
+      continue;
+    }
     if (want) {
       HANDLE h = m_gfx.frameWaitable();
+      auto const waitStart = std::chrono::steady_clock::now();
       DWORD const r = MsgWaitForMultipleObjectsEx(1, &h, 1000, QS_ALLINPUT, MWMO_INPUTAVAILABLE);
-      pump(quit);
+      auto const waitedMs = std::chrono::duration<double, std::milli>(
+                                std::chrono::steady_clock::now() - waitStart)
+                                .count();
+      if (waitedMs > 60)
+        lag::Note("waited {:.0f} ms for a frame slot or a message (result {})", waitedMs, r);
+      {
+        lag::Span const span("handling queued messages", 60);
+        pump(quit);
+      }
       if (quit) break;
       if (r == WAIT_OBJECT_0 || r == WAIT_TIMEOUT) render();
     } else {
-      MsgWaitForMultipleObjects(0, nullptr, FALSE, INFINITE,
-                                QS_ALLINPUT);  // nothing to draw: sleep until something happens
+      // nothing to draw: sleep until something happens or a paced animation is due
+      double const left = std::max(1.0, std::ceil(m_wakeAt - NowMs()));
+      DWORD const wait = m_wakeAt > 0 ? static_cast<DWORD>(left) : INFINITE;
+      MsgWaitForMultipleObjects(0, nullptr, FALSE, wait, QS_ALLINPUT);
       pump(quit);
     }
   }
-  return static_cast<int>(msg.wParam);
+  return m_exitCode;  // what PostQuitMessage was given
 }
 
 void Window::pump(bool& quit) {
   MSG msg;
   while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE) != 0) {
     if (msg.message == WM_QUIT) {
+      m_exitCode = static_cast<int>(msg.wParam);
       quit = true;
       return;
     }
@@ -95,29 +124,62 @@ void Window::layout() {
 }
 
 void Window::render() {
+  window_trace::Step const trace("render");
   if (!m_root || (IsIconic(m_hwnd) != 0)) return;
   double const now = NowMs();
+  lag::Note("frame at {:.3f} ms", now);
   Animator::I().setFrameTime(now);
   if (m_gfx.generation() != m_gfxGen) {
     m_gfxGen = m_gfx.generation();
     m_text.gfxChanged();
     m_images.gfxChanged();
+    m_layoutDirty = true;
   }
-  if (m_layoutDirty) layout();
+  lag::Span const whole("render", 40);
+  if (m_layoutDirty) {
+    lag::Span const span("layout", 15);
+    layout();
+  }
+  // Layout can be expensive. Keep the presented buffers alive until it has finished.
+  RECT pixels{};
+  GetClientRect(m_hwnd, &pixels);
+  m_gfx.resize(pixels.right - pixels.left, pixels.bottom - pixels.top);
+  if (m_gfx.width() != static_cast<UINT>(pixels.right) ||
+      m_gfx.height() != static_cast<UINT>(pixels.bottom)) {
+    m_dirty = true;
+    return;
+  }
+  if (m_gfx.generation() != m_gfxGen) {
+    m_gfxGen = m_gfx.generation();
+    m_text.gfxChanged();
+    m_images.gfxChanged();
+  }
+  Color const bg = Pal().bg;
+  m_gfx.comp().setBackground(bg.r, bg.g, bg.b);
+  if (!m_gfx.begin(m_dpi)) {
+    m_dirty = true;
+    return;
+  }
   m_dirty = false;
-  if (!m_gfx.begin(m_dpi)) return;
   {
     Painter p(m_gfx.dc(), &m_text);
     p.clear(Pal().bg);
-    m_root->paint(p);
+    {
+      lag::Span const span("paint", 25);
+      m_root->paint(p);
+    }
     const auto [winW, winH] = clientSize();
+    m_themeFade.paint(p, Size{.w = winW, .h = winH});
     for (size_t i = m_closing.size(); i-- > 0;)
       if (!m_closing[i]->appear.moving()) {
         m_dead.push_back(m_closing[i]);
         m_closing.erase(m_closing.begin() + static_cast<std::ptrdiff_t>(i));
       }
-    std::vector<std::shared_ptr<Popup>> shown = m_closing;
-    shown.insert(shown.end(), m_popups.begin(), m_popups.end());
+    std::vector<std::shared_ptr<Popup>> shown;
+    if (!m_closing.empty() || !m_popups.empty()) {  // nothing to build on most frames
+      shown = m_closing;
+      shown.insert(shown.end(), m_popups.begin(), m_popups.end());
+    }
     for (auto const& pp : shown) {
       float const a = pp->appear.value();
       if (pp->modal)
@@ -133,7 +195,7 @@ void Window::render() {
       }
       p.save();
       p.translate(b.x, b.y + (1 - a) * 8);
-      p.pushOpacity(a);
+      p.pushOpacity(a, Rect{.x = 0, .y = 0, .w = b.w, .h = b.h}.inflated(24));
       pp->w->paint(p);
       p.popOpacity();
       p.restore();
@@ -158,7 +220,7 @@ void Window::render() {
       Rect const b = m_tip->w->bounds();
       p.save();
       p.translate(b.x, b.y);
-      p.pushOpacity(a);
+      p.pushOpacity(a, Rect{.x = 0, .y = 0, .w = b.w, .h = b.h}.inflated(24));
       m_tip->w->paint(p);
       p.popOpacity();
       p.restore();
@@ -175,7 +237,25 @@ void Window::render() {
       p.drawText(l.Get(), Point{.x = 12, .y = clientSize().h - 26}, Pal().textDim);
     }
   }
-  m_gfx.end();
+  {
+    lag::Span const span("end + present", 25);
+    if (!m_gfx.end()) m_dirty = true;
+  }
+  if (m_gfx.generation() != m_gfxGen) m_dirty = true;
+  // Align transparent native input targets with the final scrolling frame.
+  for (auto& edit : m_edits) edit.second->place(true);
+  // An opaque native edit cannot participate in the popup's fade or slide. Reveal it only
+  // after presenting the final composited frame, and hide it before the closing transition.
+  bool revealEdits = false;
+  for (auto const& popup : m_popups) {
+    if (!popup->w->nativeContentVisible && popup->appear.value() >= 1.0f) {
+      popup->w->nativeContentVisible = true;
+      revealEdits = true;
+    }
+  }
+  if (revealEdits)
+    for (auto& edit : m_edits)
+      edit.second->place();
   // Layout and scrolling can move a different item under a stationary pointer.
   if (m_trackingClient && m_capture == nullptr) {
     Widget* const under = topWidgetAt(m_lastPointer);
@@ -183,15 +263,24 @@ void Window::render() {
       hideTip();
       setHover(under);
     }
+    if (under) {
+      PointerEvent event;
+      event.type = PointerEvent::Move;
+      for (Widget* w = under; w; w = w->parent()) {
+        event.pos = w->toLocal(m_lastPointer);
+        if (auto* row = dynamic_cast<TrackRow*>(w)) {
+          row->pointer(event);
+          break;
+        }
+      }
+    }
+    SetCursor(LoadCursorW(nullptr, m_cursor));
   }
   m_animating = Animator::I().tick();
-  if (m_toast.value() > 0.01f && m_toastUntil > 0) {}
 }
 
 void Window::onSize() {
-  RECT rc;
-  GetClientRect(m_hwnd, &rc);
-  m_gfx.resize(rc.right - rc.left, rc.bottom - rc.top);
+  hideTip();
   m_layoutDirty = true;
   m_dirty = true;
 }

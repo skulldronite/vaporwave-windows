@@ -3,12 +3,16 @@
 #include "library/UserData.h"
 #include "util/Text.h"
 
+#include <windows.h>
+#include <shlobj.h>
+
 #include <array>
 #include <limits>
 #include <string>
 #include <vector>
 
 namespace vw::tests {
+void VisualizerPersistenceChecks();
 namespace {
 
 void ResetState(std::string_view text = "{}") {
@@ -29,13 +33,19 @@ void SettingsRoundTrip() {
   s.customRgb[1][2] = 0.75f;
   s.artColors = false;
   s.barArtColors = false;
+  s.darkShuffleCards = true;
+  s.artworkCacheMiB = 512;
   s.skipSplash = true;
   s.volume = 0.25f;
   s.speed = 0.85f;
   s.pitch = 1.25f;
   s.linkSpeedPitch = false;
+  s.tempoPresets[1] = {0.77f, 0.91f};
+  s.fxVisualizerExpanded = true;
+  s.visualizerGradients = false;
   s.eqEnabled = true;
   s.eqGains = {-12, -8, -4, -2, 0, 2, 4, 6, 8, 12};
+  s.eqPresets.push_back(EqUserPreset{.name = "Headphones", .gains = {3, 2, 1, 0, 0, 0, 1, 2, 3, 4}});
   s.repeatMode = 2;
   s.shuffle = true;
   s.folders = {"C:\\音楽", "D:\\Music"};
@@ -48,18 +58,27 @@ void SettingsRoundTrip() {
   UserData loaded;
   loaded.load();
   const Settings& actual = loaded.settings;
+  Near(actual.tempoPresets[1].speed, 0.77, 1e-5);
+  Near(actual.tempoPresets[1].pitch, 0.91, 1e-5);
+  Check(actual.fxVisualizerExpanded, "expanded visualizer preference survives restart");
+  Check(!actual.visualizerGradients, "visualizer gradient preference survives restart");
   Check(
       actual.appearance == 2 && actual.oled && actual.colorKind[0] == 1 && actual.colorKind[1] == 2,
       "appearance settings round trip");
   Near(actual.customRgb[0][0], 0.125, 0.000001);
   Near(actual.customRgb[1][2], 0.75, 0.000001);
+  Check(actual.darkShuffleCards, "shuffle card surfaces survive restart");
   Check(!actual.artColors && !actual.barArtColors && actual.skipSplash,
         "player appearance flags round trip");
+  Check(actual.artworkCacheMiB == 512, "artwork disk limit survives restart");
   Near(actual.volume, s.volume, 0.000001);
   Near(actual.speed, s.speed, 0.000001);
   Near(actual.pitch, s.pitch, 0.000001);
   Check(!actual.linkSpeedPitch && actual.eqEnabled && actual.eqGains == s.eqGains,
         "effects round trip");
+  Check(actual.eqPresets.size() == 1 && actual.eqPresets[0].name == "Headphones" &&
+            actual.eqPresets[0].gains == s.eqPresets[0].gains,
+        "saved equaliser presets round trip");
   Check(actual.repeatMode == 2 && actual.shuffle && actual.folders == s.folders,
         "playback and folders round trip");
   Check(actual.lastTrackId == s.lastTrackId && actual.lastTrackPath == s.lastTrackPath,
@@ -103,6 +122,17 @@ void MissingAndBrokenState() {
   missing.load();
   Check(missing.playlists.empty() && missing.settings.volume == defaults.volume,
         "missing file uses defaults");
+  Check(!missing.settings.darkShuffleCards, "older state defaults to white shuffle cards");
+  Check(missing.settings.tempoPresets == Settings::factoryTempo &&
+            !missing.settings.fxVisualizerExpanded, "older state gets factory FX defaults");
+  ResetState(R"({"settings":{"tempoPresets":[{"speed":9,"pitch":0},{"speed":"bad"},null]}})");
+  UserData invalidPresets;
+  invalidPresets.load();
+  Near(invalidPresets.settings.tempoPresets[0].speed, 2, 1e-5);
+  Near(invalidPresets.settings.tempoPresets[0].pitch, 0.5, 1e-5);
+  Check(invalidPresets.settings.tempoPresets[1] == Settings::factoryTempo[1] &&
+            invalidPresets.settings.tempoPresets[2] == Settings::factoryTempo[2],
+        "invalid preset fields retain safe factory values");
   for (const std::string_view invalid : {"{broken", R"({"settings":{"volume":"loud"}})"}) {
     ResetState(invalid);
     UserData broken;
@@ -111,6 +141,45 @@ void MissingAndBrokenState() {
     Check(ReadText(TestPath("state.json.broken")) == invalid, "broken state preserved exactly");
     Check(broken.settings.volume == defaults.volume, "invalid volume does not replace default");
   }
+}
+
+void FirstLaunchDefaults() {
+  ResetState();
+  std::filesystem::remove(TestPath("state.json"));
+  UserData fresh;
+  fresh.load();
+  Check(!fresh.settings.barArtColors && !fresh.settings.skipSplash,
+        "fresh defaults disable player-bar artwork colours and allow first intro");
+  fresh.save();  // A test-mode launch must not consume onboarding even if it saves on exit.
+  UserData firstReal;
+  firstReal.load();
+  firstReal.initializeFirstLaunch();
+  Check(firstReal.playIntro() && firstReal.settings.skipSplash,
+        "first real launch plays intro while saving skip for subsequent launches");
+  PWSTR music = nullptr;
+  if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_Music, KF_FLAG_DONT_VERIFY, nullptr, &music)))
+    Check(firstReal.settings.folders == std::vector<std::string>{Narrow(music)},
+          "fresh library uses actual Windows Music known folder");
+  CoTaskMemFree(music);
+  UserData second;
+  second.load();
+  second.initializeFirstLaunch();
+  Check(!second.playIntro(), "second launch skips intro");
+  second.settings.skipSplash = false;
+  second.settings.folders.clear();
+  second.settings.barArtColors = true;
+  second.save();
+  UserData manual;
+  manual.load();
+  manual.initializeFirstLaunch();
+  Check(manual.playIntro() && manual.settings.folders.empty() && manual.settings.barArtColors,
+        "manual intro, artwork colours and deliberately empty library survive later launches");
+  ResetState(R"({"settings":{"skipSplash":false,"barArtColors":true,"folders":[]}})");
+  UserData legacy;
+  legacy.load();
+  legacy.initializeFirstLaunch();
+  Check(!legacy.settings.skipSplash && legacy.settings.barArtColors && legacy.settings.folders.empty(),
+        "existing pre-marker state preserves all deliberate choices");
 }
 
 void LegacySettingsMigration() {
@@ -217,6 +286,16 @@ void ArtworkLifecycle() {
 }
 
 void FavouritesHistoryAndRecents() {
+  ResetState(R"({"searchHistory":["  Newest ","Middle","NEWEST","Old","Older",""]})");
+  UserData migrated;
+  migrated.load();
+  Check(migrated.searchHistory == std::vector<std::string>({"Newest", "Middle", "Old"}),
+        "old history migrates to three newest nonempty unique searches");
+  Check(migrated.settings.visualizerGradients, "old settings retain enabled gradients");
+  migrated.save();
+  UserData restarted;
+  restarted.load();
+  Check(restarted.searchHistory == migrated.searchHistory, "trimmed history survives restart");
   UserData user;
   user.toggleFavourite(10);
   Check(user.isFavourite(10), "favourite added");
@@ -234,9 +313,9 @@ void FavouritesHistoryAndRecents() {
     user.addSearchHistory(std::to_string(i));
     user.addRecent(std::to_string(i), "Song", 100);
   }
-  Check(user.searchHistory.size() == 20 && user.searchHistory.front() == "24" &&
-            user.searchHistory.back() == "5",
-        "history capped at twenty newest queries");
+  Check(user.searchHistory.size() == 3 && user.searchHistory.front() == "24" &&
+            user.searchHistory.back() == "22",
+        "history capped at three newest queries");
   user.addRecent("10", "Changed", 200);
   Check(user.recents.size() == 20 && user.recents.front().path == "10" &&
             user.recents.front().title == "Changed" && user.recents.front().sizeBytes == 200,
@@ -254,8 +333,10 @@ void FavouritesHistoryAndRecents() {
 std::span<const Case> UserDataCases() {
   static const Case cases[] = {
       {.name = "settings-round-trip", .run = SettingsRoundTrip},
+      {.name = "visualizer-preferences", .run = VisualizerPersistenceChecks},
       {.name = "collections-round-trip", .run = CollectionsRoundTrip},
       {.name = "missing-and-broken-state", .run = MissingAndBrokenState},
+      {.name = "first-launch-defaults", .run = FirstLaunchDefaults},
       {.name = "legacy-migration", .run = LegacySettingsMigration},
       {.name = "failed-save", .run = FailedSavePreservesPreviousFile},
       {.name = "playlist-edits", .run = PlaylistEditsAndDuplicateOccurrences},

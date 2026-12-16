@@ -1,0 +1,233 @@
+#include "ui/VisualizerTuning.h"
+#include "ui/VisualizerTuningControls.h"
+#include "ui/Reveal.h"
+#include "core/App.h"
+#include <format>
+namespace cr {
+namespace {
+class ProfileButton final : public Button {
+ public:
+  explicit ProfileButton(std::function<void()> click) : Button(L"Resonance", std::move(click)) {}
+  void setOpen(bool open) {
+    m_open.animateTo(open ? 1.0f : 0.0f, 180);
+    invalidate();
+  }
+  void paint(Painter& p) override {
+    Button::paint(p);
+    p.save();
+    p.translate(bounds().w - 23, bounds().h / 2 - 3);
+    p.rotate(180 * m_open.value(), 5, 3);
+    p.fillPolygon({{0, 1.5f}, {1.5f, 0}, {5, 3.5f}, {8.5f, 0}, {10, 1.5f}, {5, 6.5f}},
+                  Pal().textDim);
+    p.restore();
+  }
+ private:
+  AnimatedFloat m_open{0};
+};
+class TuningPanel final : public Panel {
+ public:
+  TuningPanel() : Panel(true, High) {
+    a11y.name = L"Visualizer Tuner";
+    auto content = std::make_shared<Stack>(true);
+    content->padding = Insets(12);
+    content->spacing = 10;
+    content->cross = Align::Stretch;
+    auto title = DimLabel(L"Visualizer Tuner", 16, 700);
+    title->dim = false;
+    content->add(title);
+    m_profile = std::make_shared<ProfileButton>([this] { chooseProfile(); });
+    m_profile->height = 34;
+    m_profile->tooltip = L"Choose a visualizer profile";
+    content->add(m_profile);
+    m_view = DimLabel(L"", 11, 400);
+    content->add(m_view);
+    m_controls = std::make_shared<Stack>(true);
+    m_controls->spacing = 8;
+    m_controls->cross = Align::Stretch;
+    content->add(m_controls);
+    auto factory = std::make_shared<Button>(L"Reset to factory", [this] { confirmFactory(); });
+    auto previous = std::make_shared<Button>(L"Restore previous session", [this] {
+      auto& p = VisualizerPreferences();
+      if (!p.hasPrevious) return;
+      auto const i = static_cast<size_t>(p.selected);
+      p.profiles[i] = p.previous[i];
+      SaveVisualizerEdit();
+      sync();
+    });
+    previous->tooltip = L"Restore this profile as it was when the app last closed";
+    m_factory = std::make_shared<Reveal>(factory);
+    m_previous = std::make_shared<Reveal>(previous);
+    content->add(m_factory);
+    content->add(m_previous);
+    m_scroll = std::make_shared<ScrollView>();
+    m_scroll->reserveScrollbar = false;
+    m_scroll->setContent(content);
+    add(m_scroll);
+    sync();
+  }
+  bool present(bool on) {
+    if (on != m_presented) {
+      m_presented = on;
+      m_presence.animateTo(on ? 1.0f : 0.0f, 220);
+    }
+    visible = on || m_presence.value() > 0.001f;
+    a11y.exposed = on;
+    return visible;
+  }
+  void arrange(Rect r) override {
+    m_bounds = r;
+    sync();
+    m_scroll->arrange(localBounds());
+  }
+  void paint(Painter& p) override {
+    refreshResets();
+    bool const factoryMoving = m_factory->update();
+    bool const previousMoving = m_previous->update();
+    bool const moving = factoryMoving || previousMoving;
+    float const amount = m_presence.value();
+    if (moving || m_presence.moving()) invalidateLayout();
+    p.pushClip(localBounds());
+    p.pushOpacity(amount, localBounds());
+    p.save();
+    p.translate(-12 * (1 - amount), 0);
+    Panel::paint(p);
+    p.restore();
+    p.popOpacity();
+    p.popClip();
+  }
+ private:
+  bool preview() const { return !HasCtl() || !Ctl().user.settings.fxVisualizerExpanded; }
+  void refreshResets() {
+    auto const& p = VisualizerPreferences();
+    auto const i = static_cast<size_t>(p.selected);
+    m_factory->setOpen(vw::VisualizerDiffers(p.profiles[i], vw::VisualizerFactory(p.selected),
+                                            p.selected));
+    m_previous->setOpen(p.hasPrevious
+        && vw::VisualizerDiffers(p.profiles[i], p.previous[i], p.selected));
+  }
+  void confirmFactory() {
+    auto const profile = LiveVisualizerMode();
+    auto weak = weak_from_this();
+    ShowDialog(L"Reset visualizer profile?",
+        L"Reset all preview and full-screen settings for "
+            + std::wstring(VisualizerModeName(profile)) + L" to factory defaults?",
+        {{.label = L"Cancel"}, {.label = L"Reset", .primary = true,
+          .onClick = [weak, profile] {
+            if (auto widget = weak.lock()) {
+              VisualizerPreferences().profiles[static_cast<size_t>(profile)] =
+                  vw::VisualizerFactory(profile);
+              SaveVisualizerEdit();
+              static_cast<TuningPanel&>(*widget).sync();
+            }
+          }}});
+  }
+  void chooseProfile() {
+    std::vector<MenuItem> items;
+    auto weak = weak_from_this();
+    for (auto mode : {VisualizerMode::Resonance, VisualizerMode::Alternative}) {
+      items.push_back({.label = VisualizerModeName(mode),
+          .onClick = [weak, mode] {
+            if (auto widget = weak.lock()) {
+              LiveVisualizerMode() = mode;
+              if (HasCtl()) Ctl().user.markDirty();
+              static_cast<TuningPanel&>(*widget).sync();
+              invalidateLayout();
+            }
+          }, .checked = LiveVisualizerMode() == mode});
+    }
+    m_profile->setOpen(true);
+    std::weak_ptr<ProfileButton> const arrow = m_profile;
+    MenuOptions options;
+    options.compact = true;
+    options.onClose = [arrow] {
+      if (auto button = arrow.lock()) button->setOpen(false);
+    };
+    ShowMenu(items, m_profile->toWindow(Point{.y = m_profile->bounds().h + 4}), std::move(options));
+  }
+  void bind(const wchar_t* name, double low, double high, double step,
+            float VisualizerTuning::*field, std::function<std::wstring(double)> format) {
+    auto const mode = LiveVisualizerMode();
+    bool const previewView = preview();
+    auto row = MakeTuningRow(name, low, high, step, VisualizerDefaults(mode, previewView).*field,
+        std::move(format), [this, mode, previewView, field](double value) {
+          VisualizerPreferences().profiles[static_cast<size_t>(mode)]
+              .views[previewView ? 0 : 1].*field = static_cast<float>(value);
+          SaveVisualizerEdit();
+          refreshResets();
+        });
+    row->set(LiveVisualizerTuning(previewView).*field, false);
+    m_controls->add(row);
+    m_bindings.push_back({row, field});
+  }
+  void buildControls() {
+    m_controls->clearChildren();
+    m_bindings.clear();
+    auto percent = [](double v) { return std::format(L"{:.0f}%", v); };
+    auto ms = [](double v) { return std::format(L"{:.0f} ms", v); };
+    bool const resonance = LiveVisualizerMode() == VisualizerMode::Resonance;
+    if (resonance) {
+      bind(L"Flutter reduction", 0, 100, 1, &VisualizerTuning::flutter, percent);
+      bind(L"Fullness", 0, 100, 1, &VisualizerTuning::fullness, percent);
+    } else {
+      bind(L"Height", 20, 200, 1, &VisualizerTuning::height, percent);
+      bind(L"Variation", 0.5, 3, 0.01, &VisualizerTuning::variation,
+           [](double v) { return std::format(L"{:.2f}", v); });
+    }
+    bind(L"Rise", 0, resonance ? 250 : 300, 1, &VisualizerTuning::rise, ms);
+    bind(L"Fall", 0, resonance ? 250 : 400, 1, &VisualizerTuning::fall, ms);
+    m_bars = MakeTuningRow(L"Bars", 0.25, 4, 0.01, 1,
+        [](double v) { return std::format(L"{:.2f}× · {} bars", v,
+            VisualizerBarCount(VisualizerPreviewWidth(), static_cast<float>(v))); },
+        [this](double value) {
+          LiveVisualizerPreset().bars = static_cast<float>(value);
+          SaveVisualizerEdit();
+          refreshResets();
+        });
+    m_bars->children()[0]->children().back()->width = 126;
+    m_bars->set(LiveVisualizerPreset().bars, false);
+    m_controls->add(m_bars);
+    if (resonance) {
+      bind(L"Neighbour blend", 0, 150, 1, &VisualizerTuning::blend, percent);
+      bind(L"Blend width", 0, 8, 1, &VisualizerTuning::width, [](double v) {
+        return v == 0 ? std::wstring(L"Off")
+            : std::format(L"{:.0f} {}", v, v == 1 ? L"bar" : L"bars");
+      });
+    }
+  }
+  void sync() {
+    bool const previewView = preview();
+    auto const mode = LiveVisualizerMode();
+    if (!m_bars || mode != m_mode || previewView != m_small) {
+      m_mode = mode;
+      m_small = previewView;
+      buildControls();
+    }
+    if (m_profile->a11y.name != VisualizerModeName(mode))
+      m_profile->setLabel(VisualizerModeName(mode));
+    m_profile->a11y.name = VisualizerModeName(mode);
+    m_view->setText(previewView ? L"Preview" : L"Full screen");
+    for (auto const& binding : m_bindings)
+      binding.row->set(LiveVisualizerTuning(previewView).*binding.field);
+    m_bars->set(LiveVisualizerPreset().bars);
+    refreshResets();
+  }
+  struct Binding { std::shared_ptr<SliderRow> row; float VisualizerTuning::*field; };
+  std::vector<Binding> m_bindings;
+  std::shared_ptr<ScrollView> m_scroll;
+  std::shared_ptr<Stack> m_controls;
+  std::shared_ptr<ProfileButton> m_profile;
+  std::shared_ptr<Label> m_view;
+  std::shared_ptr<SliderRow> m_bars;
+  std::shared_ptr<Reveal> m_factory, m_previous;
+  VisualizerMode m_mode = VisualizerMode::Resonance;
+  bool m_small = false, m_presented = false;
+  AnimatedFloat m_presence{0};
+};
+}  // namespace
+std::shared_ptr<Widget> MakeVisualizerTuningPanel() {
+  return std::make_shared<TuningPanel>();
+}
+bool PresentVisualizerTuner(Widget& panel, bool open) {
+  return static_cast<TuningPanel&>(panel).present(open);
+}
+}  // namespace cr

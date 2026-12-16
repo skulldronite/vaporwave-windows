@@ -1,6 +1,8 @@
 #include "ui/Shell.h"
 
 #include "core/App.h"
+#include "core/Pickers.h"
+#include "util/Text.h"
 #include "ui/Automation.h"
 #include "ui/Controls.h"
 #include "ui/Icons.h"
@@ -8,6 +10,7 @@
 #include "ui/SearchHistory.h"
 #include "ui/ShellInternal.h"
 #include "ui/TextInput.h"
+#include "ui/VisualizerTuning.h"
 
 namespace cr {
 
@@ -21,6 +24,9 @@ Shell*& CurrentShell() {
 void OpenDetail(const Detail& d) {
   if (CurrentShell() != nullptr) CurrentShell()->openDetail(d);
 }
+void OpenLicenses() {
+  if (CurrentShell() != nullptr) CurrentShell()->openLicenses();
+}
 void GoBack() {
   if (CurrentShell() != nullptr) CurrentShell()->back();
 }
@@ -30,6 +36,16 @@ namespace {
 class Overlay : public Widget {
  public:
   std::shared_ptr<TextInput> search;
+  // The full-screen player is opaque and covers everything below the title bar, so while it is
+  // fully open the page area and the player bar underneath are not painted at all.
+  NowPlayingView* player = nullptr;
+  Widget *body = nullptr, *bar = nullptr;
+  void paint(Painter& p) override {
+    bool const covered = player != nullptr && player->visible && player->openness() >= 0.999f;
+    if (body != nullptr) body->occluded = covered;
+    if (bar != nullptr) bar->occluded = covered;
+    paintChildren(p);
+  }
   Size measure(Size avail) override { return avail; }
   void arrange(Rect r) override {
     m_bounds = r;
@@ -87,7 +103,6 @@ Shell::Shell(Window& w) : m_win(w) {
                       {.d = Dest::Playlists, .glyph = icon::Playlist, .name = L"Playlists"},
                       {.d = Dest::Favourites, .glyph = icon::Heart, .name = L"Favourites"}};
   const Item bottom[] = {{.d = Dest::Effects, .glyph = icon::Bolt, .name = L"FX Studio"},
-                         {.d = Dest::Files, .glyph = icon::FolderOpen, .name = L"Files"},
                          {.d = Dest::Settings, .glyph = icon::Settings, .name = L"Settings"}};
   auto const addNav = [&](const Item& it) {
     Dest const d = it.d;
@@ -97,10 +112,18 @@ Shell::Shell(Window& w) : m_win(w) {
   };
   for (const auto& it : top)
     addNav(it);
+  auto const tuner = MakeVisualizerTuningPanel();
+  tuner->visible = false;
+  tuner->flex = 1;
+  side->add(tuner);
   side->add(std::make_shared<Spacer>(0.0f, 0.0f, 1.0f));
-  for (const auto& it : bottom)
-    addNav(it);
-  auto const mid = std::make_shared<ShellBody>(side, libLabel);
+  for (const auto& it : bottom) addNav(it);
+  auto const mid = std::make_shared<ShellBody>(side, libLabel, tuner, [this] {
+    if (m_dest != Dest::Effects || !m_stack.empty() || m_searching
+        || !Ctl().user.settings.visualizer.enabled) return 0;
+    if (Ctl().user.settings.fxVisualizerExpanded) return ExpandedVisualizerTuningOpen() ? 1 : 0;
+    return PreviewVisualizerTuningOpen() ? 2 : 0;
+  }, [this] { return m_dest == Dest::Effects && m_stack.empty() && !m_searching; });
 
   // page area
   m_pageHost = std::make_shared<PageHost>(this);
@@ -127,10 +150,23 @@ Shell::Shell(Window& w) : m_win(w) {
   auto const ov = std::make_shared<Overlay>();
   ov->add(root);
   ov->add(m_np);
+  ov->player = m_np.get();
+  ov->body = mid.get();
+  ov->bar = m_bar.get();
   ov->search = m_search;
   ov->add(m_history);
   m_root = ov;
   navigate(Dest::Tracks);
 }
 
+}  // namespace cr
+
+namespace cr {
+void Shell::openAudioFiles() {
+  auto const files = PickPaths(m_win.hwnd(), false, true);
+  std::vector<std::string> paths;
+  paths.reserve(files.size());
+  for (auto const& file : files) paths.push_back(vw::Narrow(file));
+  if (!paths.empty()) Ctl().openPaths(paths);
+}
 }  // namespace cr

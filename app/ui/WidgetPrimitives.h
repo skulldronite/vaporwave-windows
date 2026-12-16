@@ -35,6 +35,9 @@ struct Rect {
   [[nodiscard]] bool contains(Point p) const {
     return p.x >= x && p.y >= y && p.x < x + w && p.y < y + h;
   }
+  [[nodiscard]] Rect inflated(float d) const {
+    return Rect{.x = x - d, .y = y - d, .w = w + 2 * d, .h = h + 2 * d};
+  }
 };
 
 // accessibility description (exposed to Windows by the UI Automation bridge)
@@ -79,6 +82,7 @@ struct PointerEvent {
 struct KeyEvent {
   UINT vk = 0;
   bool shift = false, ctrl = false, alt = false;
+  bool repeat = false;  // a held key's repeated WM_KEYDOWN, not its initial press
 };
 
 class Widget;
@@ -93,6 +97,8 @@ struct Host {
   virtual ~Host() = default;
   virtual void requestFrame() = 0;   // something visible changed: draw a frame
   virtual void requestLayout() = 0;  // sizes may have changed: lay out again, then draw
+  // draw one more frame about `ms` from now (an animation that needs less than the display rate)
+  virtual void requestFrameAfter(double ms) = 0;
   virtual void setFocus(Widget* w) = 0;
   [[nodiscard]] virtual Widget* focus() const = 0;
   [[nodiscard]] virtual bool focusVisible()
@@ -145,14 +151,14 @@ class Painter {
 
   void clear(Color c);
   void fillRect(Rect r, Color c);
+  // makes r fully transparent, so the layers behind the window's drawing show through
+  void punch(Rect r);
   void fillRound(Rect r, float rad, Color c);
-  void strokeRound(Rect r, float rad, float width, Color c);
+  void strokeRound(Rect r, float rad, float width, Color c, ID2D1StrokeStyle* style = nullptr);
   void fillEllipse(Point centre, float rx, float ry, Color c);
   void drawText(IDWriteTextLayout* l, Point at, Color c);
   // fills r (rounded) with a linear gradient; from / to are fractions of the rectangle (0..1)
   void gradient(Rect r, float radius, const std::vector<GradientStop>& stops, Point from, Point to);
-  void maskFill(ID2D1Bitmap* mask, Rect d,
-                Color c);  // fills dst with a colour through a bitmap's alpha (soft glows)
   void bitmap(ID2D1Bitmap* b, Rect dst, float opacity = 1.0f);
   void strokeCircle(Point centre, float radius, float width, ID2D1StrokeStyle* style, Color c,
                     float startDegrees);  // dashed circle that starts at an angle
@@ -164,13 +170,16 @@ class Painter {
   // draws `children` at their offset inside the current widget
   void save();
   void restore();
-  void pushOpacity(
-      float a);  // everything until popOpacity() is drawn at this opacity (use sparingly)
+  // Everything until popOpacity() is drawn at this opacity (use sparingly). `bounds` (in the
+  // current coordinates) must contain all of that content: it sizes the offscreen layer, so a
+  // tight rectangle is much cheaper than a window-sized one.
+  void pushOpacity(float a, Rect bounds);
   void popOpacity();
   void translate(float x, float y);
   void rotate(float deg, float cx, float cy);
   void scale(float sx, float sy, float cx, float cy);  // about a centre point (sx < 0 mirrors)
   void fillPolygon(const std::vector<Point>& pts, Color c);
+  void fillGeometry(ID2D1Geometry* g, Color c);  // a prebuilt shape (see ui/PathGeometry.h)
 
  private:
   void brush(Color c) { m_brush->SetColor(D2D1::ColorF(c.r, c.g, c.b, c.a)); }

@@ -1,6 +1,7 @@
 #pragma once
 #include "audio/RingBuffer.h"
 
+
 #include <array>
 #include <atomic>
 #include <condition_variable>
@@ -36,6 +37,7 @@ class AudioEngine {
   // transport (UI thread)
   void load(const std::string& path, double hint, double startSec, bool autoplay);
   void clear();  // discard the current decoder and buffered audio without reporting a load failure
+  bool decoderReleased() const { return m_releasedSerial.load() == m_serial.load(); }
   void play();
   void pause();
   void togglePlay();
@@ -43,7 +45,13 @@ class AudioEngine {
   bool playing() const { return m_playing.load(); }
   bool hasTrack() const { return m_hasTrack.load(); }
   bool loading() const { return m_loading.load(); }
-  double position() const { return m_posSec.load(); }
+  // While a seek is on its way to the audio thread this is the seek target, so the UI never sees the
+  // old position again between the click and the jump.
+  double position() const {
+    bool const seeking = m_hasTrack.load() && m_seekIssued.load(std::memory_order_acquire) >
+                                                  m_seekApplied.load(std::memory_order_acquire);
+    return seeking ? m_seekTarget.load() : m_posSec.load();
+  }
   double duration() const { return m_durationSec.load(); }
   // True once per finished track / failed load (polled by the UI, which then advances the queue).
   bool consumeTrackEnded() { return m_trackEnded.exchange(false); }
@@ -64,6 +72,7 @@ class AudioEngine {
 
   // Visualiser bands (0..1), any thread.
   void spectrum(float* out, int count) const;
+  uint64_t networkSpectrum(float* out, int count) const;
 
   // diagnostics
   uint32_t sampleRate() const { return m_rate; }
@@ -75,17 +84,28 @@ class AudioEngine {
   void render(float* out, uint32_t frames);
 
  private:
+  // Owned exclusively by the audio callback; public getters continue reporting chosen targets.
+  struct ParameterRamp {
+    float current = 1, target = 1, start = 1;
+    uint32_t elapsed = 0, duration = 0;
+    void reset(float value);
+    float advance(float value, uint32_t frames, uint32_t rate);
+    bool moving() const { return elapsed < duration; }
+  };
   struct Impl;
   struct Pending {
     bool hasLoad = false, hasSeek = false;
     std::wstring path;
     double hint = 0, seekSec = 0;
     uint64_t serial = 0;
+    uint64_t seekId = 0;  // which seek() call asked for seekSec (0 = a load's resume position)
   };
+  std::atomic<uint64_t> m_releasedSerial{0}; // acknowledged only after the decoder closes its file
 
   void decoderLoop();
   void renderBlock(float* out, uint32_t n);
-  void startEpoch(double baseSec);
+  void startEpoch(double baseSec, uint64_t seekId = 0);
+  void markSeekApplied(uint64_t id);
 
   std::unique_ptr<Impl> m;
   RingBuffer m_ring;
@@ -95,6 +115,7 @@ class AudioEngine {
   // producer -> consumer hand-off for discontinuities (load / seek)
   std::atomic<uint32_t> m_epoch{0};
   std::atomic<uint64_t> m_epochStart{0};
+  std::atomic<uint64_t> m_epochSeekId{0};  // the seek that started the epoch, if one did
   std::atomic<double> m_epochBase{0};
   std::atomic<uint64_t> m_eofIdx{~0ull};
 
@@ -107,6 +128,7 @@ class AudioEngine {
   bool m_tempoActive = false;
   bool m_primeStretch = false;  // the stretcher was just switched on / jumped: pre-roll it so the
                                 // sound continues without a gap
+  ParameterRamp m_speedRamp, m_pitchRamp;
   float m_pauseGain = 0, m_volSmoothed = 0;
   uint32_t m_eqSeen = 0;
   std::array<bool, kEqBands> m_eqActive{};
@@ -115,12 +137,20 @@ class AudioEngine {
   std::atomic<bool> m_playing{false}, m_hasTrack{false}, m_loading{false}, m_trackEnded{false},
       m_loadFailed{false};
   std::atomic<double> m_posSec{0}, m_durationSec{0};
+  // seek() calls made / seen by the audio callback, and where the latest one points
+  std::atomic<uint64_t> m_seekIssued{0}, m_seekApplied{0};
+  std::atomic<double> m_seekTarget{0};
   std::atomic<float> m_volume{0.85f}, m_speed{1.0f}, m_pitch{1.0f};
   std::atomic<bool> m_eqEnabled{false};
   std::atomic<float> m_eqGain[kEqBands];
   std::atomic<uint32_t> m_eqVersion{1};
   std::atomic<uint64_t> m_serial{0}, m_underruns{0};
   std::atomic<uint64_t> m_outputFrames{0};
+  // When the UI last read the spectrum (steady clock, ms). The short-window peak analysis
+  // runs only while somebody is looking.
+  mutable std::atomic<int64_t> m_spectrumReadMs{0};
+  mutable std::atomic<bool> m_networkRequested{false};
+  static int64_t SteadyMs();
 
   // decoder thread plumbing
   std::thread m_thread;

@@ -16,6 +16,7 @@ Color Mix(Color a, Color b, float t);
 Color FromHsv(float h, float s, float v);
 void ToHsv(Color c, float& h, float& s, float& v);
 float Luminance(Color c);
+Color ControlAccent(Color seed);  // soften saturation 10%, preserve hue and white-control contrast
 
 struct Palette {
   bool dark = true;
@@ -35,6 +36,7 @@ Palette BuildHighContrastPalette(Color background, Color text, Color highlight, 
 
 const Palette& Pal();
 void SetPalette(const Palette& p);
+uint32_t PaletteVersion();  // goes up whenever the palette is replaced (cached pictures go stale)
 bool SystemPrefersDark();
 
 }  // namespace cr

@@ -1,9 +1,13 @@
 #include "core/App.h"
 
-#include "library/TagReader.h"
+
+
+
+
 #include "util/Text.h"
 
 #include <algorithm>
+
 
 namespace cr {
 
@@ -39,13 +43,16 @@ bool IsCurrent(vw::TrackId id) {
   return Ctl().hasCur && Ctl().cur.id == id;
 }
 
-char JumpLetter(const std::string& s) {
-  for (unsigned char const c : s) {
-    if (std::isalpha(c) != 0) return static_cast<char>(std::toupper(c));
-    if (c >= 0x80) return '#';
-    if (std::isdigit(c) != 0) return '#';
-  }
-  return '#';
+wchar_t JumpLetter(const std::string& s) {
+  std::wstring const title = Wide(vw::Trim(s));
+  if (title.empty()) return L'#';
+  wchar_t const first = title.front();
+  if (first >= L'a' && first <= L'z') return static_cast<wchar_t>(first - L'a' + L'A');
+  if (first >= L'A' && first <= L'Z') return first;
+  // Symbols and digits belong to #, including Unicode punctuation and numerals.
+  WORD type = 0;
+  GetStringTypeW(CT_CTYPE1, &first, 1, &type);
+  return (type & C1_ALPHA) != 0 ? L'\u03A9' : L'#';
 }
 
 const wchar_t* TrackSortName(TrackSort s) {
@@ -152,32 +159,6 @@ std::vector<int> OrderedAlbumTracks(const vw::AlbumInfo& a) {
     return vw::CompareNoCase(x.title, y.title) < 0;
   });
   return v;
-}
-
-// Tracks of one album share one picture, so the key is the album when there is one.
-namespace {
-std::string CoverKey(const vw::Track& t) {
-  if (!t.cover.externalPath.empty()) return "F|" + t.cover.externalPath;
-  if (t.album != "Unknown Album" && !t.albumKey.empty()) return "A|" + t.albumKey;
-  return "T|" + t.path;
-}
-
-}  // namespace
-
-void FillCover(ItemData& d, const vw::Track& t, int px) {
-  if (!t.cover.valid()) {
-    d.imageKey.clear();
-    d.imageLoader = nullptr;
-    return;
-  }
-  d.imageKey = CoverKey(t) + "|" + std::to_string(px);
-  d.imageLoader = [track = t, px]() -> DecodedImage {
-    if (!track.cover.externalPath.empty())
-      return DecodeImageFile(vw::Widen(track.cover.externalPath).c_str(), static_cast<UINT>(px));
-    std::vector<uint8_t> bytes = vw::ReadCoverBytes(track);
-    if (bytes.empty()) return {};
-    return DecodeImageMemory(bytes.data(), bytes.size(), static_cast<UINT>(px));
-  };
 }
 
 }  // namespace cr

@@ -10,6 +10,31 @@
 
 include_guard(GLOBAL)
 
+# Stable upstream release, unchanged. Used under MPL-1.1 (see the packaged notice).
+# Keep its optional tools/tests out of the application build.
+block()
+  set(BUILD_TESTING OFF)
+  set(BUILD_BINDINGS OFF)
+  set(BUILD_EXAMPLES OFF)
+  set(BUILD_SHARED_LIBS OFF)
+  set(ENABLE_STATIC_RUNTIME ON)
+  set(WITH_ZLIB OFF)
+  set(WITH_APE OFF)
+  set(WITH_ASF OFF)
+  set(WITH_DSF OFF)
+  set(WITH_MATROSKA OFF)
+  set(WITH_MOD OFF)
+  set(WITH_SHORTEN OFF)
+  set(WITH_TRUEAUDIO OFF)
+  add_subdirectory("${PROJECT_SOURCE_DIR}/third_party/taglib-2.3.2"
+                   "${PROJECT_BINARY_DIR}/taglib" EXCLUDE_FROM_ALL)
+endblock()
+target_include_directories(tag SYSTEM INTERFACE
+  "$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/third_party/taglib-2.3.2/taglib>"
+  "$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/third_party/taglib-2.3.2/taglib/toolkit>"
+  "$<BUILD_INTERFACE:${PROJECT_BINARY_DIR}/taglib>"
+  "$<BUILD_INTERFACE:${PROJECT_BINARY_DIR}/taglib/taglib>")
+
 set(VW_THIRD_PARTY_DIR "${PROJECT_SOURCE_DIR}/third_party")
 
 add_library(vw_third_party INTERFACE)

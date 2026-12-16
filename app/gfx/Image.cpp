@@ -1,32 +1,78 @@
 #include "gfx/Image.h"
 
+#include "gfx/Accent.h"
+#include "gfx/LagLog.h"
+
 #include <shlwapi.h>
 
 #include <algorithm>
+#include <chrono>
 #include <limits>
 
 namespace cr {
 
 namespace {
 
-// An eight-bit channel is exactly representable as float before normalization.
-constexpr float ChannelFraction(uint8_t channel) {
-  return static_cast<float>(channel) / 255.0f;
+// One factory for every decode: it is free-threaded and creating one costs more than a small cover
+// takes to decode. It is deliberately never released (the process is ending when it would be).
+ComPtr<IWICImagingFactory> Factory() {
+  static IWICImagingFactory* const shared = [] {
+    IWICImagingFactory* f = nullptr;
+    if (FAILED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER,
+                                IID_PPV_ARGS(&f))))
+      return static_cast<IWICImagingFactory*>(nullptr);
+    return f;
+  }();
+  return shared;
 }
 
-ComPtr<IWICImagingFactory> Factory() {
-  ComPtr<IWICImagingFactory> f;
-  CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&f));
-  return f;
+// A JPEG decoder can produce a picture 1/2, 1/4 or 1/8 the size directly (the inverse transform
+// simply works on fewer coefficients), which skips most of a full-size decode. Returns the
+// smallest such picture that is still at least `target` wide, or null when the codec cannot (PNG,
+// ...) or the picture is already small. The caller scales the rest of the way.
+ComPtr<IWICBitmapSource> DecodeReduced(IWICImagingFactory* f, IWICBitmapFrameDecode* frame, UINT w,
+                                       UINT h, UINT target) {
+  ComPtr<IWICBitmapSourceTransform> tr;
+  if (FAILED(frame->QueryInterface(IID_PPV_ARGS(&tr)))) return nullptr;
+  for (UINT const divisor : {8u, 4u, 2u}) {
+    UINT rw = (w + divisor - 1) / divisor;
+    UINT rh = (h + divisor - 1) / divisor;
+    if (rw < target) continue;
+    if (FAILED(tr->GetClosestSize(&rw, &rh)) || rw < target || rw >= w || rh == 0) continue;
+    WICPixelFormatGUID format = GUID_WICPixelFormat32bppPBGRA;
+    if (FAILED(tr->GetClosestPixelFormat(&format))) continue;
+    ComPtr<IWICBitmap> bmp;
+    if (FAILED(f->CreateBitmap(rw, rh, format, WICBitmapCacheOnLoad, &bmp))) return nullptr;
+    ComPtr<IWICBitmapLock> lock;
+    WICRect const all{0, 0, static_cast<INT>(rw), static_cast<INT>(rh)};
+    UINT stride = 0, size = 0;
+    BYTE* data = nullptr;
+    if (FAILED(bmp->Lock(&all, WICBitmapLockWrite, &lock)) || FAILED(lock->GetStride(&stride)) ||
+        FAILED(lock->GetDataPointer(&size, &data)))
+      return nullptr;
+    WICPixelFormatGUID got = format;
+    HRESULT const hr =
+        tr->CopyPixels(nullptr, rw, rh, &got, WICBitmapTransformRotate0, stride, size, data);
+    if (FAILED(hr) || got != format) return nullptr;
+    lock.Reset();
+    return bmp;
+  }
+  return nullptr;
 }
 
 DecodedImage Convert(IWICImagingFactory* f, IWICBitmapDecoder* dec, UINT targetWidth) {
   DecodedImage out;
+  auto const t0 = std::chrono::steady_clock::now();
   ComPtr<IWICBitmapFrameDecode> frame;
   if ((dec == nullptr) || FAILED(dec->GetFrame(0, &frame))) return out;
   UINT w = 0, h = 0;
   if (FAILED(frame->GetSize(&w, &h)) || w == 0 || h == 0) return out;
+  UINT const srcW = w, srcH = h;
   ComPtr<IWICBitmapSource> src = frame;
+  if (targetWidth > 0 && w > targetWidth) {
+    ComPtr<IWICBitmapSource> const reduced = DecodeReduced(f, frame.Get(), w, h, targetWidth);
+    if (reduced != nullptr && SUCCEEDED(reduced->GetSize(&w, &h))) src = reduced;
+  }
   if (targetWidth > 0 && w > targetWidth) {
     UINT const th =
         std::max<UINT>(1, static_cast<UINT>(static_cast<unsigned long long>(h) * targetWidth / w));
@@ -54,25 +100,16 @@ DecodedImage Convert(IWICImagingFactory* f, IWICBitmapDecoder* dec, UINT targetW
     out.bgra.clear();
     return out;
   }
+  auto const t1 = std::chrono::steady_clock::now();
   out.width = w;
   out.height = h;
-  // dominant colour: the average of the pixels, weighted by how colourful and bright they are (grey
-  // pixels count for little)
-  double sr = 0, sg = 0, sb = 0, sw = 0;
-  for (size_t i = 0; i + 3 < out.bgra.size(); i += size_t{4} * 7) {
-    const float b = ChannelFraction(out.bgra[i]), g = ChannelFraction(out.bgra[i + 1]),
-                r = ChannelFraction(out.bgra[i + 2]);
-    const float mx = std::max({r, g, b}), mn = std::min({r, g, b});
-    float const wgt = (mx - mn) * (0.25f + mx) + 0.02f;
-    sr += r * wgt;
-    sg += g * wgt;
-    sb += b * wgt;
-    sw += wgt;
-  }
-  if (sw > 0) {
-    out.accent[0] = static_cast<float>(sr / sw);
-    out.accent[1] = static_cast<float>(sg / sw);
-    out.accent[2] = static_cast<float>(sb / sw);
+  ComputeAccent(out.bgra, out.accent, out.width);  // the picture's colour, for the controls and the glow
+  if (lag::Enabled()) {
+    auto const ms = [](auto a, auto b) {
+      return std::chrono::duration<double, std::milli>(b - a).count();
+    };
+    lag::Note("cover pixels: {}x{} -> {}x{}, decode+scale {:.1f} ms, accent {:.1f} ms", srcW, srcH,
+              w, h, ms(t0, t1), ms(t1, std::chrono::steady_clock::now()));
   }
   return out;
 }

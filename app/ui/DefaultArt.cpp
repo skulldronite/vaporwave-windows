@@ -1,74 +1,119 @@
 #include "ui/DefaultArt.h"
 
+#include "core/App.h"
+
 #include <algorithm>
 
 namespace cr {
-
 namespace {
-struct Note {
-  uint32_t gen = 0;
-  ComPtr<ID2D1Geometry> geo;
-  ComPtr<ID2D1StrokeStyle> stroke;
-  D2D1_RECT_F bounds{};
-};
 
-bool Build(Note& note, Gfx const& g) {
-  note = Note{};
-  note.gen = g.generation();
-  ComPtr<IDWriteFontCollection> col;
-  if (FAILED(g.dw()->GetSystemFontCollection(&col, FALSE))) return false;
-  UINT32 idx = 0;
-  BOOL ex = FALSE;
-  col->FindFamilyName(L"Segoe UI Symbol", &idx, &ex);
-  if (ex == 0) return false;
-  ComPtr<IDWriteFontFamily> fam;
-  ComPtr<IDWriteFont> font;
-  ComPtr<IDWriteFontFace> face;
-  if (FAILED(col->GetFontFamily(idx, &fam)) ||
-      FAILED(fam->GetFirstMatchingFont(DWRITE_FONT_WEIGHT_NORMAL, DWRITE_FONT_STRETCH_NORMAL,
-                                       DWRITE_FONT_STYLE_NORMAL, &font)) ||
-      FAILED(font->CreateFontFace(&face)))
-    return false;
-  UINT32 const cp = 0x266A;
-  UINT16 glyph = 0;
-  face->GetGlyphIndices(&cp, 1, &glyph);
-  ComPtr<ID2D1PathGeometry> pg;
+// The note, drawn in a 1 x 1 square. A path belongs to the Direct2D factory, not to the
+// graphics device, so it survives device recovery. A new factory requires new geometry.
+ID2D1PathGeometry* NoteShape() {
+  static ComPtr<ID2D1PathGeometry> note;
+  static ComPtr<ID2D1Factory1> factory;
+  if (H() == nullptr) return nullptr;
+  if (factory.Get() != H()->gfx().d2d()) {
+    note.Reset();
+    factory = H()->gfx().d2d();
+  }
+  if (note != nullptr) return note.Get();
+  ComPtr<ID2D1PathGeometry> geometry;
   ComPtr<ID2D1GeometrySink> sink;
-  if (FAILED(g.d2d()->CreatePathGeometry(&pg)) || FAILED(pg->Open(&sink))) return false;
-  if (FAILED(
-          face->GetGlyphRunOutline(100.0f, &glyph, nullptr, nullptr, 1, FALSE, FALSE, sink.Get())))
-    return false;
-  sink->Close();
-  ComPtr<ID2D1TransformedGeometry>
-      wide;  // the font's note is tall and narrow: a fuller, wider note reads better
-  if (FAILED(g.d2d()->CreateTransformedGeometry(pg.Get(), D2D1::Matrix3x2F::Scale(1.25f, 1.0f),
-                                                &wide)))
-    return false;
-  wide->GetBounds(nullptr, &note.bounds);
-  note.geo = wide;
-  g.d2d()->CreateStrokeStyle(
-      D2D1::StrokeStyleProperties(D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND,
-                                  D2D1_LINE_JOIN_ROUND),
-      nullptr, 0, &note.stroke);
-  return true;
+  if (FAILED(H()->gfx().d2d()->CreatePathGeometry(&geometry)) || FAILED(geometry->Open(&sink)))
+    return nullptr;
+  auto const at = [](float x, float y) { return D2D1::Point2F(x, y); };
+  auto const curve = [&](D2D1_POINT_2F a, D2D1_POINT_2F b, D2D1_POINT_2F c) {
+    sink->AddBezier(D2D1::BezierSegment(a, b, c));
+  };
+  sink->SetFillMode(D2D1_FILL_MODE_WINDING);
+  sink->BeginFigure(at(0.474f, 0.285f), D2D1_FIGURE_BEGIN_FILLED);
+  curve(at(0.474f, 0.230f), at(0.500f, 0.205f), at(0.545f, 0.205f));  // the stem's rounded top
+  curve(at(0.600f, 0.205f), at(0.650f, 0.268f), at(0.715f, 0.290f));  // the flag, upper edge
+  curve(at(0.760f, 0.305f), at(0.790f, 0.290f), at(0.790f, 0.325f));  // its tip
+  curve(at(0.790f, 0.370f), at(0.745f, 0.395f), at(0.690f, 0.400f));  // lower edge, back
+  curve(at(0.640f, 0.405f), at(0.600f, 0.390f), at(0.555f, 0.372f));  // to the stem
+  sink->AddLine(at(0.555f, 0.640f));
+  curve(at(0.555f, 0.730f), at(0.500f, 0.805f), at(0.400f, 0.805f));  // the head, bottom
+  curve(at(0.300f, 0.805f), at(0.243f, 0.745f), at(0.250f, 0.675f));  // left side
+  curve(at(0.258f, 0.600f), at(0.330f, 0.552f), at(0.405f, 0.552f));  // top
+  curve(at(0.440f, 0.552f), at(0.474f, 0.556f), at(0.474f, 0.560f));  // to the stem
+  sink->EndFigure(D2D1_FIGURE_END_CLOSED);
+  if (FAILED(sink->Close())) return nullptr;
+  note = std::move(geometry);
+  return note.Get();
 }
+
+ID2D1StrokeStyle* RoundStroke() {
+  static ComPtr<ID2D1StrokeStyle> style;
+  static ComPtr<ID2D1Factory1> factory;
+  if (H() == nullptr) return nullptr;
+  if (factory.Get() != H()->gfx().d2d()) {
+    style.Reset();
+    factory = H()->gfx().d2d();
+  }
+  if (style == nullptr)
+    H()->gfx().d2d()->CreateStrokeStyle(
+        D2D1::StrokeStyleProperties(D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND,
+                                    D2D1_CAP_STYLE_ROUND, D2D1_LINE_JOIN_ROUND),
+        nullptr, 0, &style);
+  return style.Get();
+}
+
+D2D1_COLOR_F Of(Color c) { return D2D1::ColorF(c.r, c.g, c.b, c.a); }
+
+Color ArtAccent() {
+  return Pal().primary;
+}
+
 }  // namespace
 
-void DrawNoArt(Painter& p, Rect r, float radius) {
-  static Note note;
-  Color const bg = Pal().dark ? Rgb(0x1F1F28) : Rgb(0xEEECF2);
-  Color const fg = Pal().dark ? Rgb(0xFFFFFF) : Rgb(0x101014);
-  p.fillRound(r, radius, bg);
-  if (((note.geo == nullptr) || note.gen != H()->gfx().generation()) && (!Build(note, H()->gfx())))
-    return;
+bool NoArtAccent(float rgb[3]) {
+  Color const accent = ArtAccent();
+  rgb[0] = accent.r;
+  rgb[1] = accent.g;
+  rgb[2] = accent.b;
+  return true;
+}
 
-  float const h = note.bounds.bottom - note.bounds.top;
-  if (h <= 0) return;
-  float const scale = r.h * 0.52f / h;
-  float const tx = r.w / 2 - (note.bounds.left + note.bounds.right) / 2 * scale;
-  float const ty = r.h / 2 - (note.bounds.top + note.bounds.bottom) / 2 * scale;
-  float const lineW = std::max(1.2f, r.h * 0.029f);  // an even stroke whatever the size
-  p.strokeGeometry(note.geo.Get(), note.stroke.Get(), scale, tx, ty, lineW / scale, fg);
+// The tile follows the theme: a dark tinted tile with a bright note in the dark
+// theme, a pale tinted tile with a softer note in the light one.
+void DrawNoArt(Painter& p, Rect r, float radius) {
+  DrawNoArt(p, r, radius, ArtAccent());
+}
+
+void DrawNoArt(Painter& p, Rect r, float radius, Color accent) {
+  if (r.w <= 0 || r.h <= 0) return;
+  ID2D1PathGeometry* note = NoteShape();
+  Palette const& pal = Pal();
+  float h = 0, s = 0, v = 0;
+  ToHsv(accent, h, s, v);
+  Color const white{.r = 1, .g = 1, .b = 1, .a = 1};
+  Color const tile = pal.dark ? FromHsv(h, 0.55f, 0.07f) : FromHsv(h, 0.10f, 0.96f);
+  p.fillRound(r, radius, tile);
+  if (note == nullptr) return;
+  float const size = std::min(r.w, r.h);
+  float const x = r.x + (r.w - size) / 2, y = r.y + (r.h - size) / 2;
+  // the body: bright in the middle of the head, the theme's colour towards the edge
+  Color const centre = Mix(accent, white, pal.dark ? 0.82f : 0.55f);
+  Color const middle = Mix(accent, white, pal.dark ? 0.35f : 0.18f);
+  Color const edge = pal.dark ? accent : FromHsv(h, s, v * 0.92f);
+  D2D1_GRADIENT_STOP const stops[] = {{0.0f, Of(centre)}, {0.55f, Of(middle)}, {1.0f, Of(edge)}};
+  ComPtr<ID2D1GradientStopCollection> collection;
+  ComPtr<ID2D1RadialGradientBrush> brush;
+  ID2D1DeviceContext* dc = p.dc();
+  if (FAILED(dc->CreateGradientStopCollection(stops, 3, &collection)) ||
+      FAILED(dc->CreateRadialGradientBrush(
+          D2D1::RadialGradientBrushProperties(D2D1::Point2F(0.40f, 0.66f), D2D1::Point2F(0, 0),
+                                              0.50f, 0.50f),
+          collection.Get(), &brush)))
+    return;
+  D2D1_MATRIX_3X2_F old;
+  dc->GetTransform(&old);
+  dc->SetTransform(D2D1::Matrix3x2F::Scale(size, size) * D2D1::Matrix3x2F::Translation(x, y) * old);
+  dc->FillGeometry(note, brush.Get());
+  dc->SetTransform(old);
+  p.strokeGeometry(note, RoundStroke(), size, x, y, 0.010f, WithAlpha(accent, 0.9f));
 }
 
 }  // namespace cr

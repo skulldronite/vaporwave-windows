@@ -1,24 +1,13 @@
 #include "ui/VolumeButton.h"
 
+#include "ui/PathGeometry.h"
+
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <utility>
 
 namespace cr {
-namespace {
-void StrokeSegment(Painter& painter, Point from, Point to, float thickness, Color ink) {
-  float const dx = to.x - from.x, dy = to.y - from.y;
-  float const length = std::hypot(dx, dy);
-  if (length < 0.001f || thickness < 0.001f) return;
-  float const ox = -dy * thickness / (2 * length), oy = dx * thickness / (2 * length);
-  painter.fillPolygon(
-      {Point{.x = from.x + ox, .y = from.y + oy}, Point{.x = to.x + ox, .y = to.y + oy},
-       Point{.x = to.x - ox, .y = to.y - oy}, Point{.x = from.x - ox, .y = from.y - oy}},
-      ink);
-  painter.fillEllipse(from, thickness / 2, thickness / 2, ink);
-  painter.fillEllipse(to, thickness / 2, thickness / 2, ink);
-}
-}  // namespace
 VolumeButton::VolumeButton(float iconSize, float box, std::function<void()> click)
     : IconButton(L"", iconSize, box, std::move(click)), m_size(iconSize * 1.15f) {}
 void VolumeButton::setLevel(float volume) {
@@ -46,21 +35,19 @@ void VolumeButton::setLevel(float volume) {
   }
   invalidate();
 }
-void VolumeButton::paintGlyph(Painter& painter, Rect rect, Color ink) {
+void VolumeButton::buildShapes(Rect rect, float muted) {
   float const size = m_size;
   Point const origin{.x = (rect.w - size) / 2, .y = (rect.h - size) / 2};
   auto const point = [&](float x, float y) {
     return Point{.x = origin.x + x * size, .y = origin.y + y * size};
   };
-  painter.fillPolygon({point(0.12f, 0.38f), point(0.30f, 0.38f), point(0.46f, 0.20f),
-                       point(0.46f, 0.80f), point(0.30f, 0.62f), point(0.12f, 0.62f)},
-                      ink);
-  float const muted = m_muted.value();
+  if (m_stroke == nullptr) m_stroke = MakeRoundStroke();
+  std::array<Point, 6> const speaker{point(0.12f, 0.38f), point(0.30f, 0.38f), point(0.46f, 0.20f),
+                                     point(0.46f, 0.80f), point(0.30f, 0.62f), point(0.12f, 0.62f)};
+  m_body = MakePolyPath(speaker, true);
+  // Each wave is an arc of 18 points that slides into a cross-bar as the sound is muted.
   for (int bar = 0; bar < 3; ++bar) {
-    float const alpha = m_bars[bar].value();
-    Color const color = WithAlpha(ink, ink.a * (bar == 0 ? alpha : alpha + (1 - alpha) * muted));
-    float const thickness = size * 0.05f * (bar == 0 ? 1 - muted : 1.0f);
-    Point previous{};
+    std::array<Point, 18> wave{};
     for (int sample = 0; sample < 18; ++sample) {
       float const t = static_cast<float>(sample) / 17;
       float const angle = (-45.0f + 90 * t) * 0.0174532925199433f;
@@ -71,11 +58,26 @@ void VolumeButton::paintGlyph(Painter& painter, Rect rect, Color ink) {
         cross = point(0.62f + 0.20f * t, 0.40f + 0.20f * t);
       else if (bar == 2)
         cross = point(0.82f - 0.20f * t, 0.40f + 0.20f * t);
-      Point const current{.x = arc.x + (cross.x - arc.x) * muted,
-                          .y = arc.y + (cross.y - arc.y) * muted};
-      if (sample > 0) StrokeSegment(painter, previous, current, thickness, color);
-      previous = current;
+      wave[static_cast<size_t>(sample)] = Point{.x = arc.x + (cross.x - arc.x) * muted,
+                                                .y = arc.y + (cross.y - arc.y) * muted};
     }
+    m_waves[bar] = MakePolyPath(wave, false);
+  }
+  m_builtMuted = muted;
+  m_builtW = rect.w;
+  m_builtH = rect.h;
+}
+void VolumeButton::paintGlyph(Painter& painter, Rect rect, Color ink) {
+  float const muted = m_muted.value();
+  if (m_body == nullptr || muted != m_builtMuted || rect.w != m_builtW || rect.h != m_builtH)
+    buildShapes(rect, muted);
+  painter.fillGeometry(m_body.Get(), ink);
+  for (int bar = 0; bar < 3; ++bar) {
+    float const alpha = m_bars[bar].value();
+    Color const color = WithAlpha(ink, ink.a * (bar == 0 ? alpha : alpha + (1 - alpha) * muted));
+    float const thickness = m_size * 0.05f * (bar == 0 ? 1 - muted : 1.0f);
+    if (thickness < 0.001f || m_waves[bar] == nullptr) continue;
+    painter.strokeGeometry(m_waves[bar].Get(), m_stroke.Get(), 1, 0, 0, thickness, color);
   }
 }
 }  // namespace cr

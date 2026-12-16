@@ -2,6 +2,8 @@
 #include "util/Text.h"
 
 #include <algorithm>
+#include <chrono>
+#include <string>
 
 namespace vw {
 
@@ -27,7 +29,7 @@ bool IsPlayableExtension(const std::wstring& e) {
   return IsScannableExtension(e) || e == L".aac" || e == L".mp4" || e == L".wma" || e == L".oga";
 }
 
-bool ReadTrackInfo(const fs::path& file, Track& output) {
+bool ReadTrackInfo(const fs::path& file, Track& output, bool requireAudio) {
   const FileReader r(file);
   if (!r.ok()) return false;
   Track t;
@@ -38,8 +40,8 @@ bool ReadTrackInfo(const fs::path& file, Track& output) {
   bool ok = false;
   if (ext == L".mp3") {
     t.format = "MP3";
-    ReadMp3(r, t);
-    ok = true;
+    bool const framed = ReadMp3(r, t);
+    ok = framed || !requireAudio;
   } else if (ext == L".flac") {
     t.format = "FLAC";
     ok = ReadFlac(r, t);
@@ -114,14 +116,33 @@ std::string FindFolderCover(const fs::path& audioFile) {
   static const wchar_t* names[] = {L"cover",    L"folder",        L"front",  L"album",
                                    L"albumart", L"albumartsmall", L"artwork"};
   static const wchar_t* exts[] = {L".jpg", L".jpeg", L".png"};
+  // A scan asks about every song of a folder one after the other, and each answer costs 21 file
+  // lookups. Each thread remembers the last folder it looked at for a short while (short, so a
+  // cover added later is found by the next scan).
+  struct Remembered {
+    fs::path dir;
+    std::string result;
+    std::chrono::steady_clock::time_point when{};
+  };
+  thread_local Remembered last;
+  auto const now = std::chrono::steady_clock::now();
+  fs::path dir = audioFile.parent_path();
+  if (!last.dir.empty() && last.dir == dir && now - last.when < std::chrono::seconds(2))
+    return last.result;
   std::error_code ec;
-  fs::path const dir = audioFile.parent_path();
-  for (const auto* n : names)
+  std::string found;
+  for (const auto* n : names) {
     for (const auto* e : exts) {
       fs::path const p = dir / (std::wstring(n) + e);
-      if (fs::exists(p, ec)) return PathToUtf8(p);
+      if (fs::exists(p, ec)) {
+        found = PathToUtf8(p);
+        break;
+      }
     }
-  return {};
+    if (!found.empty()) break;
+  }
+  last = Remembered{.dir = std::move(dir), .result = found, .when = now};
+  return found;
 }
 
 }  // namespace vw

@@ -3,6 +3,7 @@
 #include "util/Text.h"
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 
 namespace vw {
@@ -31,6 +32,7 @@ void AudioEngine::load(const std::string& path, double hint, double startSec, bo
     m_loadFailed = false;
     m_playing = autoplay;
     m_pending.serial = ++m_serial;
+    m_seekApplied = m_seekIssued.load();  // a load replaces any seek still on its way
   }
   m_cv.notify_one();
 }
@@ -48,6 +50,7 @@ void AudioEngine::clear() {
     m_posSec = 0;
     m_durationSec = 0;
     m_pending.serial = ++m_serial;
+    m_seekApplied = m_seekIssued.load();
   }
   m_cv.notify_one();
 }
@@ -75,9 +78,17 @@ void AudioEngine::seek(double sec) {
     std::scoped_lock const lk(m_cmdMutex);
     m_pending.hasSeek = true;
     m_pending.seekSec = sec;
+    m_seekTarget = sec;
+    m_pending.seekId = ++m_seekIssued;
   }
   m_trackEnded = false;
   m_cv.notify_one();
+}
+
+void AudioEngine::markSeekApplied(uint64_t id) {
+  uint64_t current = m_seekApplied.load();
+  while (current < id && !m_seekApplied.compare_exchange_weak(current, id)) {
+  }
 }
 
 // Parameters
@@ -109,8 +120,19 @@ float AudioEngine::eqFrequency(int band) {
   static const float f[kEqBands] = {32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 16000};
   return (band >= 0 && band < kEqBands) ? f[band] : 1000.0f;
 }
+int64_t AudioEngine::SteadyMs() {
+  return std::chrono::duration_cast<std::chrono::milliseconds>(
+             std::chrono::steady_clock::now().time_since_epoch())
+      .count();
+}
 void AudioEngine::spectrum(float* out, int count) const {
+  m_spectrumReadMs.store(SteadyMs(), std::memory_order_relaxed);
+  m_networkRequested.store(false, std::memory_order_release);
   m->spectrum.read(out, count);
 }
-
+uint64_t AudioEngine::networkSpectrum(float* out, int count) const {
+  m_spectrumReadMs.store(SteadyMs(), std::memory_order_relaxed);
+  m_networkRequested.store(true, std::memory_order_release);
+  return m->spectrum.readNetwork(out, count);
+}
 }  // namespace vw

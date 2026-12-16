@@ -19,6 +19,7 @@ bool ReadWav(const FileReader& r, Track& t) {
   uint32_t byteRate = 0;
   uint64_t dataSize = 0;
   bool haveFmt = false;
+  bool haveStandardTrack = false;
   while (pos + 8 <= r.size) {
     uint8_t ch[8];
     if (!r.read(pos, ch, 8)) break;
@@ -62,7 +63,10 @@ bool ReadWav(const FileReader& r, Track& t) {
             t.genreRaw = val;
           else if (std::memcmp(&d[p], "ICRD", 4) == 0)
             t.year = LeadingInt(val);
-          else if (std::memcmp(&d[p], "ITRK", 4) == 0)
+          else if (std::memcmp(&d[p], "IPRT", 4) == 0) {
+            t.trackNo = LeadingInt(val);
+            haveStandardTrack = true;
+          } else if (!haveStandardTrack && std::memcmp(&d[p], "ITRK", 4) == 0)
             t.trackNo = LeadingInt(val);
           p += 8 + l + (l & 1u);
         }

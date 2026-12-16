@@ -35,12 +35,17 @@ void Library::scanThread(bool full) {
   if (!apartment.ok()) throw std::runtime_error("cannot initialize scan apartment");
   auto const t0 = std::chrono::steady_clock::now();
   std::vector<std::string> folders;
-  std::unordered_map<TrackId, Track> cache;
+  // What the previous scan found: the snapshot already holds every track, so it doubles as the
+  // cache (no second copy of the library is kept).
+  std::shared_ptr<const LibrarySnapshot> prior;
   {
     std::scoped_lock const lock(m_mutex);
     folders = m_folders;
-    if (!full) cache = m_cache;
+    if (!full) prior = m_snapshot;
   }
+  auto const cached = [&prior](TrackId id) -> const Track* {
+    return prior ? prior->find(id) : nullptr;
+  };
 
   struct Item {
     fs::path path;
@@ -78,7 +83,7 @@ void Library::scanThread(bool full) {
   }
   m_scanTotal = static_cast<int>(items.size());
 
-  const bool progressive = cache.empty();
+  const bool progressive = !prior || prior->tracks.empty();
   std::vector<std::optional<Track>> results(items.size());
   auto ready = std::make_unique<std::atomic<uint8_t>[]>(items.size());
   for (size_t i = 0; i < items.size(); ++i)
@@ -98,16 +103,16 @@ void Library::scanThread(bool full) {
         if (i >= items.size()) break;
         const Item& it = items[i];
         TrackId const id = Fnv1a64(Lower(PathToUtf8(it.path)));
-        auto const c = cache.find(id);
-        if (c != cache.end() && c->second.sizeBytes == it.size && c->second.mtime == it.mtime) {
-          results[i] = c->second;
+        const Track* const c = cached(id);
+        if (c != nullptr && c->sizeBytes == it.size && c->mtime == it.mtime) {
+          results[i] = *c;
         } else {
           Track t;
-          if (ReadTrackInfo(it.path, t)) {
+          if (ReadTrackInfo(it.path, t, true)) {
             t.sizeBytes = it.size;
             t.mtime = it.mtime;
-            t.dateAdded = (c != cache.end() && c->second.dateAdded) ? c->second.dateAdded
-                                                                    : CreationUnixSeconds(it.path);
+            t.dateAdded = (c != nullptr && c->dateAdded) ? c->dateAdded
+                                                         : CreationUnixSeconds(it.path);
             if (t.dateAdded == 0)
               t.dateAdded =
                   static_cast<int64_t>(std::chrono::duration_cast<std::chrono::seconds>(
@@ -139,16 +144,32 @@ void Library::scanThread(bool full) {
   // First run (no cache): show tracks as they are found. Done from this thread only; a slot is read
   // only after its worker flagged it ready.
   if (progressive) {
+    // Every partial snapshot copies and re-sorts all tracks found so far, so a big library must not
+    // pay that twice a second: nothing is built when nothing new arrived, and the pause grows with
+    // what a build costs (building takes at most about a tenth of the time).
+    auto pause = std::chrono::milliseconds(500);
+    int published = 0;
     while (!m_cancel && m_scanDone.load() < static_cast<int>(items.size())) {
-      std::this_thread::sleep_for(std::chrono::milliseconds(500));
-      if (m_scanDone.load() < 48) continue;
+      // wait in short steps so the end of the scan is noticed at once
+      for (auto waited = std::chrono::milliseconds(0);
+           waited < pause && !m_cancel && m_scanDone.load() < static_cast<int>(items.size());
+           waited += std::chrono::milliseconds(50))
+        std::this_thread::sleep_for(std::chrono::milliseconds(50));
+      int const done = m_scanDone.load();
+      if (done >= static_cast<int>(items.size())) break;  // the final snapshot follows
+      if (done < 48 || done == published) continue;
+      auto const begin = std::chrono::steady_clock::now();
       std::vector<Track> partial;
       for (size_t i = 0; i < items.size(); ++i)
         if (ready[i].load(std::memory_order_acquire) != 0) {
           const auto& result = results[i];
           if (result.has_value()) partial.push_back(result.value());
         }
+      published = done;
       if (!partial.empty()) publish(BuildSnapshot(std::move(partial), ++m_version));
+      auto const spent = std::chrono::steady_clock::now() - begin;
+      pause = std::max(std::chrono::milliseconds(500),
+                       std::chrono::duration_cast<std::chrono::milliseconds>(spent * 10));
     }
   }
   for (auto& th : pool)
@@ -161,13 +182,8 @@ void Library::scanThread(bool full) {
     for (auto& r : results)
       if (r) tracks.push_back(std::move(*r));
     auto const snap = BuildSnapshot(std::move(tracks), ++m_version);
-    {
-      std::scoped_lock const lock(m_mutex);
-      m_cache.clear();
-      for (const Track& t : snap->tracks)
-        m_cache[t.id] = t;
-      m_snapshot = snap;
-    }
+    prior.reset();  // the old snapshot is no longer needed once the new one is built
+    publish(snap);
     saveCache(*snap);
     auto const ms =
         std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t0)

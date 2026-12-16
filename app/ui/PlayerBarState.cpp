@@ -3,6 +3,7 @@
 #include "ui/MatIcons.h"
 #include "ui/NowPlaying.h"
 #include "ui/PlayerBar.h"
+#include "ui/TempoModes.h"
 #include "util/Text.h"
 
 #include <algorithm>
@@ -47,7 +48,8 @@ void PlayerBar::updateTrack() {
 void PlayerBar::tick() {
   auto const& c = Ctl();
   bool dirty = false;
-  if (m_seenTrack != c.trackSerial || m_lastHas != c.hasCur) {
+  bool const trackChanged = m_seenTrack != c.trackSerial || m_lastHas != c.hasCur;
+  if (trackChanged) {
     m_seenTrack = c.trackSerial;
     m_lastHas = c.hasCur;
     updateTrack();
@@ -65,16 +67,13 @@ void PlayerBar::tick() {
   bool const shuf = c.queue.shuffle();
   if (shuf != m_lastShuffle) {
     m_lastShuffle = shuf;
-    m_shuffle->setActive(shuf);
-    if (m_ready) m_shuffle->play(IconButton::Fx::Flip);
+    m_shuffle->setShuffleState(shuf, m_ready);
     dirty = true;
   }
   int const rep = static_cast<int>(c.queue.repeat());
   if (rep != m_lastRepeat) {
     m_lastRepeat = rep;
-    m_repeat->setActive(rep != 0);
-    m_repeat->setBadge(rep == 2 ? L"1" : L"");
-    if (m_ready) m_repeat->play(IconButton::Fx::Bump);
+    m_repeat->setRepeatState(rep, m_ready);
     if (rep == 0)
       m_repeat->a11y.name = L"Repeat off";
     else if (rep == 1)
@@ -84,12 +83,10 @@ void PlayerBar::tick() {
     dirty = true;
   }
   bool const fav = c.hasCur && c.user.isFavourite(c.cur.id);
+  m_heart->setHeartState(fav, m_ready && !trackChanged);
   if (fav != m_lastFav || m_seenUser != c.userSerial) {
     m_seenUser = c.userSerial;
     m_lastFav = fav;
-    m_heart->setGlyph(fav ? mat::Favorite : mat::FavoriteBorder);
-    m_heart->setActive(fav);
-    if (m_ready && fav) m_heart->play(IconButton::Fx::Pop);
     dirty = true;
   }
   bool const muted = c.muted();
@@ -106,18 +103,14 @@ void PlayerBar::tick() {
     m_mute->setLevel(vol);
     dirty = true;
   }
-  float const sp = c.audio.speed();
-  if (sp != m_lastSpeed) {
+  float const sp = c.audio.speed(), pitch = c.audio.pitch();
+  if (sp != m_lastSpeed || pitch != m_lastPitch) {
     m_lastSpeed = sp;
-    const bool slow = std::abs(sp - 0.85f) < 0.01f, fast = std::abs(sp - 1.25f) < 0.01f;
-    m_slow->setActive(slow);
-    m_fast->setActive(fast);
-    if (m_ready) {
-      if (slow) m_slow->play(IconButton::Fx::Bump);
-      if (fast) m_fast->play(IconButton::Fx::Bump);
-    }
+    m_lastPitch = pitch;
     dirty = true;
   }
+  SyncTempoButton(*m_slow);
+  SyncTempoButton(*m_fast);
   bool const lyr = c.hasCur && c.lyrics.has;
   if (lyr != m_lastLyrics) {
     m_lastLyrics = lyr;
@@ -128,7 +121,7 @@ void PlayerBar::tick() {
   const double pos = c.hasCur ? c.audio.position() : 0.0, dur = c.hasCur ? c.audio.duration() : 0.0;
   if (!m_seek->dragging()) {
     float const v = dur > 0 ? static_cast<float>(pos / dur) : 0.0f;
-    if (std::fabs(v - m_seek->value()) > 0.0004f) {
+    if (m_seek->movesVisibly(v)) {
       m_seek->setValue(v);
       dirty = true;
     }

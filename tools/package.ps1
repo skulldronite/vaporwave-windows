@@ -23,6 +23,7 @@ $stage = Join-Path $stageRoot 'Vaporwave'
 New-Item -ItemType Directory -Path $stage | Out-Null
 try {
     Copy-Item -LiteralPath $exe -Destination $stage
+    Copy-Item -LiteralPath (Join-Path $root 'LICENSE') -Destination $stage
     $assets = Join-Path $stage 'assets'
     New-Item -ItemType Directory -Path $assets | Out-Null
     foreach ($font in 'vw_icons.ttf', 'alex_brush.ttf') {
@@ -42,6 +43,8 @@ try {
     foreach ($name in $licenses.Keys) {
         Copy-Item -LiteralPath (Join-Path $root $licenses[$name]) -Destination (Join-Path $notices $name)
     }
+    Copy-Item -LiteralPath (Join-Path $root 'third_party\taglib-2.3.2.tar.gz') -Destination $notices
+    Copy-Item -LiteralPath (Join-Path $root 'assets\licenses\taglib-NOTICE.txt') -Destination $notices
     foreach ($notice in 'alex-brush-OFL.txt', 'material-icons-LICENSE.txt', 'vaporwave-icons-NOTICE.txt') {
         Copy-Item -LiteralPath (Join-Path $root "assets\licenses\$notice") -Destination $notices
     }
@@ -50,7 +53,9 @@ try {
     if ($licenseStart -lt 0) { throw 'The bundled miniaudio license block is missing.' }
     $miniaudio.Substring($licenseStart).TrimEnd("*", "/", "`r", "`n") |
         Set-Content -LiteralPath (Join-Path $notices 'miniaudio-LICENSE.txt') -Encoding UTF8
-    Copy-Item -LiteralPath (Join-Path $root 'RELEASE.md') -Destination (Join-Path $stage 'README.txt')
+    $readme = Join-Path $root 'RELEASE.md'
+    if (-not (Test-Path -LiteralPath $readme -PathType Leaf)) { $readme = Join-Path $root 'README.md' }
+    Copy-Item -LiteralPath $readme -Destination (Join-Path $stage 'README.txt')
     if ($CertificateThumbprint) {
         & (Join-Path $PSScriptRoot 'release\Sign.ps1') -Directory $stage `
             -CertificateThumbprint $CertificateThumbprint -TimestampServer $TimestampServer

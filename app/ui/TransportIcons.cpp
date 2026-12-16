@@ -1,0 +1,144 @@
+// Native transport paths: the arrows move, rather than spinning a font glyph.
+#include "ui/Controls.h"
+
+#include <algorithm>
+#include <cmath>
+#include <numbers>
+
+namespace cr {
+namespace {
+Point Loop(float phase) {
+  float const angle = phase * 2 * std::numbers::pi_v<float>;
+  float const c = std::cos(angle), s = std::sin(angle);
+  return Point{.x = 12 + 7 * std::copysign(std::pow(std::abs(c), 0.45f), c),
+               .y = 12 + 6 * std::copysign(std::pow(std::abs(s), 0.45f), s)};
+}
+
+void Stroke(Painter& p, const std::vector<Point>& points, float width, Color ink) {
+  if (points.size() < 2) return;
+  ComPtr<ID2D1Factory> factory;
+  p.dc()->GetFactory(&factory);
+  ComPtr<ID2D1PathGeometry> geometry;
+  ComPtr<ID2D1GeometrySink> sink;
+  if (FAILED(factory->CreatePathGeometry(&geometry)) || FAILED(geometry->Open(&sink))) return;
+  sink->BeginFigure(D2D1::Point2F(points[0].x, points[0].y), D2D1_FIGURE_BEGIN_HOLLOW);
+  for (size_t i = 1; i < points.size(); ++i)
+    sink->AddLine(D2D1::Point2F(points[i].x, points[i].y));
+  sink->EndFigure(D2D1_FIGURE_END_OPEN);
+  if (FAILED(sink->Close())) return;
+  ComPtr<ID2D1StrokeStyle> style;
+  auto props = D2D1::StrokeStyleProperties();
+  props.startCap = props.endCap = D2D1_CAP_STYLE_ROUND;
+  props.lineJoin = D2D1_LINE_JOIN_ROUND;
+  factory->CreateStrokeStyle(props, nullptr, 0, &style);
+  p.strokeGeometry(geometry.Get(), style.Get(), 1, 0, 0, width, ink);
+}
+
+void Head(Painter& p, Point tip, Point tangent, Color ink) {
+  float const length = std::hypot(tangent.x, tangent.y);
+  if (length < 0.001f) return;
+  float const dx = tangent.x / length, dy = tangent.y / length;
+  Stroke(p, {{.x = tip.x - dx * 3 - dy * 2.4f, .y = tip.y - dy * 3 + dx * 2.4f},
+             tip,
+             {.x = tip.x - dx * 3 + dy * 2.4f, .y = tip.y - dy * 3 - dx * 2.4f}},
+         1.7f, ink);
+}
+}  // namespace
+
+void IconButton::setShuffleState(bool enabled, bool animate) {
+  m_transport = 1;
+  setNoShrink();
+  setActive(enabled);
+  if (animate) {
+    m_transportT.set(0);
+    m_transportT.animateTo(1, 600, EaseLinear);
+  } else {
+    m_transportT.set(1);
+  }
+  invalidate();
+}
+
+void IconButton::setRepeatState(int mode, bool animate) {
+  m_transport = 2;
+  setNoShrink();
+  m_previousRepeat = m_repeatMode;
+  m_repeatMode = mode;
+  setActive(mode != 0);
+  a11y.name = mode == 0 ? L"Repeat off" : mode == 1 ? L"Repeat all" : L"Repeat one";
+  tooltip = a11y.name;
+  if (animate) {
+    m_transportT.set(0);
+    m_transportT.animateTo(1, 600, EaseLinear);
+  } else {
+    m_transportT.set(1);
+  }
+  invalidate();
+}
+
+void IconButton::paintTransport(Painter& p, Rect r, Color ink) {
+  // Repeat retains its20fps poses; the shuffle highlight follows the display frame rate.
+  float const raw = m_transportT.value();
+  float const steps = m_transport == 1 ? 14.0f : 12.0f;
+  float const u = raw >= 1 ? 1 : std::floor(raw * steps) / steps;
+  float const scale = m_icon / 24;
+  p.save();
+  p.translate((r.w - m_icon) / 2, (r.h - m_icon) / 2);
+  p.scale(scale, scale, 0, 0);
+  if (m_transport == 1) {
+    // Reference silhouette: two straight diagonals and open, right-angle arrowheads.
+    // Break the lower lane at the crossing so both directions remain easy to read.
+    float const progress = EaseFastOutSlowIn(raw);
+    for (int lane = 0; lane < 2; ++lane) {
+      float const start = lane == 0 ? 6.0f : 18.0f;
+      float const end = 24 - start;
+      std::vector<Point> path, highlight;
+      Color const base = WithAlpha(ink, ink.a * (raw < 1 ? 0.45f : 1.0f));
+      for (int i = 0; i <= 48; ++i) {
+        float const t = static_cast<float>(i) / 48;
+        float const y = start + (end - start) * t;
+        Point const point{.x = 6.0f + 12.0f * t, .y = y};
+        if (lane == 1 && std::abs(t - 0.5f) < 0.08f) {
+          Stroke(p, path, 1.8f, base);
+          path.clear();
+        } else {
+          path.push_back(point);
+        }
+        if (raw < 1 && t >= progress - 0.28f && t <= progress &&
+            !(lane == 1 && std::abs(t - 0.5f) < 0.08f))
+          highlight.push_back(point);
+      }
+      Stroke(p, path, 1.8f, base);
+      Stroke(p, highlight, 2.3f, ink);
+      Stroke(p, {{14, end}, {18, end}, {18, end + (lane == 0 ? -4.0f : 4.0f)}},
+             1.8f, raw < 1 && progress < 0.8f ? base : ink);
+    }
+  } else {
+    float const direction = m_repeatMode == 0 ? -1.0f : 1.0f;
+    float const travel = u < 1 ? direction * u : 0;
+    for (int half = 0; half < 2; ++half) {
+      float const tipPhase = 0.12f + static_cast<float>(half) * 0.5f + travel;
+      std::vector<Point> path;
+      for (int i = 0; i <= 36; ++i)
+        path.push_back(Loop(tipPhase - 0.38f + 0.38f * static_cast<float>(i) / 36));
+      Stroke(p, path, 1.7f, ink);
+      Point const tip = Loop(tipPhase), before = Loop(tipPhase - 0.006f);
+      Head(p, tip, Point{.x = tip.x - before.x, .y = tip.y - before.y}, ink);
+    }
+    float const number = m_repeatMode == 2 ? std::clamp((u - 0.55f) / 0.45f, 0.0f, 1.0f)
+                                         : m_previousRepeat == 2 ? 1 - std::min(1.0f, u * 3) : 0;
+    if (number > 0) {
+      TextStyle style;
+      style.size = 8;
+      style.weight = 750;
+      style.trim = false;
+      style.align = DWRITE_TEXT_ALIGNMENT_CENTER;
+      auto const text = p.text().layout(L"1", style, 8, 12);
+      DWRITE_TEXT_METRICS metrics{};
+      text->GetMetrics(&metrics);
+      p.drawText(text.Get(), Point{.x = 8, .y = 12 - metrics.height / 2 + (1 - number)},
+                 WithAlpha(ink, ink.a * number));
+    }
+  }
+  p.restore();
+}
+}  // namespace cr

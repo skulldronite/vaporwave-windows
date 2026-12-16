@@ -56,6 +56,14 @@ class QueueRow : public Widget {
   }
   void paint(Painter& painter) override {
     const Palette& palette = Pal();
+    // The cover accent animates after a track change, independently of queue rebinding.
+    m_current = HasCtl() && Ctl().hasCur && m_pos == Ctl().queue.current();
+    Color const highlight = Accent().r >= 0 ? Accent() : palette.primary;
+    Color const ink = m_current ? highlight : palette.text;
+    if (ink.r != m_ink.r || ink.g != m_ink.g || ink.b != m_ink.b || ink.a != m_ink.a) {
+      m_ink = ink;
+      m_title->setColor(ink);
+    }
     float const hoverAmount = m_hover.value();
     painter.save();
     if (m_dragging) painter.translate(0, m_dy);
@@ -150,8 +158,6 @@ class QueueRow : public Widget {
       m_sub->setTextNoLayout(L"");
       a11y.name = L"(missing file)";
     }
-    Color const highlight = Accent().r >= 0 ? Accent() : Pal().primary;
-    m_title->setColor(current ? highlight : Pal().text);
     m_img->noArt = data.imageKey.empty();
     m_img->setBitmap(nullptr);
     m_mark = 0;
@@ -190,6 +196,7 @@ class QueueRow : public Widget {
   std::shared_ptr<IconButton> m_remove;
   std::shared_ptr<QueueGrip> m_grip;
   AnimatedFloat m_hover{0};
+  Color m_ink{.r = -1};
   int m_pos = 0, m_mark = 0, m_token = 0;
   float m_dy = 0, m_grabY = 0;
   bool m_current = false, m_dragging = false, m_pressed = false;

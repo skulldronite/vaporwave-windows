@@ -27,12 +27,24 @@ std::span<const Case> UserDataCases();
 std::span<const Case> LibraryCases();
 std::span<const Case> TextLyricsCases();
 std::span<const Case> TagReaderCases();
+std::span<const Case> TrackEditorCases();
 std::span<const Case> AudioPrimitiveCases();
 std::span<const Case> AudioEngineCases();
 std::span<const Case> LibraryScanCases();
 std::span<const Case> ControllerCases();
 std::span<const Case> ContainerCases();
 std::span<const Case> CodecCases();
+std::span<const Case> CoverCacheCases();
+std::span<const Case> AccentCases();
+std::span<const Case> TempoCases();
 std::span<const Case> UiCases();
+std::span<const Case> AppearanceCases();
+std::span<const Case> StoragePageCases();
+std::span<const Case> PlayerControlCases();
+std::span<const Case> FieldCases();
+std::span<const Case> FxMotionCases();
+std::span<const Case> LyricMotionCases();
+std::span<const Case> SpectrumDetailCases();
+std::span<const Case> SpectrumResponseCases();
 
 }  // namespace vw::tests

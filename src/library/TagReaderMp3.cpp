@@ -64,8 +64,11 @@ bool ParseMpegHeader(uint32_t h, MpegHeader& m) {
   return m.frameSize > 4;
 }
 
-void ReadMpegAudioInfo(const FileReader& r, uint64_t audioStart, uint64_t audioEnd, Track& t) {
-  std::vector<uint8_t> buf = r.bytes(audioStart, size_t{64} * 1024);
+// false when no frame was found although the search covered the whole audio part; true when one
+// was found or the audio part is longer than the searched window (nothing can be said then)
+bool ReadMpegAudioInfo(const FileReader& r, uint64_t audioStart, uint64_t audioEnd, Track& t) {
+  constexpr size_t kWindow = size_t{64} * 1024;
+  std::vector<uint8_t> buf = r.bytes(audioStart, kWindow);
   // Skip leading zero padding then look for two consecutive valid frame headers.
   for (size_t i = 0; i + 4 < buf.size(); ++i) {
     if (buf[i] != 0xFFu) continue;
@@ -113,13 +116,14 @@ void ReadMpegAudioInfo(const FileReader& r, uint64_t audioStart, uint64_t audioE
       t.bitrateKbps = m.bitrate;
       t.durationSec = static_cast<double>(audioBytes) * 8.0 / (m.bitrate * 1000.0);
     }
-    return;
+    return true;
   }
+  return audioEnd > audioStart && audioEnd - audioStart > kWindow;
 }
 
 }  // namespace
 
-void ReadMp3(const FileReader& r, Track& t) {
+bool ReadMp3(const FileReader& r, Track& t) {
   Id3Tag tag = ParseId3Header(r);
   uint64_t const audioStart = tag.ok ? tag.end : 0;
   uint64_t audioEnd = r.size;
@@ -159,7 +163,8 @@ void ReadMp3(const FileReader& r, Track& t) {
       } else if (id == "USLT") {
         if (f.size > 8) t.hasLyrics = true;
       } else if (id == "APIC" && !f.unsync && f.size > 16) {
-        std::vector<uint8_t> d = r.bytes(f.dataOff, std::min<size_t>(f.size, 600));
+        // MIME type and description sit before the picture; leave room for a long description
+        std::vector<uint8_t> d = r.bytes(f.dataOff, std::min<size_t>(f.size, 4096));
         if (d.size() < 8) return true;
         uint8_t const enc = d[0];
         size_t p = 1;
@@ -173,7 +178,7 @@ void ReadMp3(const FileReader& r, Track& t) {
         if (p >= d.size()) return true;
         int const picType = d[p++];
         p = SkipId3String(d.data(), d.size(), p, enc);
-        if (p >= f.size) return true;
+        if (p >= d.size()) return true;  // the description ran past what was read: no picture found
         bool const better = !coverFound || (picType == 3 && coverType != 3);
         if (better) {
           t.cover.offset = f.dataOff + p;
@@ -208,7 +213,7 @@ void ReadMp3(const FileReader& r, Track& t) {
       if (t.genreRaw.empty()) t.genreRaw = Id3v1GenreName(v1[127]);
     }
   }
-  ReadMpegAudioInfo(r, audioStart, audioEnd, t);
+  return ReadMpegAudioInfo(r, audioStart, audioEnd, t);
 }
 
 }  // namespace vw::tags

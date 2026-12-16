@@ -5,11 +5,14 @@
 #include "ui/Shell.h"
 #include "ui/TrackList.h"
 #include "ui/TrackSortControls.h"
+#include "ui/SearchTitle.h"
+#include "ui/TrackToolbar.h"
 #include "util/Text.h"
 
 #include <algorithm>
 #include <iterator>
 #include <numeric>
+#include <string_view>
 
 namespace cr {
 namespace {
@@ -54,6 +57,55 @@ class SearchHeader : public Widget {
   }
 };
 
+// Both bodies retain their geometry. Departing tracks can finish painting while the empty
+// state enters; only current search results participate in input and accessibility.
+class SearchBody final : public Widget {
+ public:
+  SearchBody(std::shared_ptr<TrackList> list, std::shared_ptr<EmptyState> empty)
+      : m_list(std::move(list)), m_empty(std::move(empty)) {
+    flex = 1;
+    add(m_list);
+    add(m_empty);
+    m_empty->a11y.exposed = false;
+  }
+  void showEmpty(bool empty) {
+    m_list->a11y.exposed = !empty;
+    m_empty->a11y.exposed = empty;
+    if (empty == m_isEmpty) return;
+    m_isEmpty = empty;
+    m_amount.animateTo(empty ? 1.0f : 0.0f, 280);
+    invalidate();
+  }
+  Size measure(Size avail) override { return avail; }
+  Widget* hitTest(Point local) override {
+    if (!visible || !localBounds().contains(local)) return nullptr;
+    return m_isEmpty ? this : m_list->hitTest(local);
+  }
+  void paint(Painter& painter) override {
+    painter.pushClip(localBounds());
+    m_list->paint(painter);
+    float const t = m_amount.value();
+    // Let the last rows depart before the empty message takes prominence.
+    float const a = std::clamp((t - 0.25f) / 0.75f, 0.0f, 1.0f);
+    if (a > 0) {
+      m_empty->setSearchReveal(a);
+      if (a < 0.999f)
+        painter.pushOpacity(a, m_empty->children().front()->bounds().inflated(20));
+      painter.save();
+      painter.translate(0, 18 * (1 - a));
+      m_empty->paint(painter);
+      painter.restore();
+      if (a < 0.999f) painter.popOpacity();
+    }
+    painter.popClip();
+  }
+ private:
+  std::shared_ptr<TrackList> m_list;
+  std::shared_ptr<EmptyState> m_empty;
+  AnimatedFloat m_amount{0};
+  bool m_isEmpty = false;
+};
+
 class SearchPage : public Page {
  public:
   SearchPage() {
@@ -67,32 +119,29 @@ class SearchPage : public Page {
     title.weight = 700;
     TextStyle subtitle;
     subtitle.size = 13.5f;
-    m_title = std::make_shared<Label>(L"Search", title);
+    m_title = std::make_shared<SearchTitle>(L"Search", title);
     m_sub = std::make_shared<Label>(L"", subtitle, true);
     titles->add(m_title);
     titles->add(m_sub);
     head->titles = titles;
     head->add(titles);
-    auto const play = std::make_shared<Button>(
-        L"Play",
-        [this] {
-          if (!m_idx.empty()) Ctl().playIndices(m_idx, 0);
-        },
-        true);
+    auto const play = MakeTrackPlayButton([this] {
+      if (!m_idx.empty()) Ctl().playIndices(m_idx, 0);
+    });
     auto const shuffle = std::make_shared<Button>(
         L"Shuffle",
         [this] {
           if (!m_idx.empty()) Ctl().shuffleIndices(m_idx);
         },
         true);
-    shuffle->setDice(true);
+    shuffle->setCardShuffle(true);
     shuffle->tooltip = L"Play a random song and keep shuffling";
     m_sort = std::make_shared<TrackSortButton>([this] { sortMenu(); }, false);
     m_sort->tooltip = L"Sort by";
     m_direction = std::make_shared<TrackSortButton>(
         [this] {
           m_asc = !m_asc;
-          recompute();
+          recompute(true);
         },
         true);
     m_direction->tooltip = L"Click to reverse the order";
@@ -102,7 +151,10 @@ class SearchPage : public Page {
     add(head);
     m_list = std::make_shared<TrackList>();
     m_list->a11y.name = L"Search results";
-    add(m_list);
+    m_list->animateFiltering = true;
+    m_empty = std::make_shared<EmptyState>(icon::Search, L"No songs match", L"");
+    m_body = std::make_shared<SearchBody>(m_list, m_empty);
+    add(m_body);
   }
 
   void setFilter(const std::wstring& query) override {
@@ -134,23 +186,29 @@ class SearchPage : public Page {
   }
 
  private:
-  static int score(const vw::Track& track, const std::string& query) {
-    auto const title = vw::Lower(track.title);
+  // `query` is lower-case. The track's search blob already holds its lower-cased title, artist and
+  // album ("title\x1fartist\x1falbum\x1fformat"), so no string is built per result.
+  static int score(const vw::Track& track, std::string_view query) {
+    std::string_view const blob = track.searchBlob;
+    size_t const titleEnd = blob.find('\x1f');
+    std::string_view const title = blob.substr(0, titleEnd);
     if (title == query) return 5;
     if (title.starts_with(query)) return 4;
-    if (title.find(query) != std::string::npos) return 3;
-    if (vw::Lower(track.artist).find(query) != std::string::npos ||
-        vw::Lower(track.album).find(query) != std::string::npos)
-      return 2;
-    return 1;
+    if (title.find(query) != std::string_view::npos) return 3;
+    if (titleEnd == std::string_view::npos) return 1;
+    size_t const artistEnd = blob.find('\x1f', titleEnd + 1);
+    size_t const albumEnd =
+        artistEnd == std::string_view::npos ? artistEnd : blob.find('\x1f', artistEnd + 1);
+    std::string_view const rest = blob.substr(titleEnd + 1, albumEnd - titleEnd - 1);
+    return rest.find(query) != std::string_view::npos ? 2 : 1;
   }
   void sortMenu() {
     ShowTrackSortMenu(*m_sort, m_key, [this](TrackSort key) {
       m_key = key;
-      recompute();
+      recompute(true);
     });
   }
-  void recompute() {
+  void recompute(bool animateScroll = false) {
     auto const& c = Ctl();
     std::vector<int> found;
     if (c.snap && !m_tokens.empty()) {
@@ -173,17 +231,12 @@ class SearchPage : public Page {
       }
     }
     m_list->highlightRow = bestScore >= 3 ? best : -1;
-    m_list->setIndices(m_idx);
-    m_list->visible = !m_idx.empty();
-    if (m_empty) remove(m_empty.get());
-    m_empty.reset();
-    if (m_idx.empty()) {
-      m_empty = std::make_shared<EmptyState>(
-          icon::Search, L"No songs match",
-          L"Nothing found for \"" + Wide(m_query) + L"\". Try fewer or different words.");
-      add(m_empty);
-    }
-    m_title->setText(L"Results for \"" + Wide(m_query) + L"\"");
+    m_list->setIndices(m_idx, animateScroll);
+    if (animateScroll) m_list->scrollTo(0, true);
+    m_empty->setContent(icon::Search, L"No songs match",
+        L"Nothing found for \"" + Wide(m_query) + L"\". Try fewer or different words.");
+    m_body->showEmpty(m_idx.empty());
+    m_title->setQuery(L"Results for \"" + Wide(m_query) + L"\"");
     m_sub->setText(Wide(std::to_string(m_idx.size()) + (m_idx.size() == 1 ? " song" : " songs")));
     UpdateTrackSortButtons(*m_sort, *m_direction, m_key, m_asc);
     m_seenLib = c.libSerial;
@@ -191,10 +244,12 @@ class SearchPage : public Page {
     UiaStructureChanged();
   }
 
-  std::shared_ptr<Label> m_title, m_sub;
+  std::shared_ptr<SearchTitle> m_title;
+  std::shared_ptr<Label> m_sub;
   std::shared_ptr<Button> m_sort, m_direction;
   std::shared_ptr<TrackList> m_list;
-  std::shared_ptr<Widget> m_empty;
+  std::shared_ptr<EmptyState> m_empty;
+  std::shared_ptr<SearchBody> m_body;
   std::vector<int> m_idx;
   std::vector<std::string> m_tokens;
   std::string m_query;

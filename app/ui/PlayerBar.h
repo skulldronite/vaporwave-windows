@@ -40,7 +40,7 @@ class PlayerBar : public Widget {
   int m_lastSec = -1, m_lastDur = -1, m_lastRepeat = -1;
   bool m_lastPlaying = false, m_lastShuffle = false, m_lastFav = false, m_lastMuted = false,
        m_lastHas = false;
-  float m_lastVol = -1, m_lastSpeed = -1;
+  float m_lastVol = -1, m_lastSpeed = -1, m_lastPitch = -1;
   uint64_t m_coverToken = 0;
   AnimatedFloat m_lyricsSlot{0};
   bool m_lastLyrics = false, m_ready = false, m_compact = false;

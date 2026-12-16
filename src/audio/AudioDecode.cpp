@@ -18,8 +18,9 @@ constexpr size_t kChunk = 4096;
 }  // namespace
 
 // Decoder thread
-void AudioEngine::startEpoch(double baseSec) {
+void AudioEngine::startEpoch(double baseSec, uint64_t seekId) {
   m_eofIdx.store(~0ull, std::memory_order_release);
+  m_epochSeekId.store(seekId, std::memory_order_relaxed);
   m_epochStart.store(m_ring.writePos(), std::memory_order_relaxed);
   m_epochBase.store(baseSec, std::memory_order_relaxed);
   m_epoch.fetch_add(1, std::memory_order_release);
@@ -66,6 +67,7 @@ void AudioEngine::decoderLoop() {
         m_hasTrack = false;
         startEpoch(0);
         m_loading = false;
+        m_releasedSerial = p.serial;
         continue;
       }
       auto const t0 = std::chrono::steady_clock::now();
@@ -104,7 +106,7 @@ void AudioEngine::decoderLoop() {
         m_posSec = start;
         decoded = 0;
         epochBase = start;
-        startEpoch(start);
+        startEpoch(start, p.seekId);
         m_loading = false;
         auto const ms = std::chrono::duration_cast<std::chrono::milliseconds>(
                             std::chrono::steady_clock::now() - t0)
@@ -128,18 +130,21 @@ void AudioEngine::decoderLoop() {
         eof = true;
         epochBase = static_cast<double>(total) / m_rate;
         decoded = 0;
-        startEpoch(epochBase);
+        startEpoch(epochBase, p.seekId);
         m_eofIdx.store(m_ring.writePos(), std::memory_order_release);
       } else {
         if (!dec->seek(frame)) {
           Log("audio: seek rejected by decoder");
+          markSeekApplied(p.seekId);
           continue;
         }
         eof = false;
         decoded = 0;
         epochBase = sec;
-        startEpoch(sec);
+        startEpoch(sec, p.seekId);
       }
+    } else if (have && p.hasSeek) {
+      markSeekApplied(p.seekId);  // nothing to seek in: do not leave the position pinned
     }
 
     if (dec && !eof) {

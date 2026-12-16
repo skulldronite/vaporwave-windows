@@ -42,6 +42,7 @@ void Window::showPopup(std::shared_ptr<Widget> w, Point at, bool modal) {
     y = std::max(8.0f, at.y - d.h);  // does not fit below: open upward
   x = std::clamp(x, 8.0f, std::max(8.0f, winW - d.w - 8));
   y = std::clamp(y, 8.0f, std::max(8.0f, winH - d.h - 8));
+  w->nativeContentVisible = false;
   w->arrange(Rect{.x = x, .y = y, .w = d.w, .h = d.h});
   for (auto& e : m_edits)
     e.second->place();
@@ -67,10 +68,14 @@ void Window::closePopups() {
   if (m_popups.empty()) return;
   Widget* restore = m_popups.front()->prevFocus;
   for (auto const& p : m_popups) {
+    p->w->popupClosed();
+    p->w->nativeContentVisible = false;
     p->appear.animateTo(0, 120);
     m_closing.push_back(p);
   }  // fades out; a popup's own button may be running this call, so it is destroyed later
   m_popups.clear();
+  for (auto& edit : m_edits)
+    edit.second->place();
   requestFrame();
   m_hover = nullptr;
   m_hoverChain.clear();
@@ -85,10 +90,14 @@ void Window::closePopupsAfter(Widget* popup) {
   auto const first = std::next(it);
   Widget* restore = (*first)->prevFocus;
   for (auto closing = first; closing != m_popups.end(); ++closing) {
+    (*closing)->w->popupClosed();
+    (*closing)->w->nativeContentVisible = false;
     (*closing)->appear.animateTo(0, 120);
     m_closing.push_back(*closing);
   }
   m_popups.erase(first, m_popups.end());
+  for (auto& edit : m_edits)
+    edit.second->place();
   setHover(nullptr);
   setFocus(restore);
   requestFrame();
@@ -143,9 +152,13 @@ void Window::showTip() {
   t->a11y.role = Role::ToolTip;
   const auto [winW, winH] = clientSize();
   Size const d = t->desired(Size{.w = winW, .h = winH});
-  const float x = std::clamp(m_lastPointer.x + 12, 4.0f, winW - d.w - 4);
-  float y = m_lastPointer.y + 22;
-  if (y + d.h > winH - 4) y = m_lastPointer.y - d.h - 8;
+  // Anchor to the source control, independent of the pointer's position inside it.
+  Rect const anchor = src->tooltipAnchor();
+  float const x = std::clamp(anchor.x + (anchor.w - d.w) / 2, 4.0f,
+                             std::max(4.0f, winW - d.w - 4));
+  float y = anchor.y - d.h - 8;
+  if (y < 4) y = anchor.y + anchor.h + 8;
+  y = std::clamp(y, 4.0f, std::max(4.0f, winH - d.h - 4));
   t->arrange(Rect{.x = x, .y = y, .w = d.w, .h = d.h});
   m_tip = std::make_shared<Popup>();
   m_tip->w = t;

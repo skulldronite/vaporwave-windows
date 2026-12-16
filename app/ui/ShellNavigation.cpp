@@ -30,9 +30,6 @@ Page* Shell::page(Dest d) {
     case Dest::Effects:
       p = MakeFxPage();
       break;
-    case Dest::Files:
-      p = MakeFilesPage();
-      break;
     case Dest::Settings:
       p = MakeSettingsPage();
       break;
@@ -44,7 +41,18 @@ Page* Shell::page(Dest d) {
   return p.get();
 }
 
+void Shell::beginTransition(Page* next) {
+  if (m_transition.value() * (m_outgoing ? 350 : 260) >= 90) m_transitionFrom.reset();
+  // Retain an outgoing detail even if navigation has already removed its parent.
+  if (!m_transitionFrom && m_current && m_current != next)
+    m_transitionFrom = std::static_pointer_cast<Page>(m_current->shared_from_this());
+  m_outgoing = m_transitionFrom != nullptr;
+  m_transition.set(0);
+  m_transition.animateTo(1, m_outgoing ? 350.0f : 260.0f, EaseLinear);
+}
+
 void Shell::show(Page* next) {
+  beginTransition(next);
   for (auto const& kv : m_pages)
     kv.second->visible = kv.second.get() == next;
   for (auto const& s : m_stack)
@@ -53,22 +61,27 @@ void Shell::show(Page* next) {
   m_current = next;
   updateNavigation();
   next->shown();
-  m_fade.set(0);
-  m_fade.animateTo(1, 180);
   Widget::invalidateLayout();
   UiaStructureChanged();
 }
 
-void Shell::openDetail(const Detail& d) {
+void Shell::pushPage(const std::shared_ptr<Page>& page) {
   if (m_searching) clearSearch();
   m_historyWanted = false;
   updateHistory();
   m_np->close();
-  auto const p = MakeDetailPage(d, [] { GoBack(); });
-  p->flex = 1;
-  m_stack.push_back(p);
-  m_pageHost->add(p);
-  show(p.get());
+  page->flex = 1;
+  m_stack.push_back(page);
+  m_pageHost->add(page);
+  show(page.get());
+}
+
+void Shell::openDetail(const Detail& d) {
+  pushPage(MakeDetailPage(d, [] { GoBack(); }));
+}
+
+void Shell::openLicenses() {
+  pushPage(MakeLicensesPage([] { GoBack(); }));
 }
 
 void Shell::back() {
@@ -96,97 +109,24 @@ void Shell::navigate(Dest d) {
   }
   m_stack.clear();
   Page* next = page(d);
+  beginTransition(next);
   for (auto const& kv : m_pages)
     kv.second->visible = kv.second.get() == next;
   m_dest = d;
   m_current = next;
   updateNavigation();
   next->shown();
-  m_fade.set(0);
-  m_fade.animateTo(1, 180);
   Widget::invalidateLayout();
 }
 
 void Shell::tick(double dt) {
+  if (m_transition.value() >= 1) m_transitionFrom.reset();
   m_dead.clear();
   Ctl().tick(dt);
   if (m_bar) m_bar->tick();
   if (m_np) m_np->tick();
   if (m_current != nullptr) m_current->tick();
   updateHistory();
-}
-
-bool Shell::key(const KeyEvent& e) {
-  auto& c = Ctl();
-  if (e.vk == VK_ESCAPE) {
-    if (m_np && m_np->openness() > 0.01f) {
-      m_np->close();
-      return true;
-    }
-    if (m_search && (!m_search->text().empty() || H()->focus() == m_search.get())) {
-      clearSearch();
-      H()->setFocus(nullptr);
-      return true;
-    }
-    return false;
-  }
-  if (e.vk == VK_BROWSER_BACK || (e.alt && e.vk == VK_LEFT) ||
-      (e.vk == VK_BACK && (m_searching || !m_stack.empty()))) {
-    back();
-    return true;
-  }
-  if (e.ctrl && !e.alt) {
-    if (e.vk == 'F') {
-      focusSearch();
-      return true;
-    }
-    if (e.vk == VK_RIGHT) {
-      c.nextTrack();
-      return true;
-    }
-    if (e.vk == VK_LEFT) {
-      c.prevTrack();
-      return true;
-    }
-  }
-  if (e.ctrl || e.alt) return false;
-  switch (e.vk) {
-    case VK_OEM_2:
-      focusSearch();
-      return true;  // "/"
-    case VK_UP:
-      c.setVolume(std::min(1.0f, c.audio.volume() + 0.05f));
-      return true;
-    case VK_DOWN:
-      c.setVolume(std::max(0.0f, c.audio.volume() - 0.05f));
-      return true;
-    case VK_SPACE:
-      c.togglePlay();
-      return true;
-    case VK_LEFT:
-      c.seekRelative(-5);
-      return true;
-    case VK_RIGHT:
-      c.seekRelative(5);
-      return true;
-    case 'N':
-      c.nextTrack();
-      return true;
-    case 'P':
-      c.prevTrack();
-      return true;
-    case 'M':
-      c.setMuted(!c.muted());
-      return true;
-    case 'S':
-      c.setShuffle(!c.queue.shuffle());
-      return true;
-    case 'R':
-      c.cycleRepeat();
-      return true;
-    default:
-      return false;
-  }
 }
 
 }  // namespace cr

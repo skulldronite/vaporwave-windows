@@ -1,0 +1,135 @@
+#include "ui/TrackToolbar.h"
+
+#include <algorithm>
+#include <utility>
+#include <deque>
+#include <unordered_map>
+
+namespace cr {
+namespace {
+class OutlinePlay : public Button {
+ public:
+  explicit OutlinePlay(std::function<void()> action) : Button(L"", std::move(action), true) {
+    width = height = 36;
+    a11y.name = L"Play all";
+    tooltip = L"Play all";
+  }
+  void paint(Painter& p) override {
+    Button::paint(p);
+    Point const c{.x = m_bounds.w / 2, .y = m_bounds.h / 2};
+    Color const ink = WithAlpha(Pal().onPrimary, a11y.enabled ? 1.0f : 0.4f);
+    p.fillPolygon({{c.x - 4.5f, c.y - 7.5f}, {c.x + 7.5f, c.y}, {c.x - 4.5f, c.y + 7.5f}}, ink);
+    p.fillPolygon({{c.x - 2.5f, c.y - 4.0f}, {c.x + 4.5f, c.y},
+                    {c.x - 2.5f, c.y + 4.0f}}, Pal().primary);
+  }
+};
+}
+std::shared_ptr<Button> MakeTrackPlayButton(std::function<void()> action) {
+  return std::make_shared<OutlinePlay>(std::move(action));
+}
+
+TrackToolbar::TrackToolbar(std::wstring naturalName, bool naturalAscending,
+                           std::function<void()> changed, std::function<void(bool)> play)
+    : Stack(false), m_naturalName(std::move(naturalName)),
+      m_naturalAscending(naturalAscending), m_ascending(naturalAscending),
+      m_changed(std::move(changed)) {
+  height = 60;
+  padding = Insets(20, 8);
+  spacing = 8;
+  cross = Align::Center;
+  a11y.role = Role::Pane;
+  a11y.name = L"Track controls";
+  m_sortButton = std::make_shared<TrackSortButton>([this] { menu(); }, false);
+  m_direction = std::make_shared<TrackSortButton>([this] {
+    m_ascending = !m_ascending;
+    refresh();
+    m_changed();
+  }, true);
+  add(m_sortButton);
+  add(m_direction);
+  add(std::make_shared<Spacer>(0.0f, 0.0f, 1.0f));
+  m_shuffle = std::make_shared<Button>(L"", [play] { play(true); });
+  m_shuffle->width = m_shuffle->height = 44;
+  m_shuffle->setCardShuffle(true);
+  m_shuffle->a11y.name = L"Shuffle";
+  m_shuffle->tooltip = L"Play a random song and keep shuffling";
+  m_play = MakeTrackPlayButton([play] { play(false); });
+  add(m_shuffle);
+  add(m_play);
+  refresh();
+}
+void TrackToolbar::chooseSort(std::optional<TrackSort> key, bool ascending) {
+  m_sort = key;
+  m_ascending = ascending;
+  refresh();
+  m_changed();
+}
+void TrackToolbar::refresh() {
+  if (m_sort) {
+    UpdateTrackSortButtons(*m_sortButton, *m_direction, *m_sort, m_ascending);
+  } else {
+    std::wstring order = m_ascending ? L"A to Z" : L"Z to A";
+    if (m_naturalName == L"Recently added" || m_naturalName == L"Recently played")
+      order = m_ascending ? L"Oldest first" : L"Newest first";
+    else if (m_naturalName == L"Most played")
+      order = m_ascending ? L"Lowest first" : L"Highest first";
+    else if ((m_naturalName == L"Album order" || m_naturalName == L"Playlist order"))
+      order = m_ascending ? L"Track order" : L"Reverse order";
+    UpdateSortButtons(*m_sortButton, *m_direction, m_naturalName, order, m_ascending);
+  }
+}
+std::vector<int> TrackToolbar::ordered(const std::vector<int>& tracks) const {
+  if (m_sort) return SortedTracks(tracks, *m_sort, m_ascending);
+  auto ordered = tracks;
+  if (m_ascending != m_naturalAscending) std::ranges::reverse(ordered);
+  return ordered;
+}
+void TrackToolbar::orderPlaylist(std::vector<int>& tracks, std::vector<size_t>& positions) const {
+  if (!m_sort) {
+    if (m_ascending != m_naturalAscending) {
+      std::ranges::reverse(tracks);
+      std::ranges::reverse(positions);
+    }
+    return;
+  }
+  std::unordered_map<int, std::deque<size_t>> source;
+  for (size_t i = 0; i < tracks.size(); ++i) source[tracks[i]].push_back(positions[i]);
+  tracks = ordered(tracks);
+  for (size_t i = 0; i < tracks.size(); ++i) {
+    auto& occurrences = source.at(tracks[i]);
+    positions[i] = occurrences.front();
+    occurrences.pop_front();
+  }
+}
+void TrackToolbar::setAvailable(bool available) {
+  m_play->setEnabled(available);
+  m_shuffle->setEnabled(available);
+}
+void TrackToolbar::paint(Painter& p) {
+  p.fillRect(localBounds(), Pal().container);
+  Stack::paint(p);
+  p.fillRect(Rect{.x = padding.l, .y = m_bounds.h - 1,
+                  .w = std::max(0.0f, m_bounds.w - padding.l - padding.r), .h = 1},
+             WithAlpha(Pal().outlineVar, 0.55f));
+}
+void TrackToolbar::menu() {
+  std::vector<MenuItem> items;
+  MenuItem natural;
+  natural.label = L"Default (" + m_naturalName + L")";
+  natural.checked = !m_sort;
+  natural.onClick = [this] { chooseSort(std::nullopt, m_naturalAscending); };
+  items.push_back(std::move(natural));
+  for (auto key : {TrackSort::Title, TrackSort::Artist, TrackSort::Album, TrackSort::DateAdded,
+                    TrackSort::Duration, TrackSort::Year}) {
+    MenuItem item;
+    item.label = TrackSortName(key);
+    item.glyph = SortGlyph(item.label.c_str());
+    item.systemIcon = true;
+    item.checked = m_sort == key;
+    item.onClick = [this, key] { chooseSort(key, true); };
+    items.push_back(std::move(item));
+  }
+  ShowMenu(items, m_sortButton->toWindow(Point{.y = m_sortButton->bounds().h + 4}));
+}
+}  // namespace cr
+

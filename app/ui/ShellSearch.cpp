@@ -7,7 +7,10 @@ namespace {
 
 class SearchInput : public TextInput {
  public:
-  SearchInput() : TextInput(L"Search songs, artists or albums") { trailingInset = 24; }
+  SearchInput() : TextInput(L"Search songs, artists or albums") {
+    trailingInset = 24;
+    searchStyle = true;
+  }
   void arrange(Rect r) override {
     TextInput::arrange(r);
     for (auto const& child : children())
@@ -52,7 +55,9 @@ void Shell::buildSearch(const std::shared_ptr<CaptionBar>& caption) {
   caption->setBack(m_back);
 
   m_history = std::make_shared<SearchHistory>();
+  m_search->focusPeer = m_history;
   m_history->onPick = [this](const std::string& query) {
+    Ctl().user.addSearchHistory(query);
     m_historyWanted = false;
     m_search->setText(Wide(query));
     searchChanged();
@@ -109,16 +114,13 @@ void Shell::updateHistory(bool deliberate) {
   bool const want = m_historyWanted && focused && vw::Trim(vw::Narrow(m_search->text())).empty() &&
                     !Ctl().user.searchHistory.empty() && m_np->openness() < 0.01f;
   if (want) m_history->refresh(Ctl().user.searchHistory);
-  if (m_history->visible == want) return;
-  m_history->visible = want;
-  Widget::invalidateLayout();
-  UiaStructureChanged();
+  m_history->setOpen(want);
 }
 
 void Shell::updateNavigation() {
   static constexpr Dest order[] = {Dest::Tracks,  Dest::Albums,    Dest::Artists,
                                    Dest::Genres,  Dest::Playlists, Dest::Favourites,
-                                   Dest::Effects, Dest::Files,     Dest::Settings};
+                                   Dest::Effects, Dest::Settings};
   for (size_t i = 0; i < m_nav.size(); ++i)
     m_nav[i]->setSelected(!m_searching && order[i] == m_dest);
   bool const backVisible = m_searching || !m_stack.empty();

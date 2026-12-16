@@ -99,21 +99,24 @@ void NowPlayingView::Impl::place() {
                            .h = row[i].size});
   y += 68 + 15;
   // the bottom row sits on the same columns as the transport row above it: add under shuffle,
-  // slowed / heart / nightcore under back 5 s / play / forward 5 s, mute + volume ending at the
+  // lyrics under previous, tempo / heart / tempo under back 5 s / play / forward 5 s;
+  // mute + volume end at the
   // repeat button's right edge; every icon centred on one line
   float yc = y + 23;
   auto const put = [&](Widget& w, float cx, float size) {
     w.arrange(Rect{.x = cx - size / 2, .y = yc - size / 2, .w = size, .h = size});
   };
   put(*addPl, xs[0], 44);
-  put(*slowed, xs[2], 40);
+  put(*lyricsBtn, xs[1], 44);
+  slowed->arrange(Rect{.x = xs[2] - 22, .y = yc - 20, .w = 44, .h = 40});
   put(*heart, xs[3], 46);
-  put(*nightcore, xs[4], 40);
+  nightcore->arrange(Rect{.x = xs[4] - 22, .y = yc - 20, .w = 44, .h = 40});
   float const vr = xs[6] + 22;
   volume->arrange(Rect{.x = vr - 96, .y = yc - 12, .w = 96, .h = 24});
   put(*mute, vr - 96 - 22, 40);
 
   closeBtn->arrange(Rect{.x = 20, .y = 14, .w = 48, .h = 48});
+  infoBtn->arrange(Rect{.x = W - 24 - 140, .y = 16, .w = 44, .h = 44});
   panelBtn->arrange(Rect{.x = W - 24 - 92, .y = 16, .w = 44, .h = 44});
 
   fxBtn->arrange(Rect{.x = W - 24 - 44, .y = 16, .w = 44, .h = 44});
@@ -129,12 +132,7 @@ void NowPlayingView::Impl::place() {
                      .h = bodyHeight - 64 - 18};
   panel->arrange(panelRect);
   const float pw = panelRect.w, ph = panelRect.h;
-  tabQueue->arrange(
-      Rect{.x = 16, .y = 12, .w = tabQueue->desired(Size{.w = 200, .h = 40}).w, .h = 40});
-  tabLyrics->arrange(Rect{.x = 16 + tabQueue->bounds().w + 8,
-                          .y = 12,
-                          .w = tabLyrics->desired(Size{.w = 200, .h = 40}).w,
-                          .h = 40});
+  destination->arrange(Rect{.x = 16, .y = 14, .w = 156, .h = 36});
   clear->arrange(Rect{.x = pw - 16 - clear->desired(Size{.w = 300, .h = 40}).w,
                       .y = 12,
                       .w = clear->desired(Size{.w = 300, .h = 40}).w,

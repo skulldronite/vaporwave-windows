@@ -145,7 +145,7 @@ void UserData::addSearchHistory(const std::string& query) {
   std::string lq = Lower(q);
   std::erase_if(searchHistory, [&](const std::string& s) { return Lower(s) == lq; });
   searchHistory.insert(searchHistory.begin(), q);
-  if (searchHistory.size() > 20) searchHistory.resize(20);
+  if (searchHistory.size() > 3) searchHistory.resize(3);
   markDirty();
 }
 

@@ -10,11 +10,25 @@
 
 namespace vw {
 
+void Controller::metadataChanged(const Track& track) {
+  lib.metadataChanged(track);
+  snap = lib.snapshot();
+  ++libSerial;
+  ++queueSerial;
+  if (hasCur && cur.id == track.id) {
+    cur = track;
+    lyrics = LoadLyrics(cur);
+    ++trackSerial;
+    if (m_smtc) m_smtc->setTrack(cur, ReadCoverBytes(cur));
+  }
+}
+
 Controller::Controller() = default;
 Controller::~Controller() = default;
 
-void Controller::init() {
+void Controller::init(bool realLaunch) {
   user.load();
+  if (realLaunch) user.initializeFirstLaunch();
   lib.setFolders(user.settings.folders);
   lib.loadCache();
   snap = lib.snapshot();
@@ -30,6 +44,7 @@ void Controller::shutdown() {
       static_cast<unsigned long long>(audio.underruns()));
   lib.cancelScan();
   saveSession();
+  CloseVisualizerSession(user.settings.visualizer);
   user.save();
   audio.shutdown();
 }

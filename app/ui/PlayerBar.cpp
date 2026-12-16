@@ -1,6 +1,8 @@
 #include "ui/PlayerBar.h"
 
 #include "core/App.h"
+#include "ui/AccentRoles.h"
+#include "ui/TempoModes.h"
 #include "ui/Icons.h"
 #include "ui/MatIcons.h"
 #include "ui/NowPlaying.h"
@@ -36,25 +38,11 @@ PlayerBar::PlayerBar() : m_cover(std::make_shared<ImageView>(12.0f)) {
   });
   m_expand->a11y.name = L"Open the full-screen player";
   m_expand->tooltip = L"Now Playing";
-  auto const speedToggle = [](float v) {
-    bool const on = std::abs(Ctl().audio.speed() - v) < 0.01f;
-    float const to = on ? 1.0f : v;
-    Ctl().audio.setSpeed(to);
-    Ctl().audio.setPitch(to);
-    Ctl().user.settings.speed = to;
-    Ctl().user.settings.pitch = to;
-    Ctl().user.markDirty();
-  };
-  m_slow = std::make_shared<IconButton>(mat::Bedtime, 20.0f, 36.0f,
-                                        [speedToggle] { speedToggle(0.85f); });
-  m_slow->a11y.name = L"Slowed (0.85x)";
-  m_slow->tooltip = L"Slowed (0.85x)";
-  m_fast =
-      std::make_shared<IconButton>(mat::Bolt, 20.0f, 36.0f, [speedToggle] { speedToggle(1.25f); });
-  m_fast->a11y.name = L"Nightcore (1.25x)";
-  m_fast->tooltip = L"Nightcore (1.25x)";
+  m_slow = MakeTempoButton(false, 36);
+  m_fast = MakeTempoButton(true, 36);
   m_shuffle = std::make_shared<IconButton>(mat::Shuffle, 22.0f, 40.0f,
                                            [] { Ctl().setShuffle(!Ctl().queue.shuffle()); });
+  m_shuffle->setShuffleState(false, false);
   m_shuffle->a11y.name = L"Shuffle";
   m_shuffle->tooltip = L"Shuffle";
   m_prev = std::make_shared<IconButton>(mat::SkipPrevious, 28.0f, 44.0f, [] { Ctl().prevTrack(); });
@@ -76,11 +64,13 @@ PlayerBar::PlayerBar() : m_cover(std::make_shared<ImageView>(12.0f)) {
   m_next->a11y.name = L"Next";
   m_next->tooltip = L"Next";
   m_repeat = std::make_shared<IconButton>(mat::Repeat, 22.0f, 40.0f, [] { Ctl().cycleRepeat(); });
+  m_repeat->setRepeatState(0, false);
   m_repeat->a11y.name = L"Repeat";
   m_repeat->tooltip = L"Repeat";
   m_heart = std::make_shared<IconButton>(mat::FavoriteBorder, 22.0f, 40.0f, [] {
     if (Ctl().hasCur) Ctl().toggleFavourite(Ctl().cur.id);
   });
+  m_heart->setHeartState(false, false);
   m_heart->a11y.name = L"Favourite";
   m_heart->tooltip = L"Favourite";
   m_lyrics = std::make_shared<IconButton>(mat::Lyrics, 22.0f, 40.0f, [this] {
@@ -151,9 +141,9 @@ void PlayerBar::arrange(Rect r) {
     std::shared_ptr<IconButton> w;
     float s = 0;
   };
-  const B row[] = {{.w = m_slow, .s = 36}, {.w = m_shuffle, .s = 40}, {.w = m_prev, .s = 44},
+  const B row[] = {{.w = m_slow, .s = 44}, {.w = m_shuffle, .s = 40}, {.w = m_prev, .s = 44},
                    {.w = m_play, .s = 50}, {.w = m_next, .s = 44},    {.w = m_repeat, .s = 40},
-                   {.w = m_fast, .s = 36}};
+                   {.w = m_fast, .s = 44}};
   float const total = std::accumulate(std::begin(row), std::end(row), gap * 6,
                                       [](float sum, const B& button) { return sum + button.s; });
   float x = bx - total / 2;
@@ -202,16 +192,20 @@ void PlayerBar::paint(Painter& p) {
   {
     Color c{.r = -1, .g = 0, .b = 0, .a = 1};
     bool moving = false;
+    AccentRoles roles{};
     if (!Pal().highContrast && Ctl().user.settings.barArtColors && Ctl().hasCur &&
-        PlayerArtColor(c, moving)) {
+        PlayerArtColor(c, moving) && PlayerArtRoles(roles, moving)) {
       if (moving) invalidate();
     } else
       c = Color{.r = -1, .g = 0, .b = 0, .a = 1};
     for (auto* b :
-         {m_play.get(), m_shuffle.get(), m_repeat.get(), m_heart.get(), m_slow.get(), m_fast.get()})
-      b->setTint(c);
-    m_seek->fill = c;
-    m_volume->fill = c;
+         {m_play.get(), m_shuffle.get(), m_repeat.get(), m_heart.get(), m_slow.get(), m_fast.get(), m_lyrics.get()}) {
+      if (c.r >= 0) b->setTintRoles(roles);
+      else b->setTint(c);
+    }
+    Color const ink = c.r >= 0 ? roles.ink : c;  // the bars sit on the bar's surface
+    m_seek->fill = ink;
+    m_volume->fill = ink;
   }
   if (m_lyricsSlot.moving()) {
     layoutRight();

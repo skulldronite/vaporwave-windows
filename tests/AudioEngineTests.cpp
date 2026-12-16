@@ -82,6 +82,42 @@ void HeadlessPauseSeekAndEnd() {
   Check(!audio.consumeTrackEnded(), "end notification consumed");
 }
 
+// After a seek the reported position must never fall back to the old one while the audio thread is
+// still moving there (the seek bar used to jump back for a moment).
+void PositionHoldsTheSeekTarget() {
+  auto const path = WriteWave("engine-seek-target.wav", 4);
+  AudioEngine audio;
+  Check(audio.init(true), "headless engine for seek target");
+  audio.setVolume(1);
+  audio.load(PathToUtf8(path), 4, 0, true);
+  WaitLoaded(audio);
+  std::array<float, 960> block{};
+  for (int i = 0; i < 10; ++i)
+    audio.render(block.data(), 480);
+  Check(audio.position() < 0.5, "playback starts near the beginning");
+  audio.seek(2.0);
+  Check(audio.position() >= 2.0, "the target is reported at once");
+  double lowest = 1e9;
+  auto const deadline = std::chrono::steady_clock::now() + std::chrono::seconds(5);
+  while (audio.position() < 2.05 && std::chrono::steady_clock::now() < deadline) {
+    lowest = std::min(lowest, audio.position());
+    std::this_thread::sleep_for(std::chrono::milliseconds(3));  // the audio thread has not run yet
+    audio.render(block.data(), 480);
+    lowest = std::min(lowest, audio.position());
+  }
+  Check(lowest >= 2.0 - 0.001, "the old position never shows again after a seek");
+  Check(audio.position() >= 2.05, "playback carries on from the target");
+  audio.seek(0.5);
+  audio.seek(3.0);  // a second seek before the first is applied: the last one wins
+  Check(audio.position() >= 3.0, "the latest target is reported");
+  while (audio.position() < 3.05 && std::chrono::steady_clock::now() < deadline) {
+    Check(audio.position() >= 3.0 - 0.001, "no flash of the superseded target");
+    audio.render(block.data(), 480);
+    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+  }
+  Check(audio.position() >= 3.05, "playback carries on from the latest target");
+}
+
 void FailedLoadAndRecovery() {
   AudioEngine audio;
   Check(audio.init(true), "headless engine for failure recovery");
@@ -173,6 +209,7 @@ std::span<const Case> AudioEngineCases() {
   static const Case cases[] = {
       {.name = "decoder-stereo-seek", .run = DecoderStereoAndSeek},
       {.name = "headless-transport", .run = HeadlessPauseSeekAndEnd},
+      {.name = "position-holds-seek-target", .run = PositionHoldsTheSeekTarget},
       {.name = "failed-load-recovery-restart", .run = FailedLoadAndRecovery},
       {.name = "bounds-rapid-loads", .run = ParameterBoundsAndRapidLoads},
       {.name = "effects-finite", .run = TempoPitchAndEqStayFinite}};

@@ -1,7 +1,10 @@
 #include "ui/TrackDetails.h"
+#include "ui/TrackEditor.h"
+#include "library/TrackEditor.h"
 
 #include "ui/Clipboard.h"
 #include "ui/Controls.h"
+#include "ui/Panels.h"
 #include "ui/Scroll.h"
 #include "ui/SelectableText.h"
 #include "ui/TrackActions.h"
@@ -51,34 +54,46 @@ class TrackDetails : public Widget {
     row(L"Channels", channels);
     row(L"Size", vw::FormatFileSize(track.sizeBytes));
     row(L"Lyrics", track.hasLyrics ? "Embedded" : "");
-    row(L"Path", track.path);
-    m_buttons = std::make_shared<Stack>(false);
-    m_buttons->spacing = 8;
-    m_buttons->add(std::make_shared<Button>(
-        L"Copy path",
+    auto pathHead = std::make_shared<Stack>(false);
+    pathHead->cross = Align::Center;
+    pathHead->spacing = 4;
+    pathHead->add(DimLabel(L"Path", 12.0f, 400));
+    auto copy = std::make_shared<IconButton>(L"\xE8C8", 14.0f, 28.0f,
         [path = vw::Widen(track.path)] {
-          H()->closePopups();
           H()->showToast(CopyTextToClipboard(path) ? L"Path copied" : L"Could not copy path");
-        },
-        true));
-    m_buttons->add(std::make_shared<Button>(L"Show in Explorer", [path = track.path] {
-      H()->closePopups();
-      ShowTrackInExplorer(path);
-    }));
-    m_buttons->add(std::make_shared<Button>(L"Close", [] { H()->closePopups(); }));
-    add(m_buttons);
+        }, false, L"Segoe Fluent Icons");
+    copy->a11y.name = copy->tooltip = L"Copy path";
+    pathHead->add(copy);
+    auto explorer = std::make_shared<IconButton>(L"\xE838", 14.0f, 28.0f,
+        [path = track.path] { ShowTrackInExplorer(path); }, false, L"Segoe Fluent Icons");
+    explorer->a11y.name = explorer->tooltip = L"Show in Explorer";
+    pathHead->add(explorer);
+    m_content->add(pathHead);
+    m_content->add(std::make_shared<SelectableText>(vw::Widen(track.path)));
+    m_close = std::make_shared<IconButton>(L"\xE711", 14.0f, 32.0f,
+        [] { H()->closePopups(); }, false, L"Segoe Fluent Icons");
+    m_close->a11y.name = m_close->tooltip = L"Close track information";
+    add(m_close);
+    m_edit = std::make_shared<IconButton>(L"\xE70F", 16.0f, 32.0f,
+        [track] { H()->closePopups(); ShowTrackEditor(track); }, false, L"Segoe Fluent Icons");
+    m_edit->a11y.name = m_edit->tooltip = L"Edit track";
+    if (!vw::EditorSupports(vw::PathFromUtf8(track.path))) {
+      m_edit->setEnabled(false);
+      m_edit->tooltip = L"Editing is available for MP3, FLAC, M4A and WAV files.";
+    }
+    add(m_edit);
   }
   Size measure(Size avail) override {
     float const dialogWidth = std::min(520.0f, avail.w - 32);
     Size const content = m_content->desired(Size{.w = dialogWidth - 60, .h = 1e6f});
-    return Size{.w = dialogWidth, .h = std::min(148 + std::min(460.0f, content.h), avail.h - 32)};
+    return Size{.w = dialogWidth, .h = std::min(86 + std::min(500.0f, content.h), avail.h - 32)};
   }
   void arrange(Rect r) override {
     m_bounds = r;
-    m_title->arrange(Rect{.x = 24, .y = 20, .w = r.w - 48, .h = 28});
-    m_scroll->arrange(Rect{.x = 24, .y = 62, .w = r.w - 48, .h = std::max(1.0f, r.h - 148)});
-    Size const buttons = m_buttons->desired(Size{.w = r.w - 48, .h = 40});
-    m_buttons->arrange(Rect{.x = r.w - 24 - buttons.w, .y = r.h - 60, .w = buttons.w, .h = 40});
+    m_title->arrange(Rect{.x = 24, .y = 20, .w = r.w - 136, .h = 28});
+    m_scroll->arrange(Rect{.x = 24, .y = 62, .w = r.w - 48, .h = std::max(1.0f, r.h - 86)});
+    m_close->arrange(Rect{.x = r.w - 48, .y = 16, .w = 32, .h = 32});
+    m_edit->arrange(Rect{.x = r.w - 84, .y = 16, .w = 32, .h = 32});
   }
   void paint(Painter& p) override {
     p.fillRound(localBounds(), 22, Pal().container);
@@ -114,7 +129,8 @@ class TrackDetails : public Widget {
     m_content->add(pair);
   }
   std::shared_ptr<Label> m_title;
-  std::shared_ptr<Stack> m_content, m_buttons;
+  std::shared_ptr<Stack> m_content;
+  std::shared_ptr<IconButton> m_close, m_edit;
   std::shared_ptr<ScrollView> m_scroll;
 };
 }  // namespace

@@ -2,8 +2,10 @@
 #include "core/App.h"
 #include "platform/Smtc.h"
 #include "ui/AutomationInternal.h"
+#include "ui/LicenseData.h"
 #include "ui/NowPlaying.h"
 #include "ui/PlayerBar.h"
+#include "ui/Reveal.h"
 #include "ui/Scroll.h"
 #include "ui/Shell.h"
 #include "ui/SyncedLyrics.h"
@@ -75,12 +77,13 @@ void ResponsiveShellAndFocus() {
     Check(nav != nullptr, "navigation available");
     Near(nav->bounds().w, width < 1120 ? 76 : 232, 0);
     for (auto const* name : {L"Tracks", L"Albums", L"Artists", L"Genres", L"Playlists",
-                             L"Favourites", L"FX Studio", L"Files", L"Settings"}) {
+                             L"Favourites", L"FX Studio", L"Settings"}) {
       auto const* button = Named(*nav, name);
       Check(button != nullptr && button->focusable && button->invokable(),
             "named accessible navigation");
       Check(button->tooltip == (width < 1120 ? name : L""), "compact full-name tooltip");
     }
+    Check(Named(*nav, L"Open audio files...") == nullptr, "file opening does not occupy a navigation row");
     auto const* volume = Named(*root, L"Volume");
     Check(volume != nullptr && volume->visible == (width >= 1050), "volume breakpoint");
     Check(volume->a11y.enabled == (width >= 1050), "hidden volume rejects accessibility input");
@@ -169,6 +172,13 @@ void DpiRenderingAndDeviceRecovery() {
     Check(SUCCEEDED(gfx.dc()->Flush()), "scaled Direct2D/DirectWrite frame has no rendering error");
     gfx.end();
   }
+  gfx.resize(1000, 700);
+  Check(gfx.resizePending(), "resize retains the previous displayed chain");
+  gfx.resize(1100, 750);
+  Check(gfx.resizePending(), "a newer size safely supersedes an unpresented replacement");
+  Check(gfx.begin(96), "prepare replacement frame");
+  gfx.dc()->Clear(D2D1::ColorF(0.2f, 0.3f, 0.4f, 1));
+  Check(gfx.end() && !gfx.resizePending(), "only completed presentation attaches new content");
   uint32_t const generation = gfx.generation();
   Check(gfx.recoverDevice() && gfx.generation() == generation + 1,
         "production device recovery recreates resources");
@@ -176,6 +186,18 @@ void DpiRenderingAndDeviceRecovery() {
   gfx.end();
   auto const root = std::make_shared<Widget>();
   session.window.setRoot(root);
+  for (auto const size : {SIZE{.cx = 1100, .cy = 720}, SIZE{.cx = 900, .cy = 640}}) {
+    Check(SetWindowPos(session.window.hwnd(), nullptr, 0, 0, size.cx, size.cy,
+                       SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE) != FALSE,
+          "resize test window");
+    RECT client{};
+    GetClientRect(session.window.hwnd(), &client);
+    Near(root->bounds().w, static_cast<float>(client.right) / session.window.scale(), 0.01);
+    Near(root->bounds().h, static_cast<float>(client.bottom) / session.window.scale(), 0.01);
+    Check(gfx.width() == static_cast<UINT>(client.right) &&
+              gfx.height() == static_cast<UINT>(client.bottom),
+          "first resized frame matches client and layout dimensions");
+  }
   RECT suggested{.left = 0, .top = 0, .right = 1200, .bottom = 900};
   SendMessageW(session.window.hwnd(), WM_DPICHANGED, MAKEWPARAM(144, 144),
                reinterpret_cast<LPARAM>(&suggested));
@@ -263,11 +285,92 @@ void MeasuredNavigation() {
   };
   for (Dest const destination :
        {Dest::Albums, Dest::Artists, Dest::Genres, Dest::Playlists, Dest::Favourites, Dest::Effects,
-        Dest::Files, Dest::Settings, Dest::Tracks})
+        Dest::Settings, Dest::Tracks})
     measure(destination, "cold");
   for (Dest const destination :
        {Dest::Albums, Dest::Artists, Dest::Genres, Dest::Settings, Dest::Tracks})
     measure(destination, "warm");
+}
+
+// Typing in Settings > Appearance > custom colour: only exactly six hex digits (with or without a
+// leading #) may change the saved colour.
+void HexColourField() {
+  UiSession session;
+  Shell shell(session.window);
+  session.window.setRoot(shell.root());
+  shell.navigate(Dest::Settings);
+  Layout(*shell.root(), 1280, 800);
+  auto* const field = dynamic_cast<TextInput*>(Named(*shell.root(), L"Colour as hex"));
+  Check(field != nullptr && field->onChange != nullptr, "hex field exists");
+  const vw::Settings& st = Ctl().user.settings;
+  auto const saved = [&st] {
+    std::array<float, 6> all{};
+    for (size_t mode = 0; mode < 2; ++mode)
+      for (size_t c = 0; c < 3; ++c)
+        all[mode * 3 + c] = st.customRgb[mode][c];
+    return all;
+  };
+  auto const before = saved();
+  for (const wchar_t* text : {L"", L"#", L"#12345", L"#1234567", L"12345G", L"#12 456", L"+12345",
+                              L"0x1234", L"-12345", L" 12345", L"##112233",
+                              L"ＡＢＣＤＥＦ"}) {
+    field->onChange(text);
+    Check(saved() == before, "text that is not six hex digits changes nothing");
+  }
+  auto const has = [&](float r, float g, float b) {
+    auto const all = saved();
+    for (size_t mode = 0; mode < 2; ++mode)
+      if (std::abs(all[mode * 3] - r) < 0.01f && std::abs(all[mode * 3 + 1] - g) < 0.01f &&
+          std::abs(all[mode * 3 + 2] - b) < 0.01f)
+        return true;
+    return false;
+  };
+  field->onChange(L"#FF0000");
+  Check(has(1, 0, 0), "#FF0000 is saved");
+  field->onChange(L"00ff00");
+  Check(has(0, 1, 0), "digits without # are saved");
+  field->onChange(L"#aBcDeF");
+  Check(has(0xAB / 255.0f, 0xCD / 255.0f, 0xEF / 255.0f), "mixed case digits are saved");
+}
+
+// Settings > About > Licenses opens the Licenses page: a section for every component that opens
+// and closes, and Back returns to Settings.
+void LicensesPage() {
+  UiSession session;
+  Shell shell(session.window);
+  session.window.setRoot(shell.root());
+  shell.navigate(Dest::Settings);
+  Layout(*shell.root(), 1280, 800);
+  auto* const open = Named(*shell.root(), L"Licenses");
+  Check(open != nullptr && open->invokable(), "the About card has a Licenses button");
+  open->invoke();
+  Layout(*shell.root(), 1280, 800);
+  Check(Named(*shell.root(), L"Licenses page") != nullptr, "the Licenses page is built");
+  Check(Named(*shell.root(), L"Vaporwave license text") != nullptr,
+        "Vaporwave has its own expandable license section");
+  for (const LicenseEntry& entry : LicenseEntries())
+    Check(Named(*shell.root(), entry.name) != nullptr, "every component has a section");
+  auto* const header = Named(*shell.root(), L"nlohmann/json");
+  auto* const text = Named(*shell.root(), L"nlohmann/json license text");
+  Check(header != nullptr && header->invokable() && text != nullptr, "a section has a header");
+  auto* reveal = dynamic_cast<Reveal*>(text->parent()->parent());
+  Check(reveal && !reveal->visible, "sections start closed");
+  Check(Named(*shell.root(), L"Vaporwave icons") == nullptr, "obsolete icon notice removed");
+  header->invoke();
+  double const opening = NowMs();
+  Animator::I().setFrameTime(opening + 50);
+  Layout(*shell.root(), 1280, 800);
+  float const partial = reveal->bounds().h;
+  Animator::I().setFrameTime(opening + 350);
+  Layout(*shell.root(), 1280, 800);
+  Check(partial > 0 && partial < reveal->bounds().h, "license expands through intermediate heights");
+  header->invoke();
+  Animator::I().setFrameTime(NowMs() + 350);
+  (void)reveal->update();
+  Layout(*shell.root(), 1280, 800);
+  Check(!reveal->visible, "license hides after collapse completes");
+  shell.back();
+  Layout(*shell.root(), 1280, 800);
 }
 
 void OverlayFocusAndScroll() {
@@ -281,6 +384,9 @@ void OverlayFocusAndScroll() {
   open->invoke();
   auto* const view = dynamic_cast<NowPlayingView*>(Named(*shell.root(), L"Now playing"));
   Check(view != nullptr && view->visible, "full player opens");
+  auto* const info = Named(*view, L"Track information");
+  Check(info != nullptr && info->invokable(), "full player reuses track information dialog");
+  Check(!info->a11y.enabled, "track information unavailable without a current track");
   auto const* navigation = Named(*shell.root(), L"Navigation");
   Check(navigation != nullptr, "covered navigation remains owned by shell");
   std::vector<Widget*> exposed;
@@ -322,6 +428,8 @@ std::span<const Case> UiCases() {
       {.name = "lyrics-contrast", .run = LyricsMeasurementAndHighContrast},
       {.name = "smtc-lifecycle", .run = SmtcLifecycle},
       {.name = "measured-navigation", .run = MeasuredNavigation},
+      {.name = "hex-colour-field", .run = HexColourField},
+      {.name = "licenses-page", .run = LicensesPage},
       {.name = "overlay-focus-scroll", .run = OverlayFocusAndScroll}};
   return cases;
 }
