@@ -26,14 +26,12 @@ void SettingsRoundTrip() {
   UserData original;
   Settings& s = original.settings;
   s.appearance = 2;
-  s.oled = true;
   s.colorKind[0] = 1;
   s.colorKind[1] = 2;
   s.customRgb[0][0] = 0.125f;
   s.customRgb[1][2] = 0.75f;
   s.artColors = false;
   s.barArtColors = false;
-  s.darkShuffleCards = true;
   s.artworkCacheMiB = 512;
   s.skipSplash = true;
   s.volume = 0.25f;
@@ -45,7 +43,8 @@ void SettingsRoundTrip() {
   s.visualizerGradients = false;
   s.eqEnabled = true;
   s.eqGains = {-12, -8, -4, -2, 0, 2, 4, 6, 8, 12};
-  s.eqPresets.push_back(EqUserPreset{.name = "Headphones", .gains = {3, 2, 1, 0, 0, 0, 1, 2, 3, 4}});
+  s.eqPresets.push_back(
+      EqUserPreset{.name = "Headphones", .gains = {3, 2, 1, 0, 0, 0, 1, 2, 3, 4}});
   s.repeatMode = 2;
   s.shuffle = true;
   s.folders = {"C:\\音楽", "D:\\Music"};
@@ -62,12 +61,10 @@ void SettingsRoundTrip() {
   Near(actual.tempoPresets[1].pitch, 0.91, 1e-5);
   Check(actual.fxVisualizerExpanded, "expanded visualizer preference survives restart");
   Check(!actual.visualizerGradients, "visualizer gradient preference survives restart");
-  Check(
-      actual.appearance == 2 && actual.oled && actual.colorKind[0] == 1 && actual.colorKind[1] == 2,
-      "appearance settings round trip");
+  Check(actual.appearance == 2 && actual.colorKind[0] == 1 && actual.colorKind[1] == 2,
+        "appearance settings round trip");
   Near(actual.customRgb[0][0], 0.125, 0.000001);
   Near(actual.customRgb[1][2], 0.75, 0.000001);
-  Check(actual.darkShuffleCards, "shuffle card surfaces survive restart");
   Check(!actual.artColors && !actual.barArtColors && actual.skipSplash,
         "player appearance flags round trip");
   Check(actual.artworkCacheMiB == 512, "artwork disk limit survives restart");
@@ -84,6 +81,23 @@ void SettingsRoundTrip() {
   Check(actual.lastTrackId == s.lastTrackId && actual.lastTrackPath == s.lastTrackPath,
         "session identity round trip");
   Near(actual.lastPositionSec, s.lastPositionSec, 0.000001);
+}
+
+void RemovedOpenFilesBinding() {
+  ResetState(
+      R"({"settings":{"shortcuts":{"openFiles":[{"key":79,"ctrl":true}],"mute":[{"key":88}]}}})");
+  UserData user;
+  user.load();
+  auto const mute = static_cast<size_t>(ShortcutAction::Mute);
+  Check(user.settings.shortcuts[mute].size() == 1 && user.settings.shortcuts[mute][0].key == 'X',
+        "other custom shortcuts survive removal of Open Files");
+  for (size_t action = 0; action < kShortcutActions; ++action)
+    Check(std::string_view(ShortcutId(action)) != "openFiles",
+          "Open Files is not a mappable action");
+  user.save();
+  auto const saved = nlohmann::json::parse(ReadText(TestPath("state.json")));
+  Check(!saved["settings"]["shortcuts"].contains("openFiles"),
+        "legacy Open Files binding is dropped on save");
 }
 
 void CollectionsRoundTrip() {
@@ -122,9 +136,9 @@ void MissingAndBrokenState() {
   missing.load();
   Check(missing.playlists.empty() && missing.settings.volume == defaults.volume,
         "missing file uses defaults");
-  Check(!missing.settings.darkShuffleCards, "older state defaults to white shuffle cards");
   Check(missing.settings.tempoPresets == Settings::factoryTempo &&
-            !missing.settings.fxVisualizerExpanded, "older state gets factory FX defaults");
+            !missing.settings.fxVisualizerExpanded,
+        "older state gets factory FX defaults");
   ResetState(R"({"settings":{"tempoPresets":[{"speed":9,"pitch":0},{"speed":"bad"},null]}})");
   UserData invalidPresets;
   invalidPresets.load();
@@ -178,7 +192,8 @@ void FirstLaunchDefaults() {
   UserData legacy;
   legacy.load();
   legacy.initializeFirstLaunch();
-  Check(!legacy.settings.skipSplash && legacy.settings.barArtColors && legacy.settings.folders.empty(),
+  Check(!legacy.settings.skipSplash && legacy.settings.barArtColors &&
+            legacy.settings.folders.empty(),
         "existing pre-marker state preserves all deliberate choices");
 }
 
@@ -186,13 +201,12 @@ void LegacySettingsMigration() {
   struct Expected {
     int mode;
     int appearance;
-    bool oled;
     int colorKind;
   };
-  const Expected cases[] = {{.mode = 0, .appearance = 2, .oled = false, .colorKind = 1},
-                            {.mode = 1, .appearance = 2, .oled = false, .colorKind = 2},
-                            {.mode = 2, .appearance = 2, .oled = true, .colorKind = 2},
-                            {.mode = 3, .appearance = 1, .oled = false, .colorKind = 0}};
+  const Expected cases[] = {{.mode = 0, .appearance = 2, .colorKind = 1},
+                            {.mode = 1, .appearance = 2, .colorKind = 2},
+                            {.mode = 2, .appearance = 2, .colorKind = 2},
+                            {.mode = 3, .appearance = 1, .colorKind = 0}};
   for (const Expected& e : cases) {
     const nlohmann::json state = {
         {"settings", {{"themeMode", e.mode}, {"customAccent", {0.1, 0.2, 0.3}}}}};
@@ -200,7 +214,7 @@ void LegacySettingsMigration() {
     UserData loaded;
     loaded.load();
     const int mode = e.appearance == 1 ? 0 : 1;
-    Check(loaded.settings.appearance == e.appearance && loaded.settings.oled == e.oled &&
+    Check(loaded.settings.appearance == e.appearance &&
               loaded.settings.colorKind[mode] == e.colorKind,
           "legacy theme migrates to appearance and per-mode colour");
   }
@@ -333,6 +347,7 @@ void FavouritesHistoryAndRecents() {
 std::span<const Case> UserDataCases() {
   static const Case cases[] = {
       {.name = "settings-round-trip", .run = SettingsRoundTrip},
+      {.name = "removed-open-files-binding", .run = RemovedOpenFilesBinding},
       {.name = "visualizer-preferences", .run = VisualizerPersistenceChecks},
       {.name = "collections-round-trip", .run = CollectionsRoundTrip},
       {.name = "missing-and-broken-state", .run = MissingAndBrokenState},

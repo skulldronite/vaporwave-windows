@@ -54,7 +54,7 @@ void SettingsPage::buildShortcuts() {
   card->cross = Align::Stretch;
   auto const edit = std::make_shared<IconButton>(L"\xE70F", 16.0f, 30.0f,
       [] { ShowShortcutEditor(); }, false, L"Segoe Fluent Icons");
-  edit->a11y.name = edit->tooltip = L"Customize shortcuts";
+  edit->a11y.name = edit->tooltip = L"Customize Shortcuts";
   card->add(SectionHead(L"\xE765", L"Shortcuts", edit));
   m_shortcutGrid = std::make_shared<TileGrid>();
   m_shortcutGrid->minColumnWidth = 280;

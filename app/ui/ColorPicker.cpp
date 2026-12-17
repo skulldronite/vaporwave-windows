@@ -12,19 +12,21 @@ void ColorPicker::paint(Painter& p) {
   float const w = m_bounds.w;
   Rect const strip{.x = 0, .y = (kStrip - 14) / 2, .w = w, .h = 14};
   std::vector<GradientStop> stops;
-  stops.reserve(7);
-  for (int i = 0; i <= 6; ++i) {
+  stops.reserve(12);
+  for (int i = 0; i <= 11; ++i) {
     const auto step = static_cast<float>(i);
-    stops.push_back(GradientStop{.position = step / 6.0f, .color = FromHsv(step * 60.0f, kSat, kVal)});
+    stops.push_back(
+        GradientStop{.position = step / 11.0f, .color = FromHsv(step * 30.0f, kSat, kVal)});
   }
-  p.gradient(strip, 7, stops, Point{.x = 0, .y = 0}, Point{.x = 1, .y = 0});
-  float const x = 13 + (w - 26) * (hue / 359.0f);
+  p.gradient(strip, 7, stops, Point{.x = 13 / std::max(27.0f, w), .y = 0},
+             Point{.x = 1 - 13 / std::max(27.0f, w), .y = 0});
+  float const x = 13 + (w - 26) * (std::min(hue, 330.0f) / 330.0f);
   p.fillEllipse(Point{.x = x, .y = kStrip / 2}, 13, 13, Color{.r = 1, .g = 1, .b = 1, .a = 1});
   p.fillEllipse(Point{.x = x, .y = kStrip / 2}, 10, 10, FromHsv(hue, kSat, kVal));
 }
 void ColorPicker::drag(Point pos, bool final) {
   float const w = std::max(1.0f, m_bounds.w);
-  hue = std::clamp((pos.x - 13) / std::max(1.0f, w - 26), 0.0f, 1.0f) * 359.0f;
+  hue = std::clamp((pos.x - 13) / std::max(1.0f, w - 26), 0.0f, 1.0f) * 330.0f;
   sat = kSat;
   val = kVal;
   invalidate();

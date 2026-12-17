@@ -180,11 +180,15 @@ void Window::render() {
       shown = m_closing;
       shown.insert(shown.end(), m_popups.begin(), m_popups.end());
     }
+    std::ranges::sort(shown, {}, &Popup::order);
+    bool hasModalBackdrop = false;
     for (auto const& pp : shown) {
-      float const a = pp->appear.value();
-      if (pp->modal)
+      float const backdrop = pp->appear.value();
+      float const a = backdrop * pp->presence.value();
+      if (pp->modal && !(pp->w->shareModalBackdrop && hasModalBackdrop))
         p.fillRect(Rect{.x = 0, .y = 0, .w = winW, .h = winH},
-                   WithAlpha(Pal().scrim, Pal().scrim.a * a));
+                   WithAlpha(Pal().scrim, Pal().scrim.a * backdrop));
+      hasModalBackdrop = hasModalBackdrop || pp->modal;
       Rect const b = pp->w->bounds();
       for (int layer = 3; layer >= 1;
            --layer) {  // soft shadow: three widening translucent rounded rectangles
@@ -248,7 +252,7 @@ void Window::render() {
   // after presenting the final composited frame, and hide it before the closing transition.
   bool revealEdits = false;
   for (auto const& popup : m_popups) {
-    if (!popup->w->nativeContentVisible && popup->appear.value() >= 1.0f) {
+    if (!popup->w->nativeContentVisible && popup->appear.value() >= 1.0f && popup->presence.value() >= 1.0f) {
       popup->w->nativeContentVisible = true;
       revealEdits = true;
     }

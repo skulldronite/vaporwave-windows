@@ -84,7 +84,7 @@ void CoverCard::paint(Painter& p) {
     p.fillRound(localBounds(), 18,
                 WithAlpha(Pal().dark ? Color{.r = 1, .g = 1, .b = 1, .a = 1}
                                      : Color{.r = 0, .g = 0, .b = 0, .a = 1},
-                          0.07f * hv));
+                          0.08f * hv));
   if (H()->focus() == this && H()->focusVisible())
     p.strokeRound(Rect{.x = 2, .y = 2, .w = m_bounds.w - 4, .h = m_bounds.h - 4}, 18, 2,
                   Pal().primary);

@@ -1,8 +1,8 @@
 #pragma once
 
 #include "ui/NowPlaying.h"
-#include "ui/PanelDestination.h"
 #include "ui/NowPlayingRows.h"
+#include "ui/PanelDestination.h"
 #include "ui/SelectableText.h"
 #include "ui/SyncedLyrics.h"
 #include "ui/VolumeButton.h"
@@ -51,21 +51,24 @@ struct NowPlayingView::Impl {
       addPl, lyricsBtn, slowed, heart, nightcore, fxBtn, infoBtn;
   std::shared_ptr<VolumeButton> mute;
   std::shared_ptr<Slider> seek, volume;
-  std::shared_ptr<Label> title, sub, pos, dur, panelTitle;
+  std::shared_ptr<Label> title, sub, pos, dur;
+  std::shared_ptr<now_playing_detail::QueueCountLabel> panelTitle;
   std::shared_ptr<SelectableText> plainLabel;
   std::shared_ptr<now_playing_detail::ClickImage> cover, prevCover, nextCover;
   std::shared_ptr<Widget> panel;
-  std::shared_ptr<Button> clear;
+  std::shared_ptr<IconButton> clear;
   std::shared_ptr<PanelDestination> destination;
   std::shared_ptr<VirtualItems> qItems;
   std::shared_ptr<SyncedLyrics> lyItems;
   std::shared_ptr<ScrollView> qScroll, lyScroll, plainScroll, lyricsNone;
 
+  bool animateQueueRemoval = false;
   bool panelOpen = false, geomDirty = true, queueRevealPending = false;
-  int tab = 0;  // 0 queue, 1 lyrics
+  int tab = 0;                  // 0 queue, 1 lyrics
   AnimatedFloat lyricsAnim{0};  // the lyrics button grows in for a song with lyrics
-  AnimatedFloat split{0}, glowPlay{0}, slide{1}, accT{1};
+  AnimatedFloat headerLyrics{0}, split{0}, glowPlay{0}, slide{1}, accT{1};
   float slideDir = 1;
+  float headerLast = -1;
   Color accA, accB;
   mutable AccentRoles roleA{}, roleB{};
   mutable uint32_t roleVersion = ~0u;
@@ -89,11 +92,12 @@ struct NowPlayingView::Impl {
   Rect artSlot{}, panelRect{};
   float carS = 0, carDx = 0, carSide = 0;
   int dragFrom = -1;
+  std::vector<uint64_t> queueKeys;
 
   void build();
   void place();
   void updateTrack();
-  void updateQueue() const;
+  void updateQueue();
   void updateLyrics(double posSec);
   void setPanel(bool on, bool animate = true);
   void setTab(int t, bool animate = true);

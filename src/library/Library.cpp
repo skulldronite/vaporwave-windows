@@ -236,6 +236,19 @@ bool Library::resolve(TrackId id, Track& out) const {
   return true;
 }
 
+void Library::forgetDeletedTrack(TrackId id) {
+  {
+    std::scoped_lock const lock(m_mutex);
+    m_external.erase(id);
+    if (m_snapshot && m_snapshot->find(id)) {
+      auto tracks = m_snapshot->tracks;
+      std::erase_if(tracks, [id](const Track& track) { return track.id == id; });
+      m_snapshot = BuildSnapshot(std::move(tracks), ++m_version);
+    }
+  }
+  rescan(false);
+}
+
 void Library::metadataChanged(const Track& track) {
   {
     std::scoped_lock const lock(m_mutex);

@@ -238,7 +238,7 @@ void StorageLayoutAndClearButton() {
   CoverDiskStore(cache, "clear-from-ui", Image());
   auto const page = std::make_shared<settings_detail::SettingsPage>();
   session.window.setRoot(page);
-  auto* storage = dynamic_cast<Panel*>(Named(*page, L"Artwork cache"));
+  auto* storage = dynamic_cast<Panel*>(Named(*page, L"Artwork Cache"));
   Check(storage != nullptr && Named(*page, L"Cache: Unlimited") != nullptr,
         "Storage tile defaults to unlimited and exposes its controls");
   for (auto name : {L"Clear album art cache", L"Clear artists cache", L"Clear genres cache",
@@ -246,7 +246,7 @@ void StorageLayoutAndClearButton() {
     Check(Named(*page, name) == nullptr, "selective artwork clear controls are removed");
   for (float width : {1400.0f, 800.0f}) {
     Layout(*page, width, 800);
-    for (auto name : {L"Library", L"Default player", L"Vaporwave for Windows"}) {
+    for (auto name : {L"Library", L"Default Player", L"Vaporwave for Windows"}) {
       auto* card = Card(*page, name);
       Check(card != nullptr, "compact settings section exists");
       auto const natural = card->desired(Size{.w = card->bounds().w, .h = 1e6f});
@@ -267,7 +267,7 @@ void StorageLayoutAndClearButton() {
          clear->toWindow({.y = clear->bounds().h / 2}).y, 0.1);
     Check(size->toWindow({.x = size->bounds().w}).x < limit->toWindow({}).x,
           "cache actions sit to the right of the number");
-    auto* open = Named(*page, L"Open audio files");
+    auto* open = Named(*page, L"Open Audio Files");
     Check(open && open->invokable(), "settings exposes audio file opening");
   }
   auto const wait = [&] {
@@ -390,7 +390,7 @@ void StickyControlsAndAlbumOrder() {
             "explicit album sorts omit interleaved disc headings");
     }
   }
-  TrackToolbar toolbar(L"Playlist order", true, [] {}, [](bool) {});
+  TrackToolbar toolbar(L"Playlist Order", true, [] {}, [](bool) {});
   std::vector<int> tracks{0, 1, 0};
   std::vector<size_t> positions{0, 2, 3};
   toolbar.chooseSort(std::nullopt, false);

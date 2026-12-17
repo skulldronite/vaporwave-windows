@@ -30,7 +30,7 @@ struct Palette {
 
 enum class ColorKind : std::uint8_t { Default = 0, NeonPink = 1, Custom = 2 };
 
-Palette BuildPalette(bool dark, bool oled, ColorKind kind, Color custom);
+Palette BuildPalette(bool dark, ColorKind kind, Color custom);
 Palette BuildHighContrastPalette(Color background, Color text, Color highlight, Color onHighlight,
                                  Color disabled);
 

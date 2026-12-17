@@ -11,6 +11,7 @@
 #include "util/Text.h"
 
 #include <chrono>
+#include <cmath>
 #include <algorithm>
 #include <fstream>
 #include <future>
@@ -30,7 +31,7 @@ class EditorBody : public Widget {
   Size measure(Size avail) override {
     bool const wide = avail.w >= 570;
     auto const a = art->desired({.w = 180, .h = 1e6f});
-    auto const f = fields->desired({.w = wide ? avail.w - 208 : avail.w, .h = 1e6f});
+    auto const f = fields->desired({.w = wide ? avail.w - 216 : avail.w - 8, .h = 1e6f});
     return {.w = avail.w, .h = wide ? std::max(a.h, f.h) : a.h + 20 + f.h};
   }
   void arrange(Rect r) override {
@@ -38,13 +39,37 @@ class EditorBody : public Widget {
     auto const a = art->desired({.w = 180, .h = 1e6f});
     art->arrange({.x = wide ? 0.0f : (r.w - 180) / 2, .y = 0, .w = 180, .h = a.h});
     fields->arrange({.x = wide ? 208.0f : 0.0f, .y = wide ? 0.0f : a.h + 20,
-                     .w = wide ? r.w - 208 : r.w, .h = wide ? r.h : r.h - a.h - 20});
+                     .w = wide ? r.w - 216 : r.w - 8, .h = wide ? r.h : r.h - a.h - 20});
   }
 };
 
+class EditorSaveButton : public IconButton {
+ public:
+  explicit EditorSaveButton(std::function<void()> action)
+      : IconButton(L"\xE74E", 16, 32, std::move(action), false, L"Segoe Fluent Icons") {}
+  void setSaving(bool saving) { m_saving = saving; invalidate(); }
+ protected:
+  void paintGlyph(Painter& painter, Rect rect, Color ink) override {
+    if (!m_saving) { IconButton::paintGlyph(painter, rect, ink); return; }
+    float const phase = static_cast<float>(std::fmod(FrameTimeMs(), 900.0) / 900.0);
+    for (int i = 0; i < 8; ++i) {
+      float const angle = (phase + static_cast<float>(i) / 8) * 6.2831853f;
+      painter.fillRound({.x = rect.w / 2 + std::cos(angle) * 7 - 1.2f,
+                         .y = rect.h / 2 + std::sin(angle) * 7 - 1.2f,
+                         .w = 2.4f, .h = 2.4f}, 1.2f,
+                        WithAlpha(Pal().text, 0.2f + static_cast<float>(i) * 0.1f));
+    }
+    invalidate();
+  }
+ private:
+  bool m_saving = false;
+};
 class TrackEditor : public Widget {
  public:
-  explicit TrackEditor(vw::Track track) : m_track(std::move(track)) {
+  explicit TrackEditor(vw::Track track, Widget* parent,
+                       std::function<void(const vw::Track&)> saved)
+      : m_track(std::move(track)), m_parentDialog(parent), m_saved(std::move(saved)) {
+    shareModalBackdrop = true;
     a11y.role = Role::Pane; a11y.name = L"Track Editor";
     m_title = DimLabel(L"Edit Track", 20, 700); add(m_title);
     m_close = std::make_shared<IconButton>(L"\xE711", 14.0f, 32.0f, [this] { close(); }, false, L"Segoe Fluent Icons");
@@ -55,17 +80,21 @@ class TrackEditor : public Widget {
     m_cover->noArt = true; m_body->art->add(m_cover);
     auto bytes = vw::ReadCoverBytes(m_track);
     if (!bytes.empty()) m_cover->setBitmap(MakeBitmap(H()->gfx(), DecodeImageMemory(bytes.data(), bytes.size(), 180)));
-    m_art = std::make_shared<Button>(L"Change artwork", [this] { pickArtwork(); }, false);
+    m_art = std::make_shared<Button>(L"Change Artwork", [this] { pickArtwork(); }, false);
     m_body->art->add(m_art);
     auto technical = DimLabel(vw::Widen(vw::TechnicalDetails(m_track)), 12, 400);
     technical->style.trim = false; m_body->art->add(technical);
     m_body->art->add(DimLabel(L"Encoding is read-only.", 12, 400));
+    m_status = DimLabel(L"Reading file metadata...", 12.5f, 400);
+    m_status->style.trim = false; m_body->art->add(m_status);
     bool const wav = vw::EqualsNoCase(vw::PathToUtf8(vw::PathFromUtf8(m_track.path).extension()), ".wav");
     for (size_t i = 0; i < vw::kEditFieldCount; ++i) {
       if (wav && (i == 3 || i == 7)) continue;
       auto pair = std::make_shared<Stack>(true); pair->cross = Align::Stretch; pair->spacing = 4;
-      pair->add(DimLabel(names[i], 12.5f, 600));
-      auto input = std::make_shared<TextInput>(i == 5 ? L"YYYY, YYYY-MM, or YYYY-MM-DD" : L"");
+      pair->add(DimLabel(i == 5 ? L"Recording Date (YYYY-MM-DD)" : names[i], 12.5f, 600));
+      auto input = std::make_shared<TextInput>(i == 5 ? L"YYYY-MM-DD (year or year-month also accepted)" : L"");
+      if (i == 5) input->inputKind = TextInput::InputKind::Date;
+      if (i >= 6) input->inputKind = TextInput::InputKind::Number;
       input->searchIcon = false; input->height = 38; input->a11y.name = names[i];
       input->onChange = [this](const std::wstring&) { update(); };
       input->onEscape = [this] { close(); };
@@ -83,28 +112,28 @@ class TrackEditor : public Widget {
       auto note = DimLabel(L"WAV: artwork, album artist and disc editing are unavailable.", 12, 400);
       note->style.trim = false; m_body->art->add(note);
     }
-    m_status = DimLabel(L"Reading file metadata...", 12.5f, 400); m_status->style.trim = false; add(m_status);
-    m_cancel = std::make_shared<Button>(L"Cancel", [this] { close(); }, false);
-    m_save = std::make_shared<Button>(L"Save", [this] { save(); }, true);
-    m_buttons = art_detail::ButtonRow({m_cancel, m_save}); add(m_buttons);
+    m_save = std::make_shared<EditorSaveButton>([this] { save(); });
+    m_save->a11y.name = m_save->tooltip = L"Save Track"; add(m_save);
     enable(false);
     auto path = vw::PathFromUtf8(m_track.path);
     m_read = std::async(std::launch::async, [path] { return vw::ReadEditableTrack(path); });
   }
-  Size measure(Size avail) override { return {.w = std::min(760.0f, avail.w - 32), .h = std::min(710.0f, avail.h - 32)}; }
+  Size measure(Size avail) override { return {.w = std::min(760.0f, avail.w - 32), .h = std::min(650.0f, avail.h - 32)}; }
   void arrange(Rect r) override {
     m_bounds = r;
-    m_title->arrange({.x = 24, .y = 20, .w = r.w - 100, .h = 28});
+    m_title->arrange({.x = 24, .y = 20, .w = r.w - 136, .h = 28});
     m_close->arrange({.x = r.w - 48, .y = 16, .w = 32, .h = 32});
-    m_scroll->arrange({.x = 24, .y = 62, .w = r.w - 48, .h = std::max(1.0f, r.h - 174)});
-    m_status->arrange({.x = 24, .y = r.h - 101, .w = r.w - 48, .h = 40});
-    m_buttons->arrange({.x = 24, .y = r.h - 54, .w = r.w - 48, .h = 38});
+    m_save->arrange({.x = r.w - 84, .y = 16, .w = 32, .h = 32});
+    m_scroll->arrange({.x = 24, .y = 62, .w = r.w - 48, .h = std::max(1.0f, r.h - 86)});
   }
   bool captureKey(const KeyEvent& e) override {
     if (e.vk == VK_ESCAPE) { close(); return true; }
     return m_busy && e.vk != VK_TAB;
   }
-  bool pointer(const PointerEvent& e) override { return e.type == PointerEvent::Down || e.type == PointerEvent::Up; }
+  bool pointer(const PointerEvent& e) override {
+    if (e.type == PointerEvent::Down && e.button == 1) H()->setFocus(nullptr);
+    return e.type == PointerEvent::Down || e.type == PointerEvent::Up;
+  }
   void popupClosed() override { m_closed = true; }
   void paint(Painter& p) override {
     p.fillRound(localBounds(), 22, Pal().container);
@@ -130,7 +159,7 @@ class TrackEditor : public Widget {
   void enable(bool on) {
     for (auto& field : m_inputs) if (field) field->setEnabled(on);
     m_art->setEnabled(on && m_original && m_original->artwork);
-    m_close->setEnabled(!m_busy); m_cancel->setEnabled(!m_busy);
+    m_close->setEnabled(!m_busy);
     m_save->setEnabled(on && dirty());
   }
   void update() {
@@ -141,7 +170,8 @@ class TrackEditor : public Widget {
     m_status->resetColor();
   }
   void finishClose() {
-    H()->closePopups(); ShowTrackDetails(m_track);
+    if (m_parentDialog) H()->closePopupsAfter(m_parentDialog);
+    else { H()->closePopups(); ShowTrackDetails(m_track); }
   }
   void close() {
     if (m_busy) return;
@@ -158,9 +188,10 @@ class TrackEditor : public Widget {
     auto card = std::make_shared<DiscardCard>();
     card->add(DimLabel(L"Your changes have not been saved to the audio file.", 14, 400));
     auto weak = std::weak_ptr<TrackEditor>(self());
+    card->shareModalBackdrop = true;
     card->keep = [weak] { if (auto s = weak.lock()) H()->closePopupsAfter(s.get()); };
     card->add(art_detail::ButtonRow({
-      std::make_shared<Button>(L"Keep editing", [weak] { if (auto s = weak.lock()) H()->closePopupsAfter(s.get()); }, false),
+      std::make_shared<Button>(L"Keep Editing", [weak] { if (auto s = weak.lock()) H()->closePopupsAfter(s.get()); }, false),
       std::make_shared<Button>(L"Discard", [weak] { if (auto s = weak.lock()) s->finishClose(); }, true)}));
     H()->showPopup(card, {.x = -1, .y = -1}, true);
   }
@@ -189,14 +220,14 @@ class TrackEditor : public Widget {
     if (m_busy || !m_original || !m_save->a11y.enabled) return;
     auto edit = changes(); std::string error;
     if (!vw::ValidateEdit(edit, error)) { m_status->setText(vw::Widen(error)); return; }
-    m_busy = true; enable(false); m_save->setLabel(L"Saving...");
+    m_busy = true; m_save->setSaving(true); enable(false); m_save->tooltip = L"Saving...";
     m_status->setText(L"Preparing and verifying a safe replacement...");
     m_write = std::async(std::launch::async, [original = *m_original, edit = std::move(edit)] { return vw::PrepareTrackEdit(original, edit); });
     H()->requestFrame();
   }
   void error(const std::string& text) {
-    m_busy = false; m_prepared.reset(); enable(m_original.has_value()); update();
-    m_save->setLabel(L"Save"); m_status->setText(vw::Widen(text));
+    m_busy = false; m_save->setSaving(false); m_prepared.reset(); enable(m_original.has_value()); update();
+    m_save->tooltip = L"Save Track"; m_status->setText(vw::Widen(text));
   }
   void commit() {
     if (m_closed || !m_prepared) return;
@@ -223,6 +254,7 @@ class TrackEditor : public Widget {
       m_track = updated; Ctl().metadataChanged(updated); H()->images().clear();
     }
     m_busy = false; m_prepared.reset();
+    if (m_saved) m_saved(m_track);
     H()->showToast(L"Track updated"); finishClose();
   }
   void poll() {
@@ -257,8 +289,10 @@ class TrackEditor : public Widget {
   std::array<std::shared_ptr<TextInput>, vw::kEditFieldCount> m_inputs;
   std::shared_ptr<Label> m_title, m_status;
   std::shared_ptr<IconButton> m_close;
-  std::shared_ptr<Button> m_art, m_save, m_cancel;
-  std::shared_ptr<Stack> m_buttons;
+  std::shared_ptr<EditorSaveButton> m_save;
+  std::shared_ptr<Button> m_art;
+  Widget* m_parentDialog = nullptr;
+  std::function<void(const vw::Track&)> m_saved;
   std::shared_ptr<ImageView> m_cover;
   std::shared_ptr<EditorBody> m_body;
   std::shared_ptr<ScrollView> m_scroll;
@@ -266,7 +300,8 @@ class TrackEditor : public Widget {
   double m_position = 0, m_releaseAt = 0;
 };
 }
-void ShowTrackEditor(const vw::Track& track) {
-  H()->showPopup(std::make_shared<TrackEditor>(track), {.x = -1, .y = -1}, true);
+void ShowTrackEditor(const vw::Track& track, Widget* parent,
+                     std::function<void(const vw::Track&)> saved) {
+  H()->showPopup(std::make_shared<TrackEditor>(track, parent, std::move(saved)), {.x = -1, .y = -1}, true);
 }
 } // namespace cr

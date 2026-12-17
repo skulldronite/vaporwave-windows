@@ -53,7 +53,7 @@ class GroupsPage : public Page {
     controls->spacing = 8;
     controls->cross = Align::Center;
     if (kind == Kind::Playlists) {
-      auto const add = std::make_shared<Button>(L"New playlist", [] { newPlaylist(); }, true);
+      auto const add = std::make_shared<Button>(L"New Playlist", [] { newPlaylist(); }, true);
       add->tooltip = L"Create an empty playlist";
       controls->add(add);
     } else {
@@ -133,7 +133,7 @@ class GroupsPage : public Page {
     static const wchar_t* glyphs[] = {icon::Album, icon::Artist, icon::Genre, icon::Playlist};
     bool const playlists = kind == Kind::Playlists;
     m_empty = std::make_shared<EmptyState>(
-        glyphs[static_cast<size_t>(kind)], playlists ? L"No playlists yet" : L"Nothing here yet",
+        glyphs[static_cast<size_t>(kind)], playlists ? L"No Playlists Yet" : L"Nothing Here Yet",
         playlists ? L"Create one here, or use \"Add to playlist\" on any song."
                   : L"Add your music folder in Settings and your library will fill in.");
     if (playlists) {
@@ -146,7 +146,7 @@ class GroupsPage : public Page {
       TextStyle heading;
       heading.size = 18;
       heading.weight = 650;
-      m_leading->add(std::make_shared<Label>(L"Your playlists", heading));
+      m_leading->add(std::make_shared<Label>(L"Your Playlists", heading));
       m_empty->height = 200;
       m_empty->flex = 0;
       m_leading->add(m_empty);
@@ -184,8 +184,8 @@ class GroupsPage : public Page {
   }
   const std::vector<const wchar_t*>& sortNames() const {
     static const std::vector<const wchar_t*> albums = {
-        L"Name", L"Artist", L"Year", L"Date added", L"Most Tracks", L"Least Tracks"};
-    static const std::vector<const wchar_t*> artists = {L"Name", L"Songs", L"Date added",
+        L"Name", L"Artist", L"Year", L"Date Added", L"Most Tracks", L"Least Tracks"};
+    static const std::vector<const wchar_t*> artists = {L"Name", L"Songs", L"Date Added",
                                                         L"Albums"};
     static const std::vector<const wchar_t*> genres = {L"Name", L"Songs"};
     static const std::vector<const wchar_t*> lists = {L"Name", L"Songs"};
@@ -213,9 +213,9 @@ class GroupsPage : public Page {
     bool const mostFirst = sort == L"Albums" ? m_asc : !m_asc;
     std::wstring order = m_asc ? L"A to Z" : L"Z to A";
     if (count)
-      order = mostFirst ? L"Most first" : L"Least first";
-    else if (sort == L"Year" || sort == L"Date added")
-      order = m_asc ? L"Oldest first" : L"Newest first";
+      order = mostFirst ? L"Most First" : L"Least First";
+    else if (sort == L"Year" || sort == L"Date Added")
+      order = m_asc ? L"Oldest First" : L"Newest First";
     UpdateSortButtons(*m_sortBtn, *m_dirBtn, sort, order, m_asc);
     static const char* unit[] = {"album", "artist", "genre", "playlist"};
     std::string s = std::to_string(m_groups.size()) + " " + unit[static_cast<int>(m_kind)] +
@@ -254,7 +254,7 @@ class GroupsPage : public Page {
   }
 
   static void newPlaylist() {
-    ShowTextDialog(L"New playlist", L"Playlist name", L"", L"Create", [](const std::wstring& name) {
+    ShowTextDialog(L"New Playlist", L"Playlist Name", L"", L"Create", [](const std::wstring& name) {
       std::string const n = vw::Narrow(name);
       if (Ctl().user.playlistNameTaken(n)) {
         H()->showToast(L"A playlist with that name already exists");

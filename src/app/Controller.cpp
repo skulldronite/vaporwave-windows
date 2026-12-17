@@ -23,6 +23,25 @@ void Controller::metadataChanged(const Track& track) {
   }
 }
 
+void Controller::trackDeleted(const Track& track, bool resume) {
+  bool const wasCurrent = hasCur && cur.id == track.id;
+  lib.forgetDeletedTrack(track.id); snap = lib.snapshot(); ++libSerial;
+  for (int i = queue.size(); i-- > 0;)
+    if (queue.items()[static_cast<size_t>(i)].id == track.id) queue.remove(i);
+  ++queueSerial;
+  user.favourites.erase(track.id); user.stats.erase(track.id); user.removeRecent(track.path);
+  for (auto& playlist : user.playlists) {
+    std::erase(playlist.tracks, track.id);
+    if (playlist.coverTrack == track.id) playlist.coverTrack = 0;
+  }
+  if (user.settings.lastTrackId == track.id) {
+    user.settings.lastTrackId = 0; user.settings.lastTrackPath.clear();
+    user.settings.lastPositionSec = 0;
+  }
+  notifyUserChanged();
+  if (wasCurrent) { if (queue.empty()) clearCurrent(); else loadCurrent(resume); }
+}
+
 Controller::Controller() = default;
 Controller::~Controller() = default;
 

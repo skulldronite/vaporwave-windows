@@ -3,10 +3,12 @@
 #include "ui/DefaultArt.h"
 #include "ui/MatIcons.h"
 #include "ui/NowPlayingInternal.h"
+#include "ui/PlaybackFxButton.h"
+#include "ui/PlaybackSeekSlider.h"
 #include "ui/TempoModes.h"
-#include "ui/TransitionPane.h"
-#include "ui/TrackList.h"
 #include "ui/TrackDetails.h"
+#include "ui/TrackList.h"
+#include "ui/TransitionPane.h"
 #include "util/Text.h"
 
 #include <algorithm>
@@ -30,7 +32,7 @@ void NowPlayingView::Impl::build() {
   TextStyle tm;
   tm.size = 12.5f;
   tm.trim = false;
-  title = std::make_shared<Label>(L"Nothing playing", t);
+  title = std::make_shared<Label>(L"Nothing Playing", t);
   sub = std::make_shared<Label>(L"Pick a song to start", s, true);
   pos = std::make_shared<Label>(L"0:00", tm, true);
   TextStyle right = tm;
@@ -55,22 +57,24 @@ void NowPlayingView::Impl::build() {
       std::make_shared<IconButton>(mat::KeyboardArrowDown, 30.0f, 48.0f, [&c] { c.close(); });
   closeBtn->a11y.name = L"Close the full-screen player";
   closeBtn->tooltip = L"Close";
-  panelBtn =
-      std::make_shared<IconButton>(mat::QueueMusic, 24.0f, 44.0f, [this] {
-        if (!panelOpen) setTab(0, false);
-        setPanel(!panelOpen);
-      });
+  panelBtn = std::make_shared<IconButton>(mat::QueueMusic, 24.0f, 44.0f, [this] {
+    if (!panelOpen) setTab(0, false);
+    setPanel(!panelOpen);
+  });
   panelBtn->a11y.name = L"Queue and lyrics";
   panelBtn->tooltip = L"Queue and lyrics";
 
-  infoBtn = std::make_shared<IconButton>(L"\xE946", 20.0f, 44.0f, [] {
-    if (Ctl().hasCur) ShowTrackDetails(Ctl().cur);
-  }, false, L"Segoe Fluent Icons");
-  infoBtn->a11y.name = L"Track information";
-  infoBtn->tooltip = L"Track information";
+  infoBtn = std::make_shared<IconButton>(
+      L"\xE946", 20.0f, 44.0f,
+      [] {
+        if (Ctl().hasCur) ShowTrackDetails(Ctl().cur);
+      },
+      false, L"Segoe Fluent Icons");
+  infoBtn->a11y.name = L"Track Information";
+  infoBtn->tooltip = L"Track Information";
   infoBtn->setEnabled(Ctl().hasCur);
 
-  fxBtn = std::make_shared<IconButton>(mat::Equalizer, 24.0f, 44.0f, [this] {
+  fxBtn = std::make_shared<PlaybackFxButton>([this] {
     np.close();
     if (np.onOpenEffects) np.onOpenEffects();
   });
@@ -118,9 +122,14 @@ void NowPlayingView::Impl::build() {
   addPl = std::make_shared<IconButton>(mat::AddCircle, 28.0f, 44.0f, [this] {
     if (Ctl().hasCur) ShowAddToPlaylistMenu(Ctl().cur.id, addPl->toWindow(Point{.x = 0, .y = -4}));
   });
-  addPl->a11y.name = L"Add to playlist";
-  addPl->tooltip = L"Add to playlist";
-  lyricsBtn = std::make_shared<IconButton>(mat::Lyrics, 24.0f, 44.0f, [this] { np.openPanel(1); });
+  addPl->a11y.name = L"Add to Playlist";
+  addPl->tooltip = L"Add to Playlist";
+  lyricsBtn = std::make_shared<IconButton>(mat::Lyrics, 24.0f, 44.0f, [this] {
+    if (panelOpen && tab == 1)
+      setPanel(false);
+    else
+      np.openPanel(1);
+  });
   lyricsBtn->a11y.name = L"Lyrics";
   lyricsBtn->tooltip = L"Lyrics";
   lyricsBtn->visible = false;  // only for songs with lyrics: it fades and grows in and out
@@ -135,7 +144,7 @@ void NowPlayingView::Impl::build() {
   mute = std::make_shared<VolumeButton>(24.0f, 40.0f, [] { Ctl().setMuted(!Ctl().muted()); });
   mute->a11y.name = L"Mute";
   mute->tooltip = L"Mute";
-  seek = std::make_shared<Slider>();
+  seek = std::make_shared<PlaybackSeekSlider>();
   seek->alwaysShowThumb = true;
   seek->a11y.name = L"Seek";
   seek->onChange = [this](float v, bool final) {
@@ -154,15 +163,16 @@ void NowPlayingView::Impl::build() {
   panel->a11y.role = Role::Pane;
   panel->a11y.name = L"Queue and lyrics";
   destination = std::make_shared<PanelDestination>([this] { setTab(tab == 0 ? 1 : 0); });
-  clear = std::make_shared<QueueClearButton>([] {
+  clear = std::make_shared<QueueClearButton>([this] {
+    animateQueueRemoval = true;
     Ctl().queue.clearUpcoming();
     ++Ctl().queueSerial;
   });
   TextStyle pt;
-  pt.size = 15;
+  pt.size = 18;
   pt.weight = 600;
   pt.trim = false;
-  panelTitle = std::make_shared<Label>(L"Queue", pt, true);
+  panelTitle = std::make_shared<QueueCountLabel>(pt);
   qItems = std::make_shared<VirtualItems>();
   qItems->itemHeight = 56;
   qItems->gapY = 2;
@@ -226,7 +236,7 @@ void NowPlayingView::Impl::build() {
   ln.size = 18;
   ln.weight = 650;
   ln.trim = false;
-  empty->add(std::make_shared<Label>(L"No lyrics for this song", ln));
+  empty->add(std::make_shared<Label>(L"No Lyrics for This Song", ln));
   ln.size = 13.5f;
   ln.weight = 400;
   empty->add(std::make_shared<Label>(
@@ -240,9 +250,9 @@ void NowPlayingView::Impl::build() {
     panel->add(w);
 
   for (const auto& w : std::initializer_list<std::shared_ptr<Widget>>{
-           prevCover, nextCover, cover,  title,    sub,      pos,    seek,  dur,    shuffle,
-           prev,      back5,     play,   fwd5,     next,     repeat, addPl, lyricsBtn, slowed, heart,
-             nightcore, mute,      volume, closeBtn, infoBtn, panelBtn, fxBtn, panel})
+           prevCover, nextCover, cover, title,  sub,      pos,     seek,     dur,       shuffle,
+           prev,      back5,     play,  fwd5,   next,     repeat,  addPl,    lyricsBtn, slowed,
+           heart,     nightcore, mute,  volume, closeBtn, infoBtn, panelBtn, fxBtn,     panel})
     addTo(w);
   panel->visible = false;
   accA = accB = Pal().primary;
@@ -257,14 +267,22 @@ void NowPlayingView::Impl::setTab(int t, bool animate) {
   auto const& L = Ctl().lyrics;
   bool const lyr = t == 1;
   qScroll->visible = !lyr;
-  clear->visible = !lyr;
+  float const headerTarget = lyr ? 1.0f : 0.0f;
+  if (!animate)
+    headerLyrics.set(headerTarget);
+  else if (headerLyrics.target() != headerTarget)
+    headerLyrics.animateTo(headerTarget, 260);
+  clear->setEnabled(!lyr);
+  clear->a11y.exposed = !lyr;
   lyScroll->visible = lyr && L.has && L.synced;
   plainScroll->visible = lyr && L.has && !L.synced;
   lyricsNone->visible = lyr && !L.has;
-  Widget* body = !lyr ? qScroll.get() : L.has ? (L.synced ? lyScroll.get() : plainScroll.get())
-                                                        : lyricsNone.get();
+  Widget* body = !lyr    ? qScroll.get()
+                 : L.has ? (L.synced ? lyScroll.get() : plainScroll.get())
+                         : lyricsNone.get();
   static_cast<TransitionPane&>(*panel).selectBody(body, animate);
-  panelTitle->setText(lyr ? L"" : Wide(std::to_string(queueCount()) + " songs"));
+  panelTitle->a11y.exposed = !lyr;
+  panelTitle->setCount(queueCount(), false);
   geomDirty = true;
   cr::NowPlayingView::invalidateLayout();
   if (!lyr && changed) {
@@ -277,8 +295,10 @@ void NowPlayingView::Impl::setTab(int t, bool animate) {
 void NowPlayingView::Impl::setPanel(bool on, bool animate) {
   if (on && !panelOpen) queueRevealPending = true;
   panelOpen = on;
-  if (animate) split.animateTo(on ? 1.0f : 0.0f, 380);
-  else split.set(on ? 1.0f : 0.0f);
+  if (animate)
+    split.animateTo(on ? 1.0f : 0.0f, 380);
+  else
+    split.set(on ? 1.0f : 0.0f);
   panelBtn->setActive(on);
   panelBtn->tooltip = on ? L"Close panel" : L"Queue and lyrics";
   panel->visible = on || split.value() > 0.001f;

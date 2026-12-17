@@ -4,6 +4,8 @@
 #include "util/Log.h"
 
 #include <commctrl.h>
+#include <algorithm>
+#include <string_view>
 
 #pragma comment(lib, "comctl32.lib")
 
@@ -28,6 +30,57 @@ LRESULT CALLBACK EditProc(HWND h, UINT m, WPARAM w, LPARAM l, UINT_PTR /*id*/,
   // The edit box is the only child of its host window, which carries the link to the TextInput.
   TextInput* t = FromHost(GetParent(h));
   if (t == nullptr) return DefSubclassProc(h, m, w, l);
+  if (t->inputKind != TextInput::InputKind::Text) {
+    auto allowed = [t](std::wstring_view value) {
+      if (t->inputKind == TextInput::InputKind::Number)
+        return value.size() <= 4 && std::ranges::all_of(value, [](wchar_t c) {
+          return c >= L'0' && c <= L'9';
+        });
+      if (value.size() > 10) return false;
+      for (size_t i = 0; i < value.size(); ++i) {
+        if (i == 4 || i == 7) { if (value[i] != L'-') return false; }
+        else if (value[i] < L'0' || value[i] > L'9') return false;
+      }
+      return true;
+    };
+    auto accepts = [&](std::wstring_view inserted) {
+      DWORD first = 0, last = 0;
+      SendMessageW(h, EM_GETSEL, reinterpret_cast<WPARAM>(&first),
+                   reinterpret_cast<LPARAM>(&last));
+      auto value = t->text();
+      value.replace(first, last - first, inserted);
+      return allowed(value);
+    };
+    if (m == WM_CHAR && w >= 32 && w != 127) {
+      auto value = t->text();
+      DWORD first = 0, last = 0;
+      SendMessageW(h, EM_GETSEL, reinterpret_cast<WPARAM>(&first),
+                   reinterpret_cast<LPARAM>(&last));
+      if (t->inputKind == TextInput::InputKind::Date && first == last &&
+          first == value.size() && (first == 4 || first == 7) && w >= '0' && w <= '9') {
+        wchar_t addition[] = {L'-', static_cast<wchar_t>(w), 0};
+        if (accepts(addition)) SendMessageW(h, EM_REPLACESEL, TRUE,
+                                          reinterpret_cast<LPARAM>(addition));
+        return 0;
+      }
+      wchar_t const addition = static_cast<wchar_t>(w);
+      if (!accepts(std::wstring_view(&addition, 1))) return 0;
+    }
+    if (m == EM_REPLACESEL && l && !t->m_changing &&
+        !accepts(reinterpret_cast<const wchar_t*>(l))) return 0;
+    if (m == WM_PASTE) {
+      if (!OpenClipboard(h)) return 0;
+      HANDLE const data = GetClipboardData(CF_UNICODETEXT);
+      auto const* text = data ? static_cast<const wchar_t*>(GlobalLock(data)) : nullptr;
+      if (!text) { CloseClipboard(); return 0; }
+      std::wstring pasted = text;
+      if (text) GlobalUnlock(data);
+      CloseClipboard();
+      if (!accepts(pasted)) return 0;
+      SendMessageW(h, EM_REPLACESEL, TRUE, reinterpret_cast<LPARAM>(pasted.c_str()));
+      return 0;
+    }
+  }
   if (m == WM_KEYDOWN || m == WM_CHAR || m == WM_LBUTTONDOWN || m == WM_LBUTTONUP)
     t->m_caretActivity = NowMs();
   if ((m == WM_LBUTTONDOWN || m == WM_LBUTTONDBLCLK) && t->onActivate) t->onActivate();

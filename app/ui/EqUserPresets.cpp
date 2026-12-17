@@ -92,7 +92,7 @@ void ShowEqPresetMenu(Point at, const EqGains& current, std::function<void(const
   save.label = L"Save current sound as...";
   save.enabled = Saved().size() < kMaxPresets;
   save.onClick = [current] {
-    ShowTextDialog(L"Save preset", L"Preset name", L"", L"Save",
+    ShowTextDialog(L"Save Preset", L"Preset Name", L"", L"Save",
                    [current](const std::wstring& typed) { Save(typed, current); });
   };
   items.push_back(std::move(save));
@@ -101,7 +101,7 @@ void ShowEqPresetMenu(Point at, const EqGains& current, std::function<void(const
     MenuItem rename;
     rename.label = L"Rename \"" + Wide(name) + L"\"...";
     rename.onClick = [name] {
-      ShowTextDialog(L"Rename preset", L"Preset name", Wide(name), L"Rename",
+      ShowTextDialog(L"Rename Preset", L"Preset Name", Wide(name), L"Rename",
                      [name](const std::wstring& typed) { Rename(name, typed); });
     };
     items.push_back(std::move(rename));
@@ -110,7 +110,7 @@ void ShowEqPresetMenu(Point at, const EqGains& current, std::function<void(const
     remove.onClick = [name] {
       DialogButton const yes{.label = L"Delete", .primary = true,
                              .onClick = [name] { Delete(name); }};
-      ShowDialog(L"Delete preset", L"Delete \"" + Wide(name) + L"\"?",
+      ShowDialog(L"Delete Preset", L"Delete \"" + Wide(name) + L"\"?",
                  {DialogButton{.label = L"Cancel"}, yes});
     };
     items.push_back(std::move(remove));

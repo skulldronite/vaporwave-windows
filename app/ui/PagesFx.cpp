@@ -99,8 +99,8 @@ class FxPage : public ColumnPage {
     tools->spacing = 4;
     auto const edit = std::make_shared<IconButton>(L"\xE70F", 16.0f, 30.0f,
         [] { ShowTempoPresetEditor(); }, false, L"Segoe Fluent Icons");
-    edit->a11y.name = L"Edit playback presets";
-    edit->tooltip = L"Edit playback presets";
+    edit->a11y.name = L"Edit Playback Presets";
+    edit->tooltip = L"Edit Playback Presets";
     tools->add(edit);
     tools->add(m_link);
     card->add(SectionHead(L"\xE945", L"Tempo & Pitch", tools));

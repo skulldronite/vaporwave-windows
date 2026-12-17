@@ -6,9 +6,9 @@
 #include "ui/Panels.h"
 #include "ui/PresetButton.h"
 #include "ui/Reveal.h"
+#include "ui/StorageCard.h"
 #include "ui/TextInput.h"
 #include "ui/TileGrid.h"
-#include "ui/StorageCard.h"
 #include "util/Log.h"
 #include "util/Text.h"
 
@@ -95,7 +95,7 @@ class SettingsPage : public ColumnPage {
 
   std::array<std::shared_ptr<ThemeTile>, 3> m_themeTiles;
   std::array<std::shared_ptr<PresetButton>, 3> m_kindChips;
-  std::shared_ptr<Stack> m_oled, m_custom, m_folderList;
+  std::shared_ptr<Stack> m_custom, m_folderList;
   std::shared_ptr<Label> m_scanInfo;
   std::shared_ptr<Panel> m_storage;
   std::shared_ptr<Reveal> m_customReveal;

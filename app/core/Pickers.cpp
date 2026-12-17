@@ -30,7 +30,7 @@ std::vector<std::wstring> PickPaths(HWND owner, bool folder, bool multi, bool im
   if (FAILED(dlg->SetOptions(opts))) return out;
   if (!folder) {
     COMDLG_FILTERSPEC audio[] = {
-        {.pszName = L"Audio files",
+        {.pszName = L"Audio Files",
          .pszSpec = L"*.mp3;*.flac;*.wav;*.m4a;*.ogg;*.aac;*.mp4;*.wma;*.oga"},
         {.pszName = L"All files", .pszSpec = L"*.*"}};
     COMDLG_FILTERSPEC pics[] = {

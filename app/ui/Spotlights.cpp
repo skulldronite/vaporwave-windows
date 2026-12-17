@@ -11,7 +11,7 @@
 
 namespace cr {
 const wchar_t* SpotlightTitle(SpotlightKind kind) {
-  static const wchar_t* titles[] = {L"Recently added", L"Most played", L"Recently played"};
+  static const wchar_t* titles[] = {L"Recently Added", L"Most Played", L"Recently Played"};
   return titles[static_cast<size_t>(kind)];
 }
 const wchar_t* SpotlightGlyph(SpotlightKind kind) {
@@ -158,7 +158,7 @@ class SpotlightTile : public ClickPanel {
   }
   void refresh() {
     auto const tracks = SpotlightTracks(m_kind);
-    std::wstring const count = tracks.empty() ? L"Nothing yet"
+    std::wstring const count = tracks.empty() ? L"Nothing Yet"
                                               : std::to_wstring(tracks.size()) +
                                                     (tracks.size() == 1 ? L" song" : L" songs");
     m_count->setText(count);

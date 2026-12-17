@@ -3,8 +3,8 @@
 #include "core/App.h"
 #include "ui/LicenseData.h"
 #include "ui/Panels.h"
-#include "ui/SelectableText.h"
 #include "ui/Reveal.h"
+#include "ui/SelectableText.h"
 
 namespace cr {
 
@@ -44,7 +44,7 @@ class LicenseSection : public Panel {
     add(header);
 
     m_body = std::make_shared<Stack>(true);
-    m_body->padding = Insets(18, 0, 18, 16);
+    m_body->padding = Insets(18, 10, 18, 16);
     m_body->spacing = 10;
     m_body->cross = Align::Stretch;
     m_body->add(DimLabel(entry.use, 13.5f, 400));
@@ -125,20 +125,23 @@ class LicensesPage : public Page {
     add(scroll);
 
     auto const notice = Card();
-    notice->add(SectionHead(L"\xE946", L"Please read"));
+    notice->add(SectionHead(L"\xE946", L"Please Read"));
     notice->add(std::make_shared<SelectableText>(LicenseText(kDisclaimerResource)));
     fold->addSection(notice);
     fold->addSection(Heading(L"Vaporwave"));
     fold->addSection(std::make_shared<LicenseSection>(LicenseEntry{
-        .name = L"Vaporwave", .version = L"1.0.0", .license = L"BSD 3-Clause",
+        .name = L"Vaporwave",
+        .version = L"1.0.0",
+        .license = L"BSD 3-Clause",
         .use = L"Copyright (c) 2026 Vishan Karunaratne (skulldronite). "
                L"Use, modify and redistribute Vaporwave's original source code, including in "
                L"closed-source products, under the conditions below. Third-party components "
-               L"retain their own licenses.", .resource = kVaporwaveLicenseResource}));
-    fold->addSection(Heading(L"Software and fonts in Vaporwave"));
+               L"retain their own licenses.",
+        .resource = kVaporwaveLicenseResource}));
+    fold->addSection(Heading(L"Software and Fonts in Vaporwave"));
     for (const LicenseEntry& entry : LicenseEntries())
       fold->addSection(std::make_shared<LicenseSection>(entry));
-    fold->addSection(Heading(L"Parts of Windows (used, not included)"));
+    fold->addSection(Heading(L"Parts of Windows (used, Not Included)"));
     auto const system = Card();
     for (const SystemPart& part : SystemParts()) {
       TextStyle name;

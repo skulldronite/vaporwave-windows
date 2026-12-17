@@ -37,7 +37,7 @@ class ShortcutEditor : public Panel {
     cross = Align::Stretch;
     focusable = true;
     a11y.role = Role::Pane;
-    a11y.name = L"Customize shortcuts";
+    a11y.name = L"Customize Shortcuts";
     add(SectionHead(L"\xE765", a11y.name));
     add(DimLabel(L"Choose a key to replace it, or add an alternative. Escape cancels key capture. "
                  L"Seek: 5 seconds per press, 2-second steps while held. Volume: 5% steps.",
@@ -75,7 +75,7 @@ class ShortcutEditor : public Panel {
     add(m_conflict);
     auto const actions = std::make_shared<WrapRow>();
     actions->hGap = 8;
-    actions->add(std::make_shared<Button>(L"Restore defaults", [this] {
+    actions->add(std::make_shared<Button>(L"Restore Defaults", [this] {
       m_draft = vw::DefaultShortcuts();
       finishCapture();
     }));
@@ -215,7 +215,7 @@ class ShortcutEditor : public Panel {
       caps->add(add);
     }
     row->add(caps);
-    if (contextual) row->add(DimLabel(L"Player only", 12, 400));
+    if (contextual) row->add(DimLabel(L"Player Only", 12, 400));
     return row;
   }
   vw::ShortcutMap m_draft;

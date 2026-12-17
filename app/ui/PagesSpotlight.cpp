@@ -59,7 +59,7 @@ class SpotlightPage : public Page {
       showTracks(true);
     });
     m_footer->add(m_more);
-    m_empty = std::make_shared<EmptyState>(SpotlightGlyph(kind), L"Nothing here yet",
+    m_empty = std::make_shared<EmptyState>(SpotlightGlyph(kind), L"Nothing Here Yet",
                                            kind == SpotlightKind::RecentlyAdded
                                                ? L"Add some music to your library first."
                                                : L"Play some songs and they will show up here.");

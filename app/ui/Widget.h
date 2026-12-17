@@ -39,6 +39,9 @@ class Widget : public std::enable_shared_from_this<Widget> {
   // size hints used by containers
   float width = -1, height = -1;  // fixed size when >= 0
   float flex = 0;                 // share of the leftover space in a stack
+  bool dismissOnBackdrop = false;
+  bool suspendWhenCovered = false;
+  bool shareModalBackdrop = false;  // nested extensions retain the existing dimming layer
   float maxWidth = -1;            // upper limit for the width when >= 0
   Insets margin;
 

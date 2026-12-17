@@ -8,8 +8,19 @@
 
 namespace vw {
 enum class ShortcutAction : uint8_t {
-  PlayPause, SeekBack, SeekForward, VolumeUp, VolumeDown, Mute,
-  OpenPlayer, ClosePlayer, Shuffle, Normal, Slowed, Nightcore, OpenFiles, Count
+  PlayPause,
+  SeekBack,
+  SeekForward,
+  VolumeUp,
+  VolumeDown,
+  Mute,
+  OpenPlayer,
+  ClosePlayer,
+  Shuffle,
+  Normal,
+  Slowed,
+  Nightcore,
+  Count
 };
 inline constexpr size_t kShortcutActions = static_cast<size_t>(ShortcutAction::Count);
 struct ShortcutBinding {

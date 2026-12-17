@@ -8,13 +8,23 @@
 namespace cr {
 namespace {
 Point Loop(float phase) {
-  float const angle = phase * 2 * std::numbers::pi_v<float>;
-  float const c = std::cos(angle), s = std::sin(angle);
-  return Point{.x = 12 + 7 * std::copysign(std::pow(std::abs(c), 0.45f), c),
-               .y = 12 + 6 * std::copysign(std::pow(std::abs(s), 0.45f), s)};
+  // Rectangular circuit: straight lanes and short diagonal corners.
+  constexpr Point corners[] = {{19, 6}, {21, 8}, {21, 16}, {19, 18},
+                                {5, 18}, {3, 16}, {3, 8}, {5, 6}, {19, 6}};
+  constexpr float lengths[] = {2.828427f, 8, 2.828427f, 14, 2.828427f, 8, 2.828427f, 14};
+  float distance = (phase - std::floor(phase)) * 55.313708f;
+  for (size_t i = 0; i < 8; ++i) {
+    if (distance <= lengths[i]) {
+      float const t = distance / lengths[i];
+      return {.x = corners[i].x + (corners[i + 1].x - corners[i].x) * t,
+              .y = corners[i].y + (corners[i + 1].y - corners[i].y) * t};
+    }
+    distance -= lengths[i];
+  }
+  return corners[0];
 }
 
-void Stroke(Painter& p, const std::vector<Point>& points, float width, Color ink) {
+void Stroke(Painter& p, const std::vector<Point>& points, float width, Color ink, bool sharp = false) {
   if (points.size() < 2) return;
   ComPtr<ID2D1Factory> factory;
   p.dc()->GetFactory(&factory);
@@ -28,8 +38,8 @@ void Stroke(Painter& p, const std::vector<Point>& points, float width, Color ink
   if (FAILED(sink->Close())) return;
   ComPtr<ID2D1StrokeStyle> style;
   auto props = D2D1::StrokeStyleProperties();
-  props.startCap = props.endCap = D2D1_CAP_STYLE_ROUND;
-  props.lineJoin = D2D1_LINE_JOIN_ROUND;
+  props.startCap = props.endCap = sharp ? D2D1_CAP_STYLE_FLAT : D2D1_CAP_STYLE_ROUND;
+  props.lineJoin = sharp ? D2D1_LINE_JOIN_MITER : D2D1_LINE_JOIN_ROUND;
   factory->CreateStrokeStyle(props, nullptr, 0, &style);
   p.strokeGeometry(geometry.Get(), style.Get(), 1, 0, 0, width, ink);
 }
@@ -41,7 +51,7 @@ void Head(Painter& p, Point tip, Point tangent, Color ink) {
   Stroke(p, {{.x = tip.x - dx * 3 - dy * 2.4f, .y = tip.y - dy * 3 + dx * 2.4f},
              tip,
              {.x = tip.x - dx * 3 + dy * 2.4f, .y = tip.y - dy * 3 - dx * 2.4f}},
-         1.7f, ink);
+         1.7f, ink, true);
 }
 }  // namespace
 
@@ -116,11 +126,11 @@ void IconButton::paintTransport(Painter& p, Rect r, Color ink) {
     float const direction = m_repeatMode == 0 ? -1.0f : 1.0f;
     float const travel = u < 1 ? direction * u : 0;
     for (int half = 0; half < 2; ++half) {
-      float const tipPhase = 0.12f + static_cast<float>(half) * 0.5f + travel;
+      float const tipPhase = static_cast<float>(half) * 0.5f + travel;
       std::vector<Point> path;
       for (int i = 0; i <= 36; ++i)
         path.push_back(Loop(tipPhase - 0.38f + 0.38f * static_cast<float>(i) / 36));
-      Stroke(p, path, 1.7f, ink);
+      Stroke(p, path, 1.7f, ink, true);
       Point const tip = Loop(tipPhase), before = Loop(tipPhase - 0.006f);
       Head(p, tip, Point{.x = tip.x - before.x, .y = tip.y - before.y}, ink);
     }

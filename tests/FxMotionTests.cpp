@@ -1,6 +1,7 @@
 #include "TestSupport.h"
 #include "core/App.h"
 #include "ui/Panels.h"
+#include "ui/PlaybackMotion.h"
 #include "ui/TempoModes.h"
 #include "ui/VisualizerTuning.h"
 #include "ui/Window.h"
@@ -39,7 +40,8 @@ Widget* Named(Widget& root, std::wstring_view name) {
     if (auto* found = Named(*child, name)) return found;
   return nullptr;
 }
-template<class T> T* Kind(Widget& root, std::wstring_view name = {}) {
+template <class T>
+T* Kind(Widget& root, std::wstring_view name = {}) {
   if (auto* found = dynamic_cast<T*>(&root); found && (name.empty() || root.a11y.name == name))
     return found;
   for (auto const& child : root.children())
@@ -110,10 +112,10 @@ void PresetEditorAndPlayers() {
   session.window.setRoot(page);
   Layout(*page);
   ApplyTempoPreset(0);
-  Invoke(*page, L"Edit playback presets");
+  Invoke(*page, L"Edit Playback Presets");
   auto popups = session.window.uiaPopups();
   Check(popups.size() == 1, "preset editor opens one card");
-  auto* speed = Kind<Slider>(*popups[0], L"Preset speed");
+  auto* speed = Kind<Slider>(*popups[0], L"Preset Speed");
   Check(speed != nullptr, "editable preset speed");
   speed->onChange(0.6f, true);
   Invoke(*popups[0], L"Save");
@@ -128,7 +130,7 @@ void PresetEditorAndPlayers() {
   ShowTempoPresetEditor();
   popups = session.window.uiaPopups();
   Check(popups.size() == 1, "editor reopens");
-  Invoke(*popups[0], L"Restore factory defaults");
+  Invoke(*popups[0], L"Restore Factory Defaults");
   Invoke(*popups[0], L"Save");
   Check(session.controller.user.settings.tempoPresets == Settings::factoryTempo,
         "all four factory presets restore together");
@@ -158,8 +160,7 @@ void ExpandedVisualizerPersists() {
   session.window.setRoot(restored);
   Layout(*restored);
   auto* reopened = Kind<Spectrum>(*restored);
-  Check(reopened != nullptr && reopened->bounds().h > 600,
-        "returning to FX retains expanded mode");
+  Check(reopened != nullptr && reopened->bounds().h > 600, "returning to FX retains expanded mode");
   int const bars = reopened->barCount();
   Layout(*restored, 2200);
   Check(reopened->barCount() > bars, "wide visualizer adds bars");
@@ -171,7 +172,7 @@ void ExpandedVisualizerPersists() {
   Layout(*restored);
   Check(!session.controller.user.settings.fxVisualizerExpanded,
         "restore clears the expanded preference");
-  Check(Named(*restored, L"Edit playback presets")->parent()->parent()->visible,
+  Check(Named(*restored, L"Edit Playback Presets")->parent()->parent()->visible,
         "tempo controls return after restoring FX");
 }
 void ProductionVisualizerControls() {
@@ -222,9 +223,42 @@ void SharedVisualizerBars() {
   }
 }
 
+void PlaybackPresentation() {
+  PlaybackPosition clock;
+  Near(clock.sample(10, 200, 1, true, 1, 0, 0), 10, 1e-6);
+  double previous = 10;
+  for (int frame = 1; frame <= 120; ++frame) {
+    double const now = frame * 1000.0 / 60;
+    double const actual = 10 + std::floor(now / 40) * 0.04;
+    double const shown = clock.sample(actual, 200, 1, true, 1, 0, now);
+    Check(shown > previous && shown - previous < 0.025,
+          "seek display advances each frame between coarse callback positions");
+    Check(std::abs(shown - actual) < 0.08, "presentation stays anchored to audio");
+    previous = shown;
+  }
+  Near(clock.sample(12.01, 200, 1, true, 1, 1, 2010), 12.01, 1e-6);
+  Near(clock.sample(12.01, 200, 1, false, 1, 1, 2020), 12.01, 1e-6);
+  Near(clock.sample(12.01, 200, 1, false, 1, 1, 2100), 12.01, 1e-6);
+  Near(clock.sample(0, 20, 1, true, 2, 1, 2110), 0, 1e-6);
+  clock.sample(0, 20, 1, true, 2, 1, 2200);
+  Near(clock.sample(0, 20, 1, true, 2, 1, 2300), 0, 1e-6);
+  Check(PlaybackFxHeight(0.2f) < 0.18f && PlaybackFxHeight(0.6f) < 0.48f &&
+            PlaybackFxHeight(1) < 0.9f,
+        "FX bars preserve quiet detail and headroom without peak normalization");
+  for (auto kind : {ColorKind::Default, ColorKind::NeonPink, ColorKind::Custom}) {
+    auto const dark = BuildPalette(true, kind, Rgb(0xD93A3A));
+    Check(dark.bg.r == 0 && dark.bg.g == 0 && dark.bg.b == 0 && dark.surface.r == 0 &&
+              dark.container.r > 0,
+          "all dark accents use black with raised gray panels");
+    Check(BuildPalette(false, kind, Rgb(0xD93A3A)).bg.r > 0.5f,
+          "light appearance retains its light surface");
+  }
+}
+
 }  // namespace
 std::span<const Case> FxMotionCases() {
   static const Case cases[] = {
+      {.name = "playback-presentation", .run = PlaybackPresentation},
       {.name = "fx-sliders-follow-presets", .run = SlidersFollowPresets},
       {.name = "fx-edit-presets-and-player-sync", .run = PresetEditorAndPlayers},
       {.name = "fx-expanded-visualizer-persistence", .run = ExpandedVisualizerPersists},

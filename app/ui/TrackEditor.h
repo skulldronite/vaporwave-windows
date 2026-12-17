@@ -1,3 +1,8 @@
 #pragma once
 #include "library/Track.h"
-namespace cr { void ShowTrackEditor(const vw::Track& track); }
+#include <functional>
+namespace cr {
+class Widget;
+void ShowTrackEditor(const vw::Track& track, Widget* parent = nullptr,
+                     std::function<void(const vw::Track&)> saved = {});
+}

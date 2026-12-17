@@ -2,10 +2,10 @@
 #include "ui/Automation.h"
 #include "ui/EmptyState.h"
 #include "ui/Icons.h"
+#include "ui/SearchTitle.h"
 #include "ui/Shell.h"
 #include "ui/TrackList.h"
 #include "ui/TrackSortControls.h"
-#include "ui/SearchTitle.h"
 #include "ui/TrackToolbar.h"
 #include "util/Text.h"
 
@@ -89,8 +89,7 @@ class SearchBody final : public Widget {
     float const a = std::clamp((t - 0.25f) / 0.75f, 0.0f, 1.0f);
     if (a > 0) {
       m_empty->setSearchReveal(a);
-      if (a < 0.999f)
-        painter.pushOpacity(a, m_empty->children().front()->bounds().inflated(20));
+      if (a < 0.999f) painter.pushOpacity(a, m_empty->children().front()->bounds().inflated(20));
       painter.save();
       painter.translate(0, 18 * (1 - a));
       m_empty->paint(painter);
@@ -99,6 +98,7 @@ class SearchBody final : public Widget {
     }
     painter.popClip();
   }
+
  private:
   std::shared_ptr<TrackList> m_list;
   std::shared_ptr<EmptyState> m_empty;
@@ -152,7 +152,7 @@ class SearchPage : public Page {
     m_list = std::make_shared<TrackList>();
     m_list->a11y.name = L"Search results";
     m_list->animateFiltering = true;
-    m_empty = std::make_shared<EmptyState>(icon::Search, L"No songs match", L"");
+    m_empty = std::make_shared<EmptyState>(icon::Search, L"No Songs Match", L"");
     m_body = std::make_shared<SearchBody>(m_list, m_empty);
     add(m_body);
   }
@@ -213,7 +213,13 @@ class SearchPage : public Page {
     std::vector<int> found;
     if (c.snap && !m_tokens.empty()) {
       for (size_t i = 0; i < c.snap->tracks.size(); ++i) {
-        auto const& blob = c.snap->tracks[i].searchBlob;
+        auto const& track = c.snap->tracks[i];
+        auto const& blob = track.searchBlob;
+        if (m_query.starts_with('.')) {
+          auto const extension = vw::PathToUtf8(vw::PathFromUtf8(track.path).extension());
+          if (vw::EqualsNoCase(extension, m_query)) found.push_back(static_cast<int>(i));
+          continue;
+        }
         if (std::ranges::all_of(m_tokens, [&blob](auto const& token) {
               return blob.find(token) != std::string::npos;
             }))
@@ -233,7 +239,8 @@ class SearchPage : public Page {
     m_list->highlightRow = bestScore >= 3 ? best : -1;
     m_list->setIndices(m_idx, animateScroll);
     if (animateScroll) m_list->scrollTo(0, true);
-    m_empty->setContent(icon::Search, L"No songs match",
+    m_empty->setContent(
+        icon::Search, L"No Songs Match",
         L"Nothing found for \"" + Wide(m_query) + L"\". Try fewer or different words.");
     m_body->showEmpty(m_idx.empty());
     m_title->setQuery(L"Results for \"" + Wide(m_query) + L"\"");

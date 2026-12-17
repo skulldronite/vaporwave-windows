@@ -65,6 +65,7 @@ void TextInput::place(bool afterPresent) {
 void TextInput::paintInk(Painter& p) {
   if (!m_edit || m_inkBox.w <= 0 || m_inkBox.h <= 0) return;
   float const scale = H()->scale();
+  float deletionCaret = -1;
   int const widthPx = std::max(1, static_cast<int>(std::lround(m_inkBox.w * scale)));
   int const heightPx = std::max(1, static_cast<int>(std::lround(m_inkBox.h * scale)));
   BITMAPINFO info{};
@@ -169,6 +170,7 @@ void TextInput::paintInk(Painter& p) {
       float const edge = m_deleting
           ? m_changeEnd - (m_changeEnd - m_changeX) * progress
           : m_changeX + (m_changeEnd - m_changeX) * progress;
+      if (m_deleting) deletionCaret = std::max(0.0f, edge - 2);
       Rect const reveal{.x = m_inkBox.x + (m_deleting ? edge : m_changeX), .y = m_inkBox.y,
                         .w = m_deleting ? m_inkBox.w - edge : edge - m_changeX,
                         .h = m_inkBox.h};
@@ -196,7 +198,8 @@ void TextInput::paintInk(Painter& p) {
   if (m_focused && GetFocus() == m_edit && start == end) {
     POINT caret{};
     GetCaretPos(&caret);
-    float const x = static_cast<float>(caret.x) / scale;
+    float const nativeX = static_cast<float>(caret.x) / scale;
+    float const x = deletionCaret >= 0 ? std::max(nativeX, deletionCaret) : nativeX;
     // No independent caret easing: rapid edits must never accumulate a trailing gap.
     double const idle = std::max(0.0, NowMs() - m_caretActivity);
     if (blink == INFINITE || blink == 0 ||

@@ -110,7 +110,7 @@ class ColorPicker : public Widget {
   std::function<void(float h, float s, float v, bool final)> onChange;
   // only the hue is picked: saturation and brightness stay fixed, so no colour can make the app
   // hard to read
-  static constexpr float kStrip = 30, kSat = 0.7325f, kVal = 0.85f;
+  static constexpr float kStrip = 30, kSat = 0.80f, kVal = 0.85f;
 
  private:
   void drag(Point pos, bool final);
@@ -177,7 +177,7 @@ class FoldGrid : public Widget {
  public:
   float minTwoColumn = 1000;  // content width from which two columns are used
   bool equalColumnHeights = false;
-  bool balanceColumns = false;  // the shorter column grows so both end at the same height
+  bool balanceColumns = false;      // the shorter column grows so both end at the same height
   Widget* balanceTarget = nullptr;  // optional tile receiving the reclaimed column space
   float gap = 16;
   float singleMax = 820;  // the column's width while narrow

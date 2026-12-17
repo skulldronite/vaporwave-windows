@@ -69,12 +69,12 @@ void TrackToolbar::refresh() {
     UpdateTrackSortButtons(*m_sortButton, *m_direction, *m_sort, m_ascending);
   } else {
     std::wstring order = m_ascending ? L"A to Z" : L"Z to A";
-    if (m_naturalName == L"Recently added" || m_naturalName == L"Recently played")
-      order = m_ascending ? L"Oldest first" : L"Newest first";
-    else if (m_naturalName == L"Most played")
-      order = m_ascending ? L"Lowest first" : L"Highest first";
-    else if ((m_naturalName == L"Album order" || m_naturalName == L"Playlist order"))
-      order = m_ascending ? L"Track order" : L"Reverse order";
+    if (m_naturalName == L"Recently Added" || m_naturalName == L"Recently Played")
+      order = m_ascending ? L"Oldest First" : L"Newest First";
+    else if (m_naturalName == L"Most Played")
+      order = m_ascending ? L"Lowest First" : L"Highest First";
+    else if ((m_naturalName == L"Album Order" || m_naturalName == L"Playlist Order"))
+      order = m_ascending ? L"Track Order" : L"Reverse Order";
     UpdateSortButtons(*m_sortButton, *m_direction, m_naturalName, order, m_ascending);
   }
 }

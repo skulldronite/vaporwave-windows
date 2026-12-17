@@ -184,7 +184,7 @@ void NowPlayingView::paint(Painter& p) {
   auto& im = *m;
   // follow the slide: the view sits below the title bar and rises from the bottom edge
   setPosition(m_bounds.x, m_baseY + (1 - o) * m_height);
-  if (im.geomDirty || im.split.moving()) im.place();
+  if (im.geomDirty || im.split.moving() || im.headerLast != im.headerLyrics.value()) im.place();
   if (im.queueRevealPending && im.tab == 0 && im.qScroll->bounds().h > 0) {
     im.queueRevealPending = false;
     im.qScroll->scrollTo(static_cast<float>(std::max(0, Ctl().queue.current() - 1)) * 58, false);
@@ -211,10 +211,15 @@ void NowPlayingView::paint(Painter& p) {
   Color const acc = fromCover ? roles.ink : cover;  // for text, bars and the glow
   Accent() = acc;
   for (auto* b : {im.play.get(), im.shuffle.get(), im.repeat.get(), im.heart.get(), im.slowed.get(),
-                  im.nightcore.get(), im.panelBtn.get(), im.lyricsBtn.get()}) {
-    if (fromCover) b->setTintRoles(roles);
-    else b->setTint(Color{.r = -1, .g = 0, .b = 0, .a = 1});
+                  im.nightcore.get(), im.panelBtn.get(), im.lyricsBtn.get(), im.fxBtn.get()}) {
+    if (fromCover)
+      b->setTintRoles(roles);
+    else
+      b->setTint(Color{.r = -1, .g = 0, .b = 0, .a = 1});
   }
+  im.lyricsBtn->setActive(im.panelOpen && im.tab == 1);
+  im.lyricsBtn->tooltip = im.panelOpen && im.tab == 1 ? L"Close Lyrics" : L"Lyrics";
+  if (im.headerLyrics.moving()) invalidate();
   float const lyricsShown = im.lyricsAnim.value();
   im.lyricsBtn->visible = lyricsShown > 0.002f;
   im.lyricsBtn->setPresence(lyricsShown);
@@ -247,8 +252,7 @@ void NowPlayingView::paint(Painter& p) {
       float const a = im.split.value();
       p.fillRound(w->localBounds(), 22, Pal().container);
       p.pushClip(w->localBounds());
-      if (a < 0.999f)
-        p.pushOpacity(std::clamp((a - 0.15f) / 0.85f, 0.0f, 1.0f), w->localBounds());
+      if (a < 0.999f) p.pushOpacity(std::clamp((a - 0.15f) / 0.85f, 0.0f, 1.0f), w->localBounds());
       w->paint(p);
       if (a < 0.999f) p.popOpacity();
       p.popClip();

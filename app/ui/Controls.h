@@ -1,8 +1,8 @@
 #pragma once
 #include <cstdint>
 // Controls built on the widget kit: slider (seek bar, volume), switch, context menu, dialog.
-#include "ui/Widget.h"
 #include "ui/AccentRoles.h"
+#include "ui/Widget.h"
 
 #include <functional>
 #include <vector>
@@ -32,7 +32,7 @@ class IconButton : public Widget {
   void setActiveCircle(bool on) { m_activeCircle = on; }
   // a round chip behind the icon, always: grey when off, the cover's colour when on
   void setChip() { m_chip = true; }
-  void setPlain() { m_plain = true; }  // icon only, including on hover
+  void setPlain() { m_plain = true; }        // icon only, including on hover
   void setNoShrink() { m_noShrink = true; }  // pressing does not shrink the icon (it is not a bump)
   // one-shot effects on the icon (the same ones the WinUI version has)
   enum class Fx : std::uint8_t { Bump, Flip, Pop };
@@ -145,6 +145,7 @@ class Slider : public Widget {
   bool key(const KeyEvent& e) override;
   void focusChanged(bool f) override;
   void setValue(float v);  // from code (does not call onChange)
+  void animateValue(float v, float milliseconds = 200);
   float value() const { return m_value; }
   // Would setting `v` move the bar by at least one device pixel (or reach either end)? A progress
   // bar that polls the player uses this to skip redraws nobody could see.
@@ -163,7 +164,7 @@ class Slider : public Widget {
   float axis(Point p) const { return vertical ? m_bounds.h - p.y : p.x; }
   float m_value = 0;
   bool m_drag = false, m_kbFocus = false, m_over = false;
-  AnimatedFloat m_hover{0}, m_thumb{0};
+  AnimatedFloat m_hover{0}, m_thumb{0}, m_display{0};
 };
 
 class Switch : public Widget {
@@ -201,8 +202,8 @@ struct MenuItem {
 // shows a context menu with its top-left at `at` (window DIPs); it closes when an item is chosen or
 // you click elsewhere
 struct MenuOptions {
-  bool compact = false;  // label-only rows without an icon gutter
-  bool mirrored = false;  // trailing labels, leading checkmarks
+  bool compact = false;     // label-only rows without an icon gutter
+  bool mirrored = false;    // trailing labels, leading checkmarks
   bool alignRight = false;  // anchor the popup by its right edge
   std::function<void()> onClose;
 };

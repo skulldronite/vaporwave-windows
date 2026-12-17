@@ -18,7 +18,7 @@ class Session {
     WindowOptions options;
     options.hidden = options.warp = true;
     Check(window.create(GetModuleHandleW(nullptr), options), "lyrics window");
-    SetPalette(BuildPalette(true, true, ColorKind::Custom, Rgb(0xD93A3A)));
+    SetPalette(BuildPalette(true, ColorKind::Custom, Rgb(0xD93A3A)));
     Animator::I().setFrameTime(NowMs());
   }
   ~Session() {
@@ -38,8 +38,7 @@ void Advance(float ms) {
 std::vector<unsigned char> Render(Session& session, Widget& widget) {
   auto* dc = session.window.gfx().dc();
   ComPtr<ID2D1Bitmap1> target, read;
-  auto const pixel = D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM,
-                                      D2D1_ALPHA_MODE_PREMULTIPLIED);
+  auto const pixel = D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED);
   auto const targetProps = D2D1::BitmapProperties1(D2D1_BITMAP_OPTIONS_TARGET, pixel, 96, 96);
   auto const readProps = D2D1::BitmapProperties1(
       D2D1_BITMAP_OPTIONS_CPU_READ | D2D1_BITMAP_OPTIONS_CANNOT_DRAW, pixel, 96, 96);
@@ -60,7 +59,8 @@ std::vector<unsigned char> Render(Session& session, Widget& widget) {
   Check(SUCCEEDED(read->Map(D2D1_MAP_OPTIONS_READ, &map)), "map motion pixels");
   std::vector<unsigned char> pixels;
   for (UINT y = 0; y < size.height; ++y)
-    pixels.insert(pixels.end(), map.bits + y * map.pitch, map.bits + y * map.pitch + size.width * 4);
+    pixels.insert(pixels.end(), map.bits + y * map.pitch,
+                  map.bits + y * map.pitch + size.width * 4);
   Check(SUCCEEDED(read->Unmap()), "unmap motion pixels");
   return pixels;
 }
@@ -118,6 +118,7 @@ class Solid final : public Widget {
  public:
   explicit Solid(Color color) : m_color(color) {}
   void paint(Painter& painter) override { painter.fillRect(localBounds(), m_color); }
+
  private:
   Color m_color;
 };

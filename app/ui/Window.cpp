@@ -159,7 +159,6 @@ void Window::applyTheme() {
   m_systemDark =
       SystemPrefersDark();       // remembered so a settings broadcast can tell whether it changed
   int appearance = m_opt.theme;  // command-line override (1 light, 2 dark)
-  bool oled = false;
   ColorKind kind = ColorKind::Default;
   Color custom{};
   if (HasCtl()) {
@@ -170,13 +169,12 @@ void Window::applyTheme() {
     }
     bool const dk = appearance == 2 || (appearance == 0 && m_systemDark);
     int const mode = dk ? 1 : 0;
-    oled = st.oled;
     kind = static_cast<ColorKind>(st.colorKind[mode]);
     custom = Color{
         .r = st.customRgb[mode][0], .g = st.customRgb[mode][1], .b = st.customRgb[mode][2], .a = 1};
   }
   bool dark = appearance == 2 || (appearance == 0 && m_systemDark);
-  Palette pal = BuildPalette(dark, oled, kind, custom);
+  Palette pal = BuildPalette(dark, kind, custom);
   HIGHCONTRASTW hc{};
   hc.cbSize = sizeof(hc);
   if ((SystemParametersInfoW(SPI_GETHIGHCONTRAST, sizeof(hc), &hc, 0) != 0) &&

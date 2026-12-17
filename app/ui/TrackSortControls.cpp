@@ -98,9 +98,9 @@ void TrackSortButton::paint(Painter& p) {
 void UpdateTrackSortButtons(Button& chip, Button& direction, TrackSort key, bool ascending) {
   std::wstring order;
   if (key == TrackSort::Duration)
-    order = ascending ? L"Shortest first" : L"Longest first";
+    order = ascending ? L"Shortest First" : L"Longest First";
   else if (key == TrackSort::DateAdded || key == TrackSort::Year)
-    order = ascending ? L"Oldest first" : L"Newest first";
+    order = ascending ? L"Oldest First" : L"Newest First";
   else
     order = ascending ? L"A to Z" : L"Z to A";
   UpdateSortButtons(chip, direction, TrackSortName(key), order, ascending);

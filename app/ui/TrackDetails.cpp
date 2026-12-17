@@ -14,9 +14,53 @@
 
 namespace cr {
 namespace {
+class CopyPathButton : public IconButton {
+ public:
+  explicit CopyPathButton(std::wstring path)
+      : IconButton(L"", 14, 28, {}, false), m_path(std::move(path)) {
+    a11y.name = tooltip = L"Copy Path";
+    onClick = [this] {
+      if (!CopyTextToClipboard(m_path)) {
+        H()->showToast(L"Could not copy path"); return;
+      }
+      m_until = NowMs() + 1600; m_tick.animateTo(1, 180);
+      a11y.name = tooltip = L"Path Copied"; invalidate();
+    };
+  }
+ protected:
+  void paintGlyph(Painter& p, Rect r, Color ink) override {
+    if (m_until > 0 && NowMs() >= m_until) {
+      m_until = 0; m_tick.animateTo(0, 180);
+      a11y.name = tooltip = L"Copy Path";
+    }
+    float const t = m_tick.value();
+    TextStyle style;
+    style.family = H()->text().hasSystemFont(L"Segoe Fluent Icons")
+                       ? L"Segoe Fluent Icons" : L"Segoe MDL2 Assets";
+    style.size = 14;
+    style.align = DWRITE_TEXT_ALIGNMENT_CENTER; style.trim = false;
+    auto draw = [&](const wchar_t* glyph, float alpha) {
+      auto layout = p.text().layout(glyph, style, r.w);
+      DWRITE_TEXT_METRICS metrics{}; layout->GetMetrics(&metrics);
+      p.drawText(layout.Get(), {.x = 0, .y = (r.h - metrics.height) / 2},
+                 WithAlpha(ink, ink.a * alpha));
+    };
+    draw(L"\xE8C8", 1 - t); draw(L"\xE73E", t);
+    if (m_tick.moving()) invalidate();
+    else if (m_until > 0) H()->requestFrameAfter(100);
+  }
+ private:
+  std::wstring m_path;
+  AnimatedFloat m_tick{0};
+  double m_until = 0;
+};
 class TrackDetails : public Widget {
  public:
   explicit TrackDetails(const vw::Track& track) {
+    dismissOnBackdrop = true; suspendWhenCovered = true; build(track);
+  }
+  void build(const vw::Track& track) {
+    clearChildren();
     a11y.role = Role::Pane;
     a11y.name = vw::Widen(track.title);
     TextStyle title;
@@ -30,7 +74,7 @@ class TrackDetails : public Widget {
     m_scroll = std::make_shared<ScrollView>();
     m_scroll->setContent(m_content);
     m_scroll->a11y.role = Role::Pane;
-    m_scroll->a11y.name = L"Track information";
+    m_scroll->a11y.name = L"Track Information";
     add(m_scroll);
     row(L"Artist", track.artist);
     row(L"Album", track.album);
@@ -58,11 +102,7 @@ class TrackDetails : public Widget {
     pathHead->cross = Align::Center;
     pathHead->spacing = 4;
     pathHead->add(DimLabel(L"Path", 12.0f, 400));
-    auto copy = std::make_shared<IconButton>(L"\xE8C8", 14.0f, 28.0f,
-        [path = vw::Widen(track.path)] {
-          H()->showToast(CopyTextToClipboard(path) ? L"Path copied" : L"Could not copy path");
-        }, false, L"Segoe Fluent Icons");
-    copy->a11y.name = copy->tooltip = L"Copy path";
+    auto copy = std::make_shared<CopyPathButton>(vw::Widen(track.path));
     pathHead->add(copy);
     auto explorer = std::make_shared<IconButton>(L"\xE838", 14.0f, 28.0f,
         [path = track.path] { ShowTrackInExplorer(path); }, false, L"Segoe Fluent Icons");
@@ -75,8 +115,17 @@ class TrackDetails : public Widget {
     m_close->a11y.name = m_close->tooltip = L"Close track information";
     add(m_close);
     m_edit = std::make_shared<IconButton>(L"\xE70F", 16.0f, 32.0f,
-        [track] { H()->closePopups(); ShowTrackEditor(track); }, false, L"Segoe Fluent Icons");
-    m_edit->a11y.name = m_edit->tooltip = L"Edit track";
+        [this, track] {
+          auto weak = std::weak_ptr<TrackDetails>(
+              std::static_pointer_cast<TrackDetails>(shared_from_this()));
+          ShowTrackEditor(track, this, [weak](const vw::Track& updated) {
+            if (auto info = weak.lock()) {
+              info->build(updated);
+              Widget::invalidateLayout();
+            }
+          });
+        }, false, L"Segoe Fluent Icons");
+    m_edit->a11y.name = m_edit->tooltip = L"Edit Track";
     if (!vw::EditorSupports(vw::PathFromUtf8(track.path))) {
       m_edit->setEnabled(false);
       m_edit->tooltip = L"Editing is available for MP3, FLAC, M4A and WAV files.";

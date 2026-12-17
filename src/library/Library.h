@@ -89,6 +89,7 @@ class Library {
   // Finds a track by id in the library or among the externally opened ones.
   bool resolve(TrackId id, Track& out) const;
   void metadataChanged(const Track& track);
+  void forgetDeletedTrack(TrackId id);
 
   // Called by tests to wait for a running scan.
   void waitForScan();

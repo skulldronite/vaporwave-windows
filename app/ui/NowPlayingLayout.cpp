@@ -132,13 +132,28 @@ void NowPlayingView::Impl::place() {
                      .h = bodyHeight - 64 - 18};
   panel->arrange(panelRect);
   const float pw = panelRect.w, ph = panelRect.h;
-  destination->arrange(Rect{.x = 16, .y = 14, .w = 156, .h = 36});
-  clear->arrange(Rect{.x = pw - 16 - clear->desired(Size{.w = 300, .h = 40}).w,
-                      .y = 12,
-                      .w = clear->desired(Size{.w = 300, .h = 40}).w,
-                      .h = 40});
-  panelTitle->arrange(Rect{.x = 20, .y = 62, .w = pw - 40, .h = 20});
-  Rect const body{.x = 4, .y = 88, .w = pw - 8, .h = std::max(40.0f, ph - 88 - 6)};
+  float const lyric = headerLyrics.value(), queue = 1 - lyric;
+  headerLast = lyric;
+  auto const titleSize = panelTitle->desired({.w = pw - 96, .h = 34});
+  float const titleWidth = titleSize.w;
+  panelTitle->visible = queue > 0.001f;
+  panelTitle->setPresence(queue);
+  panelTitle->arrange(
+      {.x = 20 - 6 * lyric, .y = 14 + (34 - titleSize.h) / 2, .w = titleWidth, .h = titleSize.h});
+  bool const wrapHeader =
+      destination->visible && 20 + titleWidth + 12 + destination->lyricsWidth() + 62 > pw;
+  float const queueX = wrapHeader ? 16 : 20 + titleWidth + 12;
+  float const destinationX = queueX + (16 - queueX) * lyric;
+  destination->arrange({.x = destinationX,
+                        .y = 14 + (wrapHeader ? 40 * queue : 0),
+                        .w = std::min(destination->desired({.w = pw, .h = 34}).w,
+                                      std::max(34.0f, pw - destinationX - 62)),
+                        .h = 34});
+  clear->visible = queue > 0.001f;
+  clear->setPresence(queue);
+  clear->arrange({.x = pw - 50, .y = 14 - 5 * lyric, .w = 34, .h = 34});
+  float const bodyTop = 60 + (wrapHeader ? 40 * queue : 0);
+  Rect const body{.x = 4, .y = bodyTop, .w = pw - 8, .h = std::max(40.0f, ph - bodyTop - 6)};
   if (lyScroll->bounds().w != body.w || lyScroll->bounds().h != body.h) lastLine = -2;
   qScroll->arrange(body);
   lyScroll->arrange(body);

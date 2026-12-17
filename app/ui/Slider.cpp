@@ -29,8 +29,15 @@ void Slider::setEnabled(bool on) {
 void Slider::setValue(float v) {
   if (!std::isfinite(v)) return;
   v = std::clamp(v, 0.0f, 1.0f);
-  if (v == m_value) return;
+  if (v == m_value && !m_display.moving()) return;
+  m_display.set(v);
   m_value = v;
+  invalidate();
+}
+void Slider::animateValue(float v, float milliseconds) {
+  if (!std::isfinite(v)) return;
+  m_value = std::clamp(v, 0.0f, 1.0f);
+  m_display.animateTo(m_value, milliseconds);
   invalidate();
 }
 bool Slider::movesVisibly(float v) const {
@@ -65,33 +72,35 @@ void Slider::paint(Painter& p) {
   float const radius = alwaysShowThumb ? std::max(7.0f, m_thumb.value()) : m_thumb.value();
   float const rad = a11y.enabled ? std::min(radius, std::min(r.w, r.h) / 2) : 0.0f;
   Color const thumbInk = pal.dark ? Color{.r = 1, .g = 1, .b = 1, .a = opacity} : ink;
+  float const displayed = m_display.value();
+  if (m_display.moving()) invalidate();
   Point center;
   if (vertical) {
-    float const y = r.h * (1 - m_value);
+    float const y = r.h * (1 - displayed);
     float const filled = r.h - y;
     p.fillRound(Rect{.x = (r.w - th) / 2, .y = 0, .w = th, .h = r.h}, th / 2, trackInk);
     if (filled > 0)
-      p.fillRound(Rect{.x = (r.w - th) / 2, .y = y, .w = th, .h = filled},
-                  std::min(th, filled) / 2, ink);
+      p.fillRound(Rect{.x = (r.w - th) / 2, .y = y, .w = th, .h = filled}, std::min(th, filled) / 2,
+                  ink);
     center = Point{.x = r.w / 2, .y = std::clamp(y, rad, r.h - rad)};
   } else {
-    float const filled = r.w * m_value;
+    float const filled = r.w * displayed;
     p.fillRound(Rect{.x = 0, .y = (r.h - th) / 2, .w = r.w, .h = th}, th / 2, trackInk);
     if (filled > 0)
-      p.fillRound(Rect{.x = 0, .y = (r.h - th) / 2, .w = filled, .h = th},
-                  std::min(th, filled) / 2, ink);
+      p.fillRound(Rect{.x = 0, .y = (r.h - th) / 2, .w = filled, .h = th}, std::min(th, filled) / 2,
+                  ink);
     center = Point{.x = std::clamp(filled, rad, r.w - rad), .y = r.h / 2};
   }
   if (rad > 0.01f) p.fillEllipse(center, rad, rad, thumbInk);
   if (showFocus)
-    p.strokeRound(Rect{.x = center.x - rad - 3, .y = center.y - rad - 3,
-                       .w = 2 * rad + 6, .h = 2 * rad + 6}, rad + 3, 2, pal.primary);
+    p.strokeRound(
+        Rect{.x = center.x - rad - 3, .y = center.y - rad - 3, .w = 2 * rad + 6, .h = 2 * rad + 6},
+        rad + 3, 2, pal.primary);
 }
 void Slider::setFromX(float x, bool final) {
   if (!a11y.enabled) return;
   float const v = std::clamp(x / std::max(1.0f, len()), 0.0f, 1.0f);
-  m_value = v;
-  invalidate();
+  setValue(v);
   if (onChange) onChange(v, final);
 }
 bool Slider::pointer(const PointerEvent& e) {

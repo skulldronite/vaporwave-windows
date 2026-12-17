@@ -24,17 +24,10 @@ float Ease(float x) {
   return 3 * (1 - t) * t * t + t * t * t;
 }
 float Brightness(float seconds) {
-  if (seconds <= 1.1f) return 1;
-  float remaining = seconds - 1.1f, from = 1;
-  float const durations[] = {0.025f, 0.035f, 0.025f, 0.045f, 0.020f, 0.075f};
-  float const targets[] = {0.35f, 1, 0.5f, 1, 0.7f, 1};
-  for (size_t index = 0; index < std::size(durations); ++index) {
-    if (remaining < durations[index])
-      return from + (targets[index] - from) * Ease(remaining / durations[index]);
-    remaining -= durations[index];
-    from = targets[index];
-  }
-  return 1;
+  // One shallow shimmer, with zero slope at both ends and no dark flashes.
+  float const phase = std::clamp((seconds - 1.1f) / 0.225f, 0.0f, 1.0f);
+  float const wave = std::sin(phase * 3.14159265f);
+  return 1.0f - 0.08f * wave * wave;
 }
 ComPtr<ID2D1PathGeometry> Trace(const intro_detail::Lettering& word, float progress) {
   ComPtr<ID2D1PathGeometry> geometry;

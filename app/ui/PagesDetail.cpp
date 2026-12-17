@@ -74,14 +74,14 @@ class DetailPage : public Page {
     auto const playTracks = [this](bool random) {
       auto const& tracks = m_list->indices();
       if (tracks.empty()) {
-        if (m_d.kind == Detail::Playlist) H()->showToast(L"This playlist is empty");
+        if (m_d.kind == Detail::Playlist) H()->showToast(L"This Playlist Is Empty");
         return;
       }
       if (random) Ctl().shuffleIndices(tracks);
       else Ctl().playIndices(tracks, 0);
     };
-    auto const natural = d.kind == Detail::Playlist ? L"Playlist order"
-        : d.kind == Detail::Genre ? L"Title" : L"Album order";
+    auto const natural = d.kind == Detail::Playlist ? L"Playlist Order"
+        : d.kind == Detail::Genre ? L"Title" : L"Album Order";
     m_toolbar = std::make_shared<TrackToolbar>(natural, true, [this] {
       build(true);
       m_list->scrollTo(0, true);
@@ -232,8 +232,8 @@ class DetailPage : public Page {
     SetPageSectionVisible(*m_empty, !found || idx.empty());
     if (!found) {
       static const wchar_t* glyphs[] = {icon::Album, icon::Artist, icon::Genre, icon::Playlist};
-      static const wchar_t* missing[] = {L"Album not found", L"Artist not found",
-                                         L"Genre not found", L"Playlist not found"};
+      static const wchar_t* missing[] = {L"Album Not Found", L"Artist Not Found",
+                                         L"Genre Not Found", L"Playlist Not Found"};
       auto const kind = static_cast<size_t>(m_d.kind);
       m_empty->setContent(glyphs[kind], missing[kind],
                           m_d.kind == Detail::Playlist
@@ -248,7 +248,7 @@ class DetailPage : public Page {
       m_cover->noArt = true;
       return;
     }
-    m_empty->setContent(icon::Music, L"This playlist is empty",
+    m_empty->setContent(icon::Music, L"This Playlist Is Empty",
                         L"Use \"Add to playlist\" on any song to fill it.");
     double const total = std::accumulate(idx.begin(), idx.end(), 0.0, [&](double sum, int index) {
       return sum + snap->tracks[static_cast<size_t>(index)].durationSec;

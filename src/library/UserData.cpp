@@ -1,7 +1,7 @@
 #include "library/UserData.h"
-#include "library/VisualizerJson.h"
 
 #include "json/json.hpp"
+#include "library/VisualizerJson.h"
 #include "util/Log.h"
 #include "util/Text.h"
 
@@ -46,7 +46,6 @@ void UserData::load() {
       Settings& st = settings;
       if (s.contains("appearance")) {
         st.appearance = std::clamp(s.value("appearance", st.appearance), 0, 2);
-        st.oled = s.value("oled", st.oled);
         for (int m = 0; m < 2; ++m) {
           st.colorKind[m] = std::clamp(
               s.value((m != 0) ? "colorKindDark" : "colorKindLight", st.colorKind[m]), 0, 2);
@@ -65,7 +64,6 @@ void UserData::load() {
             acc[i] = s["customAccent"][i].get<float>();
         bool const light = old == 3 || (old == 4 && s.value("customLight", false));
         st.appearance = light ? 1 : 2;
-        st.oled = old == 2;
         int const m = light ? 0 : 1;
         if (old == 0)
           st.colorKind[1] = 1;                        // Neon
@@ -78,14 +76,13 @@ void UserData::load() {
       st.artColors = s.value("artColors", st.artColors);
       st.barArtColors = s.value("barArtColors", st.barArtColors);
       st.skipSplash = s.value("skipSplash", st.skipSplash);
-      st.artworkCacheMiB = static_cast<uint64_t>(std::clamp(
-          s.value("artworkCacheMiB", int64_t{0}), int64_t{0}, int64_t{1048576}));
+      st.artworkCacheMiB = static_cast<uint64_t>(
+          std::clamp(s.value("artworkCacheMiB", int64_t{0}), int64_t{0}, int64_t{1048576}));
       st.volume = s.value("volume", st.volume);
       st.speed = s.value("speed", st.speed);
       st.pitch = s.value("pitch", st.pitch);
       st.linkSpeedPitch = s.value("linkSpeedPitch", st.linkSpeedPitch);
       st.fxVisualizerExpanded = s.value("fxVisualizerExpanded", st.fxVisualizerExpanded);
-      st.darkShuffleCards = s.value("darkShuffleCards", st.darkShuffleCards);
       st.visualizerGradients = s.value("visualizerGradients", st.visualizerGradients);
       if (s.contains("visualizer")) LoadVisualizer(s["visualizer"], st.visualizer);
       if (s.contains("tempoPresets") && s["tempoPresets"].is_array()) {
@@ -107,7 +104,8 @@ void UserData::load() {
           st.eqGains[i] = s["eqGains"][i].get<float>();
       if (s.contains("eqPresets") && s["eqPresets"].is_array())
         for (const auto& entry : s["eqPresets"]) {
-          if (!entry.is_object() || !entry.contains("gains") || !entry["gains"].is_array()) continue;
+          if (!entry.is_object() || !entry.contains("gains") || !entry["gains"].is_array())
+            continue;
           EqUserPreset preset;
           preset.name = entry.value("name", std::string{});
           for (size_t i = 0; i < preset.gains.size() && i < entry["gains"].size(); ++i)
@@ -126,8 +124,10 @@ void UserData::load() {
           for (const auto& entry : *found) {
             if (!entry.is_object()) continue;
             ShortcutBinding binding{.key = entry.value("key", uint32_t{0}),
-                .ctrl = entry.value("ctrl", false), .shift = entry.value("shift", false),
-                .alt = entry.value("alt", false), .playerOnly = entry.value("playerOnly", false)};
+                                    .ctrl = entry.value("ctrl", false),
+                                    .shift = entry.value("shift", false),
+                                    .alt = entry.value("alt", false),
+                                    .playerOnly = entry.value("playerOnly", false)};
             if (AllowedShortcut(binding) && bindings.size() < 3) bindings.push_back(binding);
           }
           st.shortcuts[action] = std::move(bindings);
@@ -170,7 +170,8 @@ void UserData::load() {
     if (j.contains("searchHistory")) {
       auto const history = j["searchHistory"].get<std::vector<std::string>>();
       // Insert oldest first so trimming and case-insensitive deduplication retain recency.
-      for (auto it = history.rbegin(); it != history.rend(); ++it) addSearchHistory(*it);
+      for (auto it = history.rbegin(); it != history.rend(); ++it)
+        addSearchHistory(*it);
     }
   } catch (const std::exception& e) {
     Log("state.json unreadable ({}); starting with defaults", e.what());
@@ -187,7 +188,6 @@ void UserData::save() {
   json s;
   const Settings& st = settings;
   s["appearance"] = st.appearance;
-  s["oled"] = st.oled;
   s["colorKindLight"] = st.colorKind[0];
   s["colorKindDark"] = st.colorKind[1];
   s["customLight"] = {st.customRgb[0][0], st.customRgb[0][1], st.customRgb[0][2]};
@@ -201,7 +201,6 @@ void UserData::save() {
   s["pitch"] = st.pitch;
   s["linkSpeedPitch"] = st.linkSpeedPitch;
   s["fxVisualizerExpanded"] = st.fxVisualizerExpanded;
-  s["darkShuffleCards"] = st.darkShuffleCards;
   s["visualizerGradients"] = st.visualizerGradients;
   s["visualizer"] = SaveVisualizer(st.visualizer);
   s["tempoPresets"] = json::array();
@@ -219,8 +218,11 @@ void UserData::save() {
     auto& bindings = s["shortcuts"][ShortcutId(action)];
     bindings = json::array();
     for (const auto& b : st.shortcuts[action])
-      bindings.push_back({{"key", b.key}, {"ctrl", b.ctrl}, {"shift", b.shift},
-                          {"alt", b.alt}, {"playerOnly", b.playerOnly}});
+      bindings.push_back({{"key", b.key},
+                          {"ctrl", b.ctrl},
+                          {"shift", b.shift},
+                          {"alt", b.alt},
+                          {"playerOnly", b.playerOnly}});
   }
   s["folders"] = st.folders;
   s["lastTrackId"] = st.lastTrackId;

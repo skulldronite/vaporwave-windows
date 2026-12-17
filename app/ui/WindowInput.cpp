@@ -3,6 +3,7 @@
 #include "ui/Cards.h"
 #include "ui/Controls.h"
 #include "ui/Scroll.h"
+#include "ui/SelectableText.h"
 #include "ui/TextInput.h"
 #include "ui/WindowInternal.h"
 #include "util/File.h"
@@ -49,17 +50,20 @@ void Window::setFocus(Widget* w) {
   if (m_focus != nullptr) {
     m_focus->focusChanged(true);
     auto const target = m_focus->shared_from_this();
-    // Keep a keyboard or screen-reader focus target inside every enclosing scroll viewport.
-    for (Widget* ancestor = target->parent(); ancestor != nullptr; ancestor = ancestor->parent()) {
-      if (auto* scroll = dynamic_cast<ScrollView*>(ancestor)) {
-        Point const top = scroll->toWindow(Point{});
-        Point const at = target->toWindow(Point{});
-        float const bottom = at.y + target->bounds().h;
-        float const viewBottom = top.y + scroll->bounds().h;
-        if (at.y < top.y)
-          scroll->scrollTo(scroll->offset() + at.y - top.y, false);
-        else if (bottom > viewBottom)
-          scroll->scrollTo(scroll->offset() + std::min(at.y - top.y, bottom - viewBottom), false);
+    // Pointer selection must not reveal an entire multiline text block. Other controls and
+    // keyboard or screen-reader focus still reveal their target inside enclosing viewports.
+    if (m_kbFocus || dynamic_cast<SelectableText*>(w) == nullptr) {
+      for (Widget* ancestor = target->parent(); ancestor != nullptr; ancestor = ancestor->parent()) {
+        if (auto* scroll = dynamic_cast<ScrollView*>(ancestor)) {
+          Point const top = scroll->toWindow(Point{});
+          Point const at = target->toWindow(Point{});
+          float const bottom = at.y + target->bounds().h;
+          float const viewBottom = top.y + scroll->bounds().h;
+          if (at.y < top.y)
+            scroll->scrollTo(scroll->offset() + at.y - top.y, false);
+          else if (bottom > viewBottom)
+            scroll->scrollTo(scroll->offset() + std::min(at.y - top.y, bottom - viewBottom), false);
+        }
       }
     }
     UiaFocusChanged(m_focus);
@@ -119,6 +123,12 @@ void Window::setHover(Widget* w) {
 
 void Window::pointerEvent(PointerEvent::Type t, Point px, int button, float wheel) {
   if (!m_root) return;
+  // Dismissing a popup consumes the whole click, including a delayed release.
+  if (t == PointerEvent::Up && button == m_backdropRelease && button != 0) {
+    m_backdropRelease = 0;
+    return;
+  }
+  if (t == PointerEvent::Down) m_backdropRelease = 0;
   float const s = scale();
   Point const dip{.x = px.x / s, .y = px.y / s};
   m_lastPointer = dip;
@@ -128,6 +138,7 @@ void Window::pointerEvent(PointerEvent::Type t, Point px, int button, float whee
     for (size_t i = m_popups.size(); i-- > 0;) {
       Rect const b = m_popups[i]->w->bounds();
       if (b.contains(d)) return m_popups[i]->w->hitTest(Point{.x = d.x - b.x, .y = d.y - b.y});
+      if (m_popups[i]->modal) return nullptr;
     }
     return nullptr;
   };
@@ -136,7 +147,11 @@ void Window::pointerEvent(PointerEvent::Type t, Point px, int button, float whee
     return m_root->hitTest(d);
   };
   if (!m_popups.empty() && (m_capture == nullptr) && (pick(dip) == nullptr)) {
-    if (t == PointerEvent::Down && !m_popups.back()->modal) closePopups();
+    if (t == PointerEvent::Down &&
+        (!m_popups.back()->modal || m_popups.back()->w->dismissOnBackdrop)) {
+      m_backdropRelease = button;
+      closePopups();
+    }
     if (t == PointerEvent::Move || t == PointerEvent::Leave) {
       setHover(nullptr);
     }

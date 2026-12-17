@@ -97,6 +97,7 @@ class Controller {
   }
   void saveSession();
   void metadataChanged(const Track& track);
+  void trackDeleted(const Track& track, bool resume);
 
  private:
   void loadCurrent(bool autoplay, double startSec = 0.0);

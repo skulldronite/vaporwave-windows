@@ -38,15 +38,13 @@ struct EqUserPreset {
 };
 
 struct Settings {
-  int appearance = 0;  // 0 System (follows Windows), 1 Light, 2 Dark
-  bool oled = false;   // pure black surfaces (only in dark)
-  int colorKind[2] = {0,
-                      0};  // per mode [0 light, 1 dark]: 0 default colours, 1 Vaporwave (the neon pink one), 2 custom
+  int appearance = 0;         // 0 System (follows Windows), 1 Light, 2 Dark
+  int colorKind[2] = {0, 0};  // per mode [0 light, 1 dark]: 0 default colours, 1 Vaporwave (the
+                              // neon pink one), 2 custom
   float customRgb[2][3] = {{0.298f, 0.490f, 0.851f},
                            {0.298f, 0.490f, 0.851f}};  // the custom colour for each mode
-  bool artColors = true;     // Now Playing takes its accent from the cover art
+  bool artColors = true;      // Now Playing takes its accent from the cover art
   bool barArtColors = false;  // opt in to artwork colours on the player bar
-  bool darkShuffleCards = false;  // charcoal card faces instead of white
   ShortcutMap shortcuts = DefaultShortcuts();
   bool skipSplash = false;
   uint64_t artworkCacheMiB = 0;  // 0 = unlimited disk artwork; RAM remains bounded
@@ -58,8 +56,8 @@ struct Settings {
     float speed = 1, pitch = 1;
     bool operator==(const TempoPreset&) const = default;
   };
-  static constexpr std::array<TempoPreset, 4> factoryTempo{{
-      {0.85f, 0.85f}, {0.85f, 0.95f}, {1.25f, 1.05f}, {1.25f, 1.25f}}};
+  static constexpr std::array<TempoPreset, 4> factoryTempo{
+      {{0.85f, 0.85f}, {0.85f, 0.95f}, {1.25f, 1.05f}, {1.25f, 1.25f}}};
   std::array<TempoPreset, 4> tempoPresets = factoryTempo;
   bool fxVisualizerExpanded = false;
   bool visualizerGradients = true;

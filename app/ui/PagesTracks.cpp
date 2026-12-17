@@ -101,13 +101,13 @@ class TracksPage : public Page {
     };
     add(m_list);
     auto const folder = std::make_shared<Button>(
-        L"Add music folder",
+        L"Add Music Folder",
         [] {
           auto const paths = PickPaths(H()->hwnd(), true, false);
           if (!paths.empty()) Ctl().addLibraryFolder(vw::Narrow(paths.front()));
         },
         true);
-    auto const open = std::make_shared<Button>(L"Open files", [] {
+    auto const open = std::make_shared<Button>(L"Open Files", [] {
       auto const paths = PickPaths(H()->hwnd(), false, true);
       std::vector<std::string> files;
       files.reserve(paths.size());
@@ -232,11 +232,11 @@ class TracksPage : public Page {
     m_scanning = Ctl().lib.scanning();
     if (m_favs)
       m_empty->setContent(
-          icon::Heart, L"No favourites yet",
+          icon::Heart, L"No Favourites Yet",
           L"Favourite a song from the Now Playing screen or its menu and it will show up here.");
     else
       m_empty->setContent(
-          icon::Music, m_scanning ? L"Scanning your music..." : L"Your library is empty",
+          icon::Music, m_scanning ? L"Scanning your music..." : L"Your Library Is Empty",
           m_scanning
               ? L"Songs appear here as they are found."
               : L"Add the folder that holds your music, or drop audio files onto the window.");

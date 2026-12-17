@@ -29,7 +29,7 @@ const wchar_t* SortGlyph(const wchar_t* label) {
   if (l == L"Artist") return L"\xE77B";
   if (l == L"Album") return L"\xE958";
   if (l == L"Length") return L"\xE916";
-  if (l == L"Year" || l == L"Date added") return L"\xE787";
+  if (l == L"Year" || l == L"Date Added") return L"\xE787";
   return L"\xE8CB";
 }
 void SetController(vw::Controller* c) {
@@ -64,7 +64,7 @@ const wchar_t* TrackSortName(TrackSort s) {
     case TrackSort::Album:
       return L"Album";
     case TrackSort::DateAdded:
-      return L"Date added";
+      return L"Date Added";
     case TrackSort::Duration:
       return L"Length";
     case TrackSort::Year:

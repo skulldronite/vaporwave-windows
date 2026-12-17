@@ -34,7 +34,7 @@ TrackList::TrackList(bool album, std::shared_ptr<Widget> leading)
     setContent(MakeTrackSections(std::move(leading), m_items));
     a11y.role = Role::Pane;
     m_items->a11y.role = Role::List;
-    m_items->a11y.name = L"All songs";
+    m_items->a11y.name = L"All Songs";
   } else {
     setContent(m_items);
     a11y.role = Role::List;
@@ -103,7 +103,7 @@ void TrackList::setSections(std::shared_ptr<Widget> hero, std::shared_ptr<Widget
   setContent(MakeStickyTrackSections(std::move(hero), std::move(toolbar), body));
   a11y.role = Role::Pane;
   m_items->a11y.role = Role::List;
-  m_items->a11y.name = L"All songs";
+  m_items->a11y.name = L"All Songs";
 }
 
 void TrackList::bindRow(TrackRow& row, int pos) {

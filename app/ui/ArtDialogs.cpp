@@ -95,7 +95,7 @@ void ShowSongPicker(uint64_t pid) {
     H()->showToast(L"Add some songs first");
     return;
   }
-  auto const card = std::make_shared<ModalCard>(L"Pick a song's cover", 480.0f);
+  auto const card = std::make_shared<ModalCard>(L"Pick a Song's Cover", 480.0f);
   auto const items = std::make_shared<VirtualItems>();
   items->itemHeight = 56;
   items->gapY = 2;
@@ -157,7 +157,7 @@ void ShowPlaylistArtworkMenu(uint64_t pid, Point at) {
                                   .systemIcon = true,
                                   .children = {}}};
   if (!playlist->customArt.empty() || playlist->coverTrack != 0)
-    items.push_back({.label = L"Remove artwork",
+    items.push_back({.label = L"Remove Artwork",
                      .glyph = icon::Delete,
                      .shortcut = L"",
                      .onClick =

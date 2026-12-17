@@ -49,15 +49,17 @@ void Window::showPopup(std::shared_ptr<Widget> w, Point at, bool modal) {
   auto const p = std::make_shared<Popup>();
   p->w = w;
   p->modal = modal;
+  p->order = ++m_popupOrder;
   p->prevFocus = m_focus;
   p->appear.animateTo(1, 140);
+  if (!m_popups.empty() && m_popups.back()->w->suspendWhenCovered)
+    m_popups.back()->presence.animateTo(0, 140);
   m_popups.push_back(p);
   // a modal dialog takes the keyboard: its first button is focused
   if (modal) {
     std::vector<Widget*> f;
     CollectFocusable(w.get(), f);
     if (!f.empty()) {
-      m_kbFocus = true;
       setFocus(f.back());
     }
   }
@@ -96,6 +98,7 @@ void Window::closePopupsAfter(Widget* popup) {
     m_closing.push_back(*closing);
   }
   m_popups.erase(first, m_popups.end());
+  (*it)->presence.animateTo(1, 160);
   for (auto& edit : m_edits)
     edit.second->place();
   setHover(nullptr);

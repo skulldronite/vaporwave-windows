@@ -61,10 +61,11 @@ bool AudioEngine::init(bool headless, uint32_t headlessRate) {
   if (headless && (headlessRate < 8000 || headlessRate > 384000)) return false;
   m_ring.init(kRingFrames);
   m_pending = Pending{};
-  m_epoch = 0;
-  m_epochStart = 0;
-  m_epochBase = 0;
-  m_eofIdx = ~0ull;
+  m_decoderEpoch = {};
+  m_epoch.publish(m_decoderEpoch);
+  m_seekIssued = 0;
+  m_seekApplied = 0;
+  m_seekTarget = 0;
   m_localEpoch = 0;
   m_consumed = 0;
   m_base = m_carry = 0;
@@ -77,11 +78,15 @@ bool AudioEngine::init(bool headless, uint32_t headlessRate) {
   m_playing = false;
   m_loading = false;
   m_trackEnded = false;
+  m_endedSerial = 0;
+  m_endedSeekId = 0;
   m_loadFailed = false;
   m_posSec = 0;
   m_durationSec = 0;
   m_underruns = 0;
   m_outputFrames = 0;
+  m_spectrumReadMs = m_networkReadMs = 0;
+  m_networkRequested = false;
   for (auto& channel : m->eq)
     for (auto& filter : channel)
       filter.reset();

@@ -27,34 +27,34 @@ ShortcutMap DefaultShortcuts() {
   add(ShortcutAction::Normal, 'W');
   add(ShortcutAction::Slowed, 'Q');
   add(ShortcutAction::Nightcore, 'E');
-  result[static_cast<size_t>(ShortcutAction::OpenFiles)].push_back(
-      {.key = 'O', .ctrl = true});
   return result;
 }
 
 const char* ShortcutId(size_t action) {
-  static constexpr const char* ids[] = {"playPause", "seekBack", "seekForward", "volumeUp",
-      "volumeDown", "mute", "openPlayer", "closePlayer", "shuffle", "normal", "slowed",
-      "nightcore", "openFiles"};
+  static constexpr const char* ids[] = {"playPause",  "seekBack", "seekForward", "volumeUp",
+                                        "volumeDown", "mute",     "openPlayer",  "closePlayer",
+                                        "shuffle",    "normal",   "slowed",      "nightcore"};
   return action < kShortcutActions ? ids[action] : "";
 }
 const wchar_t* ShortcutName(size_t action) {
-  static constexpr const wchar_t* names[] = {L"Play / pause", L"Seek back", L"Seek forward",
-      L"Volume up", L"Volume down", L"Mute / unmute", L"Open Now Playing", L"Close Now Playing",
-      L"Shuffle", L"Normal speed", L"Slowed", L"Nightcore", L"Open audio files"};
+  static constexpr const wchar_t* names[] = {
+      L"Play / Pause", L"Seek Back",     L"Seek Forward",     L"Volume Up",
+      L"Volume Down",  L"Mute / Unmute", L"Open Now Playing", L"Close Now Playing",
+      L"Shuffle",      L"Normal Speed",  L"Slowed",           L"Nightcore"};
   return action < kShortcutActions ? names[action] : L"";
 }
 
 bool AllowedShortcut(const ShortcutBinding& b) {
   if (b.key < VK_BACK || b.key > VK_OEM_CLEAR) return false;
   if (b.key == VK_SHIFT || b.key == VK_CONTROL || b.key == VK_MENU ||
-      (b.key >= VK_LWIN && b.key <= VK_APPS) ||
-      (b.key >= VK_LSHIFT && b.key <= VK_RMENU) ||
-      (b.key >= VK_BROWSER_BACK && b.key <= VK_LAUNCH_APP2)) return false;
+      (b.key >= VK_LWIN && b.key <= VK_APPS) || (b.key >= VK_LSHIFT && b.key <= VK_RMENU) ||
+      (b.key >= VK_BROWSER_BACK && b.key <= VK_LAUNCH_APP2))
+    return false;
   // Keep standard focus traversal, menu access and operating-system commands available.
   if (b.key == VK_TAB || b.key == VK_RETURN || b.key == VK_F10 ||
       (b.alt && (b.key == VK_F4 || b.key == VK_SPACE || b.key == VK_ESCAPE)) ||
-      (b.ctrl && (b.key == VK_ESCAPE || (b.alt && b.key == VK_DELETE)))) return false;
+      (b.ctrl && (b.key == VK_ESCAPE || (b.alt && b.key == VK_DELETE))))
+    return false;
   return true;
 }
 
@@ -66,7 +66,8 @@ std::wstring ShortcutKeyName(const ShortcutBinding& b) {
   UINT scan = MapVirtualKeyW(b.key, MAPVK_VK_TO_VSC);
   if (b.key == VK_LEFT || b.key == VK_RIGHT || b.key == VK_UP || b.key == VK_DOWN ||
       b.key == VK_HOME || b.key == VK_END || b.key == VK_PRIOR || b.key == VK_NEXT ||
-      b.key == VK_INSERT || b.key == VK_DELETE || b.key == VK_DIVIDE) scan |= 0x100;
+      b.key == VK_INSERT || b.key == VK_DELETE || b.key == VK_DIVIDE)
+    scan |= 0x100;
   wchar_t name[80]{};
   if (GetKeyNameTextW(static_cast<LONG>(scan << 16), name, 80) > 0)
     result += name;

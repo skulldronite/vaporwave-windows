@@ -28,12 +28,12 @@ class TempoEditor final : public Panel {
  public:
   TempoEditor() : Panel(true), m_draft(Ctl().user.settings.tempoPresets) {
     a11y.role = Role::Pane;
-    a11y.name = L"Edit playback presets";
+    a11y.name = L"Edit Playback Presets";
     auto const content = std::make_shared<Stack>(true);
     content->padding = Insets(24);
     content->spacing = 18;
     content->cross = Align::Stretch;
-    content->add(SectionHead(L"\xE70F", L"Playback presets"));
+    content->add(SectionHead(L"\xE70F", L"Playback Presets"));
     content->add(DimLabel(L"Choose a preset, then adjust its speed and pitch.", 13, 400));
     auto const choices = std::make_shared<PresetRow>();
     choices->gap = 8;
@@ -46,11 +46,11 @@ class TempoEditor final : public Panel {
     }
     content->add(choices);
     auto const format = [](double value) { return std::format(L"{:.2f}x", value); };
-    m_speed = std::make_shared<SliderRow>(L"\xE916", L"Preset speed", 0.5, 2, 0.01,
+    m_speed = std::make_shared<SliderRow>(L"\xE916", L"Preset Speed", 0.5, 2, 0.01,
         0.85, format, [this](double value) {
           m_draft[static_cast<size_t>(m_selected)].speed = static_cast<float>(value);
         });
-    m_pitch = std::make_shared<SliderRow>(L"\xE8D6", L"Preset pitch", 0.5, 1.5, 0.01,
+    m_pitch = std::make_shared<SliderRow>(L"\xE8D6", L"Preset Pitch", 0.5, 1.5, 0.01,
         0.85, format, [this](double value) {
           m_draft[static_cast<size_t>(m_selected)].pitch = static_cast<float>(value);
         });
@@ -58,7 +58,7 @@ class TempoEditor final : public Panel {
     content->add(m_pitch);
     auto const actions = std::make_shared<WrapRow>();
     actions->hGap = actions->vGap = 8;
-    actions->add(std::make_shared<Button>(L"Restore factory defaults", [this] {
+    actions->add(std::make_shared<Button>(L"Restore Factory Defaults", [this] {
       m_draft = vw::Settings::factoryTempo;
       select(m_selected);
     }));

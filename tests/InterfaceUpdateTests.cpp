@@ -4,8 +4,8 @@
 #include "ui/PanelDestination.h"
 #include "ui/Panels.h"
 #include "ui/SearchHistory.h"
-#include "ui/TrackSortControls.h"
 #include "ui/SearchTitle.h"
+#include "ui/TrackSortControls.h"
 #include "ui/TransitionPane.h"
 #include "ui/VisualizerTuning.h"
 #include "ui/Window.h"
@@ -40,10 +40,10 @@ class Session {
 std::vector<unsigned char> Render(Session& session, Widget& widget, UINT w, UINT h) {
   auto* dc = session.window.gfx().dc();
   ComPtr<ID2D1Bitmap1> bitmap, read;
-  auto const format = D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM,
-                                      D2D1_ALPHA_MODE_PREMULTIPLIED);
-  Check(SUCCEEDED(dc->CreateBitmap(D2D1::SizeU(w, h), nullptr, 0,
-      D2D1::BitmapProperties1(D2D1_BITMAP_OPTIONS_TARGET, format, 96, 96), &bitmap)),
+  auto const format = D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED);
+  Check(SUCCEEDED(dc->CreateBitmap(
+            D2D1::SizeU(w, h), nullptr, 0,
+            D2D1::BitmapProperties1(D2D1_BITMAP_OPTIONS_TARGET, format, 96, 96), &bitmap)),
         "create interface bitmap");
   dc->SetTarget(bitmap.Get());
   dc->SetDpi(96, 96);
@@ -54,9 +54,12 @@ std::vector<unsigned char> Render(Session& session, Widget& widget, UINT w, UINT
   widget.paint(painter);
   Check(SUCCEEDED(dc->EndDraw()), "render interface bitmap");
   dc->SetTarget(nullptr);
-  Check(SUCCEEDED(dc->CreateBitmap(D2D1::SizeU(w, h), nullptr, 0,
-      D2D1::BitmapProperties1(D2D1_BITMAP_OPTIONS_CPU_READ | D2D1_BITMAP_OPTIONS_CANNOT_DRAW,
-                             format, 96, 96), &read)), "create interface readback");
+  Check(SUCCEEDED(dc->CreateBitmap(
+            D2D1::SizeU(w, h), nullptr, 0,
+            D2D1::BitmapProperties1(D2D1_BITMAP_OPTIONS_CPU_READ | D2D1_BITMAP_OPTIONS_CANNOT_DRAW,
+                                    format, 96, 96),
+            &read)),
+        "create interface readback");
   Check(SUCCEEDED(read->CopyFromBitmap(nullptr, bitmap.Get(), nullptr)), "copy interface bitmap");
   D2D1_MAPPED_RECT map{};
   Check(SUCCEEDED(read->Map(D2D1_MAP_OPTIONS_READ, &map)), "map interface bitmap");
@@ -138,7 +141,8 @@ void HeartMotionChecks() {
     heart->setHeartState(true, true);
     Animator::I().setFrameTime(NowMs() + 800);
     Animator::I().tick();
-    Check(Render(session, *heart, 46, 46) == filled, "interrupted heart motion reaches correct state");
+    Check(Render(session, *heart, 46, 46) == filled,
+          "interrupted heart motion reaches correct state");
     Near(heart->bounds().w, 46, 0);
   }
 }
@@ -171,7 +175,7 @@ void VisualizerColourChecks() {
   Session session;
   Check(session.controller.user.settings.visualizerGradients, "gradient defaults on");
   for (bool dark : {false, true}) {
-    SetPalette(BuildPalette(dark, dark, ColorKind::Default, Rgb(0x4C7DD9)));
+    SetPalette(BuildPalette(dark, ColorKind::Default, Rgb(0x4C7DD9)));
     for (auto mode : {VisualizerMode::Resonance, VisualizerMode::Alternative}) {
       LiveVisualizerMode() = mode;
       auto spectrum = std::make_shared<Spectrum>();
@@ -192,13 +196,13 @@ void VisualizerColourChecks() {
 
 void SortPillMotionChecks() {
   Session session;
-  SetPalette(BuildPalette(true, false, ColorKind::Default, {}));
+  SetPalette(BuildPalette(true, ColorKind::Default, {}));
   auto pill = std::make_shared<TrackSortButton>([] {}, true);
   session.window.setRoot(pill);
   pill->setOrder(L"A to Z", true);
   float const narrow = pill->measure({.w = 500, .h = 40}).w;
   pill->arrange({.w = narrow, .h = 40});
-  pill->setOrder(L"Newest first", false);
+  pill->setOrder(L"Newest First", false);
   double const start = NowMs();
   Animator::I().setFrameTime(start + 70);
   float const during = pill->measure({.w = 500, .h = 40}).w;
@@ -209,7 +213,7 @@ void SortPillMotionChecks() {
   Check(narrow < during && during < wide, "direction pill grows progressively");
   pill->arrange({.w = wide, .h = 40});
   Check(middle != Render(session, *pill, 200, 40), "label and vector direction animate");
-  Check(pill->a11y.name == L"Newest first", "sort state updates immediately");
+  Check(pill->a11y.name == L"Newest First", "sort state updates immediately");
   Animator::I().tick();
   pill->setOrder(L"Z to A", false);
   Animator::I().setFrameTime(NowMs() + 80);
@@ -230,10 +234,10 @@ void SortPillMotionChecks() {
   selector->setOrder(L"Name", true);
   Animator::I().setFrameTime(NowMs() + 80);
   Check(selector->measure({.w = 500, .h = 40}).w > nameWidth &&
-        selector->measure({.w = 500, .h = 40}).w < songsWidth,
+            selector->measure({.w = 500, .h = 40}).w < songsWidth,
         "sort selector also shrinks progressively");
-  for (auto const* label : {L"A to Z", L"Z to A", L"Shortest first", L"Longest first",
-                            L"Oldest first", L"Newest first"}) {
+  for (auto const* label : {L"A to Z", L"Z to A", L"Shortest First", L"Longest First",
+                            L"Oldest First", L"Newest First"}) {
     pill->setOrder(label, true);
     Animator::I().setFrameTime(NowMs() + 300);
     UINT const width = static_cast<UINT>(std::ceil(pill->measure({.w = 500, .h = 40}).w));
@@ -250,11 +254,10 @@ void SortPillMotionChecks() {
           bottom = std::max(bottom, y);
         }
       }
-    Check(left < right && std::abs(static_cast<int>(left) -
-          static_cast<int>(width - 1 - right)) <= 8,
-          "sort direction icon and label have balanced visible margins");
-    Check(top < bottom && bottom - top <= 18,
-          "all sort direction labels stay on one line");
+    Check(
+        left < right && std::abs(static_cast<int>(left) - static_cast<int>(width - 1 - right)) <= 8,
+        "sort direction icon and label have balanced visible margins");
+    Check(top < bottom && bottom - top <= 18, "all sort direction labels stay on one line");
   }
 }
 
@@ -289,7 +292,8 @@ void CardPressChecks() {
     Check(invoked == 0, "release outside cancels the action");
     Animator::I().setFrameTime(NowMs() + 100);
     Animator::I().tick();
-    Check(rest == Render(session, *card, 300, 200), "press releases within 100ms without lingering brightness");
+    Check(rest == Render(session, *card, 300, 200),
+          "press releases within 100ms without lingering brightness");
     card->pointer({.type = PointerEvent::Down, .pos = {20, 20}, .button = 1});
     card->pointer({.type = PointerEvent::Up, .pos = {20, 20}, .button = 1});
     Check(invoked == 1, "a completed press invokes once");
@@ -321,8 +325,7 @@ void TrackCurrentMotionChecks() {
   Check(rest != entering && entering != active, "playing row passes through intermediate colours");
   auto changed = [&](size_t x, size_t y) {
     size_t const pixel = (y * 700 + x) * 4;
-    return rest[pixel + 3] != entering[pixel + 3] &&
-           entering[pixel + 3] != active[pixel + 3];
+    return rest[pixel + 3] != entering[pixel + 3] && entering[pixel + 3] != active[pixel + 3];
   };
   Check(changed(600, 28), "playing background animates independently of text ink");
   size_t titleChanges = 0;
@@ -339,11 +342,13 @@ void TrackCurrentMotionChecks() {
   row->setCurrent(true);
   Animator::I().setFrameTime(NowMs() + 300);
   Animator::I().tick();
-  Check(Render(session, *row, 700, 56) == active, "rapid playing-state reversal reaches its target");
+  Check(Render(session, *row, 700, 56) == active,
+        "rapid playing-state reversal reaches its target");
   data.identity = 102;
   row->setData(data, false);
   row->setCurrent(false);
-  Check(Render(session, *row, 700, 56) == rest, "recycled row does not inherit playing-state motion");
+  Check(Render(session, *row, 700, 56) == rest,
+        "recycled row does not inherit playing-state motion");
 }
 
 void SearchTitleMotionChecks() {
@@ -374,7 +379,8 @@ void SearchTitleMotionChecks() {
     }
     if (!sameBefore && !sameAfter) ++mixedPixels;
   }
-  Check(mixedPixels <= 90, "wipe preserves stationary opaque glyphs outside its narrow reveal edge");
+  Check(mixedPixels <= 90,
+        "wipe preserves stationary opaque glyphs outside its narrow reveal edge");
   title->setQuery(L"Results for \"2\"");
   Animator::I().setFrameTime(NowMs() + 25);
   auto const deleting = Render(session, *title, 700, 45);
@@ -393,7 +399,8 @@ void QueueEntryMotionChecks() {
     return nullptr;
   };
   std::vector<TrackId> ids;
-  for (TrackId id = 1; id <= 60; ++id) ids.push_back(id);
+  for (TrackId id = 1; id <= 60; ++id)
+    ids.push_back(id);
   auto& controller = session.controller;
   controller.queue.setQueue(ids, 0);
   controller.hasCur = true;
@@ -415,8 +422,7 @@ void QueueEntryMotionChecks() {
       if (auto* result = self(self, *child)) return result;
     return nullptr;
   };
-  Check(findName(findName, *view, L"Back to queue") == nullptr,
-        "queue has no redundant queue tab");
+  Check(findName(findName, *view, L"Back to Queue") == nullptr, "queue has no redundant queue tab");
   auto* lyricsLink = findName(findName, *view, L"Lyrics");
   Check(lyricsLink != nullptr, "lyrics destination is discoverable");
   // The contextual destination is hidden when no lyrics exist.
@@ -438,9 +444,10 @@ void QueueEntryMotionChecks() {
   Check(destination->a11y.exposed && destination->a11y.name == L"Lyrics",
         "available lyrics expose their destination");
   destination->invoke();
-  Check(destination->a11y.name == L"Back to queue", "lyrics offers a clear return destination");
+  Check(destination->a11y.name == L"Back to Queue", "lyrics offers a clear return destination");
   destination->invoke();
-  Check(destination->a11y.name == L"Lyrics", "return restores queue content and lyrics destination");
+  Check(destination->a11y.name == L"Lyrics",
+        "return restores queue content and lyrics destination");
   auto* scroll = find(find, *view);
   Check(scroll != nullptr, "queue viewport is available before entry animation");
   float const entryX = scroll->parent()->bounds().x;
@@ -467,8 +474,8 @@ void AccentRoleMotionChecks() {
   button->enableMorph(false);
   button->arrange({.w = 44, .h = 44});
   session.window.setRoot(button);
-  for (auto const pair : {std::pair{Rgb(0xF02020), Rgb(0x2040F0)},
-                           std::pair{Rgb(0x999999), Rgb(0xE6D32A)}}) {
+  for (auto const pair :
+       {std::pair{Rgb(0xF02020), Rgb(0x2040F0)}, std::pair{Rgb(0x999999), Rgb(0xE6D32A)}}) {
     auto const a = AccentRolesFor(pair.first), b = AccentRolesFor(pair.second);
     auto previous = a;
     button->setTintRoles(a);
@@ -476,9 +483,9 @@ void AccentRoleMotionChecks() {
     int visibleChanges = 0;
     for (int frame = 1; frame <= 30; ++frame) {
       auto const roles = MixAccentRoles(a, b, static_cast<float>(frame) / 30);
-      for (auto const component : {std::pair{roles.ink.r, previous.ink.r},
-                                   std::pair{roles.ink.g, previous.ink.g},
-                                   std::pair{roles.ink.b, previous.ink.b}})
+      for (auto const component :
+           {std::pair{roles.ink.r, previous.ink.r}, std::pair{roles.ink.g, previous.ink.g},
+            std::pair{roles.ink.b, previous.ink.b}})
         Check(std::abs(component.first - component.second) < 0.035f,
               "colour motion has no contrast-threshold jump, including grey covers");
       button->setTintRoles(roles);
@@ -487,7 +494,8 @@ void AccentRoleMotionChecks() {
       pixels = std::move(next);
       previous = roles;
     }
-    Check(visibleChanges >= 27, "finished control colours change at frame cadence without plateaus");
+    Check(visibleChanges >= 27,
+          "finished control colours change at frame cadence without plateaus");
   }
 }
 

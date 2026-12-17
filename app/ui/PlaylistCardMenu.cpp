@@ -23,7 +23,7 @@ void ShowPlaylistCardMenu(uint64_t id, Point at) {
              .onClick = nullptr,
              .separator = true,
              .children = {}},
-            {.label = L"Change artwork...",
+            {.label = L"Change Artwork...",
              .glyph = icon::Edit,
              .shortcut = L"",
              .onClick = [id] { ShowPlaylistArtwork(id); },

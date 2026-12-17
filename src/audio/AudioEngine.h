@@ -1,6 +1,6 @@
 #pragma once
+#include "audio/AudioEpoch.h"
 #include "audio/RingBuffer.h"
-
 
 #include <array>
 #include <atomic>
@@ -42,19 +42,23 @@ class AudioEngine {
   void pause();
   void togglePlay();
   void seek(double sec);
-  bool playing() const { return m_playing.load(); }
+  bool playing() const { return m_playing.load() && !endedForCurrent(); }
   bool hasTrack() const { return m_hasTrack.load(); }
   bool loading() const { return m_loading.load(); }
-  // While a seek is on its way to the audio thread this is the seek target, so the UI never sees the
-  // old position again between the click and the jump.
+  // While a seek is pending this reports its target, so the UI never sees the old
+  // position again between the click and the jump.
   double position() const {
     bool const seeking = m_hasTrack.load() && m_seekIssued.load(std::memory_order_acquire) >
                                                   m_seekApplied.load(std::memory_order_acquire);
     return seeking ? m_seekTarget.load() : m_posSec.load();
   }
+  uint64_t seekRevision() const { return m_seekIssued.load(std::memory_order_acquire); }
+  bool seeking() const {
+    return m_hasTrack.load() && seekRevision() > m_seekApplied.load(std::memory_order_acquire);
+  }
   double duration() const { return m_durationSec.load(); }
   // True once per finished track / failed load (polled by the UI, which then advances the queue).
-  bool consumeTrackEnded() { return m_trackEnded.exchange(false); }
+  bool consumeTrackEnded();
   bool consumeLoadFailed() { return m_loadFailed.exchange(false); }
 
   // sound shaping
@@ -72,6 +76,7 @@ class AudioEngine {
 
   // Visualiser bands (0..1), any thread.
   void spectrum(float* out, int count) const;
+  void playbackSpectrum(float* out, int count) const;  // read-only mode, shared FFT
   uint64_t networkSpectrum(float* out, int count) const;
 
   // diagnostics
@@ -100,12 +105,14 @@ class AudioEngine {
     uint64_t serial = 0;
     uint64_t seekId = 0;  // which seek() call asked for seekSec (0 = a load's resume position)
   };
-  std::atomic<uint64_t> m_releasedSerial{0}; // acknowledged only after the decoder closes its file
+  std::atomic<uint64_t> m_releasedSerial{0};  // acknowledged only after the decoder closes its file
 
   void decoderLoop();
   void renderBlock(float* out, uint32_t n);
-  void startEpoch(double baseSec, uint64_t seekId = 0);
+  void startEpoch(double baseSec, uint64_t seekId, uint64_t serial);
+  void finishEpoch(uint64_t end);
   void markSeekApplied(uint64_t id);
+  bool endedForCurrent() const;
 
   std::unique_ptr<Impl> m;
   RingBuffer m_ring;
@@ -113,14 +120,11 @@ class AudioEngine {
   std::atomic<bool> m_initialised{false};
 
   // producer -> consumer hand-off for discontinuities (load / seek)
-  std::atomic<uint32_t> m_epoch{0};
-  std::atomic<uint64_t> m_epochStart{0};
-  std::atomic<uint64_t> m_epochSeekId{0};  // the seek that started the epoch, if one did
-  std::atomic<double> m_epochBase{0};
-  std::atomic<uint64_t> m_eofIdx{~0ull};
+  AudioEpochMailbox m_epoch;
+  AudioEpoch m_decoderEpoch;  // decoder-only, including the EOF boundary for this generation
 
   // consumer-only state (audio thread)
-  uint32_t m_localEpoch = 0;
+  uint64_t m_localEpoch = 0;
   uint64_t m_consumed = 0;
   double m_base = 0, m_carry = 0;
   int64_t m_tail = -1;
@@ -137,6 +141,7 @@ class AudioEngine {
   std::atomic<bool> m_playing{false}, m_hasTrack{false}, m_loading{false}, m_trackEnded{false},
       m_loadFailed{false};
   std::atomic<double> m_posSec{0}, m_durationSec{0};
+  std::atomic<uint64_t> m_endedSerial{0}, m_endedSeekId{0};
   // seek() calls made / seen by the audio callback, and where the latest one points
   std::atomic<uint64_t> m_seekIssued{0}, m_seekApplied{0};
   std::atomic<double> m_seekTarget{0};
@@ -148,7 +153,7 @@ class AudioEngine {
   std::atomic<uint64_t> m_outputFrames{0};
   // When the UI last read the spectrum (steady clock, ms). The short-window peak analysis
   // runs only while somebody is looking.
-  mutable std::atomic<int64_t> m_spectrumReadMs{0};
+  mutable std::atomic<int64_t> m_spectrumReadMs{0}, m_networkReadMs{0};
   mutable std::atomic<bool> m_networkRequested{false};
   static int64_t SteadyMs();
 

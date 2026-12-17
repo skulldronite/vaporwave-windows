@@ -29,8 +29,9 @@ bool Shell::key(const KeyEvent& e) {
   vw::ShortcutBinding const pressed{.key = e.vk, .ctrl = e.ctrl, .shift = e.shift, .alt = e.alt};
   auto const& bindings = controller.user.settings.shortcuts;
   for (size_t index = 0; index < bindings.size(); ++index) {
-    bool const matched = std::any_of(bindings[index].begin(), bindings[index].end(),
-        [&](const auto& b) { return b.sameKey(pressed) && (!b.playerOnly || player); });
+    bool const matched =
+        std::any_of(bindings[index].begin(), bindings[index].end(),
+                    [&](const auto& b) { return b.sameKey(pressed) && (!b.playerOnly || player); });
     if (!matched) continue;
     auto const action = static_cast<vw::ShortcutAction>(index);
     if (action == vw::ShortcutAction::SeekBack || action == vw::ShortcutAction::SeekForward) {
@@ -45,10 +46,15 @@ bool Shell::key(const KeyEvent& e) {
     }
     if (e.repeat) return true;
     switch (action) {
-      case vw::ShortcutAction::OpenFiles: openAudioFiles(); break;
-      case vw::ShortcutAction::PlayPause: controller.togglePlay(); break;
-      case vw::ShortcutAction::Mute: controller.setMuted(!controller.muted()); break;
-      case vw::ShortcutAction::OpenPlayer: m_np->open(); break;
+      case vw::ShortcutAction::PlayPause:
+        controller.togglePlay();
+        break;
+      case vw::ShortcutAction::Mute:
+        controller.setMuted(!controller.muted());
+        break;
+      case vw::ShortcutAction::OpenPlayer:
+        m_np->open();
+        break;
       case vw::ShortcutAction::ClosePlayer:
         if (!m_np || !m_np->visible) return false;
         m_np->close();
@@ -56,10 +62,17 @@ bool Shell::key(const KeyEvent& e) {
       case vw::ShortcutAction::Shuffle:
         controller.setShuffle(!controller.queue.shuffle());
         break;
-      case vw::ShortcutAction::Normal: ApplyTempoPreset(-1); break;
-      case vw::ShortcutAction::Slowed: ApplyTempoPreset(0); break;
-      case vw::ShortcutAction::Nightcore: ApplyTempoPreset(3); break;
-      default: return false;
+      case vw::ShortcutAction::Normal:
+        ApplyTempoPreset(-1);
+        break;
+      case vw::ShortcutAction::Slowed:
+        ApplyTempoPreset(0);
+        break;
+      case vw::ShortcutAction::Nightcore:
+        ApplyTempoPreset(3);
+        break;
+      default:
+        return false;
     }
     return true;
   }

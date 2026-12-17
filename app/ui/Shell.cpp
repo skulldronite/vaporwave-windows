@@ -142,6 +142,7 @@ Shell::Shell(Window& w) : m_win(w) {
     if (auto const widget = bar.lock()) widget->a11y.exposed = !shown;
   };
   m_np->onOpenEffects = [this] { navigate(Dest::Effects); };
+  m_bar->onOpenEffects = [this] { navigate(Dest::Effects); };
   m_bar->onExpand = [this] { m_np->open(); };
   m_bar->onOpenPanel = [this](int tab) { m_np->openPanel(tab); };
   m_bar->onDragBegin = [this] { m_np->beginDrag(); };

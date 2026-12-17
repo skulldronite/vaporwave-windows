@@ -46,24 +46,46 @@ class QueueGrip : public Widget {
   AnimatedFloat m_hover{0};
 };
 
-class QueueClearButton : public Button {
+class QueueCountLabel : public Label {
+ public:
+  explicit QueueCountLabel(TextStyle style) : Label(L"", style) {}
+  void setCount(int count, bool animate) {
+    if (count == m_count) return;
+    m_count = count;
+    if (animate && m_ready)
+      m_number.animateTo(static_cast<float>(count), 300);
+    else
+      m_number.set(static_cast<float>(count));
+    m_ready = true;
+    updateText();
+  }
+  void setPresence(float value) { m_presence = value; }
+  void paint(Painter& painter) override {
+    updateText();
+    painter.pushOpacity(m_presence, localBounds());
+    Label::paint(painter);
+    painter.popOpacity();
+    if (m_number.moving()) {
+      invalidateLayout();
+      invalidate();
+    }
+  }
+
+ private:
+  void updateText() {
+    int const number = static_cast<int>(std::round(m_number.value()));
+    setText(std::to_wstring(number) + (number == 1 ? L" song" : L" songs"));
+  }
+  float m_presence = 1;
+  AnimatedFloat m_number{0};
+  int m_count = -1;
+  bool m_ready = false;
+};
+class QueueClearButton : public IconButton {
  public:
   explicit QueueClearButton(std::function<void()> click)
-      : Button(L"\u2003 Clear upcoming", std::move(click)) {
-    a11y.name = L"Clear upcoming";
-  }
-  void paint(Painter& painter) override {
-    Button::paint(painter);
-    TextStyle glyph;
-    glyph.family = H()->text().hasSystemFont(L"Segoe Fluent Icons") ? L"Segoe Fluent Icons"
-                                                                    : L"Segoe MDL2 Assets";
-    glyph.size = 14;
-    glyph.trim = false;
-    auto const layout = painter.text().layout(L"\xE74D", glyph, 20);
-    DWRITE_TEXT_METRICS metrics{};
-    layout->GetMetrics(&metrics);
-    painter.drawText(layout.Get(), Point{.x = 12, .y = (m_bounds.h - metrics.height) / 2},
-                     Pal().textDim);
+      : IconButton(L"\xE74D", 16, 34, std::move(click), false, L"Segoe Fluent Icons") {
+    a11y.name = tooltip = L"Clear Upcoming";
   }
 };
 

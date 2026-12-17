@@ -45,8 +45,8 @@ class TuningPanel final : public Panel {
     m_controls->spacing = 8;
     m_controls->cross = Align::Stretch;
     content->add(m_controls);
-    auto factory = std::make_shared<Button>(L"Reset to factory", [this] { confirmFactory(); });
-    auto previous = std::make_shared<Button>(L"Restore previous session", [this] {
+    auto factory = std::make_shared<Button>(L"Reset to Factory", [this] { confirmFactory(); });
+    auto previous = std::make_shared<Button>(L"Restore Previous Session", [this] {
       auto& p = VisualizerPreferences();
       if (!p.hasPrevious) return;
       auto const i = static_cast<size_t>(p.selected);
@@ -166,7 +166,7 @@ class TuningPanel final : public Panel {
     auto ms = [](double v) { return std::format(L"{:.0f} ms", v); };
     bool const resonance = LiveVisualizerMode() == VisualizerMode::Resonance;
     if (resonance) {
-      bind(L"Flutter reduction", 0, 100, 1, &VisualizerTuning::flutter, percent);
+      bind(L"Flutter Reduction", 0, 100, 1, &VisualizerTuning::flutter, percent);
       bind(L"Fullness", 0, 100, 1, &VisualizerTuning::fullness, percent);
     } else {
       bind(L"Height", 20, 200, 1, &VisualizerTuning::height, percent);
@@ -187,8 +187,8 @@ class TuningPanel final : public Panel {
     m_bars->set(LiveVisualizerPreset().bars, false);
     m_controls->add(m_bars);
     if (resonance) {
-      bind(L"Neighbour blend", 0, 150, 1, &VisualizerTuning::blend, percent);
-      bind(L"Blend width", 0, 8, 1, &VisualizerTuning::width, [](double v) {
+      bind(L"Neighbour Blend", 0, 150, 1, &VisualizerTuning::blend, percent);
+      bind(L"Blend Width", 0, 8, 1, &VisualizerTuning::width, [](double v) {
         return v == 0 ? std::wstring(L"Off")
             : std::format(L"{:.0f} {}", v, v == 1 ? L"bar" : L"bars");
       });
@@ -205,7 +205,7 @@ class TuningPanel final : public Panel {
     if (m_profile->a11y.name != VisualizerModeName(mode))
       m_profile->setLabel(VisualizerModeName(mode));
     m_profile->a11y.name = VisualizerModeName(mode);
-    m_view->setText(previewView ? L"Preview" : L"Full screen");
+    m_view->setText(previewView ? L"Preview" : L"Full Screen");
     for (auto const& binding : m_bindings)
       binding.row->set(LiveVisualizerTuning(previewView).*binding.field);
     m_bars->set(LiveVisualizerPreset().bars);

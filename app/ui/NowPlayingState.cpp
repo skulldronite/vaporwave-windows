@@ -52,12 +52,12 @@ void NowPlayingView::Impl::sideCover(bool prevSide) {
 
 void NowPlayingView::Impl::updateTrack() {
   auto const& c = Ctl();
-  for (auto* button : {prev.get(), next.get(), back5.get(), fwd5.get(), heart.get(), addPl.get(),
-                       infoBtn.get()})
+  for (auto* button :
+       {prev.get(), next.get(), back5.get(), fwd5.get(), heart.get(), addPl.get(), infoBtn.get()})
     button->setEnabled(c.hasCur);
   seek->setEnabled(c.hasCur);
   if (!c.hasCur) {
-    title->setTextNoLayout(L"Nothing playing");
+    title->setTextNoLayout(L"Nothing Playing");
     sub->setTextNoLayout(L"Pick a song to start");
     cover->setBitmap(nullptr);
     cover->noArt = false;
@@ -125,10 +125,26 @@ void NowPlayingView::Impl::loadCover() {
     H()->images().request(d.imageKey, d.imageLoader, apply);
 }
 
-void NowPlayingView::Impl::updateQueue() const {
-  if (qItems->count() != queueCount()) qItems->setCount(queueCount());
+void NowPlayingView::Impl::updateQueue() {
+  std::vector<uint64_t> keys;
+  for (auto const& item : Ctl().queue.items())
+    keys.push_back(item.uid);
+  bool const animate = animateQueueRemoval && panelOpen && tab == 0;
+  if (keys != queueKeys) {
+    float const totalHeight = std::max(0.0f, static_cast<float>(keys.size()) * 58 - 2) + 12;
+    float const nextScroll =
+        std::min(qScroll->offset(), std::max(0.0f, totalHeight - qScroll->bounds().h));
+    float const previous = animate ? qScroll->offset() - nextScroll : 0;
+    queueKeys = keys;
+    qItems->setKeys(std::move(keys), animate, previous, animate);
+    if (animate) {
+      qScroll->arrange(qScroll->bounds());
+      qScroll->scrollTo(nextScroll, false);
+    }
+  }
+  animateQueueRemoval = false;
   qItems->rebind();
-  if (tab == 0) panelTitle->setText(Wide(std::to_string(queueCount()) + " songs"));
+  panelTitle->setCount(queueCount(), panelOpen);
 }
 
 void NowPlayingView::Impl::updateLyrics(double posSec) {
@@ -178,8 +194,7 @@ void NowPlayingView::tick() {
     float rgb[3];
     if (NoArtAccent(rgb)) {
       Color const next = CoverColor(rgb);
-      if (next.r != im.accB.r || next.g != im.accB.g || next.b != im.accB.b)
-        im.setAccent(next);
+      if (next.r != im.accB.r || next.g != im.accB.g || next.b != im.accB.b) im.setAccent(next);
     }
   }
   if (c.queueSerial != im.seenQueue) {
@@ -216,10 +231,10 @@ void NowPlayingView::tick() {
   im.heart->setHeartState(fav, im.ready && !trackChanged);
   if (fav != im.lastFav) {
     im.lastFav = fav;
-
   }
   bool const muted = c.muted();
-  if (muted != im.lastMuted) {
+  bool const muteChanged = muted != im.lastMuted;
+  if (muteChanged) {
     im.lastMuted = muted;
     im.mute->a11y.name = muted ? L"Unmute" : L"Mute";
     im.mute->tooltip = im.mute->a11y.name;
@@ -227,14 +242,17 @@ void NowPlayingView::tick() {
   float const vol = muted ? 0.0f : c.audio.volume();
   if (vol != im.lastVol || (!im.volume->dragging() && im.volume->value() != vol)) {
     im.lastVol = vol;
-    im.volume->setValue(vol);
+    if (muteChanged && im.ready)
+      im.volume->animateValue(vol);
+    else
+      im.volume->setValue(vol);
     im.mute->setLevel(vol);
   }
   const double posSec = c.hasCur ? c.audio.position() : 0.0,
                d = c.hasCur ? c.audio.duration() : 0.0;
   if (!im.seek->dragging()) {
     float const v = d > 0 ? static_cast<float>(posSec / d) : 0.0f;
-    if (im.seek->movesVisibly(v)) im.seek->setValue(v);
+    if (im.seek->value() != v) im.seek->setValue(v);
     int const sec = static_cast<int>(posSec);
     if (sec != im.lastSec) {
       im.lastSec = sec;

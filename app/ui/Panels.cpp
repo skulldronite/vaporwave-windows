@@ -36,7 +36,9 @@ void ClickPanel::paint(Painter& p) {
   const Palette& pal = Pal();
   Rect const r = localBounds();
   float const hv = m_hover.value();
-  p.fillRound(r, radius, Mix(pal.high, pal.highest, hv));
+  Color const surface = Mix(pal.high, pal.highest, hv);
+  Color const light = pal.dark ? Rgb(0xFFFFFF) : Rgb(0);
+  p.fillRound(r, radius, Mix(surface, light, hv * 0.015f));
   paintChildren(p);
 }
 bool ClickPanel::pointer(const PointerEvent& e) {

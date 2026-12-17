@@ -114,7 +114,7 @@ std::vector<Group> BuildGroups(Kind kind, const std::string& filter, const std::
         c = a.count < b.count ? -1 : 1;
       else
         c = vw::CompareNoCase(a.title, b.title);
-    } else if (!wcscmp(name, L"Date added")) {
+    } else if (!wcscmp(name, L"Date Added")) {
       if (a.added != b.added)
         c = a.added < b.added ? -1 : 1;
       else

@@ -83,7 +83,7 @@ void ResponsiveShellAndFocus() {
             "named accessible navigation");
       Check(button->tooltip == (width < 1120 ? name : L""), "compact full-name tooltip");
     }
-    Check(Named(*nav, L"Open audio files...") == nullptr, "file opening does not occupy a navigation row");
+    Check(Named(*nav, L"Open Audio Files...") == nullptr, "file opening does not occupy a navigation row");
     auto const* volume = Named(*root, L"Volume");
     Check(volume != nullptr && volume->visible == (width >= 1050), "volume breakpoint");
     Check(volume->a11y.enabled == (width >= 1050), "hidden volume rejects accessibility input");
@@ -384,7 +384,7 @@ void OverlayFocusAndScroll() {
   open->invoke();
   auto* const view = dynamic_cast<NowPlayingView*>(Named(*shell.root(), L"Now playing"));
   Check(view != nullptr && view->visible, "full player opens");
-  auto* const info = Named(*view, L"Track information");
+  auto* const info = Named(*view, L"Track Information");
   Check(info != nullptr && info->invokable(), "full player reuses track information dialog");
   Check(!info->a11y.enabled, "track information unavailable without a current track");
   auto const* navigation = Named(*shell.root(), L"Navigation");

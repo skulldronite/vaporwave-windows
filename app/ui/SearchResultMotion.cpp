@@ -4,7 +4,8 @@
 
 namespace cr {
 
-void VirtualItems::setKeys(std::vector<uint64_t> keys, bool animate, float previousScroll) {
+void VirtualItems::setKeys(std::vector<uint64_t> keys, bool animate, float previousScroll,
+                           bool staggerRemoval) {
   if (!animate || m_bounds.w <= 0) {
     setCount(static_cast<int>(keys.size()));
     m_keys = std::move(keys);
@@ -42,18 +43,20 @@ void VirtualItems::setKeys(std::vector<uint64_t> keys, bool animate, float previ
     if (found != positions.end()) {
       int const index = found->second;
       Rect const target = cellRect(index);
-      if (target.y > m_vH + m_rowH || y < -m_rowH || y > m_vH + m_rowH) continue;
+      if (target.y > m_vTop + m_vH + m_rowH || y < m_vTop - m_rowH ||
+          y > m_vTop + m_vH + m_rowH) continue;
       motion->y.animateTo(target.y, 240);
       motion->alpha.animateTo(1, 150);
       m_rowMotion[index] = motion;
       m_live[index] = motion->row;
       add(motion->row);
       if (bind) bind(*motion->row, index);
-    } else if (y >= -m_rowH && y <= m_vH + m_rowH) {
+    } else if (y >= m_vTop - m_rowH && y <= m_vTop + m_vH + m_rowH) {
       motion->row->hover(false);
       if (H()) H()->forget(motion->row.get());
-      motion->y.animateTo(y - 10, 160);
-      motion->alpha.animateTo(0, 130);
+      float const extra = staggerRemoval ? std::clamp(y / 58.0f, 0.0f, 12.0f) * 12 : 0;
+      motion->y.animateTo(y - 10, 160 + extra);
+      motion->alpha.animateTo(0, 130 + extra);
       m_departing.push_back(motion);
     }
   }

@@ -106,7 +106,7 @@ SearchHistory::SearchHistory() : Stack(true) {
   spacing = 2;
   cross = Align::Stretch;
   a11y.role = Role::List;
-  a11y.name = L"Recent searches";
+  a11y.name = L"Recent Searches";
 }
 
 void SearchHistory::refresh(const std::vector<std::string>& history) {
@@ -121,7 +121,7 @@ void SearchHistory::refresh(const std::vector<std::string>& history) {
   TextStyle style;
   style.size = 12;
   style.weight = 650;
-  auto const head = std::make_shared<Label>(L"Recent searches", style, true);
+  auto const head = std::make_shared<Label>(L"Recent Searches", style, true);
   head->margin = Insets(12, 6, 12, 4);
   add(head);
   for (auto const& query : m_shown) {

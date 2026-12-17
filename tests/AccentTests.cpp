@@ -40,8 +40,8 @@ void Hsv(const float rgb[3], float& h, float& s, float& v) {
 // brown that averaging in the darkness gives.
 void VividPartsDecide() {
   auto const pic = Picture([](unsigned x, unsigned y) -> Rgb8 {
-    if (y > 44) return {6, 12, 6};                    // dark ground
-    if (x > 20 && x < 40 && y > 14) return {8, 10, 8};  // dark silhouette
+    if (y > 44) return {6, 12, 6};                                              // dark ground
+    if (x > 20 && x < 40 && y > 14) return {8, 10, 8};                          // dark silhouette
     return {static_cast<uint8_t>(235 - y), static_cast<uint8_t>(110 + y), 30};  // orange sky
   });
   float rgb[3] = {-1, 0, 0};
@@ -86,11 +86,11 @@ void RolesAreReadable() {
         AccentRoles const dark = DeriveAccentRoles(cover, darkSurface, true, Rgb(0x4C7DD9));
         AccentRoles const light = DeriveAccentRoles(cover, lightSurface, false, Rgb(0x4C7DD9));
         Check(ContrastRatio(dark.onFill, dark.fill) >= 4.5f, "the icon reads on the fill");
-        Check(ContrastRatio(light.onFill, light.fill) >= 4.5f, "the icon reads on the fill (light)");
+        Check(ContrastRatio(light.onFill, light.fill) >= 4.5f,
+              "the icon reads on the fill (light)");
         Check(dark.onFill.r == 1 && light.onFill.r == 1,
               "cover-driven controls consistently use white foregrounds");
-        Check(ContrastRatio(dark.ink, darkSurface) >= 3.0f,
-              "the ink stands out on a dark surface");
+        Check(ContrastRatio(dark.ink, darkSurface) >= 3.0f, "the ink stands out on a dark surface");
         Check(ContrastRatio(light.ink, lightSurface) >= 3.0f,
               "the ink stands out on a light surface");
         if (s >= 0.4f && v >= 0.4f) {
@@ -119,7 +119,8 @@ void GreyRolesUseTheme() {
       Near(roles.fill.b, expected.fill.b, 1e-6);
       float h = 0, s = 0, v = 0;
       ToHsv(roles.ink, h, s, v);
-      Check(s > 0.35f, "active controls use a coloured theme accent, distinct from neutral inactive icons");
+      Check(s > 0.35f,
+            "active controls use a coloured theme accent, distinct from neutral inactive icons");
       Check(ContrastRatio(roles.ink, surface) >= 3, "fallback ink remains readable in both themes");
     }
   }
@@ -163,28 +164,26 @@ void NoiseDoesNotChooseAccent() {
 
 void NavigationContrast() {
   for (bool dark : {false, true}) {
-    for (bool oled : {false, true}) {
-      for (int hue = 0; hue < 360; hue += 5) {
-        for (float value : {0.0f, 0.15f, 0.5f, 1.0f}) {
-          auto const palette = BuildPalette(dark, oled, ColorKind::Custom,
-                                            FromHsv(float(hue), 0.8f, value));
-          Color const surface = Mix(palette.bg, palette.primary, palette.primarySoft.a);
-          Check(ContrastRatio(NavigationInk(palette), surface) >= 6.999f,
-                "selected navigation label and icon remain readable across accent colours");
-          for (float hoverPress : {0.07f, 0.13f, 0.20f}) {
-            Color const tint = Rgb(dark ? 0xffffff : 0);
-            Color const chip = Mix(Mix(palette.high, tint, hoverPress), palette.primarySoft,
-                                   palette.primarySoft.a);
-            Check(ContrastRatio(ReadableAccentInk(palette.primary, chip), chip) >= 4.499f,
-                  "selected chip labels retain contrast at rest, hover and press");
-          }
+    for (int hue = 0; hue < 360; hue += 5) {
+      for (float value : {0.0f, 0.15f, 0.5f, 1.0f}) {
+        auto const palette =
+            BuildPalette(dark, ColorKind::Custom, FromHsv(float(hue), 0.8f, value));
+        Color const surface = Mix(palette.bg, palette.primary, palette.primarySoft.a);
+        Check(ContrastRatio(NavigationInk(palette), surface) >= 6.999f,
+              "selected navigation label and icon remain readable across accent colours");
+        for (float hoverPress : {0.07f, 0.13f, 0.20f}) {
+          Color const tint = Rgb(dark ? 0xffffff : 0);
+          Color const chip =
+              Mix(Mix(palette.high, tint, hoverPress), palette.primarySoft, palette.primarySoft.a);
+          Check(ContrastRatio(ReadableAccentInk(palette.primary, chip), chip) >= 4.499f,
+                "selected chip labels retain contrast at rest, hover and press");
         }
       }
     }
   }
   for (bool dark : {false, true})
     for (auto kind : {ColorKind::Default, ColorKind::NeonPink}) {
-      auto const palette = BuildPalette(dark, false, kind, Rgb(0));
+      auto const palette = BuildPalette(dark, kind, Rgb(0));
       float h = 0, s = 0, v = 0;
       ToHsv(palette.primary, h, s, v);
       Check(s >= 0.567f, "factory accents retain a moderated saturation boost");
@@ -196,8 +195,8 @@ void NavigationContrast() {
     ToHsv(ControlAccent(FromHsv(float(hue), 0.7325f, 0.85f)), h, s, v);
     Near(s, 0.65925f, 1e-5);
   }
-  auto const hc = BuildHighContrastPalette(Rgb(0), Rgb(0xffffff), Rgb(0xffff00), Rgb(0),
-                                           Rgb(0x808080));
+  auto const hc =
+      BuildHighContrastPalette(Rgb(0), Rgb(0xffffff), Rgb(0xffff00), Rgb(0), Rgb(0x808080));
   Check(ContrastRatio(NavigationInk(hc), hc.primary) >= 4.5f,
         "navigation uses the system foreground on its solid high-contrast highlight");
 }

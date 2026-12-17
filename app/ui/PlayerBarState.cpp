@@ -16,7 +16,7 @@ void PlayerBar::updateTrack() {
     button->setEnabled(c.hasCur);
   m_seek->setEnabled(c.hasCur);
   if (!c.hasCur) {
-    m_title->setTextNoLayout(L"Nothing playing");
+    m_title->setTextNoLayout(L"Nothing Playing");
     m_artist->setTextNoLayout(L"Pick a song to start");
     m_cover->setBitmap(nullptr);
     m_cover->noArt = false;
@@ -90,7 +90,8 @@ void PlayerBar::tick() {
     dirty = true;
   }
   bool const muted = c.muted();
-  if (muted != m_lastMuted) {
+  bool const muteChanged = muted != m_lastMuted;
+  if (muteChanged) {
     m_lastMuted = muted;
     m_mute->a11y.name = muted ? L"Unmute" : L"Mute";
     m_mute->tooltip = m_mute->a11y.name;
@@ -99,7 +100,10 @@ void PlayerBar::tick() {
   float const vol = muted ? 0.0f : c.audio.volume();
   if (vol != m_lastVol || (!m_volume->dragging() && m_volume->value() != vol)) {
     m_lastVol = vol;
-    m_volume->setValue(vol);
+    if (muteChanged && m_ready)
+      m_volume->animateValue(vol);
+    else
+      m_volume->setValue(vol);
     m_mute->setLevel(vol);
     dirty = true;
   }
@@ -121,7 +125,7 @@ void PlayerBar::tick() {
   const double pos = c.hasCur ? c.audio.position() : 0.0, dur = c.hasCur ? c.audio.duration() : 0.0;
   if (!m_seek->dragging()) {
     float const v = dur > 0 ? static_cast<float>(pos / dur) : 0.0f;
-    if (m_seek->movesVisibly(v)) {
+    if (m_seek->value() != v) {
       m_seek->setValue(v);
       dirty = true;
     }

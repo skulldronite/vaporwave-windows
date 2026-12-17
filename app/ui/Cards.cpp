@@ -152,7 +152,7 @@ void TrackRow::paintLive(Painter& p) {
     p.fillRound(localBounds(), 12,
                 WithAlpha(Pal().dark ? Color{.r = 1, .g = 1, .b = 1, .a = 1}
                                      : Color{.r = 0, .g = 0, .b = 0, .a = 1},
-                          0.05f * hv * (1 - current)));
+                          0.06f * hv * (1 - current)));
   paintChildren(p);
   if (m_showHeart) {
     Rect const h = heartRect();

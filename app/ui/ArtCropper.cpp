@@ -41,6 +41,24 @@ class CropView : public Widget {
     clampOffset();
     invalidate();
   }
+  void rotate(unsigned turns) {
+    turns %= 4;
+    for (unsigned turn = 0; turn < turns; ++turn) {
+      DecodedImage rotated;
+      rotated.width = m_img.height; rotated.height = m_img.width;
+      rotated.bgra.resize(m_img.bgra.size());
+      for (UINT y = 0; y < m_img.height; ++y)
+        for (UINT x = 0; x < m_img.width; ++x) {
+          size_t const from = (static_cast<size_t>(y) * m_img.width + x) * 4;
+          size_t const to = (static_cast<size_t>(x) * rotated.width + m_img.height - 1 - y) * 4;
+          std::copy_n(m_img.bgra.data() + from, 4, rotated.bgra.data() + to);
+        }
+      std::copy_n(m_img.accent, 3, rotated.accent);
+      m_img = std::move(rotated);
+      float const oldX = m_ox; m_ox = -m_oy; m_oy = oldX;
+    }
+    m_bmp = MakeBitmap(H()->gfx(), m_img); clampOffset(); invalidate();
+  }
   std::function<void(float)> onZoom;
 
   void paint(Painter& p) override {
@@ -140,7 +158,7 @@ void ShowImageCropper(const std::wstring& file,
   }
   class CropCard : public ModalCard {
    public:
-    explicit CropCard(std::function<void()> close) : ModalCard(L"Crop artwork", 400.0f), cancel(std::move(close)) {}
+    explicit CropCard(std::function<void()> close) : ModalCard(L"Crop Artwork", 400.0f), cancel(std::move(close)) {}
     bool captureKey(const KeyEvent& e) override {
       if (e.vk != VK_ESCAPE) return false;
       cancel(); return true;
@@ -148,11 +166,25 @@ void ShowImageCropper(const std::wstring& file,
     std::function<void()> cancel;
   };
   auto const card = std::make_shared<CropCard>(cancel);
+  card->shareModalBackdrop = true;
   auto const view = std::make_shared<CropView>(std::move(img));
   if (!view->ok()) {
     H()->showToast(L"That picture could not be shown");
     return;
   }
+  auto heading = card->children().front();
+  card->remove(heading.get());
+  auto header = std::make_shared<Stack>(false);
+  header->cross = Align::Center; header->spacing = 4;
+  heading->flex = 1; header->add(heading);
+  for (unsigned turns : {1u, 2u}) {
+    auto rotate = std::make_shared<IconButton>(L"\xE7AD", 15.0f, 30.0f,
+        [view, turns] { view->rotate(turns); }, false, L"Segoe Fluent Icons");
+    rotate->a11y.name = rotate->tooltip = turns == 1 ? L"Rotate 90 degrees" : L"Rotate 180 degrees";
+    if (turns == 2) rotate->setBadge(L"2");
+    header->add(rotate);
+  }
+  card->add(header);
   view->margin = Insets(0);
   auto const preview = std::make_shared<Stack>(true);
   preview->cross = Align::Center;
@@ -176,7 +208,7 @@ void ShowImageCropper(const std::wstring& file,
   card->add(ButtonRow({std::make_shared<Button>(
                            L"Cancel", std::move(cancel), false),
                        std::make_shared<Button>(
-                           L"Use image",
+                           L"Use Image",
                            [wv, use = std::move(use)] {
                              auto const v = wv.lock();
                              if (!v) return;

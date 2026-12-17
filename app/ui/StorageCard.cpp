@@ -28,8 +28,8 @@ class StorageCard : public Panel {
     spacing = 12;
     cross = Align::Stretch;
     a11y.role = Role::Pane;
-    a11y.name = L"Artwork cache";
-    add(SectionHead(L"\xE7F1", L"Artwork cache"));
+    a11y.name = L"Artwork Cache";
+    add(SectionHead(L"\xE7F1", L"Artwork Cache"));
     m_usage = std::make_shared<StorageUsageView>();
     m_usage->a11y.role = Role::Image;
     m_usage->a11y.name = L"Cached artwork size";

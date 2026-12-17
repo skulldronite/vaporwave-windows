@@ -2,10 +2,12 @@
 
 #include "core/App.h"
 #include "ui/AccentRoles.h"
-#include "ui/TempoModes.h"
 #include "ui/Icons.h"
 #include "ui/MatIcons.h"
 #include "ui/NowPlaying.h"
+#include "ui/PlaybackFxButton.h"
+#include "ui/PlaybackSeekSlider.h"
+#include "ui/TempoModes.h"
 #include "util/Text.h"
 
 #include <algorithm>
@@ -25,7 +27,7 @@ PlayerBar::PlayerBar() : m_cover(std::make_shared<ImageView>(12.0f)) {
   TextStyle tm;
   tm.size = 12;
   tm.trim = false;
-  m_title = std::make_shared<Label>(L"Nothing playing", t);
+  m_title = std::make_shared<Label>(L"Nothing Playing", t);
   m_artist = std::make_shared<Label>(L"Pick a song to start", s, true);
   m_pos = std::make_shared<Label>(L"0:00", tm, true);
   m_dur = std::make_shared<Label>(L"0:00", tm, true);
@@ -67,6 +69,10 @@ PlayerBar::PlayerBar() : m_cover(std::make_shared<ImageView>(12.0f)) {
   m_repeat->setRepeatState(0, false);
   m_repeat->a11y.name = L"Repeat";
   m_repeat->tooltip = L"Repeat";
+  m_fx = std::make_shared<PlaybackFxButton>([this] {
+    if (onOpenEffects) onOpenEffects();
+  });
+  m_fx->a11y.name = m_fx->tooltip = L"FX Studio";
   m_heart = std::make_shared<IconButton>(mat::FavoriteBorder, 22.0f, 40.0f, [] {
     if (Ctl().hasCur) Ctl().toggleFavourite(Ctl().cur.id);
   });
@@ -87,7 +93,7 @@ PlayerBar::PlayerBar() : m_cover(std::make_shared<ImageView>(12.0f)) {
   m_mute->a11y.name = L"Mute";
   m_mute->tooltip = L"Mute";
 
-  m_seek = std::make_shared<Slider>();
+  m_seek = std::make_shared<PlaybackSeekSlider>();
   m_seek->a11y.name = L"Seek";
   m_seek->onChange = [this](float v, bool final) {
     double const dur = Ctl().audio.duration();
@@ -102,8 +108,9 @@ PlayerBar::PlayerBar() : m_cover(std::make_shared<ImageView>(12.0f)) {
   m_volume->onChange = [](float v, bool) { Ctl().setVolume(v); };
 
   for (const auto& w : std::initializer_list<std::shared_ptr<Widget>>{
-           m_cover, m_title, m_artist, m_expand, m_slow, m_fast, m_shuffle, m_prev, m_play, m_next,
-           m_repeat, m_pos, m_seek, m_dur, m_heart, m_lyrics, m_queue, m_mute, m_volume})
+           m_cover, m_title, m_artist, m_expand, m_slow, m_fast,  m_shuffle,
+           m_prev,  m_play,  m_next,   m_repeat, m_pos,  m_seek,  m_dur,
+           m_heart, m_fx,    m_lyrics, m_queue,  m_mute, m_volume})
     add(w);
   m_lyrics->visible = false;  // shown only for songs with lyrics: its slot opens and closes
   m_lyricsSlot.set(0);
@@ -120,7 +127,7 @@ void PlayerBar::arrange(Rect r) {
   }
   const float pad = 16;
   float const leftW = std::clamp(r.w * 0.27f, 220.0f, 380.0f);
-  float const rightW = m_compact ? 120.0f : std::clamp(r.w * 0.24f, 220.0f, 340.0f);
+  float const rightW = m_compact ? 160.0f : std::clamp(r.w * 0.27f, 260.0f, 380.0f);
   const float cx0 = pad + leftW + 12, cx1 = r.w - pad - rightW - 12;
   float const cw = std::max(200.0f, cx1 - cx0);
   // left: cover + text
@@ -157,7 +164,8 @@ void PlayerBar::arrange(Rect r) {
   m_dur->arrange(Rect{.x = sx + sw - 44, .y = 66, .w = 44, .h = 16});
   for (auto const& k :
        m_kids) {  // everything but the right cluster (laid out by layoutRight) moves down by kShift
-    if (k == m_volume || k == m_mute || k == m_queue || k == m_heart || k == m_lyrics) continue;
+    if (k == m_volume || k == m_mute || k == m_queue || k == m_heart || k == m_lyrics || k == m_fx)
+      continue;
     k->setPosition(k->bounds().x, k->bounds().y + kShift);
   }
   layoutRight();
@@ -173,7 +181,7 @@ void PlayerBar::layoutRight() {
     rx -= 40;
     m_mute->arrange(Rect{.x = rx, .y = 26 + kShift, .w = 40, .h = 40});
   }
-  for (auto* button : {m_queue.get(), m_heart.get()}) {
+  for (auto* button : {m_queue.get(), m_heart.get(), m_fx.get()}) {
     rx -= 40;
     button->arrange(Rect{.x = rx, .y = 26 + kShift, .w = 40, .h = 40});
   }
@@ -198,10 +206,12 @@ void PlayerBar::paint(Painter& p) {
       if (moving) invalidate();
     } else
       c = Color{.r = -1, .g = 0, .b = 0, .a = 1};
-    for (auto* b :
-         {m_play.get(), m_shuffle.get(), m_repeat.get(), m_heart.get(), m_slow.get(), m_fast.get(), m_lyrics.get()}) {
-      if (c.r >= 0) b->setTintRoles(roles);
-      else b->setTint(c);
+    for (auto* b : {m_play.get(), m_shuffle.get(), m_repeat.get(), m_heart.get(), m_slow.get(),
+                    m_fast.get(), m_lyrics.get(), m_fx.get()}) {
+      if (c.r >= 0)
+        b->setTintRoles(roles);
+      else
+        b->setTint(c);
     }
     Color const ink = c.r >= 0 ? roles.ink : c;  // the bars sit on the bar's surface
     m_seek->fill = ink;

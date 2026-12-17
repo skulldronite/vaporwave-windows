@@ -112,6 +112,7 @@ class Window : public Host, public UiaHost {
         Rect const b = m_popups[i]->w->bounds();
         if (b.contains(dip))
           return m_popups[i]->w->hitTest(Point{.x = dip.x - b.x, .y = dip.y - b.y});
+        if (m_popups[i]->modal) return nullptr;
       }
       return nullptr;
     }
@@ -166,6 +167,7 @@ class Window : public Host, public UiaHost {
   // over its labels
   std::vector<Widget*> m_hoverChain;
   Widget *m_hover = nullptr, *m_capture = nullptr, *m_focus = nullptr;
+  int m_backdropRelease = 0;
   CaptionButton* m_ncPressed = nullptr;
   LPCWSTR m_cursor = IDC_ARROW;
   float m_dpi = 96;
@@ -186,9 +188,12 @@ class Window : public Host, public UiaHost {
   struct Popup {
     std::shared_ptr<Widget> w;
     bool modal = false;
+    uint64_t order = 0;
     Widget* prevFocus = nullptr;
     AnimatedFloat appear{0};
+    AnimatedFloat presence{1};
   };
+  uint64_t m_popupOrder = 0;
   std::vector<std::shared_ptr<Popup>> m_popups, m_dead,
       m_closing;  // m_closing: fading out, no longer taking input
   std::unordered_map<HWND, class TextInput*> m_edits;

@@ -48,12 +48,18 @@ void AudioEngine::renderBlock(float* out, uint32_t n) {
   Impl& impl = *m;
 
   // 1. A seek / new track happened: drop whatever stale audio is queued.
-  uint32_t const ep = m_epoch.load(std::memory_order_acquire);
-  if (ep != m_localEpoch) {
-    m_localEpoch = ep;
-    m_ring.setReadPos(m_epochStart.load(std::memory_order_relaxed));
+  AudioEpoch epoch;
+  uint64_t const requestedSeek = m_seekIssued.load();
+  if (!m_epoch.tryRead(epoch) || epoch.serial != m_serial.load() ||
+      (epoch.seekId < requestedSeek && m_seekApplied.load() < requestedSeek)) {
+    std::memset(out, 0, static_cast<size_t>(n) * 2 * sizeof(float));
+    return;
+  }
+  if (epoch.generation != m_localEpoch) {
+    m_localEpoch = epoch.generation;
+    m_ring.setReadPos(epoch.start);
     m_consumed = 0;
-    m_base = m_epochBase.load(std::memory_order_relaxed);
+    m_base = epoch.base;
     m_carry = 0;
     m_tail = -1;
     m_localEnded = false;
@@ -61,11 +67,11 @@ void AudioEngine::renderBlock(float* out, uint32_t n) {
     impl.stretch.reset();
     m_primeStretch = true;
     m_posSec.store(m_base, std::memory_order_relaxed);
-    markSeekApplied(m_epochSeekId.load(std::memory_order_relaxed));
+    markSeekApplied(epoch.seekId);
   }
 
   bool const wantPlay =
-      m_playing.load(std::memory_order_relaxed) && !m_loading && m_localEpoch != 0;
+      m_playing.load(std::memory_order_relaxed) && !m_loading && !m_localEnded && m_localEpoch != 0;
   const float rampStep = 1.0f / (0.010f * static_cast<float>(m_rate));
 
   if (!wantPlay && m_pauseGain <= 0.0f) {
@@ -101,7 +107,7 @@ void AudioEngine::renderBlock(float* out, uint32_t n) {
     m_carry = 0;
   }
 
-  uint64_t const eofIdx = m_eofIdx.load(std::memory_order_acquire);
+  uint64_t const eofIdx = epoch.eof;
   bool const atEof = eofIdx != ~0ull;
   size_t availableFrames = m_ring.readable();
   if (atEof) {
@@ -145,7 +151,6 @@ void AudioEngine::renderBlock(float* out, uint32_t n) {
     m_underruns.fetch_add(1, std::memory_order_relaxed);
 
   m_consumed += toRead;
-  m_posSec.store(m_base + static_cast<double>(m_consumed) / m_rate, std::memory_order_relaxed);
 
   bool const exhausted = atEof && m_ring.readPos() >= eofIdx;
 
@@ -196,10 +201,18 @@ void AudioEngine::renderBlock(float* out, uint32_t n) {
     out[static_cast<size_t>(i) * 2 + 1] = r;
     impl.mono[i] = (l + r) * 0.5f;
   }
+  // A command can arrive during DSP work. Discard this obsolete block before
+  // publishing its position, spectrum, delivered duration or end notification.
+  if (epoch.serial != m_serial.load() || requestedSeek != m_seekIssued.load()) {
+    std::memset(out, 0, static_cast<size_t>(n) * 2 * sizeof(float));
+    return;
+  }
+  m_posSec.store(m_base + static_cast<double>(m_consumed) / m_rate, std::memory_order_relaxed);
   auto const now = SteadyMs();
   if (now - m_spectrumReadMs.load(std::memory_order_relaxed) < 500) {
     impl.spectrum.push(impl.mono.data(), static_cast<int>(n),
-        m_networkRequested.load(std::memory_order_acquire));
+                       m_networkRequested.load(std::memory_order_acquire) &&
+                           now - m_networkReadMs.load(std::memory_order_relaxed) < 500);
   } else
     impl.spectrum.decay(0.85f);
   if (wantPlay) {
@@ -218,7 +231,8 @@ void AudioEngine::renderBlock(float* out, uint32_t n) {
     }
     if (m_tail <= 0) {
       m_localEnded = true;
-      m_playing.store(false);
+      m_endedSerial.store(epoch.serial);
+      m_endedSeekId.store(requestedSeek);
       m_trackEnded.store(true);
       m_posSec.store(m_durationSec.load());
     }

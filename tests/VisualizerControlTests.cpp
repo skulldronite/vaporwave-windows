@@ -43,37 +43,37 @@ void CompareVisualizerControls(Window& window, Widget& panel) {
     Check(popups[0]->children().size() > 0, "profile menu has content");
     Invoke(*popups[0], VisualizerModeName(mode));
   };
-  Check(!ResetShown(panel, L"Reset to factory")
-      && !ResetShown(panel, L"Restore previous session"), "first visit has no resets");
-  auto* flutter = Kind<Slider>(panel, L"Flutter reduction");
+  Check(!ResetShown(panel, L"Reset to Factory")
+      && !ResetShown(panel, L"Restore Previous Session"), "first visit has no resets");
+  auto* flutter = Kind<Slider>(panel, L"Flutter Reduction");
   Check(flutter != nullptr && Kind<Slider>(panel, L"Separation") == nullptr,
         "only production controls remain");
   Near(LiveVisualizerTuning(true).rise, 15, 1e-5);
   Near(LiveVisualizerTuning(true).fall, 115, 1e-5);
   Near(LiveVisualizerTuning(false).fullness, 40, 1e-5);
   flutter->onChange(0.30f, true);
-  Check(ResetShown(panel, L"Reset to factory"), "edit reveals factory reset");
-  Check(!ResetShown(panel, L"Restore previous session"), "no previous snapshot during first edit");
+  Check(ResetShown(panel, L"Reset to Factory"), "edit reveals factory reset");
+  Check(!ResetShown(panel, L"Restore Previous Session"), "no previous snapshot during first edit");
   CloseVisualizerSession(preferences);
   auto const snapshot = preferences.previous;
   auto* fall = Kind<Slider>(panel, L"Fall");
   fall->onChange(130.0f / 250, true);
-  Check(ResetShown(panel, L"Restore previous session"), "editing away from snapshot reveals reset");
+  Check(ResetShown(panel, L"Restore Previous Session"), "editing away from snapshot reveals reset");
   fall->onChange(115.0f / 250, true);
-  Check(!ResetShown(panel, L"Restore previous session"), "returning to snapshot hides reset again");
+  Check(!ResetShown(panel, L"Restore Previous Session"), "returning to snapshot hides reset again");
   flutter->onChange(0.20f, true);
-  Check(!ResetShown(panel, L"Reset to factory")
-      && ResetShown(panel, L"Restore previous session"), "factory match only hides factory reset");
+  Check(!ResetShown(panel, L"Reset to Factory")
+      && ResetShown(panel, L"Restore Previous Session"), "factory match only hides factory reset");
   Check(preferences.previous == snapshot, "live edits never replace previous-session values");
-  Invoke(panel, L"Restore previous session");
+  Invoke(panel, L"Restore Previous Session");
   Near(LiveVisualizerTuning(true).flutter, 30, 0.001);
-  Check(!ResetShown(panel, L"Restore previous session"), "restoring snapshot hides its button");
-  Invoke(panel, L"Reset to factory");
+  Check(!ResetShown(panel, L"Restore Previous Session"), "restoring snapshot hides its button");
+  Invoke(panel, L"Reset to Factory");
   auto dialogs = window.uiaPopups();
   Check(dialogs.size() == 1, "factory reset requires confirmation");
   Invoke(*dialogs[0], L"Cancel");
   Near(LiveVisualizerTuning(true).flutter, 30, 0.001);
-  Invoke(panel, L"Reset to factory");
+  Invoke(panel, L"Reset to Factory");
   dialogs = window.uiaPopups();
   Invoke(*dialogs[0], L"Reset");
   Check(!VisualizerDiffers(LiveVisualizerPreset(), VisualizerFactory(VisualizerMode::Resonance),
@@ -83,11 +83,11 @@ void CompareVisualizerControls(Window& window, Widget& panel) {
   auto* bars = Kind<Slider>(panel, L"Bars");
   bars->onChange(1, true);
   Near(LiveVisualizerPreset().bars, 4, 1e-5);
-  Check(ResetShown(panel, L"Reset to factory") && ResetShown(panel, L"Restore previous session"),
+  Check(ResetShown(panel, L"Reset to Factory") && ResetShown(panel, L"Restore Previous Session"),
         "both baselines are checked on every bars edit");
   Invoke(panel, L"Reset Bars");
   Near(LiveVisualizerPreset().bars, 1, 1e-5);
-  Check(!ResetShown(panel, L"Reset to factory") && !ResetShown(panel, L"Restore previous session"),
+  Check(!ResetShown(panel, L"Reset to Factory") && !ResetShown(panel, L"Restore Previous Session"),
         "matching identical baselines hides both buttons");
   for (auto const* name : {L"Rise", L"Fall"}) {
     auto* slider = Kind<Slider>(panel, name);
@@ -101,7 +101,7 @@ void CompareVisualizerControls(Window& window, Widget& panel) {
   Near(LiveVisualizerTuning(false).rise, 20, 0.001);
   pick(VisualizerMode::Alternative);
   Check(Kind<Slider>(panel, L"Height") != nullptr
-      && Kind<Slider>(panel, L"Flutter reduction") == nullptr,
+      && Kind<Slider>(panel, L"Flutter Reduction") == nullptr,
         "Alternative exposes its original four options plus bars");
   Near(LiveVisualizerTuning(true).height, 100, 1e-5);
   Near(LiveVisualizerTuning(true).variation, 1.5, 1e-5);

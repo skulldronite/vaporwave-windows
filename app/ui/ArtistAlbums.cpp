@@ -16,7 +16,7 @@ ArtistAlbums::ArtistAlbums() : m_grid(std::make_shared<VirtualItems>()) {
   title.size = 20;
   title.weight = 700;
   m_title = std::make_shared<Label>(L"Albums", title);
-  m_allSongs = std::make_shared<Label>(L"All songs", title);
+  m_allSongs = std::make_shared<Label>(L"All Songs", title);
   TextStyle count;
   count.size = 14;
   count.align = DWRITE_TEXT_ALIGNMENT_TRAILING;

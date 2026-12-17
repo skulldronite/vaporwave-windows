@@ -20,10 +20,9 @@ void SettingsPage::buildAppearance() {
   auto const tiles = std::make_shared<PresetRow>();
   tiles->rowHeight = ThemeTile::kHeight;
   tiles->gap = 12;
-  const std::pair<const wchar_t*, ThemeTile::Look> looks[] = {
-      {L"System", ThemeTile::Look::System},
-      {L"Light", ThemeTile::Look::Light},
-      {L"Dark", ThemeTile::Look::Dark}};
+  const std::pair<const wchar_t*, ThemeTile::Look> looks[] = {{L"System", ThemeTile::Look::System},
+                                                              {L"Light", ThemeTile::Look::Light},
+                                                              {L"Dark", ThemeTile::Look::Dark}};
   for (int i = 0; i < 3; ++i) {
     m_themeTiles[static_cast<size_t>(i)] =
         std::make_shared<ThemeTile>(looks[i].first, looks[i].second, [this, i] {
@@ -38,19 +37,10 @@ void SettingsPage::buildAppearance() {
   }
   card->add(tiles);
 
-  m_oled = SwitchRow(L"OLED black", L"Pure black backgrounds, to save power on OLED screens.",
-                     st.oled, [this](bool on) {
-                       Ctl().user.settings.oled = on;
-                       Ctl().user.markDirty();
-                       H()->applyTheme();
-                       highlight();
-                     });
-  card->add(m_oled);
-
   // the accent colour of the theme that is showing
   auto const head = std::make_shared<Stack>(false);
   head->cross = Align::Center;
-  auto const lbl = DimLabel(L"Accent colour");
+  auto const lbl = DimLabel(L"Accent Colour");
   head->add(lbl);
   card->add(head);
   auto const chips = std::make_shared<PresetRow>();
@@ -95,7 +85,8 @@ void SettingsPage::buildAppearance() {
   m_hex->onChange = [this](const std::wstring& t0) {
     if (m_syncing) return;
     std::wstring t = t0;
-    while (!t.empty() && std::iswspace(t.back())) t.pop_back();
+    while (!t.empty() && std::iswspace(t.back()))
+      t.pop_back();
     size_t const first = t.find_first_not_of(L" \t\r\n");
     if (first == std::wstring::npos) return;
     t.erase(0, first);
@@ -132,12 +123,12 @@ void SettingsPage::buildAppearance() {
   m_customReveal = std::make_shared<Reveal>(m_custom);  // opens with an animation
   card->add(m_customReveal);
 
-  card->add(SwitchRow(L"Album art colours", L"Now Playing takes its accent from the song's cover.",
+  card->add(SwitchRow(L"Album Art Colours", L"Now Playing takes its accent from the song's cover.",
                       st.artColors, [](bool on) {
                         Ctl().user.settings.artColors = on;
                         Ctl().user.markDirty();
                       }));
-  card->add(SwitchRow(L"Album art colours on the player bar",
+  card->add(SwitchRow(L"Album Art Colours on the Player Bar",
                       L"The bar's buttons and sliders take the cover's colour too.",
                       st.barArtColors, [](bool on) {
                         Ctl().user.settings.barArtColors = on;
@@ -148,23 +139,18 @@ void SettingsPage::buildAppearance() {
                         Ctl().user.settings.skipSplash = on;
                         Ctl().user.markDirty();
                       }));
-  card->add(SwitchRow(L"Enable visualizer tuning",
-      L"Show the Visualizer Tuner controls in FX Studio.", st.visualizer.enabled, [](bool on) {
-        Ctl().user.settings.visualizer.enabled = on;
-        Ctl().user.markDirty();
-        Widget::invalidateLayout();
-      }));
-  card->add(SwitchRow(L"Visualizer gradients",
+  card->add(SwitchRow(L"Enable Visualizer Tuning",
+                      L"Show the Visualizer Tuner controls in FX Studio.", st.visualizer.enabled,
+                      [](bool on) {
+                        Ctl().user.settings.visualizer.enabled = on;
+                        Ctl().user.markDirty();
+                        Widget::invalidateLayout();
+                      }));
+  card->add(SwitchRow(
+      L"Visualizer Gradients",
       L"Blend colours across the visualizer. Turn off to use shades of your accent colour.",
       st.visualizerGradients, [](bool on) {
         Ctl().user.settings.visualizerGradients = on;
-        Ctl().user.markDirty();
-        Widget::invalidate();
-      }));
-  card->add(SwitchRow(L"Dark shuffle cards",
-      L"Use charcoal cards with white details instead of light cards with black details.",
-      st.darkShuffleCards, [](bool on) {
-        Ctl().user.settings.darkShuffleCards = on;
         Ctl().user.markDirty();
         Widget::invalidate();
       }));
@@ -219,30 +205,25 @@ void SettingsPage::resetColour() {
 void SettingsPage::highlight() {
   const vw::Settings& st = Ctl().user.settings;
   auto const custom = [&](int mode) {
-    return Color{.r = st.customRgb[mode][0], .g = st.customRgb[mode][1], .b = st.customRgb[mode][2],
-                 .a = 1};
+    return Color{
+        .r = st.customRgb[mode][0], .g = st.customRgb[mode][1], .b = st.customRgb[mode][2], .a = 1};
   };
   // the tiles show the two themes the way they are set up now
   auto const kind = [&](int mode) { return static_cast<ColorKind>(st.colorKind[mode]); };
-  Palette const light = BuildPalette(false, false, kind(0), custom(0));
-  Palette const dark = BuildPalette(true, st.oled, kind(1), custom(1));
+  Palette const light = BuildPalette(false, kind(0), custom(0));
+  Palette const dark = BuildPalette(true, kind(1), custom(1));
   for (int i = 0; i < 3; ++i) {
     m_themeTiles[static_cast<size_t>(i)]->setChosen(st.appearance == i);
     m_themeTiles[static_cast<size_t>(i)]->setPalettes(light, dark);
   }
   // the accent choices, each with its own colour for the theme being edited
   bool const editDark = m_editMode == 1;
-  m_kindChips[0]->setDot(BuildPalette(editDark, false, ColorKind::Default, Color{}).primary);
-  m_kindChips[1]->setDot(BuildPalette(editDark, false, ColorKind::NeonPink, Color{}).primary);
+  m_kindChips[0]->setDot(BuildPalette(editDark, ColorKind::Default, Color{}).primary);
+  m_kindChips[1]->setDot(BuildPalette(editDark, ColorKind::NeonPink, Color{}).primary);
   m_kindChips[2]->setDot(custom(m_editMode));
   for (int k = 0; k < 3; ++k)
     m_kindChips[static_cast<size_t>(k)]->setActive(st.colorKind[m_editMode] == k);
-  bool const isDark = Pal().dark;
   bool const isCustom = st.colorKind[m_editMode] == 2;
-  if (m_oled->visible != isDark) {
-    m_oled->visible = isDark;
-    invalidateLayout();
-  }
   showCustom(isCustom);
   invalidate();
 }

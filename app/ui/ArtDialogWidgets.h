@@ -1,6 +1,7 @@
 #pragma once
 #include "ui/Panels.h"
 #include "gfx/Image.h"
+#include <algorithm>
 
 namespace cr::art_detail {
 // ---- a modal card with a title
@@ -18,6 +19,11 @@ class ModalCard : public Stack {
     t.weight = 700;
     t.trim = false;
     add(std::make_shared<Label>(title, t));
+  }
+  Size measure(Size avail) override {
+    // Wrapped text must be measured at the card width, not the window width.
+    if (width >= 0) avail.w = std::min(avail.w, width);
+    return Stack::measure(avail);
   }
   void paint(Painter& p) override {
     Rect const r = localBounds();

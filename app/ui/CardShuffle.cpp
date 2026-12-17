@@ -7,7 +7,7 @@
 
 namespace cr {
 namespace {
-bool DarkCards() { return HasCtl() && Ctl().user.settings.darkShuffleCards; }
+bool DarkCards() { return Pal().dark; }
 Color Face(bool front = true) {
   return DarkCards() ? Rgb(front ? 0x252A33 : 0x303642) : Rgb(front ? 0xF4F6FA : 0xE9EDF5);
 }

@@ -17,6 +17,7 @@ class PlayerBar : public Widget {
   bool pointer(const PointerEvent& e) override;
   void tick();                     // reads the controller; redraws only what changed
   std::function<void()> onExpand;  // open the full-screen player
+  std::function<void()> onOpenEffects;
   std::function<void(int tab)>
       onOpenPanel;                       // 0 queue, 1 lyrics: open the full player with that panel
   std::function<void()> onDragBegin;     // pulling the bar up
@@ -33,7 +34,7 @@ class PlayerBar : public Widget {
   std::shared_ptr<ImageView> m_cover;
   std::shared_ptr<Label> m_title, m_artist, m_pos, m_dur;
   std::shared_ptr<IconButton> m_expand, m_slow, m_fast, m_shuffle, m_prev, m_play, m_next, m_repeat,
-      m_heart, m_queue, m_lyrics;
+      m_heart, m_queue, m_lyrics, m_fx;
   std::shared_ptr<VolumeButton> m_mute;
   std::shared_ptr<Slider> m_seek, m_volume;
   uint64_t m_seenTrack = ~0ull, m_seenUser = ~0ull;

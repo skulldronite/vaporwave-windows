@@ -18,12 +18,19 @@ constexpr size_t kChunk = 4096;
 }  // namespace
 
 // Decoder thread
-void AudioEngine::startEpoch(double baseSec, uint64_t seekId) {
-  m_eofIdx.store(~0ull, std::memory_order_release);
-  m_epochSeekId.store(seekId, std::memory_order_relaxed);
-  m_epochStart.store(m_ring.writePos(), std::memory_order_relaxed);
-  m_epochBase.store(baseSec, std::memory_order_relaxed);
-  m_epoch.fetch_add(1, std::memory_order_release);
+void AudioEngine::startEpoch(double baseSec, uint64_t seekId, uint64_t serial) {
+  ++m_decoderEpoch.generation;
+  m_decoderEpoch.start = m_ring.writePos();
+  m_decoderEpoch.seekId = seekId;
+  m_decoderEpoch.serial = serial;
+  m_decoderEpoch.base = baseSec;
+  m_decoderEpoch.eof = ~0ull;
+  m_epoch.publish(m_decoderEpoch);
+}
+
+void AudioEngine::finishEpoch(uint64_t end) {
+  m_decoderEpoch.eof = end;
+  m_epoch.publish(m_decoderEpoch);
 }
 
 void AudioEngine::decoderLoop() {
@@ -65,7 +72,7 @@ void AudioEngine::decoderLoop() {
         std::scoped_lock const commandLock(m_cmdMutex);
         if (p.serial != m_serial.load()) continue;
         m_hasTrack = false;
-        startEpoch(0);
+        startEpoch(0, p.seekId, p.serial);
         m_loading = false;
         m_releasedSerial = p.serial;
         continue;
@@ -94,7 +101,7 @@ void AudioEngine::decoderLoop() {
                 m_loadFailed = true;
                 m_posSec = 0;
                 m_durationSec = 0;
-                startEpoch(0);
+                startEpoch(0, p.seekId, p.serial);
                 m_loading = false;
                 continue;
               }
@@ -106,7 +113,7 @@ void AudioEngine::decoderLoop() {
         m_posSec = start;
         decoded = 0;
         epochBase = start;
-        startEpoch(start, p.seekId);
+        startEpoch(start, p.seekId, p.serial);
         m_loading = false;
         auto const ms = std::chrono::duration_cast<std::chrono::milliseconds>(
                             std::chrono::steady_clock::now() - t0)
@@ -119,30 +126,29 @@ void AudioEngine::decoderLoop() {
         m_loadFailed = true;
         m_posSec = 0;
         m_durationSec = 0;
-        startEpoch(0);
+        startEpoch(0, p.seekId, p.serial);
         m_loading = false;
       }
     } else if (have && p.hasSeek && dec) {
+      if (p.serial != m_serial.load() || p.seekId != m_seekIssued.load()) continue;
       double const sec = std::max(0.0, p.seekSec);
       auto const frame = static_cast<uint64_t>(sec * m_rate);
-      if ((total != 0u) && frame >= total) {
-        // Seeking to the very end: the track simply finishes.
-        eof = true;
-        epochBase = static_cast<double>(total) / m_rate;
-        decoded = 0;
-        startEpoch(epochBase, p.seekId);
-        m_eofIdx.store(m_ring.writePos(), std::memory_order_release);
-      } else {
-        if (!dec->seek(frame)) {
-          Log("audio: seek rejected by decoder");
-          markSeekApplied(p.seekId);
-          continue;
-        }
-        eof = false;
-        decoded = 0;
-        epochBase = sec;
-        startEpoch(sec, p.seekId);
+      bool const atEnd = total != 0u && frame >= total;
+      bool const accepted = atEnd || dec->seek(frame);
+      // Codec work may block while another command arrives. Publish this result
+      // with its own identity: the callback rejects superseded generations. Keep
+      // the decoder's physical position and metadata together even if a later
+      // seek is rejected by the codec and playback has to continue from here.
+      if (!accepted) {
+        Log("audio: seek rejected by decoder");
+        markSeekApplied(p.seekId);
+        continue;
       }
+      eof = atEnd;
+      decoded = 0;
+      epochBase = atEnd ? static_cast<double>(total) / m_rate : sec;
+      startEpoch(epochBase, p.seekId, p.serial);
+      if (atEnd) finishEpoch(m_ring.writePos());
     } else if (have && p.hasSeek) {
       markSeekApplied(p.seekId);  // nothing to seek in: do not leave the position pinned
     }
@@ -153,7 +159,7 @@ void AudioEngine::decoderLoop() {
         if (got == 0) {
           eof = true;
           if (total == 0u) m_durationSec = epochBase + static_cast<double>(decoded) / m_rate;
-          m_eofIdx.store(m_ring.writePos(), std::memory_order_release);
+          finishEpoch(m_ring.writePos());
           break;
         }
         m_ring.write(chunk.data(), got);

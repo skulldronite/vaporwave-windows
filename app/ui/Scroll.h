@@ -73,7 +73,8 @@ class VirtualItems : public Widget, public ViewportAware {
 
   void setCount(int n);
   // Search-only keyed reconciliation. Other lists retain their existing fixed-row path.
-  void setKeys(std::vector<uint64_t> keys, bool animate, float previousScroll = 0);
+  void setKeys(std::vector<uint64_t> keys, bool animate, float previousScroll = 0,
+               bool staggerRemoval = false);
   void paint(Painter& painter) override;
   int count() const { return m_count; }
   void rebind();  // the data changed: refill every visible item

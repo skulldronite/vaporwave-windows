@@ -14,8 +14,8 @@ ThemeTile::ThemeTile(std::wstring label, Look look, std::function<void()> click)
   focusable = true;
   a11y.role = Role::Button;
   a11y.name = m_label + L" theme";
-  m_light = BuildPalette(false, false, ColorKind::Default, Color{});
-  m_dark = BuildPalette(true, false, ColorKind::Default, Color{});
+  m_light = BuildPalette(false, ColorKind::Default, Color{});
+  m_dark = BuildPalette(true, ColorKind::Default, Color{});
 }
 
 void ThemeTile::setChosen(bool chosen) {
@@ -33,8 +33,8 @@ void ThemeTile::PaintMock(Painter& p, Rect r, const Palette& pal) {
   Rect const bar{.x = r.x + 7, .y = r.y + 7, .w = side - 7, .h = r.h - 14};
   p.fillRound(bar, 7, pal.surface);
   for (int i = 0; i < 3; ++i) {
-    Rect const entry{.x = bar.x + 7, .y = bar.y + 9 + 11.0f * static_cast<float>(i),
-                     .w = bar.w - 14, .h = 5};
+    Rect const entry{
+        .x = bar.x + 7, .y = bar.y + 9 + 11.0f * static_cast<float>(i), .w = bar.w - 14, .h = 5};
     p.fillRound(entry, 2.5f, i == 0 ? pal.primary : WithAlpha(pal.textDim, 0.55f));
   }
   Rect const card{.x = r.x + side + 7, .y = r.y + 7, .w = r.w - side - 14, .h = r.h - 14};
@@ -44,7 +44,8 @@ void ThemeTile::PaintMock(Painter& p, Rect r, const Palette& pal) {
               WithAlpha(pal.textDim, 0.55f));
   p.fillRound(Rect{.x = card.x + 9, .y = card.y + 33, .w = card.w * 0.6f, .h = 4}, 2,
               WithAlpha(pal.textDim, 0.4f));
-  p.fillRound(Rect{.x = card.x + 9, .y = card.y + card.h - 19, .w = 36, .h = 11}, 5.5f, pal.primary);
+  p.fillRound(Rect{.x = card.x + 9, .y = card.y + card.h - 19, .w = 36, .h = 11}, 5.5f,
+              pal.primary);
 }
 
 void ThemeTile::paint(Painter& p) {
