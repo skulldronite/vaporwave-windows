@@ -1,4 +1,5 @@
 #include "ui/ShellInternal.h"
+#include "ui/ExportProgressStrip.h"
 #include "util/Log.h"
 
 namespace cr {
@@ -123,6 +124,7 @@ void Shell::tick(double dt) {
   if (m_transition.value() >= 1) m_transitionFrom.reset();
   m_dead.clear();
   Ctl().tick(dt);
+  TickBackgroundExports();
   if (m_bar) m_bar->tick();
   if (m_np) m_np->tick();
   if (m_current != nullptr) m_current->tick();

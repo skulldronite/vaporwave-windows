@@ -1,5 +1,8 @@
 #include "ui/TrackDetails.h"
 #include "ui/TrackEditor.h"
+#include "ui/ExportAudio.h"
+#include "ui/ExportFileButton.h"
+#include "audio/ExportAudio.h"
 #include "library/TrackEditor.h"
 
 #include "ui/Clipboard.h"
@@ -57,7 +60,9 @@ class CopyPathButton : public IconButton {
 class TrackDetails : public Widget {
  public:
   explicit TrackDetails(const vw::Track& track) {
-    dismissOnBackdrop = true; suspendWhenCovered = true; build(track);
+    // Both child editors are at least as large as this card, so they cover it
+    // while it stays alive underneath with the same backdrop.
+    dismissOnBackdrop = true; build(track);
   }
   void build(const vw::Track& track) {
     clearChildren();
@@ -131,6 +136,13 @@ class TrackDetails : public Widget {
       m_edit->tooltip = L"Editing is available for MP3, FLAC, M4A and WAV files.";
     }
     add(m_edit);
+    m_export.reset();
+    if (vw::CanExportAudio(track)) {
+      m_export = std::make_shared<ExportFileButton>(false,
+          [this, track] { ShowExportAudio(track, this); });
+      m_export->a11y.name = m_export->tooltip = L"Transformer";
+      add(m_export);
+    }
   }
   Size measure(Size avail) override {
     float const dialogWidth = std::min(520.0f, avail.w - 32);
@@ -139,10 +151,11 @@ class TrackDetails : public Widget {
   }
   void arrange(Rect r) override {
     m_bounds = r;
-    m_title->arrange(Rect{.x = 24, .y = 20, .w = r.w - 136, .h = 28});
+    m_title->arrange(Rect{.x = 24, .y = 20, .w = r.w - (m_export ? 172 : 136), .h = 28});
     m_scroll->arrange(Rect{.x = 24, .y = 62, .w = r.w - 48, .h = std::max(1.0f, r.h - 86)});
     m_close->arrange(Rect{.x = r.w - 48, .y = 16, .w = 32, .h = 32});
     m_edit->arrange(Rect{.x = r.w - 84, .y = 16, .w = 32, .h = 32});
+    if (m_export) m_export->arrange({.x = r.w - 120, .y = 16, .w = 32, .h = 32});
   }
   void paint(Painter& p) override {
     p.fillRound(localBounds(), 22, Pal().container);
@@ -179,7 +192,7 @@ class TrackDetails : public Widget {
   }
   std::shared_ptr<Label> m_title;
   std::shared_ptr<Stack> m_content;
-  std::shared_ptr<IconButton> m_close, m_edit;
+  std::shared_ptr<IconButton> m_close, m_edit, m_export;
   std::shared_ptr<ScrollView> m_scroll;
 };
 }  // namespace

@@ -8,7 +8,7 @@ Open Track Information from a track's menu or the Now Playing information button
 then select the pencil beside Close. The editor saves changed tags directly into
 MP3, FLAC, M4A and standard RIFF WAV files. MP3, FLAC and M4A also support cropped
 cover artwork. WAV editing supports title, artist, album, genre, date and track number.
-Audio encoding is read-only.
+The metadata editor does not change audio encoding.
 
 Saving prepares and verifies a separate file before replacing the original.
 Playback briefly releases the file if the current track is being edited.
@@ -18,6 +18,28 @@ The stable TagLib 2.3.2 dependency is used under MPL 1.1. Its unchanged release
 source archive and license notices accompany the application in `licenses`.
 Keep that directory with redistributed builds. UTF8-CPP 4.2.0, included in the
 TagLib release, retains its Boost Software License notice there.
+
+## Export Audio
+
+Open Track Information and select Export Audio beside the pencil. Preview the
+original or processed track, choose a saved playback preset or custom speed and
+pitch, and optionally trim with a zoomable time ruler, waveform handles and
+start/end timestamps. The wider editor does not scroll. Preview uses
+its own playback state and pauses the main player without changing its presets.
+
+Save New Copy offers MP3 for FLAC/WAV sources, or FLAC for other supported sources.
+Keeping the original format is available for WAV, FLAC and MP3. Source sample
+rate and PCM bit depth are retained when keeping WAV/FLAC; MP3 uses the source
+bitrate when known. Unsaved edits are confirmed before closing. The source and existing
+destination files are never overwritten. Export runs in the background and can
+be cancelled. AAC, ALAC and M4A inputs are excluded from this feature; metadata
+editing remains available for supported files.
+
+MP3 uses stable LAME 3.100 as a replaceable `mp3lame.dll`; FLAC encoding uses
+stable libFLAC 1.5.0. Keep the DLL and `licenses` directory with the application.
+That directory includes LAME's LGPL text, corresponding source archive and
+standalone rebuild instructions, plus libFLAC's BSD notices and source archive.
+Vaporwave's original code remains BSD 3-Clause.
 
 ## License
 

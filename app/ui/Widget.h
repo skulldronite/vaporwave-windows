@@ -42,6 +42,7 @@ class Widget : public std::enable_shared_from_this<Widget> {
   bool dismissOnBackdrop = false;
   bool suspendWhenCovered = false;
   bool shareModalBackdrop = false;  // nested extensions retain the existing dimming layer
+  bool dimPreviousPopup = false;  // dim only the parent card for a nested confirmation
   float maxWidth = -1;            // upper limit for the width when >= 0
   Insets margin;
 

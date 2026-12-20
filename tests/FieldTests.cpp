@@ -731,11 +731,13 @@ void PopupDismissalAndFxStates() {
   Check(ReadTrackInfo(WriteWave("popup-dismiss.wav"), track), "popup fixture reads");
   ShowTrackDetails(track);
   auto* info = session.window.uiaPopups().back();
-  Check(info->dismissOnBackdrop && info->suspendWhenCovered,
-        "information opts into backdrop dismissal and replacement motion");
+  Check(info->dismissOnBackdrop && !info->suspendWhenCovered,
+        "information dismisses on backdrop and remains visible beneath child editors");
   Named(*info, L"Edit Track")->invoke();
   auto* editor = session.window.uiaPopups().back();
   Check(!editor->dismissOnBackdrop, "editor does not dismiss on backdrop");
+  Check(editor->bounds().w >= info->bounds().w && editor->bounds().h >= info->bounds().h,
+        "child editor fully covers the retained information card");
   SendMessageW(session.window.hwnd(), WM_LBUTTONDOWN, MK_LBUTTON, MAKELPARAM(1, 1));
   Check(session.window.uiaPopups().size() == 2, "outside click cannot dismiss editor");
   session.window.closePopupsAfter(info);

@@ -28,7 +28,9 @@ void TextInput::place(bool afterPresent) {
   float const textHeight = static_cast<float>(metrics.tmHeight) / scale;
   float const inset = searchIcon ? (searchStyle ? 36.0f : 44.0f) : 16.0f;
   m_inkBox = Rect{.x = inset, .y = (m_bounds.h - textHeight) / 2,
-                  .w = std::max(1.0f, m_bounds.w - inset - 14 - trailingInset), .h = textHeight};
+                  .w = std::max(1.0f, m_bounds.w - inset -
+                                          (centered ? inset : 14) - trailingInset),
+                  .h = textHeight};
   Point const top = toWindow({m_inkBox.x, m_inkBox.y});
   POINT pixel{static_cast<LONG>(std::lround(top.x * scale)),
               static_cast<LONG>(std::lround(top.y * scale))};

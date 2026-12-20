@@ -33,6 +33,7 @@ class TextInput : public Widget {
   std::function<void()> onEscape;
   enum class InputKind { Text, Number, Date };
   InputKind inputKind = InputKind::Text;
+  bool centered = false;
   bool searchIcon = true;  // the magnifier on the left (the search box); off for plain name fields
   bool searchStyle = false;  // compact title-bar field with a traced focus outline
   std::weak_ptr<Widget> focusPeer;  // suggestions belong to the same editing session

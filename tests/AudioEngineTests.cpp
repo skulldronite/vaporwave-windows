@@ -82,6 +82,41 @@ void HeadlessPauseSeekAndEnd() {
   Check(!audio.consumeTrackEnded(), "end notification consumed");
 }
 
+void PausedPreviewReadiness() {
+  auto const path = WriteWave("paused-preview.wav", 3);
+  AudioEngine audio;
+  Check(audio.init(true), "headless preview initialization");
+  Check(!audio.readyToPlay(), "empty engine is not ready for handoff");
+  audio.setVolume(1);
+  audio.load(PathToUtf8(path), 3, .5, false);
+  std::array<float, 960> block{};
+  auto wait = [&] {
+    auto const until = std::chrono::steady_clock::now() + std::chrono::seconds(5);
+    while (!audio.readyToPlay() && std::chrono::steady_clock::now() < until) {
+      audio.render(block.data(), 480);
+      Check(std::ranges::all_of(block, [](float x) { return x == 0; }),
+            "preparing preview never emits audio");
+      std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }
+    Check(audio.readyToPlay() && !audio.playing(), "paused preview buffers before handoff");
+  };
+  wait();
+  Near(audio.position(), .5, 1e-6);
+  audio.setSpeed(.85f);
+  audio.setPitch(.85f);
+  audio.seek(1.25);
+  Check(!audio.readyToPlay(), "pending seek cannot hand off stale audio");
+  wait();
+  Near(audio.position(), 1.25, 1e-6);
+  audio.play();
+  bool heard = false;
+  for (int i = 0; i < 8; ++i) {
+    audio.render(block.data(), 480);
+    heard |= std::ranges::any_of(block, [](float x) { return std::abs(x) > .01f; });
+  }
+  Check(heard && audio.underruns() == 0, "buffered processed preview starts without missing PCM");
+}
+
 // After a seek the reported position must never fall back to the old one while the audio thread is
 // still moving there (the seek bar used to jump back for a moment).
 void PositionHoldsTheSeekTarget() {
@@ -371,6 +406,7 @@ std::span<const Case> AudioEngineCases() {
   static const Case cases[] = {
       {.name = "decoder-stereo-seek", .run = DecoderStereoAndSeek},
       {.name = "headless-transport", .run = HeadlessPauseSeekAndEnd},
+      {.name = "paused-preview-readiness", .run = PausedPreviewReadiness},
       {.name = "position-holds-seek-target", .run = PositionHoldsTheSeekTarget},
       {.name = "rapid-seeks-correct-audio", .run = RapidSeeksSelectTheCorrectAudio},
       {.name = "epoch-publication-coherent", .run = EpochPublicationIsCoherent},

@@ -4,6 +4,7 @@
 #include "core/Pickers.h"
 #include "util/Text.h"
 #include "ui/Automation.h"
+#include "ui/ExportProgressStrip.h"
 #include "ui/Controls.h"
 #include "ui/Icons.h"
 #include "ui/NowPlaying.h"
@@ -39,7 +40,7 @@ class Overlay : public Widget {
   // The full-screen player is opaque and covers everything below the title bar, so while it is
   // fully open the page area and the player bar underneath are not painted at all.
   NowPlayingView* player = nullptr;
-  Widget *body = nullptr, *bar = nullptr;
+  Widget *body = nullptr, *bar = nullptr, *exportStrip = nullptr;
   void paint(Painter& p) override {
     bool const covered = player != nullptr && player->visible && player->openness() >= 0.999f;
     if (body != nullptr) body->occluded = covered;
@@ -55,10 +56,15 @@ class Overlay : public Widget {
                               .y = CaptionBar::kHeight,
                               .w = r.w,
                               .h = std::max(0.0f, r.h - CaptionBar::kHeight)});
-    if (m_kids.size() > 2 && m_kids[2]->visible) {
-      Size const size = m_kids[2]->desired(Size{.w = search->bounds().w, .h = r.h - 48});
+    if (exportStrip && exportStrip->visible) {
       Point const at = search->toWindow(Point{.x = 0, .y = search->bounds().h + 6});
-      m_kids[2]->arrange(Rect{.x = at.x, .y = at.y, .w = search->bounds().w, .h = size.h});
+      exportStrip->arrange({.x = at.x, .y = at.y, .w = search->bounds().w, .h = 52});
+    }
+    if (m_kids.size() > 3 && m_kids[3]->visible) {
+      Size const size = m_kids[3]->desired(Size{.w = search->bounds().w, .h = r.h - 48});
+      Point const at = search->toWindow(Point{.x = 0, .y = search->bounds().h + 6});
+      m_kids[3]->arrange(Rect{.x = at.x, .y = at.y + (exportStrip && exportStrip->visible ? 58 : 0),
+                               .w = search->bounds().w, .h = size.h});
     }
   }
 };
@@ -155,6 +161,9 @@ Shell::Shell(Window& w) : m_win(w) {
   ov->body = mid.get();
   ov->bar = m_bar.get();
   ov->search = m_search;
+  auto exportStrip = MakeExportProgressStrip();
+  ov->add(exportStrip);
+  ov->exportStrip = exportStrip.get();
   ov->add(m_history);
   m_root = ov;
   navigate(Dest::Tracks);

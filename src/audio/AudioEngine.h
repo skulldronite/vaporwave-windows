@@ -47,6 +47,16 @@ class AudioEngine {
   bool playing() const { return m_playing.load() && !endedForCurrent(); }
   bool hasTrack() const { return m_hasTrack.load(); }
   bool loading() const { return m_loading.load(); }
+  // A paused, opened source has enough current-epoch PCM for a handoff.
+  bool readyToPlay() const {
+    AudioEpoch epoch;
+    if (loading() || !hasTrack() || seeking() || !m_epoch.tryRead(epoch) ||
+        epoch.serial != m_serial.load()) return false;
+    auto const queued = m_ring.writePos() - epoch.start;
+    // Processed playback also needs the stretcher's pre-roll plus a callback block.
+    auto const needed = speed() == 1 && pitch() == 1 ? m_rate / 10 : 36864u;
+    return queued >= needed || (epoch.eof != ~0ull && queued > 0);
+  }
   // While a seek is pending this reports its target, so the UI never sees the old
   // position again between the click and the jump.
   double position() const {

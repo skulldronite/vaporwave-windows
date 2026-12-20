@@ -230,7 +230,8 @@ void TextInput::ensureEdit() {
     if (SetWindowRgn(m_host, region, FALSE) == 0) DeleteObject(region);
   }
   m_edit = CreateWindowExW(
-      0, L"EDIT", L"", DWORD{WS_CHILD} | DWORD{WS_VISIBLE} | DWORD{ES_AUTOHSCROLL} | DWORD{ES_LEFT},
+      0, L"EDIT", L"", DWORD{WS_CHILD} | DWORD{WS_VISIBLE} | DWORD{ES_AUTOHSCROLL} |
+                          (centered ? DWORD{ES_CENTER} : DWORD{ES_LEFT}),
       0, 0, 10, 10, m_host, nullptr, GetModuleHandleW(nullptr), nullptr);
   if (m_edit == nullptr) {
     vw::Log("text input: cannot create the edit box (error {})", GetLastError());

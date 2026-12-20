@@ -60,7 +60,11 @@ void Window::showPopup(std::shared_ptr<Widget> w, Point at, bool modal) {
     std::vector<Widget*> f;
     CollectFocusable(w.get(), f);
     if (!f.empty()) {
-      setFocus(f.back());
+      auto const safe = std::ranges::find_if(f, [](Widget* control) {
+        return control->a11y.name == L"Cancel" || control->a11y.name == L"Keep Editing" ||
+               control->a11y.name == L"Go Back" || control->a11y.name == L"Return to Editor";
+      });
+      setFocus(safe == f.end() ? f.back() : *safe);
     }
   }
   requestFrame();
@@ -128,7 +132,12 @@ void Window::hideTip() {
 }
 void Window::showTip() {
   Widget const* src = tipSource(m_hover);
-  if ((src == nullptr) || !m_popups.empty()) return;
+  if (src == nullptr) return;
+  if (!m_popups.empty()) {
+    auto* ancestor = src;
+    while (ancestor && ancestor != m_popups.back()->w.get()) ancestor = ancestor->parent();
+    if (!ancestor) return;  // tooltips belong only to the foreground modal
+  }
   struct TipWidget : Widget {
     std::wstring text;
     Size measure(Size) override {

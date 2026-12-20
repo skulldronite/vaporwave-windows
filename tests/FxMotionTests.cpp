@@ -1,6 +1,7 @@
 #include "TestSupport.h"
 #include "core/App.h"
 #include "ui/Panels.h"
+#include "ui/ExportDialog.h"
 #include "ui/PlaybackMotion.h"
 #include "ui/TempoModes.h"
 #include "ui/VisualizerTuning.h"
@@ -11,6 +12,7 @@
 #include <cmath>
 
 namespace vw::tests {
+void BackgroundExportUiChecks();
 void CompareVisualizerControls(cr::Window&, cr::Widget&);
 namespace {
 using namespace cr;
@@ -68,6 +70,88 @@ void Paint(Session& session, Widget& page) {
 void Advance(float ms) {
   Animator::I().setFrameTime(NowMs() + ms);
   Animator::I().tick();
+}
+
+void ExportPresetAndTimeline() {
+  Session session;
+  session.controller.user.settings.tempoPresets[2] = {.speed = 1.35f, .pitch = 1.10f};
+  Track track;
+  track.path = "C:/missing-export-test.wav";
+  track.durationSec = 180; track.channels = 2; track.sampleRate = 48000;
+  auto dialog = std::make_shared<ExportDialog>(track, nullptr);
+  session.window.setRoot(dialog);
+  Layout(*dialog, 1080, 720);
+  auto* speed = Kind<Slider>(*dialog, L"Speed");
+  float const normal = speed->value();
+  Invoke(*dialog, L"Rush");
+  Advance(130); Paint(session, *dialog);
+  Check(speed->displayedValue() > normal && speed->displayedValue() < (.85f / 1.5f),
+        "export preset animates through intermediate positions");
+  Advance(400); Paint(session, *dialog);
+  Near(speed->value(), .85f / 1.5f, 1e-5);
+  Check(!Named(*dialog, L"Reset Speed")->a11y.exposed &&
+        !Named(*dialog, L"Reset Pitch")->a11y.exposed,
+        "export uses user's saved preset as reset baseline");
+  speed->onChange(.7f, true);
+  Check(Named(*dialog, L"Reset Speed")->a11y.exposed, "custom departure exposes reset");
+  Invoke(*dialog, L"Reset Speed");
+  Check(!Named(*dialog, L"Reset Speed")->a11y.exposed, "returning to preset hides reset");
+  auto* wave = Kind<ExportWaveform>(*dialog);
+  Check(wave && !wave->trimming, "trim is optional and off initially");
+  wave->duration = 180; wave->start = 0; wave->end = 180;
+  wave->position = 90; wave->setZoom(4);
+  Advance(350); Paint(session, *dialog);
+  double seek = -1;
+  wave->seek = [&](double at) { seek = at; };
+  wave->pointer({.type = PointerEvent::Down,
+                 .pos = {.x = wave->bounds().w / 2, .y = 50}, .button = 1});
+  Near(seek, 90, .01);
+  wave->pointer({.type = PointerEvent::Move,
+                 .pos = {.x = wave->bounds().w * .75f, .y = 50}});
+  Near(seek, 101.25, .01);
+  wave->pointer({.type = PointerEvent::Up, .button = 1});
+  wave->trimming = true;
+  double boundary = -1;
+  wave->changed = [&](double a, double) { boundary = a; };
+  wave->pointer({.type = PointerEvent::Down, .pos = {.x = 1, .y = 60}, .button = 1});
+  wave->pointer({.type = PointerEvent::Move,
+                 .pos = {.x = wave->bounds().w / 4, .y = 60}});
+  Near(boundary, 78.75, .01);
+  wave->pointer({.type = PointerEvent::Up, .button = 1});
+  auto* volume = Kind<Slider>(*dialog, L"Preview Volume");
+  Check(volume && volume->animateClicks, "preview volume animates clicks");
+  Check(Named(*dialog, L"Preview Position") == nullptr, "no duplicated preview timestamp");
+  Check(Kind<ScrollView>(*dialog) == nullptr, "export has no scrolling container");
+}
+
+void ExportPromptContinuity() {
+  Session session;
+  session.window.setRoot(std::make_shared<Stack>(true));
+  Track track;
+  track.path = "C:/missing-export-test.mp3";
+  track.format = "MP3"; track.durationSec = 180; track.channels = 2;
+  auto dialog = std::make_shared<ExportDialog>(track, nullptr);
+  session.window.showPopup(dialog, {.x = -1, .y = -1}, true);
+  Invoke(*dialog, L"Nightcore");
+  Invoke(*dialog, L"Close Transformer");
+  auto popups = session.window.uiaPopups();
+  Check(popups.size() == 2, "unsaved edits open one confirmation");
+  auto* prompt = popups.back();
+  Check(prompt->dimPreviousPopup && prompt->shareModalBackdrop,
+        "confirmation shares backdrop and dims only Transformer");
+  Invoke(*prompt, L"Save New Copy");
+  SendMessageW(session.window.hwnd(), WM_TIMER, 6, 0);  // drain the normal deferred UI tick
+  popups = session.window.uiaPopups();
+  Check(popups.size() == 2 && popups.back() == prompt,
+        "format choice keeps the same popup and backdrop");
+  Check(prompt->a11y.name == L"Save This Copy as FLAC?", "format choice replaces content");
+  Invoke(*prompt, L"Cancel");
+  SendMessageW(session.window.hwnd(), WM_TIMER, 6, 0);
+  popups = session.window.uiaPopups();
+  Check(popups.size() == 2 && popups.back() == prompt &&
+        prompt->a11y.name == L"Save Your Changes?", "cancel returns to unsaved prompt in place");
+  Invoke(*prompt, L"Keep Editing");
+  Check(session.window.uiaPopups().size() == 1, "keep editing closes only confirmation");
 }
 
 void SlidersFollowPresets() {
@@ -258,6 +342,9 @@ void PlaybackPresentation() {
 }  // namespace
 std::span<const Case> FxMotionCases() {
   static const Case cases[] = {
+      {.name = "background-export-progress", .run = BackgroundExportUiChecks},
+      {.name = "export-presets-and-timeline", .run = ExportPresetAndTimeline},
+      {.name = "export-prompt-continuity", .run = ExportPromptContinuity},
       {.name = "playback-presentation", .run = PlaybackPresentation},
       {.name = "fx-sliders-follow-presets", .run = SlidersFollowPresets},
       {.name = "fx-edit-presets-and-player-sync", .run = PresetEditorAndPlayers},

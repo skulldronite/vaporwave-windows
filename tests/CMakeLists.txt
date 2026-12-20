@@ -22,6 +22,7 @@ add_executable(
   AccentTests.cpp
   TempoTests.cpp
   ExportAudioTests.cpp
+  BackgroundExportTests.cpp
   CoverCacheTests.cpp
   UiTests.cpp
   AppearanceTests.cpp

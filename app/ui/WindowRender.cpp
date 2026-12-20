@@ -182,6 +182,7 @@ void Window::render() {
     }
     std::ranges::sort(shown, {}, &Popup::order);
     bool hasModalBackdrop = false;
+    Widget* previousPopup = nullptr;
     for (auto const& pp : shown) {
       float const backdrop = pp->appear.value();
       float const a = backdrop * pp->presence.value();
@@ -189,6 +190,10 @@ void Window::render() {
         p.fillRect(Rect{.x = 0, .y = 0, .w = winW, .h = winH},
                    WithAlpha(Pal().scrim, Pal().scrim.a * backdrop));
       hasModalBackdrop = hasModalBackdrop || pp->modal;
+      if (pp->w->dimPreviousPopup && previousPopup)
+        p.fillRound(previousPopup->bounds(), 22,
+                    WithAlpha(Pal().scrim, Pal().scrim.a * a));
+      previousPopup = pp->w.get();
       Rect const b = pp->w->bounds();
       for (int layer = 3; layer >= 1;
            --layer) {  // soft shadow: three widening translucent rounded rectangles

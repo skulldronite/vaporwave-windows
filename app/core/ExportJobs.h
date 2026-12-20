@@ -1,0 +1,26 @@
+#pragma once
+#include "audio/ExportAudio.h"
+#include <future>
+
+namespace cr {
+// UI-thread owned job state; the worker only receives immutable options and atomic progress.
+class ExportJobs {
+ public:
+  enum class State { Idle, Running, Saved, Cancelled, Failed };
+  ~ExportJobs();
+  bool start(vw::ExportOptions options);
+  void poll();
+  void cancel();
+  bool busy() const { return state == State::Running; }
+  State state = State::Idle;
+  vw::ExportOptions options;
+  vw::ExportResult result;
+  std::wstring message;
+  bool offerFlac = false;
+  uint64_t revision = 0;
+  std::shared_ptr<vw::ExportProgress> progress = std::make_shared<vw::ExportProgress>();
+ private:
+  std::future<vw::ExportResult> m_job;
+};
+ExportJobs& BackgroundExports();
+}  // namespace cr
