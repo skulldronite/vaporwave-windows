@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "gfx/CoverDiskCache.h"
 #include "gfx/Accent.h"
 #include "gfx/CoverOwnership.h"

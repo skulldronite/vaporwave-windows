@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 #include <cstdint>
 // The widget tree. Every visible thing is a Widget: it has a size and position in

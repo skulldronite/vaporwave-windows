@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "audio/ExportNaming.h"
 #include "audio/ExportWriter.h"
 #include "library/TagReader.h"

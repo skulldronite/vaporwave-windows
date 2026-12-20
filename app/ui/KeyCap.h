@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // A keyboard key drawn as a key: a rounded cap with a lip underneath. In Settings it only shows a
 // shortcut; in the shortcut editor it is a button (click to change the key) with a small round

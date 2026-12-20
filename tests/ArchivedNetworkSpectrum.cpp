@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 // Original Vaporwave network build source, preserved as an independent compatibility oracle.
 #include "ArchivedNetworkSpectrum.h"
 #include <algorithm>

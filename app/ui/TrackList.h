@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // A scrolling list of songs: used by the Tracks, Favourites, album, artist, genre and playlist
 // pages. It shows a window onto a list of library indices, plays from a row when it is clicked,

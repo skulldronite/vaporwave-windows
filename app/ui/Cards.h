@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // Reusable item widgets: a picture with rounded corners, an album / artist card (picture, title,
 // subtitle), and a track row.

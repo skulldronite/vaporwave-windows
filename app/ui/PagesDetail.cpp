@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include <numeric>
 // The detail pages: one album, artist, genre or playlist, with its songs.
 #include "core/App.h"

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // A cover's colour is used in two ways:
 //   fill - behind an icon (the play circle): the cover's own bright, rich colour, the way the

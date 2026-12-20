@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // The tempo presets of FX Studio: rounded tiles of one height, side by side in one row with equal
 // widths (they never wrap); the chosen preset has an accent outline and a soft accent fill.

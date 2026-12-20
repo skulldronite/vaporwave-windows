@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // UI-independent application logic: owns the audio engine, library, user data and queue, and
 // orchestrates playback (load / next / previous / credit plays / session restore). The WinUI layer

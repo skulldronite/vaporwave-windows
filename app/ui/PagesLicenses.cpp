@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 // The Licenses page: the notice every user should read, then every third-party component with its
 // full license text in a section that opens and closes.
 #include "core/App.h"

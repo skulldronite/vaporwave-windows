@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // A saved picture of a widget that rarely changes (a track row in a long list). Scrolling then
 // copies one bitmap per row instead of laying out and drawing every label and icon again, which

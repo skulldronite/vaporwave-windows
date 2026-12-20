@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // The equaliser's own saved presets ("My presets"): one menu to apply, save, rename and delete.
 #include "ui/Controls.h"

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "library/Library.h"
 #include "library/TagReader.h"
 #include "util/Apartment.h"

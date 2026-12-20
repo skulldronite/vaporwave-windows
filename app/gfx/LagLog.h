@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // A timing log for hunting input lag: slow steps (and input messages that waited in the queue) are
 // written to the normal log, at most kMaxLines per run. Off unless VW_LAGLOG=1 is set before the

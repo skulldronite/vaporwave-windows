@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 // Albums, Artists, Genres and Playlists: a grid of cards; a click opens the detail page.
 #include "core/App.h"
 #include "ui/ArtDialogs.h"

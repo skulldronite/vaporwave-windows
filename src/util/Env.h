@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // Environment variables, read through the Win32 API (thread-safe, any length, full Unicode).
 #include <optional>

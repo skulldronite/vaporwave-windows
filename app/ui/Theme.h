@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // Colours and the palette the whole interface reads from. The palettes are the same ones the WinUI
 // app uses (Material 3 style: bg / surface / container levels, text, outline, primary / secondary /

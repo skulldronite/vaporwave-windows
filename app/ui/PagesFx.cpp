@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 // FX Studio: the live spectrum, tempo and pitch (with presets and a link), and the 10-band
 // equaliser.
 #include "core/App.h"

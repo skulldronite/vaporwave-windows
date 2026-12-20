@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 #include <cstdint>
 // The title bar: the app's own caption with the window buttons. Windows still thinks of it as the

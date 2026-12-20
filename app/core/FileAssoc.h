@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // Making Vaporwave a candidate for "Open with" / default app for the audio formats it plays,
 // opening files handed to it on the command line, and keeping to one running window (a second

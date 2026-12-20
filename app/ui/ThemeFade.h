@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // Switching between the light and the dark theme fades instead of jumping: just before the palette
 // changes the window is painted once into a picture; that picture is drawn over the new look and

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // Holds one widget that opens and closes with an animation: the space grows from nothing to the
 // widget's height, and shrinks back the same way. While closed it is not visible,

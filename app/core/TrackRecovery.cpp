@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "core/TrackRecovery.h"
 #include "util/Apartment.h"
 #include "util/Env.h"

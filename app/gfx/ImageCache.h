@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // Pictures (album covers) on their way to the screen: decoding runs on a few worker threads, the
 // finished pixels are turned into a Direct2D bitmap on the UI thread, and bitmaps are kept in a

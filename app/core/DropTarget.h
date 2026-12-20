@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // Files dragged onto the window from Explorer or any other OLE drag source. The cursor shows "copy"
 // while files are over the window, and the dropped paths are handed to a callback on the UI thread.

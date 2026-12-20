@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // Tempo presets match both speed and pitch. Split buttons remember a choice per speed family.
 #include <memory>

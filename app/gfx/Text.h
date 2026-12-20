@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // Text: text formats (font, size, weight) and a cache of laid-out text. Building a layout is by far
 // the most expensive part of drawing text, so layouts are made once per (text, style, width) and

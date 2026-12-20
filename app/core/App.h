@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 #include <cstdint>
 // The bridge between the interface and the application core (src/): the controller that owns the

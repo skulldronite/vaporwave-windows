@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // Helpers for icons drawn from paths. A path geometry belongs to the Direct2D factory, not to the
 // graphics device, so one built here stays valid when the device is recreated. Build it once and

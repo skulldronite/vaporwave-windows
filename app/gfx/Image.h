@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // Decoding images (PNG, JPEG, ...) into Direct2D bitmaps. Decoding is the slow part and can run on
 // any thread; the bitmap itself is created on the UI thread from the decoded pixels.

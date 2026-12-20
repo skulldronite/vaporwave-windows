@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // The graphics device: Direct3D 11 + a flip-model swap chain that waits on the display (so frames
 // are paced by the monitor's refresh rate, like a game) + Direct2D for drawing + DirectWrite for

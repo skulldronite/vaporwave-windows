@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // The full-screen player: a carousel of covers (the playing song large, the previous and next
 // smaller at the sides) with a soft glow in the cover's colour, the song's name, seek bar,

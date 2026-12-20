@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 #include <cstdint>
 // Building blocks shared by the Settings, FX Studio and Files pages: cards, section headings,

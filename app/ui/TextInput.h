@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // A text field. Typing, selection, copy / paste, undo, right-click menu and input methods
 // (Japanese, Chinese, emoji panel...) all come from the native Windows edit control, which sits

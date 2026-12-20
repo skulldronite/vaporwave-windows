@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 // Settings: the Shortcuts card, every action with its keys drawn as keycaps.
 #include "ui/KeyCap.h"
 #include "ui/SettingsInternal.h"

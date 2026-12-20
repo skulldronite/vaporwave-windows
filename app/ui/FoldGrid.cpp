@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 // FoldGrid: sections that sit in one column when narrow and fold into two when the window is wide.
 #include "ui/Panels.h"
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // Windows' own compositor (DirectComposition) puts the window together from layers: a solid
 // background, the Now Playing glow (two layers) and, on top, our swap chain. The glow's pulse is an

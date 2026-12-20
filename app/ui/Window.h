@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // The application window: a Win32 window with our own title bar, the graphics device, the widget
 // tree, input routing, focus, DPI, and the frame loop. The loop only draws while something is

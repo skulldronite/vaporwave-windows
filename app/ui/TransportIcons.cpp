@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 // Native transport paths: the arrows move, rather than spinning a font glyph.
 #include "ui/Controls.h"
 

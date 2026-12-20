@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // A tile of the Settings > Appearance card: a small picture of the app in one theme (System shows
 // the light and the dark one side by side), drawn in that theme's real colours, with its name below.

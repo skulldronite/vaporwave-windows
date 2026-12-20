@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // The bar at the bottom: the playing song (cover, title, artist), the transport buttons, the seek
 // bar and the volume.

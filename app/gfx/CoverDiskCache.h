@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // Small decoded covers kept on disk (%APPDATA%\Vaporwave\cover-cache), so a later run, or a picture
 // the memory cache dropped, costs a read of a few KB from the local disk instead of opening the

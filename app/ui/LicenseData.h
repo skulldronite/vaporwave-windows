@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // The third-party software and fonts Vaporwave contains, and the system parts it only uses. The
 // full license texts are embedded in the program (RCDATA, see app/app.rc).

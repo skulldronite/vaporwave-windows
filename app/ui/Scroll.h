@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // Scrolling and virtualised lists. A ScrollView shows a window onto a taller piece of content
 // (smooth wheel / touchpad scrolling, a slim scroll bar you can drag). VirtualItems is the content

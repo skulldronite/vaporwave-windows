@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // C stdio files with ownership: a FILE* that closes itself, opened from a wide (UTF-16) path so
 // every Windows file name works, including ones outside the current code page.

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/TouchKeyboard.h"
 #include <inputpaneinterop.h>
 #include <winrt/Windows.UI.ViewManagement.h>

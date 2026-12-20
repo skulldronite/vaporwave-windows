@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include <windows.h>
 #include "gfx/StorageUsage.h"
 #include "gfx/CoverOwnership.h"
