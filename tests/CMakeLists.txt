@@ -21,6 +21,7 @@ add_executable(
   CodecTests.cpp
   AccentTests.cpp
   TempoTests.cpp
+  ExportAudioTests.cpp
   CoverCacheTests.cpp
   UiTests.cpp
   AppearanceTests.cpp
@@ -65,6 +66,7 @@ foreach(
         covers
         accent
         tempo
+        export-audio
         spectrum-detail)
   add_test(NAME "core.${suite}" COMMAND VaporwaveTests "${suite}")
   set_tests_properties("core.${suite}" PROPERTIES TIMEOUT 30 LABELS core)

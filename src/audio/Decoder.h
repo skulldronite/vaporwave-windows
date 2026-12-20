@@ -18,6 +18,8 @@ class IDecoder {
   virtual bool open(const std::wstring& path, uint32_t outRate) = 0;
   // Reads up to `frames` frames. Returns 0 at the end of the stream (or on a fatal read error).
   virtual size_t read(float* dst, size_t frames) = 0;
+  // Export distinguishes a decoder failure from normal end-of-stream.
+  [[nodiscard]] virtual bool readFailed() const { return false; }
   // Seeks to a frame index counted at the output rate.
   virtual bool seek(uint64_t frame) = 0;
   // Length in frames at the output rate, or 0 when it cannot be determined cheaply.

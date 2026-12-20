@@ -1,0 +1,85 @@
+#include "audio/ExportNaming.h"
+#include "audio/ExportWriter.h"
+#include "library/TagReader.h"
+#include "util/Text.h"
+
+#include <fileref.h>
+#include <flac/flacfile.h>
+#include <flac/flacpicture.h>
+#include <mpeg/id3v2/frames/attachedpictureframe.h>
+#include <mpeg/id3v2/id3v2tag.h>
+#include <mpeg/mpegfile.h>
+#include <tpropertymap.h>
+
+#include <stdexcept>
+
+namespace vw::export_detail {
+namespace {
+bool TimedLyrics(const TagLib::StringList& values) {
+  for (const auto& value : values) {
+    const auto text = value.to8Bit(true);
+    for (size_t at = 0; at + 4 < text.size(); ++at) {
+      if (text[at] != '[') continue;
+      size_t cursor = at + 1;
+      while (cursor < text.size() && text[cursor] >= '0' && text[cursor] <= '9')
+        ++cursor;
+      if (cursor > at + 1 && cursor + 2 < text.size() && text[cursor] == ':' &&
+          text[cursor + 1] >= '0' && text[cursor + 1] <= '9' && text[cursor + 2] >= '0' &&
+          text[cursor + 2] <= '9')
+        return true;
+    }
+  }
+  return false;
+}
+}  // namespace
+void CopyTags(const ExportOptions& o, const std::filesystem::path& temporary) {
+  TagLib::FileRef source(PathFromUtf8(o.source.path).c_str(), false);
+  TagLib::FileRef target(temporary.c_str(), false);
+  if (target.isNull()) throw std::runtime_error("Could not open the new copy for metadata.");
+  if (!source.isNull()) {
+    auto props = source.file()->properties();
+    if (o.speed != 1 || o.start != 0 || o.end < o.source.durationSec - .001) {
+      for (const auto* key : {"LYRICS", "UNSYNCEDLYRICS"})
+        if (props.contains(key) && TimedLyrics(props[key])) props.erase(key);
+    }
+    // ReplayGain and duration tags describe the original encoding, not this processed copy.
+    props.erase("LENGTH");
+    TagLib::StringList remove;
+    for (auto const& entry : props)
+      if (entry.first.startsWith("REPLAYGAIN_") || entry.first.startsWith("R128_"))
+        remove.append(entry.first);
+    for (auto const& key : remove)
+      props.erase(key);
+    target.file()->setProperties(props);
+  }
+  auto props = target.file()->properties();
+  // PropertyMap::insert appends values, unlike Map::insert. Replace the source title.
+  props.erase("TITLE");
+  props.insert("TITLE", TagLib::StringList(TagLib::String(ExportTitle(o), TagLib::String::UTF8)));
+  target.file()->setProperties(props);
+  auto image = ReadCoverBytes(o.source);
+  if (!image.empty() && image.size() < 20 * 1024 * 1024) {
+    TagLib::ByteVector bytes(reinterpret_cast<const char*>(image.data()),
+                             static_cast<unsigned int>(image.size()));
+    auto const mime = image.size() >= 8 && image[0] == 0x89 && image[1] == 'P'    ? "image/png"
+                      : image.size() >= 2 && image[0] == 0xff && image[1] == 0xd8 ? "image/jpeg"
+                                                                                  : "";
+    if (*mime) {
+      if (auto* mp3 = dynamic_cast<TagLib::MPEG::File*>(target.file())) {
+        auto* picture = new TagLib::ID3v2::AttachedPictureFrame();
+        picture->setType(TagLib::ID3v2::AttachedPictureFrame::FrontCover);
+        picture->setMimeType(mime);
+        picture->setPicture(bytes);
+        mp3->ID3v2Tag(true)->addFrame(picture);
+      } else if (auto* flac = dynamic_cast<TagLib::FLAC::File*>(target.file())) {
+        auto* picture = new TagLib::FLAC::Picture();
+        picture->setType(TagLib::FLAC::Picture::FrontCover);
+        picture->setMimeType(mime);
+        picture->setData(bytes);
+        flac->addPicture(picture);
+      }
+    }
+  }
+  if (!target.save()) throw std::runtime_error("Could not save metadata to the new copy.");
+}
+}  // namespace vw::export_detail

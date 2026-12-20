@@ -39,6 +39,7 @@ std::span<const Case> CodecCases();
 std::span<const Case> CoverCacheCases();
 std::span<const Case> AccentCases();
 std::span<const Case> TempoCases();
+std::span<const Case> ExportAudioCases();
 std::span<const Case> UiCases();
 std::span<const Case> AppearanceCases();
 std::span<const Case> StoragePageCases();

@@ -37,6 +37,9 @@ file(GLOB_RECURSE VW_CORE_SOURCES CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/src/*
 add_library(VaporwaveCore STATIC ${VW_CORE_SOURCES})
 vw_apply_project_options(VaporwaveCore)
 target_include_directories(VaporwaveCore PUBLIC "${PROJECT_SOURCE_DIR}/src")
+target_include_directories(VaporwaveCore SYSTEM PRIVATE
+  "${PROJECT_SOURCE_DIR}/third_party/taglib-2.3.2/taglib/mpeg/id3v2"
+  "${PROJECT_SOURCE_DIR}/third_party/taglib-2.3.2/taglib/mpeg/id3v1")
 target_link_libraries(
   VaporwaveCore
   PUBLIC vw_third_party

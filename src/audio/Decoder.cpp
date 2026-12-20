@@ -52,6 +52,7 @@ class MaDecoder : public IDecoder {
     if (m_open) ma_decoder_uninit(&m_dec);
     m_open = false;
     m_total = 0;
+    m_readFailed = false;
     if (outRate == 0) return false;
     ma_decoder_config const cfg = ma_decoder_config_init(ma_format_f32, 2, outRate);
     if (ma_decoder_init_file_w(path.c_str(), &cfg, &m_dec) != MA_SUCCESS) return false;
@@ -68,15 +69,17 @@ class MaDecoder : public IDecoder {
   size_t read(float* dst, size_t frames) override {
     ma_uint64 got = 0;
     ma_result const r = ma_decoder_read_pcm_frames(&m_dec, dst, frames, &got);
-    if (r != MA_SUCCESS && r != MA_AT_END) return static_cast<size_t>(got);
+    if (r != MA_SUCCESS && r != MA_AT_END) m_readFailed = true;
     return static_cast<size_t>(got);
   }
   bool seek(uint64_t frame) override {
     return ma_decoder_seek_to_pcm_frame(&m_dec, frame) == MA_SUCCESS;
   }
+  [[nodiscard]] bool readFailed() const override { return m_readFailed; }
   [[nodiscard]] uint64_t totalFrames() const override { return m_total; }
 
  private:
+  bool m_readFailed = false;
   ma_decoder m_dec{};
   bool m_open = false;
   uint64_t m_total = 0;
