@@ -10,6 +10,8 @@
 17 RCDATA "..\\assets\\licenses\\material-icons-LICENSE.txt"
 19 RCDATA "..\\LICENSE"
 20 RCDATA "..\\assets\\licenses\\taglib-NOTICE.txt"
+21 RCDATA "..\\assets\\licenses\\lame-NOTICE.txt"
+22 RCDATA "..\\assets\\licenses\\flac-NOTICE.txt"
 
 VS_VERSION_INFO VERSIONINFO
  FILEVERSION 1,0,0,0

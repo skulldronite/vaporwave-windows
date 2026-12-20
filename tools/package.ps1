@@ -23,6 +23,7 @@ $stage = Join-Path $stageRoot 'Vaporwave'
 New-Item -ItemType Directory -Path $stage | Out-Null
 try {
     Copy-Item -LiteralPath $exe -Destination $stage
+    Copy-Item -LiteralPath (Join-Path $release 'mp3lame.dll') -Destination $stage
     Copy-Item -LiteralPath (Join-Path $root 'LICENSE') -Destination $stage
     $assets = Join-Path $stage 'assets'
     New-Item -ItemType Directory -Path $assets | Out-Null
@@ -34,6 +35,7 @@ try {
     }
     $notices = Join-Path $stage 'licenses'
     New-Item -ItemType Directory -Path $notices | Out-Null
+    Copy-Item -Path (Join-Path $release 'licenses\*') -Destination $notices -Recurse -Force
     $licenses = @{
         'json-LICENSE.MIT' = 'third_party\json\LICENSE.MIT'
         'signalsmith-stretch-LICENSE.txt' = 'third_party\signalsmith-stretch\LICENSE.txt'
@@ -62,7 +64,7 @@ try {
     }
     if ($RequireSigned -or $CertificateThumbprint) {
         $signedFiles = Get-ChildItem -LiteralPath $stage -Recurse -File |
-            Where-Object { $_.Extension -in '.exe', '.ps1' }
+            Where-Object { $_.Extension -in '.exe', '.dll', '.ps1' }
         foreach ($file in $signedFiles) {
             $signature = Get-AuthenticodeSignature -LiteralPath $file.FullName
             if ($signature.Status -ne 'Valid') { throw "Invalid or absent release signature: $($file.Name)" }

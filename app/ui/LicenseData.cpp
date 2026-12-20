@@ -11,6 +11,11 @@ namespace cr {
 
 const std::vector<LicenseEntry>& LicenseEntries() {
   static const std::vector<LicenseEntry> entries = {
+      {.name = L"LAME", .version = L"3.100", .license = L"LGPL 2.1",
+       .use = L"Encodes MP3 exports. The replaceable DLL, corresponding source and build "
+              L"instructions are included with the release.", .resource = 21},
+      {.name = L"FLAC", .version = L"1.5.0", .license = L"BSD-style Xiph licence",
+       .use = L"Encodes lossless FLAC exports.", .resource = 22},
       {.name = L"TagLib", .version = L"2.3.2", .license = L"Mozilla Public License 1.1",
        .use = L"Reads and writes track metadata. Unmodified source and its bundled UTF8-CPP license are included in the licenses folder.", .resource = 20},
       {.name = L"nlohmann/json", .version = L"3.12.0", .license = L"MIT",

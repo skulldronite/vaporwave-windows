@@ -27,6 +27,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON) # compile_commands.json, read by clang-tid
 list(APPEND CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")
 include(VaporwaveOptions)
 include(VaporwaveThirdParty)
+include(VaporwaveExportCodecs)
 
 # ----------------------------------------
 # Core
@@ -51,7 +52,7 @@ target_link_libraries(
          shlwapi
          winmm
          windowsapp
-  PRIVATE vw_stb_vorbis tag bcrypt)
+  PRIVATE vw_stb_vorbis tag bcrypt vw_lame FLAC)
 
 # ----------------------------------------
 # App
@@ -72,6 +73,8 @@ set_property(SOURCE "${PROJECT_SOURCE_DIR}/app/app.rc" APPEND PROPERTY
              OBJECT_DEPENDS "${PROJECT_SOURCE_DIR}/assets/vaporwave.ico"
                             "${PROJECT_SOURCE_DIR}/LICENSE"
                             "${PROJECT_SOURCE_DIR}/assets/licenses/taglib-NOTICE.txt"
+                            "${PROJECT_SOURCE_DIR}/assets/licenses/lame-NOTICE.txt"
+                            "${PROJECT_SOURCE_DIR}/assets/licenses/flac-NOTICE.txt"
                             "${PROJECT_SOURCE_DIR}/assets/licenses/disclaimer.txt"
                             "${PROJECT_SOURCE_DIR}/assets/licenses/miniaudio-LICENSE.txt"
                             "${PROJECT_SOURCE_DIR}/assets/licenses/alex-brush-OFL.txt"
@@ -113,6 +116,26 @@ add_custom_command(TARGET Vaporwave POST_BUILD
 # ----------------------------------------
 # Tools
 # ----------------------------------------
+add_custom_command(TARGET Vaporwave POST_BUILD
+  COMMAND "${CMAKE_COMMAND}" -E make_directory "$<TARGET_FILE_DIR:Vaporwave>/licenses/lame-build"
+  COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+    "${PROJECT_SOURCE_DIR}/third_party/lame-3.100.tar.gz"
+    "${PROJECT_SOURCE_DIR}/third_party/flac-1.5.0.tar.xz"
+    "${PROJECT_SOURCE_DIR}/assets/licenses/lame-NOTICE.txt"
+    "${PROJECT_SOURCE_DIR}/assets/licenses/lame-BUILD.txt"
+    "${PROJECT_SOURCE_DIR}/assets/licenses/LGPL-2.1.txt"
+    "${PROJECT_SOURCE_DIR}/assets/licenses/flac-NOTICE.txt"
+    "$<TARGET_FILE_DIR:Vaporwave>/licenses"
+  COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+    "${PROJECT_SOURCE_DIR}/third_party/lame-3.100/COPYING"
+    "$<TARGET_FILE_DIR:Vaporwave>/licenses/lame-COPYING.txt"
+  COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+    "${PROJECT_SOURCE_DIR}/third_party/lame-3.100/LICENSE"
+    "$<TARGET_FILE_DIR:Vaporwave>/licenses/lame-LICENSE.txt"
+  COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+    "${PROJECT_SOURCE_DIR}/third_party/export/CMakeLists.txt"
+    "$<TARGET_FILE_DIR:Vaporwave>/licenses/lame-build/CMakeLists.txt"
+  VERBATIM)
 add_executable(framerec "${PROJECT_SOURCE_DIR}/tools/perf/framerec.cpp")
 vw_apply_project_options(framerec)
 target_include_directories(framerec PRIVATE "${PROJECT_SOURCE_DIR}/src")
