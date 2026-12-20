@@ -70,6 +70,20 @@ void TextInput::caretToEnd() {
   int const end = GetWindowTextLengthW(m_edit);
   SendMessageW(m_edit, EM_SETSEL, end, end);
 }
+bool TextInput::character(wchar_t value) {
+  if (!a11y.enabled) return false;
+  ensureEdit();
+  SendMessageW(m_edit, WM_CHAR, static_cast<WPARAM>(value), 0);
+  return true;
+}
+bool TextInput::key(const KeyEvent& event) {
+  if (event.vk != VK_LEFT && event.vk != VK_RIGHT && event.vk != VK_HOME &&
+      event.vk != VK_END && event.vk != VK_BACK) return false;
+  ensureEdit();
+  SendMessageW(m_edit, WM_KEYDOWN, event.vk, 0);
+  if (event.vk == VK_BACK) character(L'\b');
+  return true;
+}
 void TextInput::focusField() {
   ensureEdit();
   if (m_edit != nullptr) {

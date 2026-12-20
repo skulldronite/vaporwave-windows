@@ -32,6 +32,7 @@ add_executable(
   FieldTests.cpp
   FxMotionTests.cpp
   ControlAnimationTests.cpp
+  InputDeviceTests.cpp
   VisualizerControlTests.cpp
   LyricMotionTests.cpp
   SpectrumDetailTests.cpp
@@ -94,6 +95,8 @@ add_custom_command(
   VERBATIM)
 
 add_test(NAME ui.player-controls COMMAND VaporwaveTests player-controls)
+add_test(NAME ui.input-devices COMMAND VaporwaveTests input-devices)
+set_tests_properties(ui.input-devices PROPERTIES TIMEOUT 90 LABELS ui RUN_SERIAL TRUE)
 set_tests_properties(ui.player-controls PROPERTIES TIMEOUT 90 LABELS ui RUN_SERIAL TRUE)
 
 add_test(NAME ui.fields COMMAND VaporwaveTests fields)

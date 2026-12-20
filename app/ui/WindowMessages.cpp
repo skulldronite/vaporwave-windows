@@ -74,7 +74,37 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
     LRESULT r = 0;
     if (onMessage(m, w, l, r)) return r;
   }
+  // Touch handled through WM_POINTER must not activate again through promoted mouse input.
+  if (m >= WM_MOUSEFIRST && m <= WM_MOUSELAST &&
+      (static_cast<ULONG_PTR>(GetMessageExtraInfo()) & 0xFFFFFF80u) == 0xFF515780u)
+    return 0;
   switch (m) {
+    case WM_POINTERDOWN:
+    case WM_POINTERUPDATE:
+    case WM_POINTERUP: {
+      UINT32 const id = GET_POINTERID_WPARAM(w);
+      POINTER_INFO info{};
+      if (!GetPointerInfo(id, &info) || info.pointerType != PT_TOUCH) break;
+      if (m != WM_POINTERDOWN && (!m_touch.active || m_touch.id != id)) return 0;
+      if (m == WM_POINTERDOWN && m_touch.active) return 0;
+      POINT pt = info.ptPixelLocation;
+      ScreenToClient(h, &pt);
+      touchEvent(m == WM_POINTERDOWN ? PointerEvent::Down :
+                 m == WM_POINTERUP ? PointerEvent::Up : PointerEvent::Move,
+                 {static_cast<float>(pt.x), static_cast<float>(pt.y)},
+                 (info.pointerFlags & POINTER_FLAG_CANCELED) != 0);
+      if (m == WM_POINTERDOWN && m_touch.active) m_touch.id = id;
+      return 0;
+    }
+    case WM_POINTERCAPTURECHANGED:
+      if (m_touch.active && m_touch.id == GET_POINTERID_WPARAM(w)) cancelTouch();
+      return 0;
+    case WM_CANCELMODE:
+      cancelTouch();
+      break;
+    case WM_ACTIVATEAPP:
+      if (!w) { cancelTouch(); m_padReady = false; m_padRepeat.reset(); }
+      break;
     case WM_NCCALCSIZE:
       if (w != 0u) {  // our title bar: the client area is the whole window
         auto* p = reinterpret_cast<NCCALCSIZE_PARAMS*>(l);
@@ -163,6 +193,7 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
       return 0;
     case WM_LBUTTONDBLCLK:
     case WM_LBUTTONDOWN:
+      m_controllerFocus = false;
       m_kbFocus = false;
       pointerEvent(
           PointerEvent::Down,
@@ -251,6 +282,7 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
       break;
     case WM_KEYDOWN:
     case WM_SYSKEYDOWN: {
+      m_controllerFocus = false;
       KeyEvent e;
       e.vk = static_cast<UINT>(w);
       e.shift = GetKeyState(VK_SHIFT) < 0;

@@ -161,6 +161,16 @@ void Window::render() {
     return;
   }
   m_dirty = false;
+  // Touch momentum follows display frames, rather than the 33 ms housekeeping timer.
+  if (auto scroll = std::dynamic_pointer_cast<ScrollView>(m_inertiaScroll.lock())) {
+    float const dt = static_cast<float>(std::clamp(now - m_inertiaTime, 0.0, 50.0));
+    float const previous = scroll->offset();
+    scroll->scrollTo(previous + m_touchVelocity * dt, false);
+    m_touchVelocity *= std::exp(-dt / 240.0f);
+    m_inertiaTime = now;
+    if (std::abs(m_touchVelocity) < .015f || (dt > 0 && previous == scroll->offset()))
+      m_inertiaScroll.reset();
+  }
   {
     Painter p(m_gfx.dc(), &m_text);
     p.clear(Pal().bg);
@@ -209,6 +219,7 @@ void Window::render() {
       p.popOpacity();
       p.restore();
     }
+    drawControllerFocus(p);
     if (m_toast.value() > 0.01f && !m_toastText.empty()) {
       TextStyle ts;
       ts.size = 14;

@@ -21,6 +21,23 @@ ScrollView* FindScroll(Widget* widget) {
 }
 }  // namespace
 
+void Shell::controllerCommand(PadAction action) {
+  switch (action) {
+    case PadAction::PlayPause: Ctl().togglePlay(); break;
+    case PadAction::Previous: Ctl().prevTrack(); break;
+    case PadAction::Next: Ctl().nextTrack(); break;
+    case PadAction::Player:
+      if (m_np->visible) m_np->close();
+      else m_np->open();
+      break;
+    case PadAction::Back:
+      if (m_np && m_np->visible) m_np->close();
+      else back();
+      break;
+    default: break;
+  }
+}
+
 bool Shell::key(const KeyEvent& e) {
   Widget const* focus = H()->focus();
   if (dynamic_cast<TextInput const*>(focus) != nullptr) return false;

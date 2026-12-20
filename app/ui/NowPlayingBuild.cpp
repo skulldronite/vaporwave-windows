@@ -195,6 +195,16 @@ void NowPlayingView::Impl::build() {
     };
     row.dragMove = [this](int from, float dy) { queueDrag(from, dy, false); };
     row.dragEnd = [this](int from, float dy) { queueDrag(from, dy, true); };
+    row.controllerStep = [this](int from, int step) {
+      int const to = std::clamp(from + step, 0, std::max(0, queueCount() - 1));
+      queueDrag(from, static_cast<float>(step) * 58, true);
+      updateQueue();
+      float const top = static_cast<float>(to) * 58;
+      if (top < qScroll->offset()) qScroll->scrollTo(top, false);
+      else if (top + 58 > qScroll->offset() + qScroll->bounds().h)
+        qScroll->scrollTo(top + 58 - qScroll->bounds().h, false);
+      if (auto* moved = dynamic_cast<QueueRow*>(qItems->realized(to))) moved->focusMoveGrip();
+    };
   };
   qScroll = std::make_shared<ScrollView>();
   qScroll->setContent(qItems);

@@ -58,6 +58,7 @@ try {
     $readme = Join-Path $root 'RELEASE.md'
     if (-not (Test-Path -LiteralPath $readme -PathType Leaf)) { $readme = Join-Path $root 'README.md' }
     Copy-Item -LiteralPath $readme -Destination (Join-Path $stage 'README.txt')
+    Copy-Item -LiteralPath (Join-Path $root 'docs\INPUT-TESTING.md') -Destination (Join-Path $stage 'Input Testing.txt')
     if ($CertificateThumbprint) {
         & (Join-Path $PSScriptRoot 'release\Sign.ps1') -Directory $stage `
             -CertificateThumbprint $CertificateThumbprint -TimestampServer $TimestampServer

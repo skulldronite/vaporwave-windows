@@ -78,6 +78,7 @@ struct PointerEvent {
   int button = 0;   // 1 left, 2 right, 3 middle
   float wheel = 0;  // wheel notches (positive: away from the user)
   bool shift = false, ctrl = false;
+  bool touch = false;
 };
 struct KeyEvent {
   UINT vk = 0;

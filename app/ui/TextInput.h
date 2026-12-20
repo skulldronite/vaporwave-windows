@@ -28,6 +28,8 @@ class TextInput : public Widget {
   float trailingInset = 0;
   std::function<void()> onActivate;  // deliberate pointer click, including the native edit
   void focusField();                 // puts the caret in the field
+  bool character(wchar_t value) override;
+  bool key(const KeyEvent& event) override;
   std::function<void(const std::wstring&)> onChange;  // every edit
   std::function<void(const std::wstring&)> onSubmit;  // Enter
   std::function<void()> onEscape;
@@ -36,6 +38,7 @@ class TextInput : public Widget {
   bool centered = false;
   bool searchIcon = true;  // the magnifier on the left (the search box); off for plain name fields
   bool searchStyle = false;  // compact title-bar field with a traced focus outline
+  bool controllerKeyboard = true;
   std::weak_ptr<Widget> focusPeer;  // suggestions belong to the same editing session
 
   Size measure(Size avail) override;

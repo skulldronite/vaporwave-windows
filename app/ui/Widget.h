@@ -74,6 +74,8 @@ class Widget : public std::enable_shared_from_this<Widget> {
   virtual void focusChanged(bool focused) { (void)focused; }
   virtual void popupClosed() {}  // notified when a popup begins closing
   virtual bool invokable() const { return false; }  // can be activated by a screen reader ("click")
+  // Sliders, trim handles and queue grips own touch drags instead of scrolling their parent.
+  virtual bool directTouch() const { return false; }
   virtual void invoke() {}
   // what the non-client hit test should say here (HTCLIENT by default; the caption bar answers
   // HTCAPTION, HTCLOSE

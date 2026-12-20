@@ -146,6 +146,7 @@ class IconButton : public Widget {
 class Slider : public Widget {
  public:
   Slider();
+  bool directTouch() const override { return true; }
   void setEnabled(bool on);
   void paint(Painter& p) override;
   bool pointer(const PointerEvent& e) override;

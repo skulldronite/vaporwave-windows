@@ -35,6 +35,8 @@ class ScrollView : public Widget {
 
   void scrollTo(float y, bool animate = true);
   float offset() const { return m_pos; }
+  bool canScroll() const { return maxOffset() > 0; }
+  void stopMotion() { scrollTo(m_pos, false); }
   bool moving() const { return m_dragging || std::abs(m_pos - m_target) > 0.01f; }
   bool reserveScrollbar = true;  // menus reclaim the gutter when all rows fit
   bool centerVertically = false;  // content shorter than the view sits in the middle of it

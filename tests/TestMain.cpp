@@ -88,6 +88,7 @@ int Run(std::string_view selected) {
                           {.name = "tempo", .cases = TempoCases},
                           {.name = "export-audio", .cases = ExportAudioCases},
                           {.name = "ui", .cases = UiCases},
+                          {.name = "input-devices", .cases = InputDeviceCases},
                           {.name = "appearance", .cases = AppearanceCases},
                           {.name = "storage-pages", .cases = StoragePageCases},
                           {.name = "player-controls", .cases = PlayerControlCases},

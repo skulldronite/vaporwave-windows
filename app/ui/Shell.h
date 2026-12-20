@@ -59,6 +59,7 @@ class Shell {
   [[nodiscard]] std::shared_ptr<Widget> root() const { return m_root; }
   void tick(double dt);
   bool key(const KeyEvent& e);
+  void controllerCommand(PadAction action);
   void navigate(Dest d);
   void openDetail(const Detail& d);
   void openLicenses();

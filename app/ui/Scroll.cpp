@@ -6,6 +6,17 @@
 
 namespace cr {
 
+namespace {
+void RetireInput(Widget* row) {
+  if (!H()) return;
+  row->pointer(PointerEvent{.type = PointerEvent::Leave});
+  for (auto* focus = H()->focus(); focus; focus = focus->parent())
+    if (focus == row) { H()->setFocus(nullptr); break; }
+  H()->forget(row);
+  for (auto const& child : row->children()) RetireInput(child.get());
+}
+}
+
 // ScrollView
 void ScrollView::setContent(const std::shared_ptr<Widget>& c) {
   if (m_content) remove(m_content.get());
@@ -195,8 +206,11 @@ void VirtualItems::setCount(int n) {
   m_count = std::max(0, n);
   std::ranges::transform(m_live, std::back_inserter(m_pool),
                          [](const auto& item) { return item.second; });
-  for (const auto& w : m_pool)
+  for (const auto& w : m_pool) {
+    RetireInput(w.get());
+    w->setParentRaw(nullptr);
     std::erase(m_kids, w);
+  }
   m_live.clear();
   m_first = 0;
   m_last = -1;
@@ -304,6 +318,15 @@ void VirtualItems::realize() {
   for (auto it = m_live.begin(); it != m_live.end();) {
     if (it->first < first || it->first > last) {
       std::shared_ptr<Widget> const w = it->second;
+      // A queue grip or slider can remain captured while its row moves outside
+      // the viewport. Do not recycle that row into a different track mid-drag.
+      bool captured = false;
+      if (H() && GetCapture() == H()->hwnd())
+        for (auto* focus = H()->focus(); focus; focus = focus->parent())
+          if (focus == w.get()) { captured = true; break; }
+      if (captured) { ++it; continue; }
+      RetireInput(w.get());
+      w->setParentRaw(nullptr);
       std::erase(m_kids, w);
       m_rowMotion.erase(it->first);
       m_pool.push_back(w);

@@ -8,6 +8,7 @@
 #include "ui/Caption.h"
 #include "ui/ThemeFade.h"
 #include "ui/Widget.h"
+#include "ui/InputNavigation.h"
 
 #include <oleidl.h>
 #include <wrl/client.h>
@@ -52,6 +53,10 @@ class Window : public Host, public UiaHost {
   bool create(HINSTANCE inst, const WindowOptions& opt);
   int run();
   void setRoot(std::shared_ptr<Widget> root);
+  // Shared native input entry points, also exercised by deterministic component tests.
+  void touchEvent(PointerEvent::Type type, Point pixels, bool cancelled = false);
+  void padAction(PadAction action);
+  std::function<void(PadAction)> onPadCommand;
   std::function<bool(UINT msg, WPARAM w, LPARAM l, LRESULT& result)>
       onMessage;  // first look at every window message (platform integration)
   std::function<void(double dt)>
@@ -150,7 +155,14 @@ class Window : public Host, public UiaHost {
   void onSize();
   void pump(bool& quit);
   void setHover(Widget* w);
-  void pointerEvent(PointerEvent::Type t, Point px, int button, float wheel = 0);
+  void pointerEvent(PointerEvent::Type t, Point px, int button, float wheel = 0, bool touch = false);
+  void pollController();
+  void tickTouch(double now);
+  void cancelTouch();
+  void focusDirection(int dx, int dy);
+  bool inputKey(KeyEvent event);
+  Widget* touchTarget(Point dip);
+  void drawControllerFocus(Painter& painter);
   void focusNext(bool back);
   int hitCode(POINT c);
   void finishAutotest();
@@ -173,6 +185,21 @@ class Window : public Host, public UiaHost {
   float m_dpi = 96;
   bool m_systemDark = false;  // the system light / dark choice when the palette was last built
   bool m_kbFocus = false;
+  bool m_controllerFocus = false;
+  struct TouchState {
+    bool active = false, direct = false, scrolling = false, longPress = false;
+    Point start{}, last{}, routed{};
+    double started = 0, lastTime = 0;
+    float velocity = 0;
+    UINT32 id = 0;
+    std::weak_ptr<Widget> target, scroll;
+  } m_touch;
+  std::weak_ptr<Widget> m_inertiaScroll;
+  float m_touchVelocity = 0;
+  double m_inertiaTime = 0, m_padScanAt = 0;
+  int m_padIndex = -1;
+  bool m_padReady = false;
+  InputRepeat m_padRepeat;
   double m_gpuWaitSince = 0;  // when the frame loop began waiting for the GPU (0: not waiting)
   bool m_dirty = true, m_layoutDirty = true, m_animating = false, m_inSizeLoop = false,
        m_trackingNc = false, m_trackingClient = false;

@@ -158,6 +158,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
           if (startup.destination == n.first) shell->navigate(n.second);
       }
       w.onTick = [&](double dt) { shell->tick(dt); };
+      w.onPadCommand = [&](PadAction action) { shell->controllerCommand(action); };
       w.onKey = [&](const KeyEvent& e) {
         return intro && intro->active() ? intro->key(e) : shell->key(e);
       };

@@ -41,6 +41,7 @@ std::span<const Case> AccentCases();
 std::span<const Case> TempoCases();
 std::span<const Case> ExportAudioCases();
 std::span<const Case> UiCases();
+std::span<const Case> InputDeviceCases();
 std::span<const Case> AppearanceCases();
 std::span<const Case> StoragePageCases();
 std::span<const Case> PlayerControlCases();

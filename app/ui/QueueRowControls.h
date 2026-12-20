@@ -3,6 +3,12 @@
 namespace cr::now_playing_detail {
 class QueueGrip : public Widget {
  public:
+  bool directTouch() const override { return true; }
+  void beginMove() {
+    m_move = true;
+    a11y.description = L"Move mode: Up or Down to reorder. Press again to finish.";
+    invalidate();
+  }
   QueueGrip() {
     focusable = true;
     a11y.role = Role::Button;
@@ -12,7 +18,7 @@ class QueueGrip : public Widget {
   }
   void paint(Painter& painter) override {
     float const hoverAmount = m_hover.value();
-    Color const ink = WithAlpha(Pal().textDim, 0.25f + 0.65f * hoverAmount);
+    Color const ink = m_move ? Pal().primary : WithAlpha(Pal().textDim, 0.25f + 0.65f * hoverAmount);
     for (int line = 0; line < 3; ++line)
       painter.fillRound(Rect{.x = (m_bounds.w - 16) / 2,
                              .y = m_bounds.h / 2 - 5 + static_cast<float>(line) * 5,
@@ -27,13 +33,24 @@ class QueueGrip : public Widget {
     return onPointer && onPointer(event);
   }
   bool key(const KeyEvent& event) override {
-    if (event.alt && (event.vk == VK_UP || event.vk == VK_DOWN)) {
+    if (event.vk == VK_RETURN || event.vk == VK_SPACE) {
+      m_move = !m_move;
+      a11y.description = m_move ? L"Move mode: Up or Down to reorder. Press again to finish."
+                               : L"Drag to reorder, or activate to enter Move mode.";
+      invalidate();
+      return true;
+    }
+    if (event.vk == VK_ESCAPE && m_move) { m_move = false; invalidate(); return true; }
+    if ((event.alt || m_move) && (event.vk == VK_UP || event.vk == VK_DOWN)) {
       if (onStep) onStep(event.vk == VK_UP ? -1 : 1);
       return true;
     }
     return false;
   }
-  void focusChanged(bool) override { invalidate(); }
+  void focusChanged(bool focused) override {
+    if (!focused) m_move = false;
+    invalidate();
+  }
   void hover(bool on) override {
     m_hover.animateTo(on ? 1.0f : 0.0f, 110);
     H()->setCursor(on ? IDC_SIZENS : IDC_ARROW);
@@ -43,6 +60,7 @@ class QueueGrip : public Widget {
   std::function<void(int)> onStep;
 
  private:
+  bool m_move = false;
   AnimatedFloat m_hover{0};
 };
 

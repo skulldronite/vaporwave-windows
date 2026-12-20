@@ -49,6 +49,8 @@ void Window::onTimer(WPARAM w) {
     double const now = NowMs();
     double const dt = (now - m_lastTick) / 1000.0;
     m_lastTick = now;
+    tickTouch(now);
+    pollController();
     if (!m_deferred.empty()) {
       auto const callbacks = std::exchange(m_deferred, {});
       for (auto const& f : callbacks)

@@ -15,6 +15,7 @@ class PlayerBar : public Widget {
   void arrange(Rect r) override;
   void paint(Painter& p) override;
   bool pointer(const PointerEvent& e) override;
+  bool directTouch() const override { return true; }
   void tick();                     // reads the controller; redraws only what changed
   std::function<void()> onExpand;  // open the full-screen player
   std::function<void()> onOpenEffects;

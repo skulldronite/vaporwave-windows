@@ -41,6 +41,7 @@ class NowPlayingView : public Widget {
   void arrange(Rect r) override;
   void paint(Painter& p) override;
   bool pointer(const PointerEvent& e) override;
+  bool directTouch() const override { return true; }
   bool key(const KeyEvent& e) override;
 
  private:
