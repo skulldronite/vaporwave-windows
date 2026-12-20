@@ -1,8 +1,16 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 #include "ui/NowPlaying.h"
 namespace cr::now_playing_detail {
 class QueueGrip : public Widget {
  public:
+  bool directTouch() const override { return true; }
+  void beginMove() {
+    m_move = true;
+    a11y.description = L"Move mode: Up or Down to reorder. Press again to finish.";
+    invalidate();
+  }
   QueueGrip() {
     focusable = true;
     a11y.role = Role::Button;
@@ -12,7 +20,7 @@ class QueueGrip : public Widget {
   }
   void paint(Painter& painter) override {
     float const hoverAmount = m_hover.value();
-    Color const ink = WithAlpha(Pal().textDim, 0.25f + 0.65f * hoverAmount);
+    Color const ink = m_move ? Pal().primary : WithAlpha(Pal().textDim, 0.25f + 0.65f * hoverAmount);
     for (int line = 0; line < 3; ++line)
       painter.fillRound(Rect{.x = (m_bounds.w - 16) / 2,
                              .y = m_bounds.h / 2 - 5 + static_cast<float>(line) * 5,
@@ -27,13 +35,24 @@ class QueueGrip : public Widget {
     return onPointer && onPointer(event);
   }
   bool key(const KeyEvent& event) override {
-    if (event.alt && (event.vk == VK_UP || event.vk == VK_DOWN)) {
+    if (event.vk == VK_RETURN || event.vk == VK_SPACE) {
+      m_move = !m_move;
+      a11y.description = m_move ? L"Move mode: Up or Down to reorder. Press again to finish."
+                               : L"Drag to reorder, or activate to enter Move mode.";
+      invalidate();
+      return true;
+    }
+    if (event.vk == VK_ESCAPE && m_move) { m_move = false; invalidate(); return true; }
+    if ((event.alt || m_move) && (event.vk == VK_UP || event.vk == VK_DOWN)) {
       if (onStep) onStep(event.vk == VK_UP ? -1 : 1);
       return true;
     }
     return false;
   }
-  void focusChanged(bool) override { invalidate(); }
+  void focusChanged(bool focused) override {
+    if (!focused) m_move = false;
+    invalidate();
+  }
   void hover(bool on) override {
     m_hover.animateTo(on ? 1.0f : 0.0f, 110);
     H()->setCursor(on ? IDC_SIZENS : IDC_ARROW);
@@ -43,27 +62,50 @@ class QueueGrip : public Widget {
   std::function<void(int)> onStep;
 
  private:
+  bool m_move = false;
   AnimatedFloat m_hover{0};
 };
 
-class QueueClearButton : public Button {
+class QueueCountLabel : public Label {
+ public:
+  explicit QueueCountLabel(TextStyle style) : Label(L"", style) {}
+  void setCount(int count, bool animate) {
+    if (count == m_count) return;
+    m_count = count;
+    if (animate && m_ready)
+      m_number.animateTo(static_cast<float>(count), 300);
+    else
+      m_number.set(static_cast<float>(count));
+    m_ready = true;
+    updateText();
+  }
+  void setPresence(float value) { m_presence = value; }
+  void paint(Painter& painter) override {
+    updateText();
+    painter.pushOpacity(m_presence, localBounds());
+    Label::paint(painter);
+    painter.popOpacity();
+    if (m_number.moving()) {
+      invalidateLayout();
+      invalidate();
+    }
+  }
+
+ private:
+  void updateText() {
+    int const number = static_cast<int>(std::round(m_number.value()));
+    setText(std::to_wstring(number) + (number == 1 ? L" song" : L" songs"));
+  }
+  float m_presence = 1;
+  AnimatedFloat m_number{0};
+  int m_count = -1;
+  bool m_ready = false;
+};
+class QueueClearButton : public IconButton {
  public:
   explicit QueueClearButton(std::function<void()> click)
-      : Button(L"\u2003 Clear upcoming", std::move(click)) {
-    a11y.name = L"Clear upcoming";
-  }
-  void paint(Painter& painter) override {
-    Button::paint(painter);
-    TextStyle glyph;
-    glyph.family = H()->text().hasSystemFont(L"Segoe Fluent Icons") ? L"Segoe Fluent Icons"
-                                                                    : L"Segoe MDL2 Assets";
-    glyph.size = 14;
-    glyph.trim = false;
-    auto const layout = painter.text().layout(L"\xE74D", glyph, 20);
-    DWRITE_TEXT_METRICS metrics{};
-    layout->GetMetrics(&metrics);
-    painter.drawText(layout.Get(), Point{.x = 12, .y = (m_bounds.h - metrics.height) / 2},
-                     Pal().textDim);
+      : IconButton(L"\xE74D", 16, 34, std::move(click), false, L"Segoe Fluent Icons") {
+    a11y.name = tooltip = L"Clear Upcoming";
   }
 };
 

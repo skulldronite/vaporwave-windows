@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // Segoe MDL2 Assets / Segoe Fluent Icons code points (both ship with Windows 10/11).
 namespace cr::icon {

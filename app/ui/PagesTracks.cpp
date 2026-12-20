@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include <algorithm>
 #include <iterator>
 #include <numeric>
@@ -54,7 +56,7 @@ class TracksPage : public Page {
           if (!m_idx.empty()) Ctl().shuffleIndices(m_idx);
         },
         true);
-    shuffle->setDice(true);
+    shuffle->setCardShuffle(true);
     shuffle->a11y.name = L"Shuffle";
     shuffle->tooltip = L"Play a random song and keep shuffling";
     m_sortBtn = std::make_shared<TrackSortButton>(
@@ -92,18 +94,22 @@ class TracksPage : public Page {
         return L"";
       const vw::Track& t =
           Ctl().snap->tracks[static_cast<size_t>(m_list->indices()[static_cast<size_t>(pos)])];
-      return {1, static_cast<wchar_t>(
-                     JumpLetter(m_key == TrackSort::Artist ? t.primaryArtist : t.title))};
+      if (m_key != TrackSort::Title && m_key != TrackSort::Artist && m_key != TrackSort::Album)
+        return L"";
+      std::string const& text = m_key == TrackSort::Artist  ? t.primaryArtist
+                                : m_key == TrackSort::Album ? t.album
+                                                            : t.title;
+      return std::wstring(1, JumpLetter(text));
     };
     add(m_list);
     auto const folder = std::make_shared<Button>(
-        L"Add music folder",
+        L"Add Music Folder",
         [] {
           auto const paths = PickPaths(H()->hwnd(), true, false);
           if (!paths.empty()) Ctl().addLibraryFolder(vw::Narrow(paths.front()));
         },
         true);
-    auto const open = std::make_shared<Button>(L"Open files", [] {
+    auto const open = std::make_shared<Button>(L"Open Files", [] {
       auto const paths = PickPaths(H()->hwnd(), false, true);
       std::vector<std::string> files;
       files.reserve(paths.size());
@@ -155,6 +161,7 @@ class TracksPage : public Page {
       for (auto const id : due)
         finishCountdown(id);
     }
+    if (m_list->finishRemovals()) recompute(true);
     if (!m_favs && m_scanning != c.lib.scanning()) {
       updateEmpty();
       updateSubtitle();
@@ -182,6 +189,7 @@ class TracksPage : public Page {
     int const next = static_cast<int>(position - m_idx.begin());
     bool const advance = controller.hasCur && controller.cur.id == id && position != m_idx.end();
     controller.toggleFavourite(id);
+    m_list->beginRemoval(id);
     if (!advance) return;
     std::vector<int> remaining;
     std::ranges::copy_if(m_idx, std::back_inserter(remaining), [&](int index) {
@@ -197,7 +205,8 @@ class TracksPage : public Page {
       if (Ctl().snap) {
         const auto& tr = Ctl().snap->tracks;
         for (size_t i = 0; i < tr.size(); ++i)
-          if (Ctl().user.isFavourite(tr[i].id)) src.push_back(static_cast<int>(i));
+          if (Ctl().user.isFavourite(tr[i].id) || m_list->isRemoving(tr[i].id))
+            src.push_back(static_cast<int>(i));
       }
     } else
       src = AllTrackIndices();
@@ -225,15 +234,16 @@ class TracksPage : public Page {
     m_scanning = Ctl().lib.scanning();
     if (m_favs)
       m_empty->setContent(
-          icon::Heart, L"No favourites yet",
+          icon::Heart, L"No Favourites Yet",
           L"Favourite a song from the Now Playing screen or its menu and it will show up here.");
     else
       m_empty->setContent(
-          icon::Music, m_scanning ? L"Scanning your music..." : L"Your library is empty",
+          icon::Music, m_scanning ? L"Scanning your music..." : L"Your Library Is Empty",
           m_scanning
               ? L"Songs appear here as they are found."
               : L"Add the folder that holds your music, or drop audio files onto the window.");
     m_empty->setActionsVisible(!m_favs && !m_scanning);
+    if (m_favs && m_idx.empty() && m_list->visible) m_empty->fadeIn();
     SetPageSectionVisible(*m_list, !m_idx.empty());
     SetPageSectionVisible(*m_empty, m_idx.empty());
   }

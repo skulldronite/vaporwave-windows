@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // Small UTF-8 / UTF-16 / case-folding helpers. Every string in the app is UTF-8; only the Win32 and
 // file APIs ever see wide strings.

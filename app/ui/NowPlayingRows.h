@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 
 #include "core/App.h"
@@ -37,7 +39,9 @@ class QueueRow : public Widget {
       return pointer(forwarded);
     };
     m_grip->onStep = [this](int step) {
-      if (dragEnd) dragEnd(m_pos, static_cast<float>(step) * 58);
+      auto const callback = controllerStep;
+      if (callback) callback(m_pos, step);
+      else if (dragEnd) dragEnd(m_pos, static_cast<float>(step) * 58);
     };
     for (auto const& child :
          std::initializer_list<std::shared_ptr<Widget>>{m_img, m_title, m_sub, m_remove, m_grip})
@@ -56,6 +60,14 @@ class QueueRow : public Widget {
   }
   void paint(Painter& painter) override {
     const Palette& palette = Pal();
+    // The cover accent animates after a track change, independently of queue rebinding.
+    m_current = HasCtl() && Ctl().hasCur && m_pos == Ctl().queue.current();
+    Color const highlight = Accent().r >= 0 ? Accent() : palette.primary;
+    Color const ink = m_current ? highlight : palette.text;
+    if (ink.r != m_ink.r || ink.g != m_ink.g || ink.b != m_ink.b || ink.a != m_ink.a) {
+      m_ink = ink;
+      m_title->setColor(ink);
+    }
     float const hoverAmount = m_hover.value();
     painter.save();
     if (m_dragging) painter.translate(0, m_dy);
@@ -65,7 +77,7 @@ class QueueRow : public Widget {
                         Color{.r = 0, .g = 0, .b = 0, .a = 0.25f});
       painter.fillRound(rect, 12, palette.highest);
     } else if (m_current) {
-      painter.fillRound(rect, 12, palette.primaryFaint);
+      painter.fillRound(rect, 12, WithAlpha(highlight, palette.primaryFaint.a));
     } else if (hoverAmount > 0.01f) {
       Color const tint = palette.dark ? Color{.r = 1, .g = 1, .b = 1, .a = 1}
                                       : Color{.r = 0, .g = 0, .b = 0, .a = 1};
@@ -83,6 +95,11 @@ class QueueRow : public Widget {
                         1.5f, palette.primary);
   }
   bool pointer(const PointerEvent& event) override {
+    if (event.type == PointerEvent::Leave) {
+      m_pressed = false;
+      if (m_dragging) { m_dragging = false; m_dy = 0; H()->capture(nullptr); invalidate(); }
+      return true;
+    }
     if (m_dragging) {
       if (event.type == PointerEvent::Move) {
         m_dy = event.pos.y - m_grabY;
@@ -150,8 +167,6 @@ class QueueRow : public Widget {
       m_sub->setTextNoLayout(L"");
       a11y.name = L"(missing file)";
     }
-    Color const highlight = Accent().r >= 0 ? Accent() : Pal().primary;
-    m_title->setColor(current ? highlight : Pal().text);
     m_img->noArt = data.imageKey.empty();
     m_img->setBitmap(nullptr);
     m_mark = 0;
@@ -181,6 +196,11 @@ class QueueRow : public Widget {
       invalidate();
     }
   }
+  void focusMoveGrip() {
+    H()->setFocus(m_grip.get());
+    m_grip->beginMove();
+  }
+  std::function<void(int, int)> controllerStep;
   std::function<void(int)> onPlay, onRemove;
   std::function<void(int, float)> dragMove, dragEnd;
 
@@ -190,6 +210,7 @@ class QueueRow : public Widget {
   std::shared_ptr<IconButton> m_remove;
   std::shared_ptr<QueueGrip> m_grip;
   AnimatedFloat m_hover{0};
+  Color m_ink{.r = -1};
   int m_pos = 0, m_mark = 0, m_token = 0;
   float m_dy = 0, m_grabY = 0;
   bool m_current = false, m_dragging = false, m_pressed = false;

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/Cards.h"
 #include "ui/Icons.h"
 
@@ -23,7 +25,7 @@ class CoverCard::PlayButton final : public IconButton {
     updateFade();
   }
   void paint(Painter& p) override {
-    p.pushOpacity(m_opacity.value());
+    p.pushOpacity(m_opacity.value(), localBounds().inflated(6));
     IconButton::paint(p);
     p.popOpacity();
   }
@@ -84,7 +86,7 @@ void CoverCard::paint(Painter& p) {
     p.fillRound(localBounds(), 18,
                 WithAlpha(Pal().dark ? Color{.r = 1, .g = 1, .b = 1, .a = 1}
                                      : Color{.r = 0, .g = 0, .b = 0, .a = 1},
-                          0.07f * hv));
+                          0.08f * hv));
   if (H()->focus() == this && H()->focusVisible())
     p.strokeRound(Rect{.x = 2, .y = 2, .w = m_bounds.w - 4, .h = m_bounds.h - 4}, 18, 2,
                   Pal().primary);
@@ -104,12 +106,29 @@ void CoverCard::focusChanged(bool focused) {
 }
 
 bool CoverCard::pointer(const PointerEvent& e) {
-  if (e.type == PointerEvent::Down && (e.button == 1 || e.button == 2)) {
-    H()->setFocus(this);
+  if (e.type == PointerEvent::Leave && m_down) {
+    m_down = false;
+    invalidate();
     return true;
   }
-  if (e.type == PointerEvent::Up && e.button == 1 && localBounds().contains(e.pos)) {
-    if (onClick) onClick();
+  if (e.type == PointerEvent::Down && (e.button == 1 || e.button == 2)) {
+    H()->setFocus(this);
+    if (e.button == 1) {
+      m_down = true;
+      H()->capture(this);
+      invalidate();
+    }
+    return true;
+  }
+  if (e.type == PointerEvent::Move && m_down) {
+    invalidate();
+    return true;
+  }
+  if (e.type == PointerEvent::Up && e.button == 1 && m_down) {
+    m_down = false;
+    H()->capture(nullptr);
+    invalidate();
+    if (localBounds().contains(e.pos) && onClick) onClick();
     return true;
   }
   if (e.type == PointerEvent::Up && e.button == 2 && localBounds().contains(e.pos) && onContext) {
@@ -138,6 +157,8 @@ void CoverCard::setPlayAction(std::function<void()> action) {
 
 void CoverCard::setData(const ItemData& d) {
   if (H()->focus() == this || H()->focus() == m_play.get()) H()->setFocus(nullptr);
+  if (m_down) H()->capture(nullptr);
+  m_down = false;
   m_play->reset();
   m_title->setTextNoLayout(d.title);
   m_sub->setTextNoLayout(d.subtitle);

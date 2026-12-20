@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "app/Controller.h"
 
 #include "library/TagReader.h"
@@ -10,11 +12,44 @@
 
 namespace vw {
 
+void Controller::metadataChanged(const Track& track) {
+  lib.metadataChanged(track);
+  snap = lib.snapshot();
+  ++libSerial;
+  ++queueSerial;
+  if (hasCur && cur.id == track.id) {
+    cur = track;
+    lyrics = LoadLyrics(cur);
+    ++trackSerial;
+    if (m_smtc) m_smtc->setTrack(cur, ReadCoverBytes(cur));
+  }
+}
+
+void Controller::trackDeleted(const Track& track, bool resume) {
+  bool const wasCurrent = hasCur && cur.id == track.id;
+  lib.forgetDeletedTrack(track.id); snap = lib.snapshot(); ++libSerial;
+  for (int i = queue.size(); i-- > 0;)
+    if (queue.items()[static_cast<size_t>(i)].id == track.id) queue.remove(i);
+  ++queueSerial;
+  user.favourites.erase(track.id); user.stats.erase(track.id); user.removeRecent(track.path);
+  for (auto& playlist : user.playlists) {
+    std::erase(playlist.tracks, track.id);
+    if (playlist.coverTrack == track.id) playlist.coverTrack = 0;
+  }
+  if (user.settings.lastTrackId == track.id) {
+    user.settings.lastTrackId = 0; user.settings.lastTrackPath.clear();
+    user.settings.lastPositionSec = 0;
+  }
+  notifyUserChanged();
+  if (wasCurrent) { if (queue.empty()) clearCurrent(); else loadCurrent(resume); }
+}
+
 Controller::Controller() = default;
 Controller::~Controller() = default;
 
-void Controller::init() {
+void Controller::init(bool realLaunch) {
   user.load();
+  if (realLaunch) user.initializeFirstLaunch();
   lib.setFolders(user.settings.folders);
   lib.loadCache();
   snap = lib.snapshot();
@@ -28,8 +63,10 @@ void Controller::init() {
 void Controller::shutdown() {
   Log("shutting down: audio underruns this session: {}",
       static_cast<unsigned long long>(audio.underruns()));
+  Log("audio protection engaged for {} output frames", audio.protectionFrames());
   lib.cancelScan();
   saveSession();
+  CloseVisualizerSession(user.settings.visualizer);
   user.save();
   audio.shutdown();
 }
@@ -39,6 +76,7 @@ void Controller::applySettingsToEngine() {
   audio.setVolume(s.volume);
   audio.setSpeed(s.speed);
   audio.setPitch(s.pitch);
+  audio.setProtectionSettings(s.protection());
   audio.setEqEnabled(s.eqEnabled);
   for (int i = 0; i < AudioEngine::kEqBands; ++i)
     audio.setEqGain(i, s.eqGains[static_cast<size_t>(i)]);
@@ -248,7 +286,18 @@ void Controller::creditPlayback() {
   }
 }
 
-void Controller::tick(double) {
+void Controller::tick(double dt) {
+  m_protectionLogTime += std::clamp(dt, 0.0, 1.0);
+  if (m_protectionLogTime >= 5) {
+    m_protectionLogTime = 0;
+    uint64_t const frames = audio.protectionFrames();
+    if (frames != m_lastProtectionFrames) {
+      Log("audio protection active: new frames={}, speed={}, pitch={}, EQ headroom gain={}",
+          frames - m_lastProtectionFrames, audio.speed(), audio.pitch(), audio.eqHeadroomGain());
+      m_lastProtectionFrames = frames;
+    }
+  }
+  audio.setProtectionSettings(user.settings.protection());
   creditPlayback();  // account for delivered audio before advancing an ended queue occurrence
   if (m_smtc != nullptr) {
     MediaCommand const c = m_smtc->poll();

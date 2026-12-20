@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // Scrolling and virtualised lists. A ScrollView shows a window onto a taller piece of content
 // (smooth wheel / touchpad scrolling, a slim scroll bar you can drag). VirtualItems is the content
@@ -6,6 +8,7 @@
 #include "ui/Widget.h"
 
 #include <functional>
+#include <cmath>
 #include <unordered_map>
 
 namespace cr {
@@ -30,9 +33,14 @@ class ScrollView : public Widget {
   void paint(Painter& p) override;
   bool pointer(const PointerEvent& e) override;
   void hover(bool on) override;
+  bool key(const KeyEvent& e) override;
 
   void scrollTo(float y, bool animate = true);
   float offset() const { return m_pos; }
+  bool canScroll() const { return maxOffset() > 0; }
+  void stopMotion() { scrollTo(m_pos, false); }
+  bool moving() const { return m_dragging || std::abs(m_pos - m_target) > 0.01f; }
+  bool reserveScrollbar = true;  // menus reclaim the gutter when all rows fit
   bool centerVertically = false;  // content shorter than the view sits in the middle of it
   std::function<std::wstring(float offset)>
       bubbleText;  // optional: text shown next to the thumb while dragging (A..Z jump)
@@ -63,8 +71,15 @@ class VirtualItems : public Widget, public ViewportAware {
   Insets padding;
   std::function<float(float cellWidth)>
       cellHeight;  // grid cells whose height follows their (stretched) width
+  // Optional non-grid row/gap scale during departures; absent for the normal fixed-height path.
+  std::function<float(int index)> itemScale;
+  int indexAtOffset(float offset) const;
 
   void setCount(int n);
+  // Search-only keyed reconciliation. Other lists retain their existing fixed-row path.
+  void setKeys(std::vector<uint64_t> keys, bool animate, float previousScroll = 0,
+               bool staggerRemoval = false);
+  void paint(Painter& painter) override;
   int count() const { return m_count; }
   void rebind();  // the data changed: refill every visible item
 
@@ -80,12 +95,22 @@ class VirtualItems : public Widget, public ViewportAware {
   Rect cellRect(int index) const;
   void realize();
 
+  struct RowMotion {
+    uint64_t key = 0;
+    std::shared_ptr<Widget> row;
+    AnimatedFloat y{0}, alpha{1};
+  };
+  std::vector<uint64_t> m_keys;
+  std::unordered_map<int, std::shared_ptr<RowMotion>> m_rowMotion;
+  std::vector<std::shared_ptr<RowMotion>> m_departing;
+  bool m_filterEnter = false;
   int m_count = 0, m_cols = 1;
   float m_cellW = 0, m_rowH = 0, m_totalH = 0;
   float m_vTop = 0, m_vH = 0;
   int m_first = 0, m_last = -1;  // realised index range
   std::unordered_map<int, std::shared_ptr<Widget>> m_live;
   std::vector<std::shared_ptr<Widget>> m_pool;
+  std::vector<float> m_offsets, m_heights;
 };
 
 }  // namespace cr

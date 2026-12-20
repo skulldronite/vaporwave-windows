@@ -1,5 +1,8 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 #include "ui/IntroOutline.h"
+#include "ui/RowCache.h"
 
 namespace cr {
 // Owns no timer: destroying the window/tree cancels the intro and releases all lettering resources.
@@ -17,6 +20,8 @@ class Intro : public Widget {
 
  private:
   bool build();
+  void paintLettering(Painter& painter, float seconds);
+  RowCache m_letterCache;
   std::shared_ptr<Widget> m_content;
   intro_detail::Lettering m_word;
   double m_start = -1;

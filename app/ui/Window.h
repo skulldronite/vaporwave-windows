@@ -1,5 +1,5 @@
-#include <algorithm>
-#include <iterator>
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // The application window: a Win32 window with our own title bar, the graphics device, the widget
 // tree, input routing, focus, DPI, and the frame loop. The loop only draws while something is
@@ -8,12 +8,16 @@
 #include "gfx/Text.h"
 #include "ui/Automation.h"
 #include "ui/Caption.h"
+#include "ui/ThemeFade.h"
 #include "ui/Widget.h"
+#include "ui/InputNavigation.h"
 
 #include <oleidl.h>
 #include <wrl/client.h>
 
+#include <algorithm>
 #include <functional>
+#include <iterator>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -51,6 +55,10 @@ class Window : public Host, public UiaHost {
   bool create(HINSTANCE inst, const WindowOptions& opt);
   int run();
   void setRoot(std::shared_ptr<Widget> root);
+  // Shared native input entry points, also exercised by deterministic component tests.
+  void touchEvent(PointerEvent::Type type, Point pixels, bool cancelled = false);
+  void padAction(PadAction action);
+  std::function<void(PadAction)> onPadCommand;
   std::function<bool(UINT msg, WPARAM w, LPARAM l, LRESULT& result)>
       onMessage;  // first look at every window message (platform integration)
   std::function<void(double dt)>
@@ -67,6 +75,10 @@ class Window : public Host, public UiaHost {
   void requestLayout() override {
     m_dirty = true;
     m_layoutDirty = true;
+  }
+  void requestFrameAfter(double ms) override {
+    double const at = NowMs() + ms;
+    if (m_wakeAt <= 0 || at < m_wakeAt) m_wakeAt = at;
   }
   void setFocus(Widget* w) override;
   [[nodiscard]] Widget* focus() const override { return m_focus; }
@@ -107,6 +119,7 @@ class Window : public Host, public UiaHost {
         Rect const b = m_popups[i]->w->bounds();
         if (b.contains(dip))
           return m_popups[i]->w->hitTest(Point{.x = dip.x - b.x, .y = dip.y - b.y});
+        if (m_popups[i]->modal) return nullptr;
       }
       return nullptr;
     }
@@ -131,8 +144,10 @@ class Window : public Host, public UiaHost {
   void layout();
   // Win32/D3D dimensions are physical pixels; widget geometry uses floating-point DIPs.
   [[nodiscard]] Size clientSize() const {
-    return Size{.w = static_cast<float>(m_gfx.width()) / scale(),
-                .h = static_cast<float>(m_gfx.height()) / scale()};
+    RECT pixels{};
+    GetClientRect(m_hwnd, &pixels);
+    return Size{.w = static_cast<float>(pixels.right - pixels.left) / scale(),
+                .h = static_cast<float>(pixels.bottom - pixels.top) / scale()};
   }
   [[nodiscard]] Point toDip(POINT pixel) const {
     return Point{.x = static_cast<float>(pixel.x) / scale(),
@@ -142,7 +157,14 @@ class Window : public Host, public UiaHost {
   void onSize();
   void pump(bool& quit);
   void setHover(Widget* w);
-  void pointerEvent(PointerEvent::Type t, Point px, int button, float wheel = 0);
+  void pointerEvent(PointerEvent::Type t, Point px, int button, float wheel = 0, bool touch = false);
+  void pollController();
+  void tickTouch(double now);
+  void cancelTouch();
+  void focusDirection(int dx, int dy);
+  bool inputKey(KeyEvent event);
+  Widget* touchTarget(Point dip);
+  void drawControllerFocus(Painter& painter);
   void focusNext(bool back);
   int hitCode(POINT c);
   void finishAutotest();
@@ -159,14 +181,33 @@ class Window : public Host, public UiaHost {
   // over its labels
   std::vector<Widget*> m_hoverChain;
   Widget *m_hover = nullptr, *m_capture = nullptr, *m_focus = nullptr;
+  int m_backdropRelease = 0;
   CaptionButton* m_ncPressed = nullptr;
   LPCWSTR m_cursor = IDC_ARROW;
   float m_dpi = 96;
   bool m_systemDark = false;  // the system light / dark choice when the palette was last built
   bool m_kbFocus = false;
+  bool m_controllerFocus = false;
+  struct TouchState {
+    bool active = false, direct = false, scrolling = false, longPress = false;
+    Point start{}, last{}, routed{};
+    double started = 0, lastTime = 0;
+    float velocity = 0;
+    UINT32 id = 0;
+    std::weak_ptr<Widget> target, scroll;
+  } m_touch;
+  std::weak_ptr<Widget> m_inertiaScroll;
+  float m_touchVelocity = 0;
+  double m_inertiaTime = 0, m_padScanAt = 0;
+  int m_padIndex = -1;
+  bool m_padReady = false;
+  InputRepeat m_padRepeat;
+  double m_gpuWaitSince = 0;  // when the frame loop began waiting for the GPU (0: not waiting)
   bool m_dirty = true, m_layoutDirty = true, m_animating = false, m_inSizeLoop = false,
        m_trackingNc = false, m_trackingClient = false;
   uint32_t m_gfxGen = 0;
+  int m_exitCode = 0;  // the value the message loop was told to quit with
+  double m_wakeAt = 0;  // when a paced animation wants its next frame (NowMs); 0: none
   std::vector<double> m_frameTimes;  // for the HUD
   std::shared_ptr<class BenchBar> m_bench;
   std::vector<std::shared_ptr<Widget>> m_pages;
@@ -176,9 +217,12 @@ class Window : public Host, public UiaHost {
   struct Popup {
     std::shared_ptr<Widget> w;
     bool modal = false;
+    uint64_t order = 0;
     Widget* prevFocus = nullptr;
     AnimatedFloat appear{0};
+    AnimatedFloat presence{1};
   };
+  uint64_t m_popupOrder = 0;
   std::vector<std::shared_ptr<Popup>> m_popups, m_dead,
       m_closing;  // m_closing: fading out, no longer taking input
   std::unordered_map<HWND, class TextInput*> m_edits;
@@ -189,6 +233,7 @@ class Window : public Host, public UiaHost {
   std::wstring m_toastText;
   double m_toastUntil = 0;
   AnimatedFloat m_toast{0};
+  ThemeFade m_themeFade;  // light <-> dark cross-fade
   void hideTip();
   void showTip();
   static Widget* tipSource(Widget* w);

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "core/App.h"
 #include "ui/ArtDialogWidgets.h"
 #include "ui/ArtImage.h"
@@ -40,6 +42,24 @@ class CropView : public Widget {
     m_zoom = zoom;
     clampOffset();
     invalidate();
+  }
+  void rotate(unsigned turns) {
+    turns %= 4;
+    for (unsigned turn = 0; turn < turns; ++turn) {
+      DecodedImage rotated;
+      rotated.width = m_img.height; rotated.height = m_img.width;
+      rotated.bgra.resize(m_img.bgra.size());
+      for (UINT y = 0; y < m_img.height; ++y)
+        for (UINT x = 0; x < m_img.width; ++x) {
+          size_t const from = (static_cast<size_t>(y) * m_img.width + x) * 4;
+          size_t const to = (static_cast<size_t>(x) * rotated.width + m_img.height - 1 - y) * 4;
+          std::copy_n(m_img.bgra.data() + from, 4, rotated.bgra.data() + to);
+        }
+      std::copy_n(m_img.accent, 3, rotated.accent);
+      m_img = std::move(rotated);
+      float const oldX = m_ox; m_ox = -m_oy; m_oy = oldX;
+    }
+    m_bmp = MakeBitmap(H()->gfx(), m_img); clampOffset(); invalidate();
   }
   std::function<void(float)> onZoom;
 
@@ -130,19 +150,43 @@ class CropView : public Widget {
 
 }  // namespace
 
-void ShowCropper(uint64_t pid, const std::wstring& file) {
-  if (Ctl().user.findPlaylist(pid) == nullptr) return;
+void ShowImageCropper(const std::wstring& file,
+                     std::function<void(const DecodedImage&, float, float, float)> use,
+                     std::function<void()> cancel) {
   DecodedImage img = DecodeImageFile(file.c_str(), 2048);
   if (!img.ok()) {
     H()->showToast(L"That picture could not be opened");
     return;
   }
-  auto const card = std::make_shared<ModalCard>(L"Crop artwork", 400.0f);
+  class CropCard : public ModalCard {
+   public:
+    explicit CropCard(std::function<void()> close) : ModalCard(L"Crop Artwork", 400.0f), cancel(std::move(close)) {}
+    bool captureKey(const KeyEvent& e) override {
+      if (e.vk != VK_ESCAPE) return false;
+      cancel(); return true;
+    }
+    std::function<void()> cancel;
+  };
+  auto const card = std::make_shared<CropCard>(cancel);
+  card->shareModalBackdrop = true;
   auto const view = std::make_shared<CropView>(std::move(img));
   if (!view->ok()) {
     H()->showToast(L"That picture could not be shown");
     return;
   }
+  auto heading = card->children().front();
+  card->remove(heading.get());
+  auto header = std::make_shared<Stack>(false);
+  header->cross = Align::Center; header->spacing = 4;
+  heading->flex = 1; header->add(heading);
+  for (unsigned turns : {1u, 2u}) {
+    auto rotate = std::make_shared<IconButton>(L"\xE7AD", 15.0f, 30.0f,
+        [view, turns] { view->rotate(turns); }, false, L"Segoe Fluent Icons");
+    rotate->a11y.name = rotate->tooltip = turns == 1 ? L"Rotate 90 degrees" : L"Rotate 180 degrees";
+    if (turns == 2) rotate->setBadge(L"2");
+    header->add(rotate);
+  }
+  card->add(header);
   view->margin = Insets(0);
   auto const preview = std::make_shared<Stack>(true);
   preview->cross = Align::Center;
@@ -164,18 +208,24 @@ void ShowCropper(uint64_t pid, const std::wstring& file) {
   card->add(DimLabel(L"Drag to move the picture, scroll or use the slider to zoom.", 12.5f, 400));
   std::weak_ptr<CropView> const wv = view;
   card->add(ButtonRow({std::make_shared<Button>(
-                           L"Cancel", [] { H()->closePopups(); }, false),
+                           L"Cancel", std::move(cancel), false),
                        std::make_shared<Button>(
-                           L"Use image",
-                           [pid, wv] {
+                           L"Use Image",
+                           [wv, use = std::move(use)] {
                              auto const v = wv.lock();
                              if (!v) return;
-                             if (Ctl().user.findPlaylist(pid) == nullptr) {
-                               H()->closePopups();
-                               return;
-                             }
                              float sx = NAN, sy = NAN, side = NAN;
                              if (!v->cropRect(sx, sy, side)) return;
+                             use(v->image(), sx, sy, side);
+                           },
+                           true)}));
+  H()->showPopup(card, Point{.x = -1, .y = -1}, true);
+}
+
+void ShowCropper(uint64_t pid, const std::wstring& file) {
+  if (Ctl().user.findPlaylist(pid) == nullptr) return;
+  ShowImageCropper(file, [pid](const DecodedImage& image, float sx, float sy, float side) {
+                             if (Ctl().user.findPlaylist(pid) == nullptr) { H()->closePopups(); return; }
                              fs::path const out =
                                  ArtDir() /
                                  (L"pl_" + std::to_wstring(pid) + L"_" +
@@ -183,7 +233,7 @@ void ShowCropper(uint64_t pid, const std::wstring& file) {
                                       std::chrono::steady_clock::now().time_since_epoch().count() /
                                       1000) +
                                   L".png");
-                             bool const ok = SaveSquarePng(v->image(), sx, sy, side, out);
+                             bool const ok = SaveSquarePng(image, sx, sy, side, out);
                              H()->closePopups();
                              if (!ok) {
                                H()->showToast(L"The picture could not be saved");
@@ -192,9 +242,7 @@ void ShowCropper(uint64_t pid, const std::wstring& file) {
                              Ctl().user.setPlaylistImage(pid, vw::PathToUtf8(out));
                              Ctl().notifyUserChanged();
                              H()->showToast(L"Playlist artwork updated");
-                           },
-                           true)}));
-  H()->showPopup(card, Point{.x = -1, .y = -1}, true);
+                           }, [] { H()->closePopups(); });
 }
 
 }  // namespace cr::art_detail

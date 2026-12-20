@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/Cards.h"
 
 #include "ui/DefaultArt.h"
@@ -92,6 +94,7 @@ TrackRow::TrackRow() : m_img(std::make_shared<ImageView>(8.0f)) {
 }
 void TrackRow::arrange(Rect r) {
   m_bounds = r;
+  m_cache.touch();
   m_img->arrange(Rect{.x = 12, .y = 8, .w = 40, .h = 40});
   m_number->arrange(Rect{.x = 12, .y = 18, .w = 40, .h = 20});
   m_more->arrange(Rect{.x = r.w - 48, .y = 10, .w = 36, .h = 36});
@@ -111,14 +114,46 @@ void TrackRow::arrange(Rect r) {
   m_sub->arrange(Rect{.x = 64, .y = 29, .w = std::max(40.0f, tw), .h = 18});
 }
 void TrackRow::paint(Painter& p) {
+  float const current = m_currentAmount.value();
+  Color const ink = Mix(Pal().text, Pal().primary, current);
+  if (ink.r != m_titleInk.r || ink.g != m_titleInk.g || ink.b != m_titleInk.b ||
+      current != m_paintedCurrent) {
+    m_titleInk = ink;
+    m_paintedCurrent = current;
+    m_title->setColor(ink);
+    m_number->setColor(Mix(Pal().textDim, Pal().primary, current));
+    m_cache.touch();
+  }
+  if (m_removalStart > 0) {
+    float const progress = EaseFastOutSlowIn(
+        static_cast<float>(std::clamp((FrameTimeMs() - m_removalStart) / kRemovalMs, 0.0, 1.0)));
+    p.pushClip(localBounds());
+    p.pushOpacity(1 - progress, localBounds());
+    p.save();
+    p.translate(-12 * progress, 0);
+    paintLive(p);
+    p.restore();
+    p.popOpacity();
+    p.popClip();
+    invalidateLayout();
+    return;
+  }
+  bool const settled = m_hover.value() == 0.0f && !m_hover.moving() && m_ringStart <= 0 &&
+                       !m_ringPresence.moving() && m_more->atRest() && !m_currentAmount.moving();
+  m_cache.paint(p, Size{.w = m_bounds.w, .h = m_bounds.h}, settled,
+                [this](Painter& q) { paintLive(q); });
+}
+void TrackRow::paintLive(Painter& p) {
   float const hv = m_hover.value();
   if (m_highlight) p.fillRound(localBounds(), 12, Pal().primarySoft);
-  if (m_current) p.fillRound(localBounds(), 12, Pal().primaryFaint);
+  float const current = m_currentAmount.value();
+  if (current > 0)
+    p.fillRound(localBounds(), 12, WithAlpha(Pal().primaryFaint, Pal().primaryFaint.a * current));
   if (hv > 0.01f)
     p.fillRound(localBounds(), 12,
                 WithAlpha(Pal().dark ? Color{.r = 1, .g = 1, .b = 1, .a = 1}
                                      : Color{.r = 0, .g = 0, .b = 0, .a = 1},
-                          0.06f * hv));
+                          0.06f * hv * (1 - current)));
   paintChildren(p);
   if (m_showHeart) {
     Rect const h = heartRect();
@@ -132,10 +167,12 @@ void TrackRow::paint(Painter& p) {
     l->GetMetrics(&tm);
     p.drawText(l.Get(), Point{.x = h.x, .y = h.y + (h.h - tm.height) / 2},
                m_fav ? Pal().primary : WithAlpha(Pal().textDim, 0.55f + 0.45f * hv));
-    if (m_ringStart > 0) {  // un-favouriting: a ring runs round the heart; click again to keep it
+    float const presence = m_ringPresence.value();
+    if (presence > 0) {  // keep the outgoing ring alive while cancellation animates
       float const prog =
-          static_cast<float>(std::clamp((FrameTimeMs() - m_ringStart) / kRingMs, 0.0, 1.0));
-      const float cx = h.x + h.w / 2, cy = h.y + h.h / 2, rad = h.w / 2 - 1;
+          static_cast<float>(std::clamp((FrameTimeMs() - m_ringDrawStart) / kRingMs, 0.0, 1.0));
+      const float cx = h.x + h.w / 2, cy = h.y + h.h / 2;
+      float const rad = (h.w / 2 - 1) * (0.85f + 0.15f * presence);
       const float circ = 6.2831853f * rad, w = 2.0f;
       D2D1_STROKE_STYLE_PROPERTIES const sp = D2D1::StrokeStyleProperties(
           D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND, D2D1_LINE_JOIN_ROUND,
@@ -147,17 +184,45 @@ void TrackRow::paint(Painter& p) {
       ComPtr<ID2D1Factory1> fac1;
       fac.As(&fac1);
       if ((fac1 != nullptr) && SUCCEEDED(fac1->CreateStrokeStyle(sp, dashes, 2, &st))) {
-        p.strokeCircle(Point{.x = cx, .y = cy}, rad, w, st.Get(), Pal().primary, -90.0f);
+        p.strokeCircle(Point{.x = cx, .y = cy}, rad, w, st.Get(),
+                       WithAlpha(Pal().primary, presence), -90.0f);
       }
       invalidate();  // keep animating while it runs
     }
   }
 }
 void TrackRow::hover(bool on) {
-  m_hover.animateTo(on ? 1.0f : 0.0f, 110);
+  if (!on) H()->setCursor(IDC_ARROW);
+  m_hover.animateTo(on ? 1.0f : 0.0f, on ? 145.0f : 180.0f);
   invalidate();
 }
 bool TrackRow::pointer(const PointerEvent& e) {
+  if (e.type == PointerEvent::Move) {
+    if (!m_more->bounds().contains(e.pos))
+      H()->setCursor(m_showHeart && heartRect().contains(e.pos) ? IDC_HAND : IDC_ARROW);
+    if (m_down) {
+      invalidate();
+      return true;
+    }
+  }
+  if (e.type == PointerEvent::Leave && m_down) {
+    m_down = false;
+    invalidate();
+    return true;
+  }
+  if (m_removalStart > 0) return true;
+  if (e.type == PointerEvent::Down && e.button == 1) {
+    m_down = true;
+    H()->capture(this);
+    invalidate();
+    return true;
+  }
+  if (e.type == PointerEvent::Up && e.button == 1) {
+    if (!m_down) return false;
+    m_down = false;
+    H()->capture(nullptr);
+    invalidate();
+  }
   if (e.type == PointerEvent::Up && e.button == 1 && m_showHeart && heartRect().contains(e.pos)) {
     if (onHeart) onHeart();
     return true;
@@ -172,31 +237,69 @@ bool TrackRow::pointer(const PointerEvent& e) {
   }
   return e.type == PointerEvent::Down && (e.button == 1 || e.button == 2);
 }
+void TrackRow::setRemovalStart(double start) {
+  m_removalStart = start;
+  focusable = a11y.enabled = start <= 0;
+  m_more->setEnabled(start <= 0);
+}
+Widget* TrackRow::hitTest(Point point) {
+  if (m_removalStart > 0) return localBounds().contains(point) ? this : nullptr;
+  return Widget::hitTest(point);
+}
 void TrackRow::setHeart(bool show, bool filled, double ringStartMs) {
-  if (m_showHeart != show) invalidateLayout();
-  m_showHeart = show;
+  if (m_showHeart != show) {
+    m_showHeart = show;
+    // the duration and the texts make room for the heart: place them now, not at some later
+    // layout pass, or the first frames draw the duration under the heart
+    if (m_bounds.w > 0) arrange(m_bounds);
+    invalidateLayout();
+  }
   m_fav = filled;
+  if (ringStartMs != m_ringStart) {
+    if (ringStartMs > 0) m_ringDrawStart = ringStartMs;
+    m_ringPresence.animateTo(ringStartMs > 0 ? 1.0f : 0.0f, 180);
+  }
   m_ringStart = ringStartMs;
+  m_cache.touch();
   invalidate();
 }
 void TrackRow::setCurrent(bool cur) {
-  if (cur == m_current) return;
-  m_current = cur;
-  m_number->style.weight = cur ? 700 : 400;
-  m_number->accent = cur;
-  if (cur) {
-    m_title->setColor(Pal().primary);
+  if (!m_currentReady) {
+    m_currentAmount.set(cur ? 1.0f : 0.0f);
+    m_currentReady = true;
+  } else if (cur != m_current) {
+    m_currentAmount.animateTo(cur ? 1.0f : 0.0f, 240);
   } else {
-    m_title->resetColor();
+    return;
   }
+  m_current = cur;
+  m_cache.touch();
+  m_number->style.weight = cur ? 700 : 400;
+  m_number->accent = false;
   invalidate();
 }
 void TrackRow::setNumber(const std::wstring& number) {
   m_number->setTextNoLayout(number);
   m_number->visible = !number.empty();
   m_img->visible = number.empty();
+  m_cache.touch();
 }
 void TrackRow::setData(const ItemData& d, bool fav) {
+  if (d.identity != m_identity ||
+      (!d.identity && (d.title != m_title->text() || d.subtitle != m_sub->text()))) {
+    m_identity = d.identity;
+    m_ringStart = m_ringDrawStart = 0;
+    m_ringPresence.set(0);
+    m_currentReady = false;
+    m_currentAmount.set(0);
+    m_current = false;
+  }
+  // Preserve input capture when a notification rebinds the same track.
+  if (!m_currentReady) {
+    if (m_down) H()->capture(nullptr);
+    m_down = false;
+  }
+  m_cache.touch();
   m_title->setTextNoLayout(d.title);
   m_sub->setTextNoLayout(d.subtitle);
   m_album->setTextNoLayout(d.extra);
@@ -217,8 +320,10 @@ void TrackRow::setData(const ItemData& d, bool fav) {
   std::string const key = m_key;
   H()->images().request(key, d.imageLoader, [wk, key = key, token]() {
     auto const self = wk.lock();
-    if (self && H() && token == self->m_token && key == self->m_key)
+    if (self && H() && token == self->m_token && key == self->m_key) {
       self->m_img->setBitmap(H()->images().peek(key));
+      self->m_cache.touch();
+    }
   });
 }
 

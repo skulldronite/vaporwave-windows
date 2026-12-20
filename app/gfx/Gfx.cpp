@@ -1,5 +1,9 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "gfx/Gfx.h"
 
+#include "gfx/LagLog.h"
+#include "gfx/WindowTrace.h"
 #include "util/Log.h"
 
 #pragma comment(lib, "d3d11.lib")
@@ -44,6 +48,7 @@ bool Gfx::createDevice(bool warp) {
   m_dev.Reset();
   m_ctx.Reset();
   m_d2dDev.Reset();
+  m_aux.Reset();
   m_dc.Reset();
   HRESULT const hr =
       D3D11CreateDevice(nullptr, warp ? D3D_DRIVER_TYPE_WARP : D3D_DRIVER_TYPE_HARDWARE, nullptr,
@@ -56,71 +61,27 @@ bool Gfx::createDevice(bool warp) {
   if (FAILED(m_d2dDev->CreateDeviceContext(D2D1_DEVICE_CONTEXT_OPTIONS_NONE, &m_dc))) return false;
   m_dc->SetTextAntialiasMode(
       D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);  // ClearType is not available in a flip-model swap chain
+  // Natural mode can still quantize vertical glyph coverage even with NO_SNAP. Symmetric
+  // antialiasing gives fractional baselines coverage on both axes during scroll/transitions.
+  ComPtr<IDWriteRenderingParams> defaults, smooth;
+  if (SUCCEEDED(m_dw->CreateRenderingParams(&defaults)) &&
+      SUCCEEDED(static_cast<IDWriteFactory*>(m_dw.Get())->CreateCustomRenderingParams(
+          defaults->GetGamma(), defaults->GetEnhancedContrast(), defaults->GetClearTypeLevel(),
+          defaults->GetPixelGeometry(), DWRITE_RENDERING_MODE_NATURAL_SYMMETRIC, &smooth)))
+    m_dc->SetTextRenderingParams(smooth.Get());
   return true;
 }
 
-bool Gfx::createSwapChain() {
-  ComPtr<IDXGIDevice1> dxgi;
-  m_dev.As(&dxgi);
-  ComPtr<IDXGIAdapter> adapter;
-  dxgi->GetAdapter(&adapter);
-  ComPtr<IDXGIFactory2> fac;
-  adapter->GetParent(IID_PPV_ARGS(&fac));
-  DXGI_SWAP_CHAIN_DESC1 sd{};
-  sd.Width = m_w;
-  sd.Height = m_h;
-  sd.Format = DXGI_FORMAT_B8G8R8A8_UNORM;
-  sd.SampleDesc.Count = 1;
-  sd.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
-  sd.BufferCount = 2;
-  sd.Scaling = DXGI_SCALING_NONE;
-  sd.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
-  sd.AlphaMode = DXGI_ALPHA_MODE_IGNORE;
-  sd.Flags = DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT;
-  m_sc.Reset();
-  if (FAILED(fac->CreateSwapChainForHwnd(m_dev.Get(), m_hwnd, &sd, nullptr, nullptr, &m_sc)))
-    return false;
-  fac->MakeWindowAssociation(m_hwnd, DXGI_MWA_NO_ALT_ENTER);
-  ComPtr<IDXGISwapChain2> sc2;
-  m_sc.As(&sc2);
-  sc2->SetMaximumFrameLatency(1);
-  if (m_waitable != nullptr) CloseHandle(m_waitable);
-  m_waitable = sc2->GetFrameLatencyWaitableObject();
-  createTarget();
-  return m_target != nullptr;
-}
-
-void Gfx::createTarget() {
-  m_target.Reset();
-  ComPtr<IDXGISurface> surf;
-  if (FAILED(m_sc->GetBuffer(0, IID_PPV_ARGS(&surf)))) return;
-  m_dc->CreateBitmapFromDxgiSurface(
-      surf.Get(),
-      D2D1::BitmapProperties1(
-          D2D1_BITMAP_OPTIONS_TARGET | D2D1_BITMAP_OPTIONS_CANNOT_DRAW,
-          D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_IGNORE)),
-      &m_target);
-}
-
-void Gfx::resize(UINT w, UINT h) {
-  w = std::max<UINT>(1, w);
-  h = std::max<UINT>(1, h);
-  if ((m_sc == nullptr) || (w == m_w && h == m_h)) return;
-  m_w = w;
-  m_h = h;
-  m_dc->SetTarget(nullptr);
-  m_target.Reset();
-  HRESULT const hr = m_sc->ResizeBuffers(0, w, h, DXGI_FORMAT_UNKNOWN,
-                                         DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT);
-  if (FAILED(hr)) {
-    recoverDevice();
-    return;
+ID2D1DeviceContext* Gfx::aux() {
+  if ((m_aux == nullptr) && (m_d2dDev != nullptr) &&
+      SUCCEEDED(m_d2dDev->CreateDeviceContext(D2D1_DEVICE_CONTEXT_OPTIONS_NONE, &m_aux)))
+  {
+    m_aux->SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);
+    ComPtr<IDWriteRenderingParams> params;
+    m_dc->GetTextRenderingParams(&params);
+    m_aux->SetTextRenderingParams(params.Get());
   }
-  ComPtr<IDXGISwapChain2> sc2;
-  m_sc.As(&sc2);
-  if (m_waitable != nullptr) CloseHandle(m_waitable);
-  m_waitable = sc2->GetFrameLatencyWaitableObject();
-  createTarget();
+  return m_aux.Get();
 }
 
 bool Gfx::begin(float dpi) {
@@ -132,16 +93,71 @@ bool Gfx::begin(float dpi) {
   return true;
 }
 
-void Gfx::end() {
-  if (!m_inFrame) return;
+bool Gfx::end() {
+  if (!m_inFrame) return false;
   m_inFrame = false;
   HRESULT hr = m_dc->EndDraw();
-  if (hr == D2DERR_RECREATE_TARGET) {
-    recoverDevice();
-    return;
+  if (FAILED(hr)) {
+    if (hr == D2DERR_RECREATE_TARGET) recoverDevice();
+    return false;
   }
-  hr = m_sc->Present(1, 0);
-  if (hr == DXGI_ERROR_DEVICE_REMOVED || hr == DXGI_ERROR_DEVICE_RESET) recoverDevice();
+  trackGpu();
+  {
+    lag::Span const present("Present", 20);
+    window_trace::Step const trace("Present");
+    hr = m_sc->Present(1, 0);
+  }
+  if (FAILED(hr)) {
+    if (hr == DXGI_ERROR_DEVICE_REMOVED || hr == DXGI_ERROR_DEVICE_RESET) recoverDevice();
+    return false;
+  }
+  // Only attach a replacement after it contains a successfully presented complete frame.
+  m_comp.resize(m_w, m_h);
+  if (!m_comp.apply(m_dc.Get(), m_displayedChain.Get() != m_sc.Get() ? m_sc.Get() : nullptr)) return false;
+  m_displayedChain = m_sc;
+  return true;
+}
+
+void Gfx::pollGpu() {
+  if (m_ctx == nullptr) return;
+  while (!m_gpuFrames.empty() &&
+         m_ctx->GetData(m_gpuFrames.front().done.Get(), nullptr, 0,
+                        D3D11_ASYNC_GETDATA_DONOTFLUSH) == S_OK)
+    m_gpuFrames.pop_front();  // finished
+}
+
+bool Gfx::gpuBusy() {
+  pollGpu();
+  return m_gpuFrames.size() >= kMaxFramesInFlight;
+}
+
+void Gfx::waitForGpu(int maxMs) {
+  auto const give_up = std::chrono::steady_clock::now() + std::chrono::milliseconds(maxMs);
+  while (gpuBusy() && std::chrono::steady_clock::now() < give_up)
+    Sleep(1);
+}
+
+void Gfx::trackGpu() {
+  if (m_dev == nullptr || m_ctx == nullptr) return;
+  auto const now = std::chrono::steady_clock::now();
+  pollGpu();
+  if (lag::Enabled() && !m_gpuFrames.empty()) {
+    auto const age = std::chrono::duration_cast<std::chrono::milliseconds>(
+                         now - m_gpuFrames.front().issued)
+                         .count();
+    if (age > 120 && now - m_gpuLogged > std::chrono::milliseconds(500)) {
+      m_gpuLogged = now;
+      lag::Note("GPU is behind: the oldest unfinished frame was sent {} ms ago, {} frames waiting",
+                age, m_gpuFrames.size());
+    }
+  }
+  D3D11_QUERY_DESC const desc{.Query = D3D11_QUERY_EVENT, .MiscFlags = 0};
+  GpuFrame frame;
+  if (m_gpuFrames.size() < 8 && SUCCEEDED(m_dev->CreateQuery(&desc, &frame.done))) {
+    m_ctx->End(frame.done.Get());
+    frame.issued = now;
+    m_gpuFrames.push_back(std::move(frame));
+  }
 }
 
 bool Gfx::recoverDevice() {
@@ -150,9 +166,13 @@ bool Gfx::recoverDevice() {
   m_inFrame = false;
   if (m_dc != nullptr) m_dc->SetTarget(nullptr);
   m_target.Reset();
+  m_comp.release();
   m_sc.Reset();
+  m_displayedChain.Reset();
+  m_aux.Reset();
   m_dc.Reset();
   m_d2dDev.Reset();
+  m_gpuFrames.clear();
   m_ctx.Reset();
   m_dev.Reset();
   if (!createDevice(warp) && !createDevice(true)) return false;
@@ -168,9 +188,13 @@ void Gfx::release() {
     m_waitable = nullptr;
   }
   m_target.Reset();
+  m_comp.release();
   m_sc.Reset();
+  m_displayedChain.Reset();
+  m_aux.Reset();
   m_dc.Reset();
   m_d2dDev.Reset();
+  m_gpuFrames.clear();
   m_ctx.Reset();
   m_dev.Reset();
 }

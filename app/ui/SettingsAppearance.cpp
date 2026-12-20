@@ -1,4 +1,9 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/SettingsInternal.h"
+
+#include <algorithm>
+#include <cwctype>
 
 namespace cr::settings_detail {
 
@@ -11,48 +16,51 @@ void SettingsPage::buildAppearance() {
   const vw::Settings& st = Ctl().user.settings;
   m_editMode = Pal().dark ? 1 : 0;
 
+  // the theme: three little pictures of the app. The accent colour below belongs to whichever of
+  // Light and Dark is showing, so choosing a tile is also choosing which colour you are editing.
   card->add(DimLabel(L"Theme"));
-  m_theme = std::make_shared<Pills>(std::vector<std::wstring>{L"System", L"Light", L"Dark"},
-                                    [this](int i) {
-                                      Ctl().user.settings.appearance = i;
-                                      Ctl().user.markDirty();
-                                      H()->applyTheme();
-                                      m_editMode = Pal().dark ? 1 : 0;
-                                      loadEditedColour();
-                                      highlight();
-                                    });
-  card->add(m_theme);
+  auto const tiles = std::make_shared<PresetRow>();
+  tiles->rowHeight = ThemeTile::kHeight;
+  tiles->gap = 12;
+  const std::pair<const wchar_t*, ThemeTile::Look> looks[] = {{L"System", ThemeTile::Look::System},
+                                                              {L"Light", ThemeTile::Look::Light},
+                                                              {L"Dark", ThemeTile::Look::Dark}};
+  for (int i = 0; i < 3; ++i) {
+    m_themeTiles[static_cast<size_t>(i)] =
+        std::make_shared<ThemeTile>(looks[i].first, looks[i].second, [this, i] {
+          Ctl().user.settings.appearance = i;
+          Ctl().user.markDirty();
+          H()->applyTheme();
+          m_editMode = Pal().dark ? 1 : 0;
+          loadEditedColour();
+          highlight();
+        });
+    tiles->add(m_themeTiles[static_cast<size_t>(i)]);
+  }
+  card->add(tiles);
 
-  m_oled = SwitchRow(L"OLED black", L"Pure black backgrounds, to save power on OLED screens.",
-                     st.oled, [](bool on) {
-                       Ctl().user.settings.oled = on;
-                       Ctl().user.markDirty();
-                       H()->applyTheme();
-                     });
-  card->add(m_oled);
-
+  // the accent colour of the theme that is showing
   auto const head = std::make_shared<Stack>(false);
   head->cross = Align::Center;
-  auto const lbl = DimLabel(L"Colour theme");
-  lbl->flex = 1;
+  auto const lbl = DimLabel(L"Accent Colour");
   head->add(lbl);
-  m_modeTabs = std::make_shared<Pills>(std::vector<std::wstring>{L"Light", L"Dark"}, [this](int m) {
-    m_editMode = m;
-    loadEditedColour();
-    highlight();
-  });
-  head->add(m_modeTabs);
   card->add(head);
-  m_hint = DimLabel(L"", 12.5f, 400);
-  card->add(m_hint);
-  m_kinds = std::make_shared<Pills>(std::vector<std::wstring>{L"Default", L"Neon Pink", L"Custom"},
-                                    [this](int k) {
-                                      Ctl().user.settings.colorKind[m_editMode] = k;
-                                      Ctl().user.markDirty();
-                                      if (m_editMode == (Pal().dark ? 1 : 0)) H()->applyTheme();
-                                      highlight();
-                                    });
-  card->add(m_kinds);
+  auto const chips = std::make_shared<PresetRow>();
+  chips->rowHeight = 44;
+  chips->gap = 10;
+  const wchar_t* const kindNames[] = {L"Default", L"Vaporwave", L"Custom"};
+  for (int k = 0; k < 3; ++k) {
+    auto const chip = std::make_shared<PresetButton>(kindNames[k], [this, k] {
+      Ctl().user.settings.colorKind[m_editMode] = k;
+      Ctl().user.markDirty();
+      H()->applyTheme();
+      highlight();
+    });
+    chip->a11y.name = std::wstring(kindNames[k]) + L" accent colour";
+    m_kindChips[static_cast<size_t>(k)] = chip;
+    chips->add(chip);
+  }
+  card->add(chips);
 
   // the custom colour
   m_custom = std::make_shared<Stack>(true);
@@ -79,14 +87,20 @@ void SettingsPage::buildAppearance() {
   m_hex->onChange = [this](const std::wstring& t0) {
     if (m_syncing) return;
     std::wstring t = t0;
+    while (!t.empty() && std::iswspace(t.back()))
+      t.pop_back();
+    size_t const first = t.find_first_not_of(L" \t\r\n");
+    if (first == std::wstring::npos) return;
+    t.erase(0, first);
     if (!t.empty() && t[0] == L'#') t.erase(0, 1);
     if (t.size() != 6) return;
-    wchar_t* end = nullptr;
-    unsigned long const rgb = wcstoul(t.c_str(), &end, 16);
-    if (!end || *end) return;
+    // only hex digits: wcstoul would also take a sign, spaces or a "0x" prefix
+    if (!std::ranges::all_of(t, [](wchar_t ch) { return ch < 128 && std::iswxdigit(ch) != 0; }))
+      return;
+    unsigned long const rgb = wcstoul(t.c_str(), nullptr, 16);
     ToHsv(Rgb(static_cast<uint32_t>(rgb)), m_h, m_s, m_v);
     m_picker->set(m_h, m_s, m_v);
-    applyCustom(true, false);
+    applyCustom(false, true);  // keep what the user typed; save the colour and apply the theme
   };
   pick->add(m_hex);
   auto const presets = std::make_shared<Stack>(false);
@@ -108,24 +122,40 @@ void SettingsPage::buildAppearance() {
   auto const reset = std::make_shared<Button>(L"Reset", [this] { resetColour(); }, false);
   pick->add(reset);
   m_custom->add(pick);
-  card->add(m_custom);
+  m_customReveal = std::make_shared<Reveal>(m_custom);  // opens with an animation
+  card->add(m_customReveal);
 
-  card->add(SwitchRow(L"Album art colours", L"Now Playing takes its accent from the song's cover.",
+  card->add(SwitchRow(L"Album Art Colours", L"Now Playing takes its accent from the song's cover.",
                       st.artColors, [](bool on) {
                         Ctl().user.settings.artColors = on;
                         Ctl().user.markDirty();
                       }));
-  card->add(SwitchRow(L"Album art colours on the player bar",
+  card->add(SwitchRow(L"Album Art Colours on the Player Bar",
                       L"The bar's buttons and sliders take the cover's colour too.",
                       st.barArtColors, [](bool on) {
                         Ctl().user.settings.barArtColors = on;
                         Ctl().user.markDirty();
                       }));
-  card->add(SwitchRow(L"Skip intro animation", L"Go straight to your library when the app starts.",
+  card->add(SwitchRow(L"Skip Intro", L"Go straight to your library when the app starts.",
                       st.skipSplash, [](bool on) {
                         Ctl().user.settings.skipSplash = on;
                         Ctl().user.markDirty();
                       }));
+  card->add(SwitchRow(L"Enable Visualizer Tuning",
+                      L"Show the Visualizer Tuner controls in FX Studio.", st.visualizer.enabled,
+                      [](bool on) {
+                        Ctl().user.settings.visualizer.enabled = on;
+                        Ctl().user.markDirty();
+                        Widget::invalidateLayout();
+                      }));
+  card->add(SwitchRow(
+      L"Visualizer Gradients",
+      L"Blend colours across the visualizer. Turn off to use shades of your accent colour.",
+      st.visualizerGradients, [](bool on) {
+        Ctl().user.settings.visualizerGradients = on;
+        Ctl().user.markDirty();
+        Widget::invalidate();
+      }));
   fold->addSection(card, false, 0);
   loadEditedColour();
 }
@@ -176,25 +206,45 @@ void SettingsPage::resetColour() {
 
 void SettingsPage::highlight() {
   const vw::Settings& st = Ctl().user.settings;
-  m_theme->select(st.appearance);
-  m_modeTabs->select(m_editMode);
-  m_kinds->select(st.colorKind[m_editMode]);
-  bool const dark = Pal().dark;
-  bool const custom = st.colorKind[m_editMode] == 2;
-  if (m_oled->visible != dark || m_custom->visible != custom) {
-    m_oled->visible = dark;
-    m_custom->visible = custom;
-    invalidateLayout();
+  auto const custom = [&](int mode) {
+    return Color{
+        .r = st.customRgb[mode][0], .g = st.customRgb[mode][1], .b = st.customRgb[mode][2], .a = 1};
+  };
+  // the tiles show the two themes the way they are set up now
+  auto const kind = [&](int mode) { return static_cast<ColorKind>(st.colorKind[mode]); };
+  Palette const light = BuildPalette(false, kind(0), custom(0));
+  Palette const dark = BuildPalette(true, kind(1), custom(1));
+  for (int i = 0; i < 3; ++i) {
+    m_themeTiles[static_cast<size_t>(i)]->setChosen(st.appearance == i);
+    m_themeTiles[static_cast<size_t>(i)]->setPalettes(light, dark);
   }
-  bool const now = m_editMode == (dark ? 1 : 0);
-  const wchar_t* hint = nullptr;
-  if (now)
-    hint = m_editMode != 0 ? L"Used while the app is dark." : L"Used while the app is light.";
-  else
-    hint = m_editMode != 0 ? L"Used when the app is dark. You are in light mode right now."
-                           : L"Used when the app is light. You are in dark mode right now.";
-  m_hint->setText(hint);
+  // the accent choices, each with its own colour for the theme being edited
+  bool const editDark = m_editMode == 1;
+  m_kindChips[0]->setDot(BuildPalette(editDark, ColorKind::Default, Color{}).primary);
+  m_kindChips[1]->setDot(BuildPalette(editDark, ColorKind::NeonPink, Color{}).primary);
+  m_kindChips[2]->setDot(custom(m_editMode));
+  for (int k = 0; k < 3; ++k)
+    m_kindChips[static_cast<size_t>(k)]->setActive(st.colorKind[m_editMode] == k);
+  bool const isCustom = st.colorKind[m_editMode] == 2;
+  showCustom(isCustom);
   invalidate();
+}
+
+// the colour picker opens and closes with an animation; when the user opens it, the page follows
+// its growth so the picker is in view without scrolling by hand
+void SettingsPage::showCustom(bool on) {
+  bool const first = !m_customShown;
+  m_customShown = true;
+  if (!first && m_customReveal->isOpen() == on) return;
+  m_customReveal->setOpen(on, !first);
+  if (on && !first) m_followReveal = true;
+}
+
+void SettingsPage::followReveal() {
+  float const viewH = scroll->bounds().h;
+  float const top = m_customReveal->toWindow(Point{}).y - scroll->toWindow(Point{}).y;
+  float const bottom = top + m_customReveal->shownHeight() + 24;  // a little air under it
+  if (bottom > viewH) scroll->scrollTo(scroll->offset() + bottom - viewH, false);
 }
 
 }  // namespace cr::settings_detail

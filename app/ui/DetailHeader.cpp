@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/DetailHeader.h"
 
 #include "ui/Icons.h"
@@ -63,7 +65,7 @@ class DetailHeader : public Widget {
  public:
   Size measure(Size avail) override {
     Size const natural = m_kids[3]->desired(Size{.w = 10000, .h = avail.h});
-    bool const wide = avail.w >= natural.w + 654;
+    bool const wide = natural.h == 0 || avail.w >= natural.w + 654;
     float const rows = m_kids[3]->desired(Size{.w = std::max(1.0f, avail.w - 96), .h = avail.h}).h;
     float const infoWidth = std::max(1.0f, avail.w - 326 - (wide ? natural.w + 8 : 0));
     float const top =
@@ -73,7 +75,7 @@ class DetailHeader : public Widget {
   void arrange(Rect r) override {
     m_bounds = r;
     Size const natural = m_kids[3]->desired(Size{.w = 10000, .h = r.h});
-    bool const wide = r.w >= natural.w + 654;
+    bool const wide = natural.h == 0 || r.w >= natural.w + 654;
     float const room = std::max(1.0f, r.w - 96);
     Size const actions = m_kids[3]->desired(Size{.w = wide ? natural.w : room, .h = r.h});
     float const infoWidth = std::max(1.0f, r.w - 326 - (wide ? actions.w + 8 : 0));

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // UI-independent application logic: owns the audio engine, library, user data and queue, and
 // orchestrates playback (load / next / previous / credit plays / session restore). The WinUI layer
@@ -26,7 +28,7 @@ class Controller {
   Controller(Controller&&) = delete;
   Controller& operator=(Controller&&) = delete;
 
-  void init();  // loads user data + library cache, starts audio, restores the last track
+  void init(bool realLaunch = false);  // loads data, starts audio/scan, restores the last track
   void shutdown();
 
   // Called regularly by the UI (about 30 times a second): polls the engine, advances the queue,
@@ -96,6 +98,8 @@ class Controller {
     if (onToast) onToast(text);
   }
   void saveSession();
+  void metadataChanged(const Track& track);
+  void trackDeleted(const Track& track, bool resume);
 
  private:
   void loadCurrent(bool autoplay, double startSec = 0.0);
@@ -112,6 +116,8 @@ class Controller {
   bool m_muted = false;
   float m_preMuteVolume = 0.85f;
   bool m_wasPlaying = false;
+  double m_protectionLogTime = 0;
+  uint64_t m_lastProtectionFrames = 0;
 };
 
 }  // namespace vw

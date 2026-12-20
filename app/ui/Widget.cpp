@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/Widget.h"
 
 #include <algorithm>
@@ -76,7 +78,7 @@ void Widget::paint(Painter& p) {
 }
 void Widget::paintChildren(Painter& p) const {
   for (auto const& k : m_kids) {
-    if (!k->visible) continue;
+    if (!k->visible || k->occluded) continue;
     p.save();
     p.translate(k->m_bounds.x, k->m_bounds.y);
     k->paint(p);

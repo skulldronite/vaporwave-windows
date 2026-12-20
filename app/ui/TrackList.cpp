@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/TrackList.h"
 
 #include "core/App.h"
@@ -34,7 +36,7 @@ TrackList::TrackList(bool album, std::shared_ptr<Widget> leading)
     setContent(MakeTrackSections(std::move(leading), m_items));
     a11y.role = Role::Pane;
     m_items->a11y.role = Role::List;
-    m_items->a11y.name = L"All songs";
+    m_items->a11y.name = L"All Songs";
   } else {
     setContent(m_items);
     a11y.role = Role::List;
@@ -43,7 +45,7 @@ TrackList::TrackList(bool album, std::shared_ptr<Widget> leading)
   bubbleText = [this](float offset) -> std::wstring {
     if (m_album || m_idx.empty() || !bubbleFor) return L"";
     float const leadingHeight = m_items->parent() == this ? 0.0f : m_items->bounds().y;
-    int const pos = std::clamp(static_cast<int>((offset - leadingHeight - 4) / 58.0f), 0,
+    int const pos = std::clamp(m_items->indexAtOffset(offset - leadingHeight), 0,
                                static_cast<int>(m_idx.size()) - 1);
     return bubbleFor(pos);
   };
@@ -52,11 +54,40 @@ TrackList::TrackList(bool album, std::shared_ptr<Widget> leading)
 void TrackList::setIndices(std::vector<int> idx, bool keepScroll,
                            std::vector<size_t> playlistPositions) {
   float const off = offset();
+  if (H() && m_boundSnapshot && H()->focus()) {
+    for (size_t pos = 0; pos < m_idx.size(); ++pos) {
+      auto* row = m_items->realized(static_cast<int>(pos));
+      if (!row) continue;
+      for (auto* focus = H()->focus(); focus != nullptr; focus = focus->parent()) {
+        if (focus == row) {
+          m_restoreFocusId = m_boundSnapshot->tracks[static_cast<size_t>(m_idx[pos])].id;
+          H()->setFocus(nullptr);
+          break;
+        }
+      }
+    }
+  }
   m_idx = std::move(idx);
+  m_boundSnapshot = Ctl().snap;
+  std::erase_if(m_removing, [this](auto const& entry) {
+    return !Ctl().snap || std::ranges::none_of(m_idx, [&](int index) {
+      return Ctl().snap->tracks[static_cast<size_t>(index)].id == entry.first;
+    });
+  });
+  if (m_removing.empty()) m_items->itemScale = {};
   m_playlistPositions = std::move(playlistPositions);
   m_albumRows =
-      m_album && Ctl().snap ? BuildAlbumRows(*Ctl().snap, m_idx) : std::vector<AlbumRowEntry>{};
-  m_items->setCount(static_cast<int>(m_album ? m_albumRows.size() : m_idx.size()));
+      m_album && Ctl().snap ? BuildAlbumRows(*Ctl().snap, m_idx, groupDiscs)
+                           : std::vector<AlbumRowEntry>{};
+  if (animateFiltering && !m_album) {
+    std::vector<uint64_t> keys;
+    keys.reserve(m_idx.size());
+    if (Ctl().snap)
+      for (int index : m_idx) keys.push_back(Ctl().snap->tracks[static_cast<size_t>(index)].id);
+    m_items->setKeys(std::move(keys), true, keepScroll ? 0 : off);
+  } else {
+    m_items->setCount(static_cast<int>(m_album ? m_albumRows.size() : m_idx.size()));
+  }
   scrollTo(keepScroll ? off : 0, false);
 }
 
@@ -64,10 +95,24 @@ void TrackList::rebind() {
   m_items->rebind();
 }
 
+void TrackList::setSections(std::shared_ptr<Widget> hero, std::shared_ptr<Widget> toolbar,
+                             std::shared_ptr<Widget> leading, std::shared_ptr<Widget> footer) {
+  // Detach the reusable rows before replacing their old content parent.
+  if (m_items->parent()) m_items->parent()->remove(m_items.get());
+  std::shared_ptr<Widget> body = m_items;
+  if (leading) body = MakeTrackSections(std::move(leading), body);
+  if (footer) body = MakeTrackSections(body, std::move(footer));
+  setContent(MakeStickyTrackSections(std::move(hero), std::move(toolbar), body));
+  a11y.role = Role::Pane;
+  m_items->a11y.role = Role::List;
+  m_items->a11y.name = L"All Songs";
+}
+
 void TrackList::bindRow(TrackRow& row, int pos) {
   if (!Ctl().snap || pos < 0 || std::cmp_greater_equal(pos, m_idx.size())) return;
   const vw::Track& t = Ctl().snap->tracks[static_cast<size_t>(m_idx[static_cast<size_t>(pos)])];
   ItemData d;
+  d.identity = t.id;
   d.title = Wide(t.title);
   d.subtitle = Wide(t.artist);
   d.extra = Wide(t.album);
@@ -79,6 +124,8 @@ void TrackList::bindRow(TrackRow& row, int pos) {
   row.setCurrent(IsCurrent(t.id));
   vw::TrackId const id = t.id;
   row.setHeart(showHeart, Ctl().user.isFavourite(id), ringStart ? ringStart(id) : 0.0);
+  auto const removal = m_removing.find(id);
+  row.setRemovalStart(removal == m_removing.end() ? 0 : removal->second);
   row.onClick = [this, pos] {
     if (onPlay)
       onPlay(pos);

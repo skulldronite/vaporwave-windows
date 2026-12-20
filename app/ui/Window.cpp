@@ -1,11 +1,15 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "core/Anim.h"
 #include "core/App.h"
 #include "core/DropTarget.h"
+#include "gfx/CoverDiskCache.h"
 #include "ui/Cards.h"
 #include "ui/Controls.h"
 #include "ui/Scroll.h"
 #include "ui/TextInput.h"
 #include "ui/WindowInternal.h"
+#include "ui/WindowIcons.h"
 #include "util/File.h"
 #include "util/Log.h"
 #include "util/Text.h"
@@ -47,6 +51,7 @@ Window::~Window() {
   m_tabs.clear();
   m_bench.reset();
   m_root.reset();
+  CoverDiskFlushClaims(CoverDiskDir());
   if (H() == this) SetHost(nullptr);
 }
 
@@ -81,8 +86,11 @@ bool Window::create(HINSTANCE inst, const WindowOptions& opt) {
             y = mi.rcWork.top + (mi.rcWork.bottom - mi.rcWork.top - h) / 2;
   // The window procedure links the new handle to this object during WM_NCCREATE (see Window::Proc).
   CreatingWindow() = this;
-  HWND__* const created = CreateWindowExW(0, kClass, opt.title.c_str(), WS_OVERLAPPEDWINDOW, x, y,
-                                          w, h, nullptr, nullptr, inst, nullptr);
+  // No GDI bitmap behind the window: everything on screen comes from the compositor (see
+  // gfx/Composition.h).
+  HWND__* const created =
+      CreateWindowExW(WS_EX_NOREDIRECTIONBITMAP, kClass, opt.title.c_str(), WS_OVERLAPPEDWINDOW, x,
+                      y, w, h, nullptr, nullptr, inst, nullptr);
   CreatingWindow() = nullptr;
   if (created == nullptr) return false;
   m_hwnd = created;
@@ -103,6 +111,7 @@ bool Window::create(HINSTANCE inst, const WindowOptions& opt) {
   m_gfxGen = m_gfx.generation();
   m_text.init(&m_gfx);
   m_images.init(&m_gfx, m_hwnd, WM_APP + 1);
+  if (HasCtl()) CoverDiskSetLimit(Ctl().user.settings.artworkCacheMiB << 20);
   wchar_t exe[MAX_PATH];
   GetModuleFileNameW(nullptr, exe, MAX_PATH);
   std::wstring dir = exe;
@@ -153,7 +162,6 @@ void Window::applyTheme() {
   m_systemDark =
       SystemPrefersDark();       // remembered so a settings broadcast can tell whether it changed
   int appearance = m_opt.theme;  // command-line override (1 light, 2 dark)
-  bool oled = false;
   ColorKind kind = ColorKind::Default;
   Color custom{};
   if (HasCtl()) {
@@ -164,13 +172,12 @@ void Window::applyTheme() {
     }
     bool const dk = appearance == 2 || (appearance == 0 && m_systemDark);
     int const mode = dk ? 1 : 0;
-    oled = st.oled;
     kind = static_cast<ColorKind>(st.colorKind[mode]);
     custom = Color{
         .r = st.customRgb[mode][0], .g = st.customRgb[mode][1], .b = st.customRgb[mode][2], .a = 1};
   }
   bool dark = appearance == 2 || (appearance == 0 && m_systemDark);
-  Palette pal = BuildPalette(dark, oled, kind, custom);
+  Palette pal = BuildPalette(dark, kind, custom);
   HIGHCONTRASTW hc{};
   hc.cbSize = sizeof(hc);
   if ((SystemParametersInfoW(SPI_GETHIGHCONTRAST, sizeof(hc), &hc, 0) != 0) &&
@@ -188,7 +195,13 @@ void Window::applyTheme() {
     pal = BuildHighContrastPalette(bg, fg, hi, hit, sys(COLOR_GRAYTEXT));
     dark = pal.dark;
   }
+  // light <-> dark fades: the old look is painted into a picture first (see ThemeFade)
+  if (m_root && pal.dark != Pal().dark && IsWindowVisible(m_hwnd) != 0) {
+    auto const size = clientSize();
+    m_themeFade.capture(m_gfx, m_text, *m_root, Size{.w = size.w, .h = size.h}, m_dpi);
+  }
   SetPalette(pal);
+  ApplyWindowIcons(m_hwnd, dark);
   BOOL d = static_cast<BOOL>(dark);
   DwmSetWindowAttribute(m_hwnd, 20 /*DWMWA_USE_IMMERSIVE_DARK_MODE*/, &d, sizeof(d));
   m_dirty = true;

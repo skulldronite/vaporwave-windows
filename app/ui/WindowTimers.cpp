@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "core/Anim.h"
 #include "core/App.h"
 #include "ui/Cards.h"
@@ -49,6 +51,8 @@ void Window::onTimer(WPARAM w) {
     double const now = NowMs();
     double const dt = (now - m_lastTick) / 1000.0;
     m_lastTick = now;
+    tickTouch(now);
+    pollController();
     if (!m_deferred.empty()) {
       auto const callbacks = std::exchange(m_deferred, {});
       for (auto const& f : callbacks)

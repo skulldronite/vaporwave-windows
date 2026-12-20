@@ -1,13 +1,18 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "library/UserData.h"
 
 #include "json/json.hpp"
+#include "library/VisualizerJson.h"
 #include "util/Log.h"
 #include "util/Text.h"
 
 #include <windows.h>
+#include <shlobj.h>
 
 #include <algorithm>
 #include <chrono>
+#include <cmath>
 #include <cstddef>
 #include <fstream>
 #include <iterator>
@@ -36,12 +41,13 @@ void UserData::load() {
   if (!f) return;
   try {
     json j = json::parse(f);
+    // An existing pre-marker state belongs to an established user. Preserve their choices.
+    m_startupInitialized = j.value("startupInitialized", true);
     if (j.contains("settings")) {
       const json& s = j["settings"];
       Settings& st = settings;
       if (s.contains("appearance")) {
         st.appearance = std::clamp(s.value("appearance", st.appearance), 0, 2);
-        st.oled = s.value("oled", st.oled);
         for (int m = 0; m < 2; ++m) {
           st.colorKind[m] = std::clamp(
               s.value((m != 0) ? "colorKindDark" : "colorKindLight", st.colorKind[m]), 0, 2);
@@ -60,7 +66,6 @@ void UserData::load() {
             acc[i] = s["customAccent"][i].get<float>();
         bool const light = old == 3 || (old == 4 && s.value("customLight", false));
         st.appearance = light ? 1 : 2;
-        st.oled = old == 2;
         int const m = light ? 0 : 1;
         if (old == 0)
           st.colorKind[1] = 1;                        // Neon
@@ -73,16 +78,63 @@ void UserData::load() {
       st.artColors = s.value("artColors", st.artColors);
       st.barArtColors = s.value("barArtColors", st.barArtColors);
       st.skipSplash = s.value("skipSplash", st.skipSplash);
+      st.artworkCacheMiB = static_cast<uint64_t>(
+          std::clamp(s.value("artworkCacheMiB", int64_t{0}), int64_t{0}, int64_t{1048576}));
       st.volume = s.value("volume", st.volume);
       st.speed = s.value("speed", st.speed);
       st.pitch = s.value("pitch", st.pitch);
       st.linkSpeedPitch = s.value("linkSpeedPitch", st.linkSpeedPitch);
+      st.fxVisualizerExpanded = s.value("fxVisualizerExpanded", st.fxVisualizerExpanded);
+      st.visualizerGradients = s.value("visualizerGradients", st.visualizerGradients);
+      if (s.contains("visualizer")) LoadVisualizer(s["visualizer"], st.visualizer);
+      if (s.contains("tempoPresets") && s["tempoPresets"].is_array()) {
+        auto const& saved = s["tempoPresets"];
+        for (size_t i = 0; i < st.tempoPresets.size() && i < saved.size(); ++i) {
+          if (!saved[i].is_object()) continue;
+          auto load = [&](const char* key, float fallback, float maximum) {
+            if (!saved[i].contains(key) || !saved[i][key].is_number()) return fallback;
+            float const value = saved[i][key].get<float>();
+            return std::isfinite(value) ? std::clamp(value, 0.5f, maximum) : fallback;
+          };
+          st.tempoPresets[i].speed = load("speed", st.tempoPresets[i].speed, 2.0f);
+          st.tempoPresets[i].pitch = load("pitch", st.tempoPresets[i].pitch, 1.5f);
+        }
+      }
       st.eqEnabled = s.value("eqEnabled", st.eqEnabled);
       if (s.contains("eqGains") && s["eqGains"].is_array())
         for (size_t i = 0; i < st.eqGains.size() && i < s["eqGains"].size(); ++i)
           st.eqGains[i] = s["eqGains"][i].get<float>();
+      if (s.contains("eqPresets") && s["eqPresets"].is_array())
+        for (const auto& entry : s["eqPresets"]) {
+          if (!entry.is_object() || !entry.contains("gains") || !entry["gains"].is_array())
+            continue;
+          EqUserPreset preset;
+          preset.name = entry.value("name", std::string{});
+          for (size_t i = 0; i < preset.gains.size() && i < entry["gains"].size(); ++i)
+            preset.gains[i] = std::clamp(entry["gains"][i].get<float>(), -12.0f, 12.0f);
+          if (!preset.name.empty() && st.eqPresets.size() < 24)
+            st.eqPresets.push_back(std::move(preset));
+        }
       st.repeatMode = s.value("repeatMode", st.repeatMode);
       st.shuffle = s.value("shuffle", st.shuffle);
+      if (s.contains("shortcuts") && s["shortcuts"].is_object()) {
+        const auto& saved = s["shortcuts"];
+        for (size_t action = 0; action < kShortcutActions; ++action) {
+          const auto found = saved.find(ShortcutId(action));
+          if (found == saved.end() || !found->is_array()) continue;
+          std::vector<ShortcutBinding> bindings;
+          for (const auto& entry : *found) {
+            if (!entry.is_object()) continue;
+            ShortcutBinding binding{.key = entry.value("key", uint32_t{0}),
+                                    .ctrl = entry.value("ctrl", false),
+                                    .shift = entry.value("shift", false),
+                                    .alt = entry.value("alt", false),
+                                    .playerOnly = entry.value("playerOnly", false)};
+            if (AllowedShortcut(binding) && bindings.size() < 3) bindings.push_back(binding);
+          }
+          st.shortcuts[action] = std::move(bindings);
+        }
+      }
       if (s.contains("folders")) st.folders = s["folders"].get<std::vector<std::string>>();
       st.lastTrackId = s.value("lastTrackId", static_cast<uint64_t>(0));
       st.lastPositionSec = s.value("lastPositionSec", 0.0);
@@ -117,8 +169,12 @@ void UserData::load() {
         rf.sizeBytes = r.value("size", static_cast<uint64_t>(0));
         if (!rf.path.empty()) recents.push_back(std::move(rf));
       }
-    if (j.contains("searchHistory"))
-      searchHistory = j["searchHistory"].get<std::vector<std::string>>();
+    if (j.contains("searchHistory")) {
+      auto const history = j["searchHistory"].get<std::vector<std::string>>();
+      // Insert oldest first so trimming and case-insensitive deduplication retain recency.
+      for (auto it = history.rbegin(); it != history.rend(); ++it)
+        addSearchHistory(*it);
+    }
   } catch (const std::exception& e) {
     Log("state.json unreadable ({}); starting with defaults", e.what());
     // Keep the broken file around for inspection instead of silently overwriting it.
@@ -130,10 +186,10 @@ void UserData::load() {
 
 void UserData::save() {
   json j;
+  j["startupInitialized"] = m_startupInitialized;
   json s;
   const Settings& st = settings;
   s["appearance"] = st.appearance;
-  s["oled"] = st.oled;
   s["colorKindLight"] = st.colorKind[0];
   s["colorKindDark"] = st.colorKind[1];
   s["customLight"] = {st.customRgb[0][0], st.customRgb[0][1], st.customRgb[0][2]};
@@ -141,14 +197,35 @@ void UserData::save() {
   s["artColors"] = st.artColors;
   s["barArtColors"] = st.barArtColors;
   s["skipSplash"] = st.skipSplash;
+  s["artworkCacheMiB"] = st.artworkCacheMiB;
   s["volume"] = st.volume;
   s["speed"] = st.speed;
   s["pitch"] = st.pitch;
   s["linkSpeedPitch"] = st.linkSpeedPitch;
+  s["fxVisualizerExpanded"] = st.fxVisualizerExpanded;
+  s["visualizerGradients"] = st.visualizerGradients;
+  s["visualizer"] = SaveVisualizer(st.visualizer);
+  s["tempoPresets"] = json::array();
+  for (auto const& preset : st.tempoPresets)
+    s["tempoPresets"].push_back({{"speed", preset.speed}, {"pitch", preset.pitch}});
   s["eqEnabled"] = st.eqEnabled;
   s["eqGains"] = st.eqGains;
+  s["eqPresets"] = json::array();
+  for (const auto& preset : st.eqPresets)
+    s["eqPresets"].push_back({{"name", preset.name}, {"gains", preset.gains}});
   s["repeatMode"] = st.repeatMode;
   s["shuffle"] = st.shuffle;
+  s["shortcuts"] = json::object();
+  for (size_t action = 0; action < kShortcutActions; ++action) {
+    auto& bindings = s["shortcuts"][ShortcutId(action)];
+    bindings = json::array();
+    for (const auto& b : st.shortcuts[action])
+      bindings.push_back({{"key", b.key},
+                          {"ctrl", b.ctrl},
+                          {"shift", b.shift},
+                          {"alt", b.alt},
+                          {"playerOnly", b.playerOnly}});
+  }
   s["folders"] = st.folders;
   s["lastTrackId"] = st.lastTrackId;
   s["lastPositionSec"] = st.lastPositionSec;
@@ -199,6 +276,24 @@ void UserData::save() {
 
 void UserData::flushIfDue() {
   if (m_dirty && nowMs() - m_dirtySince > 1500) save();
+}
+
+void UserData::initializeFirstLaunch() {
+  if (m_startupInitialized) return;
+  m_startupInitialized = true;
+  m_firstLaunchIntro = true;
+  settings.skipSplash = true;
+  if (settings.folders.empty()) {
+    PWSTR music = nullptr;
+    // Respect redirection without creating a folder. The scanner tolerates offline/missing roots.
+    if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_Music, KF_FLAG_DONT_VERIFY, nullptr, &music)))
+      settings.folders.push_back(Narrow(music));
+    else
+      Log("start-up: Windows Music folder is unavailable");
+    CoTaskMemFree(music);
+  }
+  markDirty();
+  save();  // Don't rely on surviving the delayed settings flush for the next launch.
 }
 
 }  // namespace vw

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/SettingsInternal.h"
 
 namespace cr::settings_detail {
@@ -8,7 +10,7 @@ void SettingsPage::buildLibrary() {
   card->spacing = 14;
   card->cross = Align::Stretch;
   card->add(SectionHead(L"\xE838", L"Library"));
-  card->add(DimLabel(L"Music folders"));
+  card->add(DimLabel(L"Music Folders"));
   m_folderList = std::make_shared<Stack>(true);
   m_folderList->spacing = 6;
   m_folderList->cross = Align::Stretch;
@@ -17,7 +19,7 @@ void SettingsPage::buildLibrary() {
   actions->spacing = 8;
   actions->cross = Align::Center;
   actions->add(std::make_shared<Button>(
-      L"Add folder",
+      L"Add Folder",
       [] {
         auto dirs = PickPaths(H()->hwnd(), true, false);
         if (!dirs.empty()) Ctl().addLibraryFolder(vw::Narrow(dirs[0]));
@@ -32,7 +34,7 @@ void SettingsPage::buildLibrary() {
       },
       false));
   actions->add(std::make_shared<Button>(
-      L"Rebuild from scratch",
+      L"Rebuild from Scratch",
       [] {
         ShowDialog(L"Rebuild library?",
                    L"Every file is read again. This can take a minute for big libraries.",

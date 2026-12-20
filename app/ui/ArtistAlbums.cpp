@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/ArtistAlbums.h"
 
 #include "core/App.h"
@@ -16,7 +18,7 @@ ArtistAlbums::ArtistAlbums() : m_grid(std::make_shared<VirtualItems>()) {
   title.size = 20;
   title.weight = 700;
   m_title = std::make_shared<Label>(L"Albums", title);
-  m_allSongs = std::make_shared<Label>(L"All songs", title);
+  m_allSongs = std::make_shared<Label>(L"All Songs", title);
   TextStyle count;
   count.size = 14;
   count.align = DWRITE_TEXT_ALIGNMENT_TRAILING;
@@ -61,7 +63,8 @@ void ArtistAlbums::setArtist(const std::string& artist, size_t songCount) {
       item.data.subtitle = Wide(year + std::to_string(album.tracks.size()) +
                                 (album.tracks.size() == 1 ? " song" : " songs"));
       if (album.coverTrack >= 0 && std::cmp_less(album.coverTrack, snapshot->tracks.size()))
-        FillCover(item.data, snapshot->tracks[static_cast<size_t>(album.coverTrack)], 256);
+        FillCover(item.data, snapshot->tracks[static_cast<size_t>(album.coverTrack)], 256,
+                   CoverUse::Albums);
       item.detail =
           Detail{.kind = Detail::Album,
                  .key = snapshot->tracks[static_cast<size_t>(album.tracks.front())].albumKey};

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 #include "library/Library.h"
 #include "ui/Cards.h"
@@ -10,7 +12,8 @@ struct AlbumRowEntry {
   std::wstring label;
 };
 std::vector<AlbumRowEntry> BuildAlbumRows(const vw::LibrarySnapshot& snap,
-                                          const std::vector<int>& indices);
+                                          const std::vector<int>& indices,
+                                          bool groupDiscs = true);
 
 class AlbumListRow : public Widget {
  public:

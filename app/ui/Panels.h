@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 #include <cstdint>
 // Building blocks shared by the Settings, FX Studio and Files pages: cards, section headings,
@@ -5,6 +7,7 @@
 #include "ui/Controls.h"
 #include "ui/Scroll.h"
 #include "ui/Shell.h"
+#include "ui/SpectrumResponse.h"
 #include "ui/Widget.h"
 
 #include <functional>
@@ -47,6 +50,7 @@ class ClickPanel : public Panel {
 
  private:
   AnimatedFloat m_hover{0};
+  bool m_down = false;
 };
 
 std::shared_ptr<Label> IconGlyph(const wchar_t* glyph, float size, bool accent = true);
@@ -74,13 +78,18 @@ class SliderRow : public Stack {
   SliderRow(const wchar_t* glyph, const std::wstring& label, double lo, double hi, double step,
             double def, std::function<std::wstring(double)> fmt,
             std::function<void(double)> onChange);
-  void set(double x);  // from code: no callback
+  void set(double x, bool animate = false);  // from code: no callback
+  void setDefault(double value);
+  void paint(Painter& p) override;
   double value() const { return m_x; }
+  void animatePointerClicks(bool enabled) { m_animatePointerClicks = enabled; }
 
  private:
-  void changed(double x, bool fromUser);
+  void changed(double x, bool fromUser, bool animate = false);
+  AnimatedFloat m_display{1}, m_resetPresence{0};
+  bool m_initialized = false, m_animatePointerClicks = false;
   std::shared_ptr<Slider> m_slider;
-  std::shared_ptr<Label> m_value;
+  std::shared_ptr<class AnimatedNumber> m_value;
   std::shared_ptr<IconButton> m_reset;
   double m_lo, m_hi, m_step, m_def, m_x;
   std::function<std::wstring(double)> m_fmt;
@@ -91,7 +100,7 @@ class SliderRow : public Stack {
 class ColorPicker : public Widget {
  public:
   ColorPicker();
-  Size measure(Size avail) override { return Size{.w = avail.w, .h = kSquare + 12 + kStrip}; }
+  Size measure(Size avail) override { return Size{.w = avail.w, .h = kStrip}; }
   void paint(Painter& p) override;
   bool pointer(const PointerEvent& e) override;
   void set(float h, float s, float v) {
@@ -102,11 +111,13 @@ class ColorPicker : public Widget {
   }
   float hue = 330, sat = 0.65f, val = 0.85f;
   std::function<void(float h, float s, float v, bool final)> onChange;
-  static constexpr float kSquare = 150, kStrip = 30;
+  // only the hue is picked: saturation and brightness stay fixed, so no colour can make the app
+  // hard to read
+  static constexpr float kStrip = 30, kSat = 0.80f, kVal = 0.85f;
 
  private:
   void drag(Point pos, bool final);
-  int m_mode = 0;  // 0 none, 1 square, 2 strip
+  bool m_dragging = false;
 };
 
 // a small round colour sample (preset colours, the chosen colour)
@@ -136,12 +147,17 @@ class Spectrum : public Widget {
     a11y.role = Role::Image;
     a11y.name = L"Spectrum of the playing song";
   }
-  Size measure(Size avail) override { return Size{.w = avail.w, .h = 96}; }
+  Size measure(Size avail) override { return Size{.w = avail.w, .h = 232}; }
   void paint(Painter& p) override;
+  void arrange(Rect rect) override;
+  int barCount() const { return static_cast<int>(m_level.size()); }
 
  private:
-  float m_level[kBars] = {};
+  std::vector<float> m_level = std::vector<float>(kBars, 0);
+  std::vector<float> m_samples = std::vector<float>(kBars, 0);
+  std::vector<float> m_networkFilter;
   double m_last = 0;
+  VisualizerMode m_mode = VisualizerMode::Resonance;
 };
 
 // children in a row that wraps onto the next line when it runs out of width (preset buttons)
@@ -163,6 +179,9 @@ class WrapRow : public Widget {
 class FoldGrid : public Widget {
  public:
   float minTwoColumn = 1000;  // content width from which two columns are used
+  bool equalColumnHeights = false;
+  bool balanceColumns = false;      // the shorter column grows so both end at the same height
+  Widget* balanceTarget = nullptr;  // optional tile receiving the reclaimed column space
   float gap = 16;
   float singleMax = 820;  // the column's width while narrow
   void addSection(std::shared_ptr<Widget> w, bool fullWidth = false, int column = -1) {

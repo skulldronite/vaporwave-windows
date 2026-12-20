@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "core/App.h"
 #include "ui/Icons.h"
 #include "ui/MatIcons.h"
@@ -39,13 +41,13 @@ std::vector<MenuItem> PlaylistItems(vw::TrackId id) {
     separator.separator = true;
     items.push_back(separator);
   }
-  items.push_back({.label = L"New playlist...",
+  items.push_back({.label = L"New Playlist...",
                    .glyph = icon::Add,
                    .shortcut = L"",
                    .onClick =
                        [id] {
                          ShowTextDialog(
-                             L"New playlist", L"Playlist name", L"", L"Create",
+                             L"New Playlist", L"Playlist Name", L"", L"Create",
                              [id](const std::wstring& name) {
                                std::string const n = vw::Narrow(name);
                                if (Ctl().user.playlistNameTaken(n)) {
@@ -71,7 +73,7 @@ void ShowAddToPlaylistMenu(vw::TrackId id, Point at) {
 void ShowTrackMenu(vw::TrackId id, Point at, uint64_t playlistId,
                    std::optional<size_t> playlistPosition, bool hideGoTo) {
   std::vector<MenuItem> items;
-  items.push_back({.label = L"Play next",
+  items.push_back({.label = L"Play Next",
                    .glyph = mat::SkipNext,
                    .shortcut = L"",
                    .onClick =
@@ -80,7 +82,7 @@ void ShowTrackMenu(vw::TrackId id, Point at, uint64_t playlistId,
                          H()->showToast(L"Playing next");
                        },
                    .children = {}});
-  items.push_back({.label = L"Add to queue",
+  items.push_back({.label = L"Add to Queue",
                    .glyph = mat::QueueMusic,
                    .shortcut = L"",
                    .onClick =
@@ -89,14 +91,14 @@ void ShowTrackMenu(vw::TrackId id, Point at, uint64_t playlistId,
                          H()->showToast(L"Added to the queue");
                        },
                    .children = {}});
-  items.push_back({.label = L"Add to playlist",
+  items.push_back({.label = L"Add to Playlist",
                    .glyph = icon::PlaylistAdd,
                    .shortcut = L"",
                    .onClick = {},
                    .systemIcon = true,
                    .children = PlaylistItems(id)});
   bool const fav = Ctl().user.isFavourite(id);
-  items.push_back({.label = fav ? L"Remove from favourites" : L"Add to favourites",
+  items.push_back({.label = fav ? L"Remove from Favourites" : L"Add to Favourites",
                    .glyph = fav ? mat::Favorite : mat::FavoriteBorder,
                    .shortcut = L"",
                    .onClick = [id] { Ctl().toggleFavourite(id); },
@@ -105,7 +107,7 @@ void ShowTrackMenu(vw::TrackId id, Point at, uint64_t playlistId,
     MenuItem sep;
     sep.separator = true;
     items.push_back(sep);
-    items.push_back({.label = L"Remove from this playlist",
+    items.push_back({.label = L"Remove from This Playlist",
                      .glyph = icon::Delete,
                      .shortcut = L"",
                      .onClick =
@@ -129,14 +131,14 @@ void ShowTrackMenu(vw::TrackId id, Point at, uint64_t playlistId,
     auto const track = snap->tracks[static_cast<size_t>(index)];
     if (!hideGoTo) {
       items.push_back(
-          {.label = L"Go to album",
+          {.label = L"Go to Album",
            .glyph = icon::Album,
            .shortcut = L"",
            .onClick =
                [key = track.albumKey] { OpenDetail(Detail{.kind = Detail::Album, .key = key}); },
            .systemIcon = true,
            .children = {}});
-      items.push_back({.label = L"Go to artist",
+      items.push_back({.label = L"Go to Artist",
                        .glyph = icon::Artist,
                        .shortcut = L"",
                        .onClick =
@@ -146,7 +148,10 @@ void ShowTrackMenu(vw::TrackId id, Point at, uint64_t playlistId,
                        .systemIcon = true,
                        .children = {}});
     }
-    items.push_back({.label = L"Track details",
+    items.push_back({.label = L"Delete Track", .glyph = L"\xE74D", .shortcut = L"",
+                     .onClick = [track] { ConfirmDeleteTrack(track); },
+                     .systemIcon = true, .children = {}});
+    items.push_back({.label = L"Track Details",
                      .glyph = icon::Info,
                      .shortcut = L"",
                      .onClick = [track = track] { ShowTrackDetails(track); },

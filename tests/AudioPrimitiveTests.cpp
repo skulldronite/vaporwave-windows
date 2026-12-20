@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "TestSupport.h"
 #include "audio/Dsp.h"
 #include "audio/RingBuffer.h"
@@ -105,7 +107,7 @@ void EqualizerResponse() {
 void SpectrumBoundsAndDecay() {
   SpectrumAnalyzer spectrum;
   spectrum.init(48000);
-  std::array<float, 4096> signal{};
+  std::array<float, SpectrumAnalyzer::kFft * 2> signal{};
   for (size_t i = 0; i < signal.size(); ++i)
     signal[i] =
         static_cast<float>(std::sin(2 * std::numbers::pi * 1000 * static_cast<double>(i) / 48000));
@@ -116,7 +118,7 @@ void SpectrumBoundsAndDecay() {
         "normalized bands");
   auto const peak = std::ranges::max_element(bands);
   auto const index = static_cast<size_t>(peak - bands.begin());
-  Check(index >= 10 && index <= 14 && *peak > 0.5f, "tone appears in expected logarithmic bands");
+  Check(index >= 10 && index <= 14 && *peak > 0.5f, "tone appears in expected frequency region");
   spectrum.decay(0.5f);
   std::array<float, SpectrumAnalyzer::kBands> decayed{};
   spectrum.read(decayed.data(), static_cast<int>(decayed.size()));

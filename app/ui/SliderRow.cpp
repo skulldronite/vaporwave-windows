@@ -1,4 +1,7 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/Panels.h"
+#include "ui/AnimatedNumber.h"
 
 #include <algorithm>
 #include <cmath>
@@ -32,7 +35,7 @@ SliderRow::SliderRow(const wchar_t* glyph, const std::wstring& label, double lo,
   m_reset = std::make_shared<IconButton>(
       L"\xE72C", 12.0f, 30.0f,
       [this] {
-        set(m_def);
+        set(m_def, true);
         if (m_onChange) m_onChange(m_def);
       },
       false, L"Segoe Fluent Icons");
@@ -43,37 +46,76 @@ SliderRow::SliderRow(const wchar_t* glyph, const std::wstring& label, double lo,
   v.size = 14;
   v.weight = 700;
   v.align = DWRITE_TEXT_ALIGNMENT_TRAILING;
-  m_value = std::make_shared<Label>(L"", v);
+  m_value = std::make_shared<AnimatedNumber>(v);
   m_value->accent = true;
   m_value->width = 64;
   head->add(m_value);
   add(head);
   m_slider = std::make_shared<Slider>();
+  if (step > 0) m_slider->step = static_cast<float>(step / (hi - lo));
   m_slider->alwaysShowThumb = true;
+  m_slider->animateSteps = true;
   m_slider->height = 24;
   m_slider->a11y.name = label;
   m_slider->onChange = [this](float v, bool final) {
     double x = m_lo + v * (m_hi - m_lo);
     if (m_step > 0) x = m_lo + std::round((x - m_lo) / m_step) * m_step;
-    changed(std::clamp(x, m_lo, m_hi), true);
+    changed(std::clamp(x, m_lo, m_hi), true, m_animatePointerClicks);
     (void) final;
   };
   add(m_slider);
   set(def);
 }
-void SliderRow::changed(double x, bool fromUser) {
+void SliderRow::changed(double x, bool fromUser, bool animate) {
+  if (m_initialized && std::abs(x - m_x) < 1e-7 && (m_animatePointerClicks || !fromUser)) return;
   m_x = x;
-  m_value->setText(m_fmt(x));
   bool const off = std::abs(x - m_def) > m_step * 0.4;
-  if (m_reset->visible != off) {
-    m_reset->visible = off;
-    invalidateLayout();
+  if (m_initialized)
+    m_resetPresence.animateTo(off ? 1.0f : 0.0f, 220);
+  else
+    m_resetPresence.set(off ? 1.0f : 0.0f);
+  bool const smooth = animate && m_initialized;
+  if (!m_animatePointerClicks) {
+    if (smooth) m_display.animateTo(static_cast<float>(x), 300);
+    else m_display.set(static_cast<float>(x));
   }
-  m_slider->setValue(static_cast<float>((x - m_lo) / (m_hi - m_lo)));
+  m_initialized = true;
+  m_reset->setEnabled(off || m_resetPresence.value() > 0.001f);
+  m_reset->setPresence(m_resetPresence.value());
+  m_reset->a11y.exposed = off;
+  if (m_animatePointerClicks) {
+    m_value->setNumberText(m_fmt(x));
+    float const target = static_cast<float>((x - m_lo) / (m_hi - m_lo));
+    if (smooth) m_slider->animateValue(target, fromUser ? 100.f : 220.f);
+    else m_slider->setValue(target);
+  } else {
+    m_value->setTextNoLayout(m_fmt(m_display.value()));
+    m_slider->setValue(static_cast<float>((m_display.value() - m_lo) / (m_hi - m_lo)));
+  }
   if (fromUser && m_onChange) m_onChange(x);
 }
-void SliderRow::set(double x) {
-  changed(std::clamp(x, m_lo, m_hi), false);
+void SliderRow::set(double x, bool animate) {
+  changed(std::clamp(x, m_lo, m_hi), false, animate);
+}
+void SliderRow::setDefault(double value) {
+  if (m_def == value) return;
+  m_def = value;
+  bool const off = std::abs(m_x - m_def) > m_step * 0.4;
+  m_resetPresence.animateTo(off ? 1.0f : 0.0f, 220);
+  m_reset->a11y.exposed = off;
+  m_reset->setEnabled(off || m_resetPresence.value() > 0.001f);
+}
+void SliderRow::paint(Painter& p) {
+  m_value->plain = !m_animatePointerClicks;
+  if (m_animatePointerClicks) m_value->setNumberText(m_fmt(m_x));
+  else {
+    m_value->setTextNoLayout(m_fmt(m_display.value()));
+    m_slider->setValue(static_cast<float>((m_display.value() - m_lo) / (m_hi - m_lo)));
+  }
+  m_reset->setPresence(m_resetPresence.value());
+  if (m_resetPresence.value() <= 0.001f && m_resetPresence.target() == 0)
+    m_reset->setEnabled(false);
+  Stack::paint(p);
 }
 
 }  // namespace cr

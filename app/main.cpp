@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "app/Controller.h"
 #include "core/App.h"
 #include "core/FileAssoc.h"
@@ -128,7 +130,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
     return 0;  // a second launch hands its files to the running window
 
   vw::Controller ctl;
-  ctl.init();  // user data, library cache, audio device, last session
+  ctl.init(!testRun);  // tests do not consume first-launch defaults
   SetController(&ctl);
 
   int rc = 0;
@@ -145,19 +147,20 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
     std::shared_ptr<Intro> intro;
     if (!opt.gallery) {
       shell = std::make_unique<Shell>(w);
-      if (!testRun && !ctl.user.settings.skipSplash) intro = std::make_shared<Intro>(shell->root());
+      if (!testRun && ctl.user.playIntro()) intro = std::make_shared<Intro>(shell->root());
       w.setRoot(intro ? std::static_pointer_cast<Widget>(intro) : shell->root());
       if (!startup.destination.empty()) {  // tests: open a page at start-up
         static const std::pair<const wchar_t*, Dest> names[] = {
             {L"tracks", Dest::Tracks},       {L"albums", Dest::Albums},
             {L"artists", Dest::Artists},     {L"genres", Dest::Genres},
             {L"playlists", Dest::Playlists}, {L"favourites", Dest::Favourites},
-            {L"fx", Dest::Effects},          {L"files", Dest::Files},
+            {L"fx", Dest::Effects},          {L"files", Dest::Tracks},
             {L"settings", Dest::Settings}};
         for (const auto& n : names)
           if (startup.destination == n.first) shell->navigate(n.second);
       }
       w.onTick = [&](double dt) { shell->tick(dt); };
+      w.onPadCommand = [&](PadAction action) { shell->controllerCommand(action); };
       w.onKey = [&](const KeyEvent& e) {
         return intro && intro->active() ? intro->key(e) : shell->key(e);
       };

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "playback/PlaybackQueue.h"
 
 #include <algorithm>
@@ -42,12 +44,30 @@ void PlaybackQueue::shuffleUpcoming() {
   std::shuffle(m_items.begin() + begin, m_items.end(), m_rng);
 }
 
+void PlaybackQueue::shuffleAll() {
+  if (m_cur < 0) return;
+  // The playing track moves to the front and everything else, what already played too, is shuffled
+  // behind it (shuffling only what is left would barely shuffle anything near the end of a list).
+  // Items the user queued by hand stay right behind the current track.
+  int const first = m_cur;
+  int last = m_cur + 1;
+  while (last < size() && m_items[static_cast<size_t>(last)].userQueued)
+    ++last;
+  std::vector<QueueItem> ordered(m_items.begin() + first, m_items.begin() + last);
+  std::vector<QueueItem> rest(m_items.begin(), m_items.begin() + first);
+  rest.insert(rest.end(), m_items.begin() + last, m_items.end());
+  std::shuffle(rest.begin(), rest.end(), m_rng);
+  ordered.insert(ordered.end(), rest.begin(), rest.end());
+  m_items = std::move(ordered);
+  m_cur = 0;
+}
+
 void PlaybackQueue::setShuffle(bool on) {
   if (on == m_shuffle) return;
   m_shuffle = on;
   if (m_items.empty()) return;
   if (on) {
-    shuffleUpcoming();
+    shuffleAll();
   } else {
     uint64_t const curUid = m_items[static_cast<size_t>(m_cur)].uid;
     std::ranges::stable_sort(

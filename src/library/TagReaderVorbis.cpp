@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "library/Genres.h"
 #include "library/TagReaderInternal.h"
 #include "util/Text.h"
@@ -82,7 +84,10 @@ bool ReadFlac(const FileReader& r, Track& t, std::string* lyricsOut) {
     pos = dataOff + len;
     if (last) break;
   }
-  if (t.durationSec > 0) t.bitrateKbps = BitrateKbps(r.size, t.durationSec);
+  if (t.durationSec > 0) {  // the picture is not audio: leave it out, as the MP4 reader does
+    uint64_t const picture = coverFound ? t.cover.size : 0;
+    t.bitrateKbps = BitrateKbps(r.size > picture ? r.size - picture : r.size, t.durationSec);
+  }
   return t.sampleRate > 0;
 }
 
@@ -90,8 +95,12 @@ bool ReadOgg(const FileReader& r, Track& t, std::string* lyricsOut) {
   uint64_t pos = 0;
   std::vector<uint8_t> packet;
   std::vector<std::vector<uint8_t>> packets;
-  while (packets.size() < 2 && pos + 27 <= r.size &&
-         pos < static_cast<uint64_t>(16u * 1024 * 1024)) {
+  constexpr size_t kMaxPacket = size_t{8} * 1024 * 1024;
+  // A comment packet with big embedded art can be larger than kMaxPacket: it is skipped (its tags
+  // are lost) instead of making the whole file unreadable, so the scan may go on further.
+  constexpr uint64_t kMaxHeaderBytes = uint64_t{256} * 1024 * 1024;
+  bool oversize = false;
+  while (packets.size() < 2 && pos + 27 <= r.size && pos < kMaxHeaderBytes) {
     uint8_t h[27];
     if (!r.read(pos, h, 27) || std::memcmp(h, "OggS", 4) != 0 || h[4] != 0) return false;
     int const nseg = h[26];
@@ -99,14 +108,22 @@ bool ReadOgg(const FileReader& r, Track& t, std::string* lyricsOut) {
     if (!r.read(pos + 27, segs, nseg)) break;
     uint64_t body = pos + 27 + nseg;
     for (int i = 0; i < nseg; ++i) {
-      std::vector<uint8_t> seg = r.bytes(body, segs[i]);
-      if (seg.size() != segs[i] || packet.size() + seg.size() > size_t{8} * 1024 * 1024)
-        return false;
-      body += segs[i];
-      packet.insert(packet.end(), seg.begin(), seg.end());
-      if (segs[i] < 255) {
-        packets.push_back(std::move(packet));
+      size_t const n = segs[i];
+      if (body + n > r.size) return false;
+      if (!oversize && packet.size() + n > kMaxPacket) {
+        oversize = true;
         packet.clear();
+      }
+      if (!oversize) {
+        std::vector<uint8_t> seg = r.bytes(body, n);
+        if (seg.size() != n) return false;
+        packet.insert(packet.end(), seg.begin(), seg.end());
+      }
+      body += n;
+      if (n < 255) {
+        packets.push_back(std::move(packet));  // an oversize packet is stored empty
+        packet.clear();
+        oversize = false;
         if (packets.size() >= 2) break;
       }
     }

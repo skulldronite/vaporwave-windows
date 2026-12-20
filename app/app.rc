@@ -1,2 +1,45 @@
 #include <windows.h>
-1 ICON "..\\assets\\vaporwave.ico"
+#include "IconResources.h"
+VW_ICON_DARK ICON "..\\assets\\vaporwave.ico"
+VW_ICON_LIGHT ICON "..\\assets\\vaporwave-light.ico"
+10 RCDATA "..\\assets\\licenses\\disclaimer.txt"
+11 RCDATA "..\\third_party\\json\\LICENSE.MIT"
+12 RCDATA "..\\assets\\licenses\\miniaudio-LICENSE.txt"
+13 RCDATA "..\\third_party\\signalsmith-stretch\\LICENSE.txt"
+14 RCDATA "..\\third_party\\signalsmith-linear\\LICENSE.txt"
+15 RCDATA "..\\third_party\\stb\\LICENSE"
+16 RCDATA "..\\assets\\licenses\\alex-brush-OFL.txt"
+17 RCDATA "..\\assets\\licenses\\material-icons-LICENSE.txt"
+19 RCDATA "..\\LICENSE"
+20 RCDATA "..\\assets\\licenses\\taglib-NOTICE.txt"
+21 RCDATA "..\\assets\\licenses\\lame-NOTICE.txt"
+22 RCDATA "..\\assets\\licenses\\flac-NOTICE.txt"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+ FILEFLAGS 0
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE 0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Vishan Karunaratne (skulldronite)\0"
+      VALUE "FileDescription", "Vaporwave for Windows\0"
+      VALUE "FileVersion", "1.0.0\0"
+      VALUE "InternalName", "Vaporwave\0"
+      VALUE "LegalCopyright", "Copyright (c) 2026 Vishan Karunaratne (skulldronite)\0"
+      VALUE "OriginalFilename", "Vaporwave.exe\0"
+      VALUE "ProductName", "Vaporwave\0"
+      VALUE "ProductVersion", "1.0.0\0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 1200
+  END
+END

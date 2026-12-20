@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "core/App.h"
 #include "ui/DefaultArt.h"
 #include "ui/MatIcons.h"
@@ -99,21 +101,24 @@ void NowPlayingView::Impl::place() {
                            .h = row[i].size});
   y += 68 + 15;
   // the bottom row sits on the same columns as the transport row above it: add under shuffle,
-  // slowed / heart / nightcore under back 5 s / play / forward 5 s, mute + volume ending at the
+  // lyrics under previous, tempo / heart / tempo under back 5 s / play / forward 5 s;
+  // mute + volume end at the
   // repeat button's right edge; every icon centred on one line
   float yc = y + 23;
   auto const put = [&](Widget& w, float cx, float size) {
     w.arrange(Rect{.x = cx - size / 2, .y = yc - size / 2, .w = size, .h = size});
   };
   put(*addPl, xs[0], 44);
-  put(*slowed, xs[2], 40);
+  put(*lyricsBtn, xs[1], 44);
+  slowed->arrange(Rect{.x = xs[2] - 22, .y = yc - 20, .w = 44, .h = 40});
   put(*heart, xs[3], 46);
-  put(*nightcore, xs[4], 40);
+  nightcore->arrange(Rect{.x = xs[4] - 22, .y = yc - 20, .w = 44, .h = 40});
   float const vr = xs[6] + 22;
   volume->arrange(Rect{.x = vr - 96, .y = yc - 12, .w = 96, .h = 24});
   put(*mute, vr - 96 - 22, 40);
 
   closeBtn->arrange(Rect{.x = 20, .y = 14, .w = 48, .h = 48});
+  infoBtn->arrange(Rect{.x = W - 24 - 140, .y = 16, .w = 44, .h = 44});
   panelBtn->arrange(Rect{.x = W - 24 - 92, .y = 16, .w = 44, .h = 44});
 
   fxBtn->arrange(Rect{.x = W - 24 - 44, .y = 16, .w = 44, .h = 44});
@@ -129,18 +134,28 @@ void NowPlayingView::Impl::place() {
                      .h = bodyHeight - 64 - 18};
   panel->arrange(panelRect);
   const float pw = panelRect.w, ph = panelRect.h;
-  tabQueue->arrange(
-      Rect{.x = 16, .y = 12, .w = tabQueue->desired(Size{.w = 200, .h = 40}).w, .h = 40});
-  tabLyrics->arrange(Rect{.x = 16 + tabQueue->bounds().w + 8,
-                          .y = 12,
-                          .w = tabLyrics->desired(Size{.w = 200, .h = 40}).w,
-                          .h = 40});
-  clear->arrange(Rect{.x = pw - 16 - clear->desired(Size{.w = 300, .h = 40}).w,
-                      .y = 12,
-                      .w = clear->desired(Size{.w = 300, .h = 40}).w,
-                      .h = 40});
-  panelTitle->arrange(Rect{.x = 20, .y = 62, .w = pw - 40, .h = 20});
-  Rect const body{.x = 4, .y = 88, .w = pw - 8, .h = std::max(40.0f, ph - 88 - 6)};
+  float const lyric = headerLyrics.value(), queue = 1 - lyric;
+  headerLast = lyric;
+  auto const titleSize = panelTitle->desired({.w = pw - 96, .h = 34});
+  float const titleWidth = titleSize.w;
+  panelTitle->visible = queue > 0.001f;
+  panelTitle->setPresence(queue);
+  panelTitle->arrange(
+      {.x = 20 - 6 * lyric, .y = 14 + (34 - titleSize.h) / 2, .w = titleWidth, .h = titleSize.h});
+  bool const wrapHeader =
+      destination->visible && 20 + titleWidth + 12 + destination->lyricsWidth() + 62 > pw;
+  float const queueX = wrapHeader ? 16 : 20 + titleWidth + 12;
+  float const destinationX = queueX + (16 - queueX) * lyric;
+  destination->arrange({.x = destinationX,
+                        .y = 14 + (wrapHeader ? 40 * queue : 0),
+                        .w = std::min(destination->desired({.w = pw, .h = 34}).w,
+                                      std::max(34.0f, pw - destinationX - 62)),
+                        .h = 34});
+  clear->visible = queue > 0.001f;
+  clear->setPresence(queue);
+  clear->arrange({.x = pw - 50, .y = 14 - 5 * lyric, .w = 34, .h = 34});
+  float const bodyTop = 60 + (wrapHeader ? 40 * queue : 0);
+  Rect const body{.x = 4, .y = bodyTop, .w = pw - 8, .h = std::max(40.0f, ph - bodyTop - 6)};
   if (lyScroll->bounds().w != body.w || lyScroll->bounds().h != body.h) lastLine = -2;
   qScroll->arrange(body);
   lyScroll->arrange(body);

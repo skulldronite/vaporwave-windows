@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 #include <cstdint>
 // The application frame: title bar with the search box, the navigation sidebar, the page area and
@@ -18,7 +20,6 @@ enum class Dest : std::uint8_t {
   Playlists,
   Favourites,
   Effects,
-  Files,
   Settings
 };
 
@@ -49,9 +50,10 @@ std::shared_ptr<Page> MakeGroupsPage(int kind);  // 0 albums, 1 artists, 2 genre
 std::shared_ptr<Page> MakeDetailPage(const Detail& d, std::function<void()> back);
 void OpenDetail(const Detail& d);
 void GoBack();
+void OpenLicenses();
+std::shared_ptr<Page> MakeLicensesPage(std::function<void()> back);
 std::shared_ptr<Page> MakeSettingsPage();
 std::shared_ptr<Page> MakeFxPage();
-std::shared_ptr<Page> MakeFilesPage();
 
 class Shell {
  public:
@@ -59,8 +61,10 @@ class Shell {
   [[nodiscard]] std::shared_ptr<Widget> root() const { return m_root; }
   void tick(double dt);
   bool key(const KeyEvent& e);
+  void controllerCommand(PadAction action);
   void navigate(Dest d);
   void openDetail(const Detail& d);
+  void openLicenses();
   void back();
 
  private:
@@ -69,6 +73,7 @@ class Shell {
   void searchChanged();
   void clearSearch();
   void focusSearch();
+  void openAudioFiles();
   void updateHistory(bool deliberate = false);
   void updateNavigation();
   Window& m_win;
@@ -83,6 +88,8 @@ class Shell {
   std::vector<std::shared_ptr<Page>>
       m_dead;  // closed pages, freed on the next tick (a page's own button may have closed it)
   void show(Page* next);
+  void beginTransition(Page* next);
+  void pushPage(const std::shared_ptr<Page>& page);  // on top of the current destination
   Dest m_dest = Dest::Tracks;
   Page* m_current = nullptr;
   std::shared_ptr<class TextInput> m_search;
@@ -90,7 +97,9 @@ class Shell {
   std::shared_ptr<IconButton> m_back;
   std::shared_ptr<Page> m_searchPage;
   bool m_searching = false, m_historyWanted = false;
-  AnimatedFloat m_fade{1};
+  AnimatedFloat m_transition{1};
+  std::shared_ptr<Page> m_transitionFrom;
+  bool m_outgoing = false;
   friend class PageHost;
 };
 

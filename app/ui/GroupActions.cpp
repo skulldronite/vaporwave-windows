@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/GroupActions.h"
 
 #include "core/App.h"
@@ -75,13 +77,13 @@ void ShowGroupMenu(const Detail& group, Point at) {
              .onClick = [group = group] { PlayGroup(group, true); },
              .systemIcon = true,
              .children = {}},
-            {.label = L"Play next",
+            {.label = L"Play Next",
              .glyph = icon::PlayNext,
              .shortcut = L"",
              .onClick = [group = group] { QueueGroup(group, true); },
              .systemIcon = true,
              .children = {}},
-            {.label = L"Add to queue",
+            {.label = L"Add to Queue",
              .glyph = icon::Queue,
              .shortcut = L"",
              .onClick = [group = group] { QueueGroup(group, false); },

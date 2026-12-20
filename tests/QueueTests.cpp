@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "TestSupport.h"
 #include "playback/PlaybackQueue.h"
 
@@ -104,6 +106,29 @@ void ShuffleCyclesPreserveEveryOccurrence() {
   }
 }
 
+void ShuffleNearTheEndStillShufflesEverything() {
+  // 20 songs, playing the 18th: only 2 are left after it, but shuffle must not just play those
+  bool anyEarlierSongNext = false;
+  for (uint32_t seed = 1; seed <= 32; ++seed) {
+    PlaybackQueue queue(seed);
+    std::vector<TrackId> ids;
+    for (TrackId id = 1; id <= 20; ++id)
+      ids.push_back(id);
+    queue.setQueue(ids, 17);
+    const uint64_t uid = CurrentUid(queue);
+    queue.setShuffle(true);
+    Check(queue.current() == 0 && CurrentUid(queue) == uid, "the playing song stays and goes first");
+    auto sorted = Ids(queue);
+    std::ranges::sort(sorted);
+    Check(sorted == ids, "every song is still in the queue once");
+    Check(!queue.previous(), "nothing plays before the first shuffled song");
+    if (queue.items()[1].id < 18) anyEarlierSongNext = true;
+    queue.setShuffle(false);
+    Check(Ids(queue) == ids && queue.current() == 17, "shuffle off restores order and position");
+  }
+  Check(anyEarlierSongNext, "songs from before the current one can come up next");
+}
+
 void UserQueueOrdering() {
   PlaybackQueue queue(3);
   queue.setQueue({1, 2, 3, 4}, 0);
@@ -174,6 +199,7 @@ std::span<const Case> QueueCases() {
       {.name = "repeat-navigation", .run = RepeatAndManualNavigation},
       {.name = "duplicate-shuffle", .run = DuplicateIdentitySurvivesShuffle},
       {.name = "shuffle-cycles", .run = ShuffleCyclesPreserveEveryOccurrence},
+      {.name = "shuffle-near-end", .run = ShuffleNearTheEndStillShufflesEverything},
       {.name = "user-queue-order", .run = UserQueueOrdering},
       {.name = "reorder-remove", .run = ReorderAndRemovalPreserveOccurrence},
       {.name = "all-move-directions", .run = EveryMovePreservesCurrent}};

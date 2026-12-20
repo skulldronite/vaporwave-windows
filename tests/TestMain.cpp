@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "TestSupport.h"
 #include "util/Log.h"
 
@@ -74,13 +76,29 @@ int Run(std::string_view selected) {
                           {.name = "library", .cases = LibraryCases},
                           {.name = "text-lyrics", .cases = TextLyricsCases},
                           {.name = "tags", .cases = TagReaderCases},
+                          {.name = "track-editor", .cases = TrackEditorCases},
                           {.name = "audio-primitives", .cases = AudioPrimitiveCases},
                           {.name = "audio-engine", .cases = AudioEngineCases},
+                          {.name = "audio-protection", .cases = AudioProtectionCases},
+                          {.name = "protection-advanced", .cases = ProtectionAdvancedCases},
                           {.name = "scanning", .cases = LibraryScanCases},
                           {.name = "controller", .cases = ControllerCases},
                           {.name = "containers", .cases = ContainerCases},
                           {.name = "codecs", .cases = CodecCases},
-                          {.name = "ui", .cases = UiCases}};
+                          {.name = "covers", .cases = CoverCacheCases},
+                          {.name = "accent", .cases = AccentCases},
+                          {.name = "tempo", .cases = TempoCases},
+                          {.name = "export-audio", .cases = ExportAudioCases},
+                          {.name = "ui", .cases = UiCases},
+                          {.name = "input-devices", .cases = InputDeviceCases},
+                          {.name = "appearance", .cases = AppearanceCases},
+                          {.name = "storage-pages", .cases = StoragePageCases},
+                          {.name = "player-controls", .cases = PlayerControlCases},
+                          {.name = "fields", .cases = FieldCases},
+                          {.name = "fx-motion", .cases = FxMotionCases},
+                          {.name = "lyric-motion", .cases = LyricMotionCases},
+                          {.name = "spectrum-detail", .cases = SpectrumDetailCases},
+                          {.name = "spectrum-response", .cases = SpectrumResponseCases}};
   int count = 0, failed = 0;
   for (const Suite& suite : suites) {
     if (selected != "all" && selected != suite.name) continue;

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/ArtDialogs.h"
 #include "ui/Controls.h"
 #include "ui/Icons.h"
@@ -23,7 +25,7 @@ void ShowPlaylistCardMenu(uint64_t id, Point at) {
              .onClick = nullptr,
              .separator = true,
              .children = {}},
-            {.label = L"Change artwork...",
+            {.label = L"Change Artwork...",
              .glyph = icon::Edit,
              .shortcut = L"",
              .onClick = [id] { ShowPlaylistArtwork(id); },

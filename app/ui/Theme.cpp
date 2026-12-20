@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/Theme.h"
 
 #include <windows.h>
@@ -72,132 +74,120 @@ float Luminance(Color c) {
 
 namespace {
 
-Palette NeonPalette() {
+// Backgrounds, text and outlines are plain greys whatever the accent colour is: a white page stays
+// white and the text stays neutral, only the accents carry colour.
+void NeutralSurfaces(Palette& p, bool dark) {
+  if (dark) {
+    p.bg = Rgb(0x101010);
+    p.surface = Rgb(0x161616);
+    p.container = Rgb(0x1C1C1C);
+    p.high = Rgb(0x242424);
+    p.highest = Rgb(0x2D2D2D);
+    p.text = Rgb(0xEDEDED);
+    p.textDim = Rgb(0xB8B8B8);
+    p.outline = Rgb(0x7E7E7E);
+    p.outlineVar = Rgb(0x3A3A3A);
+  } else {
+    p.bg = Rgb(0xFCFCFC);
+    p.surface = Rgb(0xFCFCFC);
+    p.container = Rgb(0xF3F3F3);
+    p.high = Rgb(0xECECEC);
+    p.highest = Rgb(0xE5E5E5);
+    p.text = Rgb(0x1C1C1C);
+    p.textDim = Rgb(0x4A4A4A);
+    p.outline = Rgb(0x767676);
+    p.outlineVar = Rgb(0xCFCFCF);
+  }
+}
+
+// Factory fills are curated constants, checked in both themes. Only custom
+// colours pass through the adaptive contrast pipeline below.
+Palette FactoryPalette(bool dark, ColorKind kind) {
   Palette p;
-  p.dark = true;
-  p.bg = Rgb(0x0B0813);
-  p.surface = Rgb(0x130E20);
-  p.container = Rgb(0x181228);
-  p.high = Rgb(0x201934);
-  p.highest = Rgb(0x2A2144);
-  p.text = Rgb(0xEFE9F7);
-  p.textDim = Rgb(0xCBC0DB);
-  p.outline = Rgb(0x8E83A1);
-  p.outlineVar = Rgb(0x453D57);
-  p.primary = Rgb(0xFF71CE);
-  p.onPrimary = Rgb(0x380036);
-  p.secondary = Rgb(0x01CDFE);
-  p.onSecondary = Rgb(0x003646);
-  p.tertiary = Rgb(0x05FFA1);
-  p.onTertiary = Rgb(0x003821);
+  p.dark = dark;
+  NeutralSurfaces(p, dark);
+  bool const pink = kind == ColorKind::NeonPink;
+  p.primary = Rgb(pink ? (dark ? 0xBE4A96 : 0xB5328B) : (dark ? 0x4574CB : 0x3259A3));
+  p.secondary = Rgb(pink ? (dark ? 0x10809B : 0x0D697E) : (dark ? 0xBC5745 : 0x453694));
+  p.tertiary = Rgb(pink ? (dark ? 0x10865A : 0x0B6C4F) : (dark ? 0x707C31 : 0x6D338C));
   p.glowA = p.primary;
   p.glowB = p.secondary;
   return p;
 }
-Palette LightPalette() {
-  Palette p;
-  p.dark = false;
-  p.bg = Rgb(0xFCF7FD);
-  p.surface = Rgb(0xFCF7FD);
-  p.container = Rgb(0xF3EDF6);
-  p.high = Rgb(0xEEE7F1);
-  p.highest = Rgb(0xE8E1EB);
-  p.text = Rgb(0x1F1A24);
-  p.textDim = Rgb(0x4C444F);
-  p.outline = Rgb(0x7E7381);
-  p.outlineVar = Rgb(0xD0C3D2);
-  p.primary = Rgb(0xB52A88);
-  p.onPrimary = Rgb(0xFFFFFF);
-  p.secondary = Rgb(0x00677E);
-  p.onSecondary = Rgb(0xFFFFFF);
-  p.tertiary = Rgb(0x006C4C);
-  p.onTertiary = Rgb(0xFFFFFF);
-  p.glowA = Rgb(0xFF1FA8);
-  p.glowB = Rgb(0x01A6D6);
-  return p;
-}
-Palette NeutralDarkPalette(Color accent) {
-  Palette p;
-  p.dark = true;
-  p.bg = Rgb(0x101014);
-  p.surface = Rgb(0x16161B);
-  p.container = Rgb(0x1C1C22);
-  p.high = Rgb(0x24242B);
-  p.highest = Rgb(0x2D2D35);
-  p.text = Rgb(0xEDEDF2);
-  p.textDim = Rgb(0xB9B9C4);
-  p.outline = Rgb(0x7F7F8C);
-  p.outlineVar = Rgb(0x3B3B45);
-  p.primary = accent;
-  p.onPrimary = Luminance(accent) > 0.35f ? Rgb(0x14000F) : Rgb(0xFFFFFF);
-  float h = NAN, s = NAN, v = NAN;
+// Keep accents readable against neutral surfaces, including full-range pasted colours.
+// `accent` moved only as far as it needs to be clearly visible (3:1) on `surface`: lighter on a
+// dark surface, darker on a light one
+Color Readable(Color accent, Color surface, bool darkSurface) {
+  float h = 0, s = 0, v = 0;
   ToHsv(accent, h, s, v);
-  p.secondary = FromHsv(h + 150, 0.6f, 0.95f);
-  p.onSecondary = Rgb(0x00202A);
-  p.tertiary = FromHsv(h + 210, 0.55f, 0.95f);
-  p.onTertiary = Rgb(0x002117);
-  p.glowA = p.primary;
-  p.glowB = p.secondary;
-  return p;
+  auto const contrast = [&](Color c) {
+    float const a = Luminance(c), b = Luminance(surface);
+    return (std::max(a, b) + 0.05f) / (std::min(a, b) + 0.05f);
+  };
+  for (int step = 0; step < 160 && contrast(accent) < 3.0f; ++step) {
+    if (darkSurface) {
+      if (v < 1.0f)
+        v = std::min(1.0f, v + 0.02f);
+      else
+        s = std::max(0.0f, s - 0.03f);
+    } else {
+      v = std::max(0.0f, v - 0.02f);
+    }
+    accent = FromHsv(h, s, v);
+  }
+  return accent;
 }
-// Only the hue is chosen; saturation and brightness are kept in a readable range and the surfaces
-// stay nearly neutral.
+
+// Rich fills use white controls for every hue. Keep the seed hue and saturation, lowering
+// luminance only when white would lose contrast. The stored user colour is never changed.
+Color WhiteControlAccent(Color seed) {
+  if (Luminance(seed) <= 0.18f) return seed;
+  float low = 0, high = 1;
+  for (int i = 0; i < 24; ++i) {
+    float const t = (low + high) / 2;
+    if (Luminance(Mix(Rgb(0), seed, t)) > 0.18f)
+      high = t;
+    else
+      low = t;
+  }
+  return Mix(Rgb(0), seed, low);
+}
+
 Palette CustomPalette(Color seed, bool light) {
-  float h = NAN, s = NAN, v = NAN;
+  float h = 0, s = 0, v = 0;
   ToHsv(seed, h, s, v);
   Palette p;
   p.dark = !light;
-  if (!light) {
-    p.primary = FromHsv(h, std::clamp(s, 0.25f, 1.0f), std::clamp(v, 0.62f, 1.0f));
-    p.onPrimary = Luminance(p.primary) > 0.35f ? FromHsv(h, 0.9f, 0.16f) : Rgb(0xFFFFFF);
-    p.bg = FromHsv(h, 0.07f, 0.065f);
-    p.surface = FromHsv(h, 0.07f, 0.085f);
-    p.container = FromHsv(h, 0.07f, 0.115f);
-    p.high = FromHsv(h, 0.07f, 0.15f);
-    p.highest = FromHsv(h, 0.07f, 0.19f);
-    p.text = FromHsv(h, 0.03f, 0.94f);
-    p.textDim = FromHsv(h, 0.07f, 0.78f);
-    p.outline = FromHsv(h, 0.07f, 0.55f);
-    p.outlineVar = FromHsv(h, 0.09f, 0.30f);
-  } else {
-    p.primary = FromHsv(h, std::clamp(s, 0.45f, 1.0f), std::clamp(v, 0.35f, 0.78f));
-    p.onPrimary = Rgb(0xFFFFFF);
-    p.bg = FromHsv(h, 0.02f, 0.99f);
-    p.surface = FromHsv(h, 0.02f, 0.99f);
-    p.container = FromHsv(h, 0.03f, 0.955f);
-    p.high = FromHsv(h, 0.035f, 0.93f);
-    p.highest = FromHsv(h, 0.04f, 0.91f);
-    p.text = FromHsv(h, 0.15f, 0.12f);
-    p.textDim = FromHsv(h, 0.10f, 0.30f);
-    p.outline = FromHsv(h, 0.08f, 0.50f);
-    p.outlineVar = FromHsv(h, 0.08f, 0.82f);
-  }
-  p.secondary = FromHsv(h + 40, light ? 0.8f : 0.5f, light ? 0.55f : 0.95f);
-  p.onSecondary = light ? Rgb(0xFFFFFF) : Rgb(0x10101A);
-  p.tertiary = FromHsv(h + 190, light ? 0.8f : 0.5f, light ? 0.5f : 0.95f);
-  p.onTertiary = light ? Rgb(0xFFFFFF) : Rgb(0x10101A);
-  p.glowA = FromHsv(h, 0.7f, 1.0f);
-  p.glowB = FromHsv(h + 60, 0.7f, 1.0f);
+  NeutralSurfaces(p, !light);
+  // Preserve pasted saturation/brightness; change only colours that would disappear.
+  p.primary = Readable(seed, p.highest, !light);
+  p.secondary = Readable(FromHsv(h + 30, s, v), p.highest, !light);
+  p.tertiary = Readable(FromHsv(h + 60, s, v), p.highest, !light);
+  p.glowA = p.primary;
+  p.glowB = p.secondary;
   return p;
 }
 
 }  // namespace
 
-Palette BuildPalette(bool dark, bool oled, ColorKind kind, Color custom) {
-  const Color defaultAccent = Rgb(0x4C7DD9);
+Color ControlAccent(Color seed) {
+  float h = 0, s = 0, v = 0;
+  ToHsv(seed, h, s, v);
+  return WhiteControlAccent(FromHsv(h, s * 0.9f, v));
+}
+
+Palette BuildPalette(bool dark, ColorKind kind, Color custom) {
   Palette p;
-  switch (kind) {
-    case ColorKind::NeonPink:
-      p = dark ? NeonPalette() : LightPalette();
-      break;
-    case ColorKind::Custom:
-      p = CustomPalette(custom, !dark);
-      break;
-    default:
-      p = dark ? NeutralDarkPalette(defaultAccent) : CustomPalette(defaultAccent, true);
-      break;
+  if (kind == ColorKind::Custom) {
+    p = CustomPalette(custom, !dark);
+    p.primary = ControlAccent(p.primary);
+    p.secondary = ControlAccent(p.secondary);
+    p.tertiary = ControlAccent(p.tertiary);
+  } else {
+    p = FactoryPalette(dark, kind);
   }
-  if (dark && oled) {
+  p.onPrimary = p.onSecondary = p.onTertiary = Rgb(0xFFFFFF);
+  if (dark) {
     p.bg = Rgb(0x000000);
     p.surface = Rgb(0x000000);
     p.container = Rgb(0x121212);
@@ -218,7 +208,7 @@ Palette BuildPalette(bool dark, bool oled, ColorKind kind, Color custom) {
 namespace {
 
 Palette& CurrentPalette() {
-  static Palette palette = BuildPalette(true, false, ColorKind::Default, Color{});
+  static Palette palette = BuildPalette(true, ColorKind::Default, Color{});
   return palette;
 }
 
@@ -246,8 +236,15 @@ Palette BuildHighContrastPalette(Color background, Color text, Color highlight, 
 const Palette& Pal() {
   return CurrentPalette();
 }
+namespace {
+uint32_t g_paletteVersion = 1;
+}  // namespace
 void SetPalette(const Palette& p) {
   CurrentPalette() = p;
+  ++g_paletteVersion;
+}
+uint32_t PaletteVersion() {
+  return g_paletteVersion;
 }
 
 bool SystemPrefersDark() {

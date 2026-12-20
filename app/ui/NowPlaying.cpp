@@ -1,4 +1,7 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "core/App.h"
+#include "ui/AccentRoles.h"
 #include "ui/Automation.h"
 #include "ui/DefaultArt.h"
 #include "ui/MatIcons.h"
@@ -8,7 +11,6 @@
 
 #include <algorithm>
 #include <cmath>
-#include <numbers>
 
 namespace cr {
 
@@ -19,6 +21,7 @@ struct AccentState {
   const Color* a = nullptr;
   const Color* b = nullptr;
   const AnimatedFloat* t = nullptr;
+  std::function<AccentRoles()> roles;
 };
 AccentState& CurrentAccent() {
   static AccentState state;
@@ -35,6 +38,7 @@ NowPlayingView::NowPlayingView() : m(std::make_unique<Impl>(*this)) {
   CurrentAccent().a = &m->accA;
   CurrentAccent().b = &m->accB;
   CurrentAccent().t = &m->accT;
+  CurrentAccent().roles = [this] { return m->accentRoles(); };
   a11y.role = Role::Pane;
   a11y.name = L"Now playing";
   visible = false;
@@ -43,12 +47,21 @@ NowPlayingView::NowPlayingView() : m(std::make_unique<Impl>(*this)) {
 NowPlayingView::~NowPlayingView() {
   CurrentAccent().a = CurrentAccent().b = nullptr;
   CurrentAccent().t = nullptr;
+  CurrentAccent().roles = {};
 }
 
 bool PlayerArtColor(Color& c, bool& moving) {
   if (CurrentAccent().a == nullptr) return false;
   c = Mix(*CurrentAccent().a, *CurrentAccent().b, CurrentAccent().t->value());
   moving = CurrentAccent().t->moving();
+  return true;
+}
+
+bool PlayerArtRoles(AccentRoles& roles, bool& moving) {
+  auto const& state = CurrentAccent();
+  if (!state.a || !state.b || !state.t) return false;
+  roles = state.roles();
+  moving = state.t->moving();
   return true;
 }
 
@@ -165,48 +178,60 @@ bool NowPlayingView::key(const KeyEvent& e) {
 // painting
 void NowPlayingView::paint(Painter& p) {
   float const o = openness();
-  if (!visible) return;
+  if (!visible) {
+    H()->gfx().comp().hideGlow();
+    return;
+  }
   if (m_open.moving()) invalidate();
   auto& im = *m;
   // follow the slide: the view sits below the title bar and rises from the bottom edge
   setPosition(m_bounds.x, m_baseY + (1 - o) * m_height);
-  if (im.geomDirty || im.split.moving()) im.place();
+  if (im.geomDirty || im.split.moving() || im.headerLast != im.headerLyrics.value()) im.place();
+  if (im.queueRevealPending && im.tab == 0 && im.qScroll->bounds().h > 0) {
+    im.queueRevealPending = false;
+    im.qScroll->scrollTo(static_cast<float>(std::max(0, Ctl().queue.current() - 1)) * 58, false);
+  }
   bool const panelVisible = im.panelOpen || im.split.value() > 0.001f;
   if (im.panel->visible != panelVisible) {
     im.panel->visible = panelVisible;
     UiaStructureChanged();
   }
 
-  // background
+  // background: transparent, so the glow behind the window's drawing shows through
   p.save();
-  p.fillRect(localBounds(), Pal().bg);
+  p.punch(localBounds());
 
-  // the glow behind the cover
-  float const k =
-      0.5f - 0.5f * std::cos(static_cast<float>(FrameTimeMs() * 0.001 / 1.4 * std::numbers::pi));
+  // the glow behind the cover: composed by Windows, which also runs its pulse
   float const amp = im.glowPlay.value();
-  float const kk = k * amp;
-  float const light = Pal().dark ? 1.0f : 1.3f;
-  Color const acc = im.accent();
+  constexpr float kGlowLevel = 2.0f / 3.0f;  // a third quieter than it used to be
+  float const light = (Pal().dark ? 1.0f : 1.3f) * kGlowLevel;
+  Color const cover = im.accent();  // the cover's own colour (the theme's when art colours are off)
+  bool const fromCover = Ctl().user.settings.artColors && !Pal().highContrast;
+  AccentRoles roles{};
+  bool colourMoving = false;
+  PlayerArtRoles(roles, colourMoving);
+  Color const acc = fromCover ? roles.ink : cover;  // for text, bars and the glow
   Accent() = acc;
   for (auto* b : {im.play.get(), im.shuffle.get(), im.repeat.get(), im.heart.get(), im.slowed.get(),
-                  im.nightcore.get(), im.panelBtn.get()})
-    b->setTint(acc);
+                  im.nightcore.get(), im.panelBtn.get(), im.lyricsBtn.get(), im.fxBtn.get()}) {
+    if (fromCover)
+      b->setTintRoles(roles);
+    else
+      b->setTint(Color{.r = -1, .g = 0, .b = 0, .a = 1});
+  }
+  im.lyricsBtn->setActive(im.panelOpen && im.tab == 1);
+  im.lyricsBtn->tooltip = im.panelOpen && im.tab == 1 ? L"Close Lyrics" : L"Lyrics";
+  if (im.headerLyrics.moving()) invalidate();
+  float const lyricsShown = im.lyricsAnim.value();
+  im.lyricsBtn->visible = lyricsShown > 0.002f;
+  im.lyricsBtn->setPresence(lyricsShown);
+  if (im.lyricsAnim.moving()) invalidate();
   im.seek->fill = acc;
   im.volume->fill = acc;
-  if (!Pal().highContrast && (im.glow.wide != nullptr) && im.cover->bounds().w > 20) {
-    Rect const cb = im.cover->bounds();
-    const float f = cb.w / GlowMasks::kCover, full = GlowMasks::kSize * f;
-    const float cx = cb.x + cb.w / 2, cy = cb.y + cb.h / 2;
-    float const slide = im.slide.value();
-    Rect const mr{.x = cx - full / 2, .y = cy - full / 2, .w = full, .h = full};
-    p.maskFill(
-        im.glow.wide.Get(), mr,
-        WithAlpha(acc, std::min(1.0f, (0.34f + 0.38f * kk) * light) * (0.3f + 0.7f * slide)));
-    p.maskFill(
-        im.glow.tight.Get(), mr,
-        WithAlpha(acc, std::min(1.0f, (0.38f + 0.24f * kk) * light) * (0.3f + 0.7f * slide)));
-  }
+  if (!Pal().highContrast && (im.glow.wide != nullptr) && im.cover->bounds().w > 20)
+    im.showGlow(acc, amp, light);
+  else
+    H()->gfx().comp().hideGlow();
   // children: side covers dimmed, the main cover sliding in, everything else normally
   float const t = m_bounds.w < 1000 ? 0.0f : im.split.value();
   for (auto const& kid : m_kids) {
@@ -216,20 +241,20 @@ void NowPlayingView::paint(Painter& p) {
     p.translate(w->bounds().x, w->bounds().y);
     bool const side = w == im.prevCover.get() || w == im.nextCover.get();
     if (side) {
-      p.pushOpacity(0.55f * (1 - t));
+      p.pushOpacity(0.55f * (1 - t), w->localBounds().inflated(8));
       w->paint(p);
       p.popOpacity();
     } else if (w == im.cover.get() && im.slide.value() < 0.999f) {
       float const e = im.slide.value();
       p.translate(im.slideDir * 70.0f * (1 - e), 0);
-      p.pushOpacity(0.2f + 0.8f * e);
+      p.pushOpacity(0.2f + 0.8f * e, w->localBounds().inflated(8));
       w->paint(p);
       p.popOpacity();
     } else if (w == im.panel.get()) {
       float const a = im.split.value();
       p.fillRound(w->localBounds(), 22, Pal().container);
       p.pushClip(w->localBounds());
-      if (a < 0.999f) p.pushOpacity(std::clamp((a - 0.15f) / 0.85f, 0.0f, 1.0f));
+      if (a < 0.999f) p.pushOpacity(std::clamp((a - 0.15f) / 0.85f, 0.0f, 1.0f), w->localBounds());
       w->paint(p);
       if (a < 0.999f) p.popOpacity();
       p.popClip();
@@ -238,8 +263,8 @@ void NowPlayingView::paint(Painter& p) {
     p.restore();
   }
   p.restore();
-  if (Ctl().audio.playing() || im.glowPlay.moving() || im.split.moving() || im.slide.moving() ||
-      im.accT.moving())
+  // The settled glow pulse needs no frames: the compositor animates it.
+  if (im.glowPlay.moving() || im.split.moving() || im.slide.moving() || im.accT.moving())
     invalidate();
 }
 

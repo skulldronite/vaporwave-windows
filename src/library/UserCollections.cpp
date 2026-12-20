@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "library/UserData.h"
 #include "util/Text.h"
 
@@ -145,7 +147,7 @@ void UserData::addSearchHistory(const std::string& query) {
   std::string lq = Lower(q);
   std::erase_if(searchHistory, [&](const std::string& s) { return Lower(s) == lq; });
   searchHistory.insert(searchHistory.begin(), q);
-  if (searchHistory.size() > 20) searchHistory.resize(20);
+  if (searchHistory.size() > 3) searchHistory.resize(3);
   markDirty();
 }
 

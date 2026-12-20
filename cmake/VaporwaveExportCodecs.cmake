@@ -1,0 +1,15 @@
+# Stable upstream sources are unmodified. LAME is an encoder-only, replaceable DLL.
+add_subdirectory("${PROJECT_SOURCE_DIR}/third_party/export" "${PROJECT_BINARY_DIR}/lame")
+block()
+  set(BUILD_TESTING OFF)
+  set(BUILD_PROGRAMS OFF)
+  set(BUILD_EXAMPLES OFF)
+  set(BUILD_DOCS OFF)
+  set(BUILD_CXXLIBS OFF)
+  set(INSTALL_MANPAGES OFF)
+  set(BUILD_SHARED_LIBS OFF)
+  set(WITH_OGG OFF)
+  add_subdirectory("${PROJECT_SOURCE_DIR}/third_party/flac-1.5.0"
+                   "${PROJECT_BINARY_DIR}/flac" EXCLUDE_FROM_ALL)
+endblock()
+target_compile_options(FLAC PRIVATE /W0)

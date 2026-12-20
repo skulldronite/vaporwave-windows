@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // The full-screen player: a carousel of covers (the playing song large, the previous and next
 // smaller at the sides) with a soft glow in the cover's colour, the song's name, seek bar,
@@ -12,6 +14,7 @@ namespace cr {
 
 // the playing song's cover colour (smoothly changing); false before the player has seen a song
 bool PlayerArtColor(Color& c, bool& moving);
+bool PlayerArtRoles(AccentRoles& roles, bool& moving);
 
 class NowPlayingView : public Widget {
  public:
@@ -40,6 +43,7 @@ class NowPlayingView : public Widget {
   void arrange(Rect r) override;
   void paint(Painter& p) override;
   bool pointer(const PointerEvent& e) override;
+  bool directTouch() const override { return true; }
   bool key(const KeyEvent& e) override;
 
  private:

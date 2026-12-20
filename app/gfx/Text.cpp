@@ -1,8 +1,11 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "gfx/Text.h"
 
 #include "util/Log.h"
 
 #include <algorithm>
+#include <cmath>
 #include <format>
 #include <limits>
 #include <numeric>
@@ -16,6 +19,7 @@ void TextEngine::init(Gfx* gfx) {
 
 void TextEngine::gfxChanged() {
   m_formats.clear();
+  m_systemFonts.clear();
   clear();
 }
 
@@ -44,11 +48,14 @@ bool TextEngine::loadFontFile(const wchar_t* path, const wchar_t* family) {
 }
 
 bool TextEngine::hasSystemFont(const wchar_t* family) const {
+  auto const known = m_systemFonts.find(std::wstring_view{family});
+  if (known != m_systemFonts.end()) return known->second;
   ComPtr<IDWriteFontCollection> sys;
   if (FAILED(m_gfx->dw()->GetSystemFontCollection(&sys, FALSE))) return false;
   UINT32 idx = 0;
   BOOL ex = FALSE;
   sys->FindFamilyName(family, &idx, &ex);
+  m_systemFonts.emplace(family, ex != FALSE);
   return ex != FALSE;
 }
 
@@ -82,15 +89,23 @@ IDWriteTextFormat* TextEngine::format(const TextStyle& s) {
 ComPtr<IDWriteTextLayout> TextEngine::layout(const std::wstring& text, const TextStyle& style,
                                              float maxWidth, float maxHeight) {
   if (text.size() > std::numeric_limits<UINT32>::max()) return nullptr;
-  const auto key =
-      std::format(L"{}|{:.2f}|{}|{}|{}|{:.2f}|{:.2f}|{}|{:.1f}|{:.1f}|{}", style.family, style.size,
-                  style.weight, static_cast<int>(style.align), style.trim, style.lineHeight,
-                  style.tracking, style.maxLines, maxWidth, maxHeight, text);
+  auto const round = [](float value, float scale) {
+    return static_cast<std::int32_t>(std::lround(value * scale));
+  };
+  TextKeyView const key{.text = text,
+                        .family = style.family,
+                        .size = round(style.size, 100),
+                        .lineHeight = round(style.lineHeight, 100),
+                        .tracking = round(style.tracking, 100),
+                        .maxWidth = round(maxWidth, 10),
+                        .maxHeight = round(maxHeight, 10),
+                        .weight = style.weight,
+                        .maxLines = style.maxLines,
+                        .align = static_cast<std::uint8_t>(style.align),
+                        .trim = style.trim};
   auto const it = m_layouts.find(key);
   if (it != m_layouts.end()) {
-    m_lru.erase(it->second.it);
-    m_lru.push_front(key);
-    it->second.it = m_lru.begin();
+    m_lru.splice(m_lru.begin(), m_lru, it->second.it);  // most recently used, without copying
     return it->second.layout;
   }
   IDWriteTextFormat* f = format(style);
@@ -117,11 +132,13 @@ ComPtr<IDWriteTextLayout> TextEngine::layout(const std::wstring& text, const Tex
       l->SetMaxHeight(std::min(maxHeight, height));
     }
   }
-  m_lru.push_front(key);
-  m_layouts[key] = Entry{.layout = l, .it = m_lru.begin()};
+  auto const stored = m_layouts.try_emplace(TextKey::Own(key)).first;
+  m_lru.push_front(&stored->first);
+  stored->second = Entry{.layout = l, .it = m_lru.begin()};
   while (m_layouts.size() > m_cap) {
-    m_layouts.erase(m_lru.back());
+    auto const oldest = m_layouts.find(*m_lru.back());
     m_lru.pop_back();
+    if (oldest != m_layouts.end()) m_layouts.erase(oldest);
   }
   return l;
 }

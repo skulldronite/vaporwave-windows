@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // The screen-reader bridge (Windows UI Automation). Every widget that carries an accessibility role
 // is exposed as an automation element with its name, type, state and position; buttons can be

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 // Albums, Artists, Genres and Playlists: a grid of cards; a click opens the detail page.
 #include "core/App.h"
 #include "ui/ArtDialogs.h"
@@ -53,7 +55,7 @@ class GroupsPage : public Page {
     controls->spacing = 8;
     controls->cross = Align::Center;
     if (kind == Kind::Playlists) {
-      auto const add = std::make_shared<Button>(L"New playlist", [] { newPlaylist(); }, true);
+      auto const add = std::make_shared<Button>(L"New Playlist", [] { newPlaylist(); }, true);
       add->tooltip = L"Create an empty playlist";
       controls->add(add);
     } else {
@@ -64,7 +66,7 @@ class GroupsPage : public Page {
             if (!all.empty()) Ctl().shuffleIndices(all);
           },
           true);
-      shuffle->setDice(true);
+      shuffle->setCardShuffle(true);
       shuffle->tooltip = L"Play your whole library in a random order";
       controls->add(shuffle);
     }
@@ -126,14 +128,14 @@ class GroupsPage : public Page {
           std::clamp(row * std::max(1, m_cols()), 0, static_cast<int>(m_groups.size()) - 1);
       Group const& group = m_groups[static_cast<size_t>(idx)];
       if (m_kind == Kind::Albums && m_sort == 1)
-        return {1, static_cast<wchar_t>(JumpLetter(group.artistLower))};
-      return m_sort == 0 ? std::wstring(1, static_cast<wchar_t>(JumpLetter(group.title))) : L"";
+        return std::wstring(1, JumpLetter(group.artistLower));
+      return m_sort == 0 ? std::wstring(1, JumpLetter(group.title)) : L"";
     };
     add(m_scroll);
     static const wchar_t* glyphs[] = {icon::Album, icon::Artist, icon::Genre, icon::Playlist};
     bool const playlists = kind == Kind::Playlists;
     m_empty = std::make_shared<EmptyState>(
-        glyphs[static_cast<size_t>(kind)], playlists ? L"No playlists yet" : L"Nothing here yet",
+        glyphs[static_cast<size_t>(kind)], playlists ? L"No Playlists Yet" : L"Nothing Here Yet",
         playlists ? L"Create one here, or use \"Add to playlist\" on any song."
                   : L"Add your music folder in Settings and your library will fill in.");
     if (playlists) {
@@ -146,7 +148,7 @@ class GroupsPage : public Page {
       TextStyle heading;
       heading.size = 18;
       heading.weight = 650;
-      m_leading->add(std::make_shared<Label>(L"Your playlists", heading));
+      m_leading->add(std::make_shared<Label>(L"Your Playlists", heading));
       m_empty->height = 200;
       m_empty->flex = 0;
       m_leading->add(m_empty);
@@ -184,8 +186,8 @@ class GroupsPage : public Page {
   }
   const std::vector<const wchar_t*>& sortNames() const {
     static const std::vector<const wchar_t*> albums = {
-        L"Name", L"Artist", L"Year", L"Date added", L"Most Tracks", L"Least Tracks"};
-    static const std::vector<const wchar_t*> artists = {L"Name", L"Songs", L"Date added",
+        L"Name", L"Artist", L"Year", L"Date Added", L"Most Tracks", L"Least Tracks"};
+    static const std::vector<const wchar_t*> artists = {L"Name", L"Songs", L"Date Added",
                                                         L"Albums"};
     static const std::vector<const wchar_t*> genres = {L"Name", L"Songs"};
     static const std::vector<const wchar_t*> lists = {L"Name", L"Songs"};
@@ -213,9 +215,9 @@ class GroupsPage : public Page {
     bool const mostFirst = sort == L"Albums" ? m_asc : !m_asc;
     std::wstring order = m_asc ? L"A to Z" : L"Z to A";
     if (count)
-      order = mostFirst ? L"Most first" : L"Least first";
-    else if (sort == L"Year" || sort == L"Date added")
-      order = m_asc ? L"Oldest first" : L"Newest first";
+      order = mostFirst ? L"Most First" : L"Least First";
+    else if (sort == L"Year" || sort == L"Date Added")
+      order = m_asc ? L"Oldest First" : L"Newest First";
     UpdateSortButtons(*m_sortBtn, *m_dirBtn, sort, order, m_asc);
     static const char* unit[] = {"album", "artist", "genre", "playlist"};
     std::string s = std::to_string(m_groups.size()) + " " + unit[static_cast<int>(m_kind)] +
@@ -234,12 +236,11 @@ class GroupsPage : public Page {
     ItemData d;
     d.title = Wide(g.title);
     d.subtitle = Wide(g.subtitle);
+    auto const use = static_cast<CoverUse>(static_cast<unsigned>(m_kind) + 1);
     if (!g.customArt.empty()) {
-      std::string const path = g.customArt;
-      d.imageKey = "P|" + path + "|256";
-      d.imageLoader = [path = path] { return DecodeImageFile(vw::Widen(path).c_str(), 256); };
+      FillFileCover(d, g.customArt, 256, use);
     } else if (g.coverTrack >= 0 && std::cmp_less(g.coverTrack, Ctl().snap->tracks.size())) {
-      FillCover(d, Ctl().snap->tracks[static_cast<size_t>(g.coverTrack)], 256);
+      FillCover(d, Ctl().snap->tracks[static_cast<size_t>(g.coverTrack)], 256, use);
     }
     card.setData(d);
     Detail const det = g.detail;
@@ -255,7 +256,7 @@ class GroupsPage : public Page {
   }
 
   static void newPlaylist() {
-    ShowTextDialog(L"New playlist", L"Playlist name", L"", L"Create", [](const std::wstring& name) {
+    ShowTextDialog(L"New Playlist", L"Playlist Name", L"", L"Create", [](const std::wstring& name) {
       std::string const n = vw::Narrow(name);
       if (Ctl().user.playlistNameTaken(n)) {
         H()->showToast(L"A playlist with that name already exists");

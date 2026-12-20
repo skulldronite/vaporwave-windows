@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/SearchHistory.h"
 
 #include "ui/Automation.h"
@@ -106,13 +108,13 @@ SearchHistory::SearchHistory() : Stack(true) {
   spacing = 2;
   cross = Align::Stretch;
   a11y.role = Role::List;
-  a11y.name = L"Recent searches";
+  a11y.name = L"Recent Searches";
 }
 
 void SearchHistory::refresh(const std::vector<std::string>& history) {
   std::vector<std::string> shown;
   for (auto const& query : history) {
-    if (shown.size() == 8) break;
+    if (shown.size() == 3) break;
     shown.push_back(query);
   }
   if (shown == m_shown) return;
@@ -121,7 +123,7 @@ void SearchHistory::refresh(const std::vector<std::string>& history) {
   TextStyle style;
   style.size = 12;
   style.weight = 650;
-  auto const head = std::make_shared<Label>(L"Recent searches", style, true);
+  auto const head = std::make_shared<Label>(L"Recent Searches", style, true);
   head->margin = Insets(12, 6, 12, 4);
   add(head);
   for (auto const& query : m_shown) {
@@ -142,10 +144,35 @@ void SearchHistory::refresh(const std::vector<std::string>& history) {
   UiaStructureChanged();
 }
 
+void SearchHistory::setOpen(bool open) {
+  if (open == m_open) return;
+  m_open = open;
+  visible = true;
+  a11y.exposed = open;
+  m_opening.animateTo(open ? 1.0f : 0.0f, 180);
+  invalidateLayout();
+  UiaStructureChanged();
+}
+
+Widget* SearchHistory::hitTest(Point local) {
+  if (!m_open || local.y >= bounds().h * m_opening.value()) return nullptr;
+  return Stack::hitTest(local);
+}
+
 void SearchHistory::paint(Painter& p) {
-  p.fillRound(localBounds(), 14, Pal().high);
-  p.strokeRound(localBounds(), 14, 1, Pal().outlineVar);
+  float const amount = m_opening.value();
+  if (!m_open && amount <= 0) {
+    visible = false;
+    invalidateLayout();
+    return;
+  }
+  Rect reveal = localBounds();
+  reveal.h *= amount;
+  p.pushClip(reveal);
+  p.fillRound(reveal, 14, Pal().high);
+  p.strokeRound(reveal, 14, 1, Pal().outlineVar);
   paintChildren(p);
+  p.popClip();
 }
 
 }  // namespace cr

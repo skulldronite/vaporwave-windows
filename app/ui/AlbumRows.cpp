@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/AlbumRows.h"
 
 #include "ui/EmptyState.h"
@@ -9,7 +11,7 @@
 namespace cr {
 
 std::vector<AlbumRowEntry> BuildAlbumRows(const vw::LibrarySnapshot& snap,
-                                          const std::vector<int>& indices) {
+                                          const std::vector<int>& indices, bool groupDiscs) {
   std::set<int> discs;
   std::ranges::transform(indices, std::inserter(discs, discs.end()),
                          [&](int index) { return snap.tracks[static_cast<size_t>(index)].discNo; });
@@ -21,7 +23,7 @@ std::vector<AlbumRowEntry> BuildAlbumRows(const vw::LibrarySnapshot& snap,
     if (position == 0 || previousDisc != track.discNo) {
       previousDisc = track.discNo;
       discPosition = 0;
-      if (discs.size() > 1)
+      if (groupDiscs && discs.size() > 1)
         rows.push_back(
             {.position = -1, .label = L"Disc " + std::to_wstring(std::max(1, track.discNo))});
     }

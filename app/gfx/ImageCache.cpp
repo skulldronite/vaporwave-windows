@@ -1,7 +1,11 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "gfx/ImageCache.h"
+#include "gfx/CoverMetrics.h"
 
 #include <objbase.h>
 
+#include <algorithm>
 #include <chrono>
 
 namespace cr {
@@ -32,10 +36,34 @@ void ImageCache::shutdown() {
 void ImageCache::gfxChanged() {
   m_cache.clear();
   m_lru.clear();
+  m_bytes = 0;
+}
+
+void ImageCache::clear() {
+  gfxChanged();
+  m_waiters.clear();
+  std::scoped_lock const lock(m_mtx);
+  ++m_generation;
+  m_jobs.clear();
+  m_done.clear();
+}
+
+void ImageCache::evict() {
+  // never drop the picture just added (it is at the front), however large it is
+  while (m_lru.size() > 1 && (m_cache.size() > m_cap || m_bytes > m_byteCap)) {
+    auto const it = m_cache.find(m_lru.back());
+    if (it != m_cache.end()) {
+      m_bytes -= std::min(m_bytes, it->second.bytes);
+      m_cache.erase(it);
+    }
+    m_lru.pop_back();
+  }
 }
 
 void ImageCache::workerMain() {
   CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+  // Pictures are never urgent next to drawing and input: on a busy machine the UI thread wins.
+  SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
   for (;;) {
     Job job;
     {
@@ -48,7 +76,9 @@ void ImageCache::workerMain() {
     DecodedImage img = job.load();
     {
       std::scoped_lock const lock(m_mtx);
-      m_done.push_back(Done{.key = std::move(job.key), .img = std::move(img)});
+      if (job.generation != m_generation) continue;
+      m_done.push_back(Done{.key = std::move(job.key), .img = std::move(img),
+                            .generation = job.generation});
     }
     if (m_notify != nullptr) PostMessageW(m_notify, m_wake, 0, 0);
   }
@@ -58,9 +88,8 @@ void ImageCache::workerMain() {
 ComPtr<ID2D1Bitmap1> ImageCache::peek(const std::string& key) {
   auto const it = m_cache.find(key);
   if (it == m_cache.end()) return nullptr;
-  m_lru.erase(it->second.it);
-  m_lru.push_front(key);
-  it->second.it = m_lru.begin();
+  CountCover(CoverEvent::MemoryHit, key);
+  m_lru.splice(m_lru.begin(), m_lru, it->second.it);  // most recently used, without copying the key
   return it->second.bmp;
 }
 
@@ -75,6 +104,7 @@ bool ImageCache::accent(const std::string& key, float rgb[3]) {
 void ImageCache::request(const std::string& key, std::function<DecodedImage()> load,
                          std::function<void()> ready) {
   if (m_cache.contains(key)) {
+    CountCover(CoverEvent::MemoryHit, key);
     if (ready) ready();
     return;
   }
@@ -84,11 +114,28 @@ void ImageCache::request(const std::string& key, std::function<DecodedImage()> l
     w.push_back(std::move(ready));
   else if (first)
     w.emplace_back([] {});
-  if (!first) return;  // already being decoded
   {
     std::scoped_lock const lock(m_mtx);
+    if (!first) {  // already queued or being decoded: asked for again, so it is wanted now
+      CountCover(CoverEvent::Joined, key);
+      auto const queued = std::find_if(m_jobs.begin(), m_jobs.end(),
+                                       [&key](const Job& j) { return j.key == key; });
+      if (queued != m_jobs.end() && queued != m_jobs.begin()) {
+        Job moved = std::move(*queued);
+        m_jobs.erase(queued);
+        m_jobs.push_front(std::move(moved));
+      }
+      return;
+    }
     m_jobs.push_front(
-        Job{.key = key, .load = std::move(load)});  // the most recent request goes first
+        Job{.key = key, .load = std::move(load), .generation = m_generation});
+    // A fast scroll asks for far more pictures than can be decoded in time, and most of those rows
+    // are gone before their turn. Only the newest requests are kept; a dropped one is simply asked
+    // for again if its row shows up again.
+    while (m_jobs.size() > kMaxQueued) {
+      m_waiters.erase(m_jobs.back().key);
+      m_jobs.pop_back();
+    }
   }
   m_cv.notify_one();
 }
@@ -104,20 +151,24 @@ void ImageCache::pump() {
       std::scoped_lock const lock(m_mtx);
       if (m_done.empty()) return;
       d = std::move(m_done.front());
-      m_done.erase(m_done.begin());
+      m_done.pop_front();
     }
     if (d.img.ok()) {
       ComPtr<ID2D1Bitmap1> const bmp = MakeBitmap(*m_gfx, d.img);
       if (bmp != nullptr) {
+        if (auto const old = m_cache.find(d.key); old != m_cache.end()) {  // decoded twice
+          m_bytes -= std::min(m_bytes, old->second.bytes);
+          m_lru.erase(old->second.it);
+          m_cache.erase(old);
+        }
         m_lru.push_front(d.key);
         Entry en{.bmp = bmp, .it = m_lru.begin()};
         for (int k = 0; k < 3; ++k)
           en.accent[k] = d.img.accent[k];
-        m_cache[d.key] = en;
-        while (m_cache.size() > m_cap) {
-          m_cache.erase(m_lru.back());
-          m_lru.pop_back();
-        }
+        en.bytes = size_t{d.img.width} * d.img.height * 4;
+        m_bytes += en.bytes;
+        m_cache[d.key] = std::move(en);
+        evict();
       }
     }
     auto const w = m_waiters.find(d.key);

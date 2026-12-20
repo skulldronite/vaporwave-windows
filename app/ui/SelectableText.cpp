@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/SelectableText.h"
 
 #include "ui/Clipboard.h"
@@ -87,6 +89,7 @@ bool SelectableText::key(const KeyEvent& e) {
       H()->showToast(L"Could not copy text");
     return true;
   }
+  if (!e.ctrl && !e.alt && !e.shift && (e.vk == VK_UP || e.vk == VK_DOWN)) return false;
   return e.vk != VK_ESCAPE;
 }
 void SelectableText::hover(bool on) {

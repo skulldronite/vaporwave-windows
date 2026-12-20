@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "audio/AudioEngine.h"
 
 #include "audio/AudioEngineInternal.h"
@@ -48,6 +50,7 @@ void NotificationCallback(const ma_device_notification* n) {
 }  // namespace
 
 AudioEngine::AudioEngine() : m(std::make_unique<Impl>()) {
+  setProtectionSettings({});
   for (auto& g : m_eqGain)
     g.store(0.0f);
 }
@@ -61,25 +64,32 @@ bool AudioEngine::init(bool headless, uint32_t headlessRate) {
   if (headless && (headlessRate < 8000 || headlessRate > 384000)) return false;
   m_ring.init(kRingFrames);
   m_pending = Pending{};
-  m_epoch = 0;
-  m_epochStart = 0;
-  m_epochBase = 0;
-  m_eofIdx = ~0ull;
+  m_decoderEpoch = {};
+  m_epoch.publish(m_decoderEpoch);
+  m_seekIssued = 0;
+  m_seekApplied = 0;
+  m_seekTarget = 0;
   m_localEpoch = 0;
   m_consumed = 0;
   m_base = m_carry = 0;
   m_tail = -1;
   m_localEnded = m_tempoActive = m_primeStretch = false;
+  m_speedRamp.reset(m_speed.load());
+  m_pitchRamp.reset(m_pitch.load());
   m_pauseGain = 0;
   m_hasTrack = false;
   m_playing = false;
   m_loading = false;
   m_trackEnded = false;
+  m_endedSerial = 0;
+  m_endedSeekId = 0;
   m_loadFailed = false;
   m_posSec = 0;
   m_durationSec = 0;
   m_underruns = 0;
   m_outputFrames = 0;
+  m_spectrumReadMs = m_networkReadMs = 0;
+  m_networkRequested = false;
   for (auto& channel : m->eq)
     for (auto& filter : channel)
       filter.reset();
@@ -116,6 +126,10 @@ bool AudioEngine::init(bool headless, uint32_t headlessRate) {
   m->seekR.assign(32768, 0);
 
   m->stretch.presetDefault(2, static_cast<float>(m_rate), true);
+  m->protection.prepare(m_rate);
+  m->finalSafety.prepare(m_rate);
+  updateEqHeadroom();
+  m->unityBlend = 0;
   // Warm the stretcher up on noise so any lazy allocation happens now, not on the audio thread.
   {
     std::vector<float> a(4096), b(4096);

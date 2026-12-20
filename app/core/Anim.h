@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // Animation. A value that moves over time (a hover fade, a slide, a progress bar) is an
 // AnimatedFloat. While at least one is moving the window keeps drawing frames paced by the display;

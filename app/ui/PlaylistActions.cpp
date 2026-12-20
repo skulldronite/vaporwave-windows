@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/PlaylistActions.h"
 
 #include "core/App.h"
@@ -12,7 +14,7 @@ namespace {
 class ArtworkButton : public IconButton {
  public:
   ArtworkButton() : IconButton(icon::Edit, 15.0f, 38.0f, nullptr, true, L"Segoe Fluent Icons") {
-    a11y.name = L"Change artwork";
+    a11y.name = L"Change Artwork";
     tooltip = a11y.name;
     setTint(Color{.r = 0, .g = 0, .b = 0, .a = 0.72f});
   }
@@ -44,7 +46,7 @@ void PlayPlaylist(uint64_t id, bool shuffle) {
     if (index >= 0) tracks.push_back(index);
   }
   if (tracks.empty()) {
-    H()->showToast(L"This playlist is empty");
+    H()->showToast(L"This Playlist Is Empty");
     return;
   }
   if (shuffle)
@@ -55,7 +57,7 @@ void PlayPlaylist(uint64_t id, bool shuffle) {
 void RenamePlaylist(uint64_t id) {
   auto const* playlist = Ctl().user.findPlaylist(id);
   if (playlist == nullptr) return;
-  ShowTextDialog(L"Rename playlist", L"Playlist name", Wide(playlist->name), L"Rename",
+  ShowTextDialog(L"Rename Playlist", L"Playlist Name", Wide(playlist->name), L"Rename",
                  [id](const std::wstring& name) {
                    if (Ctl().user.findPlaylist(id) == nullptr) return;
                    Ctl().user.renamePlaylist(id, vw::Narrow(name));
@@ -65,7 +67,7 @@ void RenamePlaylist(uint64_t id) {
 void DeletePlaylist(uint64_t id, const std::function<void()>& onDeleted) {
   auto const* playlist = Ctl().user.findPlaylist(id);
   if (playlist == nullptr) return;
-  ShowDialog(L"Delete playlist?",
+  ShowDialog(L"Delete Playlist?",
              L"\"" + Wide(playlist->name) + L"\" will be deleted. Your songs stay in the library.",
              {{.label = L"Cancel", .primary = false, .onClick = nullptr},
               {.label = L"Delete", .primary = true, .onClick = [id, onDeleted] {
@@ -85,7 +87,7 @@ void AddPlaylistActions(Widget& actions, uint64_t id, const std::function<void()
   auto const remove = std::make_shared<IconButton>(
       icon::Delete, 15.0f, 40.0f, [id, onDeleted] { DeletePlaylist(id, onDeleted); }, false,
       L"Segoe Fluent Icons");
-  remove->a11y.name = L"Delete playlist";
+  remove->a11y.name = L"Delete Playlist";
   remove->tooltip = remove->a11y.name;
   actions.add(remove);
 }

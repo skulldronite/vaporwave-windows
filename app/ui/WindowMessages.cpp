@@ -1,10 +1,15 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "core/Anim.h"
 #include "core/App.h"
+#include "gfx/LagLog.h"
+#include "gfx/WindowTrace.h"
 #include "ui/Cards.h"
 #include "ui/Controls.h"
 #include "ui/Scroll.h"
 #include "ui/TextInput.h"
 #include "ui/WindowInternal.h"
+#include "ui/WindowIcons.h"
 #include "util/File.h"
 #include "util/Log.h"
 #include "util/Text.h"
@@ -61,11 +66,48 @@ CaptionButton* CaptionButtonAt(Widget* root, Point dip) {
 }  // namespace
 
 LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
+  window_trace::Message const trace(h, m, w);
+  if (lag::Enabled() &&
+      (m == WM_MOUSEWHEEL || m == WM_KEYDOWN || m == WM_LBUTTONDOWN || m == WM_SIZE)) {
+    // how long this input sat in the queue before the window got it
+    auto const waited = static_cast<long>(GetTickCount() - static_cast<DWORD>(GetMessageTime()));
+    if (waited > 100) lag::Note("message 0x{:04X} waited {} ms in the queue", m, waited);
+  }
   if (onMessage) {
     LRESULT r = 0;
     if (onMessage(m, w, l, r)) return r;
   }
+  // Touch handled through WM_POINTER must not activate again through promoted mouse input.
+  if (m >= WM_MOUSEFIRST && m <= WM_MOUSELAST &&
+      (static_cast<ULONG_PTR>(GetMessageExtraInfo()) & 0xFFFFFF80u) == 0xFF515780u)
+    return 0;
   switch (m) {
+    case WM_POINTERDOWN:
+    case WM_POINTERUPDATE:
+    case WM_POINTERUP: {
+      UINT32 const id = GET_POINTERID_WPARAM(w);
+      POINTER_INFO info{};
+      if (!GetPointerInfo(id, &info) || info.pointerType != PT_TOUCH) break;
+      if (m != WM_POINTERDOWN && (!m_touch.active || m_touch.id != id)) return 0;
+      if (m == WM_POINTERDOWN && m_touch.active) return 0;
+      POINT pt = info.ptPixelLocation;
+      ScreenToClient(h, &pt);
+      touchEvent(m == WM_POINTERDOWN ? PointerEvent::Down :
+                 m == WM_POINTERUP ? PointerEvent::Up : PointerEvent::Move,
+                 {static_cast<float>(pt.x), static_cast<float>(pt.y)},
+                 (info.pointerFlags & POINTER_FLAG_CANCELED) != 0);
+      if (m == WM_POINTERDOWN && m_touch.active) m_touch.id = id;
+      return 0;
+    }
+    case WM_POINTERCAPTURECHANGED:
+      if (m_touch.active && m_touch.id == GET_POINTERID_WPARAM(w)) cancelTouch();
+      return 0;
+    case WM_CANCELMODE:
+      cancelTouch();
+      break;
+    case WM_ACTIVATEAPP:
+      if (!w) { cancelTouch(); m_padReady = false; m_padRepeat.reset(); }
+      break;
     case WM_NCCALCSIZE:
       if (w != 0u) {  // our title bar: the client area is the whole window
         auto* p = reinterpret_cast<NCCALCSIZE_PARAMS*>(l);
@@ -111,12 +153,16 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
     }
     case WM_SIZE:
       if (w != SIZE_MINIMIZED && (m_gfx.dc() != nullptr)) {
+        lag::Span const span("WM_SIZE (resize + draw)", 40);
+        // Keep the last presented surface intact while waiting for earlier GPU work.
+        m_gfx.waitForGpu(100);
         onSize();
         render();  // draw during a live resize too (the modal size loop does not reach our loop)
       }
       return 0;
     case WM_DPICHANGED: {
       m_dpi = static_cast<float>(HIWORD(w));
+      ApplyWindowIcons(h, Pal().dark);
       auto const* r = reinterpret_cast<const RECT*>(l);
       SetWindowPos(h, nullptr, r->left, r->top, r->right - r->left, r->bottom - r->top,
                    SWP_NOZORDER | SWP_NOACTIVATE);
@@ -151,6 +197,7 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
       return 0;
     case WM_LBUTTONDBLCLK:
     case WM_LBUTTONDOWN:
+      m_controllerFocus = false;
       m_kbFocus = false;
       pointerEvent(
           PointerEvent::Down,
@@ -185,6 +232,13 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
       return 0;
     }
     case WM_CAPTURECHANGED:
+      if (m_capture) {
+        Widget* const previous = m_capture;
+        m_capture = nullptr;
+        PointerEvent cancelled;
+        cancelled.type = PointerEvent::Leave;
+        previous->pointer(cancelled);
+      }
       m_capture = nullptr;
       break;
     // the caption buttons are non-client (so Windows 11 can show snap layouts on the maximise
@@ -232,12 +286,16 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
       break;
     case WM_KEYDOWN:
     case WM_SYSKEYDOWN: {
+      m_controllerFocus = false;
       KeyEvent e;
       e.vk = static_cast<UINT>(w);
       e.shift = GetKeyState(VK_SHIFT) < 0;
       e.ctrl = GetKeyState(VK_CONTROL) < 0;
       e.alt = GetKeyState(VK_MENU) < 0;
+      e.repeat = (l & (LPARAM{1} << 30)) != 0;
       hideTip();
+      for (Widget* owner = m_focus; owner != nullptr; owner = owner->parent())
+        if (owner->captureKey(e)) return 0;
       if (e.vk == VK_ESCAPE && !m_popups.empty()) {
         if ((m_focus != nullptr) && m_focus->key(e)) return 0;
         closePopups();
@@ -249,8 +307,20 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
         return 0;
       }
       if (e.vk == VK_SPACE || e.vk == VK_RETURN) m_kbFocus = true;
+      bool const arrow = e.vk == VK_LEFT || e.vk == VK_RIGHT ||
+                         e.vk == VK_UP || e.vk == VK_DOWN;
+      if (m_popups.empty() && !arrow && e.vk != VK_TAB && e.vk != VK_RETURN &&
+          dynamic_cast<TextInput*>(m_focus) == nullptr && onKey && onKey(e))
+        return 0;
       if ((m_focus != nullptr) && m_focus->key(e)) return 0;
-      if (onKey && onKey(e)) return 0;
+      if (m_focus != nullptr && dynamic_cast<TextInput*>(m_focus) == nullptr &&
+          (e.vk == VK_UP || e.vk == VK_DOWN)) {
+        for (Widget* ancestor = m_focus->parent(); ancestor != nullptr;
+             ancestor = ancestor->parent())
+          if (auto* scroll = dynamic_cast<ScrollView*>(ancestor); scroll && scroll->key(e))
+            return 0;
+      }
+      if (m_popups.empty() && onKey && onKey(e)) return 0;
       break;
     }
     case WM_CHAR:

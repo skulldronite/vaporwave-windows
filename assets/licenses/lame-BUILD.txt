@@ -1,0 +1,33 @@
+LAME 3.100 MP3 encoder used by Vaporwave
+https://lame.sourceforge.io/
+
+The replaceable mp3lame.dll is built from unmodified LAME 3.100 source.
+Only the encoding library is built. The mpglib decoder, command-line frontend,
+ACM wrapper and optional assembly are not included.
+
+Corresponding source: licenses/lame-3.100.tar.gz
+SHA256: ddfe36cab873794038ae2c1210557ad34857a4b6bdc515785d1da9e175b1da1e
+Source URL: https://downloads.sourceforge.net/project/lame/lame/3.100/lame-3.100.tar.gz
+Build integration: licenses/lame-build/CMakeLists.txt (Vaporwave BSD-3-Clause)
+Upstream notices: licenses/lame-COPYING.txt and licenses/lame-LICENSE.txt
+Selected encoder-library license: LGPL version 2.1, using the applicable source
+files' version-2-or-later / version-2.1-or-later permissions.
+
+To rebuild on Windows, use the Visual Studio C/C++ Build Tools and CMake 3.28+.
+Extract lame-3.100.tar.gz into this licenses directory. From a Developer Command
+Prompt with the same target architecture as Vaporwave:
+
+  cmake -S lame-build -B lame-output -G Ninja -DCMAKE_BUILD_TYPE=Release
+  cmake --build lame-output
+
+Alternatively use a Visual Studio generator with the desired architecture and
+build the Release configuration. Close Vaporwave and replace mp3lame.dll beside
+Vaporwave.exe with your compatible modified library. The app does not pin its hash
+or require our signature. Encoding uses LAME's public C API.
+
+Users may modify this library and reverse engineer the combined work for debugging
+those modifications as permitted by the LGPL. No additional restriction is imposed.
+If you redistribute a changed LAME library, provide the corresponding modified source
+and comply with its license. Source files retain their original copyright notices.
+The export files produced by LAME do not become LGPL-licensed merely through encoding.
+Vaporwave's original application code remains under BSD 3-Clause.

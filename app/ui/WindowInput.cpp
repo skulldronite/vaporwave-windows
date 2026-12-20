@@ -1,8 +1,11 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "core/Anim.h"
 #include "core/App.h"
 #include "ui/Cards.h"
 #include "ui/Controls.h"
 #include "ui/Scroll.h"
+#include "ui/SelectableText.h"
 #include "ui/TextInput.h"
 #include "ui/WindowInternal.h"
 #include "util/File.h"
@@ -30,7 +33,7 @@ namespace cr {
 using namespace window_detail;
 
 void window_detail::CollectFocusable(Widget* w, std::vector<Widget*>& out) {
-  if (!w->visible || !w->a11y.exposed) return;
+  if (!w || !w->visible || !w->a11y.exposed || !w->a11y.enabled || w->occluded) return;
   if (w->focusable && w->a11y.enabled) out.push_back(w);
   for (const auto& k : w->children())
     CollectFocusable(k.get(), out);
@@ -49,17 +52,21 @@ void Window::setFocus(Widget* w) {
   if (m_focus != nullptr) {
     m_focus->focusChanged(true);
     auto const target = m_focus->shared_from_this();
-    // Keep a keyboard or screen-reader focus target inside every enclosing scroll viewport.
-    for (Widget* ancestor = target->parent(); ancestor != nullptr; ancestor = ancestor->parent()) {
-      if (auto* scroll = dynamic_cast<ScrollView*>(ancestor)) {
-        Point const top = scroll->toWindow(Point{});
-        Point const at = target->toWindow(Point{});
-        float const bottom = at.y + target->bounds().h;
-        float const viewBottom = top.y + scroll->bounds().h;
-        if (at.y < top.y)
-          scroll->scrollTo(scroll->offset() + at.y - top.y, false);
-        else if (bottom > viewBottom)
-          scroll->scrollTo(scroll->offset() + std::min(at.y - top.y, bottom - viewBottom), false);
+    // Pointer selection must not reveal an entire multiline text block. Other controls and
+    // keyboard or screen-reader focus still reveal their target inside enclosing viewports.
+    if (m_kbFocus || dynamic_cast<SelectableText*>(w) == nullptr) {
+      for (Widget* ancestor = target->parent(); ancestor != nullptr;
+           ancestor = ancestor->parent()) {
+        if (auto* scroll = dynamic_cast<ScrollView*>(ancestor)) {
+          Point const top = scroll->toWindow(Point{});
+          Point const at = target->toWindow(Point{});
+          float const bottom = at.y + target->bounds().h;
+          float const viewBottom = top.y + scroll->bounds().h;
+          if (at.y < top.y)
+            scroll->scrollTo(scroll->offset() + at.y - top.y, false);
+          else if (bottom > viewBottom)
+            scroll->scrollTo(scroll->offset() + std::min(at.y - top.y, bottom - viewBottom), false);
+        }
       }
     }
     UiaFocusChanged(m_focus);
@@ -74,6 +81,16 @@ void Window::capture(Widget* w) {
     ReleaseCapture();
 }
 void Window::forget(Widget* w) {
+  if (auto target = m_touch.target.lock())
+    for (auto* owner = target.get(); owner; owner = owner->parent())
+      if (owner == w) {
+        // Virtual lists retire the row under a moving finger. Keep the scroll gesture
+        // attached to its viewport instead of ending it or turning its release into a tap.
+        auto scroll = m_touch.scroll.lock();
+        if (m_touch.scrolling && scroll && scroll.get() != w) m_touch.target = scroll;
+        else m_touch = {};
+        break;
+      }
   if (m_hover == w) m_hover = nullptr;
   std::erase(m_hoverChain, w);
   if (m_capture == w) m_capture = nullptr;
@@ -112,10 +129,19 @@ void Window::setHover(Widget* w) {
     if (std::ranges::find(now, x) == now.end()) x->hover(false);  // inner to outer
   for (size_t i = now.size(); i-- > 0;)
     if (std::ranges::find(old, now[i]) == old.end()) now[i]->hover(true);  // outer to inner
+  // Leaving a child can reset the cursor while its clickable parent stays hovered.
+  // Restore that surviving target's hover cursor after the child's leave notification.
+  if (w != nullptr && std::ranges::find(old, w) != old.end()) w->hover(true);
 }
 
-void Window::pointerEvent(PointerEvent::Type t, Point px, int button, float wheel) {
+void Window::pointerEvent(PointerEvent::Type t, Point px, int button, float wheel, bool touch) {
   if (!m_root) return;
+  // Dismissing a popup consumes the whole click, including a delayed release.
+  if (t == PointerEvent::Up && button == m_backdropRelease && button != 0) {
+    m_backdropRelease = 0;
+    return;
+  }
+  if (t == PointerEvent::Down) m_backdropRelease = 0;
   float const s = scale();
   Point const dip{.x = px.x / s, .y = px.y / s};
   m_lastPointer = dip;
@@ -125,6 +151,7 @@ void Window::pointerEvent(PointerEvent::Type t, Point px, int button, float whee
     for (size_t i = m_popups.size(); i-- > 0;) {
       Rect const b = m_popups[i]->w->bounds();
       if (b.contains(d)) return m_popups[i]->w->hitTest(Point{.x = d.x - b.x, .y = d.y - b.y});
+      if (m_popups[i]->modal) return nullptr;
     }
     return nullptr;
   };
@@ -133,7 +160,11 @@ void Window::pointerEvent(PointerEvent::Type t, Point px, int button, float whee
     return m_root->hitTest(d);
   };
   if (!m_popups.empty() && (m_capture == nullptr) && (pick(dip) == nullptr)) {
-    if (t == PointerEvent::Down && !m_popups.back()->modal) closePopups();
+    if (t == PointerEvent::Down &&
+        (!m_popups.back()->modal || m_popups.back()->w->dismissOnBackdrop)) {
+      m_backdropRelease = button;
+      closePopups();
+    }
     if (t == PointerEvent::Move || t == PointerEvent::Leave) {
       setHover(nullptr);
     }
@@ -141,6 +172,14 @@ void Window::pointerEvent(PointerEvent::Type t, Point px, int button, float whee
   }
   if (t == PointerEvent::Down || t == PointerEvent::Wheel || t == PointerEvent::Leave) hideTip();
   Widget* target = (m_capture != nullptr) ? m_capture : under(dip);
+  if (t == PointerEvent::Down && dynamic_cast<TextInput*>(m_focus) != nullptr) {
+    auto* input = static_cast<TextInput*>(m_focus);
+    auto const peer = input->focusPeer.lock();
+    bool inside = false;
+    for (Widget* owner = target; owner != nullptr; owner = owner->parent())
+      inside = inside || owner == input || owner == peer.get();
+    if (!inside) setFocus(nullptr);
+  }
   if (t == PointerEvent::Move || t == PointerEvent::Leave) {
     Widget* want = t == PointerEvent::Leave ? nullptr : under(dip);
     if (want != m_hover) hideTip();
@@ -156,12 +195,16 @@ void Window::pointerEvent(PointerEvent::Type t, Point px, int button, float whee
   e.type = t;
   e.button = button;
   e.wheel = wheel;
+  e.touch = touch;
   e.shift = GetKeyState(VK_SHIFT) < 0;
   e.ctrl = GetKeyState(VK_CONTROL) < 0;
   for (Widget* w = target; w != nullptr; w = w->parent()) {
     e.pos = w->toLocal(dip);
     if (w->pointer(e)) break;
   }
+  // WM_SETCURSOR precedes WM_MOUSEMOVE. Apply the newly chosen subregion cursor now,
+  // including when the pointer stops on the first frame over an inline control.
+  if (t == PointerEvent::Move && m_trackingClient) SetCursor(LoadCursorW(nullptr, m_cursor));
 }
 
 int Window::hitCode(POINT c) {

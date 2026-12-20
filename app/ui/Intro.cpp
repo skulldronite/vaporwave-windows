@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/Intro.h"
 
 #include "util/Log.h"
@@ -24,17 +26,10 @@ float Ease(float x) {
   return 3 * (1 - t) * t * t + t * t * t;
 }
 float Brightness(float seconds) {
-  if (seconds <= 1.1f) return 1;
-  float remaining = seconds - 1.1f, from = 1;
-  float const durations[] = {0.025f, 0.035f, 0.025f, 0.045f, 0.020f, 0.075f};
-  float const targets[] = {0.35f, 1, 0.5f, 1, 0.7f, 1};
-  for (size_t index = 0; index < std::size(durations); ++index) {
-    if (remaining < durations[index])
-      return from + (targets[index] - from) * Ease(remaining / durations[index]);
-    remaining -= durations[index];
-    from = targets[index];
-  }
-  return 1;
+  // One shallow shimmer, with zero slope at both ends and no dark flashes.
+  float const phase = std::clamp((seconds - 1.1f) / 0.225f, 0.0f, 1.0f);
+  float const wave = std::sin(phase * 3.14159265f);
+  return 1.0f - 0.08f * wave * wave;
 }
 ComPtr<ID2D1PathGeometry> Trace(const intro_detail::Lettering& word, float progress) {
   ComPtr<ID2D1PathGeometry> geometry;
@@ -106,6 +101,7 @@ bool Intro::key(const KeyEvent& event) {
 }
 void Intro::paint(Painter& painter) {
   if (m_finished) {
+    m_letterCache = RowCache{};
     m_content->paint(painter);
     return;
   }
@@ -125,8 +121,18 @@ void Intro::paint(Painter& painter) {
     return;
   }
   float const fade = Ease((seconds - 1.525f) / 0.35f);
-  if (fade > 0) m_content->paint(painter);
+  // Prepare visible rows and their cached pictures before the reveal, while still covered.
+  if (seconds >= 1.325f) m_content->paint(painter);
   painter.fillRect(localBounds(), WithAlpha(Pal().bg, 1 - fade));
+  // Once the trace and shimmer settle, fading six wide geometry strokes each frame is
+  // unnecessary GPU work. Reuse the finished lettering picture through the handoff.
+  painter.pushOpacity(1 - fade, localBounds());
+  m_letterCache.paint(painter, {.w = m_bounds.w, .h = m_bounds.h}, seconds >= 1.325f,
+                      [this, seconds](Painter& target) { paintLettering(target, seconds); });
+  painter.popOpacity();
+  invalidate();
+}
+void Intro::paintLettering(Painter& painter, float seconds) {
   auto const geometry = Trace(m_word, Ease(seconds / 1.1f));
   if (geometry == nullptr) {
     finish();
@@ -137,7 +143,7 @@ void Intro::paint(Painter& painter) {
   float const x = (m_bounds.w - bounds.w * scale) / 2 - bounds.x * scale;
   float const y = (m_bounds.h - bounds.h * scale) / 2 - bounds.y * scale;
   float const factor = std::clamp(bounds.w * scale / 295, 0.8f, 4.0f);
-  float const glow = Brightness(seconds) * (1 - fade);
+  float const glow = Brightness(seconds);
   ComPtr<ID2D1StrokeStyle> stroke;
   auto const properties = D2D1::StrokeStyleProperties(D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND,
                                                       D2D1_CAP_STYLE_ROUND, D2D1_LINE_JOIN_ROUND);
@@ -179,6 +185,5 @@ void Intro::paint(Painter& painter) {
     dc->DrawGeometry(geometry.Get(), brush, widths[layer] * factor / scale, stroke.Get());
   }
   dc->SetTransform(previous);
-  invalidate();
 }
 }  // namespace cr

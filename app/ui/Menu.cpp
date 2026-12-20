@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/Automation.h"
 #include "ui/Controls.h"
 #include "ui/Scroll.h"
@@ -11,7 +13,7 @@ namespace {
 class MenuWidget;
 class MenuRow : public Widget {
  public:
-  MenuRow(MenuWidget& owner, MenuItem menuItem, size_t index);
+  MenuRow(MenuWidget& owner, MenuItem menuItem, size_t index, bool compact, bool mirrored);
   Size measure(Size avail) override {
     return Size{.w = avail.w, .h = m_item.separator ? 9.0f : 36.0f};
   }
@@ -29,29 +31,36 @@ class MenuRow : public Widget {
   MenuWidget& m_owner;
   MenuItem m_item;
   size_t m_index;
+  bool m_compact, m_mirrored;
 };
 
 class MenuWidget : public ScrollView {
  public:
-  explicit MenuWidget(const std::vector<MenuItem>& items, std::weak_ptr<MenuWidget> parent = {})
-      : m_parentMenu(std::move(parent)) {
+  explicit MenuWidget(const std::vector<MenuItem>& items, std::weak_ptr<MenuWidget> parent = {},
+                      MenuOptions options = {})
+      : m_parentMenu(std::move(parent)), m_options(std::move(options)) {
+    reserveScrollbar = false;
     a11y.role = Role::Menu;
     a11y.name = L"Menu";
     auto const stack = std::make_shared<Stack>(true);
     stack->cross = Align::Stretch;
     stack->padding = Insets(4);
     for (auto const& item : items) {
-      auto const row = std::make_shared<MenuRow>(*this, item, m_rows.size());
+      auto const row = std::make_shared<MenuRow>(*this, item, m_rows.size(),
+                                                  m_options.compact, m_options.mirrored);
       m_rows.push_back(row);
       stack->add(row);
     }
     setContent(stack);
     m_pointer = cursorPosition();
   }
+  void popupClosed() override {
+    if (auto callback = std::exchange(m_options.onClose, {})) callback();
+  }
   Size measure(Size avail) override {
     TextStyle style;
     style.size = 14;
-    float menuWidth = 180, menuHeight = 8;
+    float menuWidth = m_options.compact ? 112.0f : 180.0f, menuHeight = 8;
     for (auto const& row : m_rows) {
       auto const& item = row->item();
       menuHeight += item.separator ? 9.0f : 36.0f;
@@ -59,7 +68,8 @@ class MenuWidget : public ScrollView {
       auto const label = H()->text().measure(item.label, style);
       auto const hint = H()->text().measure(item.shortcut, style);
       menuWidth = std::max(menuWidth, label.widthIncludingTrailingWhitespace +
-                                          hint.widthIncludingTrailingWhitespace + 96);
+                                          hint.widthIncludingTrailingWhitespace +
+                                          (m_options.compact ? 52.0f : 96.0f));
     }
     return Size{.w = std::min({menuWidth, 380.0f, avail.w - 16}),
                 .h = std::min(menuHeight, avail.h - 16)};
@@ -193,10 +203,12 @@ class MenuWidget : public ScrollView {
   std::weak_ptr<MenuWidget> m_parentMenu, m_child;
   Point m_pointer;
   bool m_keyboard = false;
+  MenuOptions m_options;
 };
 
-MenuRow::MenuRow(MenuWidget& owner, MenuItem menuItem, size_t index)
-    : m_owner(owner), m_item(std::move(menuItem)), m_index(index) {
+MenuRow::MenuRow(MenuWidget& owner, MenuItem menuItem, size_t index, bool compact, bool mirrored)
+    : m_owner(owner), m_item(std::move(menuItem)), m_index(index), m_compact(compact),
+      m_mirrored(mirrored) {
   a11y.role = m_item.separator ? Role::None : Role::MenuItem;
   a11y.name = m_item.label;
   a11y.enabled = m_item.enabled;
@@ -228,14 +240,20 @@ void MenuRow::paint(Painter& p) {
       entry.shortcut.empty()
           ? 0
           : H()->text().measure(entry.shortcut, text).widthIncludingTrailingWhitespace + 20;
-  auto const label = p.text().layout(entry.label, text, std::max(1.0f, r.w - 64 - hintWidth), 36);
+  if (m_mirrored) text.align = DWRITE_TEXT_ALIGNMENT_TRAILING;
+  float const labelX = m_mirrored ? 32.0f : (m_compact ? 12.0f : 40.0f);
+  auto const label = p.text().layout(
+      entry.label, text, std::max(1.0f, r.w - labelX - (m_mirrored ? 12 : 24) - hintWidth), 36);
   DWRITE_TEXT_METRICS metrics{};
   label->GetMetrics(&metrics);
-  p.drawText(label.Get(), Point{.x = 40, .y = (36 - metrics.height) / 2},
+  p.drawText(label.Get(), Point{.x = labelX, .y = (36 - metrics.height) / 2},
              entry.checked ? Pal().primary : fg);
   if (entry.checked) {
-    auto const check = p.text().layout(L"✓", text, 20, 24);
-    p.drawText(check.Get(), Point{.x = r.w - hintWidth - 24, .y = (36 - metrics.height) / 2},
+    TextStyle checkStyle = text;
+    checkStyle.align = DWRITE_TEXT_ALIGNMENT_LEADING;
+    auto const check = p.text().layout(L"✓", checkStyle, 20, 24);
+    p.drawText(check.Get(), Point{.x = m_mirrored ? 8.0f : r.w - hintWidth - 24,
+                            .y = (36 - metrics.height) / 2},
                Pal().primary);
   }
   if (!entry.children.empty() || !entry.shortcut.empty()) {
@@ -274,8 +292,17 @@ void MenuRow::focusChanged(bool focused) {
 }
 }  // namespace
 
-void ShowMenu(const std::vector<MenuItem>& items, Point at) {
-  auto const menu = std::make_shared<MenuWidget>(items);
+void ShowMenu(const std::vector<MenuItem>& items, Point at, MenuOptions options) {
+  bool const alignRight = options.alignRight;
+  auto const menu = std::make_shared<MenuWidget>(items, std::weak_ptr<MenuWidget>{},
+                                                  std::move(options));
+  if (alignRight) {
+    RECT client{};
+    GetClientRect(H()->hwnd(), &client);
+    at.x -= menu->desired(Size{.w = static_cast<float>(client.right) / H()->scale(),
+                                .h = static_cast<float>(client.bottom) / H()->scale()}).w;
+    at.x = std::max(8.0f, at.x);
+  }
   H()->showPopup(menu, at, false);
   menu->first();
   UiaStructureChanged();
