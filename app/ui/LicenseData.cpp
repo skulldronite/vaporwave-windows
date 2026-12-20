@@ -14,7 +14,7 @@ const std::vector<LicenseEntry>& LicenseEntries() {
       {.name = L"LAME", .version = L"3.100", .license = L"LGPL 2.1",
        .use = L"Encodes MP3 exports. The replaceable DLL, corresponding source and build "
               L"instructions are included with the release.", .resource = 21},
-      {.name = L"FLAC", .version = L"1.5.0", .license = L"BSD-style Xiph licence",
+      {.name = L"FLAC", .version = L"1.5.0", .license = L"BSD-style Xiph license",
        .use = L"Encodes lossless FLAC exports.", .resource = 22},
       {.name = L"TagLib", .version = L"2.3.2", .license = L"Mozilla Public License 1.1",
        .use = L"Reads and writes track metadata. Unmodified source and its bundled UTF8-CPP license are included in the licenses folder.", .resource = 20},

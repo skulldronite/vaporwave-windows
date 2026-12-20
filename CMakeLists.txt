@@ -71,7 +71,7 @@ target_link_libraries(VaporwaveUi PUBLIC VaporwaveCore user32 gdi32 dxguid comdl
 add_executable(
   Vaporwave WIN32 "${PROJECT_SOURCE_DIR}/app/main.cpp" "${PROJECT_SOURCE_DIR}/app/app.rc"
                   "${PROJECT_SOURCE_DIR}/app/app.manifest")
-# Recompile embedded resources whenever the icon or a licence text changes.
+# Recompile embedded resources whenever the icon or a license text changes.
 set_property(SOURCE "${PROJECT_SOURCE_DIR}/app/app.rc" APPEND PROPERTY
              OBJECT_DEPENDS "${PROJECT_SOURCE_DIR}/assets/vaporwave.ico"
                             "${PROJECT_SOURCE_DIR}/assets/vaporwave-light.ico"

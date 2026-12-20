@@ -45,9 +45,12 @@ Vaporwave's original code remains BSD 3-Clause.
 
 Copyright (c) 2026 Vishan Karunaratne (skulldronite).
 
-Vaporwave's original source code is licensed under the [BSD 3-Clause License](LICENSE).
-Commercial use, modification and redistribution, including use in closed-source software,
-are permitted subject to the license conditions. Redistributed source must retain the
+All original files in this repository are licensed under the
+[BSD 3-Clause License](LICENSE). That covers the source code, build scripts, tests,
+documentation, the Vaporwave icons and other artwork made for the project, and every
+file added in future versions, unless a file or folder states otherwise. Commercial use,
+modification and redistribution, including use in closed-source software, are permitted
+subject to the license conditions. Redistributed source must retain the
 copyright notice, conditions and disclaimer. Binary distributions must reproduce them in
 their documentation or other accompanying materials. The author's and contributors' names
 cannot be used to endorse derived products without prior written permission.
@@ -55,3 +58,5 @@ cannot be used to endorse derived products without prior written permission.
 Third-party libraries, fonts and icon assets retain their own licenses and notices.
 Their full notices and Vaporwave's license are available in Settings > Licenses.
 See also the notices under `assets/licenses` and the applicable `third_party` directories.
+A new third-party component needs its notice added there before it ships; see
+[CONTRIBUTING.md](CONTRIBUTING.md).

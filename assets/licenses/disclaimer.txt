@@ -9,11 +9,17 @@ To the fullest extent the law allows, the author is not liable for any claim, lo
 YOUR MUSIC AND FILES
 Vaporwave plays files that are already on your computer or network. It does not supply, host, check or approve any music or other content. You are responsible for the files you play and for having the right to play them. The author is not responsible for what you play or for how you obtained it.
 
+EXPORTED COPIES
+Export Audio makes new files from files you already have. You are responsible for having the right to make, keep and share those copies, and for how you use them. The author is not responsible for the copies you make or for what you do with them.
+
+PRIVACY
+Vaporwave does not collect, send or share any information about you or your music, and it makes no internet connections of its own. Your settings, library and playlists are stored in files on your computer.
+
 VOLUME, EFFECTS AND YOUR HEARING
-Loud playback can damage your hearing and your speakers or headphones. Large equaliser boosts, bass boosts and strong tempo or pitch changes can make sound louder, harsher or distorted, and can overload speakers. Keep the volume at a comfortable level, start low when you change an effect, and stop if anything sounds wrong or hurts. The effects change how a recording sounds; they are for your own listening and do not make a recording better or safer.
+Loud playback can damage your hearing and your speakers or headphones. Large equalizer boosts, bass boosts and strong tempo or pitch changes can make sound louder, harsher or distorted, and can overload speakers. Keep the volume at a comfortable level, start low when you change an effect, and stop if anything sounds wrong or hurts. The effects change how a recording sounds; they are for your own listening and do not make a recording better or safer.
 
 THIRD-PARTY SOFTWARE
 Vaporwave contains third-party software and fonts. Each component is listed below with its own license, whose text is reproduced in full. Those licenses apply to those components only.
 
 TRADEMARKS
-Windows, Segoe, DirectX, Media Foundation and other product names are trademarks of their owners. They are named only to describe what Vaporwave works with. Vaporwave is an independent project and is not affiliated with, or endorsed by, any of them.
+Windows, Segoe, DirectX, Media Foundation and other product names are trademarks of their owners. They are named only to describe what Vaporwave works with. Vaporwave is an independent project and is not affiliated with, or endorsed by, any of them. The Vaporwave name and icon identify this project. The license for its source code does not allow you to use them to suggest that another product is made or endorsed by the author.
