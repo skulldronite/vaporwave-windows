@@ -110,6 +110,12 @@ void Shell::focusSearch() {
 void Shell::updateHistory(bool deliberate) {
   if (deliberate) m_historyWanted = true;
   bool const focused = H()->focus() == m_search.get();
+  if (focused && m_np->openness() > 0.01f) {
+    H()->setFocus(nullptr);
+    m_historyWanted = false;
+    m_history->setOpen(false);
+    return;
+  }
   if (!focused) m_historyWanted = false;
   bool const want = m_historyWanted && focused && vw::Trim(vw::Narrow(m_search->text())).empty() &&
                     !Ctl().user.searchHistory.empty() && m_np->openness() < 0.01f;

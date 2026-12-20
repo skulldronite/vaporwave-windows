@@ -99,6 +99,7 @@ bool Intro::key(const KeyEvent& event) {
 }
 void Intro::paint(Painter& painter) {
   if (m_finished) {
+    m_letterCache = RowCache{};
     m_content->paint(painter);
     return;
   }
@@ -118,8 +119,18 @@ void Intro::paint(Painter& painter) {
     return;
   }
   float const fade = Ease((seconds - 1.525f) / 0.35f);
-  if (fade > 0) m_content->paint(painter);
+  // Prepare visible rows and their cached pictures before the reveal, while still covered.
+  if (seconds >= 1.325f) m_content->paint(painter);
   painter.fillRect(localBounds(), WithAlpha(Pal().bg, 1 - fade));
+  // Once the trace and shimmer settle, fading six wide geometry strokes each frame is
+  // unnecessary GPU work. Reuse the finished lettering picture through the handoff.
+  painter.pushOpacity(1 - fade, localBounds());
+  m_letterCache.paint(painter, {.w = m_bounds.w, .h = m_bounds.h}, seconds >= 1.325f,
+                      [this, seconds](Painter& target) { paintLettering(target, seconds); });
+  painter.popOpacity();
+  invalidate();
+}
+void Intro::paintLettering(Painter& painter, float seconds) {
   auto const geometry = Trace(m_word, Ease(seconds / 1.1f));
   if (geometry == nullptr) {
     finish();
@@ -130,7 +141,7 @@ void Intro::paint(Painter& painter) {
   float const x = (m_bounds.w - bounds.w * scale) / 2 - bounds.x * scale;
   float const y = (m_bounds.h - bounds.h * scale) / 2 - bounds.y * scale;
   float const factor = std::clamp(bounds.w * scale / 295, 0.8f, 4.0f);
-  float const glow = Brightness(seconds) * (1 - fade);
+  float const glow = Brightness(seconds);
   ComPtr<ID2D1StrokeStyle> stroke;
   auto const properties = D2D1::StrokeStyleProperties(D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND,
                                                       D2D1_CAP_STYLE_ROUND, D2D1_LINE_JOIN_ROUND);
@@ -172,6 +183,5 @@ void Intro::paint(Painter& painter) {
     dc->DrawGeometry(geometry.Get(), brush, widths[layer] * factor / scale, stroke.Get());
   }
   dc->SetTransform(previous);
-  invalidate();
 }
 }  // namespace cr

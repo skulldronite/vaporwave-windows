@@ -29,7 +29,7 @@ class ImageView : public Widget {
 struct ItemData {
   std::wstring title, subtitle, extra, duration;
   uint64_t identity = 0;  // Stable track identity when a virtual row is rebound.
-  std::string imageKey;                       // cache key of the picture ("" = none)
+  std::string imageKey;   // cache key of the picture ("" = none)
   std::function<DecodedImage()> imageLoader;  // decodes the picture on a worker thread
 };
 
@@ -110,6 +110,8 @@ class TrackRow : public Widget {
   uint64_t m_identity = 0;
   bool m_currentReady = false;
   double m_ringStart = 0;
+  double m_ringDrawStart = 0;
+  AnimatedFloat m_ringPresence{0};
   double m_removalStart = 0;
   Rect heartRect() const { return Rect{.x = m_bounds.w - 88, .y = 12, .w = 32, .h = 32}; }
   std::string m_key;

@@ -1,9 +1,9 @@
 #include "ui/TrackToolbar.h"
 
 #include <algorithm>
-#include <utility>
 #include <deque>
 #include <unordered_map>
+#include <utility>
 
 namespace cr {
 namespace {
@@ -19,19 +19,21 @@ class OutlinePlay : public Button {
     Point const c{.x = m_bounds.w / 2, .y = m_bounds.h / 2};
     Color const ink = WithAlpha(Pal().onPrimary, a11y.enabled ? 1.0f : 0.4f);
     p.fillPolygon({{c.x - 4.5f, c.y - 7.5f}, {c.x + 7.5f, c.y}, {c.x - 4.5f, c.y + 7.5f}}, ink);
-    p.fillPolygon({{c.x - 2.5f, c.y - 4.0f}, {c.x + 4.5f, c.y},
-                    {c.x - 2.5f, c.y + 4.0f}}, Pal().primary);
+    p.fillPolygon({{c.x - 2.5f, c.y - 4.0f}, {c.x + 4.5f, c.y}, {c.x - 2.5f, c.y + 4.0f}},
+                  Pal().primary);
   }
 };
-}
+}  // namespace
 std::shared_ptr<Button> MakeTrackPlayButton(std::function<void()> action) {
   return std::make_shared<OutlinePlay>(std::move(action));
 }
 
 TrackToolbar::TrackToolbar(std::wstring naturalName, bool naturalAscending,
                            std::function<void()> changed, std::function<void(bool)> play)
-    : Stack(false), m_naturalName(std::move(naturalName)),
-      m_naturalAscending(naturalAscending), m_ascending(naturalAscending),
+    : Stack(false),
+      m_naturalName(std::move(naturalName)),
+      m_naturalAscending(naturalAscending),
+      m_ascending(naturalAscending),
       m_changed(std::move(changed)) {
   height = 60;
   padding = Insets(20, 8);
@@ -40,11 +42,13 @@ TrackToolbar::TrackToolbar(std::wstring naturalName, bool naturalAscending,
   a11y.role = Role::Pane;
   a11y.name = L"Track controls";
   m_sortButton = std::make_shared<TrackSortButton>([this] { menu(); }, false);
-  m_direction = std::make_shared<TrackSortButton>([this] {
-    m_ascending = !m_ascending;
-    refresh();
-    m_changed();
-  }, true);
+  m_direction = std::make_shared<TrackSortButton>(
+      [this] {
+        m_ascending = !m_ascending;
+        refresh();
+        m_changed();
+      },
+      true);
   add(m_sortButton);
   add(m_direction);
   add(std::make_shared<Spacer>(0.0f, 0.0f, 1.0f));
@@ -93,7 +97,8 @@ void TrackToolbar::orderPlaylist(std::vector<int>& tracks, std::vector<size_t>& 
     return;
   }
   std::unordered_map<int, std::deque<size_t>> source;
-  for (size_t i = 0; i < tracks.size(); ++i) source[tracks[i]].push_back(positions[i]);
+  for (size_t i = 0; i < tracks.size(); ++i)
+    source[tracks[i]].push_back(positions[i]);
   tracks = ordered(tracks);
   for (size_t i = 0; i < tracks.size(); ++i) {
     auto& occurrences = source.at(tracks[i]);
@@ -108,19 +113,23 @@ void TrackToolbar::setAvailable(bool available) {
 void TrackToolbar::paint(Painter& p) {
   p.fillRect(localBounds(), Pal().container);
   Stack::paint(p);
-  p.fillRect(Rect{.x = padding.l, .y = m_bounds.h - 1,
-                  .w = std::max(0.0f, m_bounds.w - padding.l - padding.r), .h = 1},
+  p.fillRect(Rect{.x = padding.l,
+                  .y = m_bounds.h - 1,
+                  .w = std::max(0.0f, m_bounds.w - padding.l - padding.r),
+                  .h = 1},
              WithAlpha(Pal().outlineVar, 0.55f));
 }
 void TrackToolbar::menu() {
   std::vector<MenuItem> items;
   MenuItem natural;
   natural.label = L"Default (" + m_naturalName + L")";
+  natural.glyph = SortGlyph(m_naturalName.c_str());
+  natural.systemIcon = true;
   natural.checked = !m_sort;
   natural.onClick = [this] { chooseSort(std::nullopt, m_naturalAscending); };
   items.push_back(std::move(natural));
   for (auto key : {TrackSort::Title, TrackSort::Artist, TrackSort::Album, TrackSort::DateAdded,
-                    TrackSort::Duration, TrackSort::Year}) {
+                   TrackSort::Duration, TrackSort::Year}) {
     MenuItem item;
     item.label = TrackSortName(key);
     item.glyph = SortGlyph(item.label.c_str());
@@ -132,4 +141,3 @@ void TrackToolbar::menu() {
   ShowMenu(items, m_sortButton->toWindow(Point{.y = m_sortButton->bounds().h + 4}));
 }
 }  // namespace cr
-

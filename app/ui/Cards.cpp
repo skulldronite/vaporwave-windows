@@ -123,8 +123,8 @@ void TrackRow::paint(Painter& p) {
     m_cache.touch();
   }
   if (m_removalStart > 0) {
-    float const progress = EaseFastOutSlowIn(static_cast<float>(
-        std::clamp((FrameTimeMs() - m_removalStart) / kRemovalMs, 0.0, 1.0)));
+    float const progress = EaseFastOutSlowIn(
+        static_cast<float>(std::clamp((FrameTimeMs() - m_removalStart) / kRemovalMs, 0.0, 1.0)));
     p.pushClip(localBounds());
     p.pushOpacity(1 - progress, localBounds());
     p.save();
@@ -136,9 +136,8 @@ void TrackRow::paint(Painter& p) {
     invalidateLayout();
     return;
   }
-  bool const settled = m_hover.value() == 0.0f && !m_hover.moving() &&
-                       m_ringStart <= 0 &&
-                       m_more->atRest() && !m_currentAmount.moving();
+  bool const settled = m_hover.value() == 0.0f && !m_hover.moving() && m_ringStart <= 0 &&
+                       !m_ringPresence.moving() && m_more->atRest() && !m_currentAmount.moving();
   m_cache.paint(p, Size{.w = m_bounds.w, .h = m_bounds.h}, settled,
                 [this](Painter& q) { paintLive(q); });
 }
@@ -166,10 +165,12 @@ void TrackRow::paintLive(Painter& p) {
     l->GetMetrics(&tm);
     p.drawText(l.Get(), Point{.x = h.x, .y = h.y + (h.h - tm.height) / 2},
                m_fav ? Pal().primary : WithAlpha(Pal().textDim, 0.55f + 0.45f * hv));
-    if (m_ringStart > 0) {  // un-favouriting: a ring runs round the heart; click again to keep it
+    float const presence = m_ringPresence.value();
+    if (presence > 0) {  // keep the outgoing ring alive while cancellation animates
       float const prog =
-          static_cast<float>(std::clamp((FrameTimeMs() - m_ringStart) / kRingMs, 0.0, 1.0));
-      const float cx = h.x + h.w / 2, cy = h.y + h.h / 2, rad = h.w / 2 - 1;
+          static_cast<float>(std::clamp((FrameTimeMs() - m_ringDrawStart) / kRingMs, 0.0, 1.0));
+      const float cx = h.x + h.w / 2, cy = h.y + h.h / 2;
+      float const rad = (h.w / 2 - 1) * (0.85f + 0.15f * presence);
       const float circ = 6.2831853f * rad, w = 2.0f;
       D2D1_STROKE_STYLE_PROPERTIES const sp = D2D1::StrokeStyleProperties(
           D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND, D2D1_LINE_JOIN_ROUND,
@@ -181,7 +182,8 @@ void TrackRow::paintLive(Painter& p) {
       ComPtr<ID2D1Factory1> fac1;
       fac.As(&fac1);
       if ((fac1 != nullptr) && SUCCEEDED(fac1->CreateStrokeStyle(sp, dashes, 2, &st))) {
-        p.strokeCircle(Point{.x = cx, .y = cy}, rad, w, st.Get(), Pal().primary, -90.0f);
+        p.strokeCircle(Point{.x = cx, .y = cy}, rad, w, st.Get(),
+                       WithAlpha(Pal().primary, presence), -90.0f);
       }
       invalidate();  // keep animating while it runs
     }
@@ -251,6 +253,10 @@ void TrackRow::setHeart(bool show, bool filled, double ringStartMs) {
     invalidateLayout();
   }
   m_fav = filled;
+  if (ringStartMs != m_ringStart) {
+    if (ringStartMs > 0) m_ringDrawStart = ringStartMs;
+    m_ringPresence.animateTo(ringStartMs > 0 ? 1.0f : 0.0f, 180);
+  }
   m_ringStart = ringStartMs;
   m_cache.touch();
   invalidate();
@@ -277,9 +283,11 @@ void TrackRow::setNumber(const std::wstring& number) {
   m_cache.touch();
 }
 void TrackRow::setData(const ItemData& d, bool fav) {
-  if (d.identity != m_identity || (!d.identity &&
-      (d.title != m_title->text() || d.subtitle != m_sub->text()))) {
+  if (d.identity != m_identity ||
+      (!d.identity && (d.title != m_title->text() || d.subtitle != m_sub->text()))) {
     m_identity = d.identity;
+    m_ringStart = m_ringDrawStart = 0;
+    m_ringPresence.set(0);
     m_currentReady = false;
     m_currentAmount.set(0);
     m_current = false;

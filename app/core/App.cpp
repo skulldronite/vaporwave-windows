@@ -1,13 +1,8 @@
 #include "core/App.h"
 
-
-
-
-
 #include "util/Text.h"
 
 #include <algorithm>
-
 
 namespace cr {
 
@@ -26,6 +21,11 @@ bool HasCtl() {
 const wchar_t* SortGlyph(const wchar_t* label) {
   std::wstring const l = label;
   if (l == L"Title" || l == L"Name") return L"\xE8D2";
+  if (l == L"Album Order") return L"\xE958";
+  if (l == L"Playlist Order") return L"\xE8FD";
+  if (l == L"Recently Added") return L"\xE787";
+  if (l == L"Recently Played") return L"\xE81C";
+  if (l == L"Most Played") return L"\xE768";
   if (l == L"Artist") return L"\xE77B";
   if (l == L"Album") return L"\xE958";
   if (l == L"Length") return L"\xE916";

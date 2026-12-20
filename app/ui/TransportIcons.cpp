@@ -8,11 +8,13 @@
 namespace cr {
 namespace {
 Point Loop(float phase) {
-  // Rectangular circuit: straight lanes and short diagonal corners.
-  constexpr Point corners[] = {{19, 6}, {21, 8}, {21, 16}, {19, 18},
-                                {5, 18}, {3, 16}, {3, 8}, {5, 6}, {19, 6}};
-  constexpr float lengths[] = {2.828427f, 8, 2.828427f, 14, 2.828427f, 8, 2.828427f, 14};
-  float distance = (phase - std::floor(phase)) * 55.313708f;
+  // Two level lanes and square returns, centred on the 24-unit grid.
+  constexpr Point corners[] = {{18, 5}, {21, 5}, {21, 19}, {18, 19}, {6, 19},
+                               {3, 19}, {3, 5},  {6, 5},   {18, 5}};
+  constexpr float lengths[] = {3, 14, 3, 12, 3, 14, 3, 12};
+  // Resting tips align with the opposite return, rather than stopping three units inward.
+  phase += 3.0f / 64.0f;
+  float distance = (phase - std::floor(phase)) * 64.0f;
   for (size_t i = 0; i < 8; ++i) {
     if (distance <= lengths[i]) {
       float const t = distance / lengths[i];
@@ -24,7 +26,8 @@ Point Loop(float phase) {
   return corners[0];
 }
 
-void Stroke(Painter& p, const std::vector<Point>& points, float width, Color ink, bool sharp = false) {
+void Stroke(Painter& p, const std::vector<Point>& points, float width, Color ink,
+            bool sharp = false) {
   if (points.size() < 2) return;
   ComPtr<ID2D1Factory> factory;
   p.dc()->GetFactory(&factory);
@@ -48,9 +51,10 @@ void Head(Painter& p, Point tip, Point tangent, Color ink) {
   float const length = std::hypot(tangent.x, tangent.y);
   if (length < 0.001f) return;
   float const dx = tangent.x / length, dy = tangent.y / length;
-  Stroke(p, {{.x = tip.x - dx * 3 - dy * 2.4f, .y = tip.y - dy * 3 + dx * 2.4f},
-             tip,
-             {.x = tip.x - dx * 3 + dy * 2.4f, .y = tip.y - dy * 3 - dx * 2.4f}},
+  Stroke(p,
+         {{.x = tip.x - dx * 3 - dy * 2.4f, .y = tip.y - dy * 3 + dx * 2.4f},
+          tip,
+          {.x = tip.x - dx * 3 + dy * 2.4f, .y = tip.y - dy * 3 - dx * 2.4f}},
          1.7f, ink, true);
 }
 }  // namespace
@@ -94,6 +98,10 @@ void IconButton::paintTransport(Painter& p, Rect r, Color ink) {
   p.save();
   p.translate((r.w - m_icon) / 2, (r.h - m_icon) / 2);
   p.scale(scale, scale, 0, 0);
+  if (m_transport == 2) {
+    p.translate(1, 0);
+    p.scale(22.0f / 24.0f, 1, 0, 0);
+  }
   if (m_transport == 1) {
     // Reference silhouette: two straight diagonals and open, right-angle arrowheads.
     // Break the lower lane at the crossing so both directions remain easy to read.
@@ -119,8 +127,8 @@ void IconButton::paintTransport(Painter& p, Rect r, Color ink) {
       }
       Stroke(p, path, 1.8f, base);
       Stroke(p, highlight, 2.3f, ink);
-      Stroke(p, {{14, end}, {18, end}, {18, end + (lane == 0 ? -4.0f : 4.0f)}},
-             1.8f, raw < 1 && progress < 0.8f ? base : ink);
+      Stroke(p, {{14, end}, {18, end}, {18, end + (lane == 0 ? -4.0f : 4.0f)}}, 1.8f,
+             raw < 1 && progress < 0.8f ? base : ink);
     }
   } else {
     float const direction = m_repeatMode == 0 ? -1.0f : 1.0f;
@@ -134,8 +142,9 @@ void IconButton::paintTransport(Painter& p, Rect r, Color ink) {
       Point const tip = Loop(tipPhase), before = Loop(tipPhase - 0.006f);
       Head(p, tip, Point{.x = tip.x - before.x, .y = tip.y - before.y}, ink);
     }
-    float const number = m_repeatMode == 2 ? std::clamp((u - 0.55f) / 0.45f, 0.0f, 1.0f)
-                                         : m_previousRepeat == 2 ? 1 - std::min(1.0f, u * 3) : 0;
+    float const number = m_repeatMode == 2       ? std::clamp((u - 0.55f) / 0.45f, 0.0f, 1.0f)
+                         : m_previousRepeat == 2 ? 1 - std::min(1.0f, u * 3)
+                                                 : 0;
     if (number > 0) {
       TextStyle style;
       style.size = 8;

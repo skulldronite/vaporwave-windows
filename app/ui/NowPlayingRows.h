@@ -73,7 +73,7 @@ class QueueRow : public Widget {
                         Color{.r = 0, .g = 0, .b = 0, .a = 0.25f});
       painter.fillRound(rect, 12, palette.highest);
     } else if (m_current) {
-      painter.fillRound(rect, 12, palette.primaryFaint);
+      painter.fillRound(rect, 12, WithAlpha(highlight, palette.primaryFaint.a));
     } else if (hoverAmount > 0.01f) {
       Color const tint = palette.dark ? Color{.r = 1, .g = 1, .b = 1, .a = 1}
                                       : Color{.r = 0, .g = 0, .b = 0, .a = 1};
