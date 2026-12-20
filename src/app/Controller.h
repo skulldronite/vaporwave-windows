@@ -114,6 +114,8 @@ class Controller {
   bool m_muted = false;
   float m_preMuteVolume = 0.85f;
   bool m_wasPlaying = false;
+  double m_protectionLogTime = 0;
+  uint64_t m_lastProtectionFrames = 0;
 };
 
 }  // namespace vw

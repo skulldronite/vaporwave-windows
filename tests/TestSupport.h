@@ -30,6 +30,8 @@ std::span<const Case> TagReaderCases();
 std::span<const Case> TrackEditorCases();
 std::span<const Case> AudioPrimitiveCases();
 std::span<const Case> AudioEngineCases();
+std::span<const Case> AudioProtectionCases();
+std::span<const Case> ProtectionAdvancedCases();
 std::span<const Case> LibraryScanCases();
 std::span<const Case> ControllerCases();
 std::span<const Case> ContainerCases();

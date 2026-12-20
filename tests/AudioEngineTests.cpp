@@ -198,10 +198,20 @@ void SeeksDuringRenderingSelectTheCorrectAudio() {
     std::this_thread::sleep_for(std::chrono::milliseconds(1));
     Check(audio.position() >= 3.0, "UI sees the latest seek while the callback runs concurrently");
   }
+  // Repeated commands can legitimately keep the lookahead buffers empty. Keep
+  // checking every stable callback for stale PCM, then require fresh correct PCM
+  // after the final command has had a bounded opportunity to fill the pipeline.
+  uint64_t const beforeSettling = correctBlocks.load();
+  auto const deadline = std::chrono::steady_clock::now() + std::chrono::seconds(5);
+  while (correctBlocks.load() <= beforeSettling && !wrongAudio.load() &&
+         std::chrono::steady_clock::now() < deadline)
+    std::this_thread::sleep_for(std::chrono::milliseconds(1));
   callback.request_stop();
   callback.join();
-  Check(!wrongAudio.load() && correctBlocks.load() > 0,
-        "concurrent callback outputs the correct segment without superseded audio");
+  Check(!wrongAudio.load() && correctBlocks.load() > beforeSettling,
+        "concurrent callback outputs the correct segment without superseded audio: wrong=" +
+            std::to_string(wrongAudio.load()) + ", during=" + std::to_string(beforeSettling) +
+            ", after=" + std::to_string(correctBlocks.load()));
 }
 
 void EpochPublicationIsCoherent() {
@@ -309,6 +319,8 @@ void PassiveSpectrumCoexistsWithVisualizer() {
   std::array<float, 5> icon{};
   auto const initial = audio.networkSpectrum(network.data(), 256);
   for (int i = 0; i < 40; ++i) {
+    // Model an active subscriber even when software-rendered tests run slowly.
+    audio.networkSpectrum(network.data(), 256);
     audio.playbackSpectrum(icon.data(), 5);
     audio.render(block.data(), 1024);
   }

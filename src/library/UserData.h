@@ -1,4 +1,5 @@
 #pragma once
+#include "audio/AudioProtection.h"
 #include "library/Library.h"
 #include "library/Shortcuts.h"
 #include "library/VisualizerSettings.h"
@@ -59,6 +60,7 @@ struct Settings {
   static constexpr std::array<TempoPreset, 4> factoryTempo{
       {{0.85f, 0.85f}, {0.85f, 0.95f}, {1.25f, 1.05f}, {1.25f, 1.25f}}};
   std::array<TempoPreset, 4> tempoPresets = factoryTempo;
+  ProtectionSettings protection() const { return {}; }
   bool fxVisualizerExpanded = false;
   bool visualizerGradients = true;
   VisualizerPreferences visualizer;

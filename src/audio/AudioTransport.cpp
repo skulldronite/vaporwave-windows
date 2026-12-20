@@ -128,6 +128,7 @@ void AudioEngine::setEqGain(int band, float db) {
   if (!std::isfinite(db)) return;
   if (band < 0 || band >= kEqBands) return;
   m_eqGain[band] = std::clamp(db, -12.0f, 12.0f);
+  updateEqHeadroom();
   ++m_eqVersion;
 }
 float AudioEngine::eqGain(int band) const {

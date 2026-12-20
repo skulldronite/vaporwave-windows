@@ -77,6 +77,8 @@ int Run(std::string_view selected) {
                           {.name = "track-editor", .cases = TrackEditorCases},
                           {.name = "audio-primitives", .cases = AudioPrimitiveCases},
                           {.name = "audio-engine", .cases = AudioEngineCases},
+                          {.name = "audio-protection", .cases = AudioProtectionCases},
+                          {.name = "protection-advanced", .cases = ProtectionAdvancedCases},
                           {.name = "scanning", .cases = LibraryScanCases},
                           {.name = "controller", .cases = ControllerCases},
                           {.name = "containers", .cases = ContainerCases},

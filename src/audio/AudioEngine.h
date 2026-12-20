@@ -1,4 +1,5 @@
 #pragma once
+#include "audio/AudioProtection.h"
 #include "audio/AudioEpoch.h"
 #include "audio/RingBuffer.h"
 
@@ -16,7 +17,8 @@ namespace vw {
 // Real-time playback engine.
 //
 //   decoder thread:  file -> IDecoder -> RingBuffer          (does all disk/codec work, may block)
-//   audio callback:  RingBuffer -> time-stretch -> EQ -> volume -> device   (never locks,
+//   callback: ring -> stretch -> EQ/headroom -> processed protection -> volume -> Normal guard
+//                    (never locks,
 //                    never allocates, never calls back into the UI: it only sets flags)
 //   UI thread:       calls load/play/seek/set* and polls position()/consumeTrackEnded()
 class AudioEngine {
@@ -68,6 +70,8 @@ class AudioEngine {
   void setPitch(float p);  // pitch multiplier, 0.5..2.0 (tempo unchanged)
   float speed() const { return m_speed.load(); }
   float pitch() const { return m_pitch.load(); }
+  void setProtectionSettings(const ProtectionSettings& settings);
+  ProtectionSettings protectionSettings() const;
   void setEqEnabled(bool on);
   bool eqEnabled() const { return m_eqEnabled.load(); }
   void setEqGain(int band, float db);  // -12..+12
@@ -82,6 +86,8 @@ class AudioEngine {
   // diagnostics
   uint32_t sampleRate() const { return m_rate; }
   uint64_t underruns() const { return m_underruns.load(); }
+  uint64_t protectionFrames() const { return m_protectionFrames.load(); }
+  float eqHeadroomGain() const { return m_eqHeadroomGain.load(); }
   // Delivered music duration since init, excluding pauses, loading and underrun silence.
   double renderedSeconds() const { return static_cast<double>(m_outputFrames.load()) / m_rate; }
 
@@ -109,12 +115,19 @@ class AudioEngine {
 
   void decoderLoop();
   void renderBlock(float* out, uint32_t n);
+  void updateEqHeadroom();
   void startEpoch(double baseSec, uint64_t seekId, uint64_t serial);
   void finishEpoch(uint64_t end);
   void markSeekApplied(uint64_t id);
   bool endedForCurrent() const;
 
   std::unique_ptr<Impl> m;
+  std::atomic<ProtectionKind> m_protectionKind{ProtectionKind::Peak};
+  std::atomic<uint32_t> m_protectionEnabled{0b111110};
+  std::atomic<bool> m_normalSafety{true}, m_autoHeadroom{true};
+  std::atomic<float> m_eqHeadroomGain{1};
+  std::atomic<uint64_t> m_protectionFrames{0};
+  std::array<std::atomic<uint64_t>, 4> m_protectionPresets{};
   RingBuffer m_ring;
   uint32_t m_rate = 48000;
   std::atomic<bool> m_initialised{false};

@@ -57,6 +57,7 @@ void SettingsRoundTrip() {
   UserData loaded;
   loaded.load();
   const Settings& actual = loaded.settings;
+  Check(!actual.protection().eqHeadroom, "limiter-only EQ is the permanent default");
   Near(actual.tempoPresets[1].speed, 0.77, 1e-5);
   Near(actual.tempoPresets[1].pitch, 0.91, 1e-5);
   Check(actual.fxVisualizerExpanded, "expanded visualizer preference survives restart");

@@ -12,6 +12,9 @@ add_executable(
   MediaFixtures.cpp
   AudioPrimitiveTests.cpp
   AudioEngineTests.cpp
+  AudioProtectionTests.cpp
+  ProtectionAdvancedTests.cpp
+  SettingsProtectionTests.cpp
   LibraryScanTests.cpp
   ControllerTests.cpp
   ContainerTests.cpp
@@ -45,7 +48,9 @@ set_target_properties(VaporwaveTests PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJ
 
 foreach(
   suite IN
-  ITEMS queue
+  ITEMS protection-advanced
+        audio-protection
+        queue
         userdata
         library
         text-lyrics
@@ -64,6 +69,10 @@ foreach(
   add_test(NAME "core.${suite}" COMMAND VaporwaveTests "${suite}")
   set_tests_properties("core.${suite}" PROPERTIES TIMEOUT 30 LABELS core)
 endforeach()
+
+# These suites exercise multiple sample rates and independent oversampled references.
+# Their workload is intentionally larger than a basic engine transport test.
+set_tests_properties(core.audio-protection core.protection-advanced PROPERTIES TIMEOUT 90)
 
 add_test(NAME ui.regression COMMAND VaporwaveTests ui)
 set_tests_properties(ui.regression PROPERTIES TIMEOUT 90 LABELS ui RUN_SERIAL TRUE)

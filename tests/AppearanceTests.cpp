@@ -20,6 +20,7 @@
 #include <thread>
 
 namespace vw::tests {
+void ProtectionSettingsUiChecks();
 namespace {
 using namespace cr;
 
@@ -406,6 +407,7 @@ void FavouriteRemovalLifecycle() {
 
 std::span<const Case> AppearanceCases() {
   static const Case cases[] = {
+      {.name = "audio-protection-settings", .run = ProtectionSettingsUiChecks},
       {.name = "default-art-follows-accent", .run = ArtworkChoices},
       {.name = "reveal-follows-frames", .run = RevealFollowsFrames},
       {.name = "headers-scroll-with-tracks", .run = HeadersScrollWithTracks},

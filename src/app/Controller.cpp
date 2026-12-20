@@ -61,6 +61,7 @@ void Controller::init(bool realLaunch) {
 void Controller::shutdown() {
   Log("shutting down: audio underruns this session: {}",
       static_cast<unsigned long long>(audio.underruns()));
+  Log("audio protection engaged for {} output frames", audio.protectionFrames());
   lib.cancelScan();
   saveSession();
   CloseVisualizerSession(user.settings.visualizer);
@@ -73,6 +74,7 @@ void Controller::applySettingsToEngine() {
   audio.setVolume(s.volume);
   audio.setSpeed(s.speed);
   audio.setPitch(s.pitch);
+  audio.setProtectionSettings(s.protection());
   audio.setEqEnabled(s.eqEnabled);
   for (int i = 0; i < AudioEngine::kEqBands; ++i)
     audio.setEqGain(i, s.eqGains[static_cast<size_t>(i)]);
@@ -282,7 +284,18 @@ void Controller::creditPlayback() {
   }
 }
 
-void Controller::tick(double) {
+void Controller::tick(double dt) {
+  m_protectionLogTime += std::clamp(dt, 0.0, 1.0);
+  if (m_protectionLogTime >= 5) {
+    m_protectionLogTime = 0;
+    uint64_t const frames = audio.protectionFrames();
+    if (frames != m_lastProtectionFrames) {
+      Log("audio protection active: new frames={}, speed={}, pitch={}, EQ headroom gain={}",
+          frames - m_lastProtectionFrames, audio.speed(), audio.pitch(), audio.eqHeadroomGain());
+      m_lastProtectionFrames = frames;
+    }
+  }
+  audio.setProtectionSettings(user.settings.protection());
   creditPlayback();  // account for delivered audio before advancing an ended queue occurrence
   if (m_smtc != nullptr) {
     MediaCommand const c = m_smtc->poll();

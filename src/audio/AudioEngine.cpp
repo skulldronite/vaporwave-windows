@@ -48,6 +48,7 @@ void NotificationCallback(const ma_device_notification* n) {
 }  // namespace
 
 AudioEngine::AudioEngine() : m(std::make_unique<Impl>()) {
+  setProtectionSettings({});
   for (auto& g : m_eqGain)
     g.store(0.0f);
 }
@@ -123,6 +124,10 @@ bool AudioEngine::init(bool headless, uint32_t headlessRate) {
   m->seekR.assign(32768, 0);
 
   m->stretch.presetDefault(2, static_cast<float>(m_rate), true);
+  m->protection.prepare(m_rate);
+  m->finalSafety.prepare(m_rate);
+  updateEqHeadroom();
+  m->unityBlend = 0;
   // Warm the stretcher up on noise so any lazy allocation happens now, not on the audio thread.
   {
     std::vector<float> a(4096), b(4096);
