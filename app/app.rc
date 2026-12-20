@@ -1,5 +1,7 @@
 #include <windows.h>
-1 ICON "..\\assets\\vaporwave.ico"
+#include "IconResources.h"
+VW_ICON_DARK ICON "..\\assets\\vaporwave.ico"
+VW_ICON_LIGHT ICON "..\\assets\\vaporwave-light.ico"
 10 RCDATA "..\\assets\\licenses\\disclaimer.txt"
 11 RCDATA "..\\third_party\\json\\LICENSE.MIT"
 12 RCDATA "..\\assets\\licenses\\miniaudio-LICENSE.txt"

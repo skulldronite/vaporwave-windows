@@ -7,6 +7,7 @@
 #include "ui/Scroll.h"
 #include "ui/TextInput.h"
 #include "ui/WindowInternal.h"
+#include "ui/WindowIcons.h"
 #include "util/File.h"
 #include "util/Log.h"
 #include "util/Text.h"
@@ -198,6 +199,7 @@ void Window::applyTheme() {
     m_themeFade.capture(m_gfx, m_text, *m_root, Size{.w = size.w, .h = size.h}, m_dpi);
   }
   SetPalette(pal);
+  ApplyWindowIcons(m_hwnd, dark);
   BOOL d = static_cast<BOOL>(dark);
   DwmSetWindowAttribute(m_hwnd, 20 /*DWMWA_USE_IMMERSIVE_DARK_MODE*/, &d, sizeof(d));
   m_dirty = true;

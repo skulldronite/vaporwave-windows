@@ -1,5 +1,6 @@
 add_executable(
   VaporwaveTests
+  "${PROJECT_SOURCE_DIR}/app/app.rc"
   TestMain.cpp
   TestSupport.cpp
   QueueTests.cpp
@@ -26,6 +27,7 @@ add_executable(
   CoverCacheTests.cpp
   UiTests.cpp
   AppearanceTests.cpp
+  WindowIconTests.cpp
   StoragePageTests.cpp
   PlayerControlTests.cpp
   InterfaceUpdateTests.cpp

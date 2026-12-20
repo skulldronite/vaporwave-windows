@@ -74,6 +74,7 @@ add_executable(
 # Recompile embedded resources whenever the icon or a licence text changes.
 set_property(SOURCE "${PROJECT_SOURCE_DIR}/app/app.rc" APPEND PROPERTY
              OBJECT_DEPENDS "${PROJECT_SOURCE_DIR}/assets/vaporwave.ico"
+                            "${PROJECT_SOURCE_DIR}/assets/vaporwave-light.ico"
                             "${PROJECT_SOURCE_DIR}/LICENSE"
                             "${PROJECT_SOURCE_DIR}/assets/licenses/taglib-NOTICE.txt"
                             "${PROJECT_SOURCE_DIR}/assets/licenses/lame-NOTICE.txt"

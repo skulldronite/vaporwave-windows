@@ -7,6 +7,7 @@
 #include "ui/Scroll.h"
 #include "ui/TextInput.h"
 #include "ui/WindowInternal.h"
+#include "ui/WindowIcons.h"
 #include "util/File.h"
 #include "util/Log.h"
 #include "util/Text.h"
@@ -159,6 +160,7 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
       return 0;
     case WM_DPICHANGED: {
       m_dpi = static_cast<float>(HIWORD(w));
+      ApplyWindowIcons(h, Pal().dark);
       auto const* r = reinterpret_cast<const RECT*>(l);
       SetWindowPos(h, nullptr, r->left, r->top, r->right - r->left, r->bottom - r->top,
                    SWP_NOZORDER | SWP_NOACTIVATE);

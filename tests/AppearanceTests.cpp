@@ -21,6 +21,7 @@
 
 namespace vw::tests {
 void ProtectionSettingsUiChecks();
+void WindowIconChecks();
 namespace {
 using namespace cr;
 
@@ -407,6 +408,7 @@ void FavouriteRemovalLifecycle() {
 
 std::span<const Case> AppearanceCases() {
   static const Case cases[] = {
+      {.name = "native-theme-icons", .run = WindowIconChecks},
       {.name = "audio-protection-settings", .run = ProtectionSettingsUiChecks},
       {.name = "default-art-follows-accent", .run = ArtworkChoices},
       {.name = "reveal-follows-frames", .run = RevealFollowsFrames},
