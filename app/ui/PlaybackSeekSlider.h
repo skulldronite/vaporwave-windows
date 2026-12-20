@@ -6,8 +6,13 @@
 namespace cr {
 class PlaybackSeekSlider : public Slider {
  public:
+  PlaybackSeekSlider() { animateClicks = true; }
   void paint(Painter& painter) override {
     auto const& c = Ctl();
+    if (m_track != c.trackSerial) {
+      cancelClickAnimation();
+      m_track = c.trackSerial;
+    }
     bool const running = c.hasCur && c.audio.playing() && !c.audio.loading() && !c.audio.seeking();
     double const duration = c.hasCur ? c.audio.duration() : 0;
     double const position =
@@ -20,5 +25,6 @@ class PlaybackSeekSlider : public Slider {
 
  private:
   PlaybackPosition m_clock;
+  uint64_t m_track = 0;
 };
 }  // namespace cr

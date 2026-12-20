@@ -144,6 +144,9 @@ void NowPlayingView::Impl::build() {
   mute = std::make_shared<VolumeButton>(24.0f, 40.0f, [] { Ctl().setMuted(!Ctl().muted()); });
   mute->a11y.name = L"Mute";
   mute->tooltip = L"Mute";
+  for (auto* button : {fxBtn.get(), panelBtn.get(), infoBtn.get(), prev.get(), next.get(),
+                       lyricsBtn.get(), static_cast<IconButton*>(mute.get())})
+    button->setNoShrink();
   seek = std::make_shared<PlaybackSeekSlider>();
   seek->alwaysShowThumb = true;
   seek->a11y.name = L"Seek";
@@ -155,6 +158,7 @@ void NowPlayingView::Impl::build() {
       pos->setTextNoLayout(Wide(vw::FormatDuration(v * d)));
   };
   volume = std::make_shared<Slider>();
+  volume->animateClicks = true;
   volume->a11y.name = L"Volume";
   volume->onChange = [](float v, bool) { Ctl().setVolume(v); };
 

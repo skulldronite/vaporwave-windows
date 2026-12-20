@@ -40,6 +40,8 @@ class PlaybackPosition {
   double m_display = 0, m_actual = 0, m_time = 0, m_changed = 0;
 };
 inline float PlaybackFxHeight(float level) {
-  return 0.10f + 0.78f * std::pow(std::clamp(level, 0.0f, 1.0f), 1.5f);
+  // Icon-only gain with a soft shoulder: stronger detail without a flat clipped top.
+  float const x = std::clamp(level, 0.0f, 1.0f);
+  return 0.10f + 0.86f * (1.9f * x) / (1.0f + 0.9f * x);
 }
 }  // namespace cr

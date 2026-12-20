@@ -1,5 +1,5 @@
-#include "ui/Controls.h"
 #include "ui/AccentRoles.h"
+#include "ui/Controls.h"
 #include "ui/TextInput.h"
 
 #include <algorithm>
@@ -45,7 +45,9 @@ void IconButton::paint(Painter& p) {
   // a cover colour is split into a fill (dark enough for the white icon) and an ink (light enough
   // to show on the surface); colourless covers use the current theme accent
   bool const tinted = m_hasRoleTint || m_tint.r >= 0;
-  AccentRoles const roles = m_hasRoleTint ? m_roleTint : tinted ? AccentRolesFor(m_tint) : AccentRoles{};
+  AccentRoles const roles = m_hasRoleTint ? m_roleTint
+                            : tinted      ? AccentRolesFor(m_tint)
+                                          : AccentRoles{};
   Color const pc = tinted ? roles.fill : pal.primary;
   Color const onPc = tinted ? roles.onFill : pal.onPrimary;
   Color chipInk = pal.text;
@@ -70,13 +72,20 @@ void IconButton::paint(Painter& p) {
   } else {
     Color const tint =
         pal.dark ? Color{.r = 1, .g = 1, .b = 1, .a = 1} : Color{.r = 0, .g = 0, .b = 0, .a = 1};
-    if (m_active && m_activeCircle)
-      p.fillRound(r, rad, WithAlpha(pc, tinted ? 0.65f : pal.primarySoft.a));
-    p.fillRound(r, rad, WithAlpha(tint, 0.08f * hv + 0.08f * pr));
+    if (m_activeCircle) {
+      float const active = m_animateActive ? m_activeAmount.value() : (m_active ? 1.0f : 0);
+      p.fillRound(r, rad, WithAlpha(pc, active * (tinted ? 0.65f : pal.primarySoft.a)));
+    }
+    p.fillRound(r, rad, WithAlpha(tint, 0.08f * hv + 0.08f * pr *
+        (m_stablePress ? 1 - m_activeAmount.value() : 1)));
   }
   if (m_kbFocus)
     p.strokeRound(Rect{.x = -3, .y = -3, .w = r.w + 6, .h = r.h + 6}, rad + 3, 2, pal.primary);
   Color fg = m_active ? (tinted ? roles.ink : pc) : pal.text;
+  if (m_animateActive) {
+    fg = Mix(pal.text, tinted ? roles.ink : pc, m_activeAmount.value());
+    if (m_activeAmount.moving()) invalidate();
+  }
   if (m_filled) fg = onPc;
   if (m_chip) fg = chipInk;
   if (!a11y.enabled) fg = WithAlpha(fg, 0.4f);
@@ -100,7 +109,7 @@ void IconButton::paint(Painter& p) {
   if (sc != 1.0f || sx != 1.0f) p.scale(sc * sx, sc, r.w / 2, r.h / 2);
   if (rot != 0.0f) p.rotate(rot, r.w / 2, r.h / 2);
   if (m_spinDir != 0) p.rotate(m_spin.value(), r.w / 2, r.h / 2);
-  Color const ink = WithAlpha(fg, fg.a * (1.0f - 0.25f * pr) * m_presence);
+  Color const ink = WithAlpha(fg, fg.a * (1.0f - (m_stablePress ? 0.0f : 0.25f) * pr) * m_presence);
   if (m_heartOn) {
     paintHeart(p, r, ink);
   } else if (m_transport != 0) {

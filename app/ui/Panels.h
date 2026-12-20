@@ -80,13 +80,14 @@ class SliderRow : public Stack {
   void setDefault(double value);
   void paint(Painter& p) override;
   double value() const { return m_x; }
+  void animatePointerClicks(bool enabled) { m_animatePointerClicks = enabled; }
 
  private:
   void changed(double x, bool fromUser, bool animate = false);
   AnimatedFloat m_display{1}, m_resetPresence{0};
-  bool m_initialized = false;
+  bool m_initialized = false, m_animatePointerClicks = false;
   std::shared_ptr<Slider> m_slider;
-  std::shared_ptr<Label> m_value;
+  std::shared_ptr<class AnimatedNumber> m_value;
   std::shared_ptr<IconButton> m_reset;
   double m_lo, m_hi, m_step, m_def, m_x;
   std::function<std::wstring(double)> m_fmt;

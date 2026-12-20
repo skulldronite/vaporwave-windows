@@ -14,7 +14,9 @@ namespace cr {
 class PlaybackFxButton : public IconButton {
  public:
   explicit PlaybackFxButton(std::function<void()> action)
-      : IconButton(L"", 24, 44, std::move(action)) {}
+      : IconButton(L"", 24, 44, std::move(action)) {
+    animateActiveColor();
+  }
   void paint(Painter& painter) override {
     setActive(Ctl().hasCur && !IsTempo(Ctl().audio.speed(), Ctl().audio.pitch(), 1, 1));
     IconButton::paint(painter);

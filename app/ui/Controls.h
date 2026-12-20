@@ -25,6 +25,7 @@ class IconButton : public Widget {
   void setActive(bool on) {
     if (on != m_active) {
       m_active = on;
+      if (m_animateActive) m_activeAmount.animateTo(on ? 1.0f : 0.0f, 160);
       invalidate();
     }
   }  // tinted with the accent colour
@@ -33,7 +34,12 @@ class IconButton : public Widget {
   // a round chip behind the icon, always: grey when off, the cover's colour when on
   void setChip() { m_chip = true; }
   void setPlain() { m_plain = true; }        // icon only, including on hover
-  void setNoShrink() { m_noShrink = true; }  // pressing does not shrink the icon (it is not a bump)
+  void setNoShrink() { m_noShrink = true; }
+  void setStablePress() { m_stablePress = true; setNoShrink(); }
+  void animateActiveColor() {
+    m_animateActive = true;
+    m_activeAmount.set(m_active ? 1.0f : 0.0f);
+  }
   // one-shot effects on the icon (the same ones the WinUI version has)
   enum class Fx : std::uint8_t { Bump, Flip, Pop };
   void play(Fx fx);
@@ -92,7 +98,7 @@ class IconButton : public Widget {
     return !m_kbFocus && !m_down && !m_hover.moving() && m_hover.value() == 0.0f &&
            !m_press.moving() && m_press.value() == 0.0f && !m_scale.moving() && !m_fx.moving() &&
            !m_spin.moving() && !m_morph.moving() && !m_transportT.moving() &&
-           !m_heartFill.moving() && !m_heartPulse.moving();
+           !m_heartFill.moving() && !m_heartPulse.moving() && !m_activeAmount.moving();
   }
   std::function<void()> onClick;
 
@@ -117,6 +123,8 @@ class IconButton : public Widget {
   float m_icon, m_box;
   bool m_filled, m_active = false, m_activeCircle = false, m_noShrink = false;
   bool m_chip = false, m_down = false, m_kbFocus = false, m_plain = false;
+  bool m_animateActive = false, m_stablePress = false;
+  AnimatedFloat m_activeAmount{0};
   AnimatedFloat m_hover{0}, m_press{0}, m_spin{0}, m_scale{1}, m_fx{1}, m_morph{1};
   float m_presence = 1;
   bool m_hasRoleTint = false;
@@ -147,11 +155,16 @@ class Slider : public Widget {
   void setValue(float v);  // from code (does not call onChange)
   void animateValue(float v, float milliseconds = 200);
   float value() const { return m_value; }
+  float displayedValue() const;
+  void cancelClickAnimation();
   // Would setting `v` move the bar by at least one device pixel (or reach either end)? A progress
   // bar that polls the player uses this to skip redraws nobody could see.
   [[nodiscard]] bool movesVisibly(float v) const;
   bool dragging() const { return m_drag; }
+  bool pointerSliding() const { return m_drag && m_pointerMoved; }
   std::function<void(float value, bool final)> onChange;  // final == false while dragging
+  bool animateSteps = false;  // stepped audio controls animate drag and keyboard targets
+  bool animateClicks = false;  // playback sliders only; dragging stays direct
   bool alwaysShowThumb = false;
   bool vertical = false;                        // value 0 at the bottom, 1 at the top
   float step = 0.05f;                           // keyboard step
@@ -163,8 +176,9 @@ class Slider : public Widget {
   float len() const { return vertical ? m_bounds.h : m_bounds.w; }
   float axis(Point p) const { return vertical ? m_bounds.h - p.y : p.x; }
   float m_value = 0;
-  bool m_drag = false, m_kbFocus = false, m_over = false;
-  AnimatedFloat m_hover{0}, m_thumb{0}, m_display{0};
+  bool m_drag = false, m_kbFocus = false, m_over = false, m_pointerMoved = false;
+  float m_pressAxis = 0;
+  AnimatedFloat m_hover{0}, m_thumb{0}, m_display{0}, m_clickOffset{0};
 };
 
 class Switch : public Widget {

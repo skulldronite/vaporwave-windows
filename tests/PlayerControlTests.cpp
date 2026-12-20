@@ -1,16 +1,16 @@
 #include "TestSupport.h"
 #include "core/App.h"
 #include "ui/NowPlayingInternal.h"
-#include "ui/TempoModes.h"
 #include "ui/ShellInternal.h"
+#include "ui/TempoModes.h"
 #include "ui/Window.h"
 #include "util/Apartment.h"
 
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <vector>
 #include <utility>
+#include <vector>
 
 namespace vw::tests {
 void AccentRoleMotionChecks();
@@ -57,7 +57,8 @@ std::vector<unsigned char> ReadPixels(ID2D1DeviceContext* dc, ID2D1Bitmap1* sour
   Check(SUCCEEDED(read->Map(D2D1_MAP_OPTIONS_READ, &map)), "map rendered pixels");
   std::vector<unsigned char> pixels;
   for (UINT y = 0; y < size.height; ++y)
-    pixels.insert(pixels.end(), map.bits + y * map.pitch, map.bits + y * map.pitch + size.width * 4);
+    pixels.insert(pixels.end(), map.bits + y * map.pitch,
+                  map.bits + y * map.pitch + size.width * 4);
   Check(SUCCEEDED(read->Unmap()), "unmap rendered pixels");
   return pixels;
 }
@@ -68,35 +69,41 @@ void GlowIndependentOfDpi() {
   auto* dc = gfx.dc();
   using Masks = now_playing_detail::GlowMasks;
   for (auto const [blur, side] : {std::pair{Masks::kWideBlur, Masks::kWideSize},
-                                 std::pair{Masks::kTightBlur, Masks::kTightSize}}) {
+                                  std::pair{Masks::kTightBlur, Masks::kTightSize}}) {
     dc->SetDpi(96, 96);
     dc->SetTransform(D2D1::Matrix3x2F::Identity());
     auto const reference = now_playing_detail::MakeMask(gfx, blur, side);
     Check(reference != nullptr, "reference glow mask");
     auto const pixels = ReadPixels(dc, reference.Get());
     UINT const size = reference->GetPixelSize().width;
-    auto alpha = [&](UINT x, UINT y) { return pixels[(static_cast<size_t>(y) * size + x) * 4 + 3]; };
+    auto alpha = [&](UINT x, UINT y) {
+      return pixels[(static_cast<size_t>(y) * size + x) * 4 + 3];
+    };
     Check(alpha(size / 2, size / 2) > 200, "glow has a solid centre");
     for (UINT i = 0; i < size; ++i) {
-      Check(alpha(i, 0) < 3 && alpha(i, size - 1) < 3 && alpha(0, i) < 3 &&
-                alpha(size - 1, i) < 3, "all four glow edges fade to transparent");
+      Check(alpha(i, 0) < 3 && alpha(i, size - 1) < 3 && alpha(0, i) < 3 && alpha(size - 1, i) < 3,
+            "all four glow edges fade to transparent");
       Near(alpha(i, size / 2), alpha(size - 1 - i, size / 2), 2);
     }
     for (float dpi : {96.0f, 120.0f, 144.0f, 192.0f}) {
       dc->SetDpi(dpi, dpi);
-      auto const transform = D2D1::Matrix3x2F::Scale(1.2f, 0.9f) *
-                             D2D1::Matrix3x2F::Translation(17, 29);
+      auto const transform =
+          D2D1::Matrix3x2F::Scale(1.2f, 0.9f) * D2D1::Matrix3x2F::Translation(17, 29);
       dc->SetTransform(transform);
       auto const mask = now_playing_detail::MakeMask(gfx, blur, side);
       Check(mask != nullptr, "scaled glow mask");
       float x = 0, y = 0;
       dc->GetDpi(&x, &y);
-      Near(x, dpi, 0); Near(y, dpi, 0);
+      Near(x, dpi, 0);
+      Near(y, dpi, 0);
       D2D1_MATRIX_3X2_F restored{};
       dc->GetTransform(&restored);
-      Near(restored._11, transform._11, 0); Near(restored._22, transform._22, 0);
-      Near(restored._31, transform._31, 0); Near(restored._32, transform._32, 0);
-      Check(ReadPixels(dc, mask.Get()) == pixels, "glow pixels independent of inherited DPI/transform");
+      Near(restored._11, transform._11, 0);
+      Near(restored._22, transform._22, 0);
+      Near(restored._31, transform._31, 0);
+      Near(restored._32, transform._32, 0);
+      Check(ReadPixels(dc, mask.Get()) == pixels,
+            "glow pixels independent of inherited DPI/transform");
     }
   }
 }
@@ -106,13 +113,16 @@ void TempoChoicesSynchronize() {
   auto root = std::make_shared<Widget>();
   auto slow = MakeTempoButton(false, 36), fullSlow = MakeTempoButton(false, 40);
   auto fast = MakeTempoButton(true, 36), fullFast = MakeTempoButton(true, 40);
-  for (auto const& button : {slow, fullSlow, fast, fullFast}) root->add(button);
+  for (auto const& button : {slow, fullSlow, fast, fullFast})
+    root->add(button);
   session.window.setRoot(root);
   auto& audio = session.controller.audio;
-  for (auto const [speed, pitch] : {std::pair{0.85f, 0.95f}, std::pair{0.85f, 0.85f},
-                                   std::pair{1.25f, 1.05f}, std::pair{1.25f, 1.25f}}) {
-    audio.setSpeed(speed); audio.setPitch(pitch);
-    for (auto const& button : {slow, fullSlow, fast, fullFast}) SyncTempoButton(*button);
+  for (auto const [speed, pitch] : {std::pair{0.90f, 0.95f}, std::pair{0.85f, 0.85f},
+                                    std::pair{1.20f, 1.05f}, std::pair{1.25f, 1.25f}}) {
+    audio.setSpeed(speed);
+    audio.setPitch(pitch);
+    for (auto const& button : {slow, fullSlow, fast, fullFast})
+      SyncTempoButton(*button);
     bool const low = speed < 1;
     auto const main = low ? slow : fast;
     auto const other = low ? fullSlow : fullFast;
@@ -120,14 +130,15 @@ void TempoChoicesSynchronize() {
     Check(main->tooltip == main->a11y.name + L": Click to switch off, arrow for options.",
           "active tooltip explains the off action");
     main->invoke();
-    Near(audio.speed(), 1, 0.001); Near(audio.pitch(), 1, 0.001);
+    Near(audio.speed(), 1, 0.001);
+    Near(audio.pitch(), 1, 0.001);
     SyncTempoButton(*other);
-    Check(other->tooltip == other->a11y.name
-        + (low ? L": Click to slow, arrow for options."
-               : L": Click to speed up, arrow for options."),
+    Check(other->tooltip == other->a11y.name + (low ? L": Click to slow, arrow for options."
+                                                    : L": Click to speed up, arrow for options."),
           "inactive tooltip explains the remembered preset");
     other->invoke();
-    Near(audio.speed(), speed, 0.001); Near(audio.pitch(), pitch, 0.001);
+    Near(audio.speed(), speed, 0.001);
+    Near(audio.pitch(), pitch, 0.001);
     Near(session.controller.user.settings.pitch, pitch, 0.001);
     main->arrange(Rect{.w = 44, .h = 36});
     Check(main->hitTest(Point{.x = 37, .y = 18}) != main.get(), "chevron is a separate target");
@@ -135,12 +146,15 @@ void TempoChoicesSynchronize() {
   }
 }
 
-std::vector<unsigned char> Render(Session& session, Widget& button, UINT width = 44, UINT height = 44) {
+std::vector<unsigned char> Render(Session& session, Widget& button, UINT width = 44,
+                                  UINT height = 44) {
   auto* dc = session.window.gfx().dc();
   ComPtr<ID2D1Bitmap1> target;
-  auto const props = D2D1::BitmapProperties1(D2D1_BITMAP_OPTIONS_TARGET,
+  auto const props = D2D1::BitmapProperties1(
+      D2D1_BITMAP_OPTIONS_TARGET,
       D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED), 96, 96);
-  Check(SUCCEEDED(dc->CreateBitmap(D2D1::SizeU(width, height), nullptr, 0, props, &target)), "icon target");
+  Check(SUCCEEDED(dc->CreateBitmap(D2D1::SizeU(width, height), nullptr, 0, props, &target)),
+        "icon target");
   dc->SetTarget(target.Get());
   dc->SetDpi(96, 96);
   dc->SetTransform(D2D1::Matrix3x2F::Identity());
@@ -157,11 +171,13 @@ void TempoMenuLayoutAndChevron() {
   Session session;
   auto root = std::make_shared<Widget>();
   auto slow = MakeTempoButton(false, 36), fast = MakeTempoButton(true, 36);
-  root->add(slow); root->add(fast);
+  root->add(slow);
+  root->add(fast);
   session.window.setRoot(root);
   auto collect = [](auto&& self, Widget& widget, std::vector<Widget*>& rows) -> void {
     if (widget.a11y.role == Role::MenuItem) rows.push_back(&widget);
-    for (auto const& child : widget.children()) self(self, *child, rows);
+    for (auto const& child : widget.children())
+      self(self, *child, rows);
   };
   for (bool high : {false, true}) {
     auto const button = high ? fast : slow;
@@ -182,8 +198,10 @@ void TempoMenuLayoutAndChevron() {
     collect(collect, *popups[0], rows);
     Check(rows.size() == 3 && rows[0]->a11y.name == L"Normal", "Normal is first");
     Check(rows[1]->a11y.name == (high ? L"Rush" : L"Mellow") &&
-              rows[2]->a11y.name == (high ? L"Nightcore" : L"Slowed"), "gentle then stronger mode");
-    for (auto* row : rows) Check(row->a11y.description.empty(), "no menu descriptions");
+              rows[2]->a11y.name == (high ? L"Nightcore" : L"Slowed"),
+          "gentle then stronger mode");
+    for (auto* row : rows)
+      Check(row->a11y.description.empty(), "no menu descriptions");
     Animator::I().setFrameTime(NowMs() + 300);
     Check(Render(session, *button) != closed, "chevron rotates on opening");
     session.window.closePopups();
@@ -199,7 +217,8 @@ void TempoIconsReturnToNormal() {
     session.window.setRoot(button);
     button->arrange(Rect{.w = 44, .h = 36});
     auto& audio = session.controller.audio;
-    audio.setSpeed(1); audio.setPitch(1);
+    audio.setSpeed(1);
+    audio.setPitch(1);
     SyncTempoButton(*button);
     Animator::I().setFrameTime(NowMs() + 400);
     auto const normal = Render(session, *button);
@@ -239,8 +258,8 @@ void PageEntranceMatchesReference() {
   Check(host != nullptr, "shared navigation host exists");
   UINT const width = static_cast<UINT>(host->bounds().w);
   UINT const height = static_cast<UINT>(host->bounds().h);
-  for (auto dest : {Dest::Albums, Dest::Artists, Dest::Genres, Dest::Playlists,
-                    Dest::Favourites, Dest::Tracks, Dest::Effects, Dest::Settings}) {
+  for (auto dest : {Dest::Albums, Dest::Artists, Dest::Genres, Dest::Playlists, Dest::Favourites,
+                    Dest::Tracks, Dest::Effects, Dest::Settings}) {
     Animator::I().setFrameTime(NowMs() + 500);
     shell.tick(0);
     shell.navigate(dest);
@@ -256,7 +275,8 @@ void PageEntranceMatchesReference() {
     auto const incoming = Render(session, *host, width, height);
     Animator::I().setFrameTime(start + 400);
     auto const settled = Render(session, *host, width, height);
-    Check(outgoing != incoming && incoming != settled, "fade out / rising entrance / settled frames");
+    Check(outgoing != incoming && incoming != settled,
+          "fade out / rising entrance / settled frames");
     Check(host->hitTest(Point{.x = 50, .y = 50}) != host,
           "incoming page receives clicks after transition");
   }
@@ -273,10 +293,11 @@ void InlineHeartCursorAppliesImmediately() {
   row->setHeart(true, true, 0);
   auto move = [&](int x, int y, LPCWSTR expected) {
     LPARAM const at = MAKELPARAM(static_cast<int>(x * session.window.scale()),
-                                static_cast<int>(y * session.window.scale()));
+                                 static_cast<int>(y * session.window.scale()));
     SendMessageW(session.window.hwnd(), WM_MOUSEMOVE, 0, at);
     // No second WM_SETCURSOR: stopping on the first move must already show the hand.
-    Check(GetCursor() == LoadCursorW(nullptr, expected), "inline cursor applies on this pointer event");
+    Check(GetCursor() == LoadCursorW(nullptr, expected),
+          "inline cursor applies on this pointer event");
   };
   SetCursor(LoadCursorW(nullptr, IDC_ARROW));
   move(20, 80, IDC_ARROW);
@@ -339,7 +360,8 @@ void TransportPathsAnimate() {
     Check(mid != Render(session, *shuffle), "shuffle highlight travels visibly along the lanes");
     Animator::I().setFrameTime(start + 800);
     Animator::I().tick();
-    Check(mid != Render(session, *shuffle) && mid != rest, "shuffle highlight finishes on either toggle");
+    Check(mid != Render(session, *shuffle) && mid != rest,
+          "shuffle highlight finishes on either toggle");
   }
   Check(clicks == 2, "transport animation never invokes an extra action");
   auto repeat = std::make_shared<IconButton>(L"", 24.0f, 44.0f, [] {});
@@ -354,7 +376,9 @@ void TransportPathsAnimate() {
     Animator::I().setFrameTime(start + 750);
     Animator::I().tick();
     Check(mid != Render(session, *repeat), "repeat arrows travel around loop");
-    Check(repeat->a11y.name == (mode == 0 ? L"Repeat off" : mode == 1 ? L"Repeat all" : L"Repeat one"),
+    Check(repeat->a11y.name == (mode == 0   ? L"Repeat off"
+                                : mode == 1 ? L"Repeat all"
+                                            : L"Repeat one"),
           "repeat exposes its current state");
   }
 }

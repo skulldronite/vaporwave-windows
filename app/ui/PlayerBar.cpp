@@ -92,6 +92,9 @@ PlayerBar::PlayerBar() : m_cover(std::make_shared<ImageView>(12.0f)) {
   m_mute = std::make_shared<VolumeButton>(20.0f, 40.0f, [] { Ctl().setMuted(!Ctl().muted()); });
   m_mute->a11y.name = L"Mute";
   m_mute->tooltip = L"Mute";
+  for (auto* button : {m_prev.get(), m_next.get(), m_lyrics.get(), m_fx.get(), m_queue.get(),
+                       static_cast<IconButton*>(m_mute.get())})
+    button->setNoShrink();
 
   m_seek = std::make_shared<PlaybackSeekSlider>();
   m_seek->a11y.name = L"Seek";
@@ -103,6 +106,7 @@ PlayerBar::PlayerBar() : m_cover(std::make_shared<ImageView>(12.0f)) {
       m_pos->setTextNoLayout(Wide(vw::FormatDuration(v * dur)));
   };
   m_volume = std::make_shared<Slider>();
+  m_volume->animateClicks = true;
   m_volume->a11y.name = L"Volume";
   m_volume->setValue(0.85f);
   m_volume->onChange = [](float v, bool) { Ctl().setVolume(v); };

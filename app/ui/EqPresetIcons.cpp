@@ -139,6 +139,8 @@ EqPresetButton::EqPresetButton(EqIcon icon, std::function<void()> click)
                  false, L"Segoe Fluent Icons"),
       m_icon(icon) {
   setActiveCircle(true);
+  setStablePress();
+  animateActiveColor();
 }
 
 void EqPresetButton::paintGlyph(Painter& p, Rect r, Color ink) {

@@ -31,6 +31,7 @@ add_executable(
   InterfaceUpdateTests.cpp
   FieldTests.cpp
   FxMotionTests.cpp
+  ControlAnimationTests.cpp
   VisualizerControlTests.cpp
   LyricMotionTests.cpp
   SpectrumDetailTests.cpp

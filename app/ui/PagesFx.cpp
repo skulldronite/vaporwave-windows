@@ -4,6 +4,7 @@
 #include "ui/Panels.h"
 #include "ui/PresetButton.h"
 #include "ui/EqPresetIcons.h"
+#include "ui/AnimatedNumber.h"
 #include "ui/EqUserPresets.h"
 #include "ui/TempoModes.h"
 #include "ui/FxLayout.h"
@@ -109,6 +110,7 @@ class FxPage : public ColumnPage {
       int const index = i == 2 ? -1 : i > 2 ? i - 1 : i;
       auto const button = std::make_shared<PresetButton>(
           index < 0 ? L"Normal" : kTempoNames[index], [this, index] {
+            m_referencePreset = index;
             ApplyTempoPreset(index);
             syncTempo();
           });
@@ -121,13 +123,15 @@ class FxPage : public ColumnPage {
     m_tempo = std::make_shared<SliderRow>(
         L"\xE916", L"Speed", 0.5, 2.0, 0.05, 1.0, fmt, [this](double v) {
           applySpeedPitch(static_cast<float>(v),
-                          linked() ? static_cast<float>(v) : Ctl().audio.pitch(), false);
+                          linked() ? static_cast<float>(v) : Ctl().audio.pitch(), true);
         });
     m_pitch = std::make_shared<SliderRow>(
         L"\xE8D6", L"Pitch", 0.5, 1.5, 0.05, 1.0, fmt, [this](double v) {
           applySpeedPitch(linked() ? static_cast<float>(v) : Ctl().audio.speed(),
-                          static_cast<float>(v), false);
+                          static_cast<float>(v), true);
         });
+    m_tempo->animatePointerClicks(true);
+    m_pitch->animatePointerClicks(true);
     card->add(m_tempo);
     card->add(m_pitch);
     fold->addSection(card);
@@ -157,13 +161,18 @@ class FxPage : public ColumnPage {
     m_seenPresets = Ctl().user.settings.tempoPresets;
     m_lastSpeed = Ctl().audio.speed();
     m_lastPitch = Ctl().audio.pitch();
-    m_tempo->set(m_lastSpeed, animate);
-    m_pitch->set(m_lastPitch, animate);
     int active = -1;
     for (int i = 0; i < 5; ++i) {
       auto const preset = TempoPresetAt(i == 2 ? -1 : i > 2 ? i - 1 : i);
       if (IsTempo(m_lastSpeed, m_lastPitch, preset.speed, preset.pitch)) active = i;
     }
+    if (active >= 0)
+      m_referencePreset = active == 2 ? -1 : active > 2 ? active - 1 : active;
+    auto const reference = TempoPresetAt(m_referencePreset);
+    m_tempo->setDefault(reference.speed);
+    m_pitch->setDefault(reference.pitch);
+    m_tempo->set(m_lastSpeed, animate);
+    m_pitch->set(m_lastPitch, animate);
     for (int i = 0; i < static_cast<int>(m_tempoButtons.size()); ++i)
       m_tempoButtons[static_cast<size_t>(i)]->setActive(i == active);
   }
@@ -210,12 +219,13 @@ class FxPage : public ColumnPage {
       vs.size = 12;
       vs.weight = 650;
       vs.align = DWRITE_TEXT_ALIGNMENT_CENTER;
-      auto const val = std::make_shared<Label>(L"0", vs);
+      auto const val = std::make_shared<AnimatedNumber>(vs);
       val->accent = true;
       val->width = 48;
       one->add(val);
       auto const bar = std::make_shared<Slider>();
       bar->vertical = true;
+      bar->animateSteps = true;
       bar->alwaysShowThumb = true;
       bar->width = 28;
       bar->height = 132;
@@ -252,16 +262,20 @@ class FxPage : public ColumnPage {
   }
 
   void setBand(int i, float db) {
-    db = std::clamp(db, -12.0f, 12.0f);
+    db = std::round(std::clamp(db, -12.0f, 12.0f) * 2) / 2;
+    if (std::abs(db) < .05f) db = 0;
     Ctl().audio.setEqGain(i, db);
     Ctl().user.settings.eqGains[static_cast<size_t>(i)] = db;
     Ctl().user.markDirty();
     showBand(i, db);
   }
   void showBand(int i, float db) {
-    m_bars[static_cast<size_t>(i)]->setValue((db + 12.0f) / 24.0f);
-    m_vals[static_cast<size_t>(i)]->setTextNoLayout(db > 0 ? std::format(L"+{:.1f}", db)
-                                                           : std::format(L"{:.1f}", db));
+    if (std::abs(db) < .05f) db = 0;
+    auto const slot = static_cast<size_t>(i);
+    m_bars[slot]->animateValue((db + 12.0f) / 24.0f, m_bars[slot]->dragging() ? 100.f : 220.f);
+    auto value = std::static_pointer_cast<AnimatedNumber>(m_vals[slot]);
+    value->setNumberText(db > 0 ? std::format(L"+{:.1f}", db) : std::format(L"{:.1f}", db),
+                         true);
   }
   void syncPresets() {
     bool anyBuiltIn = false;
@@ -326,6 +340,7 @@ class FxPage : public ColumnPage {
   std::vector<std::shared_ptr<Slider>> m_bars;
   std::vector<std::shared_ptr<Label>> m_vals;
   float m_lastSpeed = -1, m_lastPitch = -1;
+  int m_referencePreset = -1;
 };
 
 }  // namespace

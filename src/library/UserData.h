@@ -58,7 +58,7 @@ struct Settings {
     bool operator==(const TempoPreset&) const = default;
   };
   static constexpr std::array<TempoPreset, 4> factoryTempo{
-      {{0.85f, 0.85f}, {0.85f, 0.95f}, {1.25f, 1.05f}, {1.25f, 1.25f}}};
+      {{0.85f, 0.85f}, {0.90f, 0.95f}, {1.20f, 1.05f}, {1.25f, 1.25f}}};
   std::array<TempoPreset, 4> tempoPresets = factoryTempo;
   ProtectionSettings protection() const { return {}; }
   bool fxVisualizerExpanded = false;

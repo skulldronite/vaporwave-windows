@@ -16,6 +16,7 @@ void Slider::setEnabled(bool on) {
   if (a11y.enabled == on) return;
   a11y.enabled = on;
   if (!on) {
+    cancelClickAnimation();
     if (m_drag && H() != nullptr) H()->capture(nullptr);
     m_drag = false;
     m_kbFocus = false;
@@ -36,9 +37,19 @@ void Slider::setValue(float v) {
 }
 void Slider::animateValue(float v, float milliseconds) {
   if (!std::isfinite(v)) return;
+  float const previous = displayedValue();
+  if (std::abs(v - m_value) < 1e-7f && m_display.moving()) return;
+  cancelClickAnimation();
+  m_display.set(previous);
   m_value = std::clamp(v, 0.0f, 1.0f);
   m_display.animateTo(m_value, milliseconds);
   invalidate();
+}
+float Slider::displayedValue() const {
+  return std::clamp(m_display.value() + m_clickOffset.value(), 0.0f, 1.0f);
+}
+void Slider::cancelClickAnimation() {
+  m_clickOffset.set(0);
 }
 bool Slider::movesVisibly(float v) const {
   if (!std::isfinite(v) || v == m_value) return false;
@@ -72,8 +83,8 @@ void Slider::paint(Painter& p) {
   float const radius = alwaysShowThumb ? std::max(7.0f, m_thumb.value()) : m_thumb.value();
   float const rad = a11y.enabled ? std::min(radius, std::min(r.w, r.h) / 2) : 0.0f;
   Color const thumbInk = pal.dark ? Color{.r = 1, .g = 1, .b = 1, .a = opacity} : ink;
-  float const displayed = m_display.value();
-  if (m_display.moving()) invalidate();
+  float const displayed = displayedValue();
+  if (m_display.moving() || m_clickOffset.moving()) invalidate();
   Point center;
   if (vertical) {
     float const y = r.h * (1 - displayed);
@@ -99,24 +110,45 @@ void Slider::paint(Painter& p) {
 }
 void Slider::setFromX(float x, bool final) {
   if (!a11y.enabled) return;
-  float const v = std::clamp(x / std::max(1.0f, len()), 0.0f, 1.0f);
-  setValue(v);
+  float v = std::clamp(x / std::max(1.0f, len()), 0.0f, 1.0f);
+  if (animateSteps) {
+    if (step > 0) v = std::clamp(std::round(v / step) * step, 0.0f, 1.0f);
+    animateValue(v, 100);
+  } else setValue(v);
   if (onChange) onChange(v, final);
 }
 bool Slider::pointer(const PointerEvent& e) {
+  if (e.type == PointerEvent::Leave && m_drag) {
+    m_drag = false;
+    H()->capture(nullptr);
+    updateThumb();
+    if (onChange) onChange(m_value, true);
+    return true;
+  }
   if (!a11y.enabled)
     return e.type == PointerEvent::Down || e.type == PointerEvent::Up ||
            e.type == PointerEvent::Wheel;
   if (e.type == PointerEvent::Down && e.button == 1) {
+    // Capture may dispatch window messages and advance frame time. Preserve what was visible.
+    float const previous = displayedValue();
     m_drag = true;
+    m_pointerMoved = false;
     m_over = localBounds().contains(e.pos);
     updateThumb();
     H()->capture(this);
     H()->setFocus(this);
-    setFromX(axis(e.pos), false);
+    m_pressAxis = axis(e.pos);
+    setFromX(m_pressAxis, false);
+    if (animateClicks && !animateSteps) {
+      m_clickOffset.set(previous - m_value);
+      m_clickOffset.animateTo(0, 120);
+    }
     return true;
   }
   if (e.type == PointerEvent::Move && m_drag) {
+    if (animateClicks && !m_pointerMoved && std::abs(axis(e.pos) - m_pressAxis) < 2) return true;
+    m_pointerMoved = true;
+    cancelClickAnimation();
     setFromX(axis(e.pos), false);
     return true;
   }
@@ -129,6 +161,7 @@ bool Slider::pointer(const PointerEvent& e) {
     return true;
   }
   if (e.type == PointerEvent::Wheel) {
+    cancelClickAnimation();
     setFromX(len() * std::clamp(m_value + e.wheel * step, 0.0f, 1.0f), true);
     return true;
   }
@@ -145,10 +178,12 @@ void Slider::hover(bool on) {
 bool Slider::key(const KeyEvent& e) {
   if (!a11y.enabled) return false;
   if (e.vk == VK_LEFT || e.vk == VK_DOWN) {
+    cancelClickAnimation();
     setFromX(len() * std::clamp(m_value - step, 0.0f, 1.0f), true);
     return true;
   }
   if (e.vk == VK_RIGHT || e.vk == VK_UP) {
+    cancelClickAnimation();
     setFromX(len() * std::clamp(m_value + step, 0.0f, 1.0f), true);
     return true;
   }

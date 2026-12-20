@@ -9,9 +9,13 @@
 #include "util/Apartment.h"
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
+#include <thread>
 
 namespace vw::tests {
+void SteppedControlAnimationChecks();
+void NumberSignAnimationChecks();
 void BackgroundExportUiChecks();
 void CompareVisualizerControls(cr::Window&, cr::Widget&);
 namespace {
@@ -166,25 +170,33 @@ void SlidersFollowPresets() {
   float const start = speed->value();
   Invoke(*page, L"Rush");
   Paint(session, *page);
-  Near(speed->value(), start, 1e-5);
+  Near(speed->displayedValue(), start, 1e-5);
   Advance(130);
   Paint(session, *page);
-  Check(speed->value() > start && speed->value() < 0.5f, "speed moves through intermediate values");
-  Check(pitch->value() > 0.5f && pitch->value() < 0.55f, "pitch moves with speed");
+  float const rush = (Settings::factoryTempo[2].speed - 0.5f) / 1.5f;
+  Check(speed->displayedValue() > start && speed->displayedValue() < rush,
+        "speed moves through intermediate values");
+  Check(pitch->displayedValue() > 0.5f && pitch->displayedValue() < 0.55f,
+        "pitch moves with speed");
   Advance(300);
   Paint(session, *page);
-  Near(speed->value(), 0.5, 1e-5);
+  Near(speed->value(), rush, 1e-5);
+  Check(!Named(*page, L"Reset Speed")->a11y.exposed &&
+            !Named(*page, L"Reset Pitch")->a11y.exposed,
+        "selected saved preset is the reset baseline");
+  speed->onChange(0.6f, true);
+  Check(Named(*page, L"Reset Speed")->a11y.exposed, "manual departure exposes reset");
   Invoke(*page, L"Reset Speed");
   Advance(400);
   Paint(session, *page);
-  Near(speed->value(), start, 1e-5);
+  Near(speed->value(), rush, 1e-5);
   Check(!Named(*page, L"Reset Speed")->a11y.exposed, "reset disappears when back at default");
   Animator::I().setFrameTime(NowMs());
   ApplyTempoPreset(0);
   page->tick();
   Advance(130);
   Paint(session, *page);
-  Check(speed->value() < start && speed->value() > (0.85f - 0.5f) / 1.5f,
+  Check(speed->displayedValue() < rush && speed->displayedValue() > (0.85f - 0.5f) / 1.5f,
         "external player shortcuts animate the FX slider");
   speed->onChange(0.5f, true);
   Near(speed->value(), 0.5, 1e-5);
@@ -202,9 +214,13 @@ void PresetEditorAndPlayers() {
   auto* speed = Kind<Slider>(*popups[0], L"Preset Speed");
   Check(speed != nullptr, "editable preset speed");
   speed->onChange(0.6f, true);
-  Invoke(*popups[0], L"Save");
+  Invoke(*popups[0], L"Save Presets");
   Near(TempoPresetAt(0).speed, 1.4, 1e-5);
   Near(session.controller.audio.speed(), 1.4, 1e-5);
+  page->tick();
+  Check(!Named(*page, L"Reset Speed")->a11y.exposed &&
+            !Named(*page, L"Reset Pitch")->a11y.exposed,
+        "saved custom preset becomes the FX reset baseline");
   auto quick = MakeTempoButton(false, 40);
   SyncTempoButton(*quick);
   quick->invoke();
@@ -214,11 +230,38 @@ void PresetEditorAndPlayers() {
   ShowTempoPresetEditor();
   popups = session.window.uiaPopups();
   Check(popups.size() == 1, "editor reopens");
-  Invoke(*popups[0], L"Restore Factory Defaults");
-  Invoke(*popups[0], L"Save");
+  Check(Named(*popups[0], L"Restore Factory Defaults") == nullptr, "no redundant footer reset");
+  Check(Named(*popups[0], L"Cancel") == nullptr, "close icon replaces footer cancel");
+  Invoke(*popups[0], L"Reset Preset Speed");
+  Invoke(*popups[0], L"Save Presets");
   Check(session.controller.user.settings.tempoPresets == Settings::factoryTempo,
-        "all four factory presets restore together");
+        "individual reset restores the edited preset");
   Near(session.controller.audio.speed(), 0.85, 1e-5);
+  ShowTempoPresetEditor();
+  popups = session.window.uiaPopups();
+  auto* editor = popups[0];
+  Layout(*editor, 560, 650);
+  Check(editor->measure({.w = 1200, .h = 700}).h < 370, "editor reclaims footer space");
+  speed = Kind<Slider>(*editor, L"Preset Speed");
+  speed->onChange(0.28f, true);
+  Invoke(*editor, L"Close");
+  popups = session.window.uiaPopups();
+  Check(popups.size() == 2, "modified draft requires discard confirmation");
+  Check(popups.back()->shareModalBackdrop && popups.back()->dimPreviousPopup,
+        "discard confirmation dims only its parent card");
+  Invoke(*popups.back(), L"Keep Editing");
+  Check(session.window.uiaPopups().size() == 1, "keep editing retains draft");
+  Invoke(*editor, L"Save Presets");
+  Near(TempoPresetAt(0).speed, 0.9, 1e-5);
+  ShowTempoPresetEditor();
+  popups = session.window.uiaPopups();
+  auto* pitch = Kind<Slider>(*popups[0], L"Preset Pitch");
+  pitch->onChange(0.477f, true);
+  Check(popups[0]->captureKey(KeyEvent{.vk = VK_ESCAPE}), "escape uses guarded close");
+  popups = session.window.uiaPopups();
+  Check(popups.size() == 2, "escape confirms unsaved changes");
+  Invoke(*popups.back(), L"Discard");
+  Near(TempoPresetAt(0).pitch, 0.85, 1e-5);
   ApplyTempoPreset(-1);
   Near(session.controller.audio.speed(), 1, 1e-5);
   Near(session.controller.audio.pitch(), 1, 1e-5);
@@ -307,6 +350,58 @@ void SharedVisualizerBars() {
   }
 }
 
+void PlaybackSliderClicks() {
+  Session session;
+  auto slider = std::make_shared<Slider>();
+  session.window.setRoot(slider);
+  Layout(*slider, 200, 24);
+  slider->animateClicks = true;
+  slider->setValue(0.15f);
+  float applied = -1;
+  bool final = false;
+  slider->onChange = [&](float v, bool done) {
+    applied = v;
+    final = done;
+  };
+  double const now = FrameTimeMs();
+  auto const point = [&](PointerEvent::Type type, float x) {
+    slider->pointer({.type = type, .pos = {.x = x, .y = 12}, .button = 1});
+  };
+  point(PointerEvent::Down, 160);
+  Near(applied, 0.8, 1e-5);
+  Near(slider->displayedValue(), 0.15, 1e-5);
+  Check(!final, "click starts display motion without delaying the value callback");
+  point(PointerEvent::Up, 160);
+  Check(final, "release immediately commits the seek destination");
+  // New animations start on the real monotonic clock. Do not start a second click
+  // while the test frame clock is artificially ahead of that clock.
+  std::this_thread::sleep_for(std::chrono::milliseconds(50));
+  Animator::I().setFrameTime(NowMs());
+  float const middle = slider->displayedValue();
+  Check(middle > 0.15f && middle < 0.8f, "click moves through intermediate positions");
+  slider->setValue(0.802f);
+  Check(slider->displayedValue() < 0.8f, "playback polling preserves click motion");
+  point(PointerEvent::Down, 40);
+  Near(slider->displayedValue(), middle + 0.002, 1e-5);
+  point(PointerEvent::Move, 60);
+  Near(slider->displayedValue(), 0.3, 1e-5);
+  point(PointerEvent::Move, 40);
+  Near(slider->displayedValue(), 0.2, 1e-5);
+  point(PointerEvent::Up, 40);
+  Animator::I().setFrameTime(now + 200);
+  Near(slider->displayedValue(), 0.2, 1e-5);
+  Animator::I().setFrameTime(NowMs());
+  point(PointerEvent::Down, 160);
+  point(PointerEvent::Up, 160);
+  Animator::I().setFrameTime(now + 340);
+  Near(slider->displayedValue(), 0.8, 1e-5);
+  slider->animateClicks = false;
+  point(PointerEvent::Down, 20);
+  Near(slider->displayedValue(), 0.1, 1e-5);
+  point(PointerEvent::Up, 20);
+  Check(final, "other sliders retain their immediate interaction");
+}
+
 void PlaybackPresentation() {
   PlaybackPosition clock;
   Near(clock.sample(10, 200, 1, true, 1, 0, 0), 10, 1e-6);
@@ -326,9 +421,9 @@ void PlaybackPresentation() {
   Near(clock.sample(0, 20, 1, true, 2, 1, 2110), 0, 1e-6);
   clock.sample(0, 20, 1, true, 2, 1, 2200);
   Near(clock.sample(0, 20, 1, true, 2, 1, 2300), 0, 1e-6);
-  Check(PlaybackFxHeight(0.2f) < 0.18f && PlaybackFxHeight(0.6f) < 0.48f &&
-            PlaybackFxHeight(1) < 0.9f,
-        "FX bars preserve quiet detail and headroom without peak normalization");
+  Check(PlaybackFxHeight(0.05f) < 0.2f && PlaybackFxHeight(0.2f) > 0.35f &&
+            PlaybackFxHeight(0.6f) > 0.7f && PlaybackFxHeight(1) < 0.97f,
+        "icon-only response uses more height while preserving quiet detail and headroom");
   for (auto kind : {ColorKind::Default, ColorKind::NeonPink, ColorKind::Custom}) {
     auto const dark = BuildPalette(true, kind, Rgb(0xD93A3A));
     Check(dark.bg.r == 0 && dark.bg.g == 0 && dark.bg.b == 0 && dark.surface.r == 0 &&
@@ -343,8 +438,11 @@ void PlaybackPresentation() {
 std::span<const Case> FxMotionCases() {
   static const Case cases[] = {
       {.name = "background-export-progress", .run = BackgroundExportUiChecks},
+      {.name = "stepped-controls-animate", .run = SteppedControlAnimationChecks},
+      {.name = "number-sign-fixed-position", .run = NumberSignAnimationChecks},
       {.name = "export-presets-and-timeline", .run = ExportPresetAndTimeline},
       {.name = "export-prompt-continuity", .run = ExportPromptContinuity},
+      {.name = "playback-slider-clicks", .run = PlaybackSliderClicks},
       {.name = "playback-presentation", .run = PlaybackPresentation},
       {.name = "fx-sliders-follow-presets", .run = SlidersFollowPresets},
       {.name = "fx-edit-presets-and-player-sync", .run = PresetEditorAndPlayers},
