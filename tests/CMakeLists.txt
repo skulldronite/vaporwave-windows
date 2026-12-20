@@ -34,6 +34,11 @@ add_executable(
   SpectrumResponseTests.cpp)
 vw_apply_project_options(VaporwaveTests)
 target_link_libraries(VaporwaveTests PRIVATE VaporwaveUi)
+
+add_test(NAME build.release-optimization
+  COMMAND "${CMAKE_COMMAND}" "-DROOT=${PROJECT_SOURCE_DIR}"
+    "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/release-checks"
+    -P "${CMAKE_CURRENT_SOURCE_DIR}/ReleaseBuildChecks.cmake")
 target_compile_definitions(VaporwaveTests PRIVATE
   VW_TAGLIB_FIXTURES=L"${PROJECT_SOURCE_DIR}/third_party/taglib-2.3.2/tests/data")
 set_target_properties(VaporwaveTests PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}")

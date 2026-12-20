@@ -5,6 +5,18 @@
 # is how MSVC separates code we own from code we vendor.
 
 include_guard(GLOBAL)
+include("${CMAKE_CURRENT_LIST_DIR}/VaporwaveReleaseChecks.cmake")
+vw_require_optimized_release()
+
+if(CMAKE_BUILD_TYPE STREQUAL "Release")
+  set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+  add_custom_target(vw_verify_release_optimization ALL
+    COMMAND "${CMAKE_COMMAND}"
+      "-DVW_COMPILE_COMMANDS=${CMAKE_BINARY_DIR}/compile_commands.json"
+      -P "${CMAKE_CURRENT_LIST_DIR}/VaporwaveReleaseChecks.cmake"
+    COMMENT "Checking Release compiler optimization"
+    VERBATIM)
+endif()
 
 # The C runtime is linked statically so the app runs without the Visual C++ redistributable.
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
@@ -17,6 +29,9 @@ set(CMAKE_INTERPROCEDURAL_OPTIMIZATION_RELEASE ON)
 
 # Apply the common C++ language, diagnostics, security and linker policy to a first-party target.
 function(vw_apply_project_options target)
+  if(TARGET vw_verify_release_optimization)
+    add_dependencies(${target} vw_verify_release_optimization)
+  endif()
   # C++20: C++/WinRT then uses the standard <coroutine> instead of MSVC's retired
   # <experimental/coroutine>.
   target_compile_features(${target} PRIVATE cxx_std_20)
