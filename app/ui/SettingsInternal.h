@@ -13,6 +13,7 @@
 #include "ui/TileGrid.h"
 #include "util/Log.h"
 #include "util/Text.h"
+#include "util/I18n.h"
 
 #include <shellapi.h>
 
@@ -23,12 +24,14 @@
 namespace cr::settings_detail {
 class SettingsPage : public ColumnPage {
  public:
-  SettingsPage() : ColumnPage(L"Settings", L"Make Vaporwave look and sound the way you like", 820) {
+  SettingsPage()
+      : ColumnPage(Tr(L"Settings"), Tr(L"Make Vaporwave look and sound the way you like"), 820) {
     column->maxWidth = 1700;
     fold->singleMax = 820;
     fold->minTwoColumn = 1060;
     fold->balanceColumns = false;
     buildAppearance();
+    buildLanguage();
     buildLibrary();
     m_storage = MakeStorageCard();
     fold->addSection(m_storage, false, 1);
@@ -77,6 +80,7 @@ class SettingsPage : public ColumnPage {
 
  private:
   void buildAppearance();
+  void buildLanguage();
 
   void loadEditedColour();
 

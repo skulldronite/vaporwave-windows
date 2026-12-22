@@ -3,6 +3,7 @@
 #include "app/Controller.h"
 #include "core/App.h"
 #include "core/FileAssoc.h"
+#include "core/Language.h"
 #include "platform/Smtc.h"
 #include "platform/TaskbarButtons.h"
 #include "ui/Intro.h"
@@ -161,6 +162,12 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
         for (const auto& n : names)
           if (startup.destination == n.first) shell->navigate(n.second);
       }
+      cr::SetInterfaceRebuilder([&] {  // a new language: every widget is made again
+        auto fresh = std::make_unique<Shell>(w);
+        w.setRoot(fresh->root());
+        fresh->navigate(Dest::Settings);
+        shell.swap(fresh);
+      });
       w.onTick = [&](double dt) { shell->tick(dt); };
       w.onPadCommand = [&](PadAction action) { shell->controllerCommand(action); };
       w.onPadVolume = [&](float delta) {
