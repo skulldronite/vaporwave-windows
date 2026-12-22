@@ -59,6 +59,14 @@ class SettingsPage : public ColumnPage {
       m_followReveal = false;
     }
     refreshShortcuts();
+    refreshPadTiles();
+    {
+      int const wanted =
+          m_controlsChoice >= 0 ? m_controlsChoice : (H()->controllerConnected() ? 1 : 0);
+      if (wanted != m_controlsShown) showControls(wanted == 1, true);
+      bool const moving = m_keyboardReveal->update() | m_padReveal->update();
+      if (moving) invalidateLayout();
+    }
     TickStorageCard(*m_storage);
     const auto& f = Ctl().user.settings.folders;
     if (f != m_lastFolders)
@@ -92,6 +100,9 @@ class SettingsPage : public ColumnPage {
 
   void buildShortcuts();
   void refreshShortcuts();
+  void refreshPadTiles();
+  // which layout the Shortcuts card shows: the keyboard's or the controller's
+  void showControls(bool controller, bool animate);
 
   void buildAbout();
 
@@ -102,7 +113,14 @@ class SettingsPage : public ColumnPage {
   std::shared_ptr<Panel> m_storage;
   std::shared_ptr<Reveal> m_customReveal;
   bool m_customShown = false, m_followReveal = false;
-  std::shared_ptr<TileGrid> m_shortcutGrid;
+  std::shared_ptr<TileGrid> m_shortcutGrid, m_padGrid;
+  std::shared_ptr<Reveal> m_keyboardReveal, m_padReveal;
+  std::shared_ptr<Pills> m_controlsPills;
+  std::shared_ptr<IconButton> m_controlsEdit;
+  vw::PadBindings m_lastPad{};
+  int m_controlsChoice = -1;      // -1 follows the controller, 0 keyboard, 1 controller
+  int m_controlsShown = -1;       // the layout on screen: 0 keyboard, 1 controller
+  bool m_padTilesBuilt = false;
   std::shared_ptr<ColorPicker> m_picker;
   std::shared_ptr<ColorDot> m_swatch;
   std::shared_ptr<TextInput> m_hex;
