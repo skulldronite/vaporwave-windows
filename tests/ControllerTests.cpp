@@ -93,6 +93,24 @@ void UnplayableRunStopsAfterThree() {
   Check(controller.queue.current() == 2, "gives up on the third failure in a row");
 }
 
+void MissingSoundDeviceIsOpenedOnPlay() {
+  WriteText(TestPath("state.json"), "{}");
+  Controller controller;
+  int attempts = 0;  // no device at start-up, nor at the first try to play
+  controller.openAudio = [&] { return ++attempts > 2 && controller.audio.init(true); };
+  controller.init();
+  Track const track = AddTrack(controller, "waiting-for-device.wav");
+  controller.playIds({track.id}, 0, false);
+  Check(controller.hasCur && !controller.audio.playing() && attempts == 2,
+        "without a device the song is selected but not shown as playing");
+  controller.togglePlay();
+  Check(attempts == 3 && controller.audio.playing(), "pressing play opens the device and plays");
+  controller.togglePlay();
+  controller.togglePlay();
+  Check(attempts == 3, "an open device is not opened again");
+  controller.lib.waitForScan();
+}
+
 void QueueOccurrenceAndMutePersistence() {
   Controller controller;
   Track const first = AddTrack(controller, "first-occurrence.wav");
@@ -172,6 +190,7 @@ std::span<const Case> ControllerCases() {
       {.name = "long-missing-prefix-empty-recovery", .run = LongMissingPrefixAndEmptyRecovery},
       {.name = "failed-decoder-bounded-repeat", .run = FailedDecoderAdvancesAndRepeatIsBounded},
       {.name = "unplayable-run-stops", .run = UnplayableRunStopsAfterThree},
+      {.name = "missing-sound-device", .run = MissingSoundDeviceIsOpenedOnPlay},
       {.name = "occurrence-mute", .run = QueueOccurrenceAndMutePersistence},
       {.name = "listening-clock-ui-gaps", .run = ListeningClockIgnoresUiGaps}};
   return cases;

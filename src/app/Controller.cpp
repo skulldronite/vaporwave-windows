@@ -55,7 +55,7 @@ void Controller::init(bool realLaunch) {
   lib.loadCache();
   snap = lib.snapshot();
   ++libSerial;
-  audio.init(false);
+  m_audioMissing = !openAudio();
   applySettingsToEngine();
   restoreLastSession();
   lib.rescan(false);
@@ -177,6 +177,11 @@ void Controller::loadCurrent(bool autoplay, double startSec) {
   if (!found) {
     clearCurrent();
     return;
+  }
+  if (autoplay && m_audioMissing) m_audioMissing = !openAudio();
+  if (autoplay && m_audioMissing) {  // opening the device drops what was loaded before, so first
+    autoplay = false;
+    toast(Fmt("Couldn't play \"{}\"", cur.title));
   }
   audio.load(cur.path, cur.durationSec, startSec, autoplay);
   lyrics = LoadLyrics(cur);

@@ -78,7 +78,8 @@ void Controller::playExternal(const std::string& path, const std::vector<std::st
     if (lib.openExternal(p, x)) ids.push_back(x.id);
   }
   playIds(ids, 0, false);
-  toast(ids.size() > 1 ? Fmt("Playing {} files", ids.size()) : Fmt("Playing {}", t.title));
+  if (!m_audioMissing)  // keep the message that says it could not play
+    toast(ids.size() > 1 ? Fmt("Playing {} files", ids.size()) : Fmt("Playing {}", t.title));
 }
 
 }  // namespace vw

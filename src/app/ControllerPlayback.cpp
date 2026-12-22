@@ -8,7 +8,14 @@
 #include <ranges>
 
 namespace vw {
+bool Controller::restartWithoutDevice() {
+  if (!m_audioMissing || !hasCur) return false;
+  loadCurrent(true, audio.position());
+  return true;
+}
+
 void Controller::togglePlay() {
+  if (restartWithoutDevice()) return;
   if (!hasCur) {
     if (!queue.empty())
       loadCurrent(true);
@@ -35,7 +42,7 @@ void Controller::nextTrack() {
 void Controller::prevTrack() {
   if (audio.position() > 3.0 || !queue.previous()) {
     audio.seek(0);
-    audio.play();
+    if (!restartWithoutDevice()) audio.play();
     return;
   }
   ++queueSerial;
@@ -82,6 +89,7 @@ void Controller::queueTracks(const std::vector<TrackId>& ids, bool playNext) {
 void Controller::command(MediaCommand cmd) {
   switch (cmd) {
     case MediaCommand::Play:
+      if (restartWithoutDevice()) break;
       if (hasCur)
         audio.play();
       else
