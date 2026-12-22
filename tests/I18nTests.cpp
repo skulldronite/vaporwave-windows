@@ -89,6 +89,14 @@ void CatalogsTranslate() {
     std::string const name = language.code;
     Check(Tr(L"Settings") != L"Settings", name + " translates Settings");
     Check(Tr(L"Play") != L"Play", name + " translates Play");
+    // A text too long for one line of the file is stored in parts; it must come back whole.
+    std::wstring const longText = Tr(
+        L"Copyright (c) 2026 Vishan Karunaratne (skulldronite). Use, modify and redistribute "
+        L"Vaporwave's original source code, including in closed-source products, under the "
+        L"conditions below. Third-party components retain their own licenses.");
+    Check(longText.find(L"Vishan Karunaratne") != std::wstring::npos && longText.size() > 100 &&
+              longText.find(L"Use, modify and redistribute") == std::wstring::npos,
+          name + " reads a long text stored in parts");
     for (long long n : {0, 1, 2, 5, 11, 21, 100}) {
       Check(TrN(n, L"{} song", L"{} songs").find(std::to_wstring(n)) != std::wstring::npos,
             name + " keeps the count in a plural text");

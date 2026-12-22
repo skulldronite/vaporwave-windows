@@ -18,8 +18,11 @@
 namespace vw {
 namespace {
 
-// The resource id of a language's file in app.rc is 1000 plus its place in this table.
-constexpr int kResourceBase = 1000;
+// A language is kParts small files (assets/lang/<code>/1.json ...), embedded by app/lang.rc. The
+// resource id of one is kResourceBase + 10 * the language's place in this table + its part number
+// (1-based).
+constexpr int kResourceBase = 2000;
+constexpr int kParts = 4;
 
 constexpr std::array<Language, 35> kLanguages{{
     {"en", L"English", "English", PluralRule::OneOther, false},
@@ -85,28 +88,52 @@ std::string ResourceText(int id) {
   return std::string(bytes);
 }
 
+// A text is a string, or {"parts": [...]} when it was too long for one line of the file.
+bool ReadText(const nlohmann::json& node, std::string& out) {
+  if (node.is_string()) {
+    out = node.get<std::string>();
+    return true;
+  }
+  if (!node.is_object() || !node.contains("parts") || !node["parts"].is_array()) return false;
+  out.clear();
+  for (auto const& piece : node["parts"]) {
+    if (!piece.is_string()) return false;
+    out += piece.get<std::string>();
+  }
+  return true;
+}
+
+// One entry is [English, translation]; a counted text has a list of plural forms as translation.
+void ReadEntry(const nlohmann::json& node, size_t forms, Catalog& catalog) {
+  std::string key;
+  if (!node.is_array() || node.size() != 2 || !ReadText(node[0], key)) return;
+  Entry entry;
+  std::string text;
+  if (node[1].is_array()) {
+    if (node[1].size() != forms) return;
+    for (auto const& form : node[1]) {
+      if (!ReadText(form, text)) return;
+      entry.utf8.push_back(text);
+    }
+  } else if (ReadText(node[1], text)) {
+    entry.utf8.push_back(text);
+  }
+  if (entry.utf8.empty()) return;
+  for (auto const& form : entry.utf8) entry.wide.push_back(Widen(form));
+  catalog.texts.emplace(std::move(key), std::move(entry));
+}
+
 std::shared_ptr<const Catalog> Load(size_t index) {
   auto catalog = std::make_shared<Catalog>();
   catalog->language = &kLanguages[index];
   if (index == 0) return catalog;  // English is the source text itself
-  auto const parsed = nlohmann::json::parse(ResourceText(kResourceBase + static_cast<int>(index)),
-                                            nullptr, false);
-  if (parsed.is_discarded() || !parsed.contains("strings") || !parsed["strings"].is_object())
-    return nullptr;
   auto const forms = static_cast<size_t>(PluralForms(kLanguages[index].plural));
-  for (auto const& [key, value] : parsed["strings"].items()) {
-    Entry entry;
-    if (value.is_string()) {
-      entry.utf8.push_back(value.get<std::string>());
-    } else if (value.is_array() && value.size() == forms) {
-      for (auto const& form : value) {
-        if (!form.is_string()) { entry.utf8.clear(); break; }
-        entry.utf8.push_back(form.get<std::string>());
-      }
-    }
-    if (entry.utf8.empty()) continue;
-    for (auto const& text : entry.utf8) entry.wide.push_back(Widen(text));
-    catalog->texts.emplace(key, std::move(entry));
+  for (int part = 1; part <= kParts; ++part) {
+    int const id = kResourceBase + 10 * static_cast<int>(index) + part;
+    auto const parsed = nlohmann::json::parse(ResourceText(id), nullptr, false);
+    if (parsed.is_discarded() || !parsed.contains("strings") || !parsed["strings"].is_array())
+      return nullptr;
+    for (auto const& node : parsed["strings"]) ReadEntry(node, forms, *catalog);
   }
   return catalog;
 }

@@ -1,15 +1,16 @@
-"""Checks every assets/lang/*.json against the others.
+"""Checks every language folder in assets/lang/ against the others.
 
 Every language must have exactly the same English keys as the first catalog found, keep the same
 {} placeholders in every text, and give plural texts the number of forms its language needs.
 Run from the project root: python tools/i18n/validate_catalogs.py
 """
-import json
-import pathlib
 import re
 import sys
+from pathlib import Path
 
-LANG_DIR = pathlib.Path(__file__).resolve().parents[2] / "assets" / "lang"
+sys.path.insert(0, str(Path(__file__).parent))
+import catalog_io  # noqa: E402
+
 PLACEHOLDER = re.compile(r"\{[^{}]*\}")
 FORMS = {
     "ja": 1, "ko": 1, "zh-Hans": 1, "zh-Hant": 1, "th": 1, "vi": 1, "id": 1, "ms": 1,
@@ -26,9 +27,7 @@ def forms_for(code):
 
 
 def main():
-    catalogs = {}
-    for path in sorted(LANG_DIR.glob("*.json")):
-        catalogs[path.stem] = json.loads(path.read_text(encoding="utf-8"))["strings"]
+    catalogs = {code: catalog_io.read_catalog(code) for code in catalog_io.language_codes()}
     reference = catalogs["es"]
     problems = []
     for code, strings in catalogs.items():

@@ -1,5 +1,6 @@
-# Turns a translator's draft into assets/lang/<code>.json.
+# Turns a translator's draft into the catalog files assets/lang/<code>/1.json ... (see catalog_io.py).
 #   python tools/i18n/build_catalog.py <code> <draft.tsv> [--order order.json]
+#   python tools/i18n/build_catalog.py --resources      # rewrites app/lang.rc
 # A draft has one line per text: "<number>¦<translation>"; a counted text has one translation
 # per plural form of the language, each after a "¦". The number is the position of the English
 # text in the order file (a JSON list of English texts; default: the sorted extract of the sources).
@@ -10,6 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import extract  # noqa: E402
+import catalog_io  # noqa: E402
 
 ROOT = extract.ROOT
 FORMS = {'Other': 1, 'OneOther': 2, 'ZeroOneOne': 2, 'Arabic': 6}
@@ -65,6 +67,9 @@ def build(code, draft, order):
 
 
 if __name__ == '__main__':
+    if sys.argv[1] == '--resources':
+        catalog_io.write_resource_list([c for c in language_table() if c != 'en'])
+        sys.exit(0)
     code, draft_path = sys.argv[1], sys.argv[2]
     order = extract.extract()
     order = sorted(order)
@@ -73,7 +78,5 @@ if __name__ == '__main__':
     strings, problems = build(code, Path(draft_path).read_text(encoding='utf-8'), order)
     for p in problems:
         print('PROBLEM', p)
-    target = ROOT / 'assets' / 'lang' / f'{code}.json'
-    target.write_text(json.dumps({'strings': dict(sorted(strings.items()))}, ensure_ascii=False,
-                                 indent=1) + '\n', encoding='utf-8')
+    catalog_io.write_catalog(code, strings)
     print(f'{code}: {len(strings)} texts written, {len(problems)} problems')
