@@ -3,6 +3,7 @@
 #pragma once
 #include "audio/AudioProtection.h"
 #include "library/Library.h"
+#include "library/PadBindings.h"
 #include "library/Shortcuts.h"
 #include "library/VisualizerSettings.h"
 
@@ -49,6 +50,7 @@ struct Settings {
   bool artColors = true;      // Now Playing takes its accent from the cover art
   bool barArtColors = false;  // opt in to artwork colours on the player bar
   ShortcutMap shortcuts = DefaultShortcuts();
+  PadBindings padBindings = DefaultPadBindings();  // controller button for each command
   bool skipSplash = false;
   uint64_t artworkCacheMiB = 0;  // 0 = unlimited disk artwork; RAM remains bounded
   float volume = 0.85f;

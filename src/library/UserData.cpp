@@ -135,6 +135,17 @@ void UserData::load() {
           st.shortcuts[action] = std::move(bindings);
         }
       }
+      if (s.contains("padBindings") && s["padBindings"].is_object()) {
+        PadBindings loaded = st.padBindings;
+        for (size_t command = 0; command < kPadCommands; ++command) {
+          const auto found = s["padBindings"].find(PadCommandId(command));
+          if (found == s["padBindings"].end() || !found->is_string()) continue;
+          const std::string name = found->get<std::string>();
+          for (size_t button = 0; button < kPadButtons; ++button)
+            if (name == PadButtonId(button)) loaded[command] = static_cast<uint8_t>(button);
+        }
+        if (PadBindingsValid(loaded)) st.padBindings = loaded;  // a damaged map keeps the defaults
+      }
       if (s.contains("folders")) st.folders = s["folders"].get<std::vector<std::string>>();
       st.lastTrackId = s.value("lastTrackId", static_cast<uint64_t>(0));
       st.lastPositionSec = s.value("lastPositionSec", 0.0);
@@ -226,6 +237,9 @@ void UserData::save() {
                           {"alt", b.alt},
                           {"playerOnly", b.playerOnly}});
   }
+  s["padBindings"] = json::object();
+  for (size_t command = 0; command < kPadCommands; ++command)
+    s["padBindings"][PadCommandId(command)] = PadButtonId(st.padBindings[command]);
   s["folders"] = st.folders;
   s["lastTrackId"] = st.lastTrackId;
   s["lastPositionSec"] = st.lastPositionSec;
