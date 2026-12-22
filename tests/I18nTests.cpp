@@ -80,6 +80,22 @@ void EveryLanguageLoads() {
   }
 }
 
+// Every shipped catalog really translates: a known text changes, counted texts keep their number.
+void CatalogsTranslate() {
+  EnglishGuard guard;
+  for (const Language& language : Languages()) {
+    if (std::string_view(language.code) == "en") continue;
+    SetLanguage(language.code);
+    std::string const name = language.code;
+    Check(Tr(L"Settings") != L"Settings", name + " translates Settings");
+    Check(Tr(L"Play") != L"Play", name + " translates Play");
+    for (long long n : {0, 1, 2, 5, 11, 21, 100}) {
+      Check(TrN(n, L"{} song", L"{} songs").find(std::to_wstring(n)) != std::wstring::npos,
+            name + " keeps the count in a plural text");
+    }
+  }
+}
+
 }  // namespace
 
 std::span<const Case> I18nCases() {
@@ -87,7 +103,8 @@ std::span<const Case> I18nCases() {
       Case{.name = "language-table", .run = LanguageTable},
       Case{.name = "plural-rules", .run = PluralRules},
       Case{.name = "english-fallback", .run = EnglishFallback},
-      Case{.name = "every-language-loads", .run = EveryLanguageLoads}};
+      Case{.name = "every-language-loads", .run = EveryLanguageLoads},
+      Case{.name = "catalogs-translate", .run = CatalogsTranslate}};
   return cases;
 }
 
