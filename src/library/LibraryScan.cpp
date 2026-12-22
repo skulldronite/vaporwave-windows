@@ -56,12 +56,10 @@ void Library::scanThread(bool full) {
   // What the previous scan found: the snapshot already holds every track, so it doubles as the
   // cache (no second copy of the library is kept).
   std::shared_ptr<const LibrarySnapshot> prior;
-  std::shared_ptr<const LibrarySnapshot> previous;  // also held during a full rescan
   {
     std::scoped_lock const lock(m_mutex);
     folders = m_folders;
-    previous = m_snapshot;
-    if (!full) prior = m_snapshot;
+    prior = m_snapshot;  // a full rescan too: it falls back on this when a file cannot be read
   }
   auto const cached = [&prior](TrackId id) -> const Track* {
     return prior ? prior->find(id) : nullptr;
@@ -109,8 +107,7 @@ void Library::scanThread(bool full) {
     if (ec || !fs::exists(root, ec)) unread.insert(folder);
     ec.clear();
   }
-  std::vector<Track> const kept = TracksToKeep(previous.get(), unread, seen);
-  previous.reset();
+  std::vector<Track> const kept = TracksToKeep(prior.get(), unread, seen);
   m_scanTotal = static_cast<int>(items.size());
 
   const bool progressive = !prior || prior->tracks.empty();
@@ -134,7 +131,7 @@ void Library::scanThread(bool full) {
         const Item& it = items[i];
         TrackId const id = Fnv1a64(Lower(PathToUtf8(it.path)));
         const Track* const c = cached(id);
-        if (c != nullptr && c->sizeBytes == it.size && c->mtime == it.mtime) {
+        if (!full && c != nullptr && c->sizeBytes == it.size && c->mtime == it.mtime) {
           results[i] = *c;
         } else {
           Track t;

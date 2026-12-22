@@ -6,6 +6,8 @@
 #include "library/Library.h"
 #include "util/Text.h"
 
+#include <windows.h>
+
 #include <algorithm>
 
 namespace vw::tests {
@@ -146,6 +148,34 @@ void UnreachableFolderKeepsItsSongs() {
   std::filesystem::rename(away, folder);
 }
 
+// A share dropping in the middle of a full rescan looks like a file that can no longer be opened.
+void FullRescanKeepsWhatItCannotOpen() {
+  auto const folder = TestPath("scan-locked");
+  std::filesystem::create_directories(folder);
+  WriteBytes(folder / "locked.wav", MakeWave());
+  Library library;
+  library.setFolders({PathToUtf8(folder)});
+  library.rescan();
+  library.waitForScan();
+  Check(library.snapshot()->tracks.size() == 1, "scanned once");
+  int64_t const added = library.snapshot()->tracks[0].dateAdded;
+  std::this_thread::sleep_for(std::chrono::milliseconds(1100));
+  std::filesystem::last_write_time(folder / "locked.wav",
+                                   std::filesystem::file_time_type::clock::now());
+  {
+    HANDLE const lock = CreateFileW((folder / "locked.wav").c_str(), GENERIC_READ, 0, nullptr,
+                                    OPEN_EXISTING, 0, nullptr);
+    Check(lock != INVALID_HANDLE_VALUE, "file locked");
+    library.rescan(true);
+    library.waitForScan();
+    CloseHandle(lock);
+  }
+  Check(library.snapshot()->tracks.size() == 1, "a full rescan keeps a song it cannot open");
+  library.rescan(true);
+  library.waitForScan();
+  Check(library.snapshot()->tracks[0].dateAdded == added, "a full rescan keeps the date added");
+}
+
 void ScanSkipsMp3WithoutAudio() {
   auto const folder = TestPath("scan-frameless");
   std::filesystem::create_directories(folder);
@@ -166,6 +196,7 @@ std::span<const Case> LibraryScanCases() {
       {.name = "latest-request-cancel", .run = LatestScanRequestWins},
       {.name = "cache-version-malformed", .run = CacheVersionAndMalformedEntries},
       {.name = "unreachable-folder", .run = UnreachableFolderKeepsItsSongs},
+      {.name = "full-rescan-locked", .run = FullRescanKeepsWhatItCannotOpen},
       {.name = "scan-skips-frameless-mp3", .run = ScanSkipsMp3WithoutAudio}};
   return cases;
 }
