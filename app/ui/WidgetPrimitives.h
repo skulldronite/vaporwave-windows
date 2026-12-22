@@ -10,6 +10,7 @@
 #include "gfx/Gfx.h"
 #include "gfx/ImageCache.h"
 #include "gfx/Text.h"
+#include "library/PadBindings.h"
 #include "ui/Theme.h"
 
 #include <functional>
@@ -133,6 +134,13 @@ struct Host {
   // lets the window route the native edit box's messages
   virtual void registerEdit(HWND edit, class TextInput* t) = 0;
   virtual void unregisterEdit(HWND edit) = 0;
+  // controller: whether a pad is connected, and which button runs each command
+  [[nodiscard]] virtual bool controllerConnected() const { return false; }
+  virtual void setPadBindings(const vw::PadBindings& bindings) { (void)bindings; }
+  [[nodiscard]] virtual vw::PadBindings padBindings() const { return vw::DefaultPadBindings(); }
+  // The next controller button press is reported to `capture` instead of running its command (the
+  // rebinding dialog). Pass an empty function to stop listening.
+  virtual void capturePadButton(std::function<void(vw::PadButton)> capture) { (void)capture; }
 };
 Host* H();
 void SetHost(Host* h);

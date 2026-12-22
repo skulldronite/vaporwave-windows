@@ -59,6 +59,7 @@ class Window : public Host, public UiaHost {
   void touchEvent(PointerEvent::Type type, Point pixels, bool cancelled = false);
   void padAction(PadAction action);
   std::function<void(PadAction)> onPadCommand;
+  std::function<void(float)> onPadVolume;  // a trigger or button held: change in volume (+/-)
   std::function<bool(UINT msg, WPARAM w, LPARAM l, LRESULT& result)>
       onMessage;  // first look at every window message (platform integration)
   std::function<void(double dt)>
@@ -136,6 +137,12 @@ class Window : public Host, public UiaHost {
   }
   void registerEdit(HWND e, TextInput* t) override { m_edits[e] = t; }
   void unregisterEdit(HWND e) override { m_edits.erase(e); }
+  [[nodiscard]] bool controllerConnected() const override { return m_padIndex >= 0; }
+  void setPadBindings(const vw::PadBindings& bindings) override { m_padBindings = bindings; }
+  [[nodiscard]] vw::PadBindings padBindings() const override { return m_padBindings; }
+  void capturePadButton(std::function<void(vw::PadButton)> capture) override {
+    m_padCapture = std::move(capture);
+  }
 
  private:
   static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l);
@@ -157,11 +164,16 @@ class Window : public Host, public UiaHost {
   void onSize();
   void pump(bool& quit);
   void setHover(Widget* w);
-  void pointerEvent(PointerEvent::Type t, Point px, int button, float wheel = 0, bool touch = false);
+  void pointerEvent(PointerEvent::Type t, Point px, int button, float wheel = 0,
+                    bool touch = false);
   void pollController();
   void tickTouch(double now);
   void cancelTouch();
   void focusDirection(int dx, int dy);
+  [[nodiscard]] Widget* navRoot() const;  // where focus may move: a popup, the player, or the page
+  void padStickScroll(short value);
+  void padDirection(PadAction action);
+  void padAccept();
   bool inputKey(KeyEvent event);
   Widget* touchTarget(Point dip);
   void drawControllerFocus(Painter& painter);
@@ -189,7 +201,7 @@ class Window : public Host, public UiaHost {
   bool m_kbFocus = false;
   bool m_controllerFocus = false;
   struct TouchState {
-    bool active = false, direct = false, scrolling = false, longPress = false;
+    bool active = false, direct = false, scrolling = false, longPress = false, bar = false;
     Point start{}, last{}, routed{};
     double started = 0, lastTime = 0;
     float velocity = 0;
@@ -202,6 +214,8 @@ class Window : public Host, public UiaHost {
   int m_padIndex = -1;
   bool m_padReady = false;
   InputRepeat m_padRepeat;
+  vw::PadBindings m_padBindings = vw::DefaultPadBindings();
+  std::function<void(vw::PadButton)> m_padCapture;
   double m_gpuWaitSince = 0;  // when the frame loop began waiting for the GPU (0: not waiting)
   bool m_dirty = true, m_layoutDirty = true, m_animating = false, m_inSizeLoop = false,
        m_trackingNc = false, m_trackingClient = false;

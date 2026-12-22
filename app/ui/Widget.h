@@ -97,6 +97,9 @@ class Widget : public std::enable_shared_from_this<Widget> {
   A11y a11y;
   std::wstring tooltip;  // shown after the pointer rests on the widget for a moment
   bool focusable = false;
+  // While visible, controller and keyboard focus movement stays inside this widget (the full-screen
+  // player), the way it does for a popup, so focus can never wander to what the widget covers.
+  bool focusTrap = false;
   bool visible = true;
   // Fully covered by something opaque drawn on top of it: the parent skips painting it (it still
   // takes part in layout, input and accessibility).
