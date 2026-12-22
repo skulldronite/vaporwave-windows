@@ -143,7 +143,7 @@ void Library::saveCache(const LibrarySnapshot& snap) {
   {
     std::ofstream f(tmp, std::ios::binary);
     if (!f) return;
-    f << j.dump();
+    f << j.dump(-1, ' ', false, json::error_handler_t::replace);
     f.flush();
     if (!f) {
       Log("cannot finish writing library cache");

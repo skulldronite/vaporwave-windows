@@ -111,6 +111,10 @@ std::string Latin1ToUtf8(const char* d, size_t len) {
   return Narrow(w);
 }
 
+std::string TagTextToUtf8(const char* d, size_t len) {
+  return IsValidUtf8(d, len) ? std::string(d, len) : Latin1ToUtf8(d, len);
+}
+
 std::string Utf16ToUtf8(const char* d, size_t len, bool be) {
   const size_t n = len / 2;
   std::wstring w(n, L'\0');

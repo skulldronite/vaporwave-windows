@@ -87,7 +87,7 @@ bool ParseVorbisComments(const uint8_t* d, size_t n, Comments& out) {
     std::ranges::transform(key, key.begin(), [](char ch) {
       return ch >= 'a' && ch <= 'z' ? static_cast<char>(ch - 32) : ch;
     });
-    out.emplace_back(key, c.substr(eq + 1));
+    out.emplace_back(key, TagTextToUtf8(c.data() + eq + 1, c.size() - eq - 1));
   }
   return true;
 }

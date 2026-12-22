@@ -27,6 +27,9 @@ inline std::string PathToUtf8(const std::filesystem::path& p) {
 bool IsValidUtf8(const char* s, size_t n);
 std::string Latin1ToUtf8(const char* d, size_t len);
 std::string Utf16ToUtf8(const char* d, size_t len, bool be);
+// Text from a file's tags: kept when it is valid UTF-8, otherwise read as Windows-1252 (what old
+// taggers really wrote). The result is always valid UTF-8.
+std::string TagTextToUtf8(const char* d, size_t len);
 
 std::string Trim(const std::string& s);
 std::vector<std::string> Split(const std::string& s, char sep);

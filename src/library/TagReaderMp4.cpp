@@ -165,8 +165,7 @@ bool ReadMp4(const FileReader& r, Track& t, std::string* lyricsOut) {
       const uint8_t* payload = d + 8;
       size_t plen = len - 8;
       auto const text = [&]() {
-        std::string const s(reinterpret_cast<const char*>(payload), plen);
-        return Trim(s);
+        return Trim(TagTextToUtf8(reinterpret_cast<const char*>(payload), plen));
       };
       const std::string& ty = item.type;
       auto const is = [&](const char* a) {

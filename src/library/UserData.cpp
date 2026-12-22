@@ -279,7 +279,8 @@ void UserData::save() {
       Log("cannot write state");
       return;
     }
-    f << j.dump(1);
+    // a stray bad byte is replaced; it must never stop the save (or end the program)
+    f << j.dump(1, ' ', false, json::error_handler_t::replace);
     f.flush();
     if (!f) {
       Log("cannot finish writing state.json");

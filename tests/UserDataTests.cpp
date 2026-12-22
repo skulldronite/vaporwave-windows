@@ -245,6 +245,16 @@ void FailedSavePreservesPreviousFile() {
   Near(loaded.settings.volume, 0.75, 0.000001);
 }
 
+void SaveSurvivesInvalidText() {
+  ResetState();
+  UserData user;
+  user.addRecent("C:\\song.mp3", "Caf\xe9", 1);
+  user.save();
+  UserData loaded;
+  loaded.load();
+  Check(loaded.recents.size() == 1, "one bad byte cannot stop the whole file being saved");
+}
+
 void PlaylistEditsAndDuplicateOccurrences() {
   UserData user;
   const uint64_t id = user.createPlaylist("  Road trip  ");
@@ -357,6 +367,7 @@ std::span<const Case> UserDataCases() {
       {.name = "first-launch-defaults", .run = FirstLaunchDefaults},
       {.name = "legacy-migration", .run = LegacySettingsMigration},
       {.name = "failed-save", .run = FailedSavePreservesPreviousFile},
+      {.name = "invalid-text-save", .run = SaveSurvivesInvalidText},
       {.name = "playlist-edits", .run = PlaylistEditsAndDuplicateOccurrences},
       {.name = "artwork-lifecycle", .run = ArtworkLifecycle},
       {.name = "favourites-history-recents", .run = FavouritesHistoryAndRecents}};

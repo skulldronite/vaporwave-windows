@@ -174,6 +174,22 @@ void VorbisCommentsAndMalformedLengths() {
   Check(!tags::ParseVorbisComments(bytes.data(), 7, invalid), "truncated comment header rejected");
 }
 
+// Old taggers store Windows-1252 bytes where UTF-8 belongs.
+void WronglyEncodedTextIsRepaired() {
+  const std::array<uint8_t, 5> id3{3, 'C', 'a', 'f', 0xe9};
+  Check(tags::DecodeId3Strings(id3.data(), id3.size()) == std::vector<std::string>({"Café"}),
+        "ID3 text marked UTF-8 but holding Windows-1252");
+  Bytes bytes;
+  Append32(bytes, 0);
+  Append32(bytes, 1);
+  Append32(bytes, 10);
+  AppendText(bytes, "TITLE=Caf\xe9");
+  tags::Comments comments;
+  Check(tags::ParseVorbisComments(bytes.data(), bytes.size(), comments) && comments.size() == 1 &&
+            comments[0].second == "Café",
+        "Vorbis comment holding Windows-1252");
+}
+
 void FileAndCoverBounds() {
   const auto path = TestPath("cover-bytes.bin");
   const Bytes content{10, 20, 30, 40, 50};
@@ -351,6 +367,7 @@ std::span<const Case> TagReaderCases() {
       {.name = "ogg-tags-duration", .run = OggTagsAndDuration},
       {.name = "ogg-oversize-comment", .run = OggOversizeCommentIsSkipped},
       {.name = "mp3-without-frames", .run = Mp3WithoutFramesIsOnlyRejectedByTheScanner},
+      {.name = "wrongly-encoded-text", .run = WronglyEncodedTextIsRepaired},
       {.name = "file-cover-bounds", .run = FileAndCoverBounds},
       {.name = "invalid-containers", .run = InvalidContainersAndMissingFiles}};
   return cases;
