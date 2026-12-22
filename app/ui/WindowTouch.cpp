@@ -14,6 +14,14 @@ using window_detail::NearestScroll;
 using window_detail::VisibleTarget;
 using window_detail::WindowRect;
 
+// The scroll view whose bar a finger at `dip` would grab, if any.
+static ScrollView* ScrollBarAt(Widget* top, Point dip) {
+  for (auto* w = top; w; w = w->parent())
+    if (auto* scroll = dynamic_cast<ScrollView*>(w); scroll && scroll->touchBarHit(w->toLocal(dip)))
+      return scroll;
+  return nullptr;
+}
+
 Widget* Window::touchTarget(Point dip) {
   auto* exact = topWidgetAt(dip);
   if (!exact) return nullptr;
@@ -56,6 +64,16 @@ void Window::touchEvent(PointerEvent::Type type, Point pixels, bool cancelled) {
     cancelTouch();
     m_kbFocus = m_controllerFocus = false;
     hideTip(); setHover(nullptr);
+    if (auto* bar = ScrollBarAt(topWidgetAt(dip), dip)) {  // dragging the bar scrolls the list
+      bar->stopMotion();
+      m_touch = {.active = true, .direct = true, .bar = true, .start = dip, .last = dip};
+      m_touch.started = m_touch.lastTime = now;
+      m_touch.target = m_touch.scroll = bar->shared_from_this();
+      Rect const r = WindowRect(bar);
+      m_touch.routed = {r.x + r.w - 6, dip.y};
+      pointerEvent(type, {m_touch.routed.x * scale(), m_touch.routed.y * scale()}, 1, 0, true);
+      return;
+    }
     Widget* target = touchTarget(dip);
     if (!target) { pointerEvent(type, pixels, 1, 0, true); return; }
     m_touch.active = true;
@@ -133,7 +151,7 @@ void Window::tickTouch(double now) {
     }
   }
   // Queue grip drags auto-scroll near viewport edges. Sliders never auto-scroll.
-  if (m_touch.active && m_touch.direct && m_capture &&
+  if (m_touch.active && m_touch.direct && !m_touch.bar && m_capture &&
       dynamic_cast<Slider*>(m_capture) == nullptr) {
     auto scroll = std::dynamic_pointer_cast<ScrollView>(m_touch.scroll.lock());
     if (scroll) {

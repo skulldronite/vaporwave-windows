@@ -3,6 +3,7 @@
 #include "ui/TextInput.h"
 
 #include "gfx/WindowTrace.h"
+#include "ui/TouchKeyboard.h"
 #include "util/Log.h"
 
 #include <commctrl.h>
@@ -86,6 +87,11 @@ LRESULT CALLBACK EditProc(HWND h, UINT m, WPARAM w, LPARAM l, UINT_PTR /*id*/,
   if (m == WM_KEYDOWN || m == WM_CHAR || m == WM_LBUTTONDOWN || m == WM_LBUTTONUP)
     t->m_caretActivity = NowMs();
   if ((m == WM_LBUTTONDOWN || m == WM_LBUTTONDBLCLK) && t->onActivate) t->onActivate();
+  if (m == WM_POINTERDOWN) {  // a finger on the edit box itself: bring up the touch keyboard
+    POINTER_INPUT_TYPE type = PT_POINTER;
+    if (GetPointerType(GET_POINTERID_WPARAM(w), &type) && type == PT_TOUCH)
+      RequestTouchKeyboard(GetAncestor(h, GA_ROOT));
+  }
   if (m == WM_KEYDOWN) {
     if (w == VK_BACK && GetKeyState(VK_CONTROL) < 0 && GetKeyState(VK_MENU) >= 0) {
       DWORD start = 0, end = 0;
