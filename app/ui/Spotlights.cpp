@@ -147,6 +147,8 @@ class SpotlightTile : public ClickPanel {
     TextStyle title;
     title.size = 15.5f;
     title.weight = 650;
+    title.trim = false;  // a long translation wraps onto a second line instead of being cut
+    title.maxLines = 2;
     text->add(std::make_shared<Label>(SpotlightTitle(kind), title));
     m_count = DimLabel(L"", 12.5f, 400);
     text->add(m_count);

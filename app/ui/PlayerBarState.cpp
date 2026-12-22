@@ -24,6 +24,7 @@ void PlayerBar::updateTrack() {
     m_cover->setBitmap(nullptr);
     m_cover->noArt = false;
     m_expand->visible = false;
+    H()->requestLayout();  // the text may use the room the button leaves
   } else {
     m_title->setTextNoLayout(Wide(c.cur.title));
     m_artist->setText(Wide(c.cur.artist + (c.cur.album.empty() ? "" : "  -  " + c.cur.album)));

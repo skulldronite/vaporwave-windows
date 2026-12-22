@@ -50,6 +50,7 @@ std::span<const Case> StoragePageCases();
 std::span<const Case> PlayerControlCases();
 std::span<const Case> FieldCases();
 std::span<const Case> I18nCases();
+std::span<const Case> LanguageUiCases();
 std::span<const Case> FxMotionCases();
 std::span<const Case> LyricMotionCases();
 std::span<const Case> SpectrumDetailCases();

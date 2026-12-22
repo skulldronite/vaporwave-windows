@@ -178,6 +178,7 @@ class Button : public Widget {
   bool key(const KeyEvent& e) override;
   void focusChanged(bool f) override;
   void setLabel(std::wstring l);
+  const std::wstring& label() const { return m_label; }
   void setEnabled(bool on);
   void setCardShuffle(bool on) {
     m_shuffle = on;

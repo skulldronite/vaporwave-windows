@@ -31,6 +31,7 @@ namespace {
 struct StartupOptions {
   WindowOptions window;
   std::wstring destination;
+  std::string language;  // tests: show this language without saving it
   bool testRun = false;
 };
 
@@ -66,6 +67,16 @@ StartupOptions ParseArgs() {
       o.warp = true;
     else if (a == L"--dest")
       startup.destination = next();
+    else if (a == L"--lang")
+      startup.language = vw::Narrow(next());
+    else if (a == L"--size") {  // WIDTHxHEIGHT in DIPs
+      std::wstring const v = next();
+      auto const x = v.find(L'x');
+      if (x != std::wstring::npos) {
+        o.width = std::clamp(_wtoi(v.substr(0, x).c_str()), 400, 4000);
+        o.height = std::clamp(_wtoi(v.substr(x + 1).c_str()), 300, 3000);
+      }
+    }
     else if (a == L"--page") {
       std::wstring const v = next();
       if (v == L"grid")
@@ -134,7 +145,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
   vw::Controller ctl;
   ctl.init(!testRun);  // tests do not consume first-launch defaults
   SetController(&ctl);
-  vw::SetLanguage(ctl.user.settings.language);
+  vw::SetLanguage(startup.language.empty() ? ctl.user.settings.language : startup.language);
 
   int rc = 0;
   {

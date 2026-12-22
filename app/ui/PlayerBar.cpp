@@ -144,7 +144,7 @@ void PlayerBar::arrange(Rect r) {
   TextStyle s;
   s.size = 12.5f;
   float const aw = std::min(
-      tw - 28,
+      m_expand->visible ? tw - 28 : tw,  // the expand button sits after the text, when there is one
       std::ceil(H()->text().measure(m_artist->text(), s, tw).widthIncludingTrailingWhitespace));
   m_artist->arrange(Rect{.x = tx, .y = 48, .w = std::max(20.0f, aw), .h = 18});
   m_expand->arrange(Rect{.x = tx + std::max(20.0f, aw) + 4, .y = 44, .w = 26, .h = 26});

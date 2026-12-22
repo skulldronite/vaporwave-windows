@@ -42,7 +42,8 @@ add_executable(
   ArchivedNetworkSpectrum.cpp
   NetworkProfileTests.cpp
   SpectrumResponseTests.cpp
-  I18nTests.cpp)
+  I18nTests.cpp
+  LanguageUiTests.cpp)
 vw_apply_project_options(VaporwaveTests)
 target_link_libraries(VaporwaveTests PRIVATE VaporwaveUi)
 
@@ -112,3 +113,6 @@ add_test(NAME ui.lyric-motion COMMAND VaporwaveTests lyric-motion)
 set_tests_properties(ui.lyric-motion PROPERTIES TIMEOUT 90 LABELS ui RUN_SERIAL TRUE)
 add_test(NAME ui.spectrum-response COMMAND VaporwaveTests spectrum-response)
 set_tests_properties(ui.spectrum-response PROPERTIES TIMEOUT 30 LABELS ui RUN_SERIAL TRUE)
+
+add_test(NAME ui.language COMMAND VaporwaveTests language-ui)
+set_tests_properties(ui.language PROPERTIES TIMEOUT 120 LABELS ui RUN_SERIAL TRUE)

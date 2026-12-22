@@ -97,6 +97,7 @@ int Run(std::string_view selected) {
                           {.name = "player-controls", .cases = PlayerControlCases},
                           {.name = "fields", .cases = FieldCases},
                           {.name = "i18n", .cases = I18nCases},
+                          {.name = "language-ui", .cases = LanguageUiCases},
                           {.name = "fx-motion", .cases = FxMotionCases},
                           {.name = "lyric-motion", .cases = LyricMotionCases},
                           {.name = "spectrum-detail", .cases = SpectrumDetailCases},
