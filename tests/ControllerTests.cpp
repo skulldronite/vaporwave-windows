@@ -72,6 +72,27 @@ void FailedDecoderAdvancesAndRepeatIsBounded() {
         "single unplayable repeat stops retrying");
 }
 
+void UnplayableRunStopsAfterThree() {
+  Controller controller;
+  Check(controller.audio.init(true), "headless unplayable run");
+  std::vector<TrackId> ids;
+  for (int i = 0; i < 5; ++i) {
+    auto const path = TestPath("unplayable-" + std::to_string(i) + ".mp3");
+    WriteText(path, "not MPEG audio");
+    Track track;
+    Check(controller.lib.openExternal(PathToUtf8(path), track), "open unplayable file");
+    ids.push_back(track.id);
+  }
+  controller.queue.setRepeat(RepeatMode::All);
+  controller.playIds(ids, 0, false);
+  auto const deadline = std::chrono::steady_clock::now() + std::chrono::seconds(2);
+  while (std::chrono::steady_clock::now() < deadline) {
+    controller.tick(0.01);
+    std::this_thread::sleep_for(std::chrono::milliseconds(2));
+  }
+  Check(controller.queue.current() == 2, "gives up on the third failure in a row");
+}
+
 void QueueOccurrenceAndMutePersistence() {
   Controller controller;
   Track const first = AddTrack(controller, "first-occurrence.wav");
@@ -150,6 +171,7 @@ std::span<const Case> ControllerCases() {
       {.name = "deleted-track-references", .run = DeletedTrackReferences},
       {.name = "long-missing-prefix-empty-recovery", .run = LongMissingPrefixAndEmptyRecovery},
       {.name = "failed-decoder-bounded-repeat", .run = FailedDecoderAdvancesAndRepeatIsBounded},
+      {.name = "unplayable-run-stops", .run = UnplayableRunStopsAfterThree},
       {.name = "occurrence-mute", .run = QueueOccurrenceAndMutePersistence},
       {.name = "listening-clock-ui-gaps", .run = ListeningClockIgnoresUiGaps}};
   return cases;

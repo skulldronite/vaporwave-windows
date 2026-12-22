@@ -312,7 +312,8 @@ void Controller::tick(double dt) {
   if (audio.consumeLoadFailed()) {
     ++m_failStreak;
     toast(Fmt("Couldn't play \"{}\"", cur.title));
-    if (m_failStreak < std::max(2, queue.size()) && queue.next()) {
+    // a few in a row means something is wrong with all of them (an offline share): stop there
+    if (m_failStreak < std::clamp(queue.size(), 2, 3) && queue.next()) {
       ++queueSerial;
       loadCurrent(true);
     } else

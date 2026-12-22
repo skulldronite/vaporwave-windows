@@ -40,6 +40,7 @@ struct Track {
   int64_t mtime = 0;      // file time, used to know when the cache entry is stale
   int64_t dateAdded = 0;  // unix seconds the library first saw the file
   CoverRef cover;
+  std::string folder;  // the library folder it was found in; empty for opened files
   bool hasLyrics = false;   // embedded lyrics present (a sibling .lrc is looked up on demand)
   bool fromLibrary = true;  // false for files opened ad-hoc
 

@@ -115,6 +115,37 @@ void CacheVersionAndMalformedEntries() {
   Check(broken.snapshot()->tracks.size() == 1, "full scan recovers from broken cache");
 }
 
+void UnreachableFolderKeepsItsSongs() {
+  auto const folder = TestPath("scan-offline");
+  auto const away = TestPath("scan-offline-away");
+  auto const other = TestPath("scan-online");
+  std::filesystem::create_directories(folder);
+  std::filesystem::create_directories(other);
+  WriteBytes(folder / "kept.wav", MakeWave());
+  WriteBytes(other / "other.wav", MakeWave());
+  Library library;
+  library.setFolders({PathToUtf8(folder), PathToUtf8(other)});
+  library.rescan();
+  library.waitForScan();
+  Check(library.snapshot()->tracks.size() == 2, "both folders scanned");
+  std::filesystem::rename(folder, away);  // an offline share looks like this
+  std::filesystem::remove(other / "other.wav");
+  for (bool const full : {false, true}) {
+    library.rescan(full);
+    library.waitForScan();
+    Check(library.snapshot()->tracks.size() == 1 && library.snapshot()->tracks[0].title == "kept",
+          "unreachable folder keeps its songs; a readable one still loses deleted files");
+  }
+  Library restored;
+  restored.loadCache();
+  Check(restored.snapshot()->tracks.size() == 1, "the saved cache keeps them too");
+  restored.setFolders({PathToUtf8(other)});
+  restored.rescan();
+  restored.waitForScan();
+  Check(restored.snapshot()->tracks.empty(), "removing the folder removes its songs");
+  std::filesystem::rename(away, folder);
+}
+
 void ScanSkipsMp3WithoutAudio() {
   auto const folder = TestPath("scan-frameless");
   std::filesystem::create_directories(folder);
@@ -134,6 +165,7 @@ std::span<const Case> LibraryScanCases() {
       {.name = "overlap-modify-rename-delete", .run = OverlapModifyRenameAndRemoval},
       {.name = "latest-request-cancel", .run = LatestScanRequestWins},
       {.name = "cache-version-malformed", .run = CacheVersionAndMalformedEntries},
+      {.name = "unreachable-folder", .run = UnreachableFolderKeepsItsSongs},
       {.name = "scan-skips-frameless-mp3", .run = ScanSkipsMp3WithoutAudio}};
   return cases;
 }

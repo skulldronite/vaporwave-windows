@@ -48,6 +48,7 @@ json TrackToJson(const Track& t) {
   j["cs"] = t.cover.size;
   j["cx"] = t.cover.externalPath;
   j["l"] = t.hasLyrics;
+  j["r"] = t.folder;
   return j;
 }
 
@@ -75,6 +76,7 @@ bool TrackFromJson(const json& j, Track& t) {
     t.cover.size = j.value("cs", static_cast<uint32_t>(0));
     t.cover.externalPath = j.value("cx", "");
     t.hasLyrics = j.value("l", false);
+    t.folder = j.value("r", "");
     if (t.path.empty() || !std::isfinite(t.durationSec) || t.durationSec < 0 || t.sampleRate < 0 ||
         t.channels < 0 || t.bitDepth < 0 || t.bitrateKbps < 0)
       return false;
