@@ -91,7 +91,7 @@ void Library::scanThread(bool full) {
       std::wstring ext = it->path().extension().wstring();
       std::ranges::transform(ext, ext.begin(),
                              [](wchar_t ch) { return static_cast<wchar_t>(towlower(ch)); });
-      if (!IsScannableExtension(ext)) continue;
+      if (!IsScannableExtension(ext) || IsOwnWorkingCopy(it->path())) continue;
       Item item;
       item.path = fs::weakly_canonical(it->path(), e2);
       if (e2) continue;

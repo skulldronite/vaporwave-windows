@@ -176,6 +176,21 @@ void FullRescanKeepsWhatItCannotOpen() {
   Check(library.snapshot()->tracks[0].dateAdded == added, "a full rescan keeps the date added");
 }
 
+void ScanSkipsOurOwnWorkingCopies() {
+  auto const folder = TestPath("scan-working-copies");
+  std::filesystem::create_directories(folder);
+  WriteBytes(folder / "song.wav", MakeWave());
+  for (const char* name : {".vaporwave-edit-1.wav", ".Vaporwave-backup-2.wav",
+                           ".vaporwave-export-3.wav"})
+    WriteBytes(folder / name, MakeWave());
+  Library library;
+  library.setFolders({PathToUtf8(folder)});
+  library.rescan();
+  library.waitForScan();
+  Check(library.snapshot()->tracks.size() == 1 && library.snapshot()->tracks[0].title == "song",
+        "temporary copies made while editing or exporting are not songs");
+}
+
 void ScanSkipsMp3WithoutAudio() {
   auto const folder = TestPath("scan-frameless");
   std::filesystem::create_directories(folder);
@@ -197,6 +212,7 @@ std::span<const Case> LibraryScanCases() {
       {.name = "cache-version-malformed", .run = CacheVersionAndMalformedEntries},
       {.name = "unreachable-folder", .run = UnreachableFolderKeepsItsSongs},
       {.name = "full-rescan-locked", .run = FullRescanKeepsWhatItCannotOpen},
+      {.name = "scan-skips-working-copies", .run = ScanSkipsOurOwnWorkingCopies},
       {.name = "scan-skips-frameless-mp3", .run = ScanSkipsMp3WithoutAudio}};
   return cases;
 }

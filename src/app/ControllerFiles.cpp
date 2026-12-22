@@ -43,7 +43,7 @@ void Controller::openPaths(const std::vector<std::string>& paths) {
         std::wstring e = it->path().extension().wstring();
         std::ranges::transform(e, e.begin(),
                                [](wchar_t ch) { return static_cast<wchar_t>(towlower(ch)); });
-        if (it->is_regular_file(ec) && IsPlayableExtension(e))
+        if (it->is_regular_file(ec) && IsPlayableExtension(e) && !IsOwnWorkingCopy(it->path()))
           inDir.push_back(PathToUtf8(it->path()));
       }
       std::ranges::sort(inDir);
