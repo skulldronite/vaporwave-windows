@@ -2,7 +2,9 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "gfx/Text.h"
 
+#include "util/I18n.h"
 #include "util/Log.h"
+#include "util/Text.h"
 
 #include <algorithm>
 #include <cmath>
@@ -59,6 +61,14 @@ bool TextEngine::hasSystemFont(const wchar_t* family) const {
   return ex != FALSE;
 }
 
+void TextEngine::syncLocale() {
+  std::wstring const wanted = vw::Widen(vw::CurrentLanguage().code);
+  if (wanted == m_locale) return;
+  m_locale = wanted;
+  m_formats.clear();
+  clear();
+}
+
 IDWriteTextFormat* TextEngine::format(const TextStyle& s) {
   const auto key = std::format(L"{}|{:.2f}|{}|{}|{}|{:.2f}|{}", s.family, s.size, s.weight,
                                static_cast<int>(s.align), s.trim, s.lineHeight, s.maxLines);
@@ -70,7 +80,7 @@ IDWriteTextFormat* TextEngine::format(const TextStyle& s) {
   ComPtr<IDWriteTextFormat> f;
   if (FAILED(m_gfx->dw()->CreateTextFormat(s.family, col, static_cast<DWRITE_FONT_WEIGHT>(s.weight),
                                            DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL,
-                                           s.size, L"en-us", &f)))
+                                           s.size, m_locale.c_str(), &f)))
     return nullptr;
   f->SetTextAlignment(s.align);
   if (s.lineHeight > 0)
@@ -89,6 +99,7 @@ IDWriteTextFormat* TextEngine::format(const TextStyle& s) {
 ComPtr<IDWriteTextLayout> TextEngine::layout(const std::wstring& text, const TextStyle& style,
                                              float maxWidth, float maxHeight) {
   if (text.size() > std::numeric_limits<UINT32>::max()) return nullptr;
+  syncLocale();
   auto const round = [](float value, float scale) {
     return static_cast<std::int32_t>(std::lround(value * scale));
   };

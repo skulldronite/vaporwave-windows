@@ -379,7 +379,7 @@ bool PreparedTrackEdit::commit(std::string& error) {
       DWORD const code = GetLastError();
       error = SystemError(Tr("Windows could not replace the audio file."), code);
       if (std::filesystem::exists(m_backup))
-        error += Fmt(" Recovery copy: {}", PathToUtf8(m_backup));
+        error += " " + Fmt("Recovery copy: {}", PathToUtf8(m_backup));
       return false;
     }
     m_temp.clear();

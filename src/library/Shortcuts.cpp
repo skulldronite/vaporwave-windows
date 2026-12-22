@@ -87,7 +87,7 @@ std::wstring ShortcutDescription(const std::vector<ShortcutBinding>& bindings) {
   for (const auto& b : bindings) {
     if (!result.empty()) result += L" / ";
     result += ShortcutKeyName(b);
-    if (b.playerOnly) result += Tr(L" (player)");
+    if (b.playerOnly) result += L" (" + Tr(L"player") + L")";
   }
   return result.empty() ? Tr(L"Unassigned") : result;
 }

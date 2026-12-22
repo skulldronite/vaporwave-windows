@@ -71,8 +71,11 @@ class StorageCard : public Panel {
       auto const result = m_pending.get();
       m_usage->usage = result.usage;
       m_usage->measured = true;
-      m_usage->a11y.description = Fmt(L"{} cached artwork", StorageSize(result.usage.bytes[0]));
-      if (!result.usage.complete) m_usage->a11y.description += Tr(L". Some data is unavailable.");
+      m_usage->a11y.description =
+          result.usage.complete
+              ? Fmt(L"{} cached artwork", StorageSize(result.usage.bytes[0]))
+              : Fmt(L"{} cached artwork. Some data is unavailable.",
+                    StorageSize(result.usage.bytes[0]));
       if (result.operation >= 2) {
         if (result.operation == 2) H()->images().clear();
         auto const success = Tr(L"All artwork cache cleared");
@@ -121,8 +124,8 @@ class StorageCard : public Panel {
     m_pending = std::async(std::launch::async, [root, operation] {
       Measurement result;
       result.operation = operation;
-      if (operation == 2) result.ok = CoverDiskClear(root / Tr(L"cover-cache"));
-      if (operation == 1) CoverDiskTrim(root / Tr(L"cover-cache"));
+      if (operation == 2) result.ok = CoverDiskClear(root / L"cover-cache");
+      if (operation == 1) CoverDiskTrim(root / L"cover-cache");
       result.usage = ReadStorageUsage(root);
       return result;
     });

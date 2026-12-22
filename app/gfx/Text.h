@@ -45,6 +45,10 @@ class TextEngine {
 
  private:
   IDWriteTextFormat* format(const TextStyle& s);
+  // The text locale follows the app language: it picks the right Han glyph shapes (Japanese,
+  // Chinese, Korean) and the right fallback font for scripts Segoe UI lacks. A new language drops
+  // every cached format and layout.
+  void syncLocale();
 
   Gfx* m_gfx = nullptr;
   std::unordered_map<std::wstring, ComPtr<IDWriteFontCollection1>>
@@ -64,6 +68,7 @@ class TextEngine {
   std::unordered_map<TextKey, Entry, TextKeyHash, TextKeyEqual> m_layouts;
   std::list<const TextKey*> m_lru;  // newest first; points at the keys inside m_layouts
   ComPtr<IDWriteInlineObject> m_ellipsis;
+  std::wstring m_locale = L"en";
   size_t m_cap = 4096;
 };
 

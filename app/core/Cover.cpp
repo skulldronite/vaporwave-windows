@@ -15,7 +15,7 @@
 namespace cr {
 namespace {
 std::string CoverKey(const vw::Track& t) {
-  if (t.album != Tr("Unknown Album") && !t.albumKey.empty()) return "A|" + t.albumKey;
+  if (t.album != "Unknown Album" && !t.albumKey.empty()) return "A|" + t.albumKey;
   return "T|" + t.path;
 }
 bool Keep(int px) {

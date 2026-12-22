@@ -59,7 +59,7 @@ fs::path RecoveryRoot() {
   wchar_t volume[MAX_PATH]{};
   if (!GetVolumePathNameW(root.c_str(), volume, MAX_PATH) || GetDriveTypeW(volume) != DRIVE_FIXED)
     throw std::runtime_error(Tr("Recovery storage must be on a local fixed drive"));
-  return root / Tr(L"track-recovery");
+  return root / L"track-recovery";
 }
 bool ValidId(const std::string& id) {
   if (id.size() != 38 || id.front() != '{' || id.back() != '}') return false;

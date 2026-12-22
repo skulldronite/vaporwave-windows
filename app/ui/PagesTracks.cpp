@@ -258,9 +258,9 @@ class TracksPage : public Page {
       });
     std::string sub = SongCount(m_idx.size());
     if (!m_idx.empty()) sub += "  -  " + vw::FormatTotalDuration(total);
-    if (!m_filter.empty()) sub += Tr("  -  matching your search");
+    if (!m_filter.empty()) sub += "  -  " + Tr("matching your search");
     if (!m_favs && Ctl().lib.scanning())
-      sub += Fmt("  -  scanning {} / {}", Ctl().lib.scanDone(), Ctl().lib.scanTotal());
+      sub += "  -  " + Fmt("scanning {} / {}", Ctl().lib.scanDone(), Ctl().lib.scanTotal());
     if (m_favs && m_idx.empty() && m_filter.empty()) sub = Tr("Hearted songs show up here");
     m_sub->setTextNoLayout(Wide(sub));
   }

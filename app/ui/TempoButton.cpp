@@ -93,9 +93,9 @@ class TempoButton final : public IconButton {
     setActive(active);
     std::wstring const name = TrP(kTempoNames[selected]);
     a11y.name = name;
-    tooltip = name + (active ? Tr(L": Click to switch off, arrow for options.")
-        : m_fast ? Tr(L": Click to speed up, arrow for options.")
-                 : Tr(L": Click to slow, arrow for options."));
+    tooltip = active   ? Fmt(L"{}: Click to switch off, arrow for options.", name)
+              : m_fast ? Fmt(L"{}: Click to speed up, arrow for options.", name)
+                       : Fmt(L"{}: Click to slow, arrow for options.", name);
   }
 
  protected:

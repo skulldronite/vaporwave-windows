@@ -13,7 +13,7 @@ namespace cr {
 StorageUsage ReadStorageUsage(const std::filesystem::path& root) {
   namespace fs = std::filesystem;
   StorageUsage usage;
-  CoverDiskFlushClaims(root / Tr(L"cover-cache"));
+  CoverDiskFlushClaims(root / L"cover-cache");
   std::error_code ec;
   auto const space = fs::space(root, ec);
   if (!ec) usage.capacity = space.capacity;
@@ -43,7 +43,7 @@ StorageUsage ReadStorageUsage(const std::filesystem::path& root) {
     }
     auto const relative = it->path().lexically_relative(root);
     size_t category = 2;
-    if (!relative.empty() && *relative.begin() == Tr(L"cover-cache")) category = 0;
+    if (!relative.empty() && *relative.begin() == L"cover-cache") category = 0;
     else if (relative == L"library_cache.json" || relative == L"library_cache.json.tmp")
       category = 1;
     usage.bytes[category] += size;
