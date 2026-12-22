@@ -11,6 +11,7 @@
 #include "ui/ThemeFade.h"
 #include "ui/Widget.h"
 #include "ui/InputNavigation.h"
+#include "util/I18n.h"
 
 #include <oleidl.h>
 #include <wrl/client.h>
@@ -157,8 +158,19 @@ class Window : public Host, public UiaHost {
                 .h = static_cast<float>(pixels.bottom - pixels.top) / scale()};
   }
   [[nodiscard]] Point toDip(POINT pixel) const {
-    return Point{.x = static_cast<float>(pixel.x) / scale(),
-                 .y = static_cast<float>(pixel.y) / scale()};
+    Point const logical = fromClient(pixel.x, pixel.y);
+    return Point{.x = logical.x / scale(), .y = logical.y / scale()};
+  }
+  // A client pixel as the widgets see it: in a right-to-left language the whole window is drawn
+  // mirrored, so the pointer is mirrored back before it is matched with the widgets.
+  [[nodiscard]] Point fromClient(long x, long y) const {
+    float mirrored = static_cast<float>(x);
+    if (vw::CurrentLanguage().rtl) {
+      RECT pixels{};
+      GetClientRect(m_hwnd, &pixels);
+      mirrored = static_cast<float>(pixels.right - pixels.left - x);
+    }
+    return Point{.x = mirrored, .y = static_cast<float>(y)};
   }
   void render();
   void onSize();

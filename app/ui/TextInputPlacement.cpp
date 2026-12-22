@@ -3,6 +3,7 @@
 #include "ui/TextInput.h"
 
 #include "gfx/WindowTrace.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <cmath>
@@ -34,11 +35,16 @@ void TextInput::place(bool afterPresent) {
                                           (centered ? inset : 14) - trailingInset),
                   .h = textHeight};
   Point const top = toWindow({m_inkBox.x, m_inkBox.y});
+  int const boxWidth = std::max(1, static_cast<int>(std::lround(m_inkBox.w * scale)));
   POINT pixel{static_cast<LONG>(std::lround(top.x * scale)),
               static_cast<LONG>(std::lround(top.y * scale))};
+  if (vw::CurrentLanguage().rtl) {  // the window is drawn mirrored
+    RECT client{};
+    GetClientRect(H()->hwnd(), &client);
+    pixel.x = client.right - pixel.x - boxWidth;
+  }
   bool const legacy = window_trace::LegacyEditHost();
   if (legacy) ClientToScreen(H()->hwnd(), &pixel);
-  int const boxWidth = std::max(1, static_cast<int>(std::lround(m_inkBox.w * scale)));
   RECT current{};
   GetWindowRect(m_host, &current);
   POINT currentTop{current.left, current.top};
@@ -97,7 +103,9 @@ void TextInput::paintInk(Painter& p) {
     SetTextColor(dc, RGB(static_cast<BYTE>(c.r * 255), static_cast<BYTE>(c.g * 255),
                          static_cast<BYTE>(c.b * 255)));
     SetBkMode(dc, TRANSPARENT);
-    DrawTextW(dc, m_placeholder.c_str(), -1, &box, DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX);
+    UINT format = DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX;
+    if (vw::CurrentLanguage().rtl && !centered) format |= DT_RIGHT | DT_RTLREADING;
+    DrawTextW(dc, m_placeholder.c_str(), -1, &box, format);
     SelectObject(dc, font);
   } else {
     SendMessageW(m_edit, WM_PRINTCLIENT, reinterpret_cast<WPARAM>(dc), PRF_CLIENT);
@@ -123,9 +131,11 @@ void TextInput::paintInk(Painter& p) {
       m_inkTransition.set(1);
     } else if (m_lastInk && current != m_paintedText &&
                ((current.size() > m_paintedText.size() &&
-                 current.size() - m_paintedText.size() <= 2 && current.starts_with(m_paintedText)) ||
+                 current.size() - m_paintedText.size() <= 2 &&
+                 current.starts_with(m_paintedText)) ||
                 (m_paintedText.size() > current.size() &&
-                 m_paintedText.size() - current.size() <= 2 && m_paintedText.starts_with(current)))) {
+                 m_paintedText.size() - current.size() <= 2 &&
+                 m_paintedText.starts_with(current)))) {
       size_t prefix = 0;
       while (prefix < current.size() && prefix < m_paintedText.size() &&
              current[prefix] == m_paintedText[prefix]) ++prefix;

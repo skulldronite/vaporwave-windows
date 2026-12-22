@@ -52,6 +52,7 @@ void Shell::buildSearch(const std::shared_ptr<CaptionBar>& caption) {
   caption->setCenter(m_search);
   m_back = std::make_shared<IconButton>(
       icon::Back, 15.0f, 30.0f, [this] { back(); }, false, L"Segoe Fluent Icons");
+  m_back->setPointsWithWindow();
   m_back->a11y.name = Tr(L"Back");
   m_back->tooltip = Tr(L"Back");
   m_back->visible = false;

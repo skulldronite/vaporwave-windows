@@ -2,6 +2,8 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/Widget.h"
 
+#include "util/I18n.h"
+
 #include <algorithm>
 
 namespace cr {
@@ -109,6 +111,19 @@ Point Widget::toLocal(Point wp) const {
   }
   return wp;
 }
+Point CursorInWindow() {
+  POINT cursor{};
+  GetCursorPos(&cursor);
+  ScreenToClient(H()->hwnd(), &cursor);
+  float x = static_cast<float>(cursor.x);
+  if (vw::CurrentLanguage().rtl) {
+    RECT client{};
+    GetClientRect(H()->hwnd(), &client);
+    x = static_cast<float>(client.right) - x;
+  }
+  return Point{.x = x / H()->scale(), .y = static_cast<float>(cursor.y) / H()->scale()};
+}
+
 Point Widget::toWindow(Point lp) const {
   for (const Widget* w = this; w != nullptr; w = w->m_parent) {
     lp.x += w->m_bounds.x;

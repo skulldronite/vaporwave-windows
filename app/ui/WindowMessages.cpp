@@ -94,7 +94,7 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
       ScreenToClient(h, &pt);
       touchEvent(m == WM_POINTERDOWN ? PointerEvent::Down :
                  m == WM_POINTERUP ? PointerEvent::Up : PointerEvent::Move,
-                 {static_cast<float>(pt.x), static_cast<float>(pt.y)},
+                 fromClient(pt.x, pt.y),
                  (info.pointerFlags & POINTER_FLAG_CANCELED) != 0);
       if (m == WM_POINTERDOWN && m_touch.active) m_touch.id = id;
       return 0;
@@ -188,7 +188,7 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
       }
       pointerEvent(
           PointerEvent::Move,
-          Point{.x = static_cast<float>(GET_X_LPARAM(l)), .y = static_cast<float>(GET_Y_LPARAM(l))},
+          fromClient(GET_X_LPARAM(l), GET_Y_LPARAM(l)),
           0);
       return 0;
     case WM_MOUSELEAVE:
@@ -201,33 +201,33 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
       m_kbFocus = false;
       pointerEvent(
           PointerEvent::Down,
-          Point{.x = static_cast<float>(GET_X_LPARAM(l)), .y = static_cast<float>(GET_Y_LPARAM(l))},
+          fromClient(GET_X_LPARAM(l), GET_Y_LPARAM(l)),
           1);
       return 0;
     case WM_LBUTTONUP:
       pointerEvent(
           PointerEvent::Up,
-          Point{.x = static_cast<float>(GET_X_LPARAM(l)), .y = static_cast<float>(GET_Y_LPARAM(l))},
+          fromClient(GET_X_LPARAM(l), GET_Y_LPARAM(l)),
           1);
       return 0;
     case WM_RBUTTONDBLCLK:
     case WM_RBUTTONDOWN:
       pointerEvent(
           PointerEvent::Down,
-          Point{.x = static_cast<float>(GET_X_LPARAM(l)), .y = static_cast<float>(GET_Y_LPARAM(l))},
+          fromClient(GET_X_LPARAM(l), GET_Y_LPARAM(l)),
           2);
       return 0;
     case WM_RBUTTONUP:
       pointerEvent(
           PointerEvent::Up,
-          Point{.x = static_cast<float>(GET_X_LPARAM(l)), .y = static_cast<float>(GET_Y_LPARAM(l))},
+          fromClient(GET_X_LPARAM(l), GET_Y_LPARAM(l)),
           2);
       return 0;
     case WM_MOUSEWHEEL: {
       POINT pt{.x = GET_X_LPARAM(l), .y = GET_Y_LPARAM(l)};
       ScreenToClient(h, &pt);
       pointerEvent(PointerEvent::Wheel,
-                   Point{.x = static_cast<float>(pt.x), .y = static_cast<float>(pt.y)}, 0,
+                   fromClient(pt.x, pt.y), 0,
                    GET_WHEEL_DELTA_WPARAM(w) / static_cast<float>(WHEEL_DELTA));
       return 0;
     }
@@ -255,7 +255,7 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
       POINT pt{.x = GET_X_LPARAM(l), .y = GET_Y_LPARAM(l)};
       ScreenToClient(h, &pt);
       pointerEvent(PointerEvent::Move,
-                   Point{.x = static_cast<float>(pt.x), .y = static_cast<float>(pt.y)}, 0);
+                   fromClient(pt.x, pt.y), 0);
       break;
     }
     case WM_NCMOUSELEAVE:

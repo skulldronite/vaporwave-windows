@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/AutomationInternal.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <cmath>
@@ -80,6 +81,11 @@ HRESULT STDMETHODCALLTYPE Elem::get_BoundingRectangle(UiaRect* r) {
   Point const tl = w->toWindow(Point{.x = 0, .y = 0});
   POINT p{.x = static_cast<LONG>(std::lround(tl.x * s)),
           .y = static_cast<LONG>(std::lround(tl.y * s))};
+  if (vw::CurrentLanguage().rtl) {  // the window is drawn mirrored
+    RECT client{};
+    GetClientRect(h, &client);
+    p.x = client.right - static_cast<LONG>(std::lround((tl.x + w->bounds().w) * s));
+  }
   ClientToScreen(h, &p);
   *r = UiaRect{.left = static_cast<double>(p.x),
                .top = static_cast<double>(p.y),
@@ -115,6 +121,11 @@ Elem::ElementProviderFromPoint(double x, double y, gsl::owner<IRawElementProvide
     return E_INVALIDARG;
   POINT p{.x = static_cast<LONG>(std::lround(x)), .y = static_cast<LONG>(std::lround(y))};
   ScreenToClient(CurrentState().host->uiaHwnd(), &p);
+  if (vw::CurrentLanguage().rtl) {
+    RECT client{};
+    GetClientRect(CurrentState().host->uiaHwnd(), &client);
+    p.x = client.right - p.x;
+  }
   float const s = CurrentState().host->uiaScale();
   Point const dip{.x = static_cast<float>(p.x) / s, .y = static_cast<float>(p.y) / s};
   Widget* hit = nullptr;

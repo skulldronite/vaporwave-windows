@@ -2,6 +2,8 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/TextInput.h"
 
+#include "util/I18n.h"
+
 #include <algorithm>
 #include <cmath>
 
@@ -107,7 +109,9 @@ void TextInput::focusField() {
 void TextInput::paint(Painter& p) {
   place();
   paintChrome(p);
+  p.beginUnmirrored(m_inkBox);
   paintInk(p);
+  p.endUnmirrored();
 }
 
 bool TextInput::pointer(const PointerEvent& e) {
@@ -115,7 +119,10 @@ bool TextInput::pointer(const PointerEvent& e) {
     H()->setFocus(this);
     place();
     float const scale = H()->scale();
-    auto const x = static_cast<short>(std::lround((e.pos.x - m_inkBox.x) * scale));
+    // the ink is drawn as left to right pixels, then mirrored with the window
+    float const across = vw::CurrentLanguage().rtl ? m_inkBox.w - (e.pos.x - m_inkBox.x)
+                                                   : e.pos.x - m_inkBox.x;
+    auto const x = static_cast<short>(std::lround(across * scale));
     auto const y = static_cast<short>(std::lround((e.pos.y - m_inkBox.y) * scale));
     double const now = NowMs();
     bool const twice = now - m_lastClick < GetDoubleClickTime() &&
@@ -184,11 +191,7 @@ void TextInput::notification(WORD code) {
     }
     invalidate();
   } else if (code == EN_KILLFOCUS) {
-    POINT cursor{};
-    GetCursorPos(&cursor);
-    ScreenToClient(H()->hwnd(), &cursor);
-    Widget* under = H()->topWidgetAt({static_cast<float>(cursor.x) / H()->scale(),
-                                     static_cast<float>(cursor.y) / H()->scale()});
+    Widget* under = H()->topWidgetAt(CursorInWindow());
     auto const peer = focusPeer.lock();
     HWND const foreground = GetForegroundWindow();
     if (foreground == H()->hwnd() || foreground == m_host) {

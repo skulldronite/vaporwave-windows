@@ -4,6 +4,7 @@
 
 #include "gfx/WindowTrace.h"
 #include "ui/TouchKeyboard.h"
+#include "util/I18n.h"
 #include "util/Log.h"
 
 #include <commctrl.h>
@@ -141,11 +142,7 @@ LRESULT CALLBACK EditProc(HWND h, UINT m, WPARAM w, LPARAM l, UINT_PTR /*id*/,
   // EDIT may hide the mouse pointer while typing. Our composited field restores it
   // immediately, rather than waiting for the next rendered frame to do so.
   if (m == WM_CHAR) {
-    POINT cursor{};
-    GetCursorPos(&cursor);
-    ScreenToClient(H()->hwnd(), &cursor);
-    Point const point{static_cast<float>(cursor.x) / H()->scale(),
-                      static_cast<float>(cursor.y) / H()->scale()};
+    Point const point = CursorInWindow();
     for (auto* under = H()->topWidgetAt(point); under; under = under->parent()) {
       if (under == t) {
         H()->setCursor(IDC_IBEAM);
@@ -237,9 +234,11 @@ void TextInput::ensureEdit() {
     HRGN const region = CreateRectRgn(0, 0, 0, 0);
     if (SetWindowRgn(m_host, region, FALSE) == 0) DeleteObject(region);
   }
+  bool const rightToLeft = vw::CurrentLanguage().rtl && !centered;  // text starts at the right
   m_edit = CreateWindowExW(
-      0, L"EDIT", L"", DWORD{WS_CHILD} | DWORD{WS_VISIBLE} | DWORD{ES_AUTOHSCROLL} |
-                          (centered ? DWORD{ES_CENTER} : DWORD{ES_LEFT}),
+      rightToLeft ? DWORD{WS_EX_RTLREADING} : DWORD{0}, L"EDIT", L"",
+      DWORD{WS_CHILD} | DWORD{WS_VISIBLE} | DWORD{ES_AUTOHSCROLL} |
+          (centered ? DWORD{ES_CENTER} : rightToLeft ? DWORD{ES_RIGHT} : DWORD{ES_LEFT}),
       0, 0, 10, 10, m_host, nullptr, GetModuleHandleW(nullptr), nullptr);
   if (m_edit == nullptr) {
     vw::Log("text input: cannot create the edit box (error {})", GetLastError());

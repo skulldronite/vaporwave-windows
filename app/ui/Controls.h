@@ -36,6 +36,8 @@ class IconButton : public Widget {
   // a round chip behind the icon, always: grey when off, the cover's colour when on
   void setChip() { m_chip = true; }
   void setPlain() { m_plain = true; }        // icon only, including on hover
+  // an arrow: in a right-to-left language the window is mirrored and the arrow with it
+  void setPointsWithWindow() { m_followsWindow = true; }
   void setNoShrink() { m_noShrink = true; }
   void setStablePress() { m_stablePress = true; setNoShrink(); }
   void animateActiveColor() {
@@ -125,6 +127,7 @@ class IconButton : public Widget {
   float m_icon, m_box;
   bool m_filled, m_active = false, m_activeCircle = false, m_noShrink = false;
   bool m_chip = false, m_down = false, m_kbFocus = false, m_plain = false;
+  bool m_followsWindow = false;
   bool m_animateActive = false, m_stablePress = false;
   AnimatedFloat m_activeAmount{0};
   AnimatedFloat m_hover{0}, m_press{0}, m_spin{0}, m_scale{1}, m_fx{1}, m_morph{1};

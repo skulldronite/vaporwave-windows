@@ -179,13 +179,7 @@ class MenuWidget : public ScrollView {
   }
 
  private:
-  static Point cursorPosition() {
-    POINT cursor{};
-    GetCursorPos(&cursor);
-    ScreenToClient(H()->hwnd(), &cursor);
-    return Point{.x = static_cast<float>(cursor.x) / H()->scale(),
-                 .y = static_cast<float>(cursor.y) / H()->scale()};
-  }
+  static Point cursorPosition() { return CursorInWindow(); }
   void step(int direction, bool edge) {
     int const count = static_cast<int>(m_rows.size());
     if (count == 0) return;
@@ -262,7 +256,8 @@ void MenuRow::paint(Painter& p) {
     hint.align = DWRITE_TEXT_ALIGNMENT_TRAILING;
     auto const value =
         p.text().layout(entry.children.empty() ? entry.shortcut : L"›", hint, r.w - 16, 36);
-    p.drawText(value.Get(), Point{.x = 4, .y = (36 - metrics.height) / 2}, Pal().textDim);
+    p.drawText(value.Get(), Point{.x = 4, .y = (36 - metrics.height) / 2}, Pal().textDim,
+               !entry.children.empty());
   }
 }
 bool MenuRow::pointer(const PointerEvent& e) {

@@ -108,6 +108,10 @@ void IconButton::paint(Painter& p) {
     }
   }
   p.save();
+  // drawn shapes (the heart, the transport and morphing icons) keep their direction when the window
+  // is mirrored; font glyphs are already turned back by drawText
+  if (p.mirrored() && (m_heartOn || m_transport != 0 || m_morphOn))
+    p.scale(-1, 1, r.w / 2, r.h / 2);
   if (sc != 1.0f || sx != 1.0f) p.scale(sc * sx, sc, r.w / 2, r.h / 2);
   if (rot != 0.0f) p.rotate(rot, r.w / 2, r.h / 2);
   if (m_spinDir != 0) p.rotate(m_spin.value(), r.w / 2, r.h / 2);
@@ -146,7 +150,8 @@ void IconButton::paintGlyph(Painter& painter, Rect rect, Color ink) {
   auto const layout = painter.text().layout(m_glyph, style, rect.w, rect.h);
   DWRITE_TEXT_METRICS metrics{};
   layout->GetMetrics(&metrics);
-  painter.drawText(layout.Get(), Point{.x = 0, .y = (rect.h - metrics.height) / 2}, ink);
+  painter.drawText(layout.Get(), Point{.x = 0, .y = (rect.h - metrics.height) / 2}, ink,
+                   m_followsWindow);
 }
 bool IconButton::pointer(const PointerEvent& e) {
   if (!a11y.enabled) return e.type == PointerEvent::Down || e.type == PointerEvent::Up;

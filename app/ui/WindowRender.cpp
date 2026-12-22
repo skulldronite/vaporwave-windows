@@ -10,6 +10,7 @@
 #include "ui/TextInput.h"
 #include "ui/WindowInternal.h"
 #include "util/File.h"
+#include "util/I18n.h"
 #include "util/Log.h"
 #include "util/Text.h"
 
@@ -176,6 +177,7 @@ void Window::render() {
   {
     Painter p(m_gfx.dc(), &m_text);
     p.clear(Pal().bg);
+    if (vw::CurrentLanguage().rtl) p.mirrorAcross(clientSize().w);
     {
       lag::Span const span("paint", 25);
       m_root->paint(p);
@@ -270,7 +272,8 @@ void Window::render() {
   // after presenting the final composited frame, and hide it before the closing transition.
   bool revealEdits = false;
   for (auto const& popup : m_popups) {
-    if (!popup->w->nativeContentVisible && popup->appear.value() >= 1.0f && popup->presence.value() >= 1.0f) {
+    if (!popup->w->nativeContentVisible && popup->appear.value() >= 1.0f &&
+        popup->presence.value() >= 1.0f) {
       popup->w->nativeContentVisible = true;
       revealEdits = true;
     }

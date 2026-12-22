@@ -5,6 +5,7 @@
 #include "ui/MatIcons.h"
 #include "ui/NowPlayingInternal.h"
 #include "ui/TrackList.h"
+#include "util/I18n.h"
 #include "util/Text.h"
 
 #include <algorithm>
@@ -83,6 +84,12 @@ void NowPlayingView::Impl::showGlow(Color acc, float amp, float light) {
   Rect const cb = cover->bounds();
   float const unit = cb.w / GlowMasks::kCover * scale;  // pixels per mask unit
   Point const centre = cover->toWindow(Point{.x = cb.w / 2, .y = cb.h / 2});
+  float centreX = centre.x * scale;
+  if (vw::CurrentLanguage().rtl) {  // the window is drawn mirrored
+    RECT client{};
+    GetClientRect(H()->hwnd(), &client);
+    centreX = static_cast<float>(client.right) - centreX;
+  }
   float const fade = 0.3f + 0.7f * slide.value();
   double const degrees = std::fmod(FrameTimeMs() * 0.001 / kPeriodSeconds * 360.0, 360.0);
   float const k = 0.5f - 0.5f * std::cos(static_cast<float>(degrees * std::numbers::pi / 180.0));
@@ -96,7 +103,7 @@ void NowPlayingView::Impl::showGlow(Color acc, float amp, float light) {
     float const full = layer.size * unit;  // this layer's side, in pixels
     GlowParams g;
     g.visible = true;
-    g.x = centre.x * scale - full / 2;
+    g.x = centreX - full / 2;
     g.y = centre.y * scale - full / 2;
     g.size = full;
     g.r = acc.r;

@@ -77,7 +77,8 @@ void LanguageRow::paint(Painter& p) {
   bool const tick = m_look == Look::Entry;
   if (tick && chosen <= 0.0f) return;
   TextStyle icon;
-  icon.family = L"Segoe Fluent Icons";
+  icon.family = p.text().hasSystemFont(L"Segoe Fluent Icons") ? L"Segoe Fluent Icons"
+                                                                : L"Segoe MDL2 Assets";
   icon.size = tick ? 18.0f : 14.0f;
   icon.align = DWRITE_TEXT_ALIGNMENT_CENTER;
   icon.trim = false;
@@ -85,7 +86,7 @@ void LanguageRow::paint(Painter& p) {
   DWRITE_TEXT_METRICS gm{};
   glyph->GetMetrics(&gm);
   p.drawText(glyph.Get(), Point{.x = r.w - kTrailing - 6, .y = (r.h - gm.height) / 2},
-             tick ? WithAlpha(ink, chosen) : pal.textDim);
+             tick ? WithAlpha(ink, chosen) : pal.textDim, !tick);
 }
 
 void LanguageRow::hover(bool on) {

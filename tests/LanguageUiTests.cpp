@@ -14,6 +14,7 @@
 #include <array>
 #include <iostream>
 #include <memory>
+#include <ranges>
 #include <set>
 #include <string>
 #include <vector>
@@ -178,11 +179,196 @@ void TextFits() {
   Check(total == 0, "no translated text is cut off or runs outside its space");
 }
 
+// ---- right to left ----
+std::vector<float> InkPerColumn(Session& session, Widget& widget, UINT width, UINT height,
+                                bool mirror) {
+  auto* dc = session.window.gfx().dc();
+  ComPtr<ID2D1Bitmap1> target;
+  auto const props = D2D1::BitmapProperties1(
+      D2D1_BITMAP_OPTIONS_TARGET,
+      D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED), 96, 96);
+  Check(SUCCEEDED(dc->CreateBitmap(D2D1::SizeU(width, height), nullptr, 0, props, &target)),
+        "rtl target");
+  dc->SetTarget(target.Get());
+  dc->SetDpi(96, 96);
+  dc->SetTransform(D2D1::Matrix3x2F::Identity());
+  dc->BeginDraw();
+  dc->Clear(D2D1::ColorF(0, 0, 0, 0));
+  {
+    Painter painter(dc, &session.window.text());
+    if (mirror) painter.mirrorAcross(static_cast<float>(width));
+    widget.paint(painter);
+  }
+  Check(SUCCEEDED(dc->EndDraw()), "rtl widget renders");
+  dc->SetTarget(nullptr);
+  ComPtr<ID2D1Bitmap1> read;
+  auto const readProps = D2D1::BitmapProperties1(
+      D2D1_BITMAP_OPTIONS_CPU_READ | D2D1_BITMAP_OPTIONS_CANNOT_DRAW,
+      D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED), 96, 96);
+  Check(SUCCEEDED(dc->CreateBitmap(D2D1::SizeU(width, height), nullptr, 0, readProps, &read)) &&
+            SUCCEEDED(read->CopyFromBitmap(nullptr, target.Get(), nullptr)),
+        "rtl readback");
+  D2D1_MAPPED_RECT map{};
+  Check(SUCCEEDED(read->Map(D2D1_MAP_OPTIONS_READ, &map)), "rtl map");
+  std::vector<float> columns(width, 0.0f);
+  for (UINT y = 0; y < height; ++y)
+    for (UINT x = 0; x < width; ++x)
+      columns[x] += static_cast<float>(map.bits[y * map.pitch + x * 4 + 3]);
+  read->Unmap();
+  return columns;
+}
+
+int InkStart(const std::vector<float>& columns) {
+  int at = 0;
+  while (at < static_cast<int>(columns.size()) && columns[static_cast<size_t>(at)] <= 0) ++at;
+  return at;
+}
+
+int InkEnd(const std::vector<float>& columns) {  // one past the last column with ink
+  int at = static_cast<int>(columns.size());
+  while (at > 0 && columns[static_cast<size_t>(at - 1)] <= 0) --at;
+  return at;
+}
+
+// The columns that hold ink, so that two drawings at different places can be compared.
+std::vector<float> Segment(const std::vector<float>& columns) {
+  return {columns.begin() + InkStart(columns), columns.begin() + InkEnd(columns)};
+}
+
+// The least difference over a shift of a few columns (a pixel of rounding is not a difference).
+float Difference(const std::vector<float>& a, const std::vector<float>& b) {
+  float best = 1e30f;
+  for (int shift = -3; shift <= 3; ++shift) {
+    float sum = 0;
+    for (int i = 0; i < static_cast<int>(a.size()); ++i) {
+      int const at = i + shift;
+      float const other = at >= 0 && at < static_cast<int>(b.size()) ? b[static_cast<size_t>(at)] : 0.0f;
+      sum += std::abs(a[static_cast<size_t>(i)] - other);
+    }
+    best = std::min(best, sum);
+  }
+  return best;
+}
+
+void RtlText() {
+  Session session;
+  auto& engine = session.window.text();
+  TextStyle style;
+  SetLanguage("en");
+  engine.layout(L"x", style, 300);  // the engine follows the language when it lays text out
+  Check(!engine.rtl(), "English is left to right");
+  SetLanguage("ar");
+  engine.layout(L"x", style, 300);
+  Check(engine.rtl(), "Arabic is right to left");
+  auto const arabic = engine.layout(L"\u0645\u0631\u062d\u0628\u0627", style, 300);
+  Check(arabic->GetReadingDirection() == DWRITE_READING_DIRECTION_RIGHT_TO_LEFT,
+        "Arabic text reads from the right");
+  Check(arabic->GetTextAlignment() == DWRITE_TEXT_ALIGNMENT_TRAILING,
+        "a single line is laid out where a left to right line sits; the mirroring moves it");
+  auto const latin = engine.layout(L"Label", style, 300);
+  Check(latin->GetReadingDirection() == DWRITE_READING_DIRECTION_LEFT_TO_RIGHT,
+        "an English song title stays left to right in an Arabic window");
+  Check(latin->GetTextAlignment() == DWRITE_TEXT_ALIGNMENT_LEADING, "and sits at the left edge");
+  TextStyle wrapping;
+  wrapping.trim = false;
+  std::wstring const long_text = L"A paragraph long enough to need several lines in a narrow box";
+  auto const paragraph = engine.layout(long_text, wrapping, 80);
+  Check(paragraph->GetTextAlignment() == DWRITE_TEXT_ALIGNMENT_TRAILING,
+        "a paragraph is flush with the side its mirrored box starts from");
+  auto const centred = [&] {
+    TextStyle middle;
+    middle.align = DWRITE_TEXT_ALIGNMENT_CENTER;
+    return engine.layout(L"Label", middle, 300);
+  }();
+  Check(centred->GetTextAlignment() == DWRITE_TEXT_ALIGNMENT_CENTER, "centred text stays centred");
+}
+
+void RtlMirrorRender() {
+  Session session;
+  Label label(L"Rkd Pqf Jb", TextStyle{});  // not the same read backwards
+  label.measure(Size{.w = 300, .h = 40});
+  label.arrange(Rect{.x = 0, .y = 0, .w = 300, .h = 40});
+  SetLanguage("en");
+  auto const plain = InkPerColumn(session, label, 300, 40, false);
+  SetLanguage("ar");
+  auto const mirrored = InkPerColumn(session, label, 300, 40, true);
+  int const width = InkEnd(plain) - InkStart(plain);
+  Check(InkStart(plain) <= 2, "left to right text starts at the left edge");
+  Check(InkStart(mirrored) >= 300 - width - 4, "mirrored text ends at the right edge");
+  auto const flat = Segment(plain), shown = Segment(mirrored);
+  std::vector<float> const turned(flat.rbegin(), flat.rend());
+  float const same = Difference(flat, shown), backwards = Difference(turned, shown);
+  Check(same < 0.6f * backwards,
+        "the letters are not drawn backwards");
+}
+
+// Draws whole frames through the window itself. The device context keeps its transform from one
+// frame to the next, so a mirror that is stacked on it flips every other frame (flicker) and
+// stays flipped when the language goes back to English.
+void RtlFrames() {
+  Session session;
+  session.window.setRoot(std::make_shared<Label>(L"Lilly Tilt", TextStyle{}));
+  auto frame = [&](const char* language) {
+    SetLanguage(language);
+    SendMessageW(session.window.hwnd(), WM_SIZE, SIZE_RESTORED, 0);
+    D2D1_MATRIX_3X2_F m{};
+    session.window.gfx().dc()->GetTransform(&m);
+    return m;
+  };
+  for (int i = 0; i < 4; ++i) {
+    auto const m = frame("ar");
+    Check(m._11 == -1.0f && m._22 == 1.0f && m._12 == 0.0f && m._21 == 0.0f,
+          "every Arabic frame is mirrored exactly once");
+  }
+  auto const back = frame("en");
+  Check(back._11 == 1.0f && back._22 == 1.0f && back._31 == 0.0f,
+        "going back to English draws nothing mirrored");
+  Check(frame("en")._11 == 1.0f, "and it stays that way");
+  Check(frame("ar")._11 == -1.0f, "and Arabic mirrors again");
+}
+
+void RtlInput() {
+  Session session;
+  int clicked = 0;
+  auto left = std::make_shared<Button>(L"Left", [&] { clicked = 1; });
+  auto right = std::make_shared<Button>(L"Right", [&] { clicked = 2; });
+  auto root = std::make_shared<Stack>(false);
+  root->add(left);
+  root->add(std::make_shared<Spacer>(0.0f, 0.0f, 1.0f));
+  root->add(right);
+  session.window.setRoot(root);
+  RECT client{};
+  GetClientRect(session.window.hwnd(), &client);
+  float const scale = session.window.scale();
+  Layout(*root, static_cast<float>(client.right) / scale, static_cast<float>(client.bottom) / scale);
+  auto click = [&](float pixelX, float pixelY) {
+    clicked = 0;
+    LPARAM const at = MAKELPARAM(static_cast<int>(pixelX), static_cast<int>(pixelY));
+    SendMessageW(session.window.hwnd(), WM_MOUSEMOVE, 0, at);
+    SendMessageW(session.window.hwnd(), WM_LBUTTONDOWN, MK_LBUTTON, at);
+    SendMessageW(session.window.hwnd(), WM_LBUTTONUP, 0, at);
+    return clicked;
+  };
+  Rect const where = left->bounds();
+  float const y = (where.y + where.h / 2) * scale;
+  float const x = (where.x + where.w / 2) * scale;
+  SetLanguage("en");
+  Check(click(x, y) == 1, "left to right: the pointer is where the widget is drawn");
+  SetLanguage("ar");
+  Check(click(static_cast<float>(client.right) - x, y) == 1,
+        "right to left: the pointer over the mirrored widget reaches it");
+  Check(click(x, y) != 1, "and not where the widget would be without the mirroring");
+}
+
 }  // namespace
 
 std::span<const Case> LanguageUiCases() {
   static const std::array cases{Case{.name = "live-switch", .run = LiveSwitch},
-                                Case{.name = "text-fits", .run = TextFits}};
+                                Case{.name = "text-fits", .run = TextFits},
+                                Case{.name = "rtl-text", .run = RtlText},
+                                Case{.name = "rtl-mirror-render", .run = RtlMirrorRender},
+                                Case{.name = "rtl-frames", .run = RtlFrames},
+                                Case{.name = "rtl-input", .run = RtlInput}};
   return cases;
 }
 

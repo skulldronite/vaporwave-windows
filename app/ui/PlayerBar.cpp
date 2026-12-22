@@ -10,6 +10,7 @@
 #include "ui/PlaybackFxButton.h"
 #include "ui/PlaybackSeekSlider.h"
 #include "ui/TempoModes.h"
+#include "util/I18n.h"
 #include "util/Text.h"
 #include "util/I18n.h"
 
@@ -161,8 +162,10 @@ void PlayerBar::arrange(Rect r) {
   float const total = std::accumulate(std::begin(row), std::end(row), gap * 6,
                                       [](float sum, const B& button) { return sum + button.s; });
   float x = bx - total / 2;
+  bool const rtl = vw::CurrentLanguage().rtl;  // the window is mirrored, the transport row is not
   for (auto const& b : row) {
-    b.w->arrange(Rect{.x = x, .y = 6 + (56 - b.s) / 2, .w = b.s, .h = b.s});
+    float const left = rtl ? 2 * bx - x - b.s : x;
+    b.w->arrange(Rect{.x = left, .y = 6 + (56 - b.s) / 2, .w = b.s, .h = b.s});
     x += b.s + gap;
   }
   const float sw = std::min(cw, 640.0f), sx = bx - sw / 2;

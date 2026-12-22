@@ -51,8 +51,11 @@ void ImageView::paint(Painter& p) {
   float const s = std::max(r.w / sz.width, r.h / sz.height);  // cover fit
   const float ox = (r.w - sz.width * s) / 2, oy = (r.h - sz.height * s) / 2;
   m_brush->SetTransform(D2D1::Matrix3x2F::Scale(s, s) * D2D1::Matrix3x2F::Translation(ox, oy));
+  p.save();
+  if (p.mirrored()) p.scale(-1, 1, r.w / 2, 0);  // a picture keeps its direction
   p.dc()->FillRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(0, 0, r.w, r.h), rad, rad),
                                m_brush.Get());
+  p.restore();
 }
 
 // TrackRow
