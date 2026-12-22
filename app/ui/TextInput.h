@@ -6,8 +6,9 @@
 // inside the field; the rest of the app only sees this widget (text, placeholder, change / submit
 // events), so the native control can be replaced by a custom one later without touching any screen.
 //
-// A child window with an empty region supplies native input, caret geometry, selection and IME. Its text
-// is painted into the main frame in every state, so font metrics and scrolling stay consistent.
+// A child window with an empty region supplies native input, caret geometry, selection and IME.
+// Its text is painted into the main frame in every state, so font metrics and scrolling stay
+// consistent.
 #include "ui/Widget.h"
 
 #include <functional>
@@ -41,6 +42,8 @@ class TextInput : public Widget {
   bool searchIcon = true;  // the magnifier on the left (the search box); off for plain name fields
   bool searchStyle = false;  // compact title-bar field with a traced focus outline
   bool controllerKeyboard = true;
+  // Controller A: replaces the on-screen keyboard (a time field opens its own number editor).
+  std::function<void(std::shared_ptr<Widget> parentPopup)> padActivate;
   std::weak_ptr<Widget> focusPeer;  // suggestions belong to the same editing session
 
   Size measure(Size avail) override;

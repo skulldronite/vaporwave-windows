@@ -5,6 +5,7 @@
 #include "ui/Scroll.h"
 #include "ui/TextInput.h"
 #include "ui/ControllerKeyboard.h"
+#include "ui/LetterJump.h"
 #include "ui/WindowNavigation.h"
 #include <xinput.h>
 #include <cmath>
@@ -12,50 +13,134 @@
 
 namespace cr {
 using window_detail::FirstScroll;
+using window_detail::LetterScroll;
 using window_detail::NearestScroll;
 using window_detail::VisibleTarget;
 using window_detail::Within;
 using window_detail::WindowRect;
 
+namespace {
+// The triggers are analog; they join the digital buttons as two extra bits above XInput's own.
+constexpr unsigned kTriggerLeft = 0x10000, kTriggerRight = 0x20000;
+constexpr unsigned kDirections = XINPUT_GAMEPAD_DPAD_UP | XINPUT_GAMEPAD_DPAD_DOWN |
+                                 XINPUT_GAMEPAD_DPAD_LEFT | XINPUT_GAMEPAD_DPAD_RIGHT;
+constexpr BYTE kTriggerThreshold = 40;
+constexpr float kVolumePerTick = 0.014f;  // a full trigger pull: about 0 to 100 % in two seconds
+
+unsigned ButtonMask(size_t button) {
+  static constexpr unsigned masks[vw::kPadButtons] = {
+      XINPUT_GAMEPAD_A,           XINPUT_GAMEPAD_B,           XINPUT_GAMEPAD_X,
+      XINPUT_GAMEPAD_Y,           XINPUT_GAMEPAD_LEFT_SHOULDER, XINPUT_GAMEPAD_RIGHT_SHOULDER,
+      kTriggerLeft,               kTriggerRight,              XINPUT_GAMEPAD_START,
+      XINPUT_GAMEPAD_BACK,        XINPUT_GAMEPAD_LEFT_THUMB,  XINPUT_GAMEPAD_RIGHT_THUMB};
+  return button < vw::kPadButtons ? masks[button] : 0;
+}
+
+PadAction ActionFor(vw::PadCommand command) {
+  switch (command) {
+    case vw::PadCommand::Accept: return PadAction::Accept;
+    case vw::PadCommand::Back: return PadAction::Back;
+    case vw::PadCommand::ContextMenu: return PadAction::Context;
+    case vw::PadCommand::PlayPause: return PadAction::PlayPause;
+    case vw::PadCommand::PauseAnywhere: return PadAction::PauseAnywhere;
+    case vw::PadCommand::Previous: return PadAction::Previous;
+    case vw::PadCommand::Next: return PadAction::Next;
+    case vw::PadCommand::VolumeDown: return PadAction::VolumeDown;
+    case vw::PadCommand::VolumeUp: return PadAction::VolumeUp;
+    case vw::PadCommand::Mute: return PadAction::Mute;
+    case vw::PadCommand::NowPlaying: return PadAction::Player;
+    default: return PadAction::LetterJump;
+  }
+}
+
+float TriggerAmount(BYTE value) {
+  return std::clamp(static_cast<float>(value - kTriggerThreshold) / (255.0f - kTriggerThreshold),
+                    0.2f, 1.0f);
+}
+}  // namespace
+
+void Window::padDirection(PadAction action) {
+  UINT const vk = action == PadAction::Left ? VK_LEFT : action == PadAction::Right ? VK_RIGHT :
+                  action == PadAction::Up ? VK_UP : VK_DOWN;
+  auto* slider = dynamic_cast<Slider*>(m_focus);
+  bool const alongSlider = slider && (slider->vertical ? (vk == VK_UP || vk == VK_DOWN)
+                                                     : (vk == VK_LEFT || vk == VK_RIGHT));
+  bool const editor = alongSlider || (m_focus && !slider && m_focus->directTouch()) ||
+                      dynamic_cast<TextInput*>(m_focus);
+  bool const menu = !m_popups.empty() && m_popups.back()->w->a11y.role == Role::Menu;
+  // Move-mode grips consume Up/Down and text fields consume Left/Right while the caret can still
+  // move; everything else (including a caret at the end of its text) navigates spatially.
+  if (m_focus && (editor || menu || m_focus->a11y.name == L"Reorder queue item") &&
+      m_focus->key(KeyEvent{.vk = vk})) return;
+  focusDirection(vk == VK_LEFT ? -1 : vk == VK_RIGHT ? 1 : 0,
+                 vk == VK_UP ? -1 : vk == VK_DOWN ? 1 : 0);
+}
+
+void Window::padAccept() {
+  if (!m_focus) { focusDirection(0, 1); return; }
+  if (auto* input = dynamic_cast<TextInput*>(m_focus)) {
+    if (input->padActivate) {
+      input->padActivate(m_popups.empty() ? nullptr : m_popups.back()->w);
+      return;
+    }
+    if (input->controllerKeyboard) {
+      ShowControllerKeyboard(std::static_pointer_cast<TextInput>(input->shared_from_this()),
+                             m_popups.empty() ? nullptr : m_popups.back()->w);
+      return;
+    }
+  }
+  if (!inputKey(KeyEvent{.vk = VK_RETURN}) && m_focus && m_focus->invokable()) m_focus->invoke();
+}
+
 void Window::padAction(PadAction action) {
   m_kbFocus = m_controllerFocus = true;
   hideTip(); setHover(nullptr);
   if (m_focus) m_focus->focusChanged(true);
-  if (action == PadAction::Left || action == PadAction::Right ||
-      action == PadAction::Up || action == PadAction::Down) {
-    UINT const vk = action == PadAction::Left ? VK_LEFT : action == PadAction::Right ? VK_RIGHT :
-                    action == PadAction::Up ? VK_UP : VK_DOWN;
-    auto* slider = dynamic_cast<Slider*>(m_focus);
-    bool const alongSlider = slider && (slider->vertical ? (vk == VK_UP || vk == VK_DOWN)
-                                                       : (vk == VK_LEFT || vk == VK_RIGHT));
-    bool const editor = alongSlider || (m_focus && !slider && m_focus->directTouch()) ||
-                        dynamic_cast<TextInput*>(m_focus);
-    bool const menu = !m_popups.empty() && m_popups.back()->w->a11y.role == Role::Menu;
-    // Move-mode grips consume Up/Down; ordinary buttons let spatial focus navigate.
-    if (m_focus && (editor || menu || m_focus->a11y.name == L"Reorder queue item") &&
-        m_focus->key(KeyEvent{.vk = vk})) return;
-    focusDirection(vk == VK_LEFT ? -1 : vk == VK_RIGHT ? 1 : 0,
-                   vk == VK_UP ? -1 : vk == VK_DOWN ? 1 : 0);
-  } else if (action == PadAction::Accept) {
-    if (!m_focus) focusDirection(0, 1);
-    else if (auto* input = dynamic_cast<TextInput*>(m_focus); input && input->controllerKeyboard)
-      ShowControllerKeyboard(std::static_pointer_cast<TextInput>(input->shared_from_this()),
-                             m_popups.empty() ? nullptr : m_popups.back()->w);
-    else if (!inputKey(KeyEvent{.vk = VK_RETURN}) && m_focus && m_focus->invokable())
-      m_focus->invoke();
-  } else if (action == PadAction::Back) {
-    if (!inputKey(KeyEvent{.vk = VK_ESCAPE}) && onPadCommand) onPadCommand(action);
-  } else if (action == PadAction::Context) {
-    if (!inputKey(KeyEvent{.vk = VK_APPS}) && m_focus) {
-      Rect const rect = WindowRect(m_focus);
-      Point const at{(rect.x + rect.w / 2) * scale(), (rect.y + rect.h / 2) * scale()};
-      pointerEvent(PointerEvent::Down, at, 2);
-      pointerEvent(PointerEvent::Up, at, 2);
-    }
-  } else if (m_popups.empty() && onPadCommand) onPadCommand(action);
-  else if (action == PadAction::PlayPause && !m_popups.empty())
-    m_popups.back()->w->captureKey(KeyEvent{.vk = VK_SPACE});
+  switch (action) {
+    case PadAction::Left:
+    case PadAction::Right:
+    case PadAction::Up:
+    case PadAction::Down: padDirection(action); break;
+    case PadAction::Accept: padAccept(); break;
+    case PadAction::Back:
+      if (!inputKey(KeyEvent{.vk = VK_ESCAPE}) && onPadCommand) onPadCommand(action);
+      break;
+    case PadAction::Context:
+      if (!inputKey(KeyEvent{.vk = VK_APPS}) && m_focus) {
+        Rect const rect = WindowRect(m_focus);
+        Point const at{(rect.x + rect.w / 2) * scale(), (rect.y + rect.h / 2) * scale()};
+        pointerEvent(PointerEvent::Down, at, 2);
+        pointerEvent(PointerEvent::Up, at, 2);
+      }
+      break;
+    case PadAction::PauseAnywhere:
+    case PadAction::Mute:
+      if (onPadCommand) onPadCommand(action);  // useful behind a dialog too, unlike the others
+      break;
+    case PadAction::LetterJump:
+      if (m_popups.empty())
+        if (auto* scroll = LetterScroll(m_focus, navRoot()))
+          ShowLetterJump(std::static_pointer_cast<ScrollView>(scroll->shared_from_this()));
+      break;
+    default:
+      if (m_popups.empty() && onPadCommand) onPadCommand(action);
+      else if (action == PadAction::PlayPause && !m_popups.empty())
+        m_popups.back()->w->captureKey(KeyEvent{.vk = VK_SPACE});
+      break;
+  }
   requestFrame();
+}
+
+// The right stick scrolls the focused list; the harder it is pushed, the faster it moves.
+void Window::padStickScroll(short value) {
+  float const speed = StickScrollSpeed(value);
+  if (speed <= 0) return;
+  Widget* root = navRoot();
+  auto* scroll = NearestScroll(m_focus);
+  if (!scroll || !Within(scroll, root)) scroll = FirstScroll(root);
+  if (!scroll) return;
+  float const direction = value > 0 ? -1.0f : 1.0f;
+  scroll->scrollTo(scroll->offset() + direction * speed * 120.0f, false);
 }
 
 void Window::pollController() {
@@ -82,6 +167,8 @@ void Window::pollController() {
     m_padIndex = -1; m_padReady = false; m_padRepeat.reset(); return;
   }
   unsigned buttons = state.Gamepad.wButtons;
+  if (state.Gamepad.bLeftTrigger > kTriggerThreshold) buttons |= kTriggerLeft;
+  if (state.Gamepad.bRightTrigger > kTriggerThreshold) buttons |= kTriggerRight;
   int const x = StickDirection(state.Gamepad.sThumbLX);
   int const y = StickDirection(state.Gamepad.sThumbLY);
   if (x < 0) buttons |= XINPUT_GAMEPAD_DPAD_LEFT;
@@ -89,32 +176,47 @@ void Window::pollController() {
   if (y < 0) buttons |= XINPUT_GAMEPAD_DPAD_DOWN;
   if (y > 0) buttons |= XINPUT_GAMEPAD_DPAD_UP;
   if (!m_padReady) { m_padRepeat.reset(buttons); m_padReady = true; return; }
-  unsigned const fired = m_padRepeat.update(buttons, 15, now);
-  struct Binding { unsigned button; PadAction action; };
-  static constexpr Binding bindings[] = {
-    {XINPUT_GAMEPAD_DPAD_LEFT, PadAction::Left}, {XINPUT_GAMEPAD_DPAD_RIGHT, PadAction::Right},
-    {XINPUT_GAMEPAD_DPAD_UP, PadAction::Up}, {XINPUT_GAMEPAD_DPAD_DOWN, PadAction::Down},
-    {XINPUT_GAMEPAD_A, PadAction::Accept}, {XINPUT_GAMEPAD_B, PadAction::Back},
-    {XINPUT_GAMEPAD_X, PadAction::PlayPause}, {XINPUT_GAMEPAD_Y, PadAction::Context},
-    {XINPUT_GAMEPAD_LEFT_SHOULDER, PadAction::Previous},
-    {XINPUT_GAMEPAD_RIGHT_SHOULDER, PadAction::Next}, {XINPUT_GAMEPAD_START, PadAction::Player}};
-  for (auto const& binding : bindings) {
-    if (!(fired & binding.button)) continue;
-    padAction(binding.action);
+  unsigned const fired = m_padRepeat.update(buttons, kDirections, now);
+  if (m_padCapture) {  // the rebinding dialog is waiting for one button press
+    for (size_t button = 0; button < vw::kPadButtons; ++button) {
+      if (!(fired & ButtonMask(button))) continue;
+      auto done = std::move(m_padCapture);
+      m_padCapture = nullptr;
+      done(static_cast<vw::PadButton>(button));
+      break;
+    }
+    return;
+  }
+  struct Direction { unsigned button; PadAction action; };
+  static constexpr Direction directions[] = {
+      {XINPUT_GAMEPAD_DPAD_LEFT, PadAction::Left}, {XINPUT_GAMEPAD_DPAD_RIGHT, PadAction::Right},
+      {XINPUT_GAMEPAD_DPAD_UP, PadAction::Up}, {XINPUT_GAMEPAD_DPAD_DOWN, PadAction::Down}};
+  for (auto const& direction : directions) {
+    if (!(fired & direction.button)) continue;
+    padAction(direction.action);
     break;
   }
-  int const scrollY = StickDirection(state.Gamepad.sThumbRY, 12000);
-  if (scrollY) {
-    Widget* root = m_popups.empty() ? m_root.get() : m_popups.back()->w.get();
-    auto* scroll = NearestScroll(m_focus);
-    if (!scroll || !Within(scroll, root)) scroll = FirstScroll(root);
-    if (scroll) scroll->scrollTo(scroll->offset() - static_cast<float>(scrollY) * 18, true);
+  for (size_t command = 0; command < vw::kPadCommands; ++command) {
+    unsigned const mask = ButtonMask(m_padBindings[command]);
+    auto const which = static_cast<vw::PadCommand>(command);
+    if (which == vw::PadCommand::VolumeUp || which == vw::PadCommand::VolumeDown) {
+      if (!(buttons & mask) || !onPadVolume) continue;  // held: changes every tick, scaled by pull
+      float amount = 1.0f;
+      if (mask == kTriggerLeft) amount = TriggerAmount(state.Gamepad.bLeftTrigger);
+      if (mask == kTriggerRight) amount = TriggerAmount(state.Gamepad.bRightTrigger);
+      float const sign = which == vw::PadCommand::VolumeUp ? 1.0f : -1.0f;
+      onPadVolume(sign * amount * kVolumePerTick);
+    } else if (fired & mask) {
+      padAction(ActionFor(which));
+      break;
+    }
   }
+  padStickScroll(state.Gamepad.sThumbRY);
 }
 
 void Window::drawControllerFocus(Painter& painter) {
   if (!m_controllerFocus || !m_focus || !VisibleTarget(m_focus)) return;
-  if (!m_popups.empty() && !Within(m_focus, m_popups.back()->w.get())) return;
+  if (!Within(m_focus, navRoot())) return;
   painter.strokeRound(WindowRect(m_focus).inflated(2), 8, 1.5f, Pal().primary);
 }
 } // namespace cr

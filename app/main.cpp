@@ -161,6 +161,10 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
       }
       w.onTick = [&](double dt) { shell->tick(dt); };
       w.onPadCommand = [&](PadAction action) { shell->controllerCommand(action); };
+      w.onPadVolume = [&](float delta) {
+        ctl.setVolume(std::clamp(ctl.audio.volume() + delta, 0.0f, 1.0f));
+      };
+      w.setPadBindings(ctl.user.settings.padBindings);
       w.onKey = [&](const KeyEvent& e) {
         return intro && intro->active() ? intro->key(e) : shell->key(e);
       };
