@@ -8,6 +8,7 @@
 #include "ui/ExportFileButton.h"
 #include "ui/PresetButton.h"
 #include "ui/TempoModes.h"
+#include "ui/TimeEditor.h"
 #include "ui/TrackActions.h"
 #include "util/Text.h"
 
@@ -157,6 +158,10 @@ void ExportDialog::buildPreview(const std::shared_ptr<Stack>& content) {
     field->height = 36;
     field->width = 100;
     field->a11y.name = i == 0 ? L"Trim Start" : L"Trim End";
+    field->padActivate = [this, weak = std::weak_ptr<TextInput>(field)](
+                             std::shared_ptr<Widget> parent) {
+      if (auto const target = weak.lock()) ShowTimeEditor(target, parent, m_wave->duration);
+    };
     field->onSubmit = [this](const std::wstring&) { readRange(); };
     field->onChange = [this](const std::wstring&) { readRange(false); };
     if (i == 0)
