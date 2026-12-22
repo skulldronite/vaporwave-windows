@@ -1,0 +1,311 @@
+{
+  "strings": [
+    [
+      "\"{}\" will be deleted. Your songs stay in the library.",
+      "«{}» буде видалено. Ваші пісні залишаться в медіатеці."
+    ],
+    ["(missing file)", "(файл відсутній)"],
+    ["+ Add key", "+ Додати клавішу"],
+    ["A cleared field did not save correctly.", "Очищене поле збереглося неправильно."],
+    [
+      "A file already exists at the original location. Nothing was overwritten.",
+      "У початковому розташуванні вже є файл. Нічого не було перезаписано."
+    ],
+    ["A music player for your own audio files", "Музичний програвач для ваших власних аудіофайлів"],
+    ["A playlist with that name already exists", "Плейлист із такою назвою вже існує"],
+    ["A to Z", "Від А до Я"],
+    ["ALBUM", "АЛЬБОМ"],
+    ["ARTIST", "ВИКОНАВЕЦЬ"],
+    ["Accent Colour", "Акцентний колір"],
+    ["Add Folder", "Додати папку"],
+    ["Add Music Folder", "Додати папку з музикою"],
+    ["Add a key for {}", "Додати клавішу для «{}»"],
+    ["Add some music to your library first.", "Спершу додайте музику до медіатеки."],
+    ["Add some songs first", "Спершу додайте кілька пісень"],
+    [
+      "Add the folder that holds your music, or drop audio files onto the window.",
+      "Додайте папку з вашою музикою або перетягніть аудіофайли у вікно."
+    ],
+    ["Add to Favourites", "Додати до обраного"],
+    ["Add to Playlist", "Додати до плейлиста"],
+    ["Add to Queue", "Додати до черги"],
+    [
+      "Add your music folder in Settings and your library will fill in.",
+      "Додайте папку з музикою в налаштуваннях, і ваша медіатека заповниться."
+    ],
+    ["Added to queue", "Додано до черги"],
+    [
+      "Added to queue: {} song|Added to queue: {} songs",
+      [
+        "Додано до черги: {} пісня",
+        "Додано до черги: {} пісні",
+        "Додано до черги: {} пісень"
+      ]
+    ],
+    ["Added to the queue", "Додано до черги"],
+    ["Added to {}", "Додано до «{}»"],
+    ["Album", "Альбом"],
+    ["Album Art Colours", "Кольори обкладинки"],
+    ["Album Art Colours on the Player Bar", "Кольори обкладинки на панелі програвача"],
+    ["Album Artist", "Виконавець альбому"],
+    ["Album Not Found", "Альбом не знайдено"],
+    ["Album Order", "Порядок альбому"],
+    ["Albums", "Альбоми"],
+    ["All Songs", "Усі пісні"],
+    ["All artwork cache cleared", "Кеш обкладинок повністю очищено"],
+    ["All files", "Усі файли"],
+    ["Already in {}", "Уже в «{}»"],
+    ["Alternative", "Альтернатива"],
+    [
+      "An audio export is already running. Wait for it or cancel it first.",
+      "Експорт аудіо вже виконується. Дочекайтеся його завершення або спершу скасуйте його."
+    ],
+    [
+      "An audio export is already running. You can cancel it below the search bar.",
+      "Експорт аудіо вже виконується. Ви можете скасувати його під рядком пошуку."
+    ],
+    ["Appearance", "Вигляд"],
+    ["Artist", "Виконавець"],
+    ["Artist Not Found", "Виконавця не знайдено"],
+    ["Artist album sections", "Розділи альбомів виконавця"],
+    ["Artist albums", "Альбоми виконавця"],
+    ["Artists", "Виконавці"],
+    ["Artwork Cache", "Кеш обкладинок"],
+    ["Artwork preservation check failed.", "Не вдалася перевірка збереження обкладинки."],
+    ["Artwork verification failed.", "Не вдалася перевірка обкладинки."],
+    ["Audio Copy", "Аудіокопія"],
+    ["Audio Export Progress", "Перебіг експорту аудіо"],
+    ["Audio Files", "Аудіофайли"],
+    ["Audio copy saved", "Аудіокопію збережено"],
+    ["Audio file", "Аудіофайл"],
+    [
+      "Audio preservation check failed. The original has not been changed.",
+      "Не вдалася перевірка збереження аудіо. Оригінал не змінено."
+    ],
+    ["Audio processing produced an invalid sample.", "Під час обробки аудіо отримано недійсний семпл."],
+    ["Audio verification failed.", "Не вдалася перевірка аудіо."],
+    ["Back", "Назад"],
+    ["Back / Cancel", "Назад / Скасувати"],
+    ["Back 5 seconds", "Назад на 5 секунд"],
+    ["Back to Queue", "Назад до черги"],
+    ["Backspace", "Backspace"],
+    ["Bars", "Смуги"],
+    ["Bass Boost", "Підсилення басів"],
+    ["Blend Width", "Ширина змішування"],
+    [
+      "Blend colours across the visualizer. Turn off to use shades of your accent colour.",
+      "Змішує кольори по всьому візуалізатору. Вимкніть, щоб використовувати відтінки вашого акцентного кольору."
+    ],
+    ["Cache: Unlimited", "Кеш: без обмежень"],
+    ["Cache: {}", "Кеш: {}"],
+    ["Cached artwork size", "Розмір кешу обкладинок"],
+    [
+      "Cached artwork will be rebuilt as you browse. Your music, library, playlists and settings are kept.",
+      {"parts": [
+        "Обкладинки з кешу буде перебудовано під час перегляду. Ваша музика, медіатека, плейлисти й налаштування ",
+        "залишаються."
+      ]}
+    ],
+    ["Cancel", "Скасувати"],
+    ["Cancel Export", "Скасувати експорт"],
+    ["Cancelling export...", "Скасування експорту..."],
+    ["Change Artwork", "Змінити обкладинку"],
+    ["Change Artwork...", "Змінити обкладинку..."],
+    ["Change button for {}", "Змінити кнопку для «{}»"],
+    ["Changes are saved into the audio file.", "Зміни зберігаються в аудіофайл."],
+    [
+      {"parts": [
+        "Changes take effect when you choose Save. Player-only bindings keep their context; text fields and ",
+        "control navigation remain protected."
+      ]},
+      {"parts": [
+        "Зміни набувають чинності після натискання «Зберегти». Прив'язки лише для програвача зберігають свій ",
+        "контекст; текстові поля й навігація з геймпада залишаються захищеними."
+      ]}
+    ],
+    ["Changes tempo and pitch without changing the other.", "Змінює темп і висоту тону, не змінюючи інший параметр."],
+    ["Channels", "Канали"],
+    [
+      "Check the trim range, channel count, speed and pitch.",
+      "Перевірте діапазон обрізання, кількість каналів, швидкість і висоту тону."
+    ],
+    ["Checking MP3 Peaks", "Перевірка піків MP3"],
+    ["Checking MP3 peaks...", "Перевірка піків MP3..."],
+    ["Choose Mellow or Slowed", "Виберіть «М'який» або «Уповільнений»"],
+    ["Choose Rush or Nightcore", "Виберіть «Прискорений» або Nightcore"],
+    ["Choose Vaporwave for audio files in Windows.", "Виберіть Vaporwave для аудіофайлів у Windows."],
+    [
+      {"parts": [
+        "Choose a command, then press the button you want for it. If that button already has a job, the two ",
+        "commands trade places. The D-pad and left stick always move around."
+      ]},
+      {"parts": [
+        "Виберіть команду, а потім натисніть потрібну для неї кнопку. Якщо ця кнопка вже має призначення, ",
+        "команди поміняються місцями. Хрестовина й лівий стик завжди слугують для переміщення."
+      ]}
+    ],
+    [
+      {"parts": [
+        "Choose a key to replace it, or add an alternative. Escape cancels key capture. Seek: 5 seconds per ",
+        "press, 2-second steps while held. Volume: 5% steps."
+      ]},
+      {"parts": [
+        "Виберіть клавішу для заміни або додайте альтернативну. Escape скасовує захоплення клавіш. ",
+        "Перемотування: 5 секунд за натискання, кроки по 2 секунди при утриманні. Гучність: кроки по 5 %."
+      ]}
+    ],
+    [
+      "Choose a new filename. Existing files are never overwritten.",
+      "Виберіть нове ім'я файлу. Наявні файли ніколи не перезаписуються."
+    ],
+    [
+      "Choose a preset, then adjust its speed and pitch.",
+      "Виберіть пресет, а потім налаштуйте його швидкість і висоту тону."
+    ],
+    [
+      "Choose a start before the end, within the track duration.",
+      "Виберіть початок раніше за кінець у межах тривалості треку."
+    ],
+    ["Choose a visualizer profile", "Виберіть профіль візуалізатора"],
+    ["Choose an image...", "Вибрати зображення..."],
+    [
+      "Choose another key. Modifier-only and reserved system keys stay available.",
+      "Виберіть іншу клавішу. Клавіші-модифікатори та зарезервовані системні клавіші залишаються доступними."
+    ],
+    ["Choose audio files to play", "Виберіть аудіофайли для відтворення"],
+    ["Choose from the songs in this playlist", "Виберіть із пісень цього плейлиста"],
+    ["Choose the language Vaporwave uses.", "Виберіть мову, яку використовує Vaporwave."],
+    ["Choose the maximum artwork cache stored on disk", "Виберіть максимальний розмір кешу обкладинок на диску"],
+    ["Choose the part to keep.", "Виберіть частину, яку потрібно зберегти."],
+    ["Classical", "Класика"],
+    ["Clear", "Очистити"],
+    ["Clear Cache", "Очистити кеш"],
+    ["Clear Upcoming", "Очистити наступні"],
+    ["Clear artwork cache?", "Очистити кеш обкладинок?"],
+    [
+      "Clear cached artwork; keep your music, playlists and settings",
+      "Очищає кеш обкладинок; музика, плейлисти й налаштування зберігаються"
+    ],
+    ["Clear search", "Очистити пошук"],
+    ["Click to change this key", "Натисніть, щоб змінити цю клавішу"],
+    ["Click to reverse the order", "Натисніть, щоб змінити порядок на зворотний"],
+    ["Close", "Закрити"],
+    ["Close Lyrics", "Закрити текст пісні"],
+    ["Close Now Playing", "Закрити Now Playing"],
+    ["Close Transformer", "Закрити Transformer"],
+    ["Close panel", "Закрити панель"],
+    ["Close the full-screen player", "Закрити повноекранний програвач"],
+    ["Close track editor", "Закрити редактор треку"],
+    ["Close track information", "Закрити відомості про трек"],
+    ["Colour", "Колір"],
+    ["Colour as hex", "Колір у форматі HEX"],
+    ["Content", "Вміст"],
+    ["Context Menu", "Контекстне меню"],
+    ["Controller", "Геймпад"],
+    ["Controller buttons saved", "Кнопки геймпада збережено"],
+    ["Copy Path", "Копіювати шлях"],
+    [
+      "Copy saved. Some processed peaks exceeded full scale and were clipped.",
+      "Копію збережено. Деякі оброблені піки перевищили повну шкалу й були обмежені."
+    ],
+    [
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Use, modify and redistribute Vaporwave's original ",
+        "source code, including in closed-source products, under the conditions below. Third-party components ",
+        "retain their own licenses."
+      ]},
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Використовуйте, змінюйте й поширюйте вихідний код ",
+        "Vaporwave, зокрема в продуктах із закритим кодом, на наведених нижче умовах. Сторонні компоненти ",
+        "зберігають власні ліцензії."
+      ]}
+    ],
+    ["Could not copy path", "Не вдалося скопіювати шлях"],
+    ["Could not copy text", "Не вдалося скопіювати текст"],
+    ["Could not create a file in the destination folder.", "Не вдалося створити файл у цільовій папці."],
+    ["Could not create a temporary file identity.", "Не вдалося створити ідентифікатор тимчасового файлу."],
+    [
+      "Could not create a working copy beside the audio file. Check free space and folder permissions.",
+      "Не вдалося створити робочу копію поруч з аудіофайлом. Перевірте вільне місце та дозволи папки."
+    ],
+    ["Could not create an export identity.", "Не вдалося створити ідентифікатор експорту."],
+    [
+      "Could not delete this file. Nothing was removed from your library.",
+      "Не вдалося видалити цей файл. З вашої медіатеки нічого не видалено."
+    ],
+    [
+      "Could not delete this track. Nothing was removed from your library.",
+      "Не вдалося видалити цей трек. З вашої медіатеки нічого не видалено."
+    ],
+    ["Could not encode or write the exported audio.", "Не вдалося закодувати або записати експортоване аудіо."],
+    [
+      "Could not finish saving. Check the folder and choose a new filename.",
+      "Не вдалося завершити збереження. Перевірте папку та виберіть нове ім'я файлу."
+    ],
+    ["Could not flush the replacement file to disk.", "Не вдалося скинути файл-заміну на диск."],
+    ["Could not format a temporary file identity.", "Не вдалося відформатувати ідентифікатор тимчасового файлу."],
+    ["Could not initialise audio verification.", "Не вдалося ініціалізувати перевірку аудіо."],
+    ["Could not inspect the audio file.", "Не вдалося перевірити аудіофайл."],
+    ["Could not inspect the network file.", "Не вдалося перевірити мережевий файл."],
+    [
+      "Could not move this file to the Recycle Bin. The original was kept.",
+      "Не вдалося перемістити цей файл до Кошика. Оригінал збережено."
+    ],
+    ["Could not name the export.", "Не вдалося назвати експорт."],
+    ["Could not open the network file for deletion.", "Не вдалося відкрити мережевий файл для видалення."],
+    ["Could not open the new copy for metadata.", "Не вдалося відкрити нову копію для запису метаданих."],
+    [
+      "Could not open the preview audio output. Main playback is unchanged.",
+      "Не вдалося відкрити аудіовихід попереднього прослуховування. Основне відтворення не змінено."
+    ],
+    ["Could not open the source audio.", "Не вдалося відкрити вихідне аудіо."],
+    ["Could not open the working copy.", "Не вдалося відкрити робочу копію."],
+    ["Could not permanently delete the network file.", "Не вдалося остаточно видалити мережевий файл."],
+    ["Could not read audio for verification.", "Не вдалося прочитати аудіо для перевірки."],
+    [
+      "Could not read preview audio. Main playback is unchanged.",
+      "Не вдалося прочитати аудіо попереднього прослуховування. Основне відтворення не змінено."
+    ],
+    ["Could not read the complete audio container.", "Не вдалося прочитати аудіоконтейнер повністю."],
+    ["Could not read the preview audio.", "Не вдалося прочитати аудіо попереднього прослуховування."],
+    ["Could not read the source audio.", "Не вдалося прочитати вихідне аудіо."],
+    ["Could not read the waveform audio.", "Не вдалося прочитати аудіо для хвильової форми."],
+    ["Could not reopen the source audio.", "Не вдалося повторно відкрити вихідне аудіо."],
+    [
+      "Could not restore to the original location. Nothing was overwritten.",
+      "Не вдалося відновити у вихідне розташування. Нічого не було перезаписано."
+    ],
+    ["Could not save metadata to the new copy.", "Не вдалося зберегти метадані в нову копію."],
+    ["Could not save the working copy.", "Не вдалося зберегти робочу копію."],
+    ["Could not seek to the source start.", "Не вдалося перейти до початку джерела."],
+    ["Could not seek to the trim start.", "Не вдалося перейти до початку обрізання."],
+    ["Could not show this file in File Explorer", "Не вдалося показати цей файл у Провіднику"],
+    ["Could not start restoring this track.", "Не вдалося розпочати відновлення цього треку."],
+    ["Could not verify the encoded MP3 copy.", "Не вдалося перевірити закодовану копію MP3."],
+    [
+      "Could not verify the restored copy. The recovery copy was kept.",
+      "Не вдалося перевірити відновлену копію. Резервну копію збережено."
+    ],
+    ["Couldn't open that file", "Не вдалося відкрити цей файл"],
+    ["Couldn't play \"{}\"", "Не вдалося відтворити «{}»"],
+    ["Create", "Створити"],
+    ["Create an empty playlist", "Створити порожній плейлист"],
+    [
+      "Create one here, or use \"Add to playlist\" on any song.",
+      "Створіть його тут або скористайтеся «Додати до плейлиста» на будь-якій пісні."
+    ],
+    ["Created \"{}\"", "Створено «{}»"],
+    ["Crop Artwork", "Обрізати обкладинку"],
+    ["Custom", "Власний"],
+    ["Customize Controller", "Налаштувати геймпад"],
+    ["Customize Shortcuts", "Налаштувати комбінації клавіш"],
+    ["Dark", "Темна"],
+    ["Date Added", "Дата додавання"],
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Декодує файли AAC і M4A за допомогою кодеків, що входять до Windows."
+    ],
+    ["Decodes Ogg Vorbis files.", "Декодує файли Ogg Vorbis."],
+    ["Default", "Типово"]
+  ]
+}

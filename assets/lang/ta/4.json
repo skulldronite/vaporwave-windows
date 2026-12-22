@@ -1,0 +1,300 @@
+{
+  "strings": [
+    ["Set Default", "இயல்புநிலையாக்கு"],
+    ["Set End", "முடிவை அமை"],
+    ["Set Start", "தொடக்கத்தை அமை"],
+    ["Settings", "அமைப்புகள்"],
+    ["Shift", "Shift"],
+    ["Shortcuts", "குறுக்குவழிகள்"],
+    ["Shortcuts saved", "குறுக்குவழிகள் சேமிக்கப்பட்டன"],
+    ["Shortest First", "குறுகியது முதலில்"],
+    ["Show Saved Copy in Explorer", "சேமித்த நகலை Explorer-இல் காட்டு"],
+    ["Show in Explorer", "Explorer-இல் காட்டு"],
+    ["Show in File Explorer", "File Explorer-இல் காட்டு"],
+    ["Show or hide expanded tuning", "மேம்பட்ட சரிசெய்தலைக் காட்டு அல்லது மறை"],
+    ["Show or hide visualizer tuner", "விஷுவலைசர் சரிசெய்தலைக் காட்டு அல்லது மறை"],
+    [
+      "Show the Visualizer Tuner controls in FX Studio.",
+      "FX Studio-வில் விஷுவலைசர் சரிசெய்தல் கட்டுப்பாடுகளைக் காட்டுகிறது."
+    ],
+    ["Showing {} of {} songs", "{} / {} பாடல்கள் காட்டப்படுகின்றன"],
+    ["Shuffle", "கலக்கு"],
+    ["Size", "அளவு"],
+    ["Skip Intro", "அறிமுகத்தைத் தவிர்"],
+    ["Slider", "ஸ்லைடர்"],
+    ["Slow modes", "மெதுவான பயன்முறை"],
+    ["Slowed", "மெதுவானது"],
+    ["Software and Fonts in Vaporwave", "Vaporwave-இன் மென்பொருளும் எழுத்துருக்களும்"],
+    [
+      "Some cache files could not be cleared. Try again.",
+      "சில தற்காலிக சேமிப்புக் கோப்புகளை அழிக்க முடியவில்லை. மீண்டும் முயலுங்கள்."
+    ],
+    [
+      "Some of the player's button shapes (shuffle, repeat, favourite and others).",
+      "இயக்கியின் சில பொத்தான்களின் வடிவங்கள் (கலக்கு, மீண்டும் இயக்கு, பிடித்தவை, மேலும் சில)."
+    ],
+    ["Songs", "பாடல்கள்"],
+    ["Songs appear here as they are found.", "பாடல்கள் கிடைத்ததும் இங்கே தோன்றும்."],
+    ["Sort by", "வரிசைப்படுத்து"],
+    ["Space", "ஸ்பேஸ்"],
+    ["Spectrum of the playing song", "இயங்கும் பாடலின் அலைநிறமாலை"],
+    ["Speed", "வேகம்"],
+    ["Speed and pitch linked", "வேகமும் சுருதியும் இணைக்கப்பட்டுள்ளன"],
+    ["Speed and pitch not linked", "வேகமும் சுருதியும் இணைக்கப்படவில்லை"],
+    ["Spotlight", "ஸ்பாட்லைட்"],
+    ["Start", "தொடக்கம்"],
+    ["Stereo", "ஸ்டீரியோ"],
+    ["Switch", "மாற்று"],
+    ["System", "கணினி"],
+    ["Tempo & Pitch", "டெம்போவும் சுருதியும்"],
+    [
+      "Text fields, menus, sliders and hardware media keys keep their controls.",
+      "உரைப் புலங்கள், பட்டிகள், ஸ்லைடர்கள், வன்பொருள் ஊடக விசைகள் தங்கள் சொந்தக் கட்டுப்பாட்டை வைத்துக்கொள்கின்றன."
+    ],
+    ["That picture could not be opened", "அந்தப் படத்தைத் திறக்க முடியவில்லை"],
+    ["That picture could not be shown", "அந்தப் படத்தைக் காட்ட முடியவில்லை"],
+    ["That song is no longer in the library", "அந்தப் பாடல் இனி உங்கள் நூலகத்தில் இல்லை"],
+    ["That song is no longer in the playlist", "அந்தப் பாடல் இனி பிளேலிஸ்ட்டில் இல்லை"],
+    ["The artwork could not be prepared.", "அட்டையைத் தயார் செய்ய முடியவில்லை."],
+    ["The artwork is empty or too large.", "அட்டை காலியாக உள்ளது அல்லது மிகப் பெரியது."],
+    ["The audio file is locked by another application.", "ஆடியோ கோப்பை வேறொரு பயன்பாடு பூட்டியுள்ளது."],
+    ["The audio file is locked or unavailable.", "ஆடியோ கோப்பு பூட்டப்பட்டுள்ளது அல்லது கிடைக்கவில்லை."],
+    ["The audio file is read-only.", "ஆடியோ கோப்பு படிக்க-மட்டும் நிலையில் உள்ளது."],
+    [
+      "The bar's buttons and sliders take the cover's colour too.",
+      "பட்டையிலுள்ள பொத்தான்களும் ஸ்லைடர்களும் அட்டை நிறங்களையே பயன்படுத்துகின்றன."
+    ],
+    [
+      "The fast Fourier transform used by Signalsmith Stretch.",
+      "Signalsmith Stretch பயன்படுத்தும் வேகமான ஃபூரியர் உருமாற்றம்."
+    ],
+    [
+      "The file can be restored from the Windows Recycle Bin.",
+      "கோப்பை Windows மறுசுழற்சித் தொட்டியிலிருந்து மீட்டெடுக்கலாம்."
+    ],
+    [
+      "The file cannot represent one or more edited fields.",
+      "தொகுக்கப்பட்ட ஒன்று அல்லது அதற்கு மேற்பட்ட புலங்களை கோப்பால் குறிக்க முடியாது."
+    ],
+    [
+      "The file changed outside Vaporwave. Close and reopen the editor before saving.",
+      "கோப்பு Vaporwave-க்கு வெளியே மாற்றப்பட்டுள்ளது. சேமிக்கும் முன் தொகுப்பானை மூடி மீண்டும் திறங்கள்."
+    ],
+    [
+      "The file could not be read or is being changed by another application.",
+      "கோப்பைப் படிக்க முடியவில்லை, அல்லது வேறொரு பயன்பாடு அதை மாற்றிக்கொண்டிருக்கிறது."
+    ],
+    ["The file's metadata could not be read safely.", "கோப்பின் மெட்டாடேட்டாவைப் பாதுகாப்பாகப் படிக்க முடியவில்லை."],
+    [
+      "The filename extension must match the selected format.",
+      "கோப்புப் பெயர் நீட்டிப்பு தேர்ந்தெடுத்த வடிவத்துடன் பொருந்த வேண்டும்."
+    ],
+    [
+      "The filename is chosen separately in the next window.",
+      "கோப்புப் பெயர் அடுத்த சாளரத்தில் தனியாகத் தேர்ந்தெடுக்கப்படும்."
+    ],
+    ["The handwritten font of the start-up animation.", "தொடக்க அனிமேஷனுக்கான கையெழுத்து எழுத்துரு."],
+    [
+      "The original changed while saving. Reopen the editor before trying again.",
+      "சேமிக்கும்போது அசல் கோப்பு மாறிவிட்டது. மீண்டும் முயலும் முன் தொகுப்பானை மீண்டும் திறங்கள்."
+    ],
+    [
+      "The original folder is unavailable. Reconnect the network drive and try again.",
+      "அசல் கோப்புறை கிடைக்கவில்லை. பிணைய இயக்ககத்தை மீண்டும் இணைத்து மீண்டும் முயலுங்கள்."
+    ],
+    ["The picture could not be saved", "அந்தப் படத்தைச் சேமிக்க முடியவில்லை"],
+    [
+      "The recovery copy is unavailable. It may have been removed from the Recycle Bin.",
+      "மீட்பு நகல் கிடைக்கவில்லை. அது மறுசுழற்சித் தொட்டியிலிருந்து அகற்றப்பட்டிருக்கலாம்."
+    ],
+    ["The saved metadata failed validation.", "சேமித்த மெட்டாடேட்டா சரிபார்ப்பில் தோல்வியடைந்தது."],
+    ["The selected region is too short.", "தேர்ந்தெடுத்த பகுதி மிகக் குறுகியது."],
+    [
+      "The source audio ended unexpectedly or could not be read.",
+      "மூல ஆடியோ எதிர்பாராமல் முடிந்துவிட்டது அல்லது படிக்க முடியவில்லை."
+    ],
+    ["The source changed during MP3 export.", "MP3 ஏற்றுமதியின்போது மூலம் மாறிவிட்டது."],
+    ["The source changed during export. Please try again.", "ஏற்றுமதியின்போது மூலம் மாறிவிட்டது. மீண்டும் முயலுங்கள்."],
+    [
+      "The source duration changed. Reopen Export Audio.",
+      "மூலத்தின் நீளம் மாறிவிட்டது. ஆடியோ ஏற்றுமதியை மீண்டும் திறங்கள்."
+    ],
+    [
+      "The text of this license is not available in this build.",
+      "இந்தக் கட்டமைப்பில் அந்த உரிமத்தின் முழு உரை சேர்க்கப்படவில்லை."
+    ],
+    ["The trim end is beyond the playable audio.", "வெட்டின் முடிவு இயக்கக்கூடிய ஆடியோவுக்கு அப்பால் உள்ளது."],
+    ["The trim start is beyond the playable audio.", "வெட்டின் தொடக்கம் இயக்கக்கூடிய ஆடியோவுக்கு அப்பால் உள்ளது."],
+    ["Theme", "தீம்"],
+    ["There are no changes to save.", "சேமிக்க மாற்றங்கள் எதுவும் இல்லை."],
+    ["This MP3 export is too long.", "இந்த MP3 ஏற்றுமதி மிக நீளமானது."],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than our transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "இந்த MP3-க்கு, வெளிப்படையான ஏற்றுமதி வரம்பு அனுமதிப்பதை விட அதிக உச்சத் திருத்தம் தேவை. செயலாக்கிய ",
+        "ஆடியோவை வைத்திருக்க FLAC ஆகச் சேமியுங்கள், அல்லது தொகுப்புக்குத் திரும்புங்கள்."
+      ]}
+    ],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than the transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "இந்த MP3-க்கு, வெளிப்படையான ஏற்றுமதி வரம்பு அனுமதிப்பதை விட அதிக உச்சத் திருத்தம் தேவை. செயலாக்கிய ",
+        "ஆடியோவை வைத்திருக்க FLAC ஆகச் சேமியுங்கள், அல்லது தொகுப்புக்குத் திரும்புங்கள்."
+      ]}
+    ],
+    [
+      "This MP3 needs more peak correction. Save as FLAC to keep your edited audio.",
+      "இந்த MP3-க்கு மேலும் உச்சத் திருத்தம் தேவை. உங்கள் தொகுத்த ஆடியோவை வைத்திருக்க FLAC ஆகச் சேமியுங்கள்."
+    ],
+    ["This Playlist Is Empty", "இந்தப் பிளேலிஸ்ட் காலியாக உள்ளது"],
+    ["This file cannot store the replacement artwork.", "இந்தக் கோப்பில் மாற்று அட்டையைச் சேமிக்க முடியாது."],
+    ["This file has no verifiable audio payload.", "இந்தக் கோப்பில் சரிபார்க்கக்கூடிய ஆடியோ தரவு இல்லை."],
+    [
+      "This file will not go to the Recycle Bin. It cannot be restored through Vaporwave or the Windows Recycle Bin.",
+      {"parts": [
+        "இந்தக் கோப்பு மறுசுழற்சித் தொட்டிக்கு நகர்த்தப்படாது. Vaporwave அல்லது Windows மறுசுழற்சித் ",
+        "தொட்டியிலிருந்து இதை மீட்டெடுக்க முடியாது."
+      ]}
+    ],
+    ["This format cannot be exported.", "இந்த வடிவத்தை ஏற்றுமதி செய்ய முடியாது."],
+    ["This group is no longer in the library", "இந்தத் தொகுப்பு இனி உங்கள் நூலகத்தில் இல்லை"],
+    ["This playlist no longer exists", "இந்தப் பிளேலிஸ்ட் இனி இல்லை"],
+    ["This recovery record is unavailable.", "இந்த மீட்பு பதிவு கிடைக்கவில்லை."],
+    ["Title", "தலைப்பு"],
+    ["Title bar", "தலைப்புப் பட்டை"],
+    ["Toggle expanded tuning", "மேம்பட்ட சரிசெய்தலை மாற்று"],
+    ["Toggle visualizer tuner", "விஷுவலைசர் சரிசெய்தலை மாற்று"],
+    ["Track Details", "பாடல் விவரங்கள்"],
+    ["Track Editor", "பாடல் தொகுப்பான்"],
+    ["Track Information", "பாடல் தகவல்"],
+    ["Track Number", "பாடல் எண்"],
+    ["Track Order", "பாடல் வரிசை"],
+    ["Track Recovery", "பாடல் மீட்டெடுப்பு"],
+    ["Track Title", "பாடலின் தலைப்பு"],
+    [
+      "Track and disc numbers must be 1 to 9999, or blank to remove them.",
+      "பாடல் எண்ணும் வட்டு எண்ணும் 1 முதல் 9999 வரை இருக்க வேண்டும், அல்லது அகற்ற காலியாக விடுங்கள்."
+    ],
+    ["Track controls", "பாடல் கட்டுப்பாடுகள்"],
+    ["Track moved to the Recycle Bin", "பாடல் மறுசுழற்சித் தொட்டிக்கு நகர்த்தப்பட்டது"],
+    ["Track permanently deleted", "பாடல் நிரந்தரமாக நீக்கப்பட்டது"],
+    ["Track restored to its original location.", "பாடல் அசல் இடத்துக்கு மீட்டெடுக்கப்பட்டது."],
+    [
+      "Track restored. Its recovery record could not be marked complete.",
+      "பாடல் மீட்டெடுக்கப்பட்டது. மீட்புப் பதிவை முடிந்ததாகக் குறிக்க முடியவில்லை."
+    ],
+    ["Track updated", "பாடல் புதுப்பிக்கப்பட்டது"],
+    ["Track {}", "பாடல் {}"],
+    ["Track {}, {}", "பாடல் {}, {}"],
+    ["Tracks", "பாடல்கள்"],
+    ["Transformer", "Transformer"],
+    ["Treble Boost", "ட்ரெபிள் பூஸ்ட்"],
+    ["Trim Audio", "ஆடியோவை வெட்டு"],
+    ["Trim End", "வெட்டின் முடிவு"],
+    ["Trim Start", "வெட்டின் தொடக்கம்"],
+    ["Trim Waveform", "அலைவடிவத்தை வெட்டு"],
+    ["Unassigned", "ஒதுக்கப்படவில்லை"],
+    ["Unlimited", "வரம்பற்றது"],
+    ["Unmute", "ஒலியடக்கத்தை நீக்கு"],
+    ["Unsupported ID3 version.", "ஆதரிக்கப்படாத ID3 பதிப்பு."],
+    ["Unsupported MP4 movie layout.", "ஆதரிக்கப்படாத MP4 திரைப்படக் கட்டமைப்பு."],
+    ["Unsupported file format.", "ஆதரிக்கப்படாத கோப்பு வடிவம்."],
+    [
+      "Use \"Add to playlist\" on any song to fill it.",
+      "இதை நிரப்ப எந்தப் பாடலிலும் \"பிளேலிஸ்டில் சேர்\" பயன்படுத்துங்கள்."
+    ],
+    ["Use Image", "படத்தைப் பயன்படுத்து"],
+    [
+      "Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.",
+      "பதிவு செய்த தேதிக்கு YYYY, YYYY-MM அல்லது YYYY-MM-DD பயன்படுத்துங்கள்."
+    ],
+    ["Use key and remove conflicting binding", "விசையைப் பயன்படுத்தி முரண்படும் ஒதுக்கீடுகளை அகற்று"],
+    ["Use the preview playhead", "முன்னோட்ட நிலையைப் பயன்படுத்து"],
+    ["Vaporwave for Windows", "Windows-க்கான Vaporwave"],
+    ["Variation", "வேறுபாடு"],
+    ["Version 1.0.0", "பதிப்பு 1.0.0"],
+    ["Version {}  -  {}", "பதிப்பு {}  -  {}"],
+    ["Visualizer Gradients", "விஷுவலைசர் நிறச் சாய்வு"],
+    ["Visualizer Tuner", "விஷுவலைசர் சரிசெய்தல்"],
+    ["Vocal", "குரல்"],
+    ["Volume", "ஒலியளவு"],
+    ["Volume Down", "ஒலியளவைக் குறை"],
+    ["Volume Up", "ஒலியளவைக் கூட்டு"],
+    ["WAV does not support these editing controls.", "WAV இந்தத் தொகுப்புக் கட்டுப்பாடுகளை ஆதரிக்காது."],
+    ["WAV exceeds 4 GiB. Choose FLAC.", "WAV 4 GiB-ஐத் தாண்டுகிறது. FLAC ஐத் தேர்ந்தெடுங்கள்."],
+    [
+      "WAV: artwork, album artist and disc editing are unavailable.",
+      "WAV: அட்டை, ஆல்பம் கலைஞர், வட்டு ஆகியவற்றைத் தொகுக்க முடியாது."
+    ],
+    [
+      "Waveform unavailable. Preview and trim controls still work.",
+      "அலைவடிவம் கிடைக்கவில்லை. முன்னோட்டமும் வெட்டுக் கட்டுப்பாடுகளும் இன்னும் செயல்படும்."
+    ],
+    [
+      "What Vaporwave is built from, and the terms that come with it",
+      "Vaporwave-இன் கூறுகளும் அவற்றுக்குப் பொருந்தும் விதிமுறைகளும்"
+    ],
+    ["Windows could not replace the audio file.", "Windows ஆடியோ கோப்பை மாற்றீடு செய்ய முடியவில்லை."],
+    [
+      "Windows graphics and image parts, used to draw the app and read cover art.",
+      "பயன்பாட்டை வரையவும் அட்டைகளைப் படிக்கவும் பயன்படுத்தப்படும் Windows வரைகலை மற்றும் படப் பதிவுக் கூறுகள்."
+    ],
+    ["YYYY-MM-DD (year or year-month also accepted)", "YYYY-MM-DD (அல்லது ஆண்டு மட்டும், அல்லது ஆண்டு-மாதம்)"],
+    ["Year", "ஆண்டு"],
+    [
+      "You have unsaved audio edits. Save a new copy or keep editing.",
+      "சேமிக்கப்படாத ஆடியோ தொகுப்புகள் உள்ளன. புதிய நகலைச் சேமியுங்கள், அல்லது தொகுப்பைத் தொடருங்கள்."
+    ],
+    ["You have unsaved playback preset changes.", "சேமிக்கப்படாத இயக்க முன்னமைவு மாற்றங்கள் உள்ளன."],
+    ["Your Library Is Empty", "உங்கள் நூலகம் காலியாக உள்ளது"],
+    ["Your Playlists", "உங்கள் பிளேலிஸ்ட்கள்"],
+    ["Your changes have not been saved to the audio file.", "உங்கள் மாற்றங்கள் ஆடியோ கோப்பில் சேமிக்கப்படவில்லை."],
+    ["Z to A", "Z முதல் A வரை"],
+    ["Zoom", "பெரிதாக்கு"],
+    ["matching your search", "உங்கள் தேடலுடன் பொருந்தும்"],
+    ["player", "இயக்கி மட்டும்"],
+    ["scanning {} / {}", "ஸ்கேன் செய்யப்படுகிறது {} / {}"],
+    ["{:.0f} ms", "{:.0f} ms"],
+    ["{:.2f}× · {} bars", "{:.2f}× · {} பட்டைகள்"],
+    ["{}  -  {}", "{}  -  {}"],
+    ["{} (opens submenu)", "{} (துணைப் பட்டியலைத் திற)"],
+    ["{} accent colour", "{}-இன் முதன்மை நிறம்"],
+    ["{} albums and songs", "{}-இன் ஆல்பங்களும் பாடல்களும்"],
+    ["{} album|{} albums", ["{} ஆல்பம்", "{} ஆல்பங்கள்"]],
+    ["{} cached artwork", "{} சேமித்த அட்டைகள்"],
+    ["{} cached artwork. Some data is unavailable.", "{} சேமித்த அட்டைகள். சில தரவு கிடைக்கவில்லை."],
+    ["{} channel|{} channels", ["{} சேனல்", "{} சேனல்கள்"]],
+    [
+      "{} displayed bars; {} measured frequency ranges",
+      "{} பட்டைகள் காட்டப்படுகின்றன, {} அதிர்வெண் பட்டைகள் அளக்கப்பட்டன"
+    ],
+    ["{} hr {} min", "{} மணி {} நிமிடம்"],
+    [
+      "{} is assigned to {}. Replace it below, or choose another key.",
+      "{} என்பது {}-க்கு ஒதுக்கப்பட்டுள்ளது. கீழே மாற்றுங்கள், அல்லது வேறு விசையைத் தேர்ந்தெடுங்கள்."
+    ],
+    ["{} is now on {}.", "{} இப்போது {}-இல் உள்ளது."],
+    ["{} license text", "{} உரிமத்தின் முழு உரை"],
+    ["{} min", "{} நிமிடம்"],
+    [
+      "{} song in your library|{} songs in your library",
+      [
+        "உங்கள் நூலகத்தில் {} பாடல்",
+        "உங்கள் நூலகத்தில் {} பாடல்கள்"
+      ]
+    ],
+    ["{} songs", "{}-இன் பாடல்கள்"],
+    ["{} song|{} songs", ["{} பாடல்", "{} பாடல்கள்"]],
+    ["{} theme", "{} தீம்"],
+    ["{}: Click to slow, arrow for options.", "{}: மெதுவாக்க கிளிக் செய்யுங்கள், விருப்பங்களுக்கு அம்புக்குறி."],
+    ["{}: Click to speed up, arrow for options.", "{}: வேகப்படுத்த கிளிக் செய்யுங்கள், விருப்பங்களுக்கு அம்புக்குறி."],
+    ["{}: Click to switch off, arrow for options.", "{}: அணைக்க கிளிக் செய்யுங்கள், விருப்பங்களுக்கு அம்புக்குறி."],
+    ["{}: {}", "{}: {}"]
+  ]
+}

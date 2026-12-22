@@ -1,0 +1,248 @@
+{
+  "strings": [
+    [
+      "Not linked: Speed and pitch move separately. Click to link.",
+      "Ikke sammenkædet: Hastighed og tonehøjde flyttes hver for sig. Klik for at sammenkæde."
+    ],
+    ["Nothing Here Yet", "Intet her endnu"],
+    ["Nothing Playing", "Intet afspilles"],
+    ["Nothing Yet", "Intet endnu"],
+    [
+      "Nothing found for \"{}\". Try fewer or different words.",
+      "Der blev ikke fundet noget for \"{}\". Prøv med færre eller andre ord."
+    ],
+    ["Now Playing", "Now Playing"],
+    ["Now Playing takes its accent from the song's cover.", "Now Playing henter sin accentfarve fra sangens cover."],
+    ["Now playing", "Afspilles nu"],
+    ["Off", "Fra"],
+    ["Oldest First", "Ældste først"],
+    ["Only individual audio files can be deleted.", "Kun enkelte lydfiler kan slettes."],
+    ["Only network files can be permanently deleted here.", "Kun netværksfiler kan slettes permanent her."],
+    ["Only standard RIFF WAV files can be edited.", "Kun standard RIFF WAV-filer kan redigeres."],
+    ["Open", "Åbn"],
+    ["Open Audio Files", "Åbn lydfiler"],
+    ["Open Data Folder", "Åbn datamappe"],
+    ["Open Files", "Åbn filer"],
+    ["Open Files...", "Åbn filer..."],
+    ["Open Now Playing", "Åbn Now Playing"],
+    ["Open the full-screen player", "Åbn fuldskærmsafspilleren"],
+    ["Opens submenu", "Åbner en undermenu"],
+    ["Original", "Original"],
+    ["PLAYLIST", "AFSPILNINGSLISTE"],
+    ["Parts of Windows (used, Not Included)", "Dele af Windows (bruges, medfølger ikke)"],
+    ["Path", "Sti"],
+    ["Path Copied", "Sti kopieret"],
+    ["Pause", "Pause"],
+    ["Pause (Anywhere)", "Pause (overalt)"],
+    [
+      "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
+      {"parts": [
+        "Slet denne lydfil permanent fra netværksdrevet og fjern den fra dit bibliotek, din kø og dine ",
+        "afspilningslister?"
+      ]}
+    ],
+    ["Permanently delete track?", "Slet nummeret permanent?"],
+    ["Permanently deleting the network file...", "Sletter netværksfilen permanent..."],
+    ["Pick a Song's Cover", "Vælg en sangs cover"],
+    ["Pick a song to start", "Vælg en sang for at starte"],
+    ["Picture to crop. Drag to move, scroll to zoom.", "Billede til beskæring. Træk for at flytte, rul for at zoome."],
+    ["Pictures", "Billeder"],
+    ["Pitch", "Tonehøjde"],
+    ["Play", "Afspil"],
+    ["Play / Pause", "Afspil / Pause"],
+    ["Play Copy", "Afspil kopi"],
+    ["Play Last Saved Copy", "Afspil senest gemte kopi"],
+    ["Play Next", "Afspil som næste"],
+    ["Play Preview", "Afspil eksempel"],
+    ["Play a random song and keep shuffling", "Afspiller en tilfældig sang og bliver ved med at blande"],
+    ["Play all", "Afspil alle"],
+    ["Play files without adding a music folder.", "Afspil filer uden at tilføje en musikmappe."],
+    ["Play most played", "Afspil mest afspillede"],
+    ["Play some songs and they will show up here.", "Afspil nogle sange, så dukker de op her."],
+    [
+      "Play the last saved copy; your current edits are not saved",
+      "Afspiller den senest gemte kopi; dine nuværende redigeringer gemmes ikke"
+    ],
+    ["Play the saved copy without applying effects again", "Afspiller den gemte kopi uden at anvende effekterne igen"],
+    ["Play your whole library in a random order", "Afspiller hele dit bibliotek i tilfældig rækkefølge"],
+    ["Play {}", "Afspil {}"],
+    ["Playback", "Afspilning"],
+    ["Playback Effects", "Afspilningseffekter"],
+    ["Playback Presets", "Afspilningsforudindstillinger"],
+    ["Player", "Afspiller"],
+    ["Player Only", "Kun afspiller"],
+    ["Playing next", "Afspilles som næste"],
+    ["Playing next: {} song|Playing next: {} songs", ["Afspilles som næste: {} sang", "Afspilles som næste: {} sange"]],
+    ["Playing the saved copy. Your original is unchanged.", "Afspiller den gemte kopi. Din original er uændret."],
+    ["Playing {}", "Afspiller {}"],
+    ["Playing {} files", "Afspiller {} filer"],
+    ["Playlist Name", "Afspilningslistens navn"],
+    ["Playlist Not Found", "Afspilningslisten blev ikke fundet"],
+    ["Playlist Order", "Afspilningslistens rækkefølge"],
+    ["Playlist artwork updated", "Afspilningslistens cover opdateret"],
+    ["Playlist deleted", "Afspilningsliste slettet"],
+    ["Playlists", "Afspilningslister"],
+    [
+      "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
+      "Afspiller lyd gennem din lydenhed og afkoder MP3, FLAC og WAV."
+    ],
+    ["Please Read", "Læs venligst"],
+    ["Pop", "Pop"],
+    ["Position", "Position"],
+    ["Preparing and verifying a safe replacement...", "Forbereder og verificerer en sikker erstatning..."],
+    ["Preparing the saved copy for playback...", "Forbereder den gemte kopi til afspilning..."],
+    ["Preset Name", "Forudindstillingens navn"],
+    ["Preset Pitch", "Forudindstillingens tonehøjde"],
+    ["Preset Speed", "Forudindstillingens hastighed"],
+    ["Preset colour", "Forudindstillingens farve"],
+    ["Press a controller button for {}. Escape cancels.", "Tryk på en controllerknap for {}. Escape annullerer."],
+    ["Press a key for {}. Escape cancels.", "Tryk på en tast for {}. Escape annullerer."],
+    ["Preview", "Eksempelvisning"],
+    ["Preview Volume", "Lydstyrke i eksempelvisning"],
+    [
+      "Preview your edits, then save a new copy.",
+      "Få en eksempelvisning af dine redigeringer, og gem derefter en ny kopi."
+    ],
+    ["Previous", "Forrige"],
+    ["Previous Track", "Forrige nummer"],
+    ["Previous song", "Forrige sang"],
+    ["Processed", "Behandlet"],
+    [
+      "Put a .lrc file with the same name next to the song, or embed lyrics in its tags.",
+      "Læg en .lrc-fil med samme navn ved siden af sangen, eller indlejr teksten i dens tags."
+    ],
+    ["Queue", "Kø"],
+    ["Queue and lyrics", "Kø og sangtekster"],
+    ["Reading file metadata...", "Læser filens metadata..."],
+    [
+      "Reads and writes the app's settings, library cache and playlists.",
+      "Læser og skriver appens indstillinger, bibliotekscache og afspilningslister."
+    ],
+    [
+      {"parts": [
+        "Reads and writes track metadata. Unmodified source and its bundled UTF8-CPP license are included in the ",
+        "licenses folder."
+      ]},
+      {"parts": [
+        "Læser og skriver nummermetadata. Den uændrede kildekode og den medfølgende UTF8-CPP-licens ligger i ",
+        "licensmappen."
+      ]}
+    ],
+    ["Rebuild", "Genopbyg"],
+    ["Rebuild from Scratch", "Genopbyg fra bunden"],
+    ["Rebuild library?", "Genopbyg biblioteket?"],
+    ["Rebuilding the library...", "Genopbygger biblioteket..."],
+    ["Recent Searches", "Seneste søgninger"],
+    ["Recently Added", "Senest tilføjet"],
+    ["Recently Played", "Senest afspillet"],
+    ["Recording Date", "Optagelsesdato"],
+    ["Recording Date (YYYY-MM-DD)", "Optagelsesdato (ÅÅÅÅ-MM-DD)"],
+    ["Recovery copy: Windows Recycle Bin", "Gendannelseskopi: Windows Papirkurv"],
+    ["Recovery copy: local recovery folder", "Gendannelseskopi: lokal gendannelsesmappe"],
+    ["Recovery copy: {}", "Gendannelseskopi: {}"],
+    ["Recovery identifier failed", "Gendannelsesidentifikatoren mislykkedes"],
+    ["Recovery storage must be on a local fixed drive", "Gendannelseslagringen skal ligge på et lokalt fast drev"],
+    ["Remove", "Fjern"],
+    ["Remove Artwork", "Fjern cover"],
+    ["Remove folder", "Fjern mappe"],
+    ["Remove folder {}", "Fjern mappen {}"],
+    ["Remove from Favourites", "Fjern fra favoritter"],
+    ["Remove from This Playlist", "Fjern fra denne afspilningsliste"],
+    ["Remove from queue", "Fjern fra køen"],
+    ["Rename", "Omdøb"],
+    ["Rename \"{}\"...", "Omdøb \"{}\"..."],
+    ["Rename Playlist", "Omdøb afspilningsliste"],
+    ["Rename Preset", "Omdøb forudindstilling"],
+    ["Reorder queue item", "Omarranger kø-element"],
+    ["Repeat", "Gentag"],
+    ["Repeat all", "Gentag alle"],
+    ["Repeat off", "Gentagelse fra"],
+    ["Repeat one", "Gentag én"],
+    ["Repeat the selected region during preview.", "Gentager det valgte område under eksempelvisning."],
+    ["Rescan", "Scan igen"],
+    ["Reset", "Nulstil"],
+    [
+      "Reset all preview and full-screen settings for {} to factory defaults?",
+      "Nulstil alle indstillinger for eksempelvisning og fuld skærm for {} til fabriksindstillinger?"
+    ],
+    ["Reset to Factory", "Nulstil til fabriksindstillinger"],
+    ["Reset visualizer profile?", "Nulstil visualizerprofilen?"],
+    ["Reset {}", "Nulstil {}"],
+    ["Resonance", "Resonans"],
+    ["Restore", "Gendan"],
+    ["Restore Defaults", "Gendan standardværdier"],
+    ["Restore FX Studio", "Gendan FX Studio"],
+    ["Restore Previous Session", "Gendan forrige session"],
+    [
+      "Restore could not finish. The recovery copy was kept.",
+      "Gendannelsen kunne ikke gøres færdig. Gendannelseskopien blev beholdt."
+    ],
+    [
+      "Restore existing network recovery copies from earlier versions.",
+      "Gendanner eksisterende netværksgendannelseskopier fra tidligere versioner."
+    ],
+    [
+      {"parts": [
+        "Restore recovery copies saved by earlier versions to their original location. New network deletions are ",
+        "permanent. Existing files are never overwritten."
+      ]},
+      {"parts": [
+        "Gendanner gendannelseskopier gemt af tidligere versioner til deres oprindelige placering. Nye ",
+        "netværkssletninger er permanente. Eksisterende filer overskrives aldrig."
+      ]}
+    ],
+    [
+      "Restore this profile as it was when the app last closed",
+      "Gendanner denne profil, som den var, da appen sidst blev lukket"
+    ],
+    ["Restore to the original network location", "Gendan til den oprindelige netværksplacering"],
+    ["Restoring and verifying the track...", "Gendanner og verificerer nummeret..."],
+    ["Results for \"{}\"", "Resultater for \"{}\""],
+    ["Return to Editor", "Tilbage til editoren"],
+    ["Reverse Order", "Vend rækkefølgen"],
+    ["Rise", "Stigning"],
+    ["Rock", "Rock"],
+    ["Rotate 180 degrees", "Roter 180 grader"],
+    ["Rotate 90 degrees", "Roter 90 grader"],
+    ["Rush", "Rush"],
+    ["Save", "Gem"],
+    ["Save New Audio Copy", "Gem ny lydkopi"],
+    ["Save New Copy", "Gem ny kopi"],
+    ["Save Preset", "Gem forudindstilling"],
+    ["Save Presets", "Gem forudindstillinger"],
+    ["Save This Copy as FLAC?", "Gem denne kopi som FLAC?"],
+    ["Save This Copy as MP3?", "Gem denne kopi som MP3?"],
+    ["Save Track", "Gem nummer"],
+    ["Save Your Changes?", "Gem dine ændringer?"],
+    ["Save a Lossless Copy", "Gem en tabsfri kopi"],
+    [
+      "Save a new copy with playback effects. Your original stays unchanged.",
+      "Gemmer en ny kopi med afspilningseffekter. Din original forbliver uændret."
+    ],
+    [
+      "Save a smaller copy as MP3, or keep {} for full-quality audio.",
+      "Gem en mindre kopi som MP3, eller behold {} for lyd i fuld kvalitet."
+    ],
+    ["Save as FLAC", "Gem som FLAC"],
+    ["Save as MP3", "Gem som MP3"],
+    ["Save as WAV", "Gem som WAV"],
+    ["Save current sound as...", "Gem den nuværende lyd som..."],
+    ["Saving...", "Gemmer..."],
+    ["Scanning your library...", "Scanner dit bibliotek..."],
+    ["Scanning your music...", "Scanner din musik..."],
+    ["Scanning {}...", "Scanner {}..."],
+    ["Scanning... {} / {}", "Scanner... {} / {}"],
+    ["Search", "Søg"],
+    ["Search results", "Søgeresultater"],
+    ["Search songs, artists or albums", "Søg efter sange, kunstnere eller album"],
+    ["Seek", "Spol"],
+    ["Seek Back", "Spol tilbage"],
+    ["Seek Forward", "Spol frem"],
+    ["Seek to this lyric", "Gå til denne tekstlinje"],
+    ["Select / Activate", "Vælg / Aktivér"],
+    [
+      "Selectable text. Drag to select, Ctrl+A to select all, Ctrl+C to copy.",
+      "Tekst kan markeres. Træk for at markere, Ctrl+A for at markere alt, Ctrl+C for at kopiere."
+    ]
+  ]
+}

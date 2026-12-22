@@ -1,0 +1,256 @@
+{
+  "strings": [
+    ["Set Default", "הגדר כברירת מחדל"],
+    ["Set End", "הגדר סיום"],
+    ["Set Start", "הגדר התחלה"],
+    ["Settings", "הגדרות"],
+    ["Shift", "Shift"],
+    ["Shortcuts", "קיצורי דרך"],
+    ["Shortcuts saved", "קיצורי הדרך נשמרו"],
+    ["Shortest First", "הקצר ביותר קודם"],
+    ["Show Saved Copy in Explorer", "הצג את העותק שנשמר ב-Explorer"],
+    ["Show in Explorer", "הצג ב-Explorer"],
+    ["Show in File Explorer", "הצג ב-File Explorer"],
+    ["Show or hide expanded tuning", "הצג או הסתר כוונון מתקדם"],
+    ["Show or hide visualizer tuner", "הצג או הסתר כוונון ויזואליזר"],
+    ["Show the Visualizer Tuner controls in FX Studio.", "מציג את פקדי כוונון הוויזואליזר ב-FX Studio."],
+    ["Showing {} of {} songs", "מציג {} / {} שירים"],
+    ["Shuffle", "ערבוב"],
+    ["Size", "גודל"],
+    ["Skip Intro", "דלג על הפתיח"],
+    ["Slider", "מחוון"],
+    ["Slow modes", "מצב איטי"],
+    ["Slowed", "איטי"],
+    ["Software and Fonts in Vaporwave", "התוכנה והגופנים של Vaporwave"],
+    ["Some cache files could not be cleared. Try again.", "לא ניתן היה לנקות חלק מקובצי המטמון. נסה שוב."],
+    [
+      "Some of the player's button shapes (shuffle, repeat, favourite and others).",
+      "הצורות של חלק מכפתורי הנגן (ערבוב, חזרה, מועדפים ועוד)."
+    ],
+    ["Songs", "שירים"],
+    ["Songs appear here as they are found.", "שירים יופיעו כאן כשיימצאו."],
+    ["Sort by", "מיין לפי"],
+    ["Space", "חלל"],
+    ["Spectrum of the playing song", "ספקטרום השיר המושמע"],
+    ["Speed", "מהירות"],
+    ["Speed and pitch linked", "המהירות וגובה הצליל מקושרים"],
+    ["Speed and pitch not linked", "המהירות וגובה הצליל אינם מקושרים"],
+    ["Spotlight", "זרקור"],
+    ["Start", "התחלה"],
+    ["Stereo", "סטריאו"],
+    ["Switch", "החלף מצב"],
+    ["System", "מערכת"],
+    ["Tempo & Pitch", "קצב וגובה צליל"],
+    [
+      "Text fields, menus, sliders and hardware media keys keep their controls.",
+      "שדות טקסט, תפריטים, מחוונים ומקשי מדיה בחומרה שומרים על הפקדים של עצמם."
+    ],
+    ["That picture could not be opened", "לא ניתן לפתוח את התמונה הזו"],
+    ["That picture could not be shown", "לא ניתן להציג את התמונה הזו"],
+    ["That song is no longer in the library", "השיר הזה כבר לא נמצא בספרייה שלך"],
+    ["That song is no longer in the playlist", "השיר הזה כבר לא נמצא ברשימת ההשמעה"],
+    ["The artwork could not be prepared.", "לא ניתן להכין את העטיפה."],
+    ["The artwork is empty or too large.", "העטיפה ריקה או גדולה מדי."],
+    ["The audio file is locked by another application.", "קובץ השמע נעול על ידי אפליקציה אחרת."],
+    ["The audio file is locked or unavailable.", "קובץ השמע נעול או אינו זמין."],
+    ["The audio file is read-only.", "קובץ השמע הוא לקריאה בלבד."],
+    [
+      "The bar's buttons and sliders take the cover's colour too.",
+      "כפתורי הסרגל והמחוונים בו משתמשים גם הם בצבעי העטיפה."
+    ],
+    ["The fast Fourier transform used by Signalsmith Stretch.", "התמרת פורייה מהירה שבה משתמש Signalsmith Stretch."],
+    ["The file can be restored from the Windows Recycle Bin.", "ניתן לשחזר את הקובץ מסל המחזור של Windows."],
+    ["The file cannot represent one or more edited fields.", "הקובץ לא יכול לייצג שדה אחד או יותר שנערכו."],
+    [
+      "The file changed outside Vaporwave. Close and reopen the editor before saving.",
+      "הקובץ שונה מחוץ ל-Vaporwave. סגור ופתח מחדש את העורך לפני השמירה."
+    ],
+    [
+      "The file could not be read or is being changed by another application.",
+      "לא ניתן לקרוא את הקובץ, או שאפליקציה אחרת משנה אותו."
+    ],
+    ["The file's metadata could not be read safely.", "לא ניתן היה לקרוא את המטא-נתונים של הקובץ באופן בטוח."],
+    ["The filename extension must match the selected format.", "סיומת שם הקובץ חייבת להתאים לפורמט שנבחר."],
+    ["The filename is chosen separately in the next window.", "שם הקובץ נבחר בנפרד בחלון הבא."],
+    ["The handwritten font of the start-up animation.", "גופן בכתב יד לאנימציית הפתיחה."],
+    [
+      "The original changed while saving. Reopen the editor before trying again.",
+      "הקובץ המקורי השתנה בזמן השמירה. פתח מחדש את העורך לפני שתנסה שוב."
+    ],
+    [
+      "The original folder is unavailable. Reconnect the network drive and try again.",
+      "התיקייה המקורית אינה זמינה. חבר מחדש את כונן הרשת ונסה שוב."
+    ],
+    ["The picture could not be saved", "לא ניתן לשמור את התמונה הזו"],
+    [
+      "The recovery copy is unavailable. It may have been removed from the Recycle Bin.",
+      "עותק השחזור אינו זמין. ייתכן שהוא הוסר מסל המחזור."
+    ],
+    ["The saved metadata failed validation.", "המטא-נתונים שנשמרו נכשלו באימות."],
+    ["The selected region is too short.", "החלק שנבחר קצר מדי."],
+    [
+      "The source audio ended unexpectedly or could not be read.",
+      "שמע המקור הסתיים באופן בלתי צפוי או שלא ניתן היה לקרוא אותו."
+    ],
+    ["The source changed during MP3 export.", "המקור השתנה במהלך ייצוא ה-MP3."],
+    ["The source changed during export. Please try again.", "המקור השתנה במהלך הייצוא. נסה שוב."],
+    ["The source duration changed. Reopen Export Audio.", "אורך המקור השתנה. פתח מחדש את ייצוא השמע."],
+    ["The text of this license is not available in this build.", "גרסה זו אינה כוללת את הטקסט המלא של הרישיון הזה."],
+    ["The trim end is beyond the playable audio.", "סיום החיתוך חורג מהשמע שניתן להשמיע."],
+    ["The trim start is beyond the playable audio.", "תחילת החיתוך חורגת מהשמע שניתן להשמיע."],
+    ["Theme", "ערכת נושא"],
+    ["There are no changes to save.", "אין שינויים לשמירה."],
+    ["This MP3 export is too long.", "ייצוא ה-MP3 הזה ארוך מדי."],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than our transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "קובץ ה-MP3 הזה דורש תיקון שיאים גדול ממה שמגבלת הייצוא השקוף מתירה. שמור כ-FLAC כדי לשמור את השמע ",
+        "המעובד, או חזור לעריכה."
+      ]}
+    ],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than the transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "קובץ ה-MP3 הזה דורש תיקון שיאים גדול ממה שמגבלת הייצוא השקוף מתירה. שמור כ-FLAC כדי לשמור את השמע ",
+        "המעובד, או חזור לעריכה."
+      ]}
+    ],
+    [
+      "This MP3 needs more peak correction. Save as FLAC to keep your edited audio.",
+      "קובץ ה-MP3 הזה דורש עוד תיקון שיאים. שמור כ-FLAC כדי לשמור את השמע הערוך שלך."
+    ],
+    ["This Playlist Is Empty", "רשימת ההשמעה הזו ריקה"],
+    ["This file cannot store the replacement artwork.", "לא ניתן לאחסן עטיפה חלופית בקובץ הזה."],
+    ["This file has no verifiable audio payload.", "לקובץ הזה אין נתוני שמע שניתן לאמת."],
+    [
+      "This file will not go to the Recycle Bin. It cannot be restored through Vaporwave or the Windows Recycle Bin.",
+      "הקובץ הזה לא יועבר לסל המחזור. לא ניתן לשחזר אותו מ-Vaporwave או מסל המחזור של Windows."
+    ],
+    ["This format cannot be exported.", "לא ניתן לייצא את הפורמט הזה."],
+    ["This group is no longer in the library", "הקבוצה הזו כבר לא נמצאת בספרייה שלך"],
+    ["This playlist no longer exists", "רשימת ההשמעה הזו כבר לא קיימת"],
+    ["This recovery record is unavailable.", "רשומת השחזור הזו אינה זמינה."],
+    ["Title", "כותרת"],
+    ["Title bar", "שורת כותרת"],
+    ["Toggle expanded tuning", "החלף מצב כוונון מתקדם"],
+    ["Toggle visualizer tuner", "החלף מצב כוונון ויזואליזר"],
+    ["Track Details", "פרטי הרצועה"],
+    ["Track Editor", "עורך רצועות"],
+    ["Track Information", "פרטי הרצועה"],
+    ["Track Number", "מספר רצועה"],
+    ["Track Order", "סדר הרצועות"],
+    ["Track Recovery", "שחזור רצועה"],
+    ["Track Title", "כותרת הרצועה"],
+    [
+      "Track and disc numbers must be 1 to 9999, or blank to remove them.",
+      "מספר הרצועה ומספר הדיסק חייבים להיות בין 1 ל-9999, או שיש להשאיר ריק כדי להסיר."
+    ],
+    ["Track controls", "פקדי רצועה"],
+    ["Track moved to the Recycle Bin", "הרצועה הועברה לסל המחזור"],
+    ["Track permanently deleted", "הרצועה נמחקה לצמיתות"],
+    ["Track restored to its original location.", "הרצועה שוחזרה למיקומה המקורי."],
+    [
+      "Track restored. Its recovery record could not be marked complete.",
+      "הרצועה שוחזרה. לא ניתן היה לסמן את רשומת השחזור כהושלמה."
+    ],
+    ["Track updated", "הרצועה עודכנה"],
+    ["Track {}", "רצועה {}"],
+    ["Track {}, {}", "רצועה {}, {}"],
+    ["Tracks", "רצועות"],
+    ["Transformer", "Transformer"],
+    ["Treble Boost", "הגברת גבהים"],
+    ["Trim Audio", "חתוך שמע"],
+    ["Trim End", "סיום החיתוך"],
+    ["Trim Start", "תחילת החיתוך"],
+    ["Trim Waveform", "חתוך צורת גל"],
+    ["Unassigned", "לא מוקצה"],
+    ["Unlimited", "ללא הגבלה"],
+    ["Unmute", "בטל השתקה"],
+    ["Unsupported ID3 version.", "גרסת ID3 לא נתמכת."],
+    ["Unsupported MP4 movie layout.", "מבנה סרט MP4 לא נתמך."],
+    ["Unsupported file format.", "פורמט קובץ לא נתמך."],
+    ["Use \"Add to playlist\" on any song to fill it.", "השתמש ב\"הוסף לרשימת השמעה\" בכל שיר כדי למלא אותה."],
+    ["Use Image", "השתמש בתמונה"],
+    [
+      "Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.",
+      "השתמש ב-YYYY, ב-YYYY-MM או ב-YYYY-MM-DD עבור תאריך ההקלטה."
+    ],
+    ["Use key and remove conflicting binding", "השתמש במקש והסר הקצאות מתנגשות"],
+    ["Use the preview playhead", "השתמש במיקום התצוגה המקדימה"],
+    ["Vaporwave for Windows", "Vaporwave עבור Windows"],
+    ["Variation", "גיוון"],
+    ["Version 1.0.0", "גרסה 1.0.0"],
+    ["Version {}  -  {}", "גרסה {}  -  {}"],
+    ["Visualizer Gradients", "מעבר צבעים של הוויזואליזר"],
+    ["Visualizer Tuner", "כוונון ויזואליזר"],
+    ["Vocal", "שירה"],
+    ["Volume", "עוצמת קול"],
+    ["Volume Down", "הנמך את עוצמת הקול"],
+    ["Volume Up", "הגבר את עוצמת הקול"],
+    ["WAV does not support these editing controls.", "WAV אינו תומך בפקדי העריכה האלה."],
+    ["WAV exceeds 4 GiB. Choose FLAC.", "קובץ ה-WAV גדול מ-4 GiB. בחר ב-FLAC."],
+    ["WAV: artwork, album artist and disc editing are unavailable.", "WAV: עריכת עטיפה, אמן האלבום ודיסק אינה זמינה."],
+    [
+      "Waveform unavailable. Preview and trim controls still work.",
+      "צורת הגל אינה זמינה. פקדי התצוגה המקדימה והחיתוך עדיין פועלים."
+    ],
+    ["What Vaporwave is built from, and the terms that come with it", "הרכיבים של Vaporwave והתנאים החלים עליהם"],
+    ["Windows could not replace the audio file.", "Windows לא הצליח להחליף את קובץ השמע."],
+    [
+      "Windows graphics and image parts, used to draw the app and read cover art.",
+      "רכיבי הגרפיקה וההדמיה של Windows ששימשו לציור האפליקציה ולקריאת עטיפות."
+    ],
+    ["YYYY-MM-DD (year or year-month also accepted)", "YYYY-MM-DD (או שנה בלבד, או שנה-חודש)"],
+    ["Year", "שנה"],
+    [
+      "You have unsaved audio edits. Save a new copy or keep editing.",
+      "יש לך עריכות שמע שלא נשמרו. שמור עותק חדש, או המשך לערוך."
+    ],
+    ["You have unsaved playback preset changes.", "יש לך שינויים שלא נשמרו בהגדרת ההשמעה המוכנה."],
+    ["Your Library Is Empty", "הספרייה שלך ריקה"],
+    ["Your Playlists", "רשימות ההשמעה שלך"],
+    ["Your changes have not been saved to the audio file.", "השינויים שלך לא נשמרו בקובץ השמע."],
+    ["Z to A", "Z עד A"],
+    ["Zoom", "זום"],
+    ["matching your search", "תואמים לחיפוש שלך"],
+    ["player", "נגן בלבד"],
+    ["scanning {} / {}", "סורק {} / {}"],
+    ["{:.0f} ms", "{:.0f} ms"],
+    ["{:.2f}× · {} bars", "{:.2f}× · {} פסים"],
+    ["{}  -  {}", "{}  -  {}"],
+    ["{} (opens submenu)", "{} (פתח תפריט משנה)"],
+    ["{} accent colour", "צבע ההדגשה של {}"],
+    ["{} albums and songs", "האלבומים והשירים של {}"],
+    ["{} album|{} albums", ["{} אלבום", "{} אלבומים", "{} אלבומים"]],
+    ["{} cached artwork", "{} עטיפות במטמון"],
+    ["{} cached artwork. Some data is unavailable.", "{} עטיפות במטמון. חלק מהנתונים אינם זמינים."],
+    ["{} channel|{} channels", ["{} ערוץ", "{} ערוצים", "{} ערוצים"]],
+    ["{} displayed bars; {} measured frequency ranges", "מוצגים {} פסים, נמדדו {} פסי תדר"],
+    ["{} hr {} min", "{} שעות ו-{} דקות"],
+    ["{} is assigned to {}. Replace it below, or choose another key.", "{} מוקצה ל-{}. החלף למטה, או בחר מקש אחר."],
+    ["{} is now on {}.", "{} נמצא עכשיו ב-{}."],
+    ["{} license text", "הטקסט המלא של הרישיון {}"],
+    ["{} min", "{} דקות"],
+    [
+      "{} song in your library|{} songs in your library",
+      [
+        "{} שיר בספרייה שלך",
+        "{} שירים בספרייה שלך",
+        "{} שירים בספרייה שלך"
+      ]
+    ],
+    ["{} songs", "השירים של {}"],
+    ["{} song|{} songs", ["{} שיר", "{} שירים", "{} שירים"]],
+    ["{} theme", "ערכת נושא {}"],
+    ["{}: Click to slow, arrow for options.", "{}: לחץ כדי להאט, החץ לאפשרויות."],
+    ["{}: Click to speed up, arrow for options.", "{}: לחץ כדי להאיץ, החץ לאפשרויות."],
+    ["{}: Click to switch off, arrow for options.", "{}: לחץ כדי לכבות, החץ לאפשרויות."],
+    ["{}: {}", "{}: {}"]
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "strings": [
+    [
+      "\"{}\" will be deleted. Your songs stay in the library.",
+      "A(z) „{}” törlése megtörténik. A dalaid a könyvtárban maradnak."
+    ],
+    ["(missing file)", "(hiányzó fájl)"],
+    ["+ Add key", "+ Billentyű hozzáadása"],
+    ["A cleared field did not save correctly.", "Egy kiürített mező mentése nem sikerült megfelelően."],
+    [
+      "A file already exists at the original location. Nothing was overwritten.",
+      "Az eredeti helyen már van fájl. Semmi sem lett felülírva."
+    ],
+    ["A music player for your own audio files", "Zenelejátszó a saját hangfájljaidhoz"],
+    ["A playlist with that name already exists", "Már létezik ilyen nevű lejátszási lista"],
+    ["A to Z", "A–Z"],
+    ["ALBUM", "ALBUM"],
+    ["ARTIST", "ELŐADÓ"],
+    ["Accent Colour", "Kiemelőszín"],
+    ["Add Folder", "Mappa hozzáadása"],
+    ["Add Music Folder", "Zenemappa hozzáadása"],
+    ["Add a key for {}", "Billentyű hozzáadása ehhez: {}"],
+    ["Add some music to your library first.", "Először adj zenét a könyvtárhoz."],
+    ["Add some songs first", "Először adj hozzá néhány dalt"],
+    [
+      "Add the folder that holds your music, or drop audio files onto the window.",
+      "Add hozzá a zenéidet tartalmazó mappát, vagy húzz hangfájlokat az ablakra."
+    ],
+    ["Add to Favourites", "Hozzáadás a kedvencekhez"],
+    ["Add to Playlist", "Hozzáadás lejátszási listához"],
+    ["Add to Queue", "Hozzáadás a sorhoz"],
+    [
+      "Add your music folder in Settings and your library will fill in.",
+      "Add hozzá a zenemappádat a Beállításokban, és megtelik a könyvtár."
+    ],
+    ["Added to queue", "Hozzáadva a sorhoz"],
+    ["Added to queue: {} song|Added to queue: {} songs", ["Hozzáadva a sorhoz: {} dal", "Hozzáadva a sorhoz: {} dal"]],
+    ["Added to the queue", "Hozzáadva a sorhoz"],
+    ["Added to {}", "Hozzáadva ide: {}"],
+    ["Album", "Album"],
+    ["Album Art Colours", "Borítószínek"],
+    ["Album Art Colours on the Player Bar", "Borítószínek a lejátszósávban"],
+    ["Album Artist", "Albumelőadó"],
+    ["Album Not Found", "Az album nem található"],
+    ["Album Order", "Albumsorrend"],
+    ["Albums", "Albumok"],
+    ["All Songs", "Minden dal"],
+    ["All artwork cache cleared", "A borítógyorsítótár teljesen kiürítve"],
+    ["All files", "Minden fájl"],
+    ["Already in {}", "Már itt van: {}"],
+    ["Alternative", "Alternatív"],
+    [
+      "An audio export is already running. Wait for it or cancel it first.",
+      "Már folyamatban van egy hangexportálás. Várd meg, amíg befejeződik, vagy előbb szakítsd meg."
+    ],
+    [
+      "An audio export is already running. You can cancel it below the search bar.",
+      "Már folyamatban van egy hangexportálás. A keresőmező alatt megszakíthatod."
+    ],
+    ["Appearance", "Megjelenés"],
+    ["Artist", "Előadó"],
+    ["Artist Not Found", "Az előadó nem található"],
+    ["Artist album sections", "Az előadó albumszakaszai"],
+    ["Artist albums", "Az előadó albumai"],
+    ["Artists", "Előadók"],
+    ["Artwork Cache", "Borítógyorsítótár"],
+    ["Artwork preservation check failed.", "A borító megőrzésének ellenőrzése nem sikerült."],
+    ["Artwork verification failed.", "A borító ellenőrzése nem sikerült."],
+    ["Audio Copy", "Hangmásolat"],
+    ["Audio Export Progress", "A hangexportálás előrehaladása"],
+    ["Audio Files", "Hangfájlok"],
+    ["Audio copy saved", "A hangmásolat mentve"],
+    ["Audio file", "Hangfájl"],
+    [
+      "Audio preservation check failed. The original has not been changed.",
+      "A hang megőrzésének ellenőrzése nem sikerült. Az eredeti nem változott."
+    ],
+    ["Audio processing produced an invalid sample.", "A hangfeldolgozás érvénytelen mintát eredményezett."],
+    ["Audio verification failed.", "A hang ellenőrzése nem sikerült."],
+    ["Back", "Vissza"],
+    ["Back / Cancel", "Vissza / Mégse"],
+    ["Back 5 seconds", "Vissza 5 másodpercet"],
+    ["Back to Queue", "Vissza a sorhoz"],
+    ["Backspace", "Backspace"],
+    ["Bars", "Oszlopok"],
+    ["Bass Boost", "Mélyhangemelés"],
+    ["Blend Width", "Keverési szélesség"],
+    [
+      "Blend colours across the visualizer. Turn off to use shades of your accent colour.",
+      "A színeket összekeveri a vizualizáción. Kapcsold ki, ha a kiemelőszíned árnyalatait szeretnéd használni."
+    ],
+    ["Cache: Unlimited", "Gyorsítótár: korlátlan"],
+    ["Cache: {}", "Gyorsítótár: {}"],
+    ["Cached artwork size", "Borítógyorsítótár mérete"],
+    [
+      "Cached artwork will be rebuilt as you browse. Your music, library, playlists and settings are kept.",
+      {"parts": [
+        "A gyorsítótárazott borítók böngészés közben újra elkészülnek. A zenéid, a könyvtárad, a lejátszási ",
+        "listáid és a beállításaid megmaradnak."
+      ]}
+    ],
+    ["Cancel", "Mégse"],
+    ["Cancel Export", "Exportálás megszakítása"],
+    ["Cancelling export...", "Exportálás megszakítása..."],
+    ["Change Artwork", "Borító módosítása"],
+    ["Change Artwork...", "Borító módosítása..."],
+    ["Change button for {}", "Gomb módosítása ehhez: {}"],
+    ["Changes are saved into the audio file.", "A módosítások a hangfájlba kerülnek mentésre."],
+    [
+      {"parts": [
+        "Changes take effect when you choose Save. Player-only bindings keep their context; text fields and ",
+        "control navigation remain protected."
+      ]},
+      {"parts": [
+        "A módosítások a Mentés kiválasztásakor lépnek életbe. A csak lejátszóra vonatkozó hozzárendelések ",
+        "megtartják a környezetüket; a szövegmezők és a vezérlős navigáció védett marad."
+      ]}
+    ],
+    [
+      "Changes tempo and pitch without changing the other.",
+      "A tempót és a hangmagasságot úgy módosítja, hogy a másik nem változik."
+    ],
+    ["Channels", "Csatornák"],
+    [
+      "Check the trim range, channel count, speed and pitch.",
+      "Ellenőrizd a vágási tartományt, a csatornák számát, a sebességet és a hangmagasságot."
+    ],
+    ["Checking MP3 Peaks", "MP3-csúcsok ellenőrzése"],
+    ["Checking MP3 peaks...", "MP3-csúcsok ellenőrzése..."],
+    ["Choose Mellow or Slowed", "Válaszd a Mellow vagy a Lassított beállítást"],
+    ["Choose Rush or Nightcore", "Válaszd a Rush vagy a Nightcore beállítást"],
+    ["Choose Vaporwave for audio files in Windows.", "Válaszd a Vaporwave-et a Windows hangfájljaihoz."],
+    [
+      {"parts": [
+        "Choose a command, then press the button you want for it. If that button already has a job, the two ",
+        "commands trade places. The D-pad and left stick always move around."
+      ]},
+      {"parts": [
+        "Válassz egy parancsot, majd nyomd meg a hozzárendelni kívánt gombot. Ha a gombnak már van feladata, a ",
+        "két parancs helyet cserél. A d-pad és a bal kar mindig a navigációra szolgál."
+      ]}
+    ],
+    [
+      {"parts": [
+        "Choose a key to replace it, or add an alternative. Escape cancels key capture. Seek: 5 seconds per ",
+        "press, 2-second steps while held. Volume: 5% steps."
+      ]},
+      {"parts": [
+        "Válaszd ki a cserélendő billentyűt, vagy adj hozzá egy alternatívát. Az Escape megszakítja a ",
+        "billentyűrögzítést. Tekerés: nyomásonként 5 másodperc, nyomva tartva 2 másodperces lépések. Hangerő: ",
+        "5%-os lépések."
+      ]}
+    ],
+    [
+      "Choose a new filename. Existing files are never overwritten.",
+      "Válassz új fájlnevet. A meglévő fájlokat soha nem írja felül."
+    ],
+    [
+      "Choose a preset, then adjust its speed and pitch.",
+      "Válassz egy előbeállítást, majd állítsd be a sebességét és a hangmagasságát."
+    ],
+    [
+      "Choose a start before the end, within the track duration.",
+      "Válassz kezdőpontot a vég előtt, a szám hosszán belül."
+    ],
+    ["Choose a visualizer profile", "Válassz vizualizációs profilt"],
+    ["Choose an image...", "Válassz egy képet..."],
+    [
+      "Choose another key. Modifier-only and reserved system keys stay available.",
+      "Válassz másik billentyűt. A tisztán módosítóbillentyűk és a foglalt rendszerbillentyűk továbbra is elérhetők."
+    ],
+    ["Choose audio files to play", "Válaszd ki a lejátszandó hangfájlokat"],
+    ["Choose from the songs in this playlist", "Válassz a lejátszási lista dalai közül"],
+    ["Choose the language Vaporwave uses.", "Válaszd ki a Vaporwave által használt nyelvet."],
+    [
+      "Choose the maximum artwork cache stored on disk",
+      "Válaszd ki a lemezen tárolt borítógyorsítótár legnagyobb méretét"
+    ],
+    ["Choose the part to keep.", "Válaszd ki a megtartandó részt."],
+    ["Classical", "Klasszikus"],
+    ["Clear", "Törlés"],
+    ["Clear Cache", "Gyorsítótár törlése"],
+    ["Clear Upcoming", "Következők törlése"],
+    ["Clear artwork cache?", "Törlöd a borítógyorsítótárat?"],
+    [
+      "Clear cached artwork; keep your music, playlists and settings",
+      "Törli a gyorsítótárazott borítókat; a zenéid, a lejátszási listáid és a beállításaid megmaradnak"
+    ],
+    ["Clear search", "Keresés törlése"],
+    ["Click to change this key", "Kattints a billentyű módosításához"],
+    ["Click to reverse the order", "Kattints a sorrend megfordításához"],
+    ["Close", "Bezárás"],
+    ["Close Lyrics", "Dalszövegek bezárása"],
+    ["Close Now Playing", "A Now Playing bezárása"],
+    ["Close Transformer", "A Transformer bezárása"],
+    ["Close panel", "Panel bezárása"],
+    ["Close the full-screen player", "A teljes képernyős lejátszó bezárása"],
+    ["Close track editor", "A számszerkesztő bezárása"],
+    ["Close track information", "A számadatok bezárása"],
+    ["Colour", "Szín"],
+    ["Colour as hex", "Szín hexadecimálisan"],
+    ["Content", "Tartalom"],
+    ["Context Menu", "Helyi menü"],
+    ["Controller", "Vezérlő"],
+    ["Controller buttons saved", "A vezérlő gombjai mentve"],
+    ["Copy Path", "Elérési út másolása"],
+    [
+      "Copy saved. Some processed peaks exceeded full scale and were clipped.",
+      "A másolat mentve. Néhány feldolgozott csúcs túllépte a teljes skálát, és levágásra került."
+    ],
+    [
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Use, modify and redistribute Vaporwave's original ",
+        "source code, including in closed-source products, under the conditions below. Third-party components ",
+        "retain their own licenses."
+      ]},
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). A Vaporwave eredeti forráskódját az alábbi ",
+        "feltételek szerint használhatod, módosíthatod és terjesztheted tovább, zárt termékekben is. A harmadik ",
+        "felek összetevői megtartják saját licencüket."
+      ]}
+    ],
+    ["Could not copy path", "Az elérési utat nem sikerült kimásolni"],
+    ["Could not copy text", "A szöveget nem sikerült kimásolni"],
+    ["Could not create a file in the destination folder.", "Nem sikerült fájlt létrehozni a célmappában."],
+    ["Could not create a temporary file identity.", "Nem sikerült ideiglenes fájlazonosítót létrehozni."],
+    [
+      "Could not create a working copy beside the audio file. Check free space and folder permissions.",
+      "Nem sikerült munkamásolatot létrehozni a hangfájl mellett. Ellenőrizd a szabad helyet és a mappa engedélyeit."
+    ],
+    ["Could not create an export identity.", "Nem sikerült exportazonosítót létrehozni."],
+    [
+      "Could not delete this file. Nothing was removed from your library.",
+      "Nem sikerült törölni ezt a fájlt. A könyvtárból semmi sem lett eltávolítva."
+    ],
+    [
+      "Could not delete this track. Nothing was removed from your library.",
+      "Nem sikerült törölni ezt a számot. A könyvtárból semmi sem lett eltávolítva."
+    ],
+    ["Could not encode or write the exported audio.", "Nem sikerült kódolni vagy kiírni az exportált hangot."],
+    [
+      "Could not finish saving. Check the folder and choose a new filename.",
+      "A mentést nem sikerült befejezni. Ellenőrizd a mappát, és válassz új fájlnevet."
+    ],
+    ["Could not flush the replacement file to disk.", "A cserefájlt nem sikerült lemezre írni."],
+    ["Could not format a temporary file identity.", "Nem sikerült formázni az ideiglenes fájlazonosítót."],
+    ["Could not initialise audio verification.", "A hang ellenőrzését nem sikerült elindítani."],
+    ["Could not inspect the audio file.", "A hangfájlt nem sikerült megvizsgálni."],
+    ["Could not inspect the network file.", "A hálózati fájlt nem sikerült megvizsgálni."],
+    [
+      "Could not move this file to the Recycle Bin. The original was kept.",
+      "Ezt a fájlt nem sikerült a Lomtárba helyezni. Az eredeti megmaradt."
+    ],
+    ["Could not name the export.", "Az exportnak nem sikerült nevet adni."],
+    ["Could not open the network file for deletion.", "A hálózati fájlt nem sikerült megnyitni törlésre."],
+    ["Could not open the new copy for metadata.", "Az új másolatot nem sikerült megnyitni metaadatokhoz."],
+    [
+      "Could not open the preview audio output. Main playback is unchanged.",
+      "Az előnézet hangkimenetét nem sikerült megnyitni. A fő lejátszás nem változott."
+    ],
+    ["Could not open the source audio.", "A forráshangot nem sikerült megnyitni."],
+    ["Could not open the working copy.", "A munkamásolatot nem sikerült megnyitni."],
+    ["Could not permanently delete the network file.", "A hálózati fájlt nem sikerült véglegesen törölni."],
+    ["Could not read audio for verification.", "A hangot nem sikerült beolvasni az ellenőrzéshez."],
+    [
+      "Could not read preview audio. Main playback is unchanged.",
+      "Az előnézet hangját nem sikerült beolvasni. A fő lejátszás nem változott."
+    ],
+    ["Could not read the complete audio container.", "A teljes hangtárolót nem sikerült beolvasni."],
+    ["Could not read the preview audio.", "Az előnézet hangját nem sikerült beolvasni."],
+    ["Could not read the source audio.", "A forráshangot nem sikerült beolvasni."],
+    ["Could not read the waveform audio.", "A hullámforma hangját nem sikerült beolvasni."],
+    ["Could not reopen the source audio.", "A forráshangot nem sikerült újra megnyitni."],
+    [
+      "Could not restore to the original location. Nothing was overwritten.",
+      "Az eredeti helyre nem sikerült visszaállítani. Semmi sem lett felülírva."
+    ],
+    ["Could not save metadata to the new copy.", "A metaadatokat nem sikerült elmenteni az új másolatba."],
+    ["Could not save the working copy.", "A munkamásolatot nem sikerült elmenteni."],
+    ["Could not seek to the source start.", "Nem sikerült a forrás elejére ugrani."],
+    ["Could not seek to the trim start.", "Nem sikerült a vágás elejére ugrani."],
+    ["Could not show this file in File Explorer", "Ezt a fájlt nem sikerült megjeleníteni a Fájlkezelőben"],
+    ["Could not start restoring this track.", "A szám visszaállítását nem sikerült elindítani."],
+    ["Could not verify the encoded MP3 copy.", "A kódolt MP3-másolatot nem sikerült ellenőrizni."],
+    [
+      "Could not verify the restored copy. The recovery copy was kept.",
+      "A visszaállított másolatot nem sikerült ellenőrizni. A helyreállítási másolat megmaradt."
+    ],
+    ["Couldn't open that file", "Ezt a fájlt nem sikerült megnyitni"],
+    ["Couldn't play \"{}\"", "A(z) „{}” lejátszása nem sikerült"],
+    ["Create", "Létrehozás"],
+    ["Create an empty playlist", "Üres lejátszási lista létrehozása"],
+    [
+      "Create one here, or use \"Add to playlist\" on any song.",
+      "Hozz létre egyet itt, vagy használd a „Hozzáadás lejátszási listához” parancsot bármelyik dalnál."
+    ],
+    ["Created \"{}\"", "„{}” létrehozva"],
+    ["Crop Artwork", "Borító körbevágása"],
+    ["Custom", "Egyéni"],
+    ["Customize Controller", "Vezérlő testreszabása"],
+    ["Customize Shortcuts", "Gyorsbillentyűk testreszabása"],
+    ["Dark", "Sötét"],
+    ["Date Added", "Hozzáadás dátuma"],
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "A Windowsban található kodekekkel dekódolja az AAC- és M4A-fájlokat."
+    ],
+    ["Decodes Ogg Vorbis files.", "Az Ogg Vorbis fájlokat dekódolja."],
+    ["Default", "Alapértelmezett"]
+  ]
+}

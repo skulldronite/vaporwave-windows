@@ -1,0 +1,261 @@
+{
+  "strings": [
+    ["Set Default", "تنظیم به‌عنوان پیش‌فرض"],
+    ["Set End", "تنظیم پایان"],
+    ["Set Start", "تنظیم شروع"],
+    ["Settings", "تنظیمات"],
+    ["Shift", "Shift"],
+    ["Shortcuts", "میان‌برها"],
+    ["Shortcuts saved", "میان‌برها ذخیره شدند"],
+    ["Shortest First", "کوتاه‌ترین اول"],
+    ["Show Saved Copy in Explorer", "نمایش نسخه ذخیره‌شده در Explorer"],
+    ["Show in Explorer", "نمایش در Explorer"],
+    ["Show in File Explorer", "نمایش در File Explorer"],
+    ["Show or hide expanded tuning", "نمایش یا پنهان کردن تنظیم پیشرفته"],
+    ["Show or hide visualizer tuner", "نمایش یا پنهان کردن تنظیم ویژوالایزر"],
+    ["Show the Visualizer Tuner controls in FX Studio.", "کنترل‌های تنظیم ویژوالایزر را در FX Studio نشان می‌دهد."],
+    ["Showing {} of {} songs", "نمایش {} از {} آهنگ"],
+    ["Shuffle", "درهم‌پخشی"],
+    ["Size", "اندازه"],
+    ["Skip Intro", "رد کردن مقدمه"],
+    ["Slider", "لغزنده"],
+    ["Slow modes", "حالت کند"],
+    ["Slowed", "کند"],
+    ["Software and Fonts in Vaporwave", "نرم‌افزار و قلم‌های Vaporwave"],
+    ["Some cache files could not be cleared. Try again.", "برخی پرونده‌های حافظه پنهان پاک نشدند. دوباره تلاش کنید."],
+    [
+      "Some of the player's button shapes (shuffle, repeat, favourite and others).",
+      "شکل برخی دکمه‌های پخش‌کننده (درهم‌پخشی، تکرار، علاقه‌مندی و غیره)."
+    ],
+    ["Songs", "آهنگ‌ها"],
+    ["Songs appear here as they are found.", "آهنگ‌ها هنگام پیدا شدن اینجا نمایش داده می‌شوند."],
+    ["Sort by", "مرتب‌سازی بر اساس"],
+    ["Space", "فضا"],
+    ["Spectrum of the playing song", "طیف آهنگ در حال پخش"],
+    ["Speed", "سرعت"],
+    ["Speed and pitch linked", "سرعت و گام پیوند دارند"],
+    ["Speed and pitch not linked", "سرعت و گام پیوند ندارند"],
+    ["Spotlight", "نورافکن"],
+    ["Start", "شروع"],
+    ["Stereo", "استریو"],
+    ["Switch", "تغییر وضعیت"],
+    ["System", "سیستم"],
+    ["Tempo & Pitch", "تمپو و گام"],
+    [
+      "Text fields, menus, sliders and hardware media keys keep their controls.",
+      "فیلدهای متنی، منوها، لغزنده‌ها و کلیدهای رسانه سخت‌افزاری کنترل‌های خودشان را نگه می‌دارند."
+    ],
+    ["That picture could not be opened", "این تصویر باز نمی‌شود"],
+    ["That picture could not be shown", "این تصویر نمایش داده نمی‌شود"],
+    ["That song is no longer in the library", "این آهنگ دیگر در کتابخانه شما نیست"],
+    ["That song is no longer in the playlist", "این آهنگ دیگر در فهرست پخش نیست"],
+    ["The artwork could not be prepared.", "جلد آماده نشد."],
+    ["The artwork is empty or too large.", "جلد خالی یا بیش از حد بزرگ است."],
+    ["The audio file is locked by another application.", "پرونده صوتی توسط برنامه دیگری قفل شده است."],
+    ["The audio file is locked or unavailable.", "پرونده صوتی قفل یا در دسترس نیست."],
+    ["The audio file is read-only.", "پرونده صوتی فقط‌خواندنی است."],
+    [
+      "The bar's buttons and sliders take the cover's colour too.",
+      "دکمه‌ها و لغزنده‌های نوار هم از رنگ‌های جلد استفاده می‌کنند."
+    ],
+    [
+      "The fast Fourier transform used by Signalsmith Stretch.",
+      "تبدیل فوریه سریعی که Signalsmith Stretch استفاده می‌کند."
+    ],
+    ["The file can be restored from the Windows Recycle Bin.", "پرونده را می‌توان از سطل بازیافت Windows بازیابی کرد."],
+    ["The file cannot represent one or more edited fields.", "پرونده نمی‌تواند یک یا چند فیلد ویرایش‌شده را نشان دهد."],
+    [
+      "The file changed outside Vaporwave. Close and reopen the editor before saving.",
+      "پرونده بیرون از Vaporwave تغییر کرده است. پیش از ذخیره، ویرایشگر را ببندید و دوباره باز کنید."
+    ],
+    [
+      "The file could not be read or is being changed by another application.",
+      "پرونده خوانده نشد، یا برنامه دیگری آن را تغییر می‌دهد."
+    ],
+    ["The file's metadata could not be read safely.", "فراداده پرونده به‌صورت ایمن خوانده نشد."],
+    [
+      "The filename extension must match the selected format.",
+      "پسوند نام پرونده باید با قالب انتخاب‌شده مطابقت داشته باشد."
+    ],
+    ["The filename is chosen separately in the next window.", "نام پرونده در پنجره بعدی جداگانه انتخاب می‌شود."],
+    ["The handwritten font of the start-up animation.", "قلم دست‌نویس برای پویانمایی آغازین."],
+    [
+      "The original changed while saving. Reopen the editor before trying again.",
+      "پرونده اصلی هنگام ذخیره تغییر کرد. پیش از تلاش دوباره ویرایشگر را دوباره باز کنید."
+    ],
+    [
+      "The original folder is unavailable. Reconnect the network drive and try again.",
+      "پوشه اصلی در دسترس نیست. درایو شبکه را دوباره متصل کنید و دوباره تلاش کنید."
+    ],
+    ["The picture could not be saved", "این تصویر ذخیره نشد"],
+    [
+      "The recovery copy is unavailable. It may have been removed from the Recycle Bin.",
+      "نسخه بازیابی در دسترس نیست. ممکن است از سطل بازیافت برداشته شده باشد."
+    ],
+    ["The saved metadata failed validation.", "فراداده ذخیره‌شده تأیید نشد."],
+    ["The selected region is too short.", "بخش انتخاب‌شده بیش از حد کوتاه است."],
+    ["The source audio ended unexpectedly or could not be read.", "صدای مبدأ به‌طور غیرمنتظره تمام شد یا خوانده نشد."],
+    ["The source changed during MP3 export.", "مبدأ در حین خروجی MP3 تغییر کرد."],
+    ["The source changed during export. Please try again.", "مبدأ در حین خروجی تغییر کرد. دوباره تلاش کنید."],
+    ["The source duration changed. Reopen Export Audio.", "طول مبدأ تغییر کرد. خروجی صدا را دوباره باز کنید."],
+    ["The text of this license is not available in this build.", "این نسخه متن کامل آن مجوز را شامل نمی‌شود."],
+    ["The trim end is beyond the playable audio.", "پایان برش از صدای قابل پخش فراتر می‌رود."],
+    ["The trim start is beyond the playable audio.", "شروع برش از صدای قابل پخش فراتر می‌رود."],
+    ["Theme", "زمینه"],
+    ["There are no changes to save.", "تغییری برای ذخیره نیست."],
+    ["This MP3 export is too long.", "این خروجی MP3 بیش از حد طولانی است."],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than our transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "این MP3 به تصحیح قله‌ای بیش از حد مجاز خروجی شفاف نیاز دارد. برای نگه داشتن صدای پردازش‌شده به‌صورت ",
+        "FLAC ذخیره کنید، یا به ویرایش بازگردید."
+      ]}
+    ],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than the transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "این MP3 به تصحیح قله‌ای بیش از حد مجاز خروجی شفاف نیاز دارد. برای نگه داشتن صدای پردازش‌شده به‌صورت ",
+        "FLAC ذخیره کنید، یا به ویرایش بازگردید."
+      ]}
+    ],
+    [
+      "This MP3 needs more peak correction. Save as FLAC to keep your edited audio.",
+      "این MP3 به تصحیح قله بیشتری نیاز دارد. برای نگه داشتن صدای ویرایش‌شده به‌صورت FLAC ذخیره کنید."
+    ],
+    ["This Playlist Is Empty", "این فهرست پخش خالی است"],
+    ["This file cannot store the replacement artwork.", "جلد جایگزین را نمی‌توان در این پرونده ذخیره کرد."],
+    ["This file has no verifiable audio payload.", "این پرونده داده صوتی قابل تأییدی ندارد."],
+    [
+      "This file will not go to the Recycle Bin. It cannot be restored through Vaporwave or the Windows Recycle Bin.",
+      "این پرونده به سطل بازیافت منتقل نخواهد شد. از Vaporwave یا سطل بازیافت Windows قابل بازیابی نیست."
+    ],
+    ["This format cannot be exported.", "این قالب قابل خروجی گرفتن نیست."],
+    ["This group is no longer in the library", "این گروه دیگر در کتابخانه شما نیست"],
+    ["This playlist no longer exists", "این فهرست پخش دیگر وجود ندارد"],
+    ["This recovery record is unavailable.", "این رکورد بازیابی در دسترس نیست."],
+    ["Title", "عنوان"],
+    ["Title bar", "نوار عنوان"],
+    ["Toggle expanded tuning", "تغییر وضعیت تنظیم پیشرفته"],
+    ["Toggle visualizer tuner", "تغییر وضعیت تنظیم ویژوالایزر"],
+    ["Track Details", "جزئیات قطعه"],
+    ["Track Editor", "ویرایشگر قطعه"],
+    ["Track Information", "اطلاعات قطعه"],
+    ["Track Number", "شماره قطعه"],
+    ["Track Order", "ترتیب قطعه‌ها"],
+    ["Track Recovery", "بازیابی قطعه"],
+    ["Track Title", "عنوان قطعه"],
+    [
+      "Track and disc numbers must be 1 to 9999, or blank to remove them.",
+      "شماره قطعه و شماره دیسک باید بین ۱ تا ۹۹۹۹ باشند، یا برای برداشتن خالی بمانند."
+    ],
+    ["Track controls", "کنترل‌های قطعه"],
+    ["Track moved to the Recycle Bin", "قطعه به سطل بازیافت منتقل شد"],
+    ["Track permanently deleted", "قطعه برای همیشه حذف شد"],
+    ["Track restored to its original location.", "قطعه به مکان اصلی‌اش بازیابی شد."],
+    [
+      "Track restored. Its recovery record could not be marked complete.",
+      "قطعه بازیابی شد. رکورد بازیابی به‌عنوان کامل علامت‌گذاری نشد."
+    ],
+    ["Track updated", "قطعه به‌روز شد"],
+    ["Track {}", "قطعه {}"],
+    ["Track {}, {}", "قطعه {}، {}"],
+    ["Tracks", "قطعه‌ها"],
+    ["Transformer", "Transformer"],
+    ["Treble Boost", "تقویت زیر"],
+    ["Trim Audio", "برش صدا"],
+    ["Trim End", "پایان برش"],
+    ["Trim Start", "شروع برش"],
+    ["Trim Waveform", "برش شکل موج"],
+    ["Unassigned", "تعیین‌نشده"],
+    ["Unlimited", "نامحدود"],
+    ["Unmute", "صدادار کردن"],
+    ["Unsupported ID3 version.", "نسخه ID3 پشتیبانی نمی‌شود."],
+    ["Unsupported MP4 movie layout.", "ساختار فیلم MP4 پشتیبانی نمی‌شود."],
+    ["Unsupported file format.", "قالب پرونده پشتیبانی نمی‌شود."],
+    [
+      "Use \"Add to playlist\" on any song to fill it.",
+      "برای پر کردن آن، روی هر آهنگی «افزودن به فهرست پخش» را بزنید."
+    ],
+    ["Use Image", "استفاده از تصویر"],
+    [
+      "Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.",
+      "برای تاریخ ضبط از YYYY، YYYY-MM یا YYYY-MM-DD استفاده کنید."
+    ],
+    ["Use key and remove conflicting binding", "استفاده از کلید و برداشتن تخصیص‌های متعارض"],
+    ["Use the preview playhead", "استفاده از موقعیت پیش‌نمایش"],
+    ["Vaporwave for Windows", "Vaporwave برای Windows"],
+    ["Variation", "تنوع"],
+    ["Version 1.0.0", "نسخه ۱٫۰٫۰"],
+    ["Version {}  -  {}", "نسخه {}  -  {}"],
+    ["Visualizer Gradients", "گرادیان رنگ ویژوالایزر"],
+    ["Visualizer Tuner", "تنظیم ویژوالایزر"],
+    ["Vocal", "آواز"],
+    ["Volume", "صدا"],
+    ["Volume Down", "کم کردن صدا"],
+    ["Volume Up", "زیاد کردن صدا"],
+    ["WAV does not support these editing controls.", "WAV از این کنترل‌های ویرایش پشتیبانی نمی‌کند."],
+    ["WAV exceeds 4 GiB. Choose FLAC.", "WAV از ۴ GiB بزرگ‌تر است. FLAC را انتخاب کنید."],
+    [
+      "WAV: artwork, album artist and disc editing are unavailable.",
+      "WAV: ویرایش جلد، هنرمند آلبوم و دیسک در دسترس نیست."
+    ],
+    [
+      "Waveform unavailable. Preview and trim controls still work.",
+      "شکل موج در دسترس نیست. کنترل‌های پیش‌نمایش و برش همچنان کار می‌کنند."
+    ],
+    ["What Vaporwave is built from, and the terms that come with it", "اجزای Vaporwave و شرایط حاکم بر آن‌ها"],
+    ["Windows could not replace the audio file.", "Windows نتوانست پرونده صوتی را جایگزین کند."],
+    [
+      "Windows graphics and image parts, used to draw the app and read cover art.",
+      "اجزای گرافیک و تصویر Windows که برای نقاشی برنامه و خواندن جلدها استفاده می‌شوند."
+    ],
+    ["YYYY-MM-DD (year or year-month also accepted)", "YYYY-MM-DD (یا فقط سال، یا سال-ماه)"],
+    ["Year", "سال"],
+    [
+      "You have unsaved audio edits. Save a new copy or keep editing.",
+      "ویرایش‌های صوتی ذخیره‌نشده دارید. نسخه جدیدی ذخیره کنید، یا به ویرایش ادامه دهید."
+    ],
+    ["You have unsaved playback preset changes.", "در پیش‌تنظیم پخش تغییرات ذخیره‌نشده دارید."],
+    ["Your Library Is Empty", "کتابخانه شما خالی است"],
+    ["Your Playlists", "فهرست‌های پخش شما"],
+    ["Your changes have not been saved to the audio file.", "تغییرات شما در پرونده صوتی ذخیره نشد."],
+    ["Z to A", "Z تا A"],
+    ["Zoom", "بزرگ‌نمایی"],
+    ["matching your search", "مطابق جست‌وجوی شما"],
+    ["player", "فقط پخش‌کننده"],
+    ["scanning {} / {}", "در حال پویش {} / {}"],
+    ["{:.0f} ms", "{:.0f} ms"],
+    ["{:.2f}× · {} bars", "{:.2f}× · {} میله"],
+    ["{}  -  {}", "{}  -  {}"],
+    ["{} (opens submenu)", "{} (باز کردن زیرمنو)"],
+    ["{} accent colour", "رنگ تأکیدی {}"],
+    ["{} albums and songs", "آلبوم‌ها و آهنگ‌های {}"],
+    ["{} album|{} albums", ["{} آلبوم", "{} آلبوم"]],
+    ["{} cached artwork", "{} جلد در حافظه پنهان"],
+    ["{} cached artwork. Some data is unavailable.", "{} جلد در حافظه پنهان. برخی داده‌ها در دسترس نیستند."],
+    ["{} channel|{} channels", ["{} کانال", "{} کانال"]],
+    ["{} displayed bars; {} measured frequency ranges", "نمایش {} میله، اندازه‌گیری {} باند بسامدی"],
+    ["{} hr {} min", "{} ساعت و {} دقیقه"],
+    [
+      "{} is assigned to {}. Replace it below, or choose another key.",
+      "{} به {} اختصاص دارد. در زیر جایگزینش کنید، یا کلید دیگری انتخاب کنید."
+    ],
+    ["{} is now on {}.", "{} اکنون در {} است."],
+    ["{} license text", "متن کامل مجوز {}"],
+    ["{} min", "{} دقیقه"],
+    ["{} song in your library|{} songs in your library", ["{} آهنگ در کتابخانه شما", "{} آهنگ در کتابخانه شما"]],
+    ["{} songs", "آهنگ‌های {}"],
+    ["{} song|{} songs", ["{} آهنگ", "{} آهنگ"]],
+    ["{} theme", "زمینه {}"],
+    ["{}: Click to slow, arrow for options.", "{}: برای کند کردن کلیک کنید، برای گزینه‌ها پیکان."],
+    ["{}: Click to speed up, arrow for options.", "{}: برای تند کردن کلیک کنید، برای گزینه‌ها پیکان."],
+    ["{}: Click to switch off, arrow for options.", "{}: برای خاموش کردن کلیک کنید، برای گزینه‌ها پیکان."],
+    ["{}: {}", "{}: {}"]
+  ]
+}

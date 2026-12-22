@@ -1,0 +1,296 @@
+{
+  "strings": [
+    ["\"{}\" will be deleted. Your songs stay in the library.", "ستتم إزالة \"{}\". ستبقى أغانيك في المكتبة."],
+    ["(missing file)", "(ملف مفقود)"],
+    ["+ Add key", "+ إضافة مفتاح"],
+    ["A cleared field did not save correctly.", "لم يتم حفظ الحقل الذي تم مسحه بشكل صحيح."],
+    [
+      "A file already exists at the original location. Nothing was overwritten.",
+      "يوجد ملف بالفعل في الموقع الأصلي. لم يتم استبدال أي شيء."
+    ],
+    ["A music player for your own audio files", "مشغّل موسيقى لملفاتك الصوتية الخاصة"],
+    ["A playlist with that name already exists", "توجد قائمة تشغيل بهذا الاسم بالفعل"],
+    ["A to Z", "من A إلى Z"],
+    ["ALBUM", "ألبوم"],
+    ["ARTIST", "فنان"],
+    ["Accent Colour", "لون التمييز"],
+    ["Add Folder", "إضافة مجلد"],
+    ["Add Music Folder", "إضافة مجلد موسيقى"],
+    ["Add a key for {}", "إضافة مفتاح لـ {}"],
+    ["Add some music to your library first.", "أضف الموسيقى إلى مكتبتك أولاً."],
+    ["Add some songs first", "أضف بعض الأغاني أولاً"],
+    [
+      "Add the folder that holds your music, or drop audio files onto the window.",
+      "أضف مجلداً يحتوي على موسيقى، أو أسقط ملفات صوتية على النافذة."
+    ],
+    ["Add to Favourites", "إضافة إلى المفضلة"],
+    ["Add to Playlist", "إضافة إلى قائمة تشغيل"],
+    ["Add to Queue", "إضافة إلى قائمة الانتظار"],
+    [
+      "Add your music folder in Settings and your library will fill in.",
+      "أضف مجلدات الموسيقى في الإعدادات وستمتلئ المكتبة."
+    ],
+    ["Added to queue", "تمت الإضافة إلى قائمة الانتظار"],
+    [
+      "Added to queue: {} song|Added to queue: {} songs",
+      [
+        "تمت الإضافة إلى قائمة الانتظار: {} أغنية",
+        "تمت الإضافة إلى قائمة الانتظار: أغنية {}",
+        "تمت الإضافة إلى قائمة الانتظار: {} أغنيتان",
+        "تمت الإضافة إلى قائمة الانتظار: {} أغانٍ",
+        "تمت الإضافة إلى قائمة الانتظار: {} أغنية",
+        "تمت الإضافة إلى قائمة الانتظار: {} أغنية"
+      ]
+    ],
+    ["Added to the queue", "تمت الإضافة إلى قائمة الانتظار"],
+    ["Added to {}", "تمت الإضافة إلى {}"],
+    ["Album", "ألبوم"],
+    ["Album Art Colours", "ألوان الغلاف"],
+    ["Album Art Colours on the Player Bar", "استخدام ألوان الغلاف في شريط المشغّل"],
+    ["Album Artist", "فنان الألبوم"],
+    ["Album Not Found", "لم يتم العثور على الألبوم"],
+    ["Album Order", "ترتيب الألبومات"],
+    ["Albums", "الألبومات"],
+    ["All Songs", "كل الأغاني"],
+    ["All artwork cache cleared", "تم مسح ذاكرة الغلاف المؤقتة بالكامل"],
+    ["All files", "كل الملفات"],
+    ["Already in {}", "موجود بالفعل في {}"],
+    ["Alternative", "بديل"],
+    [
+      "An audio export is already running. Wait for it or cancel it first.",
+      "يجري تصدير صوتي حالياً. انتظر حتى ينتهي، أو ألغِه أولاً."
+    ],
+    [
+      "An audio export is already running. You can cancel it below the search bar.",
+      "يجري تصدير صوتي حالياً. يمكنك إلغاؤه أسفل مربع البحث."
+    ],
+    ["Appearance", "المظهر"],
+    ["Artist", "الفنان"],
+    ["Artist Not Found", "لم يتم العثور على الفنان"],
+    ["Artist album sections", "قسم ألبومات الفنان"],
+    ["Artist albums", "ألبومات الفنان"],
+    ["Artists", "الفنانون"],
+    ["Artwork Cache", "ذاكرة الغلاف المؤقتة"],
+    ["Artwork preservation check failed.", "فشل فحص الحفاظ على الغلاف."],
+    ["Artwork verification failed.", "فشل التحقق من الغلاف."],
+    ["Audio Copy", "نسخة صوتية"],
+    ["Audio Export Progress", "تقدم التصدير الصوتي"],
+    ["Audio Files", "ملف صوتي"],
+    ["Audio copy saved", "تم حفظ النسخة الصوتية"],
+    ["Audio file", "ملفات صوتية"],
+    [
+      "Audio preservation check failed. The original has not been changed.",
+      "فشل فحص الحفاظ على الصوت. الملف الأصلي لم يتغير."
+    ],
+    ["Audio processing produced an invalid sample.", "أنتجت معالجة الصوت عينات غير صالحة."],
+    ["Audio verification failed.", "فشل التحقق من الصوت."],
+    ["Back", "رجوع"],
+    ["Back / Cancel", "رجوع / إلغاء"],
+    ["Back 5 seconds", "الرجوع 5 ثوانٍ"],
+    ["Back to Queue", "العودة إلى قائمة الانتظار"],
+    ["Backspace", "Backspace"],
+    ["Bars", "أشرطة"],
+    ["Bass Boost", "تعزيز الجهير"],
+    ["Blend Width", "عرض المزج"],
+    [
+      "Blend colours across the visualizer. Turn off to use shades of your accent colour.",
+      "يمزج الألوان عبر المصوّر المرئي. عند إيقافه تُستخدم درجات من لون التمييز."
+    ],
+    ["Cache: Unlimited", "الذاكرة المؤقتة: غير محدودة"],
+    ["Cache: {}", "الذاكرة المؤقتة: {}"],
+    ["Cached artwork size", "حجم ذاكرة الغلاف المؤقتة"],
+    [
+      "Cached artwork will be rebuilt as you browse. Your music, library, playlists and settings are kept.",
+      "تُعاد إنشاء الأغلفة المخزنة مؤقتاً أثناء التصفح. تبقى موسيقاك ومكتبتك وقوائم التشغيل والإعدادات كما هي."
+    ],
+    ["Cancel", "إلغاء"],
+    ["Cancel Export", "إلغاء التصدير"],
+    ["Cancelling export...", "جارٍ إلغاء التصدير..."],
+    ["Change Artwork", "تغيير الغلاف"],
+    ["Change Artwork...", "تغيير الغلاف..."],
+    ["Change button for {}", "تغيير زر {}"],
+    ["Changes are saved into the audio file.", "تُحفظ التغييرات في الملف الصوتي."],
+    [
+      {"parts": [
+        "Changes take effect when you choose Save. Player-only bindings keep their context; text fields and ",
+        "control navigation remain protected."
+      ]},
+      {"parts": [
+        "تُطبَّق التغييرات عند اختيار حفظ. تحتفظ تعيينات المفاتيح الخاصة بالمشغّل فقط بنطاقها الأصلي، وتبقى حقول ",
+        "النص والتنقل بوحدة التحكم محمية."
+      ]}
+    ],
+    ["Changes tempo and pitch without changing the other.", "غيّر الإيقاع أو طبقة الصوت دون التأثير على الآخر."],
+    ["Channels", "القنوات"],
+    ["Check the trim range, channel count, speed and pitch.", "تحقق من نطاق القص وعدد القنوات والسرعة وطبقة الصوت."],
+    ["Checking MP3 Peaks", "جارٍ فحص ذروات MP3"],
+    ["Checking MP3 peaks...", "جارٍ فحص ذروات MP3..."],
+    ["Choose Mellow or Slowed", "اختر Mellow أو بطيء"],
+    ["Choose Rush or Nightcore", "اختر Rush أو Nightcore"],
+    ["Choose Vaporwave for audio files in Windows.", "اختر Vaporwave للملفات الصوتية في Windows."],
+    [
+      {"parts": [
+        "Choose a command, then press the button you want for it. If that button already has a job, the two ",
+        "commands trade places. The D-pad and left stick always move around."
+      ]},
+      {"parts": [
+        "اختر أمراً، ثم اضغط الزر الذي تريد استخدامه له. إذا كان للزر وظيفة بالفعل، يتبادل الأمران مكانيهما. ",
+        "تبقى لوحة الاتجاهات والعصا اليسرى للتنقل دائماً."
+      ]}
+    ],
+    [
+      {"parts": [
+        "Choose a key to replace it, or add an alternative. Escape cancels key capture. Seek: 5 seconds per ",
+        "press, 2-second steps while held. Volume: 5% steps."
+      ]},
+      {"parts": [
+        "اختر مفتاحاً لاستبداله، أو أضف مفتاحاً بديلاً. اضغط Escape لإلغاء التقاط المفتاح. التقديم والترجيع: ",
+        "ضغطة واحدة 5 ثوانٍ، والضغط المستمر 2 ثانية لكل خطوة. مستوى الصوت: 5% لكل خطوة."
+      ]}
+    ],
+    [
+      "Choose a new filename. Existing files are never overwritten.",
+      "اختر اسم ملف جديداً. لا يتم استبدال الملفات الموجودة أبداً."
+    ],
+    ["Choose a preset, then adjust its speed and pitch.", "اختر إعداداً مسبقاً، ثم اضبط سرعته وطبقة صوته."],
+    ["Choose a start before the end, within the track duration.", "اختر نقطة بداية قبل النهاية، ضمن طول المقطع."],
+    ["Choose a visualizer profile", "اختر ملف تعريف المصوّر المرئي"],
+    ["Choose an image...", "اختر صورة..."],
+    [
+      "Choose another key. Modifier-only and reserved system keys stay available.",
+      "اختر مفتاحاً آخر. لا تزال مفاتيح التعديل المنفردة ومفاتيح النظام المحجوزة متاحة."
+    ],
+    ["Choose audio files to play", "اختر ملفات صوتية لتشغيلها"],
+    ["Choose from the songs in this playlist", "اختر من أغاني قائمة التشغيل هذه"],
+    ["Choose the language Vaporwave uses.", "اختر اللغة التي يستخدمها Vaporwave."],
+    ["Choose the maximum artwork cache stored on disk", "اختر الحجم الأقصى لذاكرة الغلاف المؤقتة المحفوظة على القرص"],
+    ["Choose the part to keep.", "اختر الجزء الذي تريد الاحتفاظ به."],
+    ["Classical", "كلاسيكي"],
+    ["Clear", "مسح"],
+    ["Clear Cache", "مسح الذاكرة المؤقتة"],
+    ["Clear Upcoming", "مسح التشغيل التالي"],
+    ["Clear artwork cache?", "هل تريد مسح ذاكرة الغلاف المؤقتة؟"],
+    [
+      "Clear cached artwork; keep your music, playlists and settings",
+      "يمسح الأغلفة المخزنة مؤقتاً؛ تبقى موسيقاك وقوائم التشغيل والإعدادات كما هي"
+    ],
+    ["Clear search", "مسح البحث"],
+    ["Click to change this key", "انقر لتغيير هذا المفتاح"],
+    ["Click to reverse the order", "انقر لعكس الترتيب"],
+    ["Close", "إغلاق"],
+    ["Close Lyrics", "إغلاق كلمات الأغنية"],
+    ["Close Now Playing", "إغلاق Now Playing"],
+    ["Close Transformer", "إغلاق Transformer"],
+    ["Close panel", "إغلاق اللوحة"],
+    ["Close the full-screen player", "إغلاق المشغّل بملء الشاشة"],
+    ["Close track editor", "إغلاق محرر المقطع"],
+    ["Close track information", "إغلاق معلومات المقطع"],
+    ["Colour", "اللون"],
+    ["Colour as hex", "اللون السداسي عشري"],
+    ["Content", "المحتوى"],
+    ["Context Menu", "قائمة السياق"],
+    ["Controller", "وحدة التحكم"],
+    ["Controller buttons saved", "تم حفظ أزرار وحدة التحكم"],
+    ["Copy Path", "نسخ المسار"],
+    [
+      "Copy saved. Some processed peaks exceeded full scale and were clipped.",
+      "تم حفظ النسخة. تجاوزت بعض الذروات بعد المعالجة المستوى الأقصى وتم قصّها."
+    ],
+    [
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Use, modify and redistribute Vaporwave's original ",
+        "source code, including in closed-source products, under the conditions below. Third-party components ",
+        "retain their own licenses."
+      ]},
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). يمكنك استخدام الشيفرة المصدرية الأصلية لـ ",
+        "Vaporwave وتعديلها وإعادة توزيعها، بما في ذلك في المنتجات المغلقة، وفق الشروط أدناه. تحتفظ مكونات ",
+        "الجهات الخارجية برخصها الخاصة."
+      ]}
+    ],
+    ["Could not copy path", "تعذر نسخ المسار"],
+    ["Could not copy text", "تعذر نسخ النص"],
+    ["Could not create a file in the destination folder.", "تعذر إنشاء ملف في المجلد الوجهة."],
+    ["Could not create a temporary file identity.", "تعذر إنشاء معرّف ملف مؤقت."],
+    [
+      "Could not create a working copy beside the audio file. Check free space and folder permissions.",
+      "تعذر إنشاء نسخة عمل بجوار الملف الصوتي. تحقق من المساحة الفارغة وأذونات المجلد."
+    ],
+    ["Could not create an export identity.", "تعذر إنشاء معرّف التصدير."],
+    [
+      "Could not delete this file. Nothing was removed from your library.",
+      "تعذر حذف هذا الملف. لم تتم إزالة أي شيء من مكتبتك."
+    ],
+    [
+      "Could not delete this track. Nothing was removed from your library.",
+      "تعذر حذف هذا المقطع. لم تتم إزالة أي شيء من مكتبتك."
+    ],
+    ["Could not encode or write the exported audio.", "تعذر ترميز الصوت المصدّر أو كتابته."],
+    [
+      "Could not finish saving. Check the folder and choose a new filename.",
+      "تعذر إكمال الحفظ. تحقق من المجلد واختر اسم ملف جديداً."
+    ],
+    ["Could not flush the replacement file to disk.", "تعذر كتابة الملف البديل على القرص."],
+    ["Could not format a temporary file identity.", "تعذر تنسيق معرّف الملف المؤقت."],
+    ["Could not initialise audio verification.", "تعذر بدء التحقق من الصوت."],
+    ["Could not inspect the audio file.", "تعذر فحص الملف الصوتي."],
+    ["Could not inspect the network file.", "تعذر فحص ملف الشبكة."],
+    [
+      "Could not move this file to the Recycle Bin. The original was kept.",
+      "تعذر نقل هذا الملف إلى سلة المحذوفات. بقي الملف الأصلي محفوظاً."
+    ],
+    ["Could not name the export.", "تعذر تسمية التصدير."],
+    ["Could not open the network file for deletion.", "تعذر فتح ملف الشبكة لحذفه."],
+    ["Could not open the new copy for metadata.", "تعذر فتح النسخة الجديدة لكتابة البيانات الوصفية."],
+    [
+      "Could not open the preview audio output. Main playback is unchanged.",
+      "تعذر فتح مخرج الصوت للمعاينة. لم يتغير التشغيل الرئيسي."
+    ],
+    ["Could not open the source audio.", "تعذر فتح الصوت المصدر."],
+    ["Could not open the working copy.", "تعذر فتح نسخة العمل."],
+    ["Could not permanently delete the network file.", "تعذر حذف ملف الشبكة نهائياً."],
+    ["Could not read audio for verification.", "تعذر قراءة الصوت للتحقق."],
+    ["Could not read preview audio. Main playback is unchanged.", "تعذر قراءة صوت المعاينة. لم يتغير التشغيل الرئيسي."],
+    ["Could not read the complete audio container.", "تعذر قراءة حاوية الصوت بالكامل."],
+    ["Could not read the preview audio.", "تعذر قراءة صوت المعاينة."],
+    ["Could not read the source audio.", "تعذر قراءة الصوت المصدر."],
+    ["Could not read the waveform audio.", "تعذر قراءة الصوت لرسم الموجة."],
+    ["Could not reopen the source audio.", "تعذر إعادة فتح الصوت المصدر."],
+    [
+      "Could not restore to the original location. Nothing was overwritten.",
+      "تعذر الاستعادة إلى الموقع الأصلي. لم يتم استبدال أي شيء."
+    ],
+    ["Could not save metadata to the new copy.", "تعذر حفظ البيانات الوصفية في النسخة الجديدة."],
+    ["Could not save the working copy.", "تعذر حفظ نسخة العمل."],
+    ["Could not seek to the source start.", "تعذر الانتقال إلى بداية الصوت المصدر."],
+    ["Could not seek to the trim start.", "تعذر الانتقال إلى بداية القص."],
+    ["Could not show this file in File Explorer", "تعذر إظهار هذا الملف في مستكشف الملفات"],
+    ["Could not start restoring this track.", "تعذر بدء استعادة هذا المقطع."],
+    ["Could not verify the encoded MP3 copy.", "تعذر التحقق من نسخة MP3 المرمّزة."],
+    [
+      "Could not verify the restored copy. The recovery copy was kept.",
+      "تعذر التحقق من النسخة المستعادة. بقيت نسخة الاسترداد محفوظة."
+    ],
+    ["Couldn't open that file", "تعذر فتح هذا الملف"],
+    ["Couldn't play \"{}\"", "تعذر تشغيل \"{}\""],
+    ["Create", "إنشاء"],
+    ["Create an empty playlist", "إنشاء قائمة تشغيل فارغة"],
+    [
+      "Create one here, or use \"Add to playlist\" on any song.",
+      "أنشئ واحدة هنا، أو استخدم \"إضافة إلى قائمة تشغيل\" على أي أغنية."
+    ],
+    ["Created \"{}\"", "تم إنشاء \"{}\""],
+    ["Crop Artwork", "قص الغلاف"],
+    ["Custom", "مخصص"],
+    ["Customize Controller", "تخصيص وحدة التحكم"],
+    ["Customize Shortcuts", "تخصيص الاختصارات"],
+    ["Dark", "داكن"],
+    ["Date Added", "تاريخ الإضافة"],
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "يفك ترميز ملفات AAC وM4A باستخدام الترميزات المضمّنة في Windows."
+    ],
+    ["Decodes Ogg Vorbis files.", "يفك ترميز ملفات Ogg Vorbis."],
+    ["Default", "الافتراضي"]
+  ]
+}

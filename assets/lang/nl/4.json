@@ -1,0 +1,303 @@
+{
+  "strings": [
+    ["Set Default", "Als standaard instellen"],
+    ["Set End", "Einde instellen"],
+    ["Set Start", "Begin instellen"],
+    ["Settings", "Instellingen"],
+    ["Shift", "Shift"],
+    ["Shortcuts", "Sneltoetsen"],
+    ["Shortcuts saved", "Sneltoetsen opgeslagen"],
+    ["Shortest First", "Kortste eerst"],
+    ["Show Saved Copy in Explorer", "Opgeslagen kopie tonen in Verkenner"],
+    ["Show in Explorer", "Tonen in Verkenner"],
+    ["Show in File Explorer", "Tonen in Verkenner"],
+    ["Show or hide expanded tuning", "Uitgebreide afstemming tonen of verbergen"],
+    ["Show or hide visualizer tuner", "Visualizer-tuner tonen of verbergen"],
+    ["Show the Visualizer Tuner controls in FX Studio.", "Toont de bediening van de visualizer-tuner in FX Studio."],
+    ["Showing {} of {} songs", "{} van {} nummers worden getoond"],
+    ["Shuffle", "Willekeurig"],
+    ["Size", "Grootte"],
+    ["Skip Intro", "Intro overslaan"],
+    ["Slider", "Schuifregelaar"],
+    ["Slow modes", "Trage modi"],
+    ["Slowed", "Vertraagd"],
+    ["Software and Fonts in Vaporwave", "Software en lettertypen in Vaporwave"],
+    [
+      "Some cache files could not be cleared. Try again.",
+      "Sommige cachebestanden konden niet worden gewist. Probeer het opnieuw."
+    ],
+    [
+      "Some of the player's button shapes (shuffle, repeat, favourite and others).",
+      "Enkele vormen van de spelerknoppen (willekeurig, herhalen, favoriet en andere)."
+    ],
+    ["Songs", "Nummers"],
+    ["Songs appear here as they are found.", "Nummers verschijnen hier zodra ze worden gevonden."],
+    ["Sort by", "Sorteren op"],
+    ["Space", "Spatie"],
+    ["Spectrum of the playing song", "Spectrum van het nummer dat wordt afgespeeld"],
+    ["Speed", "Snelheid"],
+    ["Speed and pitch linked", "Snelheid en toonhoogte gekoppeld"],
+    ["Speed and pitch not linked", "Snelheid en toonhoogte niet gekoppeld"],
+    ["Spotlight", "Uitgelicht"],
+    ["Start", "Begin"],
+    ["Stereo", "Stereo"],
+    ["Switch", "Wisselen"],
+    ["System", "Systeem"],
+    ["Tempo & Pitch", "Tempo en toonhoogte"],
+    [
+      "Text fields, menus, sliders and hardware media keys keep their controls.",
+      "Tekstvelden, menu's, schuifregelaars en hardwaremediatoetsen behouden hun bediening."
+    ],
+    ["That picture could not be opened", "Die afbeelding kon niet worden geopend"],
+    ["That picture could not be shown", "Die afbeelding kon niet worden getoond"],
+    ["That song is no longer in the library", "Dat nummer staat niet meer in de bibliotheek"],
+    ["That song is no longer in the playlist", "Dat nummer staat niet meer in de afspeellijst"],
+    ["The artwork could not be prepared.", "De hoes kon niet worden voorbereid."],
+    ["The artwork is empty or too large.", "De hoes is leeg of te groot."],
+    ["The audio file is locked by another application.", "Het audiobestand is vergrendeld door een andere toepassing."],
+    ["The audio file is locked or unavailable.", "Het audiobestand is vergrendeld of niet beschikbaar."],
+    ["The audio file is read-only.", "Het audiobestand is alleen-lezen."],
+    [
+      "The bar's buttons and sliders take the cover's colour too.",
+      "De knoppen en schuifregelaars van de balk nemen ook de kleur van de hoes over."
+    ],
+    [
+      "The fast Fourier transform used by Signalsmith Stretch.",
+      "De snelle Fouriertransformatie die Signalsmith Stretch gebruikt."
+    ],
+    [
+      "The file can be restored from the Windows Recycle Bin.",
+      "Het bestand kan worden hersteld vanuit de Prullenbak van Windows."
+    ],
+    [
+      "The file cannot represent one or more edited fields.",
+      "Het bestand kan een of meer bewerkte velden niet weergeven."
+    ],
+    [
+      "The file changed outside Vaporwave. Close and reopen the editor before saving.",
+      "Het bestand is buiten Vaporwave gewijzigd. Sluit de editor en open hem opnieuw voordat je opslaat."
+    ],
+    [
+      "The file could not be read or is being changed by another application.",
+      "Het bestand kon niet worden gelezen of wordt door een andere toepassing gewijzigd."
+    ],
+    [
+      "The file's metadata could not be read safely.",
+      "De metagegevens van het bestand konden niet veilig worden gelezen."
+    ],
+    [
+      "The filename extension must match the selected format.",
+      "De bestandsextensie moet overeenkomen met het gekozen formaat."
+    ],
+    [
+      "The filename is chosen separately in the next window.",
+      "De bestandsnaam wordt apart gekozen in het volgende venster."
+    ],
+    ["The handwritten font of the start-up animation.", "Het handgeschreven lettertype van de opstartanimatie."],
+    [
+      "The original changed while saving. Reopen the editor before trying again.",
+      "Het origineel is gewijzigd tijdens het opslaan. Open de editor opnieuw voordat je het nogmaals probeert."
+    ],
+    [
+      "The original folder is unavailable. Reconnect the network drive and try again.",
+      "De oorspronkelijke map is niet beschikbaar. Sluit de netwerkschijf opnieuw aan en probeer het opnieuw."
+    ],
+    ["The picture could not be saved", "De afbeelding kon niet worden opgeslagen"],
+    [
+      "The recovery copy is unavailable. It may have been removed from the Recycle Bin.",
+      "De herstelkopie is niet beschikbaar. Mogelijk is hij uit de Prullenbak verwijderd."
+    ],
+    ["The saved metadata failed validation.", "De opgeslagen metagegevens hebben de validatie niet doorstaan."],
+    ["The selected region is too short.", "Het geselecteerde gebied is te kort."],
+    [
+      "The source audio ended unexpectedly or could not be read.",
+      "De bronaudio eindigde onverwacht of kon niet worden gelezen."
+    ],
+    ["The source changed during MP3 export.", "De bron is gewijzigd tijdens het MP3-exporteren."],
+    [
+      "The source changed during export. Please try again.",
+      "De bron is gewijzigd tijdens het exporteren. Probeer het opnieuw."
+    ],
+    [
+      "The source duration changed. Reopen Export Audio.",
+      "De duur van de bron is gewijzigd. Open Audio exporteren opnieuw."
+    ],
+    [
+      "The text of this license is not available in this build.",
+      "De tekst van deze licentie is niet beschikbaar in deze versie."
+    ],
+    ["The trim end is beyond the playable audio.", "Het einde van de knip ligt voorbij de afspeelbare audio."],
+    ["The trim start is beyond the playable audio.", "Het begin van de knip ligt voorbij de afspeelbare audio."],
+    ["Theme", "Thema"],
+    ["There are no changes to save.", "Er zijn geen wijzigingen om op te slaan."],
+    ["This MP3 export is too long.", "Deze MP3-export is te lang."],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than our transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "Deze MP3 heeft meer piekcorrectie nodig dan onze transparante exportlimiet toestaat. Sla op als FLAC om ",
+        "je verwerkte audio te behouden of ga terug naar bewerken."
+      ]}
+    ],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than the transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "Deze MP3 heeft meer piekcorrectie nodig dan de transparante exportlimiet toestaat. Sla op als FLAC om ",
+        "je verwerkte audio te behouden of ga terug naar bewerken."
+      ]}
+    ],
+    [
+      "This MP3 needs more peak correction. Save as FLAC to keep your edited audio.",
+      "Deze MP3 heeft meer piekcorrectie nodig. Sla op als FLAC om je bewerkte audio te behouden."
+    ],
+    ["This Playlist Is Empty", "Deze afspeellijst is leeg"],
+    ["This file cannot store the replacement artwork.", "Dit bestand kan de vervangende hoes niet opslaan."],
+    ["This file has no verifiable audio payload.", "Dit bestand heeft geen verifieerbare audiopayload."],
+    [
+      "This file will not go to the Recycle Bin. It cannot be restored through Vaporwave or the Windows Recycle Bin.",
+      {"parts": [
+        "Dit bestand gaat niet naar de Prullenbak. Het kan niet worden hersteld via Vaporwave of via de ",
+        "Prullenbak van Windows."
+      ]}
+    ],
+    ["This format cannot be exported.", "Dit formaat kan niet worden geëxporteerd."],
+    ["This group is no longer in the library", "Deze groep staat niet meer in de bibliotheek"],
+    ["This playlist no longer exists", "Deze afspeellijst bestaat niet meer"],
+    ["This recovery record is unavailable.", "Dit herstelrecord is niet beschikbaar."],
+    ["Title", "Titel"],
+    ["Title bar", "Titelbalk"],
+    ["Toggle expanded tuning", "Uitgebreide afstemming omschakelen"],
+    ["Toggle visualizer tuner", "Visualizer-tuner omschakelen"],
+    ["Track Details", "Nummerdetails"],
+    ["Track Editor", "Nummereditor"],
+    ["Track Information", "Nummerinformatie"],
+    ["Track Number", "Nummernummer"],
+    ["Track Order", "Nummervolgorde"],
+    ["Track Recovery", "Nummerherstel"],
+    ["Track Title", "Nummertitel"],
+    [
+      "Track and disc numbers must be 1 to 9999, or blank to remove them.",
+      "Nummer- en schijfnummers moeten tussen 1 en 9999 liggen, of leeg zijn om ze te verwijderen."
+    ],
+    ["Track controls", "Nummerbediening"],
+    ["Track moved to the Recycle Bin", "Nummer naar de Prullenbak verplaatst"],
+    ["Track permanently deleted", "Nummer permanent verwijderd"],
+    ["Track restored to its original location.", "Nummer hersteld op de oorspronkelijke locatie."],
+    [
+      "Track restored. Its recovery record could not be marked complete.",
+      "Nummer hersteld. Het herstelrecord kon niet als voltooid worden gemarkeerd."
+    ],
+    ["Track updated", "Nummer bijgewerkt"],
+    ["Track {}", "Nummer {}"],
+    ["Track {}, {}", "Nummer {}, {}"],
+    ["Tracks", "Nummers"],
+    ["Transformer", "Transformer"],
+    ["Treble Boost", "Hoogversterking"],
+    ["Trim Audio", "Audio bijsnijden"],
+    ["Trim End", "Einde van de knip"],
+    ["Trim Start", "Begin van de knip"],
+    ["Trim Waveform", "Golfvorm bijsnijden"],
+    ["Unassigned", "Niet toegewezen"],
+    ["Unlimited", "Onbeperkt"],
+    ["Unmute", "Dempen opheffen"],
+    ["Unsupported ID3 version.", "Niet-ondersteunde ID3-versie."],
+    ["Unsupported MP4 movie layout.", "Niet-ondersteunde MP4-filmindeling."],
+    ["Unsupported file format.", "Niet-ondersteund bestandsformaat."],
+    [
+      "Use \"Add to playlist\" on any song to fill it.",
+      "Gebruik \"Toevoegen aan afspeellijst\" bij een nummer om hem te vullen."
+    ],
+    ["Use Image", "Afbeelding gebruiken"],
+    [
+      "Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.",
+      "Gebruik JJJJ, JJJJ-MM of JJJJ-MM-DD voor de opnamedatum."
+    ],
+    ["Use key and remove conflicting binding", "Toets gebruiken en conflicterende binding verwijderen"],
+    ["Use the preview playhead", "De afspeelkop van het voorbeeld gebruiken"],
+    ["Vaporwave for Windows", "Vaporwave voor Windows"],
+    ["Variation", "Variatie"],
+    ["Version 1.0.0", "Versie 1.0.0"],
+    ["Version {}  -  {}", "Versie {}  -  {}"],
+    ["Visualizer Gradients", "Visualizer-kleurverlopen"],
+    ["Visualizer Tuner", "Visualizer-tuner"],
+    ["Vocal", "Zang"],
+    ["Volume", "Volume"],
+    ["Volume Down", "Volume omlaag"],
+    ["Volume Up", "Volume omhoog"],
+    ["WAV does not support these editing controls.", "WAV ondersteunt deze bewerkingsbediening niet."],
+    ["WAV exceeds 4 GiB. Choose FLAC.", "WAV is groter dan 4 GiB. Kies FLAC."],
+    [
+      "WAV: artwork, album artist and disc editing are unavailable.",
+      "WAV: bewerken van hoes, albumartiest en schijf is niet beschikbaar."
+    ],
+    [
+      "Waveform unavailable. Preview and trim controls still work.",
+      "Golfvorm niet beschikbaar. Voorbeeld en knipbediening werken nog steeds."
+    ],
+    [
+      "What Vaporwave is built from, and the terms that come with it",
+      "Waar Vaporwave van gemaakt is en de voorwaarden die erbij horen"
+    ],
+    ["Windows could not replace the audio file.", "Windows kon het audiobestand niet vervangen."],
+    [
+      "Windows graphics and image parts, used to draw the app and read cover art.",
+      "Grafische en beeldonderdelen van Windows, gebruikt om de app te tekenen en hoezen te lezen."
+    ],
+    ["YYYY-MM-DD (year or year-month also accepted)", "JJJJ-MM-DD (jaar of jaar-maand wordt ook geaccepteerd)"],
+    ["Year", "Jaar"],
+    [
+      "You have unsaved audio edits. Save a new copy or keep editing.",
+      "Je hebt niet-opgeslagen audiobewerkingen. Sla een nieuwe kopie op of blijf bewerken."
+    ],
+    ["You have unsaved playback preset changes.", "Je hebt niet-opgeslagen wijzigingen in afspeelpresets."],
+    ["Your Library Is Empty", "Je bibliotheek is leeg"],
+    ["Your Playlists", "Je afspeellijsten"],
+    ["Your changes have not been saved to the audio file.", "Je wijzigingen zijn niet opgeslagen in het audiobestand."],
+    ["Z to A", "Z tot A"],
+    ["Zoom", "Zoom"],
+    ["matching your search", "die overeenkomen met je zoekopdracht"],
+    ["player", "alleen speler"],
+    ["scanning {} / {}", "scannen {} / {}"],
+    ["{:.0f} ms", "{:.0f} ms"],
+    ["{:.2f}× · {} bars", "{:.2f}× · {} balken"],
+    ["{}  -  {}", "{}  -  {}"],
+    ["{} (opens submenu)", "{} (opent een submenu)"],
+    ["{} accent colour", "Accentkleur {}"],
+    ["{} albums and songs", "Albums en nummers van {}"],
+    ["{} album|{} albums", ["{} album", "{} albums"]],
+    ["{} cached artwork", "{} aan hoezen in de cache"],
+    [
+      "{} cached artwork. Some data is unavailable.",
+      "{} aan hoezen in de cache. Sommige gegevens zijn niet beschikbaar."
+    ],
+    ["{} channel|{} channels", ["{} kanaal", "{} kanalen"]],
+    ["{} displayed bars; {} measured frequency ranges", "{} weergegeven balken; {} gemeten frequentiebereiken"],
+    ["{} hr {} min", "{} u {} min"],
+    [
+      "{} is assigned to {}. Replace it below, or choose another key.",
+      "{} is toegewezen aan {}. Vervang het hieronder of kies een andere toets."
+    ],
+    ["{} is now on {}.", "{} staat nu in {}."],
+    ["{} license text", "Licentietekst van {}"],
+    ["{} min", "{} min"],
+    [
+      "{} song in your library|{} songs in your library",
+      [
+        "{} nummer in je bibliotheek",
+        "{} nummers in je bibliotheek"
+      ]
+    ],
+    ["{} songs", "Nummers van {}"],
+    ["{} song|{} songs", ["{} nummer", "{} nummers"]],
+    ["{} theme", "Thema {}"],
+    ["{}: Click to slow, arrow for options.", "{}: klik om te vertragen, de pijl opent de opties."],
+    ["{}: Click to speed up, arrow for options.", "{}: klik om te versnellen, de pijl opent de opties."],
+    ["{}: Click to switch off, arrow for options.", "{}: klik om uit te schakelen, de pijl opent de opties."],
+    ["{}: {}", "{}: {}"]
+  ]
+}

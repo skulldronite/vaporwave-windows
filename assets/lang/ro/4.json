@@ -1,0 +1,295 @@
+{
+  "strings": [
+    ["Set Default", "Setează ca implicit"],
+    ["Set End", "Setează sfârșitul"],
+    ["Set Start", "Setează începutul"],
+    ["Settings", "Setări"],
+    ["Shift", "Shift"],
+    ["Shortcuts", "Comenzi rapide"],
+    ["Shortcuts saved", "Comenzile rapide au fost salvate"],
+    ["Shortest First", "Cele mai scurte mai întâi"],
+    ["Show Saved Copy in Explorer", "Arată copia salvată în Explorer"],
+    ["Show in Explorer", "Arată în Explorer"],
+    ["Show in File Explorer", "Arată în File Explorer"],
+    ["Show or hide expanded tuning", "Afișează sau ascunde reglajul extins"],
+    ["Show or hide visualizer tuner", "Afișează sau ascunde reglajul vizualizării"],
+    ["Show the Visualizer Tuner controls in FX Studio.", "Afișează comenzile reglajului vizualizării în FX Studio."],
+    ["Showing {} of {} songs", "Se afișează {} din {} melodii"],
+    ["Shuffle", "Amestecă"],
+    ["Size", "Dimensiune"],
+    ["Skip Intro", "Sari peste intro"],
+    ["Slider", "Glisor"],
+    ["Slow modes", "Moduri lente"],
+    ["Slowed", "Încetinit"],
+    ["Software and Fonts in Vaporwave", "Programele și fonturile din Vaporwave"],
+    [
+      "Some cache files could not be cleared. Try again.",
+      "Unele fișiere din cache nu au putut fi șterse. Încearcă din nou."
+    ],
+    [
+      "Some of the player's button shapes (shuffle, repeat, favourite and others).",
+      "Unele forme ale butoanelor playerului (amestecare, repetare, favorită și altele)."
+    ],
+    ["Songs", "Melodii"],
+    ["Songs appear here as they are found.", "Melodiile apar aici pe măsură ce sunt găsite."],
+    ["Sort by", "Sortează după"],
+    ["Space", "Spațiu"],
+    ["Spectrum of the playing song", "Spectrul melodiei care se redă"],
+    ["Speed", "Viteză"],
+    ["Speed and pitch linked", "Viteza și înălțimea sunt legate"],
+    ["Speed and pitch not linked", "Viteza și înălțimea nu sunt legate"],
+    ["Spotlight", "În lumina reflectoarelor"],
+    ["Start", "Început"],
+    ["Stereo", "Stereo"],
+    ["Switch", "Comută"],
+    ["System", "Sistem"],
+    ["Tempo & Pitch", "Tempo și înălțime"],
+    [
+      "Text fields, menus, sliders and hardware media keys keep their controls.",
+      "Câmpurile de text, meniurile, glisoarele și tastele media hardware își păstrează propriile comenzi."
+    ],
+    ["That picture could not be opened", "Imaginea nu a putut fi deschisă"],
+    ["That picture could not be shown", "Imaginea nu a putut fi afișată"],
+    ["That song is no longer in the library", "Melodia nu mai este în bibliotecă"],
+    ["That song is no longer in the playlist", "Melodia nu mai este în lista de redare"],
+    ["The artwork could not be prepared.", "Coperta nu a putut fi pregătită."],
+    ["The artwork is empty or too large.", "Coperta este goală sau prea mare."],
+    ["The audio file is locked by another application.", "Fișierul audio este blocat de altă aplicație."],
+    ["The audio file is locked or unavailable.", "Fișierul audio este blocat sau indisponibil."],
+    ["The audio file is read-only.", "Fișierul audio este doar în citire."],
+    [
+      "The bar's buttons and sliders take the cover's colour too.",
+      "Butoanele și glisoarele barei preiau și ele culoarea copertei."
+    ],
+    [
+      "The fast Fourier transform used by Signalsmith Stretch.",
+      "Transformata Fourier rapidă folosită de Signalsmith Stretch."
+    ],
+    [
+      "The file can be restored from the Windows Recycle Bin.",
+      "Fișierul poate fi restaurat din Coșul de reciclare Windows."
+    ],
+    [
+      "The file cannot represent one or more edited fields.",
+      "Fișierul nu poate reprezenta unul sau mai multe câmpuri editate."
+    ],
+    [
+      "The file changed outside Vaporwave. Close and reopen the editor before saving.",
+      "Fișierul a fost modificat în afara Vaporwave. Închide și redeschide editorul înainte de a salva."
+    ],
+    [
+      "The file could not be read or is being changed by another application.",
+      "Fișierul nu a putut fi citit sau este modificat de altă aplicație."
+    ],
+    ["The file's metadata could not be read safely.", "Metadatele fișierului nu au putut fi citite în siguranță."],
+    [
+      "The filename extension must match the selected format.",
+      "Extensia numelui de fișier trebuie să corespundă formatului ales."
+    ],
+    [
+      "The filename is chosen separately in the next window.",
+      "Numele fișierului se alege separat în fereastra următoare."
+    ],
+    ["The handwritten font of the start-up animation.", "Fontul scris de mână al animației de început."],
+    [
+      "The original changed while saving. Reopen the editor before trying again.",
+      "Originalul s-a schimbat în timpul salvării. Redeschide editorul înainte de a încerca din nou."
+    ],
+    [
+      "The original folder is unavailable. Reconnect the network drive and try again.",
+      "Folderul inițial nu este disponibil. Reconectează unitatea din rețea și încearcă din nou."
+    ],
+    ["The picture could not be saved", "Imaginea nu a putut fi salvată"],
+    [
+      "The recovery copy is unavailable. It may have been removed from the Recycle Bin.",
+      "Copia de recuperare nu este disponibilă. Este posibil să fi fost eliminată din Coșul de reciclare."
+    ],
+    ["The saved metadata failed validation.", "Metadatele salvate nu au trecut validarea."],
+    ["The selected region is too short.", "Zona selectată este prea scurtă."],
+    [
+      "The source audio ended unexpectedly or could not be read.",
+      "Sunetul sursă s-a încheiat neașteptat sau nu a putut fi citit."
+    ],
+    ["The source changed during MP3 export.", "Sursa s-a schimbat în timpul exportării MP3."],
+    [
+      "The source changed during export. Please try again.",
+      "Sursa s-a schimbat în timpul exportării. Încearcă din nou."
+    ],
+    ["The source duration changed. Reopen Export Audio.", "Durata sursei s-a schimbat. Redeschide Exportă audio."],
+    [
+      "The text of this license is not available in this build.",
+      "Textul acestei licențe nu este disponibil în această versiune."
+    ],
+    ["The trim end is beyond the playable audio.", "Sfârșitul tăierii depășește sunetul redabil."],
+    ["The trim start is beyond the playable audio.", "Începutul tăierii depășește sunetul redabil."],
+    ["Theme", "Temă"],
+    ["There are no changes to save.", "Nu există modificări de salvat."],
+    ["This MP3 export is too long.", "Această exportare MP3 este prea lungă."],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than our transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "Acest MP3 necesită o corecție a vârfurilor mai mare decât permite limita noastră de exportare ",
+        "transparentă. Salvează în format FLAC pentru a păstra sunetul procesat sau revino la editare."
+      ]}
+    ],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than the transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "Acest MP3 necesită o corecție a vârfurilor mai mare decât permite limita de exportare transparentă. ",
+        "Salvează în format FLAC pentru a păstra sunetul procesat sau revino la editare."
+      ]}
+    ],
+    [
+      "This MP3 needs more peak correction. Save as FLAC to keep your edited audio.",
+      "Acest MP3 necesită mai multă corecție a vârfurilor. Salvează în format FLAC pentru a păstra sunetul editat."
+    ],
+    ["This Playlist Is Empty", "Această listă de redare este goală"],
+    ["This file cannot store the replacement artwork.", "Acest fișier nu poate stoca coperta de înlocuire."],
+    ["This file has no verifiable audio payload.", "Acest fișier nu are date audio verificabile."],
+    [
+      "This file will not go to the Recycle Bin. It cannot be restored through Vaporwave or the Windows Recycle Bin.",
+      {"parts": [
+        "Acest fișier nu va ajunge în Coșul de reciclare. Nu poate fi restaurat prin Vaporwave sau din Coșul de ",
+        "reciclare Windows."
+      ]}
+    ],
+    ["This format cannot be exported.", "Acest format nu poate fi exportat."],
+    ["This group is no longer in the library", "Acest grup nu mai este în bibliotecă"],
+    ["This playlist no longer exists", "Această listă de redare nu mai există"],
+    ["This recovery record is unavailable.", "Această înregistrare de recuperare nu este disponibilă."],
+    ["Title", "Titlu"],
+    ["Title bar", "Bara de titlu"],
+    ["Toggle expanded tuning", "Comută reglajul extins"],
+    ["Toggle visualizer tuner", "Comută reglajul vizualizării"],
+    ["Track Details", "Detaliile piesei"],
+    ["Track Editor", "Editor de piese"],
+    ["Track Information", "Informații despre piesă"],
+    ["Track Number", "Numărul piesei"],
+    ["Track Order", "Ordinea pieselor"],
+    ["Track Recovery", "Recuperarea piesei"],
+    ["Track Title", "Titlul piesei"],
+    [
+      "Track and disc numbers must be 1 to 9999, or blank to remove them.",
+      "Numerele piesei și ale discului trebuie să fie între 1 și 9999 sau goale pentru a fi eliminate."
+    ],
+    ["Track controls", "Comenzile piesei"],
+    ["Track moved to the Recycle Bin", "Piesa a fost mutată în Coșul de reciclare"],
+    ["Track permanently deleted", "Piesa a fost ștearsă definitiv"],
+    ["Track restored to its original location.", "Piesa a fost restaurată în locația inițială."],
+    [
+      "Track restored. Its recovery record could not be marked complete.",
+      "Piesa a fost restaurată. Înregistrarea ei de recuperare nu a putut fi marcată ca finalizată."
+    ],
+    ["Track updated", "Piesa a fost actualizată"],
+    ["Track {}", "Piesa {}"],
+    ["Track {}, {}", "Piesa {}, {}"],
+    ["Tracks", "Piese"],
+    ["Transformer", "Transformer"],
+    ["Treble Boost", "Accentuare înalte"],
+    ["Trim Audio", "Taie sunetul"],
+    ["Trim End", "Sfârșitul tăierii"],
+    ["Trim Start", "Începutul tăierii"],
+    ["Trim Waveform", "Taie forma de undă"],
+    ["Unassigned", "Neatribuit"],
+    ["Unlimited", "Nelimitat"],
+    ["Unmute", "Activează sunetul"],
+    ["Unsupported ID3 version.", "Versiunea ID3 nu este acceptată."],
+    ["Unsupported MP4 movie layout.", "Structura filmului MP4 nu este acceptată."],
+    ["Unsupported file format.", "Formatul de fișier nu este acceptat."],
+    [
+      "Use \"Add to playlist\" on any song to fill it.",
+      "Folosește „Adaugă în lista de redare” la orice melodie pentru a o popula."
+    ],
+    ["Use Image", "Folosește imaginea"],
+    [
+      "Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.",
+      "Folosește AAAA, AAAA-LL sau AAAA-LL-ZZ pentru data înregistrării."
+    ],
+    ["Use key and remove conflicting binding", "Folosește tasta și elimină asocierea în conflict"],
+    ["Use the preview playhead", "Folosește poziția de redare a previzualizării"],
+    ["Vaporwave for Windows", "Vaporwave pentru Windows"],
+    ["Variation", "Variație"],
+    ["Version 1.0.0", "Versiunea 1.0.0"],
+    ["Version {}  -  {}", "Versiunea {}  -  {}"],
+    ["Visualizer Gradients", "Gradientele vizualizării"],
+    ["Visualizer Tuner", "Reglajul vizualizării"],
+    ["Vocal", "Voce"],
+    ["Volume", "Volum"],
+    ["Volume Down", "Redu volumul"],
+    ["Volume Up", "Crește volumul"],
+    ["WAV does not support these editing controls.", "WAV nu acceptă aceste comenzi de editare."],
+    ["WAV exceeds 4 GiB. Choose FLAC.", "WAV depășește 4 GiB. Alege FLAC."],
+    [
+      "WAV: artwork, album artist and disc editing are unavailable.",
+      "WAV: editarea copertei, a artistului albumului și a discului nu este disponibilă."
+    ],
+    [
+      "Waveform unavailable. Preview and trim controls still work.",
+      "Forma de undă nu este disponibilă. Previzualizarea și comenzile de tăiere funcționează în continuare."
+    ],
+    [
+      "What Vaporwave is built from, and the terms that come with it",
+      "Din ce este construit Vaporwave și termenii care îl însoțesc"
+    ],
+    ["Windows could not replace the audio file.", "Windows nu a putut înlocui fișierul audio."],
+    [
+      "Windows graphics and image parts, used to draw the app and read cover art.",
+      "Componentele grafice și de imagine din Windows folosite pentru desenarea aplicației și citirea copertelor."
+    ],
+    ["YYYY-MM-DD (year or year-month also accepted)", "AAAA-LL-ZZ (se acceptă și anul sau an-lună)"],
+    ["Year", "An"],
+    [
+      "You have unsaved audio edits. Save a new copy or keep editing.",
+      "Ai editări audio nesalvate. Salvează o copie nouă sau continuă editarea."
+    ],
+    ["You have unsaved playback preset changes.", "Ai modificări nesalvate ale presetărilor de redare."],
+    ["Your Library Is Empty", "Biblioteca ta este goală"],
+    ["Your Playlists", "Listele tale de redare"],
+    ["Your changes have not been saved to the audio file.", "Modificările tale nu au fost salvate în fișierul audio."],
+    ["Z to A", "Z–A"],
+    ["Zoom", "Zoom"],
+    ["matching your search", "care se potrivesc căutării"],
+    ["player", "doar player"],
+    ["scanning {} / {}", "se scanează {} / {}"],
+    ["{:.0f} ms", "{:.0f} ms"],
+    ["{:.2f}× · {} bars", "{:.2f}× · {} bare"],
+    ["{}  -  {}", "{}  -  {}"],
+    ["{} (opens submenu)", "{} (deschide un submeniu)"],
+    ["{} accent colour", "Culoarea de accent {}"],
+    ["{} albums and songs", "Albume și melodii de {}"],
+    ["{} album|{} albums", ["{} album", "{} albume", "{} de albume"]],
+    ["{} cached artwork", "{} coperte în cache"],
+    ["{} cached artwork. Some data is unavailable.", "{} coperte în cache. Unele date nu sunt disponibile."],
+    ["{} channel|{} channels", ["{} canal", "{} canale", "{} de canale"]],
+    ["{} displayed bars; {} measured frequency ranges", "{} bare afișate; {} intervale de frecvență măsurate"],
+    ["{} hr {} min", "{} h {} min"],
+    [
+      "{} is assigned to {}. Replace it below, or choose another key.",
+      "{} este atribuită lui {}. Înlocuiește-o mai jos sau alege altă tastă."
+    ],
+    ["{} is now on {}.", "{} este acum în {}."],
+    ["{} license text", "Textul licenței {}"],
+    ["{} min", "{} min"],
+    [
+      "{} song in your library|{} songs in your library",
+      [
+        "{} melodie în bibliotecă",
+        "{} melodii în bibliotecă",
+        "{} de melodii în bibliotecă"
+      ]
+    ],
+    ["{} songs", "Melodii de {}"],
+    ["{} song|{} songs", ["{} melodie", "{} melodii", "{} de melodii"]],
+    ["{} theme", "Tema {}"],
+    ["{}: Click to slow, arrow for options.", "{}: fă clic pentru a încetini, săgeata deschide opțiunile."],
+    ["{}: Click to speed up, arrow for options.", "{}: fă clic pentru a accelera, săgeata deschide opțiunile."],
+    ["{}: Click to switch off, arrow for options.", "{}: fă clic pentru a dezactiva, săgeata deschide opțiunile."],
+    ["{}: {}", "{}: {}"]
+  ]
+}

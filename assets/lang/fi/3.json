@@ -1,0 +1,251 @@
+{
+  "strings": [
+    [
+      "Not linked: Speed and pitch move separately. Click to link.",
+      "Ei yhdistetty: nopeus ja äänenkorkeus liikkuvat erikseen. Yhdistä napsauttamalla."
+    ],
+    ["Nothing Here Yet", "Täällä ei ole vielä mitään"],
+    ["Nothing Playing", "Mitään ei soi"],
+    ["Nothing Yet", "Ei vielä mitään"],
+    [
+      "Nothing found for \"{}\". Try fewer or different words.",
+      "Haulla \"{}\" ei löytynyt mitään. Kokeile vähemmän tai eri sanoja."
+    ],
+    ["Now Playing", "Now Playing"],
+    ["Now Playing takes its accent from the song's cover.", "Now Playing ottaa korostusvärinsä kappaleen kannesta."],
+    ["Now playing", "Nyt soi"],
+    ["Off", "Pois"],
+    ["Oldest First", "Vanhin ensin"],
+    ["Only individual audio files can be deleted.", "Vain yksittäisiä äänitiedostoja voi poistaa."],
+    ["Only network files can be permanently deleted here.", "Täällä voi poistaa pysyvästi vain verkkotiedostoja."],
+    ["Only standard RIFF WAV files can be edited.", "Vain tavallisia RIFF WAV -tiedostoja voi muokata."],
+    ["Open", "Avaa"],
+    ["Open Audio Files", "Avaa äänitiedostoja"],
+    ["Open Data Folder", "Avaa datakansio"],
+    ["Open Files", "Avaa tiedostoja"],
+    ["Open Files...", "Avaa tiedostoja..."],
+    ["Open Now Playing", "Avaa Now Playing"],
+    ["Open the full-screen player", "Avaa koko näytön soitin"],
+    ["Opens submenu", "Avaa alivalikon"],
+    ["Original", "Alkuperäinen"],
+    ["PLAYLIST", "SOITTOLISTA"],
+    ["Parts of Windows (used, Not Included)", "Windowsin osat (käytössä, ei mukana)"],
+    ["Path", "Polku"],
+    ["Path Copied", "Polku kopioitu"],
+    ["Pause", "Tauko"],
+    ["Pause (Anywhere)", "Tauko (kaikkialla)"],
+    [
+      "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
+      "Poistetaanko tämä äänitiedosto pysyvästi verkkoasemalta ja kirjastostasi, jonostasi ja soittolistoistasi?"
+    ],
+    ["Permanently delete track?", "Poistetaanko kappale pysyvästi?"],
+    ["Permanently deleting the network file...", "Poistetaan verkkotiedostoa pysyvästi..."],
+    ["Pick a Song's Cover", "Valitse kappaleen kansi"],
+    ["Pick a song to start", "Aloita valitsemalla kappale"],
+    ["Picture to crop. Drag to move, scroll to zoom.", "Rajattava kuva. Siirrä vetämällä, zoomaa vierittämällä."],
+    ["Pictures", "Kuvat"],
+    ["Pitch", "Äänenkorkeus"],
+    ["Play", "Toista"],
+    ["Play / Pause", "Toista / Tauko"],
+    ["Play Copy", "Toista kopio"],
+    ["Play Last Saved Copy", "Toista viimeksi tallennettu kopio"],
+    ["Play Next", "Toista seuraavaksi"],
+    ["Play Preview", "Toista esikuuntelu"],
+    ["Play a random song and keep shuffling", "Toistaa satunnaisen kappaleen ja jatkaa sekoitusta"],
+    ["Play all", "Toista kaikki"],
+    ["Play files without adding a music folder.", "Toista tiedostoja lisäämättä musiikkikansiota."],
+    ["Play most played", "Toista eniten toistetut"],
+    ["Play some songs and they will show up here.", "Toista muutama kappale, niin ne ilmestyvät tänne."],
+    [
+      "Play the last saved copy; your current edits are not saved",
+      "Toistaa viimeksi tallennetun kopion; nykyisiä muokkauksiasi ei tallenneta"
+    ],
+    [
+      "Play the saved copy without applying effects again",
+      "Toistaa tallennetun kopion käyttämättä tehosteita uudelleen"
+    ],
+    ["Play your whole library in a random order", "Toistaa koko kirjastosi satunnaisessa järjestyksessä"],
+    ["Play {}", "Toista {}"],
+    ["Playback", "Toisto"],
+    ["Playback Effects", "Toistotehosteet"],
+    ["Playback Presets", "Toistoesiasetukset"],
+    ["Player", "Soitin"],
+    ["Player Only", "Vain soitin"],
+    ["Playing next", "Soi seuraavaksi"],
+    ["Playing next: {} song|Playing next: {} songs", ["Soi seuraavaksi: {} kappale", "Soi seuraavaksi: {} kappaletta"]],
+    [
+      "Playing the saved copy. Your original is unchanged.",
+      "Toistetaan tallennettua kopiota. Alkuperäisesi on muuttumaton."
+    ],
+    ["Playing {}", "Toistetaan {}"],
+    ["Playing {} files", "Toistetaan {} tiedostoa"],
+    ["Playlist Name", "Soittolistan nimi"],
+    ["Playlist Not Found", "Soittolistaa ei löytynyt"],
+    ["Playlist Order", "Soittolistan järjestys"],
+    ["Playlist artwork updated", "Soittolistan kansi päivitetty"],
+    ["Playlist deleted", "Soittolista poistettu"],
+    ["Playlists", "Soittolistat"],
+    [
+      "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
+      "Toistaa äänen äänilaitteesi kautta ja purkaa MP3-, FLAC- ja WAV-tiedostot."
+    ],
+    ["Please Read", "Lue tämä"],
+    ["Pop", "Pop"],
+    ["Position", "Sijainti"],
+    ["Preparing and verifying a safe replacement...", "Valmistellaan ja vahvistetaan turvallista korvausta..."],
+    ["Preparing the saved copy for playback...", "Valmistellaan tallennettua kopiota toistoa varten..."],
+    ["Preset Name", "Esiasetuksen nimi"],
+    ["Preset Pitch", "Esiasetuksen äänenkorkeus"],
+    ["Preset Speed", "Esiasetuksen nopeus"],
+    ["Preset colour", "Esiasetuksen väri"],
+    [
+      "Press a controller button for {}. Escape cancels.",
+      "Paina ohjaimen painiketta toiminnolle {}. Escape peruuttaa."
+    ],
+    ["Press a key for {}. Escape cancels.", "Paina näppäintä toiminnolle {}. Escape peruuttaa."],
+    ["Preview", "Esikuuntelu"],
+    ["Preview Volume", "Esikuuntelun äänenvoimakkuus"],
+    ["Preview your edits, then save a new copy.", "Esikuuntele muokkauksesi ja tallenna sitten uusi kopio."],
+    ["Previous", "Edellinen"],
+    ["Previous Track", "Edellinen kappale"],
+    ["Previous song", "Edellinen kappale"],
+    ["Processed", "Käsitelty"],
+    [
+      "Put a .lrc file with the same name next to the song, or embed lyrics in its tags.",
+      "Aseta samanniminen .lrc-tiedosto kappaleen viereen tai upota sanoitukset sen tunnisteisiin."
+    ],
+    ["Queue", "Jono"],
+    ["Queue and lyrics", "Jono ja sanoitukset"],
+    ["Reading file metadata...", "Luetaan tiedoston metatietoja..."],
+    [
+      "Reads and writes the app's settings, library cache and playlists.",
+      "Lukee ja kirjoittaa sovelluksen asetukset, kirjastovälimuistin ja soittolistat."
+    ],
+    [
+      {"parts": [
+        "Reads and writes track metadata. Unmodified source and its bundled UTF8-CPP license are included in the ",
+        "licenses folder."
+      ]},
+      {"parts": [
+        "Lukee ja kirjoittaa kappaleiden metatietoja. Muokkaamaton lähdekoodi ja mukana tuleva UTF8-CPP-lisenssi ",
+        "ovat lisenssikansiossa."
+      ]}
+    ],
+    ["Rebuild", "Rakenna uudelleen"],
+    ["Rebuild from Scratch", "Rakenna uudelleen alusta"],
+    ["Rebuild library?", "Rakennetaanko kirjasto uudelleen?"],
+    ["Rebuilding the library...", "Rakennetaan kirjastoa uudelleen..."],
+    ["Recent Searches", "Viimeisimmät haut"],
+    ["Recently Added", "Viimeksi lisätyt"],
+    ["Recently Played", "Viimeksi toistetut"],
+    ["Recording Date", "Äänityspäivä"],
+    ["Recording Date (YYYY-MM-DD)", "Äänityspäivä (VVVV-KK-PP)"],
+    ["Recovery copy: Windows Recycle Bin", "Palautuskopio: Windowsin roskakori"],
+    ["Recovery copy: local recovery folder", "Palautuskopio: paikallinen palautuskansio"],
+    ["Recovery copy: {}", "Palautuskopio: {}"],
+    ["Recovery identifier failed", "Palautustunniste epäonnistui"],
+    ["Recovery storage must be on a local fixed drive", "Palautustallennuksen on oltava paikallisella kiintolevyllä"],
+    ["Remove", "Poista"],
+    ["Remove Artwork", "Poista kansi"],
+    ["Remove folder", "Poista kansio"],
+    ["Remove folder {}", "Poista kansio {}"],
+    ["Remove from Favourites", "Poista suosikeista"],
+    ["Remove from This Playlist", "Poista tästä soittolistasta"],
+    ["Remove from queue", "Poista jonosta"],
+    ["Rename", "Nimeä uudelleen"],
+    ["Rename \"{}\"...", "Nimeä \"{}\" uudelleen..."],
+    ["Rename Playlist", "Nimeä soittolista uudelleen"],
+    ["Rename Preset", "Nimeä esiasetus uudelleen"],
+    ["Reorder queue item", "Muuta jonokohteen järjestystä"],
+    ["Repeat", "Toista uudelleen"],
+    ["Repeat all", "Toista kaikki uudelleen"],
+    ["Repeat off", "Toisto pois"],
+    ["Repeat one", "Toista yksi uudelleen"],
+    ["Repeat the selected region during preview.", "Toistaa valitun alueen uudelleen esikuuntelun aikana."],
+    ["Rescan", "Skannaa uudelleen"],
+    ["Reset", "Palauta"],
+    [
+      "Reset all preview and full-screen settings for {} to factory defaults?",
+      "Palautetaanko kaikki kohteen {} esikuuntelun ja koko näytön asetukset tehdasasetuksiin?"
+    ],
+    ["Reset to Factory", "Palauta tehdasasetukset"],
+    ["Reset visualizer profile?", "Palautetaanko visualisoinnin profiili?"],
+    ["Reset {}", "Palauta {}"],
+    ["Resonance", "Resonanssi"],
+    ["Restore", "Palauta"],
+    ["Restore Defaults", "Palauta oletukset"],
+    ["Restore FX Studio", "Palauta FX Studio"],
+    ["Restore Previous Session", "Palauta edellinen istunto"],
+    [
+      "Restore could not finish. The recovery copy was kept.",
+      "Palautusta ei voitu saada valmiiksi. Palautuskopio säilytettiin."
+    ],
+    [
+      "Restore existing network recovery copies from earlier versions.",
+      "Palauttaa aiempien versioiden jättämät verkon palautuskopiot."
+    ],
+    [
+      {"parts": [
+        "Restore recovery copies saved by earlier versions to their original location. New network deletions are ",
+        "permanent. Existing files are never overwritten."
+      ]},
+      {"parts": [
+        "Palauttaa aiempien versioiden tallentamat palautuskopiot alkuperäisiin sijainteihinsa. Uudet ",
+        "verkkopoistot ovat pysyviä. Olemassa olevia tiedostoja ei koskaan korvata."
+      ]}
+    ],
+    [
+      "Restore this profile as it was when the app last closed",
+      "Palauttaa tämän profiilin sellaiseksi kuin se oli sovelluksen viimeksi sulkeuduttua"
+    ],
+    ["Restore to the original network location", "Palauta alkuperäiseen verkkosijaintiin"],
+    ["Restoring and verifying the track...", "Palautetaan ja vahvistetaan kappaletta..."],
+    ["Results for \"{}\"", "Tulokset haulle \"{}\""],
+    ["Return to Editor", "Takaisin muokkaimeen"],
+    ["Reverse Order", "Käännä järjestys"],
+    ["Rise", "Nousu"],
+    ["Rock", "Rock"],
+    ["Rotate 180 degrees", "Käännä 180 astetta"],
+    ["Rotate 90 degrees", "Käännä 90 astetta"],
+    ["Rush", "Rush"],
+    ["Save", "Tallenna"],
+    ["Save New Audio Copy", "Tallenna uusi äänikopio"],
+    ["Save New Copy", "Tallenna uusi kopio"],
+    ["Save Preset", "Tallenna esiasetus"],
+    ["Save Presets", "Tallenna esiasetukset"],
+    ["Save This Copy as FLAC?", "Tallennetaanko tämä kopio FLAC-muodossa?"],
+    ["Save This Copy as MP3?", "Tallennetaanko tämä kopio MP3-muodossa?"],
+    ["Save Track", "Tallenna kappale"],
+    ["Save Your Changes?", "Tallennetaanko muutokset?"],
+    ["Save a Lossless Copy", "Tallenna häviötön kopio"],
+    [
+      "Save a new copy with playback effects. Your original stays unchanged.",
+      "Tallentaa uuden kopion toistotehosteilla. Alkuperäisesi pysyy muuttumattomana."
+    ],
+    [
+      "Save a smaller copy as MP3, or keep {} for full-quality audio.",
+      "Tallenna pienempi kopio MP3-muodossa tai säilytä {} täyden laadun äänelle."
+    ],
+    ["Save as FLAC", "Tallenna FLAC-muodossa"],
+    ["Save as MP3", "Tallenna MP3-muodossa"],
+    ["Save as WAV", "Tallenna WAV-muodossa"],
+    ["Save current sound as...", "Tallenna nykyinen ääni nimellä..."],
+    ["Saving...", "Tallennetaan..."],
+    ["Scanning your library...", "Skannataan kirjastoasi..."],
+    ["Scanning your music...", "Skannataan musiikkiasi..."],
+    ["Scanning {}...", "Skannataan kohdetta {}..."],
+    ["Scanning... {} / {}", "Skannataan... {} / {}"],
+    ["Search", "Haku"],
+    ["Search results", "Hakutulokset"],
+    ["Search songs, artists or albums", "Hae kappaleita, esittäjiä tai albumeita"],
+    ["Seek", "Kelaa"],
+    ["Seek Back", "Kelaa taaksepäin"],
+    ["Seek Forward", "Kelaa eteenpäin"],
+    ["Seek to this lyric", "Siirry tälle sanoitusriville"],
+    ["Select / Activate", "Valitse / Aktivoi"],
+    [
+      "Selectable text. Drag to select, Ctrl+A to select all, Ctrl+C to copy.",
+      "Valittava teksti. Valitse vetämällä, kaikki Ctrl+A:lla, kopioi Ctrl+C:llä."
+    ]
+  ]
+}

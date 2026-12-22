@@ -1,0 +1,276 @@
+{
+  "strings": [
+    ["Set Default", "Aseta oletukseksi"],
+    ["Set End", "Aseta loppu"],
+    ["Set Start", "Aseta alku"],
+    ["Settings", "Asetukset"],
+    ["Shift", "Vaihto"],
+    ["Shortcuts", "Pikanäppäimet"],
+    ["Shortcuts saved", "Pikanäppäimet tallennettu"],
+    ["Shortest First", "Lyhin ensin"],
+    ["Show Saved Copy in Explorer", "Näytä tallennettu kopio Resurssienhallinnassa"],
+    ["Show in Explorer", "Näytä Resurssienhallinnassa"],
+    ["Show in File Explorer", "Näytä Resurssienhallinnassa"],
+    ["Show or hide expanded tuning", "Näytä tai piilota laajennettu säätö"],
+    ["Show or hide visualizer tuner", "Näytä tai piilota visualisoinnin säädin"],
+    ["Show the Visualizer Tuner controls in FX Studio.", "Näyttää visualisoinnin säätimen hallinnat FX Studiossa."],
+    ["Showing {} of {} songs", "Näytetään {} / {} kappaletta"],
+    ["Shuffle", "Sekoita"],
+    ["Size", "Koko"],
+    ["Skip Intro", "Ohita intro"],
+    ["Slider", "Liukusäädin"],
+    ["Slow modes", "Hitaat tilat"],
+    ["Slowed", "Hidastettu"],
+    ["Software and Fonts in Vaporwave", "Vaporwaven ohjelmistot ja fontit"],
+    [
+      "Some cache files could not be cleared. Try again.",
+      "Joitakin välimuistitiedostoja ei voitu tyhjentää. Yritä uudelleen."
+    ],
+    [
+      "Some of the player's button shapes (shuffle, repeat, favourite and others).",
+      "Soittimen painikkeiden muotoja (sekoitus, toisto, suosikki ja muut)."
+    ],
+    ["Songs", "Kappaleet"],
+    ["Songs appear here as they are found.", "Kappaleet ilmestyvät tänne sitä mukaa kuin ne löytyvät."],
+    ["Sort by", "Lajittele"],
+    ["Space", "Välilyönti"],
+    ["Spectrum of the playing song", "Soivan kappaleen spektri"],
+    ["Speed", "Nopeus"],
+    ["Speed and pitch linked", "Nopeus ja äänenkorkeus yhdistetty"],
+    ["Speed and pitch not linked", "Nopeus ja äänenkorkeus eivät ole yhdistetty"],
+    ["Spotlight", "Esillä"],
+    ["Start", "Alku"],
+    ["Stereo", "Stereo"],
+    ["Switch", "Vaihda"],
+    ["System", "Järjestelmä"],
+    ["Tempo & Pitch", "Tempo ja äänenkorkeus"],
+    [
+      "Text fields, menus, sliders and hardware media keys keep their controls.",
+      "Tekstikentät, valikot, liukusäätimet ja laitteiston mediapainikkeet säilyttävät omat hallintansa."
+    ],
+    ["That picture could not be opened", "Kuvaa ei voitu avata"],
+    ["That picture could not be shown", "Kuvaa ei voitu näyttää"],
+    ["That song is no longer in the library", "Kappale ei ole enää kirjastossa"],
+    ["That song is no longer in the playlist", "Kappale ei ole enää soittolistalla"],
+    ["The artwork could not be prepared.", "Kantta ei voitu valmistella."],
+    ["The artwork is empty or too large.", "Kansi on tyhjä tai liian suuri."],
+    ["The audio file is locked by another application.", "Toinen sovellus on lukinnut äänitiedoston."],
+    ["The audio file is locked or unavailable.", "Äänitiedosto on lukittu tai ei ole käytettävissä."],
+    ["The audio file is read-only.", "Äänitiedosto on vain luku -tilassa."],
+    [
+      "The bar's buttons and sliders take the cover's colour too.",
+      "Palkin painikkeet ja liukusäätimet ottavat myös kannen värin."
+    ],
+    [
+      "The fast Fourier transform used by Signalsmith Stretch.",
+      "Signalsmith Stretchin käyttämä nopea Fourier-muunnos."
+    ],
+    ["The file can be restored from the Windows Recycle Bin.", "Tiedosto voidaan palauttaa Windowsin roskakorista."],
+    [
+      "The file cannot represent one or more edited fields.",
+      "Tiedosto ei voi esittää yhtä tai useampaa muokattua kenttää."
+    ],
+    [
+      "The file changed outside Vaporwave. Close and reopen the editor before saving.",
+      "Tiedostoa muutettiin Vaporwaven ulkopuolella. Sulje ja avaa muokkain uudelleen ennen tallennusta."
+    ],
+    [
+      "The file could not be read or is being changed by another application.",
+      "Tiedostoa ei voitu lukea tai toinen sovellus muuttaa sitä."
+    ],
+    ["The file's metadata could not be read safely.", "Tiedoston metatietoja ei voitu lukea turvallisesti."],
+    [
+      "The filename extension must match the selected format.",
+      "Tiedostonimen tunnisteen on vastattava valittua muotoa."
+    ],
+    ["The filename is chosen separately in the next window.", "Tiedostonimi valitaan erikseen seuraavassa ikkunassa."],
+    ["The handwritten font of the start-up animation.", "Aloitusanimaation käsinkirjoitettu fontti."],
+    [
+      "The original changed while saving. Reopen the editor before trying again.",
+      "Alkuperäinen muuttui tallennuksen aikana. Avaa muokkain uudelleen ennen kuin yrität uudelleen."
+    ],
+    [
+      "The original folder is unavailable. Reconnect the network drive and try again.",
+      "Alkuperäinen kansio ei ole käytettävissä. Yhdistä verkkoasema uudelleen ja yritä uudelleen."
+    ],
+    ["The picture could not be saved", "Kuvaa ei voitu tallentaa"],
+    [
+      "The recovery copy is unavailable. It may have been removed from the Recycle Bin.",
+      "Palautuskopio ei ole käytettävissä. Se on saatettu poistaa roskakorista."
+    ],
+    ["The saved metadata failed validation.", "Tallennetut metatiedot eivät läpäisseet vahvistusta."],
+    ["The selected region is too short.", "Valittu alue on liian lyhyt."],
+    [
+      "The source audio ended unexpectedly or could not be read.",
+      "Lähdeääni päättyi odottamatta tai sitä ei voitu lukea."
+    ],
+    ["The source changed during MP3 export.", "Lähde muuttui MP3-viennin aikana."],
+    ["The source changed during export. Please try again.", "Lähde muuttui viennin aikana. Yritä uudelleen."],
+    ["The source duration changed. Reopen Export Audio.", "Lähteen kesto muuttui. Avaa Vie ääni uudelleen."],
+    [
+      "The text of this license is not available in this build.",
+      "Tämän lisenssin teksti ei ole käytettävissä tässä versiossa."
+    ],
+    ["The trim end is beyond the playable audio.", "Leikkauksen loppu on toistettavan äänen jälkeen."],
+    ["The trim start is beyond the playable audio.", "Leikkauksen alku on toistettavan äänen jälkeen."],
+    ["Theme", "Teema"],
+    ["There are no changes to save.", "Ei tallennettavia muutoksia."],
+    ["This MP3 export is too long.", "Tämä MP3-vienti on liian pitkä."],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than our transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "Tämä MP3 tarvitsee enemmän huippujen korjausta kuin läpinäkyvän viennin rajamme sallii. Tallenna ",
+        "FLAC-muodossa säilyttääksesi käsitellyn äänesi tai palaa muokkaukseen."
+      ]}
+    ],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than the transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "Tämä MP3 tarvitsee enemmän huippujen korjausta kuin läpinäkyvän viennin raja sallii. Tallenna ",
+        "FLAC-muodossa säilyttääksesi käsitellyn äänesi tai palaa muokkaukseen."
+      ]}
+    ],
+    [
+      "This MP3 needs more peak correction. Save as FLAC to keep your edited audio.",
+      "Tämä MP3 tarvitsee enemmän huippujen korjausta. Tallenna FLAC-muodossa säilyttääksesi muokatun äänesi."
+    ],
+    ["This Playlist Is Empty", "Tämä soittolista on tyhjä"],
+    ["This file cannot store the replacement artwork.", "Tämä tiedosto ei voi tallentaa korvaavaa kantta."],
+    ["This file has no verifiable audio payload.", "Tässä tiedostossa ei ole vahvistettavaa äänidataa."],
+    [
+      "This file will not go to the Recycle Bin. It cannot be restored through Vaporwave or the Windows Recycle Bin.",
+      "Tämä tiedosto ei mene roskakoriin. Sitä ei voi palauttaa Vaporwavella tai Windowsin roskakorista."
+    ],
+    ["This format cannot be exported.", "Tätä muotoa ei voi viedä."],
+    ["This group is no longer in the library", "Tämä ryhmä ei ole enää kirjastossa"],
+    ["This playlist no longer exists", "Tätä soittolistaa ei enää ole"],
+    ["This recovery record is unavailable.", "Tämä palautustietue ei ole käytettävissä."],
+    ["Title", "Nimi"],
+    ["Title bar", "Otsikkopalkki"],
+    ["Toggle expanded tuning", "Näytä tai piilota laajennettu säätö"],
+    ["Toggle visualizer tuner", "Näytä tai piilota visualisoinnin säädin"],
+    ["Track Details", "Kappaleen tiedot"],
+    ["Track Editor", "Kappaleen muokkain"],
+    ["Track Information", "Kappaleen tiedot"],
+    ["Track Number", "Kappaleen numero"],
+    ["Track Order", "Kappaleiden järjestys"],
+    ["Track Recovery", "Kappaleen palautus"],
+    ["Track Title", "Kappaleen nimi"],
+    [
+      "Track and disc numbers must be 1 to 9999, or blank to remove them.",
+      "Kappaleen ja levyn numeroiden on oltava 1–9999 tai tyhjiä poistettaessa."
+    ],
+    ["Track controls", "Kappaleen hallinta"],
+    ["Track moved to the Recycle Bin", "Kappale siirrettiin roskakoriin"],
+    ["Track permanently deleted", "Kappale poistettiin pysyvästi"],
+    ["Track restored to its original location.", "Kappale palautettiin alkuperäiseen sijaintiinsa."],
+    [
+      "Track restored. Its recovery record could not be marked complete.",
+      "Kappale palautettiin. Sen palautustietuetta ei voitu merkitä valmiiksi."
+    ],
+    ["Track updated", "Kappale päivitetty"],
+    ["Track {}", "Kappale {}"],
+    ["Track {}, {}", "Kappale {}, {}"],
+    ["Tracks", "Kappaleet"],
+    ["Transformer", "Transformer"],
+    ["Treble Boost", "Diskantin korostus"],
+    ["Trim Audio", "Leikkaa ääntä"],
+    ["Trim End", "Leikkauksen loppu"],
+    ["Trim Start", "Leikkauksen alku"],
+    ["Trim Waveform", "Leikkaa aaltomuotoa"],
+    ["Unassigned", "Ei määritetty"],
+    ["Unlimited", "Rajoittamaton"],
+    ["Unmute", "Poista mykistys"],
+    ["Unsupported ID3 version.", "ID3-versiota ei tueta."],
+    ["Unsupported MP4 movie layout.", "MP4-elokuvarakennetta ei tueta."],
+    ["Unsupported file format.", "Tiedostomuotoa ei tueta."],
+    [
+      "Use \"Add to playlist\" on any song to fill it.",
+      "Täytä käyttämällä mistä tahansa kappaleesta kohtaa \"Lisää soittolistaan\"."
+    ],
+    ["Use Image", "Käytä kuvaa"],
+    [
+      "Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.",
+      "Käytä äänityspäivälle muotoa VVVV, VVVV-KK tai VVVV-KK-PP."
+    ],
+    ["Use key and remove conflicting binding", "Käytä näppäintä ja poista ristiriitainen määritys"],
+    ["Use the preview playhead", "Käytä esikuuntelun toistokohtaa"],
+    ["Vaporwave for Windows", "Vaporwave Windowsille"],
+    ["Variation", "Muunnelma"],
+    ["Version 1.0.0", "Versio 1.0.0"],
+    ["Version {}  -  {}", "Versio {}  -  {}"],
+    ["Visualizer Gradients", "Visualisoinnin värikaaret"],
+    ["Visualizer Tuner", "Visualisoinnin säädin"],
+    ["Vocal", "Laulu"],
+    ["Volume", "Äänenvoimakkuus"],
+    ["Volume Down", "Hiljennä"],
+    ["Volume Up", "Voimista"],
+    ["WAV does not support these editing controls.", "WAV ei tue näitä muokkaustoimintoja."],
+    ["WAV exceeds 4 GiB. Choose FLAC.", "WAV ylittää 4 GiB. Valitse FLAC."],
+    [
+      "WAV: artwork, album artist and disc editing are unavailable.",
+      "WAV: kannen, albumin esittäjän ja levyn muokkaus ei ole käytettävissä."
+    ],
+    [
+      "Waveform unavailable. Preview and trim controls still work.",
+      "Aaltomuoto ei ole käytettävissä. Esikuuntelu ja leikkaustoiminnot toimivat silti."
+    ],
+    ["What Vaporwave is built from, and the terms that come with it", "Mistä Vaporwave on tehty ja millä ehdoilla"],
+    ["Windows could not replace the audio file.", "Windows ei voinut korvata äänitiedostoa."],
+    [
+      "Windows graphics and image parts, used to draw the app and read cover art.",
+      "Windowsin grafiikka- ja kuvaosat, joilla sovellus piirretään ja kannet luetaan."
+    ],
+    ["YYYY-MM-DD (year or year-month also accepted)", "VVVV-KK-PP (myös vuosi tai vuosi-kuukausi kelpaa)"],
+    ["Year", "Vuosi"],
+    [
+      "You have unsaved audio edits. Save a new copy or keep editing.",
+      "Sinulla on tallentamattomia äänimuokkauksia. Tallenna uusi kopio tai jatka muokkausta."
+    ],
+    ["You have unsaved playback preset changes.", "Sinulla on tallentamattomia toistoesiasetusten muutoksia."],
+    ["Your Library Is Empty", "Kirjastosi on tyhjä"],
+    ["Your Playlists", "Soittolistasi"],
+    ["Your changes have not been saved to the audio file.", "Muutoksiasi ei ole tallennettu äänitiedostoon."],
+    ["Z to A", "Ö–A"],
+    ["Zoom", "Zoomaus"],
+    ["matching your search", "hakuasi vastaavat"],
+    ["player", "vain soitin"],
+    ["scanning {} / {}", "skannataan {} / {}"],
+    ["{:.0f} ms", "{:.0f} ms"],
+    ["{:.2f}× · {} bars", "{:.2f}× · {} pylvästä"],
+    ["{}  -  {}", "{}  -  {}"],
+    ["{} (opens submenu)", "{} (avaa alivalikon)"],
+    ["{} accent colour", "Korostusväri {}"],
+    ["{} albums and songs", "Esittäjän {} albumit ja kappaleet"],
+    ["{} album|{} albums", ["{} albumi", "{} albumia"]],
+    ["{} cached artwork", "{} välimuistissa olevaa kantta"],
+    [
+      "{} cached artwork. Some data is unavailable.",
+      "{} välimuistissa olevaa kantta. Joitakin tietoja ei ole saatavilla."
+    ],
+    ["{} channel|{} channels", ["{} kanava", "{} kanavaa"]],
+    ["{} displayed bars; {} measured frequency ranges", "{} pylvästä näkyvissä; {} taajuusaluetta mitattu"],
+    ["{} hr {} min", "{} t {} min"],
+    [
+      "{} is assigned to {}. Replace it below, or choose another key.",
+      "{} on määritetty toiminnolle {}. Korvaa se alla tai valitse toinen näppäin."
+    ],
+    ["{} is now on {}.", "{} on nyt kohteessa {}."],
+    ["{} license text", "Kohteen {} lisenssiteksti"],
+    ["{} min", "{} min"],
+    ["{} song in your library|{} songs in your library", ["{} kappale kirjastossasi", "{} kappaletta kirjastossasi"]],
+    ["{} songs", "Esittäjän {} kappaleet"],
+    ["{} song|{} songs", ["{} kappale", "{} kappaletta"]],
+    ["{} theme", "Teema {}"],
+    ["{}: Click to slow, arrow for options.", "{}: hidasta napsauttamalla, nuoli avaa vaihtoehdot."],
+    ["{}: Click to speed up, arrow for options.", "{}: nopeuta napsauttamalla, nuoli avaa vaihtoehdot."],
+    ["{}: Click to switch off, arrow for options.", "{}: poista käytöstä napsauttamalla, nuoli avaa vaihtoehdot."],
+    ["{}: {}", "{}: {}"]
+  ]
+}

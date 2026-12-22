@@ -1,0 +1,254 @@
+{
+  "strings": [
+    [
+      "Not linked: Speed and pitch move separately. Click to link.",
+      "Не связаны: скорость и высота тона меняются отдельно. Нажмите, чтобы связать."
+    ],
+    ["Nothing Here Yet", "Пока здесь пусто"],
+    ["Nothing Playing", "Ничего не воспроизводится"],
+    ["Nothing Yet", "Пока ничего"],
+    [
+      "Nothing found for \"{}\". Try fewer or different words.",
+      "По запросу «{}» ничего не найдено. Попробуйте меньше слов или другие слова."
+    ],
+    ["Now Playing", "Now Playing"],
+    ["Now Playing takes its accent from the song's cover.", "Now Playing берёт акцентный цвет с обложки песни."],
+    ["Now playing", "Сейчас играет"],
+    ["Off", "Выкл."],
+    ["Oldest First", "Сначала старые"],
+    ["Only individual audio files can be deleted.", "Можно удалять только отдельные аудиофайлы."],
+    ["Only network files can be permanently deleted here.", "Здесь можно безвозвратно удалять только сетевые файлы."],
+    ["Only standard RIFF WAV files can be edited.", "Редактировать можно только стандартные файлы WAV RIFF."],
+    ["Open", "Открыть"],
+    ["Open Audio Files", "Открыть аудиофайлы"],
+    ["Open Data Folder", "Открыть папку данных"],
+    ["Open Files", "Открыть файлы"],
+    ["Open Files...", "Открыть файлы..."],
+    ["Open Now Playing", "Открыть Now Playing"],
+    ["Open the full-screen player", "Открыть полноэкранный плеер"],
+    ["Opens submenu", "Открывает подменю"],
+    ["Original", "Оригинал"],
+    ["PLAYLIST", "ПЛЕЙЛИСТ"],
+    ["Parts of Windows (used, Not Included)", "Компоненты Windows (используются, не входят в поставку)"],
+    ["Path", "Путь"],
+    ["Path Copied", "Путь скопирован"],
+    ["Pause", "Пауза"],
+    ["Pause (Anywhere)", "Пауза (везде)"],
+    [
+      "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
+      "Безвозвратно удалить этот аудиофайл с сетевого диска и убрать его из медиатеки, очереди и плейлистов?"
+    ],
+    ["Permanently delete track?", "Безвозвратно удалить трек?"],
+    ["Permanently deleting the network file...", "Безвозвратное удаление сетевого файла..."],
+    ["Pick a Song's Cover", "Выберите обложку песни"],
+    ["Pick a song to start", "Выберите песню, чтобы начать"],
+    [
+      "Picture to crop. Drag to move, scroll to zoom.",
+      "Изображение для обрезки. Перетащите для сдвига, прокрутите для масштабирования."
+    ],
+    ["Pictures", "Изображения"],
+    ["Pitch", "Высота тона"],
+    ["Play", "Воспроизвести"],
+    ["Play / Pause", "Воспроизведение / Пауза"],
+    ["Play Copy", "Воспроизвести копию"],
+    ["Play Last Saved Copy", "Воспроизвести последнюю сохранённую копию"],
+    ["Play Next", "Воспроизвести следующим"],
+    ["Play Preview", "Воспроизвести предпрослушивание"],
+    ["Play a random song and keep shuffling", "Воспроизводит случайную песню и продолжает в случайном порядке"],
+    ["Play all", "Воспроизвести всё"],
+    ["Play files without adding a music folder.", "Воспроизводите файлы, не добавляя папку с музыкой."],
+    ["Play most played", "Воспроизвести самые прослушиваемые"],
+    ["Play some songs and they will show up here.", "Послушайте несколько песен, и они появятся здесь."],
+    [
+      "Play the last saved copy; your current edits are not saved",
+      "Воспроизводит последнюю сохранённую копию; текущие правки не сохраняются"
+    ],
+    [
+      "Play the saved copy without applying effects again",
+      "Воспроизводит сохранённую копию без повторного применения эффектов"
+    ],
+    ["Play your whole library in a random order", "Воспроизводит всю вашу медиатеку в случайном порядке"],
+    ["Play {}", "Воспроизвести «{}»"],
+    ["Playback", "Воспроизведение"],
+    ["Playback Effects", "Эффекты воспроизведения"],
+    ["Playback Presets", "Пресеты воспроизведения"],
+    ["Player", "Плеер"],
+    ["Player Only", "Только плеер"],
+    ["Playing next", "Далее в очереди"],
+    ["Playing next: {} song|Playing next: {} songs", ["Далее: {} песня", "Далее: {} песни", "Далее: {} песен"]],
+    [
+      "Playing the saved copy. Your original is unchanged.",
+      "Воспроизводится сохранённая копия. Ваш оригинал не изменён."
+    ],
+    ["Playing {}", "Воспроизводится «{}»"],
+    ["Playing {} files", "Воспроизводятся файлы: {}"],
+    ["Playlist Name", "Название плейлиста"],
+    ["Playlist Not Found", "Плейлист не найден"],
+    ["Playlist Order", "Порядок плейлиста"],
+    ["Playlist artwork updated", "Обложка плейлиста обновлена"],
+    ["Playlist deleted", "Плейлист удалён"],
+    ["Playlists", "Плейлисты"],
+    [
+      "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
+      "Воспроизводит звук через ваше аудиоустройство и декодирует MP3, FLAC и WAV."
+    ],
+    ["Please Read", "Прочтите, пожалуйста"],
+    ["Pop", "Поп"],
+    ["Position", "Позиция"],
+    ["Preparing and verifying a safe replacement...", "Подготовка и проверка безопасной замены..."],
+    ["Preparing the saved copy for playback...", "Подготовка сохранённой копии к воспроизведению..."],
+    ["Preset Name", "Название пресета"],
+    ["Preset Pitch", "Высота тона пресета"],
+    ["Preset Speed", "Скорость пресета"],
+    ["Preset colour", "Цвет пресета"],
+    ["Press a controller button for {}. Escape cancels.", "Нажмите кнопку геймпада для «{}». Escape отменяет."],
+    ["Press a key for {}. Escape cancels.", "Нажмите клавишу для «{}». Escape отменяет."],
+    ["Preview", "Предпрослушивание"],
+    ["Preview Volume", "Громкость предпрослушивания"],
+    ["Preview your edits, then save a new copy.", "Прослушайте свои правки, затем сохраните новую копию."],
+    ["Previous", "Назад"],
+    ["Previous Track", "Предыдущий трек"],
+    ["Previous song", "Предыдущая песня"],
+    ["Processed", "Обработано"],
+    [
+      "Put a .lrc file with the same name next to the song, or embed lyrics in its tags.",
+      "Положите файл .lrc с тем же именем рядом с песней или встройте текст в её теги."
+    ],
+    ["Queue", "Очередь"],
+    ["Queue and lyrics", "Очередь и тексты"],
+    ["Reading file metadata...", "Чтение метаданных файла..."],
+    [
+      "Reads and writes the app's settings, library cache and playlists.",
+      "Читает и записывает настройки приложения, кэш медиатеки и плейлисты."
+    ],
+    [
+      {"parts": [
+        "Reads and writes track metadata. Unmodified source and its bundled UTF8-CPP license are included in the ",
+        "licenses folder."
+      ]},
+      {"parts": [
+        "Читает и записывает метаданные треков. Неизменённый исходный код и входящая в комплект лицензия ",
+        "UTF8-CPP находятся в папке лицензий."
+      ]}
+    ],
+    ["Rebuild", "Перестроить"],
+    ["Rebuild from Scratch", "Перестроить с нуля"],
+    ["Rebuild library?", "Перестроить медиатеку?"],
+    ["Rebuilding the library...", "Перестроение медиатеки..."],
+    ["Recent Searches", "Недавние запросы"],
+    ["Recently Added", "Недавно добавленные"],
+    ["Recently Played", "Недавно прослушанные"],
+    ["Recording Date", "Дата записи"],
+    ["Recording Date (YYYY-MM-DD)", "Дата записи (ГГГГ-ММ-ДД)"],
+    ["Recovery copy: Windows Recycle Bin", "Резервная копия: Корзина Windows"],
+    ["Recovery copy: local recovery folder", "Резервная копия: локальная папка восстановления"],
+    ["Recovery copy: {}", "Резервная копия: {}"],
+    ["Recovery identifier failed", "Сбой идентификатора восстановления"],
+    [
+      "Recovery storage must be on a local fixed drive",
+      "Хранилище восстановления должно находиться на локальном несъёмном диске"
+    ],
+    ["Remove", "Убрать"],
+    ["Remove Artwork", "Убрать обложку"],
+    ["Remove folder", "Убрать папку"],
+    ["Remove folder {}", "Убрать папку {}"],
+    ["Remove from Favourites", "Убрать из избранного"],
+    ["Remove from This Playlist", "Убрать из этого плейлиста"],
+    ["Remove from queue", "Убрать из очереди"],
+    ["Rename", "Переименовать"],
+    ["Rename \"{}\"...", "Переименовать «{}»..."],
+    ["Rename Playlist", "Переименовать плейлист"],
+    ["Rename Preset", "Переименовать пресет"],
+    ["Reorder queue item", "Изменить порядок элемента очереди"],
+    ["Repeat", "Повтор"],
+    ["Repeat all", "Повторять все"],
+    ["Repeat off", "Повтор выключен"],
+    ["Repeat one", "Повторять один"],
+    ["Repeat the selected region during preview.", "Повторяет выбранную область во время предпрослушивания."],
+    ["Rescan", "Пересканировать"],
+    ["Reset", "Сбросить"],
+    [
+      "Reset all preview and full-screen settings for {} to factory defaults?",
+      "Сбросить все настройки предпрослушивания и полноэкранного режима для «{}» до заводских?"
+    ],
+    ["Reset to Factory", "Сбросить до заводских"],
+    ["Reset visualizer profile?", "Сбросить профиль визуализатора?"],
+    ["Reset {}", "Сбросить «{}»"],
+    ["Resonance", "Резонанс"],
+    ["Restore", "Восстановить"],
+    ["Restore Defaults", "Восстановить значения по умолчанию"],
+    ["Restore FX Studio", "Восстановить FX Studio"],
+    ["Restore Previous Session", "Восстановить предыдущий сеанс"],
+    [
+      "Restore could not finish. The recovery copy was kept.",
+      "Не удалось завершить восстановление. Резервная копия сохранена."
+    ],
+    [
+      "Restore existing network recovery copies from earlier versions.",
+      "Восстанавливает сетевые резервные копии из более ранних версий."
+    ],
+    [
+      {"parts": [
+        "Restore recovery copies saved by earlier versions to their original location. New network deletions are ",
+        "permanent. Existing files are never overwritten."
+      ]},
+      {"parts": [
+        "Восстанавливает в исходное расположение резервные копии, сохранённые более ранними версиями. Новые ",
+        "удаления в сети необратимы. Существующие файлы никогда не перезаписываются."
+      ]}
+    ],
+    [
+      "Restore this profile as it was when the app last closed",
+      "Восстанавливает этот профиль таким, каким он был при последнем закрытии приложения"
+    ],
+    ["Restore to the original network location", "Восстановить в исходное сетевое расположение"],
+    ["Restoring and verifying the track...", "Восстановление и проверка трека..."],
+    ["Results for \"{}\"", "Результаты по запросу «{}»"],
+    ["Return to Editor", "Вернуться в редактор"],
+    ["Reverse Order", "Обратный порядок"],
+    ["Rise", "Подъём"],
+    ["Rock", "Рок"],
+    ["Rotate 180 degrees", "Повернуть на 180 градусов"],
+    ["Rotate 90 degrees", "Повернуть на 90 градусов"],
+    ["Rush", "Ускоренный"],
+    ["Save", "Сохранить"],
+    ["Save New Audio Copy", "Сохранить новую аудиокопию"],
+    ["Save New Copy", "Сохранить новую копию"],
+    ["Save Preset", "Сохранить пресет"],
+    ["Save Presets", "Сохранить пресеты"],
+    ["Save This Copy as FLAC?", "Сохранить эту копию как FLAC?"],
+    ["Save This Copy as MP3?", "Сохранить эту копию как MP3?"],
+    ["Save Track", "Сохранить трек"],
+    ["Save Your Changes?", "Сохранить изменения?"],
+    ["Save a Lossless Copy", "Сохранить копию без потерь"],
+    [
+      "Save a new copy with playback effects. Your original stays unchanged.",
+      "Сохраняет новую копию с эффектами воспроизведения. Ваш оригинал остаётся без изменений."
+    ],
+    [
+      "Save a smaller copy as MP3, or keep {} for full-quality audio.",
+      "Сохраните копию поменьше в MP3 или оставьте {} для аудио в полном качестве."
+    ],
+    ["Save as FLAC", "Сохранить как FLAC"],
+    ["Save as MP3", "Сохранить как MP3"],
+    ["Save as WAV", "Сохранить как WAV"],
+    ["Save current sound as...", "Сохранить текущее звучание как..."],
+    ["Saving...", "Сохранение..."],
+    ["Scanning your library...", "Сканирование медиатеки..."],
+    ["Scanning your music...", "Сканирование вашей музыки..."],
+    ["Scanning {}...", "Сканирование: {}..."],
+    ["Scanning... {} / {}", "Сканирование... {} / {}"],
+    ["Search", "Поиск"],
+    ["Search results", "Результаты поиска"],
+    ["Search songs, artists or albums", "Поиск песен, исполнителей или альбомов"],
+    ["Seek", "Перемотка"],
+    ["Seek Back", "Перемотать назад"],
+    ["Seek Forward", "Перемотать вперёд"],
+    ["Seek to this lyric", "Перейти к этой строке текста"],
+    ["Select / Activate", "Выбрать / Активировать"],
+    [
+      "Selectable text. Drag to select, Ctrl+A to select all, Ctrl+C to copy.",
+      "Текст можно выделять. Перетащите для выделения, Ctrl+A — выделить всё, Ctrl+C — копировать."
+    ]
+  ]
+}

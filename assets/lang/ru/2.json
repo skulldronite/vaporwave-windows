@@ -1,0 +1,269 @@
+{
+  "strings": [
+    ["Default ({})", "По умолчанию ({})"],
+    ["Default Player", "Плеер по умолчанию"],
+    ["Delete", "Удалить"],
+    ["Delete \"{}\"", "Удалить «{}»"],
+    ["Delete \"{}\"?", "Удалить «{}»?"],
+    ["Delete Permanently", "Удалить безвозвратно"],
+    ["Delete Playlist", "Удалить плейлист"],
+    ["Delete Playlist?", "Удалить плейлист?"],
+    ["Delete Preset", "Удалить пресет"],
+    ["Delete Track", "Удалить трек"],
+    ["Delete Track?", "Удалить трек?"],
+    ["Disc Number", "Номер диска"],
+    ["Disc {}", "Диск {}"],
+    ["Discard", "Отменить"],
+    ["Discard Changes", "Отменить изменения"],
+    ["Discard Changes?", "Отменить изменения?"],
+    ["Discard changes?", "Отменить изменения?"],
+    ["Dismiss Export Status", "Скрыть состояние экспорта"],
+    ["Done", "Готово"],
+    [
+      "Drag the handles or enter trim times as m:ss.mmm.",
+      "Перетащите маркеры или введите время обрезки в формате м:сс.ммм."
+    ],
+    [
+      "Drag to move the picture, scroll or use the slider to zoom.",
+      "Перетащите, чтобы сдвинуть изображение; прокрутите или используйте ползунок для масштабирования."
+    ],
+    ["Drag to reorder", "Перетащите, чтобы изменить порядок"],
+    [
+      "Drag to reorder, or activate to enter Move mode.",
+      "Перетащите, чтобы изменить порядок, или активируйте для входа в режим перемещения."
+    ],
+    [
+      "Drag to reorder, or use Alt+Up and Alt+Down.",
+      "Перетащите, чтобы изменить порядок, или используйте Alt+Вверх и Alt+Вниз."
+    ],
+    ["Edit Playback Presets", "Изменить пресеты воспроизведения"],
+    ["Edit Track", "Изменить трек"],
+    ["Edit {}", "Изменить «{}»"],
+    [
+      "Editing is available for MP3, FLAC, M4A and WAV files.",
+      "Редактирование доступно для файлов MP3, FLAC, M4A и WAV."
+    ],
+    ["Editing this audio format is not supported.", "Редактирование этого аудиоформата не поддерживается."],
+    ["Electronic", "Электронная"],
+    ["Embedded", "Встроенная"],
+    ["Enable Visualizer Tuning", "Включить настройку визуализатора"],
+    [
+      {"parts": [
+        "Encodes MP3 exports. The replaceable DLL, corresponding source and build instructions are included with ",
+        "the release."
+      ]},
+      {"parts": [
+        "Кодирует экспорт в MP3. Заменяемая DLL, соответствующий исходный код и инструкции по сборке входят в ",
+        "состав релиза."
+      ]}
+    ],
+    ["Encodes lossless FLAC exports.", "Кодирует экспорт в FLAC без потерь."],
+    ["Encoding is read-only.", "Кодирование доступно только для чтения."],
+    ["End", "Конец"],
+    ["Enter Text", "Введите текст"],
+    ["Enter a track title to continue.", "Введите название трека, чтобы продолжить."],
+    ["Enter a valid trim range before exporting.", "Введите допустимый диапазон обрезки перед экспортом."],
+    ["Enter trim times as m:ss.mmm, or as seconds.", "Введите время обрезки в формате м:сс.ммм или в секундах."],
+    ["Equaliser", "Эквалайзер"],
+    ["Equaliser band {} Hz", "Полоса эквалайзера {} Гц"],
+    ["Equaliser on", "Эквалайзер включён"],
+    [
+      "Every file is read again. This can take a minute for big libraries.",
+      "Каждый файл читается заново. Для больших медиатек это может занять минуту."
+    ],
+    ["Expand visualizer", "Развернуть визуализатор"],
+    ["Export Audio", "Экспорт аудио"],
+    [
+      "Export Audio supports mono and stereo tracks with a known duration.",
+      "Экспорт аудио поддерживает моно- и стереотреки с известной длительностью."
+    ],
+    ["Export cancelled", "Экспорт отменён"],
+    ["Export cancelled. The original is unchanged.", "Экспорт отменён. Оригинал не изменён."],
+    ["Exporting Audio", "Экспорт аудио"],
+    ["Exporting... {:.0f}%", "Экспорт... {:.0f} %"],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. Original-format ",
+        "encoding is not available for this source."
+      ]},
+      {"parts": [
+        "FLAC сохраняет отредактированное аудио в полном качестве, но может создать файл большего размера. ",
+        "Кодирование в исходном формате недоступно для этого источника."
+      ]}
+    ],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. You can also keep the ",
+        "original MP3 format."
+      ]},
+      {"parts": [
+        "FLAC сохраняет отредактированное аудио в полном качестве, но может создать файл большего размера. Можно ",
+        "также сохранить исходный формат MP3."
+      ]}
+    ],
+    ["FX Studio", "FX Studio"],
+    ["Fall", "Спад"],
+    ["Fast modes", "Быстрые режимы"],
+    ["Favourite", "Избранное"],
+    [
+      "Favourite a song from the Now Playing screen or its menu and it will show up here.",
+      "Добавьте песню в избранное на экране Now Playing или через её меню, и она появится здесь."
+    ],
+    ["Favourites", "Избранное"],
+    [
+      "Fields must be single-line text of at most 65,536 bytes.",
+      "Поля должны содержать однострочный текст не более 65 536 байт."
+    ],
+    ["Flat", "Плоский"],
+    ["Flutter Reduction", "Подавление флаттера"],
+    [
+      "Fonts that come with Windows. Vaporwave draws with them but does not include them.",
+      "Шрифты, входящие в Windows. Vaporwave использует их для отрисовки, но не включает их в поставку."
+    ],
+    ["Format", "Формат"],
+    ["Forward 5 seconds", "Вперёд на 5 секунд"],
+    ["Fragmented MP4 editing is not supported.", "Редактирование фрагментированного MP4 не поддерживается."],
+    ["Full Screen", "Полный экран"],
+    ["Full Track", "Весь трек"],
+    ["Fullness", "Насыщенность"],
+    ["GENRE", "ЖАНР"],
+    ["Genre", "Жанр"],
+    ["Genre Not Found", "Жанр не найден"],
+    ["Genres", "Жанры"],
+    ["Go Back", "Назад"],
+    ["Go straight to your library when the app starts.", "Сразу открывать медиатеку при запуске приложения."],
+    ["Go to Album", "Перейти к альбому"],
+    ["Go to Artist", "Перейти к исполнителю"],
+    ["Go to artist: {}", "Перейти к исполнителю: {}"],
+    ["Hearted songs show up here", "Здесь появятся песни, добавленные в избранное"],
+    ["Height", "Высота"],
+    ["Highest First", "Сначала наибольшие"],
+    ["Incomplete or nonstandard WAV file.", "Неполный или нестандартный файл WAV."],
+    [
+      "Intro animation. Click or press Escape to skip.",
+      "Вступительная анимация. Щёлкните или нажмите Escape, чтобы пропустить."
+    ],
+    ["Invalid APE tag.", "Недопустимый тег APE."],
+    ["Invalid FLAC header.", "Недопустимый заголовок FLAC."],
+    ["Invalid FLAC metadata block.", "Недопустимый блок метаданных FLAC."],
+    ["Invalid ID3 size.", "Недопустимый размер ID3."],
+    ["Invalid MP3 audio extent.", "Недопустимый диапазон аудио MP3."],
+    ["Invalid MP4 box.", "Недопустимый блок MP4."],
+    ["Invalid WAV chunk.", "Недопустимый фрагмент WAV."],
+    ["Invalid WAV padding.", "Недопустимое заполнение WAV."],
+    ["Invalid audio payload.", "Недопустимые аудиоданные."],
+    ["Invalid encoded audio sample.", "Недопустимый закодированный аудиосэмпл."],
+    ["Invalid processing block size.", "Недопустимый размер блока обработки."],
+    ["Invalid recovery record.", "Недопустимая запись восстановления."],
+    ["It may have been deleted.", "Возможно, он был удалён."],
+    ["It may have been removed from the library.", "Возможно, он был удалён из медиатеки."],
+    ["Jump To", "Перейти к"],
+    ["Jump to Letter", "Перейти к букве"],
+    ["Jump to {}", "Перейти к «{}»"],
+    ["Keep Editing", "Продолжить редактирование"],
+    ["Keep Your Processed Audio", "Сохранить обработанное аудио"],
+    ["Keep {}", "Оставить {}"],
+    ["Key {}", "Клавиша {}"],
+    ["Keyboard", "Клавиатура"],
+    ["LIBRARY", "МЕДИАТЕКА"],
+    ["Language", "Язык"],
+    ["Last Copy", "Последняя копия"],
+    ["Least First", "Сначала наименьшие"],
+    ["Least Tracks", "Меньше треков"],
+    [
+      "Left-click to seek. Hold right-click and drag to pan when zoomed in.",
+      "Щелчок левой кнопкой — перемотка. Удерживайте правую кнопку и перетаскивайте для сдвига при увеличении."
+    ],
+    ["Length", "Длительность"],
+    ["Library", "Медиатека"],
+    ["Licenses", "Лицензии"],
+    ["Licenses page", "Страница лицензий"],
+    ["Light", "Светлая"],
+    ["Link Speed and Pitch", "Связать скорость и высоту тона"],
+    [
+      "Linked: Moving one slider moves the other. Click to unlink.",
+      "Связаны: при перемещении одного ползунка двигается и другой. Нажмите, чтобы разорвать связь."
+    ],
+    ["Links and directories cannot be edited.", "Ссылки и каталоги нельзя редактировать."],
+    ["Load 200 more", "Загрузить ещё 200"],
+    ["Load {} more", "Загрузить ещё {}"],
+    ["Load {} more songs", "Загрузить ещё {} песен"],
+    ["Local recovery storage unavailable", "Локальное хранилище восстановления недоступно"],
+    ["Longest First", "Сначала самые длинные"],
+    ["Loop Selection", "Повторять выделенное"],
+    ["Lossless", "Без потерь"],
+    ["Lowest First", "Сначала наименьшие"],
+    ["Lyrics", "Тексты песен"],
+    [
+      "MP3 verification could not align encoder padding.",
+      "При проверке MP3 не удалось выровнять заполнение кодировщика."
+    ],
+    ["Make Vaporwave look and sound the way you like", "Настройте внешний вид и звук Vaporwave под себя"],
+    ["Malformed audio container.", "Повреждённый аудиоконтейнер."],
+    ["Maximize", "Развернуть"],
+    ["Measuring...", "Измерение..."],
+    ["Mellow", "Мягкий"],
+    ["Menu", "Меню"],
+    [
+      "Metadata preservation check failed. The original has not been changed.",
+      "Не удалась проверка сохранности метаданных. Оригинал не изменён."
+    ],
+    ["Minimize", "Свернуть"],
+    ["Mono", "Моно"],
+    ["More", "Ещё"],
+    ["Most First", "Сначала наибольшие"],
+    ["Most Played", "Самые прослушиваемые"],
+    ["Most Tracks", "Больше треков"],
+    [
+      "Move mode: Up or Down to reorder. Press again to finish.",
+      "Режим перемещения: Вверх или Вниз для изменения порядка. Нажмите ещё раз, чтобы завершить."
+    ],
+    [
+      "Move this audio file to the Recycle Bin and remove it from your library, queue and playlists?",
+      "Переместить этот аудиофайл в Корзину и удалить его из медиатеки, очереди и плейлистов?"
+    ],
+    ["Move to Recycle Bin", "Переместить в Корзину"],
+    ["Moving file to the Recycle Bin...", "Перемещение файла в Корзину..."],
+    ["Music Folders", "Папки с музыкой"],
+    ["Mute", "Отключить звук"],
+    ["Mute / Unmute", "Отключить / включить звук"],
+    ["Mute Preview", "Отключить звук предпрослушивания"],
+    ["My equaliser presets", "Мои пресеты эквалайзера"],
+    ["My presets", "Мои пресеты"],
+    ["My presets: {}", "Мои пресеты: {}"],
+    ["Name", "Название"],
+    ["Navigation", "Навигация"],
+    ["Neighbour Blend", "Смешивание с соседними"],
+    ["New Playlist", "Новый плейлист"],
+    ["New Playlist...", "Новый плейлист..."],
+    [
+      "New copy saved with local MP3 peak protection. Your original is unchanged.",
+      "Новая копия сохранена с локальной защитой от пиков MP3. Ваш оригинал не изменён."
+    ],
+    ["New copy saved. Your original is unchanged.", "Новая копия сохранена. Ваш оригинал не изменён."],
+    ["Newest First", "Сначала новые"],
+    ["Next", "Далее"],
+    ["Next Track", "Следующий трек"],
+    ["Next song", "Следующая песня"],
+    ["Nightcore", "Nightcore"],
+    ["No Favourites Yet", "Пока нет избранного"],
+    ["No Lyrics for This Song", "Нет текста для этой песни"],
+    ["No Playlists Yet", "Пока нет плейлистов"],
+    ["No Songs Match", "Подходящих песен нет"],
+    [
+      "No button was pressed. Choose a command to try again.",
+      "Ни одна кнопка не была нажата. Выберите команду, чтобы повторить попытку."
+    ],
+    ["No changes yet.", "Изменений пока нет."],
+    [
+      "No edits have been made. You can still save a lossless copy as FLAC or WAV.",
+      "Правок не вносилось. Вы всё равно можете сохранить копию без потерь в FLAC или WAV."
+    ],
+    ["No folders yet. Add the folder that holds your music.", "Папок пока нет. Добавьте папку с вашей музыкой."],
+    ["No network tracks are waiting to be restored.", "Нет сетевых треков, ожидающих восстановления."],
+    ["No playable audio files found", "Воспроизводимые аудиофайлы не найдены"],
+    ["No playlists yet", "Пока нет плейлистов"],
+    ["Normal", "Обычный"],
+    ["Normal Speed", "Обычная скорость"]
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "strings": [
+    ["Set Default", "Ορισμός ως προεπιλογής"],
+    ["Set End", "Ορισμός τέλους"],
+    ["Set Start", "Ορισμός αρχής"],
+    ["Settings", "Ρυθμίσεις"],
+    ["Shift", "Shift"],
+    ["Shortcuts", "Συντομεύσεις"],
+    ["Shortcuts saved", "Οι συντομεύσεις αποθηκεύτηκαν"],
+    ["Shortest First", "Συντομότερα πρώτα"],
+    ["Show Saved Copy in Explorer", "Εμφάνιση του αποθηκευμένου αντιγράφου στην Εξερεύνηση"],
+    ["Show in Explorer", "Εμφάνιση στην Εξερεύνηση"],
+    ["Show in File Explorer", "Εμφάνιση στην Εξερεύνηση αρχείων"],
+    ["Show or hide expanded tuning", "Εμφάνιση ή απόκρυψη της εκτεταμένης ρύθμισης"],
+    ["Show or hide visualizer tuner", "Εμφάνιση ή απόκρυψη του ρυθμιστή οπτικοποίησης"],
+    [
+      "Show the Visualizer Tuner controls in FX Studio.",
+      "Εμφανίζει τα στοιχεία ελέγχου του ρυθμιστή οπτικοποίησης στο FX Studio."
+    ],
+    ["Showing {} of {} songs", "Εμφάνιση {} από {} τραγούδια"],
+    ["Shuffle", "Τυχαία σειρά"],
+    ["Size", "Μέγεθος"],
+    ["Skip Intro", "Παράλειψη εισαγωγής"],
+    ["Slider", "Ρυθμιστικό"],
+    ["Slow modes", "Αργές λειτουργίες"],
+    ["Slowed", "Επιβραδυμένο"],
+    ["Software and Fonts in Vaporwave", "Λογισμικό και γραμματοσειρές στο Vaporwave"],
+    [
+      "Some cache files could not be cleared. Try again.",
+      "Ορισμένα αρχεία της προσωρινής μνήμης δεν μπόρεσαν να διαγραφούν. Δοκιμάστε ξανά."
+    ],
+    [
+      "Some of the player's button shapes (shuffle, repeat, favourite and others).",
+      "Ορισμένα σχήματα κουμπιών του προγράμματος αναπαραγωγής (τυχαία σειρά, επανάληψη, αγαπημένο και άλλα)."
+    ],
+    ["Songs", "Τραγούδια"],
+    ["Songs appear here as they are found.", "Τα τραγούδια εμφανίζονται εδώ καθώς βρίσκονται."],
+    ["Sort by", "Ταξινόμηση κατά"],
+    ["Space", "Διάστημα"],
+    ["Spectrum of the playing song", "Φάσμα του τραγουδιού που παίζει"],
+    ["Speed", "Ταχύτητα"],
+    ["Speed and pitch linked", "Ταχύτητα και τόνος συνδεδεμένα"],
+    ["Speed and pitch not linked", "Ταχύτητα και τόνος μη συνδεδεμένα"],
+    ["Spotlight", "Στο προσκήνιο"],
+    ["Start", "Αρχή"],
+    ["Stereo", "Stereo"],
+    ["Switch", "Εναλλαγή"],
+    ["System", "Σύστημα"],
+    ["Tempo & Pitch", "Τέμπο και τόνος"],
+    [
+      "Text fields, menus, sliders and hardware media keys keep their controls.",
+      {"parts": [
+        "Τα πεδία κειμένου, τα μενού, τα ρυθμιστικά και τα πλήκτρα πολυμέσων του υλικού διατηρούν τα δικά τους ",
+        "στοιχεία ελέγχου."
+      ]}
+    ],
+    ["That picture could not be opened", "Δεν ήταν δυνατό το άνοιγμα αυτής της εικόνας"],
+    ["That picture could not be shown", "Δεν ήταν δυνατή η εμφάνιση αυτής της εικόνας"],
+    ["That song is no longer in the library", "Αυτό το τραγούδι δεν βρίσκεται πλέον στη βιβλιοθήκη"],
+    ["That song is no longer in the playlist", "Αυτό το τραγούδι δεν βρίσκεται πλέον στη λίστα αναπαραγωγής"],
+    ["The artwork could not be prepared.", "Δεν ήταν δυνατή η προετοιμασία του εξωφύλλου."],
+    ["The artwork is empty or too large.", "Το εξώφυλλο είναι κενό ή πολύ μεγάλο."],
+    ["The audio file is locked by another application.", "Το αρχείο ήχου είναι κλειδωμένο από άλλη εφαρμογή."],
+    ["The audio file is locked or unavailable.", "Το αρχείο ήχου είναι κλειδωμένο ή μη διαθέσιμο."],
+    ["The audio file is read-only.", "Το αρχείο ήχου είναι μόνο για ανάγνωση."],
+    [
+      "The bar's buttons and sliders take the cover's colour too.",
+      "Τα κουμπιά και τα ρυθμιστικά της γραμμής παίρνουν επίσης το χρώμα του εξωφύλλου."
+    ],
+    [
+      "The fast Fourier transform used by Signalsmith Stretch.",
+      "Ο γρήγορος μετασχηματισμός Fourier που χρησιμοποιεί το Signalsmith Stretch."
+    ],
+    [
+      "The file can be restored from the Windows Recycle Bin.",
+      "Το αρχείο μπορεί να επαναφερθεί από τον Κάδο Ανακύκλωσης των Windows."
+    ],
+    [
+      "The file cannot represent one or more edited fields.",
+      "Το αρχείο δεν μπορεί να αναπαραστήσει ένα ή περισσότερα από τα πεδία που επεξεργαστήκατε."
+    ],
+    [
+      "The file changed outside Vaporwave. Close and reopen the editor before saving.",
+      "Το αρχείο άλλαξε εκτός του Vaporwave. Κλείστε και ανοίξτε ξανά τον επεξεργαστή πριν από την αποθήκευση."
+    ],
+    [
+      "The file could not be read or is being changed by another application.",
+      "Το αρχείο δεν μπόρεσε να διαβαστεί ή τροποποιείται από άλλη εφαρμογή."
+    ],
+    [
+      "The file's metadata could not be read safely.",
+      "Τα μεταδεδομένα του αρχείου δεν μπόρεσαν να διαβαστούν με ασφάλεια."
+    ],
+    [
+      "The filename extension must match the selected format.",
+      "Η επέκταση του ονόματος αρχείου πρέπει να ταιριάζει με την επιλεγμένη μορφή."
+    ],
+    [
+      "The filename is chosen separately in the next window.",
+      "Το όνομα αρχείου επιλέγεται ξεχωριστά στο επόμενο παράθυρο."
+    ],
+    [
+      "The handwritten font of the start-up animation.",
+      "Η χειρόγραφη γραμματοσειρά του εισαγωγικού κινούμενου σχεδίου."
+    ],
+    [
+      "The original changed while saving. Reopen the editor before trying again.",
+      "Το πρωτότυπο άλλαξε κατά την αποθήκευση. Ανοίξτε ξανά τον επεξεργαστή πριν δοκιμάσετε ξανά."
+    ],
+    [
+      "The original folder is unavailable. Reconnect the network drive and try again.",
+      "Ο αρχικός φάκελος δεν είναι διαθέσιμος. Συνδέστε ξανά τη μονάδα δικτύου και δοκιμάστε ξανά."
+    ],
+    ["The picture could not be saved", "Δεν ήταν δυνατή η αποθήκευση της εικόνας"],
+    [
+      "The recovery copy is unavailable. It may have been removed from the Recycle Bin.",
+      "Το αντίγραφο ανάκτησης δεν είναι διαθέσιμο. Μπορεί να έχει αφαιρεθεί από τον Κάδο Ανακύκλωσης."
+    ],
+    ["The saved metadata failed validation.", "Τα αποθηκευμένα μεταδεδομένα δεν πέρασαν την επικύρωση."],
+    ["The selected region is too short.", "Η επιλεγμένη περιοχή είναι πολύ σύντομη."],
+    [
+      "The source audio ended unexpectedly or could not be read.",
+      "Ο ήχος πηγής τελείωσε απροσδόκητα ή δεν μπόρεσε να διαβαστεί."
+    ],
+    ["The source changed during MP3 export.", "Η πηγή άλλαξε κατά την εξαγωγή MP3."],
+    ["The source changed during export. Please try again.", "Η πηγή άλλαξε κατά την εξαγωγή. Δοκιμάστε ξανά."],
+    ["The source duration changed. Reopen Export Audio.", "Η διάρκεια της πηγής άλλαξε. Ανοίξτε ξανά το Εξαγωγή ήχου."],
+    [
+      "The text of this license is not available in this build.",
+      "Το κείμενο αυτής της άδειας δεν είναι διαθέσιμο σε αυτή την έκδοση."
+    ],
+    [
+      "The trim end is beyond the playable audio.",
+      "Το τέλος της περικοπής βρίσκεται πέρα από τον ήχο που μπορεί να αναπαραχθεί."
+    ],
+    [
+      "The trim start is beyond the playable audio.",
+      "Η αρχή της περικοπής βρίσκεται πέρα από τον ήχο που μπορεί να αναπαραχθεί."
+    ],
+    ["Theme", "Θέμα"],
+    ["There are no changes to save.", "Δεν υπάρχουν αλλαγές για αποθήκευση."],
+    ["This MP3 export is too long.", "Αυτή η εξαγωγή MP3 είναι πολύ μεγάλη."],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than our transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "Αυτό το MP3 χρειάζεται μεγαλύτερη διόρθωση κορυφών από όσο επιτρέπει το όριό μας για διαφανή εξαγωγή. ",
+        "Αποθηκεύστε ως FLAC για να διατηρήσετε τον επεξεργασμένο ήχο ή επιστρέψτε στην επεξεργασία."
+      ]}
+    ],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than the transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "Αυτό το MP3 χρειάζεται μεγαλύτερη διόρθωση κορυφών από όσο επιτρέπει το όριο διαφανούς εξαγωγής. ",
+        "Αποθηκεύστε ως FLAC για να διατηρήσετε τον επεξεργασμένο ήχο ή επιστρέψτε στην επεξεργασία."
+      ]}
+    ],
+    [
+      "This MP3 needs more peak correction. Save as FLAC to keep your edited audio.",
+      {"parts": [
+        "Αυτό το MP3 χρειάζεται μεγαλύτερη διόρθωση κορυφών. Αποθηκεύστε ως FLAC για να διατηρήσετε τον ",
+        "επεξεργασμένο ήχο."
+      ]}
+    ],
+    ["This Playlist Is Empty", "Αυτή η λίστα αναπαραγωγής είναι κενή"],
+    [
+      "This file cannot store the replacement artwork.",
+      "Αυτό το αρχείο δεν μπορεί να αποθηκεύσει το εξώφυλλο αντικατάστασης."
+    ],
+    ["This file has no verifiable audio payload.", "Αυτό το αρχείο δεν έχει επαληθεύσιμα δεδομένα ήχου."],
+    [
+      "This file will not go to the Recycle Bin. It cannot be restored through Vaporwave or the Windows Recycle Bin.",
+      {"parts": [
+        "Αυτό το αρχείο δεν θα μεταφερθεί στον Κάδο Ανακύκλωσης. Δεν μπορεί να επαναφερθεί μέσω του Vaporwave ή ",
+        "του Κάδου Ανακύκλωσης των Windows."
+      ]}
+    ],
+    ["This format cannot be exported.", "Αυτή η μορφή δεν μπορεί να εξαχθεί."],
+    ["This group is no longer in the library", "Αυτή η ομάδα δεν βρίσκεται πλέον στη βιβλιοθήκη"],
+    ["This playlist no longer exists", "Αυτή η λίστα αναπαραγωγής δεν υπάρχει πλέον"],
+    ["This recovery record is unavailable.", "Αυτή η εγγραφή ανάκτησης δεν είναι διαθέσιμη."],
+    ["Title", "Τίτλος"],
+    ["Title bar", "Γραμμή τίτλου"],
+    ["Toggle expanded tuning", "Εναλλαγή εκτεταμένης ρύθμισης"],
+    ["Toggle visualizer tuner", "Εναλλαγή του ρυθμιστή οπτικοποίησης"],
+    ["Track Details", "Λεπτομέρειες κομματιού"],
+    ["Track Editor", "Επεξεργαστής κομματιού"],
+    ["Track Information", "Πληροφορίες κομματιού"],
+    ["Track Number", "Αριθμός κομματιού"],
+    ["Track Order", "Σειρά κομματιών"],
+    ["Track Recovery", "Ανάκτηση κομματιού"],
+    ["Track Title", "Τίτλος κομματιού"],
+    [
+      "Track and disc numbers must be 1 to 9999, or blank to remove them.",
+      "Οι αριθμοί κομματιού και δίσκου πρέπει να είναι από 1 έως 9999 ή κενοί για αφαίρεση."
+    ],
+    ["Track controls", "Στοιχεία ελέγχου κομματιού"],
+    ["Track moved to the Recycle Bin", "Το κομμάτι μεταφέρθηκε στον Κάδο Ανακύκλωσης"],
+    ["Track permanently deleted", "Το κομμάτι διαγράφηκε οριστικά"],
+    ["Track restored to its original location.", "Το κομμάτι επαναφέρθηκε στην αρχική του θέση."],
+    [
+      "Track restored. Its recovery record could not be marked complete.",
+      "Το κομμάτι επαναφέρθηκε. Η εγγραφή ανάκτησής του δεν μπόρεσε να σημειωθεί ως ολοκληρωμένη."
+    ],
+    ["Track updated", "Το κομμάτι ενημερώθηκε"],
+    ["Track {}", "Κομμάτι {}"],
+    ["Track {}, {}", "Κομμάτι {}, {}"],
+    ["Tracks", "Κομμάτια"],
+    ["Transformer", "Transformer"],
+    ["Treble Boost", "Ενίσχυση πρίμων"],
+    ["Trim Audio", "Περικοπή ήχου"],
+    ["Trim End", "Τέλος περικοπής"],
+    ["Trim Start", "Αρχή περικοπής"],
+    ["Trim Waveform", "Περικοπή μορφής κύματος"],
+    ["Unassigned", "Μη αντιστοιχισμένο"],
+    ["Unlimited", "Απεριόριστο"],
+    ["Unmute", "Κατάργηση σίγασης"],
+    ["Unsupported ID3 version.", "Η έκδοση ID3 δεν υποστηρίζεται."],
+    ["Unsupported MP4 movie layout.", "Η διάταξη ταινίας MP4 δεν υποστηρίζεται."],
+    ["Unsupported file format.", "Η μορφή αρχείου δεν υποστηρίζεται."],
+    [
+      "Use \"Add to playlist\" on any song to fill it.",
+      "Χρησιμοποιήστε το «Προσθήκη σε λίστα αναπαραγωγής» σε οποιοδήποτε τραγούδι για να τη γεμίσετε."
+    ],
+    ["Use Image", "Χρήση εικόνας"],
+    [
+      "Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.",
+      "Χρησιμοποιήστε ΕΕΕΕ, ΕΕΕΕ-ΜΜ ή ΕΕΕΕ-ΜΜ-ΗΗ για την ημερομηνία ηχογράφησης."
+    ],
+    ["Use key and remove conflicting binding", "Χρήση του πλήκτρου και αφαίρεση της αντικρουόμενης αντιστοίχισης"],
+    ["Use the preview playhead", "Χρήση της θέσης αναπαραγωγής της προεπισκόπησης"],
+    ["Vaporwave for Windows", "Vaporwave για Windows"],
+    ["Variation", "Παραλλαγή"],
+    ["Version 1.0.0", "Έκδοση 1.0.0"],
+    ["Version {}  -  {}", "Έκδοση {}  -  {}"],
+    ["Visualizer Gradients", "Διαβαθμίσεις χρώματος οπτικοποίησης"],
+    ["Visualizer Tuner", "Ρυθμιστής οπτικοποίησης"],
+    ["Vocal", "Φωνητικά"],
+    ["Volume", "Ένταση"],
+    ["Volume Down", "Μείωση έντασης"],
+    ["Volume Up", "Αύξηση έντασης"],
+    ["WAV does not support these editing controls.", "Το WAV δεν υποστηρίζει αυτά τα στοιχεία ελέγχου επεξεργασίας."],
+    ["WAV exceeds 4 GiB. Choose FLAC.", "Το WAV υπερβαίνει τα 4 GiB. Επιλέξτε FLAC."],
+    [
+      "WAV: artwork, album artist and disc editing are unavailable.",
+      "WAV: η επεξεργασία εξωφύλλου, καλλιτέχνη άλμπουμ και δίσκου δεν είναι διαθέσιμη."
+    ],
+    [
+      "Waveform unavailable. Preview and trim controls still work.",
+      "Η μορφή κύματος δεν είναι διαθέσιμη. Η προεπισκόπηση και τα στοιχεία ελέγχου περικοπής λειτουργούν κανονικά."
+    ],
+    [
+      "What Vaporwave is built from, and the terms that come with it",
+      "Από τι είναι φτιαγμένο το Vaporwave και οι όροι που το συνοδεύουν"
+    ],
+    ["Windows could not replace the audio file.", "Τα Windows δεν μπόρεσαν να αντικαταστήσουν το αρχείο ήχου."],
+    [
+      "Windows graphics and image parts, used to draw the app and read cover art.",
+      {"parts": [
+        "Στοιχεία γραφικών και εικόνας των Windows που χρησιμοποιούνται για τη σχεδίαση της εφαρμογής και την ",
+        "ανάγνωση των εξωφύλλων."
+      ]}
+    ],
+    ["YYYY-MM-DD (year or year-month also accepted)", "ΕΕΕΕ-ΜΜ-ΗΗ (γίνεται δεκτό και το έτος ή έτος-μήνας)"],
+    ["Year", "Έτος"],
+    [
+      "You have unsaved audio edits. Save a new copy or keep editing.",
+      "Έχετε μη αποθηκευμένες επεξεργασίες ήχου. Αποθηκεύστε νέο αντίγραφο ή συνεχίστε την επεξεργασία."
+    ],
+    ["You have unsaved playback preset changes.", "Έχετε μη αποθηκευμένες αλλαγές στις προεπιλογές αναπαραγωγής."],
+    ["Your Library Is Empty", "Η βιβλιοθήκη σας είναι κενή"],
+    ["Your Playlists", "Οι λίστες αναπαραγωγής σας"],
+    ["Your changes have not been saved to the audio file.", "Οι αλλαγές σας δεν έχουν αποθηκευτεί στο αρχείο ήχου."],
+    ["Z to A", "Ω έως Α"],
+    ["Zoom", "Ζουμ"],
+    ["matching your search", "που ταιριάζουν με την αναζήτησή σας"],
+    ["player", "μόνο πρόγραμμα αναπαραγωγής"],
+    ["scanning {} / {}", "σάρωση {} / {}"],
+    ["{:.0f} ms", "{:.0f} ms"],
+    ["{:.2f}× · {} bars", "{:.2f}× · {} ράβδοι"],
+    ["{}  -  {}", "{}  -  {}"],
+    ["{} (opens submenu)", "{} (ανοίγει υπομενού)"],
+    ["{} accent colour", "Χρώμα έμφασης {}"],
+    ["{} albums and songs", "Άλμπουμ και τραγούδια του {}"],
+    ["{} album|{} albums", ["{} άλμπουμ", "{} άλμπουμ"]],
+    ["{} cached artwork", "{} εξώφυλλα στην προσωρινή μνήμη"],
+    [
+      "{} cached artwork. Some data is unavailable.",
+      "{} εξώφυλλα στην προσωρινή μνήμη. Ορισμένα δεδομένα δεν είναι διαθέσιμα."
+    ],
+    ["{} channel|{} channels", ["{} κανάλι", "{} κανάλια"]],
+    ["{} displayed bars; {} measured frequency ranges", "Εμφανίζονται {} ράβδοι· μετρήθηκαν {} περιοχές συχνοτήτων"],
+    ["{} hr {} min", "{} ώρ. {} λ."],
+    [
+      "{} is assigned to {}. Replace it below, or choose another key.",
+      "Το {} έχει αντιστοιχιστεί στο {}. Αντικαταστήστε το παρακάτω ή επιλέξτε άλλο πλήκτρο."
+    ],
+    ["{} is now on {}.", "Το {} βρίσκεται τώρα στο {}."],
+    ["{} license text", "Κείμενο άδειας του {}"],
+    ["{} min", "{} λ."],
+    [
+      "{} song in your library|{} songs in your library",
+      [
+        "{} τραγούδι στη βιβλιοθήκη σας",
+        "{} τραγούδια στη βιβλιοθήκη σας"
+      ]
+    ],
+    ["{} songs", "Τραγούδια του {}"],
+    ["{} song|{} songs", ["{} τραγούδι", "{} τραγούδια"]],
+    ["{} theme", "Θέμα {}"],
+    ["{}: Click to slow, arrow for options.", "{}: κάντε κλικ για επιβράδυνση, το βέλος ανοίγει τις επιλογές."],
+    ["{}: Click to speed up, arrow for options.", "{}: κάντε κλικ για επιτάχυνση, το βέλος ανοίγει τις επιλογές."],
+    [
+      "{}: Click to switch off, arrow for options.",
+      "{}: κάντε κλικ για απενεργοποίηση, το βέλος ανοίγει τις επιλογές."
+    ],
+    ["{}: {}", "{}: {}"]
+  ]
+}

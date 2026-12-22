@@ -1,0 +1,254 @@
+{
+  "strings": [
+    [
+      "Not linked: Speed and pitch move separately. Click to link.",
+      "Inte länkade: hastighet och tonhöjd rör sig separat. Klicka för att länka."
+    ],
+    ["Nothing Here Yet", "Inget här ännu"],
+    ["Nothing Playing", "Inget spelas"],
+    ["Nothing Yet", "Inget ännu"],
+    [
+      "Nothing found for \"{}\". Try fewer or different words.",
+      "Inget hittades för \"{}\". Försök med färre eller andra ord."
+    ],
+    ["Now Playing", "Now Playing"],
+    ["Now Playing takes its accent from the song's cover.", "Now Playing hämtar sin dekorfärg från låtens omslag."],
+    ["Now playing", "Spelas nu"],
+    ["Off", "Av"],
+    ["Oldest First", "Äldst först"],
+    ["Only individual audio files can be deleted.", "Bara enskilda ljudfiler kan tas bort."],
+    ["Only network files can be permanently deleted here.", "Bara nätverksfiler kan tas bort permanent här."],
+    ["Only standard RIFF WAV files can be edited.", "Bara vanliga RIFF WAV-filer kan redigeras."],
+    ["Open", "Öppna"],
+    ["Open Audio Files", "Öppna ljudfiler"],
+    ["Open Data Folder", "Öppna datamapp"],
+    ["Open Files", "Öppna filer"],
+    ["Open Files...", "Öppna filer..."],
+    ["Open Now Playing", "Öppna Now Playing"],
+    ["Open the full-screen player", "Öppna helskärmsspelaren"],
+    ["Opens submenu", "Öppnar en undermeny"],
+    ["Original", "Original"],
+    ["PLAYLIST", "SPELLISTA"],
+    ["Parts of Windows (used, Not Included)", "Delar av Windows (används, ingår inte)"],
+    ["Path", "Sökväg"],
+    ["Path Copied", "Sökvägen kopierades"],
+    ["Pause", "Paus"],
+    ["Pause (Anywhere)", "Paus (var som helst)"],
+    [
+      "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
+      {"parts": [
+        "Ta bort den här ljudfilen permanent från nätverksenheten och ta bort den från ditt bibliotek, din kö ",
+        "och dina spellistor?"
+      ]}
+    ],
+    ["Permanently delete track?", "Ta bort spåret permanent?"],
+    ["Permanently deleting the network file...", "Tar bort nätverksfilen permanent..."],
+    ["Pick a Song's Cover", "Välj en låts omslag"],
+    ["Pick a song to start", "Välj en låt för att börja"],
+    ["Picture to crop. Drag to move, scroll to zoom.", "Bild att beskära. Dra för att flytta, scrolla för att zooma."],
+    ["Pictures", "Bilder"],
+    ["Pitch", "Tonhöjd"],
+    ["Play", "Spela upp"],
+    ["Play / Pause", "Spela upp / Paus"],
+    ["Play Copy", "Spela upp kopia"],
+    ["Play Last Saved Copy", "Spela upp senast sparade kopia"],
+    ["Play Next", "Spela härnäst"],
+    ["Play Preview", "Spela förhandsvisning"],
+    ["Play a random song and keep shuffling", "Spelar en slumpmässig låt och fortsätter blanda"],
+    ["Play all", "Spela alla"],
+    ["Play files without adding a music folder.", "Spela filer utan att lägga till en musikmapp."],
+    ["Play most played", "Spela mest spelade"],
+    ["Play some songs and they will show up here.", "Spela några låtar så dyker de upp här."],
+    [
+      "Play the last saved copy; your current edits are not saved",
+      "Spelar upp den senast sparade kopian; dina nuvarande redigeringar sparas inte"
+    ],
+    [
+      "Play the saved copy without applying effects again",
+      "Spelar upp den sparade kopian utan att använda effekterna igen"
+    ],
+    ["Play your whole library in a random order", "Spelar upp hela ditt bibliotek i slumpmässig ordning"],
+    ["Play {}", "Spela {}"],
+    ["Playback", "Uppspelning"],
+    ["Playback Effects", "Uppspelningseffekter"],
+    ["Playback Presets", "Uppspelningsförinställningar"],
+    ["Player", "Spelare"],
+    ["Player Only", "Endast spelare"],
+    ["Playing next", "Spelas härnäst"],
+    ["Playing next: {} song|Playing next: {} songs", ["Spelas härnäst: {} låt", "Spelas härnäst: {} låtar"]],
+    [
+      "Playing the saved copy. Your original is unchanged.",
+      "Spelar upp den sparade kopian. Ditt original är oförändrat."
+    ],
+    ["Playing {}", "Spelar {}"],
+    ["Playing {} files", "Spelar {} filer"],
+    ["Playlist Name", "Spellistans namn"],
+    ["Playlist Not Found", "Spellistan hittades inte"],
+    ["Playlist Order", "Spellistans ordning"],
+    ["Playlist artwork updated", "Spellistans omslag uppdaterades"],
+    ["Playlist deleted", "Spellistan togs bort"],
+    ["Playlists", "Spellistor"],
+    [
+      "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
+      "Spelar upp ljud via din ljudenhet och avkodar MP3, FLAC och WAV."
+    ],
+    ["Please Read", "Läs det här"],
+    ["Pop", "Pop"],
+    ["Position", "Position"],
+    ["Preparing and verifying a safe replacement...", "Förbereder och verifierar en säker ersättning..."],
+    ["Preparing the saved copy for playback...", "Förbereder den sparade kopian för uppspelning..."],
+    ["Preset Name", "Förinställningens namn"],
+    ["Preset Pitch", "Förinställningens tonhöjd"],
+    ["Preset Speed", "Förinställningens hastighet"],
+    ["Preset colour", "Förinställningens färg"],
+    [
+      "Press a controller button for {}. Escape cancels.",
+      "Tryck på en knapp på handkontrollen för {}. Escape avbryter."
+    ],
+    ["Press a key for {}. Escape cancels.", "Tryck på en tangent för {}. Escape avbryter."],
+    ["Preview", "Förhandsvisning"],
+    ["Preview Volume", "Volym för förhandsvisning"],
+    ["Preview your edits, then save a new copy.", "Förhandsgranska dina redigeringar och spara sedan en ny kopia."],
+    ["Previous", "Föregående"],
+    ["Previous Track", "Föregående spår"],
+    ["Previous song", "Föregående låt"],
+    ["Processed", "Bearbetat"],
+    [
+      "Put a .lrc file with the same name next to the song, or embed lyrics in its tags.",
+      "Lägg en .lrc-fil med samma namn bredvid låten eller bädda in låttexten i dess taggar."
+    ],
+    ["Queue", "Kö"],
+    ["Queue and lyrics", "Kö och låttexter"],
+    ["Reading file metadata...", "Läser filens metadata..."],
+    [
+      "Reads and writes the app's settings, library cache and playlists.",
+      "Läser och skriver appens inställningar, bibliotekscache och spellistor."
+    ],
+    [
+      {"parts": [
+        "Reads and writes track metadata. Unmodified source and its bundled UTF8-CPP license are included in the ",
+        "licenses folder."
+      ]},
+      {"parts": [
+        "Läser och skriver spårens metadata. Den oförändrade källkoden och den medföljande UTF8-CPP-licensen ",
+        "finns i licensmappen."
+      ]}
+    ],
+    ["Rebuild", "Bygg om"],
+    ["Rebuild from Scratch", "Bygg om från grunden"],
+    ["Rebuild library?", "Bygga om biblioteket?"],
+    ["Rebuilding the library...", "Bygger om biblioteket..."],
+    ["Recent Searches", "Senaste sökningar"],
+    ["Recently Added", "Nyligen tillagda"],
+    ["Recently Played", "Nyligen spelade"],
+    ["Recording Date", "Inspelningsdatum"],
+    ["Recording Date (YYYY-MM-DD)", "Inspelningsdatum (ÅÅÅÅ-MM-DD)"],
+    ["Recovery copy: Windows Recycle Bin", "Återställningskopia: Windows Papperskorg"],
+    ["Recovery copy: local recovery folder", "Återställningskopia: lokal återställningsmapp"],
+    ["Recovery copy: {}", "Återställningskopia: {}"],
+    ["Recovery identifier failed", "Återställningsidentifieraren misslyckades"],
+    ["Recovery storage must be on a local fixed drive", "Återställningslagringen måste finnas på en lokal fast enhet"],
+    ["Remove", "Ta bort"],
+    ["Remove Artwork", "Ta bort omslag"],
+    ["Remove folder", "Ta bort mapp"],
+    ["Remove folder {}", "Ta bort mappen {}"],
+    ["Remove from Favourites", "Ta bort från favoriter"],
+    ["Remove from This Playlist", "Ta bort från den här spellistan"],
+    ["Remove from queue", "Ta bort från kön"],
+    ["Rename", "Byt namn"],
+    ["Rename \"{}\"...", "Byt namn på \"{}\"..."],
+    ["Rename Playlist", "Byt namn på spellista"],
+    ["Rename Preset", "Byt namn på förinställning"],
+    ["Reorder queue item", "Ändra ordning på köpost"],
+    ["Repeat", "Upprepa"],
+    ["Repeat all", "Upprepa alla"],
+    ["Repeat off", "Upprepning av"],
+    ["Repeat one", "Upprepa en"],
+    ["Repeat the selected region during preview.", "Upprepar det markerade området under förhandsvisningen."],
+    ["Rescan", "Sök igen"],
+    ["Reset", "Återställ"],
+    [
+      "Reset all preview and full-screen settings for {} to factory defaults?",
+      "Återställa alla inställningar för förhandsvisning och helskärm för {} till fabriksvärden?"
+    ],
+    ["Reset to Factory", "Återställ till fabriksvärden"],
+    ["Reset visualizer profile?", "Återställa visualiseringsprofilen?"],
+    ["Reset {}", "Återställ {}"],
+    ["Resonance", "Resonans"],
+    ["Restore", "Återställ"],
+    ["Restore Defaults", "Återställ standardvärden"],
+    ["Restore FX Studio", "Återställ FX Studio"],
+    ["Restore Previous Session", "Återställ föregående session"],
+    [
+      "Restore could not finish. The recovery copy was kept.",
+      "Återställningen kunde inte slutföras. Återställningskopian behölls."
+    ],
+    [
+      "Restore existing network recovery copies from earlier versions.",
+      "Återställer befintliga nätverksåterställningskopior från tidigare versioner."
+    ],
+    [
+      {"parts": [
+        "Restore recovery copies saved by earlier versions to their original location. New network deletions are ",
+        "permanent. Existing files are never overwritten."
+      ]},
+      {"parts": [
+        "Återställer återställningskopior som sparats av tidigare versioner till sin ursprungliga plats. Nya ",
+        "nätverksborttagningar är permanenta. Befintliga filer skrivs aldrig över."
+      ]}
+    ],
+    [
+      "Restore this profile as it was when the app last closed",
+      "Återställer den här profilen som den var när appen stängdes senast"
+    ],
+    ["Restore to the original network location", "Återställ till den ursprungliga nätverksplatsen"],
+    ["Restoring and verifying the track...", "Återställer och verifierar spåret..."],
+    ["Results for \"{}\"", "Resultat för \"{}\""],
+    ["Return to Editor", "Tillbaka till redigeraren"],
+    ["Reverse Order", "Vänd ordning"],
+    ["Rise", "Stigning"],
+    ["Rock", "Rock"],
+    ["Rotate 180 degrees", "Rotera 180 grader"],
+    ["Rotate 90 degrees", "Rotera 90 grader"],
+    ["Rush", "Rush"],
+    ["Save", "Spara"],
+    ["Save New Audio Copy", "Spara ny ljudkopia"],
+    ["Save New Copy", "Spara ny kopia"],
+    ["Save Preset", "Spara förinställning"],
+    ["Save Presets", "Spara förinställningar"],
+    ["Save This Copy as FLAC?", "Spara den här kopian som FLAC?"],
+    ["Save This Copy as MP3?", "Spara den här kopian som MP3?"],
+    ["Save Track", "Spara spår"],
+    ["Save Your Changes?", "Spara ändringarna?"],
+    ["Save a Lossless Copy", "Spara en förlustfri kopia"],
+    [
+      "Save a new copy with playback effects. Your original stays unchanged.",
+      "Sparar en ny kopia med uppspelningseffekter. Ditt original förblir oförändrat."
+    ],
+    [
+      "Save a smaller copy as MP3, or keep {} for full-quality audio.",
+      "Spara en mindre kopia som MP3 eller behåll {} för ljud i full kvalitet."
+    ],
+    ["Save as FLAC", "Spara som FLAC"],
+    ["Save as MP3", "Spara som MP3"],
+    ["Save as WAV", "Spara som WAV"],
+    ["Save current sound as...", "Spara nuvarande ljud som..."],
+    ["Saving...", "Sparar..."],
+    ["Scanning your library...", "Söker igenom ditt bibliotek..."],
+    ["Scanning your music...", "Söker igenom din musik..."],
+    ["Scanning {}...", "Söker igenom {}..."],
+    ["Scanning... {} / {}", "Söker igenom... {} / {}"],
+    ["Search", "Sök"],
+    ["Search results", "Sökresultat"],
+    ["Search songs, artists or albums", "Sök efter låtar, artister eller album"],
+    ["Seek", "Spola"],
+    ["Seek Back", "Spola bakåt"],
+    ["Seek Forward", "Spola framåt"],
+    ["Seek to this lyric", "Gå till den här textraden"],
+    ["Select / Activate", "Markera / Aktivera"],
+    [
+      "Selectable text. Drag to select, Ctrl+A to select all, Ctrl+C to copy.",
+      "Markerbar text. Dra för att markera, Ctrl+A för att markera allt, Ctrl+C för att kopiera."
+    ]
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "strings": [
+    ["Default ({})", "Oletus ({})"],
+    ["Default Player", "Oletussoitin"],
+    ["Delete", "Poista"],
+    ["Delete \"{}\"", "Poista \"{}\""],
+    ["Delete \"{}\"?", "Poistetaanko \"{}\"?"],
+    ["Delete Permanently", "Poista pysyvästi"],
+    ["Delete Playlist", "Poista soittolista"],
+    ["Delete Playlist?", "Poistetaanko soittolista?"],
+    ["Delete Preset", "Poista esiasetus"],
+    ["Delete Track", "Poista kappale"],
+    ["Delete Track?", "Poistetaanko kappale?"],
+    ["Disc Number", "Levyn numero"],
+    ["Disc {}", "Levy {}"],
+    ["Discard", "Hylkää"],
+    ["Discard Changes", "Hylkää muutokset"],
+    ["Discard Changes?", "Hylätäänkö muutokset?"],
+    ["Discard changes?", "Hylätäänkö muutokset?"],
+    ["Dismiss Export Status", "Sulje viennin tila"],
+    ["Done", "Valmis"],
+    [
+      "Drag the handles or enter trim times as m:ss.mmm.",
+      "Vedä kahvoista tai kirjoita leikkausajat muodossa m:ss.mmm."
+    ],
+    [
+      "Drag to move the picture, scroll or use the slider to zoom.",
+      "Siirrä kuvaa vetämällä, vieritä tai zoomaa liukusäätimellä."
+    ],
+    ["Drag to reorder", "Muuta järjestystä vetämällä"],
+    [
+      "Drag to reorder, or activate to enter Move mode.",
+      "Muuta järjestystä vetämällä tai siirry siirtotilaan aktivoimalla."
+    ],
+    ["Drag to reorder, or use Alt+Up and Alt+Down.", "Muuta järjestystä vetämällä tai käytä Alt+Ylös ja Alt+Alas."],
+    ["Edit Playback Presets", "Muokkaa toistoesiasetuksia"],
+    ["Edit Track", "Muokkaa kappaletta"],
+    ["Edit {}", "Muokkaa kohdetta {}"],
+    [
+      "Editing is available for MP3, FLAC, M4A and WAV files.",
+      "Muokkaus on käytettävissä MP3-, FLAC-, M4A- ja WAV-tiedostoille."
+    ],
+    ["Editing this audio format is not supported.", "Tämän äänimuodon muokkausta ei tueta."],
+    ["Electronic", "Elektroninen"],
+    ["Embedded", "Upotettu"],
+    ["Enable Visualizer Tuning", "Ota visualisoinnin säätö käyttöön"],
+    [
+      {"parts": [
+        "Encodes MP3 exports. The replaceable DLL, corresponding source and build instructions are included with ",
+        "the release."
+      ]},
+      "Koodaa MP3-viennit. Vaihdettava DLL, vastaava lähdekoodi ja rakennusohjeet toimitetaan julkaisun mukana."
+    ],
+    ["Encodes lossless FLAC exports.", "Koodaa häviöttömät FLAC-viennit."],
+    ["Encoding is read-only.", "Koodaus on vain luku -tilassa."],
+    ["End", "Loppu"],
+    ["Enter Text", "Kirjoita teksti"],
+    ["Enter a track title to continue.", "Kirjoita kappaleen nimi jatkaaksesi."],
+    ["Enter a valid trim range before exporting.", "Anna kelvollinen leikkausalue ennen vientiä."],
+    ["Enter trim times as m:ss.mmm, or as seconds.", "Anna leikkausajat muodossa m:ss.mmm tai sekunteina."],
+    ["Equaliser", "Taajuuskorjain"],
+    ["Equaliser band {} Hz", "Taajuuskorjaimen kaista {} Hz"],
+    ["Equaliser on", "Taajuuskorjain päällä"],
+    [
+      "Every file is read again. This can take a minute for big libraries.",
+      "Jokainen tiedosto luetaan uudelleen. Suurilla kirjastoilla tämä voi kestää minuutin."
+    ],
+    ["Expand visualizer", "Laajenna visualisointi"],
+    ["Export Audio", "Vie ääni"],
+    [
+      "Export Audio supports mono and stereo tracks with a known duration.",
+      "Äänen vienti tukee mono- ja stereokappaleita, joiden kesto tiedetään."
+    ],
+    ["Export cancelled", "Vienti peruutettiin"],
+    ["Export cancelled. The original is unchanged.", "Vienti peruutettiin. Alkuperäinen on muuttumaton."],
+    ["Exporting Audio", "Viedään ääntä"],
+    ["Exporting... {:.0f}%", "Viedään... {:.0f} %"],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. Original-format ",
+        "encoding is not available for this source."
+      ]},
+      {"parts": [
+        "FLAC säilyttää muokatun äänesi täydellä laadulla, mutta tiedostosta voi tulla suurempi. Alkuperäisessä ",
+        "muodossa koodaus ei ole käytettävissä tälle lähteelle."
+      ]}
+    ],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. You can also keep the ",
+        "original MP3 format."
+      ]},
+      {"parts": [
+        "FLAC säilyttää muokatun äänesi täydellä laadulla, mutta tiedostosta voi tulla suurempi. Voit myös ",
+        "säilyttää alkuperäisen MP3-muodon."
+      ]}
+    ],
+    ["FX Studio", "FX Studio"],
+    ["Fall", "Laskeva"],
+    ["Fast modes", "Nopeat tilat"],
+    ["Favourite", "Suosikki"],
+    [
+      "Favourite a song from the Now Playing screen or its menu and it will show up here.",
+      "Merkitse kappale suosikiksi Now Playing -näytöllä tai sen valikosta, niin se ilmestyy tänne."
+    ],
+    ["Favourites", "Suosikit"],
+    [
+      "Fields must be single-line text of at most 65,536 bytes.",
+      "Kenttien on oltava yksirivistä tekstiä, enintään 65 536 tavua."
+    ],
+    ["Flat", "Tasainen"],
+    ["Flutter Reduction", "Huojunnan vaimennus"],
+    [
+      "Fonts that come with Windows. Vaporwave draws with them but does not include them.",
+      "Windowsin mukana tulevat fontit. Vaporwave piirtää niillä, mutta ei sisällä niitä."
+    ],
+    ["Format", "Muoto"],
+    ["Forward 5 seconds", "Eteen 5 sekuntia"],
+    ["Fragmented MP4 editing is not supported.", "Pirstoutuneen MP4:n muokkausta ei tueta."],
+    ["Full Screen", "Koko näyttö"],
+    ["Full Track", "Koko kappale"],
+    ["Fullness", "Täyteläisyys"],
+    ["GENRE", "GENRE"],
+    ["Genre", "Genre"],
+    ["Genre Not Found", "Genreä ei löytynyt"],
+    ["Genres", "Genret"],
+    ["Go Back", "Mene takaisin"],
+    ["Go straight to your library when the app starts.", "Siirry suoraan kirjastoon sovelluksen käynnistyessä."],
+    ["Go to Album", "Siirry albumiin"],
+    ["Go to Artist", "Siirry esittäjään"],
+    ["Go to artist: {}", "Siirry esittäjään: {}"],
+    ["Hearted songs show up here", "Suosikiksi merkityt kappaleet näkyvät täällä"],
+    ["Height", "Korkeus"],
+    ["Highest First", "Korkein ensin"],
+    ["Incomplete or nonstandard WAV file.", "Epätäydellinen tai epästandardi WAV-tiedosto."],
+    [
+      "Intro animation. Click or press Escape to skip.",
+      "Aloitusanimaatio. Ohita napsauttamalla tai painamalla Escape."
+    ],
+    ["Invalid APE tag.", "Virheellinen APE-tunniste."],
+    ["Invalid FLAC header.", "Virheellinen FLAC-otsake."],
+    ["Invalid FLAC metadata block.", "Virheellinen FLAC-metatietolohko."],
+    ["Invalid ID3 size.", "Virheellinen ID3-koko."],
+    ["Invalid MP3 audio extent.", "Virheellinen MP3-ääni-alue."],
+    ["Invalid MP4 box.", "Virheellinen MP4-laatikko."],
+    ["Invalid WAV chunk.", "Virheellinen WAV-lohko."],
+    ["Invalid WAV padding.", "Virheellinen WAV-täyte."],
+    ["Invalid audio payload.", "Virheellinen äänen hyötykuorma."],
+    ["Invalid encoded audio sample.", "Virheellinen koodattu äänenäyte."],
+    ["Invalid processing block size.", "Virheellinen käsittelylohkon koko."],
+    ["Invalid recovery record.", "Virheellinen palautustietue."],
+    ["It may have been deleted.", "Se on saatettu poistaa."],
+    ["It may have been removed from the library.", "Se on saatettu poistaa kirjastosta."],
+    ["Jump To", "Hyppää kohtaan"],
+    ["Jump to Letter", "Hyppää kirjaimeen"],
+    ["Jump to {}", "Hyppää kohtaan {}"],
+    ["Keep Editing", "Jatka muokkausta"],
+    ["Keep Your Processed Audio", "Säilytä käsitelty äänesi"],
+    ["Keep {}", "Säilytä {}"],
+    ["Key {}", "Näppäin {}"],
+    ["Keyboard", "Näppäimistö"],
+    ["LIBRARY", "KIRJASTO"],
+    ["Language", "Kieli"],
+    ["Last Copy", "Viimeisin kopio"],
+    ["Least First", "Vähiten ensin"],
+    ["Least Tracks", "Vähiten kappaleita"],
+    [
+      "Left-click to seek. Hold right-click and drag to pan when zoomed in.",
+      "Hae napsauttamalla vasemmalla. Panoroi lähennettynä pitämällä oikeaa painiketta painettuna ja vetämällä."
+    ],
+    ["Length", "Kesto"],
+    ["Library", "Kirjasto"],
+    ["Licenses", "Lisenssit"],
+    ["Licenses page", "Lisenssisivu"],
+    ["Light", "Vaalea"],
+    ["Link Speed and Pitch", "Yhdistä nopeus ja äänenkorkeus"],
+    [
+      "Linked: Moving one slider moves the other. Click to unlink.",
+      "Yhdistetty: kun siirrät toista, toinen liikkuu mukana. Napsauta poistaaksesi yhdistämisen."
+    ],
+    ["Links and directories cannot be edited.", "Linkkejä ja hakemistoja ei voi muokata."],
+    ["Load 200 more", "Lataa 200 lisää"],
+    ["Load {} more", "Lataa {} lisää"],
+    ["Load {} more songs", "Lataa {} kappaletta lisää"],
+    ["Local recovery storage unavailable", "Paikallinen palautustallennus ei ole käytettävissä"],
+    ["Longest First", "Pisin ensin"],
+    ["Loop Selection", "Toista valinta uudelleen"],
+    ["Lossless", "Häviötön"],
+    ["Lowest First", "Alin ensin"],
+    ["Lyrics", "Sanoitukset"],
+    ["MP3 verification could not align encoder padding.", "MP3-vahvistus ei voinut säätää koodaajan täytettä."],
+    ["Make Vaporwave look and sound the way you like", "Tee Vaporwavesta ulkonäöltään ja kuulostukseltaan omasi"],
+    ["Malformed audio container.", "Virheellisesti muodostettu äänisäiliö."],
+    ["Maximize", "Suurenna"],
+    ["Measuring...", "Mitataan..."],
+    ["Mellow", "Mellow"],
+    ["Menu", "Valikko"],
+    [
+      "Metadata preservation check failed. The original has not been changed.",
+      "Metatietojen säilymisen tarkistus epäonnistui. Alkuperäistä ei muutettu."
+    ],
+    ["Minimize", "Pienennä"],
+    ["Mono", "Mono"],
+    ["More", "Lisää"],
+    ["Most First", "Eniten ensin"],
+    ["Most Played", "Eniten toistetut"],
+    ["Most Tracks", "Eniten kappaleita"],
+    [
+      "Move mode: Up or Down to reorder. Press again to finish.",
+      "Siirtotila: muuta järjestystä Ylös tai Alas -näppäimillä. Poistu painamalla uudelleen."
+    ],
+    [
+      "Move this audio file to the Recycle Bin and remove it from your library, queue and playlists?",
+      "Siirretäänkö tämä äänitiedosto roskakoriin ja poistetaanko se kirjastostasi, jonostasi ja soittolistoistasi?"
+    ],
+    ["Move to Recycle Bin", "Siirrä roskakoriin"],
+    ["Moving file to the Recycle Bin...", "Siirretään tiedostoa roskakoriin..."],
+    ["Music Folders", "Musiikkikansiot"],
+    ["Mute", "Mykistä"],
+    ["Mute / Unmute", "Mykistä / Poista mykistys"],
+    ["Mute Preview", "Mykistä esikuuntelu"],
+    ["My equaliser presets", "Omat taajuuskorjaimen esiasetukseni"],
+    ["My presets", "Omat esiasetukseni"],
+    ["My presets: {}", "Omat esiasetukseni: {}"],
+    ["Name", "Nimi"],
+    ["Navigation", "Navigointi"],
+    ["Neighbour Blend", "Naapurisekoitus"],
+    ["New Playlist", "Uusi soittolista"],
+    ["New Playlist...", "Uusi soittolista..."],
+    [
+      "New copy saved with local MP3 peak protection. Your original is unchanged.",
+      "Uusi kopio tallennettu paikallisella MP3-huippusuojauksella. Alkuperäisesi on muuttumaton."
+    ],
+    ["New copy saved. Your original is unchanged.", "Uusi kopio tallennettu. Alkuperäisesi on muuttumaton."],
+    ["Newest First", "Uusin ensin"],
+    ["Next", "Seuraava"],
+    ["Next Track", "Seuraava kappale"],
+    ["Next song", "Seuraava kappale"],
+    ["Nightcore", "Nightcore"],
+    ["No Favourites Yet", "Ei vielä suosikkeja"],
+    ["No Lyrics for This Song", "Tälle kappaleelle ei ole sanoituksia"],
+    ["No Playlists Yet", "Ei vielä soittolistoja"],
+    ["No Songs Match", "Mikään kappale ei täsmää"],
+    [
+      "No button was pressed. Choose a command to try again.",
+      "Mitään painiketta ei painettu. Valitse komento yrittääksesi uudelleen."
+    ],
+    ["No changes yet.", "Ei vielä muutoksia."],
+    [
+      "No edits have been made. You can still save a lossless copy as FLAC or WAV.",
+      "Muokkauksia ei ole tehty. Voit silti tallentaa häviöttömän kopion FLAC- tai WAV-muodossa."
+    ],
+    ["No folders yet. Add the folder that holds your music.", "Ei vielä kansioita. Lisää musiikkisi sisältävä kansio."],
+    ["No network tracks are waiting to be restored.", "Yksikään verkkokappale ei odota palautusta."],
+    ["No playable audio files found", "Toistettavia äänitiedostoja ei löytynyt"],
+    ["No playlists yet", "Ei vielä soittolistoja"],
+    ["Normal", "Normaali"],
+    ["Normal Speed", "Normaali nopeus"]
+  ]
+}

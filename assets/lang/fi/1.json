@@ -1,0 +1,307 @@
+{
+  "strings": [
+    ["\"{}\" will be deleted. Your songs stay in the library.", "\"{}\" poistetaan. Kappaleesi pysyvät kirjastossa."],
+    ["(missing file)", "(puuttuva tiedosto)"],
+    ["+ Add key", "+ Lisää näppäin"],
+    ["A cleared field did not save correctly.", "Tyhjennetty kenttä ei tallentunut oikein."],
+    [
+      "A file already exists at the original location. Nothing was overwritten.",
+      "Alkuperäisessä sijainnissa on jo tiedosto. Mitään ei korvattu."
+    ],
+    ["A music player for your own audio files", "Musiikkisoitin omille äänitiedostoillesi"],
+    ["A playlist with that name already exists", "Tämän niminen soittolista on jo olemassa"],
+    ["A to Z", "A–Ö"],
+    ["ALBUM", "ALBUMI"],
+    ["ARTIST", "ESITTÄJÄ"],
+    ["Accent Colour", "Korostusväri"],
+    ["Add Folder", "Lisää kansio"],
+    ["Add Music Folder", "Lisää musiikkikansio"],
+    ["Add a key for {}", "Lisää näppäin toiminnolle {}"],
+    ["Add some music to your library first.", "Lisää ensin musiikkia kirjastoosi."],
+    ["Add some songs first", "Lisää ensin muutama kappale"],
+    [
+      "Add the folder that holds your music, or drop audio files onto the window.",
+      "Lisää musiikkisi sisältävä kansio tai pudota äänitiedostoja ikkunaan."
+    ],
+    ["Add to Favourites", "Lisää suosikkeihin"],
+    ["Add to Playlist", "Lisää soittolistaan"],
+    ["Add to Queue", "Lisää jonoon"],
+    [
+      "Add your music folder in Settings and your library will fill in.",
+      "Lisää musiikkikansiosi Asetuksissa, niin kirjastosi täyttyy."
+    ],
+    ["Added to queue", "Lisätty jonoon"],
+    [
+      "Added to queue: {} song|Added to queue: {} songs",
+      [
+        "Lisätty jonoon: {} kappale",
+        "Lisätty jonoon: {} kappaletta"
+      ]
+    ],
+    ["Added to the queue", "Lisätty jonoon"],
+    ["Added to {}", "Lisätty kohteeseen {}"],
+    ["Album", "Albumi"],
+    ["Album Art Colours", "Kansivärit"],
+    ["Album Art Colours on the Player Bar", "Kansivärit soitinpalkissa"],
+    ["Album Artist", "Albumin esittäjä"],
+    ["Album Not Found", "Albumia ei löytynyt"],
+    ["Album Order", "Albumien järjestys"],
+    ["Albums", "Albumit"],
+    ["All Songs", "Kaikki kappaleet"],
+    ["All artwork cache cleared", "Kansivälimuisti tyhjennettiin kokonaan"],
+    ["All files", "Kaikki tiedostot"],
+    ["Already in {}", "Jo kohteessa {}"],
+    ["Alternative", "Vaihtoehtoinen"],
+    [
+      "An audio export is already running. Wait for it or cancel it first.",
+      "Äänen vienti on jo käynnissä. Odota sen valmistumista tai peruuta se ensin."
+    ],
+    [
+      "An audio export is already running. You can cancel it below the search bar.",
+      "Äänen vienti on jo käynnissä. Voit peruuttaa sen hakukentän alta."
+    ],
+    ["Appearance", "Ulkoasu"],
+    ["Artist", "Esittäjä"],
+    ["Artist Not Found", "Esittäjää ei löytynyt"],
+    ["Artist album sections", "Esittäjän albumiosiot"],
+    ["Artist albums", "Esittäjän albumit"],
+    ["Artists", "Esittäjät"],
+    ["Artwork Cache", "Kansivälimuisti"],
+    ["Artwork preservation check failed.", "Kannen säilymisen tarkistus epäonnistui."],
+    ["Artwork verification failed.", "Kannen vahvistus epäonnistui."],
+    ["Audio Copy", "Äänikopio"],
+    ["Audio Export Progress", "Äänen viennin edistyminen"],
+    ["Audio Files", "Äänitiedostot"],
+    ["Audio copy saved", "Äänikopio tallennettu"],
+    ["Audio file", "Äänitiedosto"],
+    [
+      "Audio preservation check failed. The original has not been changed.",
+      "Äänen säilymisen tarkistus epäonnistui. Alkuperäistä ei muutettu."
+    ],
+    ["Audio processing produced an invalid sample.", "Äänenkäsittely tuotti virheellisen näytteen."],
+    ["Audio verification failed.", "Äänen vahvistus epäonnistui."],
+    ["Back", "Takaisin"],
+    ["Back / Cancel", "Takaisin / Peruuta"],
+    ["Back 5 seconds", "Taakse 5 sekuntia"],
+    ["Back to Queue", "Takaisin jonoon"],
+    ["Backspace", "Askelpalautin"],
+    ["Bars", "Pylväät"],
+    ["Bass Boost", "Bassonkorostus"],
+    ["Blend Width", "Sekoituksen leveys"],
+    [
+      "Blend colours across the visualizer. Turn off to use shades of your accent colour.",
+      "Sekoittaa värejä visualisoinnin yli. Poista käytöstä, niin käytetään korostusvärisi sävyjä."
+    ],
+    ["Cache: Unlimited", "Välimuisti: rajoittamaton"],
+    ["Cache: {}", "Välimuisti: {}"],
+    ["Cached artwork size", "Kansivälimuistin koko"],
+    [
+      "Cached artwork will be rebuilt as you browse. Your music, library, playlists and settings are kept.",
+      {"parts": [
+        "Välimuistissa olevat kannet rakennetaan uudelleen selatessasi. Musiikkisi, kirjastosi, soittolistasi ja ",
+        "asetuksesi säilyvät."
+      ]}
+    ],
+    ["Cancel", "Peruuta"],
+    ["Cancel Export", "Peruuta vienti"],
+    ["Cancelling export...", "Perutaan vientiä..."],
+    ["Change Artwork", "Vaihda kansi"],
+    ["Change Artwork...", "Vaihda kansi..."],
+    ["Change button for {}", "Vaihda painike toiminnolle {}"],
+    ["Changes are saved into the audio file.", "Muutokset tallennetaan äänitiedostoon."],
+    [
+      {"parts": [
+        "Changes take effect when you choose Save. Player-only bindings keep their context; text fields and ",
+        "control navigation remain protected."
+      ]},
+      {"parts": [
+        "Muutokset tulevat voimaan, kun valitset Tallenna. Vain soittimeen liittyvät näppäinmääritykset ",
+        "säilyttävät asiayhteytensä; tekstikentät ja ohjaimella liikkuminen pysyvät suojattuina."
+      ]}
+    ],
+    ["Changes tempo and pitch without changing the other.", "Muuttaa tempoa ja äänenkorkeutta muuttamatta toista."],
+    ["Channels", "Kanavat"],
+    [
+      "Check the trim range, channel count, speed and pitch.",
+      "Tarkista leikkausalue, kanavien määrä, nopeus ja äänenkorkeus."
+    ],
+    ["Checking MP3 Peaks", "Tarkistetaan MP3-huippuja"],
+    ["Checking MP3 peaks...", "Tarkistetaan MP3-huippuja..."],
+    ["Choose Mellow or Slowed", "Valitse Mellow tai Hidastettu"],
+    ["Choose Rush or Nightcore", "Valitse Rush tai Nightcore"],
+    ["Choose Vaporwave for audio files in Windows.", "Valitse Vaporwave Windowsin äänitiedostoille."],
+    [
+      {"parts": [
+        "Choose a command, then press the button you want for it. If that button already has a job, the two ",
+        "commands trade places. The D-pad and left stick always move around."
+      ]},
+      {"parts": [
+        "Valitse komento ja paina sitten painiketta, jonka haluat sille. Jos painikkeella on jo tehtävä, kaksi ",
+        "komentoa vaihtavat paikkaa. Ristiohjain ja vasen sauva ovat aina käytössä liikkumiseen."
+      ]}
+    ],
+    [
+      {"parts": [
+        "Choose a key to replace it, or add an alternative. Escape cancels key capture. Seek: 5 seconds per ",
+        "press, 2-second steps while held. Volume: 5% steps."
+      ]},
+      {"parts": [
+        "Valitse korvattava näppäin tai lisää vaihtoehtoinen. Escape peruuttaa näppäimen tallennuksen. Kelaus: 5 ",
+        "sekuntia painallusta kohden, 2 sekunnin askelin pidettäessä painettuna. Äänenvoimakkuus: 5 %:n askelin."
+      ]}
+    ],
+    [
+      "Choose a new filename. Existing files are never overwritten.",
+      "Valitse uusi tiedostonimi. Olemassa olevia tiedostoja ei koskaan korvata."
+    ],
+    [
+      "Choose a preset, then adjust its speed and pitch.",
+      "Valitse esiasetus ja säädä sitten sen nopeutta ja äänenkorkeutta."
+    ],
+    [
+      "Choose a start before the end, within the track duration.",
+      "Valitse alkukohta ennen loppua kappaleen keston sisältä."
+    ],
+    ["Choose a visualizer profile", "Valitse visualisoinnin profiili"],
+    ["Choose an image...", "Valitse kuva..."],
+    [
+      "Choose another key. Modifier-only and reserved system keys stay available.",
+      "Valitse toinen näppäin. Pelkät muuntonäppäimet ja varatut järjestelmänäppäimet ovat edelleen käytettävissä."
+    ],
+    ["Choose audio files to play", "Valitse toistettavat äänitiedostot"],
+    ["Choose from the songs in this playlist", "Valitse tämän soittolistan kappaleista"],
+    ["Choose the language Vaporwave uses.", "Valitse Vaporwaven käyttämä kieli."],
+    ["Choose the maximum artwork cache stored on disk", "Valitse levylle tallennettavan kansivälimuistin enimmäiskoko"],
+    ["Choose the part to keep.", "Valitse säilytettävä osa."],
+    ["Classical", "Klassinen"],
+    ["Clear", "Tyhjennä"],
+    ["Clear Cache", "Tyhjennä välimuisti"],
+    ["Clear Upcoming", "Tyhjennä tulevat"],
+    ["Clear artwork cache?", "Tyhjennetäänkö kansivälimuisti?"],
+    [
+      "Clear cached artwork; keep your music, playlists and settings",
+      "Tyhjentää välimuistissa olevat kannet; musiikkisi, soittolistasi ja asetuksesi säilyvät"
+    ],
+    ["Clear search", "Tyhjennä haku"],
+    ["Click to change this key", "Muuta tätä näppäintä napsauttamalla"],
+    ["Click to reverse the order", "Käännä järjestys napsauttamalla"],
+    ["Close", "Sulje"],
+    ["Close Lyrics", "Sulje sanoitukset"],
+    ["Close Now Playing", "Sulje Now Playing"],
+    ["Close Transformer", "Sulje Transformer"],
+    ["Close panel", "Sulje paneeli"],
+    ["Close the full-screen player", "Sulje koko näytön soitin"],
+    ["Close track editor", "Sulje kappaleen muokkain"],
+    ["Close track information", "Sulje kappaleen tiedot"],
+    ["Colour", "Väri"],
+    ["Colour as hex", "Väri heksakoodina"],
+    ["Content", "Sisältö"],
+    ["Context Menu", "Pikavalikko"],
+    ["Controller", "Ohjain"],
+    ["Controller buttons saved", "Ohjaimen painikkeet tallennettu"],
+    ["Copy Path", "Kopioi polku"],
+    [
+      "Copy saved. Some processed peaks exceeded full scale and were clipped.",
+      "Kopio tallennettu. Jotkin käsitellyt huiput ylittivät täyden asteikon ja leikkautuivat."
+    ],
+    [
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Use, modify and redistribute Vaporwave's original ",
+        "source code, including in closed-source products, under the conditions below. Third-party components ",
+        "retain their own licenses."
+      ]},
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Käytä, muokkaa ja jaa edelleen Vaporwaven ",
+        "alkuperäistä lähdekoodia, myös suljetuissa tuotteissa, alla olevin ehdoin. Kolmansien osapuolten osat ",
+        "säilyttävät omat lisenssinsä."
+      ]}
+    ],
+    ["Could not copy path", "Polkua ei voitu kopioida"],
+    ["Could not copy text", "Tekstiä ei voitu kopioida"],
+    ["Could not create a file in the destination folder.", "Kohdekansioon ei voitu luoda tiedostoa."],
+    ["Could not create a temporary file identity.", "Väliaikaista tiedostotunnistetta ei voitu luoda."],
+    [
+      "Could not create a working copy beside the audio file. Check free space and folder permissions.",
+      "Työkopiota ei voitu luoda äänitiedoston viereen. Tarkista vapaa tila ja kansion käyttöoikeudet."
+    ],
+    ["Could not create an export identity.", "Vientitunnistetta ei voitu luoda."],
+    [
+      "Could not delete this file. Nothing was removed from your library.",
+      "Tätä tiedostoa ei voitu poistaa. Kirjastostasi ei poistettu mitään."
+    ],
+    [
+      "Could not delete this track. Nothing was removed from your library.",
+      "Tätä kappaletta ei voitu poistaa. Kirjastostasi ei poistettu mitään."
+    ],
+    ["Could not encode or write the exported audio.", "Viedyn äänen koodaus tai kirjoitus ei onnistunut."],
+    [
+      "Could not finish saving. Check the folder and choose a new filename.",
+      "Tallennusta ei voitu saada valmiiksi. Tarkista kansio ja valitse uusi tiedostonimi."
+    ],
+    ["Could not flush the replacement file to disk.", "Korvaavaa tiedostoa ei voitu kirjoittaa levylle."],
+    ["Could not format a temporary file identity.", "Väliaikaista tiedostotunnistetta ei voitu muotoilla."],
+    ["Could not initialise audio verification.", "Äänen vahvistusta ei voitu alustaa."],
+    ["Could not inspect the audio file.", "Äänitiedostoa ei voitu tarkastaa."],
+    ["Could not inspect the network file.", "Verkkotiedostoa ei voitu tarkastaa."],
+    [
+      "Could not move this file to the Recycle Bin. The original was kept.",
+      "Tätä tiedostoa ei voitu siirtää roskakoriin. Alkuperäinen säilytettiin."
+    ],
+    ["Could not name the export.", "Viennille ei voitu antaa nimeä."],
+    ["Could not open the network file for deletion.", "Verkkotiedostoa ei voitu avata poistoa varten."],
+    ["Could not open the new copy for metadata.", "Uutta kopiota ei voitu avata metatietoja varten."],
+    [
+      "Could not open the preview audio output. Main playback is unchanged.",
+      "Esikuuntelun äänilähtöä ei voitu avata. Pääasiallinen toisto ei muuttunut."
+    ],
+    ["Could not open the source audio.", "Lähdeääntä ei voitu avata."],
+    ["Could not open the working copy.", "Työkopiota ei voitu avata."],
+    ["Could not permanently delete the network file.", "Verkkotiedostoa ei voitu poistaa pysyvästi."],
+    ["Could not read audio for verification.", "Ääntä ei voitu lukea vahvistusta varten."],
+    [
+      "Could not read preview audio. Main playback is unchanged.",
+      "Esikuuntelun ääntä ei voitu lukea. Pääasiallinen toisto ei muuttunut."
+    ],
+    ["Could not read the complete audio container.", "Koko äänisäiliötä ei voitu lukea."],
+    ["Could not read the preview audio.", "Esikuuntelun ääntä ei voitu lukea."],
+    ["Could not read the source audio.", "Lähdeääntä ei voitu lukea."],
+    ["Could not read the waveform audio.", "Aaltomuodon ääntä ei voitu lukea."],
+    ["Could not reopen the source audio.", "Lähdeääntä ei voitu avata uudelleen."],
+    [
+      "Could not restore to the original location. Nothing was overwritten.",
+      "Alkuperäiseen sijaintiin palauttaminen ei onnistunut. Mitään ei korvattu."
+    ],
+    ["Could not save metadata to the new copy.", "Metatietoja ei voitu tallentaa uuteen kopioon."],
+    ["Could not save the working copy.", "Työkopiota ei voitu tallentaa."],
+    ["Could not seek to the source start.", "Lähteen alkuun ei voitu siirtyä."],
+    ["Could not seek to the trim start.", "Leikkauksen alkuun ei voitu siirtyä."],
+    ["Could not show this file in File Explorer", "Tiedostoa ei voitu näyttää Resurssienhallinnassa"],
+    ["Could not start restoring this track.", "Kappaleen palautusta ei voitu aloittaa."],
+    ["Could not verify the encoded MP3 copy.", "Koodattua MP3-kopiota ei voitu vahvistaa."],
+    [
+      "Could not verify the restored copy. The recovery copy was kept.",
+      "Palautettua kopiota ei voitu vahvistaa. Palautuskopio säilytettiin."
+    ],
+    ["Couldn't open that file", "Tiedostoa ei voitu avata"],
+    ["Couldn't play \"{}\"", "Kohdetta \"{}\" ei voitu toistaa"],
+    ["Create", "Luo"],
+    ["Create an empty playlist", "Luo tyhjä soittolista"],
+    [
+      "Create one here, or use \"Add to playlist\" on any song.",
+      "Luo sellainen tästä tai käytä mistä tahansa kappaleesta kohtaa \"Lisää soittolistaan\"."
+    ],
+    ["Created \"{}\"", "Luotiin \"{}\""],
+    ["Crop Artwork", "Rajaa kansi"],
+    ["Custom", "Mukautettu"],
+    ["Customize Controller", "Mukauta ohjainta"],
+    ["Customize Shortcuts", "Mukauta pikanäppäimiä"],
+    ["Dark", "Tumma"],
+    ["Date Added", "Lisäyspäivä"],
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Purkaa AAC- ja M4A-tiedostot Windowsin mukana tulevilla koodekeilla."
+    ],
+    ["Decodes Ogg Vorbis files.", "Purkaa Ogg Vorbis -tiedostot."],
+    ["Default", "Oletus"]
+  ]
+}

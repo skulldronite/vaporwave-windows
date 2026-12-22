@@ -1,0 +1,257 @@
+{
+  "strings": [
+    ["Default ({})", "Default ({})"],
+    ["Default Player", "Pemutar default"],
+    ["Delete", "Hapus"],
+    ["Delete \"{}\"", "Hapus \"{}\""],
+    ["Delete \"{}\"?", "Hapus \"{}\"?"],
+    ["Delete Permanently", "Hapus permanen"],
+    ["Delete Playlist", "Hapus daftar putar"],
+    ["Delete Playlist?", "Hapus daftar putar?"],
+    ["Delete Preset", "Hapus preset"],
+    ["Delete Track", "Hapus trek"],
+    ["Delete Track?", "Hapus trek?"],
+    ["Disc Number", "Nomor disk"],
+    ["Disc {}", "Disk {}"],
+    ["Discard", "Buang"],
+    ["Discard Changes", "Buang perubahan"],
+    ["Discard Changes?", "Buang perubahan?"],
+    ["Discard changes?", "Buang perubahan?"],
+    ["Dismiss Export Status", "Tutup status ekspor"],
+    ["Done", "Selesai"],
+    ["Drag the handles or enter trim times as m:ss.mmm.", "Seret gagang atau ketik waktu potong sebagai m:ss.mmm."],
+    [
+      "Drag to move the picture, scroll or use the slider to zoom.",
+      "Seret untuk memindahkan gambar, gulir atau gunakan penggeser untuk zoom."
+    ],
+    ["Drag to reorder", "Seret untuk mengurutkan ulang"],
+    [
+      "Drag to reorder, or activate to enter Move mode.",
+      "Seret untuk mengurutkan ulang, atau aktifkan untuk masuk ke mode pindah."
+    ],
+    [
+      "Drag to reorder, or use Alt+Up and Alt+Down.",
+      "Seret untuk mengurutkan ulang, atau gunakan Alt+Atas dan Alt+Bawah."
+    ],
+    ["Edit Playback Presets", "Edit preset pemutaran"],
+    ["Edit Track", "Edit trek"],
+    ["Edit {}", "Edit {}"],
+    [
+      "Editing is available for MP3, FLAC, M4A and WAV files.",
+      "Pengeditan tersedia untuk file MP3, FLAC, M4A, dan WAV."
+    ],
+    ["Editing this audio format is not supported.", "Pengeditan format audio ini tidak didukung."],
+    ["Electronic", "Elektronik"],
+    ["Embedded", "Tertanam"],
+    ["Enable Visualizer Tuning", "Aktifkan penyetel visualisasi"],
+    [
+      {"parts": [
+        "Encodes MP3 exports. The replaceable DLL, corresponding source and build instructions are included with ",
+        "the release."
+      ]},
+      "Mengenkode ekspor MP3. DLL yang dapat diganti, kode sumber terkait, dan petunjuk build disertakan dalam rilis."
+    ],
+    ["Encodes lossless FLAC exports.", "Mengenkode ekspor FLAC lossless."],
+    ["Encoding is read-only.", "Pengodean hanya-baca."],
+    ["End", "Akhir"],
+    ["Enter Text", "Masukkan teks"],
+    ["Enter a track title to continue.", "Masukkan judul trek untuk melanjutkan."],
+    ["Enter a valid trim range before exporting.", "Masukkan rentang potong yang valid sebelum mengekspor."],
+    ["Enter trim times as m:ss.mmm, or as seconds.", "Masukkan waktu potong sebagai m:ss.mmm atau dalam detik."],
+    ["Equaliser", "Equalizer"],
+    ["Equaliser band {} Hz", "Pita equalizer {} Hz"],
+    ["Equaliser on", "Equalizer aktif"],
+    [
+      "Every file is read again. This can take a minute for big libraries.",
+      "Setiap file dibaca ulang. Ini mungkin memakan waktu satu menit untuk pustaka besar."
+    ],
+    ["Expand visualizer", "Perluas visualisasi"],
+    ["Export Audio", "Ekspor audio"],
+    [
+      "Export Audio supports mono and stereo tracks with a known duration.",
+      "Ekspor audio mendukung trek mono dan stereo dengan durasi yang diketahui."
+    ],
+    ["Export cancelled", "Ekspor dibatalkan"],
+    ["Export cancelled. The original is unchanged.", "Ekspor dibatalkan. File asli tidak berubah."],
+    ["Exporting Audio", "Mengekspor audio"],
+    ["Exporting... {:.0f}%", "Mengekspor... {:.0f}%"],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. Original-format ",
+        "encoding is not available for this source."
+      ]},
+      {"parts": [
+        "FLAC mempertahankan audio hasil edit Anda dalam kualitas penuh, tetapi bisa menghasilkan file yang ",
+        "lebih besar. Pengodean dalam format asli tidak tersedia untuk sumber ini."
+      ]}
+    ],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. You can also keep the ",
+        "original MP3 format."
+      ]},
+      {"parts": [
+        "FLAC mempertahankan audio hasil edit Anda dalam kualitas penuh, tetapi bisa menghasilkan file yang ",
+        "lebih besar. Anda juga dapat mempertahankan format MP3 asli."
+      ]}
+    ],
+    ["FX Studio", "FX Studio"],
+    ["Fall", "Turun"],
+    ["Fast modes", "Mode cepat"],
+    ["Favourite", "Favorit"],
+    [
+      "Favourite a song from the Now Playing screen or its menu and it will show up here.",
+      "Tandai lagu sebagai favorit dari layar Now Playing atau menunya, dan lagu itu akan muncul di sini."
+    ],
+    ["Favourites", "Favorit"],
+    [
+      "Fields must be single-line text of at most 65,536 bytes.",
+      "Kolom harus berupa teks satu baris dengan panjang maksimal 65.536 byte."
+    ],
+    ["Flat", "Datar"],
+    ["Flutter Reduction", "Pengurangan flutter"],
+    [
+      "Fonts that come with Windows. Vaporwave draws with them but does not include them.",
+      "Font yang disertakan dengan Windows. Vaporwave menggambar dengannya tetapi tidak menyertakannya."
+    ],
+    ["Format", "Format"],
+    ["Forward 5 seconds", "Maju 5 detik"],
+    ["Fragmented MP4 editing is not supported.", "Pengeditan MP4 terfragmentasi tidak didukung."],
+    ["Full Screen", "Layar penuh"],
+    ["Full Track", "Seluruh trek"],
+    ["Fullness", "Kepenuhan"],
+    ["GENRE", "GENRE"],
+    ["Genre", "Genre"],
+    ["Genre Not Found", "Genre tidak ditemukan"],
+    ["Genres", "Genre"],
+    ["Go Back", "Kembali"],
+    ["Go straight to your library when the app starts.", "Langsung ke pustaka Anda saat aplikasi dimulai."],
+    ["Go to Album", "Ke album"],
+    ["Go to Artist", "Ke artis"],
+    ["Go to artist: {}", "Ke artis: {}"],
+    ["Hearted songs show up here", "Lagu yang Anda tandai sebagai favorit muncul di sini"],
+    ["Height", "Tinggi"],
+    ["Highest First", "Tertinggi dulu"],
+    ["Incomplete or nonstandard WAV file.", "File WAV tidak lengkap atau tidak standar."],
+    ["Intro animation. Click or press Escape to skip.", "Animasi pembuka. Klik atau tekan Escape untuk melewati."],
+    ["Invalid APE tag.", "Tag APE tidak valid."],
+    ["Invalid FLAC header.", "Header FLAC tidak valid."],
+    ["Invalid FLAC metadata block.", "Blok metadata FLAC tidak valid."],
+    ["Invalid ID3 size.", "Ukuran ID3 tidak valid."],
+    ["Invalid MP3 audio extent.", "Rentang audio MP3 tidak valid."],
+    ["Invalid MP4 box.", "Box MP4 tidak valid."],
+    ["Invalid WAV chunk.", "Chunk WAV tidak valid."],
+    ["Invalid WAV padding.", "Padding WAV tidak valid."],
+    ["Invalid audio payload.", "Muatan audio tidak valid."],
+    ["Invalid encoded audio sample.", "Sampel audio terenkode tidak valid."],
+    ["Invalid processing block size.", "Ukuran blok pemrosesan tidak valid."],
+    ["Invalid recovery record.", "Catatan pemulihan tidak valid."],
+    ["It may have been deleted.", "Mungkin sudah dihapus."],
+    ["It may have been removed from the library.", "Mungkin sudah dihapus dari pustaka."],
+    ["Jump To", "Lompat ke"],
+    ["Jump to Letter", "Lompat ke huruf"],
+    ["Jump to {}", "Lompat ke {}"],
+    ["Keep Editing", "Lanjutkan mengedit"],
+    ["Keep Your Processed Audio", "Pertahankan audio yang telah diproses"],
+    ["Keep {}", "Pertahankan {}"],
+    ["Key {}", "Tombol {}"],
+    ["Keyboard", "Keyboard"],
+    ["LIBRARY", "PUSTAKA"],
+    ["Language", "Bahasa"],
+    ["Last Copy", "Salinan terbaru"],
+    ["Least First", "Paling sedikit dulu"],
+    ["Least Tracks", "Trek paling sedikit"],
+    [
+      "Left-click to seek. Hold right-click and drag to pan when zoomed in.",
+      "Klik kiri untuk mencari. Tahan klik kanan dan seret untuk menggeser saat diperbesar."
+    ],
+    ["Length", "Durasi"],
+    ["Library", "Pustaka"],
+    ["Licenses", "Lisensi"],
+    ["Licenses page", "Halaman lisensi"],
+    ["Light", "Terang"],
+    ["Link Speed and Pitch", "Tautkan kecepatan dan nada"],
+    [
+      "Linked: Moving one slider moves the other. Click to unlink.",
+      "Tertaut: saat Anda menggeser salah satunya, yang lain ikut bergerak. Klik untuk melepas tautan."
+    ],
+    ["Links and directories cannot be edited.", "Tautan dan direktori tidak dapat diedit."],
+    ["Load 200 more", "Muat 200 lagi"],
+    ["Load {} more", "Muat {} lagi"],
+    ["Load {} more songs", "Muat {} lagu lagi"],
+    ["Local recovery storage unavailable", "Penyimpanan pemulihan lokal tidak tersedia"],
+    ["Longest First", "Terpanjang dulu"],
+    ["Loop Selection", "Ulangi pilihan"],
+    ["Lossless", "Lossless"],
+    ["Lowest First", "Terendah dulu"],
+    ["Lyrics", "Lirik"],
+    ["MP3 verification could not align encoder padding.", "Verifikasi MP3 tidak dapat menyesuaikan padding encoder."],
+    ["Make Vaporwave look and sound the way you like", "Buat Vaporwave terlihat dan terdengar sesuai keinginan Anda"],
+    ["Malformed audio container.", "Kontainer audio rusak."],
+    ["Maximize", "Maksimalkan"],
+    ["Measuring...", "Mengukur..."],
+    ["Mellow", "Mellow"],
+    ["Menu", "Menu"],
+    [
+      "Metadata preservation check failed. The original has not been changed.",
+      "Pemeriksaan penyimpanan metadata gagal. File asli tidak diubah."
+    ],
+    ["Minimize", "Minimalkan"],
+    ["Mono", "Mono"],
+    ["More", "Lainnya"],
+    ["Most First", "Terbanyak dulu"],
+    ["Most Played", "Paling sering diputar"],
+    ["Most Tracks", "Trek terbanyak"],
+    [
+      "Move mode: Up or Down to reorder. Press again to finish.",
+      "Mode pindah: Atas atau Bawah untuk mengurutkan ulang. Tekan lagi untuk keluar."
+    ],
+    [
+      "Move this audio file to the Recycle Bin and remove it from your library, queue and playlists?",
+      "Pindahkan file audio ini ke Recycle Bin dan hapus dari pustaka, antrean, dan daftar putar Anda?"
+    ],
+    ["Move to Recycle Bin", "Pindahkan ke Recycle Bin"],
+    ["Moving file to the Recycle Bin...", "Memindahkan file ke Recycle Bin..."],
+    ["Music Folders", "Folder musik"],
+    ["Mute", "Bisukan"],
+    ["Mute / Unmute", "Bisukan / Bunyikan"],
+    ["Mute Preview", "Bisukan pratinjau"],
+    ["My equaliser presets", "Preset equalizer saya"],
+    ["My presets", "Preset saya"],
+    ["My presets: {}", "Preset saya: {}"],
+    ["Name", "Nama"],
+    ["Navigation", "Navigasi"],
+    ["Neighbour Blend", "Campuran tetangga"],
+    ["New Playlist", "Daftar putar baru"],
+    ["New Playlist...", "Daftar putar baru..."],
+    [
+      "New copy saved with local MP3 peak protection. Your original is unchanged.",
+      "Salinan baru disimpan dengan perlindungan puncak MP3 lokal. File asli Anda tidak berubah."
+    ],
+    ["New copy saved. Your original is unchanged.", "Salinan baru disimpan. File asli Anda tidak berubah."],
+    ["Newest First", "Terbaru dulu"],
+    ["Next", "Berikutnya"],
+    ["Next Track", "Trek berikutnya"],
+    ["Next song", "Lagu berikutnya"],
+    ["Nightcore", "Nightcore"],
+    ["No Favourites Yet", "Belum ada favorit"],
+    ["No Lyrics for This Song", "Tidak ada lirik untuk lagu ini"],
+    ["No Playlists Yet", "Belum ada daftar putar"],
+    ["No Songs Match", "Tidak ada lagu yang cocok"],
+    [
+      "No button was pressed. Choose a command to try again.",
+      "Tidak ada tombol yang ditekan. Pilih perintah untuk mencoba lagi."
+    ],
+    ["No changes yet.", "Belum ada perubahan."],
+    [
+      "No edits have been made. You can still save a lossless copy as FLAC or WAV.",
+      "Belum ada pengeditan. Anda tetap dapat menyimpan salinan lossless sebagai FLAC atau WAV."
+    ],
+    ["No folders yet. Add the folder that holds your music.", "Belum ada folder. Tambahkan folder berisi musik Anda."],
+    ["No network tracks are waiting to be restored.", "Tidak ada trek jaringan yang menunggu dipulihkan."],
+    ["No playable audio files found", "Tidak ditemukan file audio yang dapat diputar"],
+    ["No playlists yet", "Belum ada daftar putar"],
+    ["Normal", "Normal"],
+    ["Normal Speed", "Kecepatan normal"]
+  ]
+}

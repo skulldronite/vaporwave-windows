@@ -1,0 +1,248 @@
+{
+  "strings": [
+    [
+      "Not linked: Speed and pitch move separately. Click to link.",
+      "Не зв'язано: швидкість і висота тону змінюються окремо. Натисніть, щоб зв'язати."
+    ],
+    ["Nothing Here Yet", "Тут поки порожньо"],
+    ["Nothing Playing", "Нічого не відтворюється"],
+    ["Nothing Yet", "Поки нічого"],
+    [
+      "Nothing found for \"{}\". Try fewer or different words.",
+      "За запитом «{}» нічого не знайдено. Спробуйте менше слів або інші слова."
+    ],
+    ["Now Playing", "Now Playing"],
+    ["Now Playing takes its accent from the song's cover.", "Now Playing бере акцентний колір з обкладинки пісні."],
+    ["Now playing", "Зараз грає"],
+    ["Off", "Вимк."],
+    ["Oldest First", "Спершу старі"],
+    ["Only individual audio files can be deleted.", "Можна видаляти лише окремі аудіофайли."],
+    ["Only network files can be permanently deleted here.", "Тут можна остаточно видаляти лише мережеві файли."],
+    ["Only standard RIFF WAV files can be edited.", "Редагувати можна лише стандартні файли WAV RIFF."],
+    ["Open", "Відкрити"],
+    ["Open Audio Files", "Відкрити аудіофайли"],
+    ["Open Data Folder", "Відкрити папку даних"],
+    ["Open Files", "Відкрити файли"],
+    ["Open Files...", "Відкрити файли..."],
+    ["Open Now Playing", "Відкрити Now Playing"],
+    ["Open the full-screen player", "Відкрити повноекранний програвач"],
+    ["Opens submenu", "Відкриває підменю"],
+    ["Original", "Оригінал"],
+    ["PLAYLIST", "ПЛЕЙЛИСТ"],
+    ["Parts of Windows (used, Not Included)", "Компоненти Windows (використовуються, не входять до складу)"],
+    ["Path", "Шлях"],
+    ["Path Copied", "Шлях скопійовано"],
+    ["Pause", "Пауза"],
+    ["Pause (Anywhere)", "Пауза (будь-де)"],
+    [
+      "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
+      "Остаточно видалити цей аудіофайл з мережевого диска та видалити його з медіатеки, черги й плейлистів?"
+    ],
+    ["Permanently delete track?", "Остаточно видалити трек?"],
+    ["Permanently deleting the network file...", "Остаточне видалення мережевого файлу..."],
+    ["Pick a Song's Cover", "Виберіть обкладинку пісні"],
+    ["Pick a song to start", "Виберіть пісню, щоб почати"],
+    [
+      "Picture to crop. Drag to move, scroll to zoom.",
+      "Зображення для обрізання. Перетягніть для зсуву, прокрутіть для масштабування."
+    ],
+    ["Pictures", "Зображення"],
+    ["Pitch", "Висота тону"],
+    ["Play", "Відтворити"],
+    ["Play / Pause", "Відтворення / Пауза"],
+    ["Play Copy", "Відтворити копію"],
+    ["Play Last Saved Copy", "Відтворити останню збережену копію"],
+    ["Play Next", "Відтворити наступним"],
+    ["Play Preview", "Відтворити попереднє прослуховування"],
+    ["Play a random song and keep shuffling", "Відтворює випадкову пісню й продовжує у випадковому порядку"],
+    ["Play all", "Відтворити все"],
+    ["Play files without adding a music folder.", "Відтворюйте файли, не додаючи папку з музикою."],
+    ["Play most played", "Відтворити найпрослуховуваніші"],
+    ["Play some songs and they will show up here.", "Послухайте кілька пісень, і вони з'являться тут."],
+    [
+      "Play the last saved copy; your current edits are not saved",
+      "Відтворює останню збережену копію; поточні правки не зберігаються"
+    ],
+    [
+      "Play the saved copy without applying effects again",
+      "Відтворює збережену копію без повторного застосування ефектів"
+    ],
+    ["Play your whole library in a random order", "Відтворює всю вашу медіатеку у випадковому порядку"],
+    ["Play {}", "Відтворити «{}»"],
+    ["Playback", "Відтворення"],
+    ["Playback Effects", "Ефекти відтворення"],
+    ["Playback Presets", "Пресети відтворення"],
+    ["Player", "Програвач"],
+    ["Player Only", "Лише програвач"],
+    ["Playing next", "Далі в черзі"],
+    ["Playing next: {} song|Playing next: {} songs", ["Далі: {} пісня", "Далі: {} пісні", "Далі: {} пісень"]],
+    ["Playing the saved copy. Your original is unchanged.", "Відтворюється збережена копія. Ваш оригінал не змінено."],
+    ["Playing {}", "Відтворюється «{}»"],
+    ["Playing {} files", "Відтворюються файли: {}"],
+    ["Playlist Name", "Назва плейлиста"],
+    ["Playlist Not Found", "Плейлист не знайдено"],
+    ["Playlist Order", "Порядок плейлиста"],
+    ["Playlist artwork updated", "Обкладинку плейлиста оновлено"],
+    ["Playlist deleted", "Плейлист видалено"],
+    ["Playlists", "Плейлисти"],
+    [
+      "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
+      "Відтворює звук через ваш аудіопристрій і декодує MP3, FLAC і WAV."
+    ],
+    ["Please Read", "Прочитайте, будь ласка"],
+    ["Pop", "Поп"],
+    ["Position", "Позиція"],
+    ["Preparing and verifying a safe replacement...", "Підготовка та перевірка безпечної заміни..."],
+    ["Preparing the saved copy for playback...", "Підготовка збереженої копії до відтворення..."],
+    ["Preset Name", "Назва пресета"],
+    ["Preset Pitch", "Висота тону пресета"],
+    ["Preset Speed", "Швидкість пресета"],
+    ["Preset colour", "Колір пресета"],
+    ["Press a controller button for {}. Escape cancels.", "Натисніть кнопку геймпада для «{}». Escape скасовує."],
+    ["Press a key for {}. Escape cancels.", "Натисніть клавішу для «{}». Escape скасовує."],
+    ["Preview", "Попереднє прослуховування"],
+    ["Preview Volume", "Гучність попереднього прослуховування"],
+    ["Preview your edits, then save a new copy.", "Прослухайте свої правки, а потім збережіть нову копію."],
+    ["Previous", "Назад"],
+    ["Previous Track", "Попередній трек"],
+    ["Previous song", "Попередня пісня"],
+    ["Processed", "Оброблено"],
+    [
+      "Put a .lrc file with the same name next to the song, or embed lyrics in its tags.",
+      "Покладіть файл .lrc з такою самою назвою поруч із піснею або вбудуйте текст у її теги."
+    ],
+    ["Queue", "Черга"],
+    ["Queue and lyrics", "Черга й тексти"],
+    ["Reading file metadata...", "Читання метаданих файлу..."],
+    [
+      "Reads and writes the app's settings, library cache and playlists.",
+      "Читає й записує налаштування застосунку, кеш медіатеки та плейлисти."
+    ],
+    [
+      {"parts": [
+        "Reads and writes track metadata. Unmodified source and its bundled UTF8-CPP license are included in the ",
+        "licenses folder."
+      ]},
+      {"parts": [
+        "Читає й записує метадані треків. Незмінений вихідний код і вхідна до комплекту ліцензія UTF8-CPP ",
+        "містяться в папці ліцензій."
+      ]}
+    ],
+    ["Rebuild", "Перебудувати"],
+    ["Rebuild from Scratch", "Перебудувати з нуля"],
+    ["Rebuild library?", "Перебудувати медіатеку?"],
+    ["Rebuilding the library...", "Перебудова медіатеки..."],
+    ["Recent Searches", "Нещодавні запити"],
+    ["Recently Added", "Нещодавно додані"],
+    ["Recently Played", "Нещодавно прослухані"],
+    ["Recording Date", "Дата запису"],
+    ["Recording Date (YYYY-MM-DD)", "Дата запису (РРРР-ММ-ДД)"],
+    ["Recovery copy: Windows Recycle Bin", "Резервна копія: Кошик Windows"],
+    ["Recovery copy: local recovery folder", "Резервна копія: локальна папка відновлення"],
+    ["Recovery copy: {}", "Резервна копія: {}"],
+    ["Recovery identifier failed", "Збій ідентифікатора відновлення"],
+    ["Recovery storage must be on a local fixed drive", "Сховище відновлення має бути на локальному незнімному диску"],
+    ["Remove", "Вилучити"],
+    ["Remove Artwork", "Вилучити обкладинку"],
+    ["Remove folder", "Вилучити папку"],
+    ["Remove folder {}", "Вилучити папку {}"],
+    ["Remove from Favourites", "Вилучити з обраного"],
+    ["Remove from This Playlist", "Вилучити з цього плейлиста"],
+    ["Remove from queue", "Вилучити з черги"],
+    ["Rename", "Перейменувати"],
+    ["Rename \"{}\"...", "Перейменувати «{}»..."],
+    ["Rename Playlist", "Перейменувати плейлист"],
+    ["Rename Preset", "Перейменувати пресет"],
+    ["Reorder queue item", "Змінити порядок елемента черги"],
+    ["Repeat", "Повтор"],
+    ["Repeat all", "Повторювати все"],
+    ["Repeat off", "Повтор вимкнено"],
+    ["Repeat one", "Повторювати один"],
+    ["Repeat the selected region during preview.", "Повторює вибрану ділянку під час попереднього прослуховування."],
+    ["Rescan", "Пересканувати"],
+    ["Reset", "Скинути"],
+    [
+      "Reset all preview and full-screen settings for {} to factory defaults?",
+      "Скинути всі налаштування попереднього прослуховування та повноекранного режиму для «{}» до заводських?"
+    ],
+    ["Reset to Factory", "Скинути до заводських"],
+    ["Reset visualizer profile?", "Скинути профіль візуалізатора?"],
+    ["Reset {}", "Скинути «{}»"],
+    ["Resonance", "Резонанс"],
+    ["Restore", "Відновити"],
+    ["Restore Defaults", "Відновити типові значення"],
+    ["Restore FX Studio", "Відновити FX Studio"],
+    ["Restore Previous Session", "Відновити попередній сеанс"],
+    [
+      "Restore could not finish. The recovery copy was kept.",
+      "Не вдалося завершити відновлення. Резервну копію збережено."
+    ],
+    [
+      "Restore existing network recovery copies from earlier versions.",
+      "Відновлює мережеві резервні копії з попередніх версій."
+    ],
+    [
+      {"parts": [
+        "Restore recovery copies saved by earlier versions to their original location. New network deletions are ",
+        "permanent. Existing files are never overwritten."
+      ]},
+      {"parts": [
+        "Відновлює у вихідне розташування резервні копії, збережені попередніми версіями. Нові видалення в ",
+        "мережі незворотні. Наявні файли ніколи не перезаписуються."
+      ]}
+    ],
+    [
+      "Restore this profile as it was when the app last closed",
+      "Відновлює цей профіль таким, яким він був під час останнього закриття застосунку"
+    ],
+    ["Restore to the original network location", "Відновити у вихідне мережеве розташування"],
+    ["Restoring and verifying the track...", "Відновлення та перевірка треку..."],
+    ["Results for \"{}\"", "Результати за запитом «{}»"],
+    ["Return to Editor", "Повернутися до редактора"],
+    ["Reverse Order", "Зворотний порядок"],
+    ["Rise", "Підйом"],
+    ["Rock", "Рок"],
+    ["Rotate 180 degrees", "Повернути на 180 градусів"],
+    ["Rotate 90 degrees", "Повернути на 90 градусів"],
+    ["Rush", "Прискорений"],
+    ["Save", "Зберегти"],
+    ["Save New Audio Copy", "Зберегти нову аудіокопію"],
+    ["Save New Copy", "Зберегти нову копію"],
+    ["Save Preset", "Зберегти пресет"],
+    ["Save Presets", "Зберегти пресети"],
+    ["Save This Copy as FLAC?", "Зберегти цю копію як FLAC?"],
+    ["Save This Copy as MP3?", "Зберегти цю копію як MP3?"],
+    ["Save Track", "Зберегти трек"],
+    ["Save Your Changes?", "Зберегти зміни?"],
+    ["Save a Lossless Copy", "Зберегти копію без втрат"],
+    [
+      "Save a new copy with playback effects. Your original stays unchanged.",
+      "Зберігає нову копію з ефектами відтворення. Ваш оригінал залишається без змін."
+    ],
+    [
+      "Save a smaller copy as MP3, or keep {} for full-quality audio.",
+      "Збережіть меншу копію як MP3 або залиште {} для аудіо в повній якості."
+    ],
+    ["Save as FLAC", "Зберегти як FLAC"],
+    ["Save as MP3", "Зберегти як MP3"],
+    ["Save as WAV", "Зберегти як WAV"],
+    ["Save current sound as...", "Зберегти поточне звучання як..."],
+    ["Saving...", "Збереження..."],
+    ["Scanning your library...", "Сканування медіатеки..."],
+    ["Scanning your music...", "Сканування вашої музики..."],
+    ["Scanning {}...", "Сканування: {}..."],
+    ["Scanning... {} / {}", "Сканування... {} / {}"],
+    ["Search", "Пошук"],
+    ["Search results", "Результати пошуку"],
+    ["Search songs, artists or albums", "Шукайте пісні, виконавців або альбоми"],
+    ["Seek", "Перемотування"],
+    ["Seek Back", "Перемотати назад"],
+    ["Seek Forward", "Перемотати вперед"],
+    ["Seek to this lyric", "Перейти до цього рядка тексту"],
+    ["Select / Activate", "Вибрати / Активувати"],
+    [
+      "Selectable text. Drag to select, Ctrl+A to select all, Ctrl+C to copy.",
+      "Текст можна виділяти. Перетягніть для виділення, Ctrl+A — виділити все, Ctrl+C — копіювати."
+    ]
+  ]
+}

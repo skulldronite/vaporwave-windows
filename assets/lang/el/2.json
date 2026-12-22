@@ -1,0 +1,281 @@
+{
+  "strings": [
+    ["Default ({})", "Προεπιλογή ({})"],
+    ["Default Player", "Προεπιλεγμένο πρόγραμμα αναπαραγωγής"],
+    ["Delete", "Διαγραφή"],
+    ["Delete \"{}\"", "Διαγραφή του «{}»"],
+    ["Delete \"{}\"?", "Διαγραφή του «{}»;"],
+    ["Delete Permanently", "Οριστική διαγραφή"],
+    ["Delete Playlist", "Διαγραφή λίστας αναπαραγωγής"],
+    ["Delete Playlist?", "Διαγραφή της λίστας αναπαραγωγής;"],
+    ["Delete Preset", "Διαγραφή προεπιλογής"],
+    ["Delete Track", "Διαγραφή κομματιού"],
+    ["Delete Track?", "Διαγραφή του κομματιού;"],
+    ["Disc Number", "Αριθμός δίσκου"],
+    ["Disc {}", "Δίσκος {}"],
+    ["Discard", "Απόρριψη"],
+    ["Discard Changes", "Απόρριψη αλλαγών"],
+    ["Discard Changes?", "Απόρριψη των αλλαγών;"],
+    ["Discard changes?", "Απόρριψη των αλλαγών;"],
+    ["Dismiss Export Status", "Κλείσιμο κατάστασης εξαγωγής"],
+    ["Done", "Τέλος"],
+    [
+      "Drag the handles or enter trim times as m:ss.mmm.",
+      "Σύρετε τις λαβές ή πληκτρολογήστε χρόνους περικοπής ως m:ss.mmm."
+    ],
+    [
+      "Drag to move the picture, scroll or use the slider to zoom.",
+      "Σύρετε για να μετακινήσετε την εικόνα, κυλήστε ή χρησιμοποιήστε το ρυθμιστικό για ζουμ."
+    ],
+    ["Drag to reorder", "Σύρετε για αναδιάταξη"],
+    [
+      "Drag to reorder, or activate to enter Move mode.",
+      "Σύρετε για αναδιάταξη ή ενεργοποιήστε για είσοδο στη λειτουργία μετακίνησης."
+    ],
+    ["Drag to reorder, or use Alt+Up and Alt+Down.", "Σύρετε για αναδιάταξη ή χρησιμοποιήστε Alt+Πάνω και Alt+Κάτω."],
+    ["Edit Playback Presets", "Επεξεργασία προεπιλογών αναπαραγωγής"],
+    ["Edit Track", "Επεξεργασία κομματιού"],
+    ["Edit {}", "Επεξεργασία {}"],
+    [
+      "Editing is available for MP3, FLAC, M4A and WAV files.",
+      "Η επεξεργασία είναι διαθέσιμη για αρχεία MP3, FLAC, M4A και WAV."
+    ],
+    ["Editing this audio format is not supported.", "Η επεξεργασία αυτής της μορφής ήχου δεν υποστηρίζεται."],
+    ["Electronic", "Ηλεκτρονική"],
+    ["Embedded", "Ενσωματωμένο"],
+    ["Enable Visualizer Tuning", "Ενεργοποίηση ρύθμισης οπτικοποίησης"],
+    [
+      {"parts": [
+        "Encodes MP3 exports. The replaceable DLL, corresponding source and build instructions are included with ",
+        "the release."
+      ]},
+      {"parts": [
+        "Κωδικοποιεί τις εξαγωγές MP3. Η αντικαταστάσιμη DLL, ο αντίστοιχος πηγαίος κώδικας και οι οδηγίες ",
+        "δημιουργίας συνοδεύουν την έκδοση."
+      ]}
+    ],
+    ["Encodes lossless FLAC exports.", "Κωδικοποιεί τις εξαγωγές FLAC χωρίς απώλειες."],
+    ["Encoding is read-only.", "Η κωδικοποίηση είναι μόνο για ανάγνωση."],
+    ["End", "Τέλος"],
+    ["Enter Text", "Εισαγάγετε κείμενο"],
+    ["Enter a track title to continue.", "Εισαγάγετε έναν τίτλο κομματιού για να συνεχίσετε."],
+    ["Enter a valid trim range before exporting.", "Εισαγάγετε ένα έγκυρο εύρος περικοπής πριν από την εξαγωγή."],
+    ["Enter trim times as m:ss.mmm, or as seconds.", "Εισαγάγετε χρόνους περικοπής ως m:ss.mmm ή σε δευτερόλεπτα."],
+    ["Equaliser", "Ισοσταθμιστής"],
+    ["Equaliser band {} Hz", "Ζώνη ισοσταθμιστή {} Hz"],
+    ["Equaliser on", "Ισοσταθμιστής ενεργός"],
+    [
+      "Every file is read again. This can take a minute for big libraries.",
+      "Κάθε αρχείο διαβάζεται ξανά. Μπορεί να πάρει ένα λεπτό για μεγάλες βιβλιοθήκες."
+    ],
+    ["Expand visualizer", "Ανάπτυξη οπτικοποίησης"],
+    ["Export Audio", "Εξαγωγή ήχου"],
+    [
+      "Export Audio supports mono and stereo tracks with a known duration.",
+      "Η εξαγωγή ήχου υποστηρίζει κομμάτια mono και stereo με γνωστή διάρκεια."
+    ],
+    ["Export cancelled", "Η εξαγωγή ακυρώθηκε"],
+    ["Export cancelled. The original is unchanged.", "Η εξαγωγή ακυρώθηκε. Το πρωτότυπο παραμένει αμετάβλητο."],
+    ["Exporting Audio", "Εξαγωγή ήχου"],
+    ["Exporting... {:.0f}%", "Εξαγωγή... {:.0f}%"],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. Original-format ",
+        "encoding is not available for this source."
+      ]},
+      {"parts": [
+        "Το FLAC διατηρεί τον επεξεργασμένο ήχο σας σε πλήρη ποιότητα, αλλά μπορεί να δώσει μεγαλύτερο αρχείο. Η ",
+        "κωδικοποίηση στην αρχική μορφή δεν είναι διαθέσιμη για αυτή την πηγή."
+      ]}
+    ],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. You can also keep the ",
+        "original MP3 format."
+      ]},
+      {"parts": [
+        "Το FLAC διατηρεί τον επεξεργασμένο ήχο σας σε πλήρη ποιότητα, αλλά μπορεί να δώσει μεγαλύτερο αρχείο. ",
+        "Μπορείτε επίσης να κρατήσετε την αρχική μορφή MP3."
+      ]}
+    ],
+    ["FX Studio", "FX Studio"],
+    ["Fall", "Πτώση"],
+    ["Fast modes", "Γρήγορες λειτουργίες"],
+    ["Favourite", "Αγαπημένο"],
+    [
+      "Favourite a song from the Now Playing screen or its menu and it will show up here.",
+      "Σημειώστε ένα τραγούδι ως αγαπημένο από την οθόνη Now Playing ή το μενού του και θα εμφανιστεί εδώ."
+    ],
+    ["Favourites", "Αγαπημένα"],
+    [
+      "Fields must be single-line text of at most 65,536 bytes.",
+      "Τα πεδία πρέπει να είναι κείμενο μίας γραμμής έως 65.536 byte."
+    ],
+    ["Flat", "Επίπεδο"],
+    ["Flutter Reduction", "Μείωση flutter"],
+    [
+      "Fonts that come with Windows. Vaporwave draws with them but does not include them.",
+      "Γραμματοσειρές που συνοδεύουν τα Windows. Το Vaporwave σχεδιάζει με αυτές, αλλά δεν τις περιλαμβάνει."
+    ],
+    ["Format", "Μορφή"],
+    ["Forward 5 seconds", "Μπροστά 5 δευτερόλεπτα"],
+    ["Fragmented MP4 editing is not supported.", "Η επεξεργασία κατακερματισμένου MP4 δεν υποστηρίζεται."],
+    ["Full Screen", "Πλήρης οθόνη"],
+    ["Full Track", "Ολόκληρο το κομμάτι"],
+    ["Fullness", "Πληρότητα"],
+    ["GENRE", "ΕΙΔΟΣ"],
+    ["Genre", "Είδος"],
+    ["Genre Not Found", "Το είδος δεν βρέθηκε"],
+    ["Genres", "Είδη"],
+    ["Go Back", "Επιστροφή"],
+    ["Go straight to your library when the app starts.", "Μετάβαση απευθείας στη βιβλιοθήκη όταν ξεκινά η εφαρμογή."],
+    ["Go to Album", "Μετάβαση στο άλμπουμ"],
+    ["Go to Artist", "Μετάβαση στον καλλιτέχνη"],
+    ["Go to artist: {}", "Μετάβαση στον καλλιτέχνη: {}"],
+    ["Hearted songs show up here", "Τα τραγούδια που σημειώνετε ως αγαπημένα εμφανίζονται εδώ"],
+    ["Height", "Ύψος"],
+    ["Highest First", "Υψηλότερα πρώτα"],
+    ["Incomplete or nonstandard WAV file.", "Ελλιπές ή μη τυπικό αρχείο WAV."],
+    [
+      "Intro animation. Click or press Escape to skip.",
+      "Εισαγωγικό κινούμενο σχέδιο. Κάντε κλικ ή πατήστε Escape για παράλειψη."
+    ],
+    ["Invalid APE tag.", "Μη έγκυρη ετικέτα APE."],
+    ["Invalid FLAC header.", "Μη έγκυρη κεφαλίδα FLAC."],
+    ["Invalid FLAC metadata block.", "Μη έγκυρο μπλοκ μεταδεδομένων FLAC."],
+    ["Invalid ID3 size.", "Μη έγκυρο μέγεθος ID3."],
+    ["Invalid MP3 audio extent.", "Μη έγκυρη περιοχή ήχου MP3."],
+    ["Invalid MP4 box.", "Μη έγκυρο box MP4."],
+    ["Invalid WAV chunk.", "Μη έγκυρο τμήμα WAV."],
+    ["Invalid WAV padding.", "Μη έγκυρη συμπλήρωση WAV."],
+    ["Invalid audio payload.", "Μη έγκυρο ωφέλιμο φορτίο ήχου."],
+    ["Invalid encoded audio sample.", "Μη έγκυρο κωδικοποιημένο δείγμα ήχου."],
+    ["Invalid processing block size.", "Μη έγκυρο μέγεθος μπλοκ επεξεργασίας."],
+    ["Invalid recovery record.", "Μη έγκυρη εγγραφή επαναφοράς."],
+    ["It may have been deleted.", "Μπορεί να έχει διαγραφεί."],
+    ["It may have been removed from the library.", "Μπορεί να έχει αφαιρεθεί από τη βιβλιοθήκη."],
+    ["Jump To", "Μετάβαση σε"],
+    ["Jump to Letter", "Μετάβαση στο γράμμα"],
+    ["Jump to {}", "Μετάβαση στο {}"],
+    ["Keep Editing", "Συνέχεια επεξεργασίας"],
+    ["Keep Your Processed Audio", "Διατήρηση του επεξεργασμένου ήχου"],
+    ["Keep {}", "Διατήρηση {}"],
+    ["Key {}", "Πλήκτρο {}"],
+    ["Keyboard", "Πληκτρολόγιο"],
+    ["LIBRARY", "ΒΙΒΛΙΟΘΗΚΗ"],
+    ["Language", "Γλώσσα"],
+    ["Last Copy", "Τελευταίο αντίγραφο"],
+    ["Least First", "Λιγότερα πρώτα"],
+    ["Least Tracks", "Λιγότερα κομμάτια"],
+    [
+      "Left-click to seek. Hold right-click and drag to pan when zoomed in.",
+      {"parts": [
+        "Αριστερό κλικ για αναζήτηση. Κρατήστε πατημένο το δεξί κλικ και σύρετε για μετακίνηση όταν έχει γίνει ",
+        "μεγέθυνση."
+      ]}
+    ],
+    ["Length", "Διάρκεια"],
+    ["Library", "Βιβλιοθήκη"],
+    ["Licenses", "Άδειες"],
+    ["Licenses page", "Σελίδα αδειών"],
+    ["Light", "Ανοιχτό"],
+    ["Link Speed and Pitch", "Σύνδεση ταχύτητας και τόνου"],
+    [
+      "Linked: Moving one slider moves the other. Click to unlink.",
+      "Συνδεδεμένα: όταν μετακινείτε το ένα, μετακινείται και το άλλο. Κάντε κλικ για αποσύνδεση."
+    ],
+    ["Links and directories cannot be edited.", "Οι σύνδεσμοι και οι κατάλογοι δεν μπορούν να επεξεργαστούν."],
+    ["Load 200 more", "Φόρτωση άλλων 200"],
+    ["Load {} more", "Φόρτωση άλλων {}"],
+    ["Load {} more songs", "Φόρτωση άλλων {} τραγουδιών"],
+    ["Local recovery storage unavailable", "Ο τοπικός χώρος αποθήκευσης ανάκτησης δεν είναι διαθέσιμος"],
+    ["Longest First", "Μεγαλύτερα πρώτα"],
+    ["Loop Selection", "Επανάληψη επιλογής"],
+    ["Lossless", "Χωρίς απώλειες"],
+    ["Lowest First", "Χαμηλότερα πρώτα"],
+    ["Lyrics", "Στίχοι"],
+    [
+      "MP3 verification could not align encoder padding.",
+      "Η επαλήθευση MP3 δεν μπόρεσε να προσαρμόσει τη συμπλήρωση του κωδικοποιητή."
+    ],
+    ["Make Vaporwave look and sound the way you like", "Κάντε το Vaporwave να φαίνεται και να ακούγεται όπως θέλετε"],
+    ["Malformed audio container.", "Κακοσχηματισμένο κοντέινερ ήχου."],
+    ["Maximize", "Μεγιστοποίηση"],
+    ["Measuring...", "Μέτρηση..."],
+    ["Mellow", "Mellow"],
+    ["Menu", "Μενού"],
+    [
+      "Metadata preservation check failed. The original has not been changed.",
+      "Ο έλεγχος διατήρησης μεταδεδομένων απέτυχε. Το πρωτότυπο δεν άλλαξε."
+    ],
+    ["Minimize", "Ελαχιστοποίηση"],
+    ["Mono", "Mono"],
+    ["More", "Περισσότερα"],
+    ["Most First", "Περισσότερα πρώτα"],
+    ["Most Played", "Πιο πολυπαιγμένα"],
+    ["Most Tracks", "Περισσότερα κομμάτια"],
+    [
+      "Move mode: Up or Down to reorder. Press again to finish.",
+      "Λειτουργία μετακίνησης: Πάνω ή Κάτω για αναδιάταξη. Πατήστε ξανά για έξοδο."
+    ],
+    [
+      "Move this audio file to the Recycle Bin and remove it from your library, queue and playlists?",
+      {"parts": [
+        "Μετακίνηση αυτού του αρχείου ήχου στον Κάδο Ανακύκλωσης και αφαίρεσή του από τη βιβλιοθήκη, την ουρά ",
+        "και τις λίστες αναπαραγωγής σας;"
+      ]}
+    ],
+    ["Move to Recycle Bin", "Μετακίνηση στον Κάδο Ανακύκλωσης"],
+    ["Moving file to the Recycle Bin...", "Μετακίνηση του αρχείου στον Κάδο Ανακύκλωσης..."],
+    ["Music Folders", "Φάκελοι μουσικής"],
+    ["Mute", "Σίγαση"],
+    ["Mute / Unmute", "Σίγαση / Κατάργηση σίγασης"],
+    ["Mute Preview", "Σίγαση προεπισκόπησης"],
+    ["My equaliser presets", "Οι προεπιλογές ισοσταθμιστή μου"],
+    ["My presets", "Οι προεπιλογές μου"],
+    ["My presets: {}", "Οι προεπιλογές μου: {}"],
+    ["Name", "Όνομα"],
+    ["Navigation", "Πλοήγηση"],
+    ["Neighbour Blend", "Ανάμειξη γειτόνων"],
+    ["New Playlist", "Νέα λίστα αναπαραγωγής"],
+    ["New Playlist...", "Νέα λίστα αναπαραγωγής..."],
+    [
+      "New copy saved with local MP3 peak protection. Your original is unchanged.",
+      "Το νέο αντίγραφο αποθηκεύτηκε με τοπική προστασία κορυφών MP3. Το πρωτότυπό σας παραμένει αμετάβλητο."
+    ],
+    [
+      "New copy saved. Your original is unchanged.",
+      "Το νέο αντίγραφο αποθηκεύτηκε. Το πρωτότυπό σας παραμένει αμετάβλητο."
+    ],
+    ["Newest First", "Νεότερα πρώτα"],
+    ["Next", "Επόμενο"],
+    ["Next Track", "Επόμενο κομμάτι"],
+    ["Next song", "Επόμενο τραγούδι"],
+    ["Nightcore", "Nightcore"],
+    ["No Favourites Yet", "Δεν υπάρχουν ακόμη αγαπημένα"],
+    ["No Lyrics for This Song", "Δεν υπάρχουν στίχοι για αυτό το τραγούδι"],
+    ["No Playlists Yet", "Δεν υπάρχουν ακόμη λίστες αναπαραγωγής"],
+    ["No Songs Match", "Κανένα τραγούδι δεν ταιριάζει"],
+    [
+      "No button was pressed. Choose a command to try again.",
+      "Δεν πατήθηκε κανένα κουμπί. Επιλέξτε μια εντολή για να δοκιμάσετε ξανά."
+    ],
+    ["No changes yet.", "Δεν υπάρχουν ακόμη αλλαγές."],
+    [
+      "No edits have been made. You can still save a lossless copy as FLAC or WAV.",
+      {"parts": [
+        "Δεν έχουν γίνει επεξεργασίες. Μπορείτε παρ' όλα αυτά να αποθηκεύσετε ένα αντίγραφο χωρίς απώλειες ως ",
+        "FLAC ή WAV."
+      ]}
+    ],
+    [
+      "No folders yet. Add the folder that holds your music.",
+      "Δεν υπάρχουν ακόμη φάκελοι. Προσθέστε το φάκελο με τη μουσική σας."
+    ],
+    ["No network tracks are waiting to be restored.", "Κανένα κομμάτι δικτύου δεν περιμένει επαναφορά."],
+    ["No playable audio files found", "Δεν βρέθηκαν αρχεία ήχου που να μπορούν να αναπαραχθούν"],
+    ["No playlists yet", "Δεν υπάρχουν ακόμη λίστες αναπαραγωγής"],
+    ["Normal", "Κανονική"],
+    ["Normal Speed", "Κανονική ταχύτητα"]
+  ]
+}

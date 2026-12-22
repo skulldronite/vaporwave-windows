@@ -1,0 +1,260 @@
+{
+  "strings": [
+    [
+      "Not linked: Speed and pitch move separately. Click to link.",
+      "Tidak dipautkan: kelajuan dan nada bergerak secara berasingan. Klik untuk memaut."
+    ],
+    ["Nothing Here Yet", "Belum ada apa-apa di sini"],
+    ["Nothing Playing", "Tiada apa-apa yang dimainkan"],
+    ["Nothing Yet", "Belum ada apa-apa"],
+    [
+      "Nothing found for \"{}\". Try fewer or different words.",
+      "Tiada hasil untuk \"{}\". Cuba kata yang lebih sedikit atau berbeza."
+    ],
+    ["Now Playing", "Now Playing"],
+    [
+      "Now Playing takes its accent from the song's cover.",
+      "Now Playing mengambil warna penekanannya daripada sampul lagu."
+    ],
+    ["Now playing", "Sedang dimainkan"],
+    ["Off", "Mati"],
+    ["Oldest First", "Terlama dahulu"],
+    ["Only individual audio files can be deleted.", "Hanya fail audio tunggal yang boleh dipadam."],
+    [
+      "Only network files can be permanently deleted here.",
+      "Hanya fail rangkaian yang boleh dipadam secara kekal di sini."
+    ],
+    ["Only standard RIFF WAV files can be edited.", "Hanya fail RIFF WAV piawai yang boleh disunting."],
+    ["Open", "Buka"],
+    ["Open Audio Files", "Buka fail audio"],
+    ["Open Data Folder", "Buka folder data"],
+    ["Open Files", "Buka fail"],
+    ["Open Files...", "Buka fail..."],
+    ["Open Now Playing", "Buka Now Playing"],
+    ["Open the full-screen player", "Buka pemain skrin penuh"],
+    ["Opens submenu", "Membuka submenu"],
+    ["Original", "Asal"],
+    ["PLAYLIST", "SENARAI MAIN"],
+    ["Parts of Windows (used, Not Included)", "Komponen Windows (digunakan, tidak disertakan)"],
+    ["Path", "Laluan"],
+    ["Path Copied", "Laluan disalin"],
+    ["Pause", "Jeda"],
+    ["Pause (Anywhere)", "Jeda (di mana-mana)"],
+    [
+      "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
+      {"parts": [
+        "Padam fail audio ini secara kekal daripada pemacu rangkaian dan buangkannya daripada pustaka, baris ",
+        "gilir dan senarai main anda?"
+      ]}
+    ],
+    ["Permanently delete track?", "Padam trek secara kekal?"],
+    ["Permanently deleting the network file...", "Memadam fail rangkaian secara kekal..."],
+    ["Pick a Song's Cover", "Pilih sampul untuk sesebuah lagu"],
+    ["Pick a song to start", "Pilih satu lagu untuk bermula"],
+    [
+      "Picture to crop. Drag to move, scroll to zoom.",
+      "Imej untuk dipangkas. Seret untuk menggerakkan, tatal untuk zum."
+    ],
+    ["Pictures", "Imej"],
+    ["Pitch", "Nada"],
+    ["Play", "Main"],
+    ["Play / Pause", "Main / Jeda"],
+    ["Play Copy", "Main salinan"],
+    ["Play Last Saved Copy", "Main salinan yang terakhir disimpan"],
+    ["Play Next", "Main seterusnya"],
+    ["Play Preview", "Main pratonton"],
+    ["Play a random song and keep shuffling", "Memainkan satu lagu rawak dan terus mengocok"],
+    ["Play all", "Main semua"],
+    ["Play files without adding a music folder.", "Main fail tanpa menambah folder muzik."],
+    ["Play most played", "Main yang paling kerap dimainkan"],
+    ["Play some songs and they will show up here.", "Mainkan beberapa lagu dan ia akan muncul di sini."],
+    [
+      "Play the last saved copy; your current edits are not saved",
+      "Memainkan salinan yang terakhir disimpan; suntingan semasa anda tidak disimpan"
+    ],
+    [
+      "Play the saved copy without applying effects again",
+      "Memainkan salinan yang disimpan tanpa menggunakan semula kesan"
+    ],
+    ["Play your whole library in a random order", "Memainkan seluruh pustaka anda dalam susunan rawak"],
+    ["Play {}", "Main {}"],
+    ["Playback", "Main balik"],
+    ["Playback Effects", "Kesan main balik"],
+    ["Playback Presets", "Pratetap main balik"],
+    ["Player", "Pemain"],
+    ["Player Only", "Pemain sahaja"],
+    ["Playing next", "Dimainkan seterusnya"],
+    ["Playing next: {} song|Playing next: {} songs", ["Dimainkan seterusnya: {} lagu"]],
+    [
+      "Playing the saved copy. Your original is unchanged.",
+      "Memainkan salinan yang disimpan. Fail asal anda tidak berubah."
+    ],
+    ["Playing {}", "Memainkan {}"],
+    ["Playing {} files", "Memainkan {} fail"],
+    ["Playlist Name", "Nama senarai main"],
+    ["Playlist Not Found", "Senarai main tidak ditemui"],
+    ["Playlist Order", "Susunan senarai main"],
+    ["Playlist artwork updated", "Sampul senarai main dikemas kini"],
+    ["Playlist deleted", "Senarai main dipadam"],
+    ["Playlists", "Senarai main"],
+    [
+      "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
+      "Memainkan audio melalui peranti audio anda dan menyahkod MP3, FLAC dan WAV."
+    ],
+    ["Please Read", "Sila baca"],
+    ["Pop", "Pop"],
+    ["Position", "Kedudukan"],
+    ["Preparing and verifying a safe replacement...", "Menyediakan dan mengesahkan pengganti yang selamat..."],
+    ["Preparing the saved copy for playback...", "Menyediakan salinan yang disimpan untuk dimainkan..."],
+    ["Preset Name", "Nama pratetap"],
+    ["Preset Pitch", "Nada pratetap"],
+    ["Preset Speed", "Kelajuan pratetap"],
+    ["Preset colour", "Warna pratetap"],
+    ["Press a controller button for {}. Escape cancels.", "Tekan butang pengawal untuk {}. Escape membatalkan."],
+    ["Press a key for {}. Escape cancels.", "Tekan kekunci untuk {}. Escape membatalkan."],
+    ["Preview", "Pratonton"],
+    ["Preview Volume", "Kelantangan pratonton"],
+    ["Preview your edits, then save a new copy.", "Pratonton suntingan anda, kemudian simpan salinan baharu."],
+    ["Previous", "Sebelumnya"],
+    ["Previous Track", "Trek sebelumnya"],
+    ["Previous song", "Lagu sebelumnya"],
+    ["Processed", "Diproses"],
+    [
+      "Put a .lrc file with the same name next to the song, or embed lyrics in its tags.",
+      "Letakkan fail .lrc dengan nama yang sama di sebelah lagu atau benamkan lirik dalam teg lagu itu."
+    ],
+    ["Queue", "Baris gilir"],
+    ["Queue and lyrics", "Baris gilir dan lirik"],
+    ["Reading file metadata...", "Membaca metadata fail..."],
+    [
+      "Reads and writes the app's settings, library cache and playlists.",
+      "Membaca dan menulis tetapan aplikasi, cache pustaka dan senarai main."
+    ],
+    [
+      {"parts": [
+        "Reads and writes track metadata. Unmodified source and its bundled UTF8-CPP license are included in the ",
+        "licenses folder."
+      ]},
+      {"parts": [
+        "Membaca dan menulis metadata trek. Kod sumber yang tidak diubah suai dan lesen UTF8-CPP yang disertakan ",
+        "berada dalam folder lesen."
+      ]}
+    ],
+    ["Rebuild", "Bina semula"],
+    ["Rebuild from Scratch", "Bina semula dari awal"],
+    ["Rebuild library?", "Bina semula pustaka?"],
+    ["Rebuilding the library...", "Membina semula pustaka..."],
+    ["Recent Searches", "Carian terkini"],
+    ["Recently Added", "Baru ditambah"],
+    ["Recently Played", "Baru dimainkan"],
+    ["Recording Date", "Tarikh rakaman"],
+    ["Recording Date (YYYY-MM-DD)", "Tarikh rakaman (YYYY-MM-DD)"],
+    ["Recovery copy: Windows Recycle Bin", "Salinan pemulihan: Recycle Bin Windows"],
+    ["Recovery copy: local recovery folder", "Salinan pemulihan: folder pemulihan setempat"],
+    ["Recovery copy: {}", "Salinan pemulihan: {}"],
+    ["Recovery identifier failed", "Pengecam pemulihan gagal"],
+    ["Recovery storage must be on a local fixed drive", "Storan pemulihan mestilah berada pada pemacu tetap setempat"],
+    ["Remove", "Buang"],
+    ["Remove Artwork", "Buang sampul"],
+    ["Remove folder", "Buang folder"],
+    ["Remove folder {}", "Buang folder {}"],
+    ["Remove from Favourites", "Buang daripada kegemaran"],
+    ["Remove from This Playlist", "Buang daripada senarai main ini"],
+    ["Remove from queue", "Buang daripada baris gilir"],
+    ["Rename", "Namakan semula"],
+    ["Rename \"{}\"...", "Namakan semula \"{}\"..."],
+    ["Rename Playlist", "Namakan semula senarai main"],
+    ["Rename Preset", "Namakan semula pratetap"],
+    ["Reorder queue item", "Susun semula item baris gilir"],
+    ["Repeat", "Ulang"],
+    ["Repeat all", "Ulang semua"],
+    ["Repeat off", "Ulang mati"],
+    ["Repeat one", "Ulang satu"],
+    ["Repeat the selected region during preview.", "Mengulang kawasan yang dipilih semasa pratonton."],
+    ["Rescan", "Imbas semula"],
+    ["Reset", "Set semula"],
+    [
+      "Reset all preview and full-screen settings for {} to factory defaults?",
+      "Set semula semua tetapan pratonton dan skrin penuh untuk {} kepada lalai kilang?"
+    ],
+    ["Reset to Factory", "Set semula kepada lalai kilang"],
+    ["Reset visualizer profile?", "Set semula profil visualisasi?"],
+    ["Reset {}", "Set semula {}"],
+    ["Resonance", "Resonans"],
+    ["Restore", "Pulihkan"],
+    ["Restore Defaults", "Pulihkan lalai"],
+    ["Restore FX Studio", "Pulihkan FX Studio"],
+    ["Restore Previous Session", "Pulihkan sesi sebelumnya"],
+    [
+      "Restore could not finish. The recovery copy was kept.",
+      "Pemulihan tidak dapat diselesaikan. Salinan pemulihan dikekalkan."
+    ],
+    [
+      "Restore existing network recovery copies from earlier versions.",
+      "Memulihkan salinan pemulihan rangkaian sedia ada daripada versi terdahulu."
+    ],
+    [
+      {"parts": [
+        "Restore recovery copies saved by earlier versions to their original location. New network deletions are ",
+        "permanent. Existing files are never overwritten."
+      ]},
+      {"parts": [
+        "Memulihkan salinan pemulihan yang disimpan oleh versi terdahulu ke lokasi asalnya. Pemadaman rangkaian ",
+        "yang baharu adalah kekal. Fail sedia ada tidak pernah ditimpa."
+      ]}
+    ],
+    [
+      "Restore this profile as it was when the app last closed",
+      "Memulihkan profil ini seperti ketika aplikasi terakhir ditutup"
+    ],
+    ["Restore to the original network location", "Pulihkan ke lokasi rangkaian asal"],
+    ["Restoring and verifying the track...", "Memulihkan dan mengesahkan trek..."],
+    ["Results for \"{}\"", "Hasil untuk \"{}\""],
+    ["Return to Editor", "Kembali ke editor"],
+    ["Reverse Order", "Balikkan susunan"],
+    ["Rise", "Naik"],
+    ["Rock", "Rock"],
+    ["Rotate 180 degrees", "Putar 180 darjah"],
+    ["Rotate 90 degrees", "Putar 90 darjah"],
+    ["Rush", "Rush"],
+    ["Save", "Simpan"],
+    ["Save New Audio Copy", "Simpan salinan audio baharu"],
+    ["Save New Copy", "Simpan salinan baharu"],
+    ["Save Preset", "Simpan pratetap"],
+    ["Save Presets", "Simpan pratetap"],
+    ["Save This Copy as FLAC?", "Simpan salinan ini sebagai FLAC?"],
+    ["Save This Copy as MP3?", "Simpan salinan ini sebagai MP3?"],
+    ["Save Track", "Simpan trek"],
+    ["Save Your Changes?", "Simpan perubahan?"],
+    ["Save a Lossless Copy", "Simpan salinan tanpa kehilangan"],
+    [
+      "Save a new copy with playback effects. Your original stays unchanged.",
+      "Menyimpan salinan baharu dengan kesan main balik. Fail asal anda kekal tidak berubah."
+    ],
+    [
+      "Save a smaller copy as MP3, or keep {} for full-quality audio.",
+      "Simpan salinan yang lebih kecil sebagai MP3, atau kekalkan {} untuk audio berkualiti penuh."
+    ],
+    ["Save as FLAC", "Simpan sebagai FLAC"],
+    ["Save as MP3", "Simpan sebagai MP3"],
+    ["Save as WAV", "Simpan sebagai WAV"],
+    ["Save current sound as...", "Simpan audio semasa sebagai..."],
+    ["Saving...", "Menyimpan..."],
+    ["Scanning your library...", "Mengimbas pustaka anda..."],
+    ["Scanning your music...", "Mengimbas muzik anda..."],
+    ["Scanning {}...", "Mengimbas {}..."],
+    ["Scanning... {} / {}", "Mengimbas... {} / {}"],
+    ["Search", "Cari"],
+    ["Search results", "Hasil carian"],
+    ["Search songs, artists or albums", "Cari lagu, artis atau album"],
+    ["Seek", "Cari kedudukan"],
+    ["Seek Back", "Putar balik"],
+    ["Seek Forward", "Putar ke hadapan"],
+    ["Seek to this lyric", "Lompat ke baris lirik ini"],
+    ["Select / Activate", "Pilih / Aktifkan"],
+    [
+      "Selectable text. Drag to select, Ctrl+A to select all, Ctrl+C to copy.",
+      "Teks boleh dipilih. Seret untuk memilih, Ctrl+A untuk memilih semua, Ctrl+C untuk menyalin."
+    ]
+  ]
+}

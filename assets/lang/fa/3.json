@@ -1,0 +1,248 @@
+{
+  "strings": [
+    [
+      "Not linked: Speed and pitch move separately. Click to link.",
+      "بدون پیوند: سرعت و گام جداگانه حرکت می‌کنند. برای پیوند دادن کلیک کنید."
+    ],
+    ["Nothing Here Yet", "هنوز چیزی اینجا نیست"],
+    ["Nothing Playing", "چیزی در حال پخش نیست"],
+    ["Nothing Yet", "هنوز چیزی نیست"],
+    [
+      "Nothing found for \"{}\". Try fewer or different words.",
+      "نتیجه‌ای برای «{}» نیست. کلمه‌های کمتر یا کلمه دیگری را امتحان کنید."
+    ],
+    ["Now Playing", "Now Playing"],
+    ["Now Playing takes its accent from the song's cover.", "Now Playing رنگ تأکیدی را از جلد آهنگ می‌گیرد."],
+    ["Now playing", "در حال پخش"],
+    ["Off", "خاموش"],
+    ["Oldest First", "قدیمی‌ترین اول"],
+    ["Only individual audio files can be deleted.", "فقط پرونده‌های صوتی تکی را می‌توان حذف کرد."],
+    ["Only network files can be permanently deleted here.", "اینجا فقط پرونده‌های شبکه را می‌توان برای همیشه حذف کرد."],
+    ["Only standard RIFF WAV files can be edited.", "فقط پرونده‌های استاندارد RIFF WAV قابل ویرایش‌اند."],
+    ["Open", "باز کردن"],
+    ["Open Audio Files", "باز کردن پرونده صوتی"],
+    ["Open Data Folder", "باز کردن پوشه داده‌ها"],
+    ["Open Files", "باز کردن پرونده"],
+    ["Open Files...", "باز کردن پرونده..."],
+    ["Open Now Playing", "باز کردن Now Playing"],
+    ["Open the full-screen player", "باز کردن پخش‌کننده تمام‌صفحه"],
+    ["Opens submenu", "زیرمنویی را باز می‌کند"],
+    ["Original", "اصلی"],
+    ["PLAYLIST", "فهرست پخش"],
+    ["Parts of Windows (used, Not Included)", "اجزای Windows (استفاده‌شده، همراه نشده)"],
+    ["Path", "مسیر"],
+    ["Path Copied", "مسیر کپی شد"],
+    ["Pause", "مکث"],
+    ["Pause (Anywhere)", "مکث (هر جا)"],
+    [
+      "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
+      "این پرونده صوتی برای همیشه از درایو شبکه حذف و از کتابخانه، صف و فهرست‌های پخش شما برداشته شود؟"
+    ],
+    ["Permanently delete track?", "قطعه برای همیشه حذف شود؟"],
+    ["Permanently deleting the network file...", "در حال حذف دائمی پرونده شبکه..."],
+    ["Pick a Song's Cover", "جلد آهنگ را انتخاب کنید"],
+    ["Pick a song to start", "برای شروع آهنگی انتخاب کنید"],
+    [
+      "Picture to crop. Drag to move, scroll to zoom.",
+      "تصویری که باید برش داده شود. برای جابه‌جایی بکشید و برای بزرگ‌نمایی اسکرول کنید."
+    ],
+    ["Pictures", "تصویر"],
+    ["Pitch", "گام"],
+    ["Play", "پخش"],
+    ["Play / Pause", "پخش / مکث"],
+    ["Play Copy", "پخش نسخه"],
+    ["Play Last Saved Copy", "پخش آخرین نسخه ذخیره‌شده"],
+    ["Play Next", "پخش بعدی"],
+    ["Play Preview", "پخش پیش‌نمایش"],
+    ["Play a random song and keep shuffling", "پخش یک آهنگ تصادفی و ادامه درهم‌پخشی"],
+    ["Play all", "پخش همه"],
+    ["Play files without adding a music folder.", "پرونده‌ها را بدون افزودن پوشه موسیقی پخش کنید."],
+    ["Play most played", "پخش پرپخش‌ترین آهنگ‌ها"],
+    ["Play some songs and they will show up here.", "چند آهنگ پخش کنید تا اینجا نمایش داده شوند."],
+    [
+      "Play the last saved copy; your current edits are not saved",
+      "آخرین نسخه ذخیره‌شده را پخش می‌کند. ویرایش‌های فعلی ذخیره نمی‌شوند"
+    ],
+    ["Play the saved copy without applying effects again", "نسخه ذخیره‌شده را بدون اعمال دوباره افکت‌ها پخش می‌کند"],
+    ["Play your whole library in a random order", "کل کتابخانه را به‌صورت درهم پخش می‌کند"],
+    ["Play {}", "پخش {}"],
+    ["Playback", "پخش"],
+    ["Playback Effects", "افکت‌های پخش"],
+    ["Playback Presets", "پیش‌تنظیم‌های پخش"],
+    ["Player", "پخش‌کننده"],
+    ["Player Only", "فقط پخش‌کننده"],
+    ["Playing next", "پخش بعدی"],
+    ["Playing next: {} song|Playing next: {} songs", ["بعداً پخش می‌شود: {} آهنگ", "بعداً پخش می‌شود: {} آهنگ"]],
+    [
+      "Playing the saved copy. Your original is unchanged.",
+      "نسخه ذخیره‌شده در حال پخش است. پرونده اصلی شما تغییر نکرده است."
+    ],
+    ["Playing {}", "در حال پخش {}"],
+    ["Playing {} files", "در حال پخش {} پرونده"],
+    ["Playlist Name", "نام فهرست پخش"],
+    ["Playlist Not Found", "فهرست پخش پیدا نشد"],
+    ["Playlist Order", "ترتیب فهرست‌های پخش"],
+    ["Playlist artwork updated", "جلد فهرست پخش به‌روز شد"],
+    ["Playlist deleted", "فهرست پخش حذف شد"],
+    ["Playlists", "فهرست‌های پخش"],
+    [
+      "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
+      "صدا را از دستگاه صوتی شما پخش می‌کند و MP3، FLAC و WAV را رمزگشایی می‌کند."
+    ],
+    ["Please Read", "لطفاً بخوانید"],
+    ["Pop", "پاپ"],
+    ["Position", "موقعیت"],
+    ["Preparing and verifying a safe replacement...", "در حال آماده‌سازی و تأیید جایگزینی ایمن..."],
+    ["Preparing the saved copy for playback...", "در حال آماده‌سازی نسخه ذخیره‌شده برای پخش..."],
+    ["Preset Name", "نام پیش‌تنظیم"],
+    ["Preset Pitch", "گام پیش‌تنظیم"],
+    ["Preset Speed", "سرعت پیش‌تنظیم"],
+    ["Preset colour", "رنگ پیش‌تنظیم"],
+    [
+      "Press a controller button for {}. Escape cancels.",
+      "دکمه دسته‌ای را که می‌خواهید برای {} استفاده شود فشار دهید. برای لغو Escape را بزنید."
+    ],
+    [
+      "Press a key for {}. Escape cancels.",
+      "کلیدی را که می‌خواهید برای {} استفاده شود فشار دهید. برای لغو Escape را بزنید."
+    ],
+    ["Preview", "پیش‌نمایش"],
+    ["Preview Volume", "صدای پیش‌نمایش"],
+    ["Preview your edits, then save a new copy.", "ویرایش‌های خود را پیش‌نمایش کنید، سپس نسخه جدیدی ذخیره کنید."],
+    ["Previous", "قبلی"],
+    ["Previous Track", "قطعه قبلی"],
+    ["Previous song", "آهنگ قبلی"],
+    ["Processed", "پردازش‌شده"],
+    [
+      "Put a .lrc file with the same name next to the song, or embed lyrics in its tags.",
+      "پرونده .lrc همنام را کنار آهنگ بگذارید، یا متن را در برچسب جاسازی کنید."
+    ],
+    ["Queue", "صف"],
+    ["Queue and lyrics", "صف و متن آهنگ"],
+    ["Reading file metadata...", "در حال خواندن فراداده پرونده..."],
+    [
+      "Reads and writes the app's settings, library cache and playlists.",
+      "تنظیمات برنامه، حافظه پنهان کتابخانه و فهرست‌های پخش را می‌خواند و می‌نویسد."
+    ],
+    [
+      {"parts": [
+        "Reads and writes track metadata. Unmodified source and its bundled UTF8-CPP license are included in the ",
+        "licenses folder."
+      ]},
+      "فراداده قطعه را می‌خواند و می‌نویسد. کد منبع بدون تغییر و مجوز همراه UTF8-CPP در پوشه مجوزها هستند."
+    ],
+    ["Rebuild", "بازسازی"],
+    ["Rebuild from Scratch", "بازسازی از ابتدا"],
+    ["Rebuild library?", "کتابخانه بازسازی شود؟"],
+    ["Rebuilding the library...", "در حال بازسازی کتابخانه..."],
+    ["Recent Searches", "جست‌وجوهای اخیر"],
+    ["Recently Added", "اخیراً اضافه‌شده"],
+    ["Recently Played", "اخیراً پخش‌شده"],
+    ["Recording Date", "تاریخ ضبط"],
+    ["Recording Date (YYYY-MM-DD)", "تاریخ ضبط (YYYY-MM-DD)"],
+    ["Recovery copy: Windows Recycle Bin", "نسخه بازیابی: سطل بازیافت Windows"],
+    ["Recovery copy: local recovery folder", "نسخه بازیابی: پوشه بازیابی محلی"],
+    ["Recovery copy: {}", "نسخه بازیابی: {}"],
+    ["Recovery identifier failed", "مدیریت شناسه بازیابی ناموفق بود"],
+    ["Recovery storage must be on a local fixed drive", "ذخیره‌ساز بازیابی باید روی درایو ثابت محلی باشد"],
+    ["Remove", "برداشتن"],
+    ["Remove Artwork", "برداشتن جلد"],
+    ["Remove folder", "برداشتن پوشه"],
+    ["Remove folder {}", "برداشتن پوشه {}"],
+    ["Remove from Favourites", "برداشتن از علاقه‌مندی‌ها"],
+    ["Remove from This Playlist", "برداشتن از این فهرست پخش"],
+    ["Remove from queue", "برداشتن از صف"],
+    ["Rename", "تغییر نام"],
+    ["Rename \"{}\"...", "تغییر نام «{}»..."],
+    ["Rename Playlist", "تغییر نام فهرست پخش"],
+    ["Rename Preset", "تغییر نام پیش‌تنظیم"],
+    ["Reorder queue item", "مرتب‌سازی دوباره موارد صف"],
+    ["Repeat", "تکرار"],
+    ["Repeat all", "تکرار همه"],
+    ["Repeat off", "تکرار خاموش"],
+    ["Repeat one", "تکرار یک آهنگ"],
+    ["Repeat the selected region during preview.", "بخش انتخاب‌شده را هنگام پیش‌نمایش تکرار می‌کند."],
+    ["Rescan", "پویش دوباره"],
+    ["Reset", "بازنشانی"],
+    [
+      "Reset all preview and full-screen settings for {} to factory defaults?",
+      "همه تنظیمات پیش‌نمایش و تمام‌صفحه {} به پیش‌فرض‌های کارخانه بازنشانی شود؟"
+    ],
+    ["Reset to Factory", "بازنشانی به پیش‌فرض‌های کارخانه"],
+    ["Reset visualizer profile?", "نمایه ویژوالایزر بازنشانی شود؟"],
+    ["Reset {}", "بازنشانی {}"],
+    ["Resonance", "رزونانس"],
+    ["Restore", "بازیابی"],
+    ["Restore Defaults", "بازیابی پیش‌فرض‌ها"],
+    ["Restore FX Studio", "بازیابی FX Studio"],
+    ["Restore Previous Session", "بازیابی نشست قبلی"],
+    ["Restore could not finish. The recovery copy was kept.", "بازیابی کامل نشد. نسخه بازیابی سالم ماند."],
+    [
+      "Restore existing network recovery copies from earlier versions.",
+      "نسخه‌های بازیابی شبکه‌ای باقی‌مانده از نسخه‌های قبلی را بازیابی می‌کند."
+    ],
+    [
+      {"parts": [
+        "Restore recovery copies saved by earlier versions to their original location. New network deletions are ",
+        "permanent. Existing files are never overwritten."
+      ]},
+      {"parts": [
+        "نسخه‌های بازیابی ذخیره‌شده توسط نسخه قبلی را به مکان اصلی‌شان بازمی‌گرداند. حذف‌های شبکه‌ای بعدی دائمی ",
+        "خواهند بود. پرونده‌های موجود هرگز بازنویسی نمی‌شوند."
+      ]}
+    ],
+    [
+      "Restore this profile as it was when the app last closed",
+      "این نمایه را به حالتی بازمی‌گرداند که هنگام آخرین بستن برنامه داشت"
+    ],
+    ["Restore to the original network location", "بازیابی به مکان اصلی شبکه"],
+    ["Restoring and verifying the track...", "در حال بازیابی و تأیید قطعه..."],
+    ["Results for \"{}\"", "نتایج جست‌وجو برای «{}»"],
+    ["Return to Editor", "بازگشت به ویرایشگر"],
+    ["Reverse Order", "معکوس کردن ترتیب"],
+    ["Rise", "حمله"],
+    ["Rock", "راک"],
+    ["Rotate 180 degrees", "چرخش ۱۸۰ درجه"],
+    ["Rotate 90 degrees", "چرخش ۹۰ درجه"],
+    ["Rush", "Rush"],
+    ["Save", "ذخیره"],
+    ["Save New Audio Copy", "ذخیره نسخه صوتی جدید"],
+    ["Save New Copy", "ذخیره نسخه جدید"],
+    ["Save Preset", "ذخیره پیش‌تنظیم"],
+    ["Save Presets", "ذخیره پیش‌تنظیم"],
+    ["Save This Copy as FLAC?", "این نسخه به‌صورت FLAC ذخیره شود؟"],
+    ["Save This Copy as MP3?", "این نسخه به‌صورت MP3 ذخیره شود؟"],
+    ["Save Track", "ذخیره قطعه"],
+    ["Save Your Changes?", "تغییرات ذخیره شوند؟"],
+    ["Save a Lossless Copy", "ذخیره نسخه بدون اتلاف"],
+    [
+      "Save a new copy with playback effects. Your original stays unchanged.",
+      "نسخه جدیدی را با افکت‌های پخش ذخیره می‌کند. پرونده اصلی شما تغییر نخواهد کرد."
+    ],
+    [
+      "Save a smaller copy as MP3, or keep {} for full-quality audio.",
+      "نسخه کوچک‌تری را به‌صورت MP3 ذخیره کنید، یا برای صدای با کیفیت کامل {} را نگه دارید."
+    ],
+    ["Save as FLAC", "ذخیره به‌صورت FLAC"],
+    ["Save as MP3", "ذخیره به‌صورت MP3"],
+    ["Save as WAV", "ذخیره به‌صورت WAV"],
+    ["Save current sound as...", "ذخیره صدای فعلی به‌عنوان..."],
+    ["Saving...", "در حال ذخیره..."],
+    ["Scanning your library...", "در حال پویش کتابخانه شما..."],
+    ["Scanning your music...", "در حال پویش موسیقی شما..."],
+    ["Scanning {}...", "در حال پویش {}..."],
+    ["Scanning... {} / {}", "در حال پویش... {} / {}"],
+    ["Search", "جست‌وجو"],
+    ["Search results", "نتایج جست‌وجو"],
+    ["Search songs, artists or albums", "جست‌وجوی آهنگ‌ها، هنرمندان و آلبوم‌ها"],
+    ["Seek", "جستجوی زمانی"],
+    ["Seek Back", "عقب‌بردن"],
+    ["Seek Forward", "جلو‌بردن"],
+    ["Seek to this lyric", "پرش به این خط متن آهنگ"],
+    ["Select / Activate", "انتخاب / فعال‌سازی"],
+    [
+      "Selectable text. Drag to select, Ctrl+A to select all, Ctrl+C to copy.",
+      "متن قابل انتخاب. برای انتخاب بکشید، برای انتخاب همه Ctrl+A و برای کپی Ctrl+C."
+    ]
+  ]
+}

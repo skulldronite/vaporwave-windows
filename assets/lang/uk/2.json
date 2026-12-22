@@ -1,0 +1,263 @@
+{
+  "strings": [
+    ["Default ({})", "Типово ({})"],
+    ["Default Player", "Програвач за замовчуванням"],
+    ["Delete", "Видалити"],
+    ["Delete \"{}\"", "Видалити «{}»"],
+    ["Delete \"{}\"?", "Видалити «{}»?"],
+    ["Delete Permanently", "Видалити остаточно"],
+    ["Delete Playlist", "Видалити плейлист"],
+    ["Delete Playlist?", "Видалити плейлист?"],
+    ["Delete Preset", "Видалити пресет"],
+    ["Delete Track", "Видалити трек"],
+    ["Delete Track?", "Видалити трек?"],
+    ["Disc Number", "Номер диска"],
+    ["Disc {}", "Диск {}"],
+    ["Discard", "Відхилити"],
+    ["Discard Changes", "Відхилити зміни"],
+    ["Discard Changes?", "Відхилити зміни?"],
+    ["Discard changes?", "Відхилити зміни?"],
+    ["Dismiss Export Status", "Приховати стан експорту"],
+    ["Done", "Готово"],
+    [
+      "Drag the handles or enter trim times as m:ss.mmm.",
+      "Перетягніть маркери або введіть час обрізання у форматі х:сс.ммм."
+    ],
+    [
+      "Drag to move the picture, scroll or use the slider to zoom.",
+      "Перетягніть, щоб зсунути зображення; прокрутіть або скористайтеся повзунком для масштабування."
+    ],
+    ["Drag to reorder", "Перетягніть, щоб змінити порядок"],
+    [
+      "Drag to reorder, or activate to enter Move mode.",
+      "Перетягніть, щоб змінити порядок, або активуйте для входу в режим переміщення."
+    ],
+    [
+      "Drag to reorder, or use Alt+Up and Alt+Down.",
+      "Перетягніть, щоб змінити порядок, або скористайтеся Alt+Вгору та Alt+Вниз."
+    ],
+    ["Edit Playback Presets", "Редагувати пресети відтворення"],
+    ["Edit Track", "Редагувати трек"],
+    ["Edit {}", "Редагувати «{}»"],
+    ["Editing is available for MP3, FLAC, M4A and WAV files.", "Редагування доступне для файлів MP3, FLAC, M4A і WAV."],
+    ["Editing this audio format is not supported.", "Редагування цього аудіоформату не підтримується."],
+    ["Electronic", "Електронна"],
+    ["Embedded", "Вбудована"],
+    ["Enable Visualizer Tuning", "Увімкнути налаштування візуалізатора"],
+    [
+      {"parts": [
+        "Encodes MP3 exports. The replaceable DLL, corresponding source and build instructions are included with ",
+        "the release."
+      ]},
+      "Кодує експорт у MP3. Замінна DLL, відповідний вихідний код та інструкції зі збирання входять до складу випуску."
+    ],
+    ["Encodes lossless FLAC exports.", "Кодує експорт у FLAC без втрат."],
+    ["Encoding is read-only.", "Кодування доступне лише для читання."],
+    ["End", "Кінець"],
+    ["Enter Text", "Введіть текст"],
+    ["Enter a track title to continue.", "Введіть назву треку, щоб продовжити."],
+    ["Enter a valid trim range before exporting.", "Введіть припустимий діапазон обрізання перед експортом."],
+    ["Enter trim times as m:ss.mmm, or as seconds.", "Введіть час обрізання у форматі х:сс.ммм або в секундах."],
+    ["Equaliser", "Еквалайзер"],
+    ["Equaliser band {} Hz", "Смуга еквалайзера {} Гц"],
+    ["Equaliser on", "Еквалайзер увімкнено"],
+    [
+      "Every file is read again. This can take a minute for big libraries.",
+      "Кожен файл читається заново. Для великих медіатек це може тривати хвилину."
+    ],
+    ["Expand visualizer", "Розгорнути візуалізатор"],
+    ["Export Audio", "Експорт аудіо"],
+    [
+      "Export Audio supports mono and stereo tracks with a known duration.",
+      "Експорт аудіо підтримує моно- й стереотреки з відомою тривалістю."
+    ],
+    ["Export cancelled", "Експорт скасовано"],
+    ["Export cancelled. The original is unchanged.", "Експорт скасовано. Оригінал не змінено."],
+    ["Exporting Audio", "Експорт аудіо"],
+    ["Exporting... {:.0f}%", "Експорт... {:.0f} %"],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. Original-format ",
+        "encoding is not available for this source."
+      ]},
+      {"parts": [
+        "FLAC зберігає відредаговане аудіо в повній якості, але може створити більший файл. Кодування у ",
+        "вихідному форматі недоступне для цього джерела."
+      ]}
+    ],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. You can also keep the ",
+        "original MP3 format."
+      ]},
+      {"parts": [
+        "FLAC зберігає відредаговане аудіо в повній якості, але може створити більший файл. Можна також залишити ",
+        "вихідний формат MP3."
+      ]}
+    ],
+    ["FX Studio", "FX Studio"],
+    ["Fall", "Спад"],
+    ["Fast modes", "Швидкі режими"],
+    ["Favourite", "Обране"],
+    [
+      "Favourite a song from the Now Playing screen or its menu and it will show up here.",
+      "Додайте пісню до обраного на екрані Now Playing або через її меню, і вона з'явиться тут."
+    ],
+    ["Favourites", "Обране"],
+    [
+      "Fields must be single-line text of at most 65,536 bytes.",
+      "Поля мають містити однорядковий текст не більше 65 536 байтів."
+    ],
+    ["Flat", "Плаский"],
+    ["Flutter Reduction", "Придушення флаттера"],
+    [
+      "Fonts that come with Windows. Vaporwave draws with them but does not include them.",
+      "Шрифти, що входять до Windows. Vaporwave використовує їх для малювання, але не містить їх."
+    ],
+    ["Format", "Формат"],
+    ["Forward 5 seconds", "Вперед на 5 секунд"],
+    ["Fragmented MP4 editing is not supported.", "Редагування фрагментованого MP4 не підтримується."],
+    ["Full Screen", "На весь екран"],
+    ["Full Track", "Увесь трек"],
+    ["Fullness", "Насиченість"],
+    ["GENRE", "ЖАНР"],
+    ["Genre", "Жанр"],
+    ["Genre Not Found", "Жанр не знайдено"],
+    ["Genres", "Жанри"],
+    ["Go Back", "Назад"],
+    ["Go straight to your library when the app starts.", "Одразу відкривати медіатеку під час запуску застосунку."],
+    ["Go to Album", "Перейти до альбому"],
+    ["Go to Artist", "Перейти до виконавця"],
+    ["Go to artist: {}", "Перейти до виконавця: {}"],
+    ["Hearted songs show up here", "Тут з'являться пісні, додані до обраного"],
+    ["Height", "Висота"],
+    ["Highest First", "Спершу найбільші"],
+    ["Incomplete or nonstandard WAV file.", "Неповний або нестандартний файл WAV."],
+    [
+      "Intro animation. Click or press Escape to skip.",
+      "Вступна анімація. Клацніть або натисніть Escape, щоб пропустити."
+    ],
+    ["Invalid APE tag.", "Недійсний тег APE."],
+    ["Invalid FLAC header.", "Недійсний заголовок FLAC."],
+    ["Invalid FLAC metadata block.", "Недійсний блок метаданих FLAC."],
+    ["Invalid ID3 size.", "Недійсний розмір ID3."],
+    ["Invalid MP3 audio extent.", "Недійсний діапазон аудіо MP3."],
+    ["Invalid MP4 box.", "Недійсний блок MP4."],
+    ["Invalid WAV chunk.", "Недійсний фрагмент WAV."],
+    ["Invalid WAV padding.", "Недійсне заповнення WAV."],
+    ["Invalid audio payload.", "Недійсні аудіодані."],
+    ["Invalid encoded audio sample.", "Недійсний закодований аудіосемпл."],
+    ["Invalid processing block size.", "Недійсний розмір блока обробки."],
+    ["Invalid recovery record.", "Недійсний запис відновлення."],
+    ["It may have been deleted.", "Можливо, його було видалено."],
+    ["It may have been removed from the library.", "Можливо, його було видалено з медіатеки."],
+    ["Jump To", "Перейти до"],
+    ["Jump to Letter", "Перейти до літери"],
+    ["Jump to {}", "Перейти до «{}»"],
+    ["Keep Editing", "Продовжити редагування"],
+    ["Keep Your Processed Audio", "Зберегти оброблене аудіо"],
+    ["Keep {}", "Залишити {}"],
+    ["Key {}", "Клавіша {}"],
+    ["Keyboard", "Клавіатура"],
+    ["LIBRARY", "МЕДІАТЕКА"],
+    ["Language", "Мова"],
+    ["Last Copy", "Остання копія"],
+    ["Least First", "Спершу найменші"],
+    ["Least Tracks", "Менше треків"],
+    [
+      "Left-click to seek. Hold right-click and drag to pan when zoomed in.",
+      "Клацання лівою кнопкою — перемотування. Утримуйте праву кнопку й перетягуйте для зсуву під час збільшення."
+    ],
+    ["Length", "Тривалість"],
+    ["Library", "Медіатека"],
+    ["Licenses", "Ліцензії"],
+    ["Licenses page", "Сторінка ліцензій"],
+    ["Light", "Світла"],
+    ["Link Speed and Pitch", "Зв'язати швидкість і висоту тону"],
+    [
+      "Linked: Moving one slider moves the other. Click to unlink.",
+      "Зв'язано: переміщення одного повзунка рухає й другий. Натисніть, щоб розірвати зв'язок."
+    ],
+    ["Links and directories cannot be edited.", "Посилання й каталоги не можна редагувати."],
+    ["Load 200 more", "Завантажити ще 200"],
+    ["Load {} more", "Завантажити ще {}"],
+    ["Load {} more songs", "Завантажити ще {} пісень"],
+    ["Local recovery storage unavailable", "Локальне сховище відновлення недоступне"],
+    ["Longest First", "Спершу найдовші"],
+    ["Loop Selection", "Повторювати виділене"],
+    ["Lossless", "Без втрат"],
+    ["Lowest First", "Спершу найменші"],
+    ["Lyrics", "Тексти пісень"],
+    [
+      "MP3 verification could not align encoder padding.",
+      "Під час перевірки MP3 не вдалося вирівняти заповнення кодувальника."
+    ],
+    ["Make Vaporwave look and sound the way you like", "Налаштуйте вигляд і звучання Vaporwave під себе"],
+    ["Malformed audio container.", "Пошкоджений аудіоконтейнер."],
+    ["Maximize", "Розгорнути"],
+    ["Measuring...", "Вимірювання..."],
+    ["Mellow", "М'який"],
+    ["Menu", "Меню"],
+    [
+      "Metadata preservation check failed. The original has not been changed.",
+      "Не вдалася перевірка збереження метаданих. Оригінал не змінено."
+    ],
+    ["Minimize", "Згорнути"],
+    ["Mono", "Моно"],
+    ["More", "Ще"],
+    ["Most First", "Спершу найбільші"],
+    ["Most Played", "Найпрослуховуваніші"],
+    ["Most Tracks", "Більше треків"],
+    [
+      "Move mode: Up or Down to reorder. Press again to finish.",
+      "Режим переміщення: Вгору або Вниз для зміни порядку. Натисніть ще раз, щоб завершити."
+    ],
+    [
+      "Move this audio file to the Recycle Bin and remove it from your library, queue and playlists?",
+      "Перемістити цей аудіофайл до Кошика та видалити його з медіатеки, черги й плейлистів?"
+    ],
+    ["Move to Recycle Bin", "Перемістити до Кошика"],
+    ["Moving file to the Recycle Bin...", "Переміщення файлу до Кошика..."],
+    ["Music Folders", "Папки з музикою"],
+    ["Mute", "Вимкнути звук"],
+    ["Mute / Unmute", "Вимкнути / увімкнути звук"],
+    ["Mute Preview", "Вимкнути звук попереднього прослуховування"],
+    ["My equaliser presets", "Мої пресети еквалайзера"],
+    ["My presets", "Мої пресети"],
+    ["My presets: {}", "Мої пресети: {}"],
+    ["Name", "Назва"],
+    ["Navigation", "Навігація"],
+    ["Neighbour Blend", "Змішування із сусідніми"],
+    ["New Playlist", "Новий плейлист"],
+    ["New Playlist...", "Новий плейлист..."],
+    [
+      "New copy saved with local MP3 peak protection. Your original is unchanged.",
+      "Нову копію збережено з локальним захистом від піків MP3. Ваш оригінал не змінено."
+    ],
+    ["New copy saved. Your original is unchanged.", "Нову копію збережено. Ваш оригінал не змінено."],
+    ["Newest First", "Спершу нові"],
+    ["Next", "Далі"],
+    ["Next Track", "Наступний трек"],
+    ["Next song", "Наступна пісня"],
+    ["Nightcore", "Nightcore"],
+    ["No Favourites Yet", "Поки немає обраного"],
+    ["No Lyrics for This Song", "Немає тексту для цієї пісні"],
+    ["No Playlists Yet", "Поки немає плейлистів"],
+    ["No Songs Match", "Жодна пісня не підходить"],
+    [
+      "No button was pressed. Choose a command to try again.",
+      "Жодну кнопку не було натиснуто. Виберіть команду, щоб спробувати ще раз."
+    ],
+    ["No changes yet.", "Змін поки немає."],
+    [
+      "No edits have been made. You can still save a lossless copy as FLAC or WAV.",
+      "Жодних правок не вносилося. Ви все одно можете зберегти копію без втрат у FLAC або WAV."
+    ],
+    ["No folders yet. Add the folder that holds your music.", "Папок поки немає. Додайте папку з вашою музикою."],
+    ["No network tracks are waiting to be restored.", "Немає мережевих треків, що очікують на відновлення."],
+    ["No playable audio files found", "Відтворюваних аудіофайлів не знайдено"],
+    ["No playlists yet", "Поки немає плейлистів"],
+    ["Normal", "Звичайний"],
+    ["Normal Speed", "Звичайна швидкість"]
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "strings": [
+    [
+      "Not linked: Speed and pitch move separately. Click to link.",
+      "இணைக்கப்படவில்லை: வேகமும் சுருதியும் தனித்தனியாக நகரும். இணைக்க கிளிக் செய்யுங்கள்."
+    ],
+    ["Nothing Here Yet", "இங்கே இன்னும் எதுவும் இல்லை"],
+    ["Nothing Playing", "எதுவும் இயங்கவில்லை"],
+    ["Nothing Yet", "இன்னும் எதுவும் இல்லை"],
+    [
+      "Nothing found for \"{}\". Try fewer or different words.",
+      "\"{}\"-க்கு முடிவுகள் இல்லை. குறைவான சொற்களை அல்லது வேறு சொல்லை முயலுங்கள்."
+    ],
+    ["Now Playing", "Now Playing"],
+    [
+      "Now Playing takes its accent from the song's cover.",
+      "Now Playing பாடலின் அட்டையிலிருந்து முதன்மை நிறத்தை எடுத்துக்கொள்கிறது."
+    ],
+    ["Now playing", "இப்போது இயங்குகிறது"],
+    ["Off", "அணை"],
+    ["Oldest First", "பழையது முதலில்"],
+    ["Only individual audio files can be deleted.", "தனித்தனி ஆடியோ கோப்புகளை மட்டுமே நீக்க முடியும்."],
+    [
+      "Only network files can be permanently deleted here.",
+      "இங்கே பிணையக் கோப்புகளை மட்டுமே நிரந்தரமாக நீக்க முடியும்."
+    ],
+    ["Only standard RIFF WAV files can be edited.", "தரமான RIFF WAV கோப்புகளை மட்டுமே தொகுக்க முடியும்."],
+    ["Open", "திற"],
+    ["Open Audio Files", "ஆடியோ கோப்பைத் திற"],
+    ["Open Data Folder", "தரவுக் கோப்புறையைத் திற"],
+    ["Open Files", "கோப்பைத் திற"],
+    ["Open Files...", "கோப்பைத் திற..."],
+    ["Open Now Playing", "Now Playing-ஐத் திற"],
+    ["Open the full-screen player", "முழுத்திரை இயக்கியைத் திற"],
+    ["Opens submenu", "துணைப் பட்டியலைத் திறக்கிறது"],
+    ["Original", "அசல்"],
+    ["PLAYLIST", "பிளேலிஸ்ட்"],
+    ["Parts of Windows (used, Not Included)", "Windows கூறுகள் (பயன்படுத்தப்படுபவை, சேர்த்து வழங்கப்படாதவை)"],
+    ["Path", "பாதை"],
+    ["Path Copied", "பாதை நகலெடுக்கப்பட்டது"],
+    ["Pause", "இடைநிறுத்து"],
+    ["Pause (Anywhere)", "இடைநிறுத்து (எங்கும்)"],
+    [
+      "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
+      {"parts": [
+        "இந்த ஆடியோ கோப்பை பிணைய இயக்ககத்திலிருந்து நிரந்தரமாக நீக்கி, உங்கள் நூலகம், வரிசை, ",
+        "பிளேலிஸ்ட்களிலிருந்தும் அகற்றவா?"
+      ]}
+    ],
+    ["Permanently delete track?", "பாடலை நிரந்தரமாக நீக்கவா?"],
+    ["Permanently deleting the network file...", "பிணையக் கோப்பு நிரந்தரமாக நீக்கப்படுகிறது..."],
+    ["Pick a Song's Cover", "பாடலின் அட்டையைத் தேர்ந்தெடு"],
+    ["Pick a song to start", "தொடங்க ஒரு பாடலைத் தேர்ந்தெடுங்கள்"],
+    ["Picture to crop. Drag to move, scroll to zoom.", "வெட்ட வேண்டிய படம். நகர்த்த இழுக்கவும், பெரிதாக்க உருட்டவும்."],
+    ["Pictures", "படம்"],
+    ["Pitch", "சுருதி"],
+    ["Play", "இயக்கு"],
+    ["Play / Pause", "இயக்கு / இடைநிறுத்து"],
+    ["Play Copy", "நகலை இயக்கு"],
+    ["Play Last Saved Copy", "கடைசியாகச் சேமித்த நகலை இயக்கு"],
+    ["Play Next", "அடுத்து இயக்கு"],
+    ["Play Preview", "முன்னோட்டத்தை இயக்கு"],
+    ["Play a random song and keep shuffling", "ஒரு சீரற்ற பாடலை இயக்கி, கலக்குவதைத் தொடர்"],
+    ["Play all", "அனைத்தையும் இயக்கு"],
+    ["Play files without adding a music folder.", "இசைக் கோப்புறையைச் சேர்க்காமலே கோப்புகளை இயக்கு."],
+    ["Play most played", "அதிகம் இயக்கிய பாடல்களை இயக்கு"],
+    ["Play some songs and they will show up here.", "சில பாடல்களை இயக்குங்கள்; அவை இங்கே தோன்றும்."],
+    [
+      "Play the last saved copy; your current edits are not saved",
+      "கடைசியாகச் சேமித்த நகலை இயக்குகிறது. தற்போதைய தொகுப்புகள் சேமிக்கப்படாது"
+    ],
+    [
+      "Play the saved copy without applying effects again",
+      "விளைவுகளை மீண்டும் பயன்படுத்தாமல் சேமித்த நகலை இயக்குகிறது"
+    ],
+    ["Play your whole library in a random order", "முழு நூலகத்தையும் சீரற்ற வரிசையில் இயக்குகிறது"],
+    ["Play {}", "{} ஐ இயக்கு"],
+    ["Playback", "இயக்கு"],
+    ["Playback Effects", "இயக்க விளைவுகள்"],
+    ["Playback Presets", "இயக்க முன்னமைவுகள்"],
+    ["Player", "இயக்கி"],
+    ["Player Only", "இயக்கி மட்டும்"],
+    ["Playing next", "அடுத்து இயக்கு"],
+    ["Playing next: {} song|Playing next: {} songs", ["அடுத்து இயங்கும்: {} பாடல்", "அடுத்து இயங்கும்: {} பாடல்கள்"]],
+    ["Playing the saved copy. Your original is unchanged.", "சேமித்த நகல் இயங்குகிறது. உங்கள் அசல் கோப்பு மாறவில்லை."],
+    ["Playing {}", "{} இயங்குகிறது"],
+    ["Playing {} files", "{} கோப்புகள் இயங்குகின்றன"],
+    ["Playlist Name", "பிளேலிஸ்ட் பெயர்"],
+    ["Playlist Not Found", "பிளேலிஸ்ட் கிடைக்கவில்லை"],
+    ["Playlist Order", "பிளேலிஸ்ட் வரிசை"],
+    ["Playlist artwork updated", "பிளேலிஸ்ட் அட்டை புதுப்பிக்கப்பட்டது"],
+    ["Playlist deleted", "பிளேலிஸ்ட் நீக்கப்பட்டது"],
+    ["Playlists", "பிளேலிஸ்ட்கள்"],
+    [
+      "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
+      "உங்கள் ஆடியோ சாதனம் வழியாக ஒலியை இயக்குகிறது; MP3, FLAC, WAV ஆகியவற்றை டிகோட் செய்கிறது."
+    ],
+    ["Please Read", "தயவுசெய்து படியுங்கள்"],
+    ["Pop", "பாப்"],
+    ["Position", "நிலை"],
+    [
+      "Preparing and verifying a safe replacement...",
+      "பாதுகாப்பான மாற்றீடு தயார் செய்யப்பட்டு சரிபார்க்கப்படுகிறது..."
+    ],
+    ["Preparing the saved copy for playback...", "இயக்குவதற்காகச் சேமித்த நகல் தயார் செய்யப்படுகிறது..."],
+    ["Preset Name", "முன்னமைவின் பெயர்"],
+    ["Preset Pitch", "முன்னமைவின் சுருதி"],
+    ["Preset Speed", "முன்னமைவின் வேகம்"],
+    ["Preset colour", "முன்னமைவின் நிறம்"],
+    [
+      "Press a controller button for {}. Escape cancels.",
+      "{}-க்குப் பயன்படுத்த வேண்டிய கட்டுப்படுத்தி பொத்தானை அழுத்துங்கள். ரத்து செய்ய Escape அழுத்துங்கள்."
+    ],
+    [
+      "Press a key for {}. Escape cancels.",
+      "{}-க்குப் பயன்படுத்த வேண்டிய விசையை அழுத்துங்கள். ரத்து செய்ய Escape அழுத்துங்கள்."
+    ],
+    ["Preview", "முன்னோட்டம்"],
+    ["Preview Volume", "முன்னோட்ட ஒலியளவு"],
+    [
+      "Preview your edits, then save a new copy.",
+      "உங்கள் தொகுப்புகளை முன்னோட்டம் பாருங்கள், பிறகு புதிய நகலைச் சேமியுங்கள்."
+    ],
+    ["Previous", "முந்தையது"],
+    ["Previous Track", "முந்தைய பாடல்"],
+    ["Previous song", "முந்தைய பாடல்"],
+    ["Processed", "செயலாக்கப்பட்டது"],
+    [
+      "Put a .lrc file with the same name next to the song, or embed lyrics in its tags.",
+      "பாடலுக்கு அருகில் அதே பெயருள்ள .lrc கோப்பை வையுங்கள், அல்லது வரிகளை குறிச்சொல்லில் உட்பொதியுங்கள்."
+    ],
+    ["Queue", "வரிசை"],
+    ["Queue and lyrics", "வரிசையும் வரிகளும்"],
+    ["Reading file metadata...", "கோப்பு மெட்டாடேட்டா படிக்கப்படுகிறது..."],
+    [
+      "Reads and writes the app's settings, library cache and playlists.",
+      "பயன்பாட்டு அமைப்புகள், நூலகத் தற்காலிக சேமிப்பு, பிளேலிஸ்ட்களைப் படிக்கிறது, எழுதுகிறது."
+    ],
+    [
+      {"parts": [
+        "Reads and writes track metadata. Unmodified source and its bundled UTF8-CPP license are included in the ",
+        "licenses folder."
+      ]},
+      {"parts": [
+        "பாடல் மெட்டாடேட்டாவைப் படிக்கிறது, எழுதுகிறது. மாற்றப்படாத மூலக் குறியீடும் உடன் வரும் UTF8-CPP ",
+        "உரிமமும் உரிமக் கோப்புறையில் உள்ளன."
+      ]}
+    ],
+    ["Rebuild", "மீண்டும் உருவாக்கு"],
+    ["Rebuild from Scratch", "முதலிலிருந்து மீண்டும் உருவாக்கு"],
+    ["Rebuild library?", "நூலகத்தை மீண்டும் உருவாக்கவா?"],
+    ["Rebuilding the library...", "நூலகம் மீண்டும் உருவாக்கப்படுகிறது..."],
+    ["Recent Searches", "சமீபத்திய தேடல்கள்"],
+    ["Recently Added", "சமீபத்தில் சேர்க்கப்பட்டவை"],
+    ["Recently Played", "சமீபத்தில் இயக்கப்பட்டவை"],
+    ["Recording Date", "பதிவு செய்த தேதி"],
+    ["Recording Date (YYYY-MM-DD)", "பதிவு செய்த தேதி (YYYY-MM-DD)"],
+    ["Recovery copy: Windows Recycle Bin", "மீட்பு நகல்: Windows மறுசுழற்சித் தொட்டி"],
+    ["Recovery copy: local recovery folder", "மீட்பு நகல்: உள்ளூர் மீட்புக் கோப்புறை"],
+    ["Recovery copy: {}", "மீட்பு நகல்: {}"],
+    ["Recovery identifier failed", "மீட்பு அடையாளத்தைக் கையாள முடியவில்லை"],
+    [
+      "Recovery storage must be on a local fixed drive",
+      "மீட்புச் சேமிப்பகம் உள்ளூர் நிலையான இயக்ககத்தில் இருக்க வேண்டும்"
+    ],
+    ["Remove", "அகற்று"],
+    ["Remove Artwork", "அட்டையை அகற்று"],
+    ["Remove folder", "கோப்புறையை அகற்று"],
+    ["Remove folder {}", "கோப்புறை {} ஐ அகற்று"],
+    ["Remove from Favourites", "பிடித்தவையிலிருந்து அகற்று"],
+    ["Remove from This Playlist", "இந்தப் பிளேலிஸ்ட்டிலிருந்து அகற்று"],
+    ["Remove from queue", "வரிசையிலிருந்து அகற்று"],
+    ["Rename", "மறுபெயரிடு"],
+    ["Rename \"{}\"...", "\"{}\" ஐ மறுபெயரிடு..."],
+    ["Rename Playlist", "பிளேலிஸ்ட்டை மறுபெயரிடு"],
+    ["Rename Preset", "முன்னமைவை மறுபெயரிடு"],
+    ["Reorder queue item", "வரிசைப் பொருட்களை மறுவரிசைப்படுத்து"],
+    ["Repeat", "மீண்டும் இயக்கு"],
+    ["Repeat all", "அனைத்தையும் மீண்டும் இயக்கு"],
+    ["Repeat off", "மீண்டும் இயக்குவது அணைவு"],
+    ["Repeat one", "ஒரு பாடலை மீண்டும் இயக்கு"],
+    [
+      "Repeat the selected region during preview.",
+      "முன்னோட்டத்தின்போது தேர்ந்தெடுத்த பகுதியை மீண்டும் மீண்டும் இயக்குகிறது."
+    ],
+    ["Rescan", "மீண்டும் ஸ்கேன் செய்"],
+    ["Reset", "மீட்டமை"],
+    [
+      "Reset all preview and full-screen settings for {} to factory defaults?",
+      "{}-இன் அனைத்து முன்னோட்ட மற்றும் முழுத்திரை அமைப்புகளையும் தொழிற்சாலை இயல்புநிலைக்கு மீட்டமைக்கவா?"
+    ],
+    ["Reset to Factory", "தொழிற்சாலை இயல்புநிலைக்கு மீட்டமை"],
+    ["Reset visualizer profile?", "விஷுவலைசர் சுயவிவரத்தை மீட்டமைக்கவா?"],
+    ["Reset {}", "{} ஐ மீட்டமை"],
+    ["Resonance", "ஒத்திசைவு"],
+    ["Restore", "மீட்டெடு"],
+    ["Restore Defaults", "இயல்புநிலைகளை மீட்டெடு"],
+    ["Restore FX Studio", "FX Studio ஐ மீட்டெடு"],
+    ["Restore Previous Session", "முந்தைய அமர்வை மீட்டெடு"],
+    [
+      "Restore could not finish. The recovery copy was kept.",
+      "மீட்டெடுப்பை முடிக்க முடியவில்லை. மீட்பு நகல் பத்திரமாக உள்ளது."
+    ],
+    [
+      "Restore existing network recovery copies from earlier versions.",
+      "முந்தைய பதிப்புகளில் எஞ்சிய பிணைய மீட்பு நகல்களை மீட்டெடுக்கிறது."
+    ],
+    [
+      {"parts": [
+        "Restore recovery copies saved by earlier versions to their original location. New network deletions are ",
+        "permanent. Existing files are never overwritten."
+      ]},
+      {"parts": [
+        "முந்தைய பதிப்பு சேமித்த மீட்பு நகல்களை அவற்றின் அசல் இடத்துக்கு மீட்டெடுக்கிறது. இனி பிணையத்தில் ",
+        "செய்யும் நீக்கங்கள் நிரந்தரமாக இருக்கும். இருக்கும் கோப்புகள் ஒருபோதும் மேலெழுதப்படாது."
+      ]}
+    ],
+    [
+      "Restore this profile as it was when the app last closed",
+      "இந்தச் சுயவிவரத்தை பயன்பாடு கடைசியாக மூடப்பட்டபோது இருந்த நிலைக்குத் திருப்புகிறது"
+    ],
+    ["Restore to the original network location", "அசல் பிணைய இடத்துக்கு மீட்டெடு"],
+    ["Restoring and verifying the track...", "பாடல் மீட்டெடுக்கப்பட்டு சரிபார்க்கப்படுகிறது..."],
+    ["Results for \"{}\"", "\"{}\"-க்கான தேடல் முடிவுகள்"],
+    ["Return to Editor", "தொகுப்பானுக்குத் திரும்பு"],
+    ["Reverse Order", "வரிசையைத் தலைகீழாக்கு"],
+    ["Rise", "தாக்கம்"],
+    ["Rock", "ராக்"],
+    ["Rotate 180 degrees", "180 டிகிரி சுழற்று"],
+    ["Rotate 90 degrees", "90 டிகிரி சுழற்று"],
+    ["Rush", "Rush"],
+    ["Save", "சேமி"],
+    ["Save New Audio Copy", "புதிய ஆடியோ நகலைச் சேமி"],
+    ["Save New Copy", "புதிய நகலைச் சேமி"],
+    ["Save Preset", "முன்னமைவைச் சேமி"],
+    ["Save Presets", "முன்னமைவைச் சேமி"],
+    ["Save This Copy as FLAC?", "இந்த நகலை FLAC ஆகச் சேமிக்கவா?"],
+    ["Save This Copy as MP3?", "இந்த நகலை MP3 ஆகச் சேமிக்கவா?"],
+    ["Save Track", "பாடலைச் சேமி"],
+    ["Save Your Changes?", "மாற்றங்களைச் சேமிக்கவா?"],
+    ["Save a Lossless Copy", "இழப்பற்ற நகலைச் சேமி"],
+    [
+      "Save a new copy with playback effects. Your original stays unchanged.",
+      "இயக்க விளைவுகளுடன் ஒரு புதிய நகலைச் சேமிக்கிறது. உங்கள் அசல் கோப்பு மாற்றப்படாது."
+    ],
+    [
+      "Save a smaller copy as MP3, or keep {} for full-quality audio.",
+      "சிறிய நகலை MP3 ஆகச் சேமியுங்கள், அல்லது முழுத் தர ஆடியோவுக்கு {} ஐ வைத்திருங்கள்."
+    ],
+    ["Save as FLAC", "FLAC ஆகச் சேமி"],
+    ["Save as MP3", "MP3 ஆகச் சேமி"],
+    ["Save as WAV", "WAV ஆகச் சேமி"],
+    ["Save current sound as...", "தற்போதைய ஆடியோவை இப்படிச் சேமி..."],
+    ["Saving...", "சேமிக்கப்படுகிறது..."],
+    ["Scanning your library...", "உங்கள் நூலகம் ஸ்கேன் செய்யப்படுகிறது..."],
+    ["Scanning your music...", "உங்கள் இசை ஸ்கேன் செய்யப்படுகிறது..."],
+    ["Scanning {}...", "{} ஸ்கேன் செய்யப்படுகிறது..."],
+    ["Scanning... {} / {}", "ஸ்கேன் செய்யப்படுகிறது... {} / {}"],
+    ["Search", "தேடு"],
+    ["Search results", "தேடல் முடிவுகள்"],
+    ["Search songs, artists or albums", "பாடல்கள், கலைஞர்கள், ஆல்பங்களைத் தேடு"],
+    ["Seek", "தேடு"],
+    ["Seek Back", "பின்னுருட்டு"],
+    ["Seek Forward", "முன்னுருட்டு"],
+    ["Seek to this lyric", "இந்த வரிப் பாடலுக்குச் செல்"],
+    ["Select / Activate", "தேர்ந்தெடு / செயல்படுத்து"],
+    [
+      "Selectable text. Drag to select, Ctrl+A to select all, Ctrl+C to copy.",
+      "தேர்ந்தெடுக்கக்கூடிய உரை. தேர்ந்தெடுக்க இழுக்கவும், அனைத்தையும் தேர்ந்தெடுக்க Ctrl+A, நகலெடுக்க Ctrl+C."
+    ]
+  ]
+}

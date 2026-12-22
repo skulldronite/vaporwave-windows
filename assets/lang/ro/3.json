@@ -1,0 +1,264 @@
+{
+  "strings": [
+    [
+      "Not linked: Speed and pitch move separately. Click to link.",
+      "Nelegate: viteza și înălțimea se mișcă separat. Fă clic pentru a le lega."
+    ],
+    ["Nothing Here Yet", "Încă nimic aici"],
+    ["Nothing Playing", "Nu se redă nimic"],
+    ["Nothing Yet", "Încă nimic"],
+    [
+      "Nothing found for \"{}\". Try fewer or different words.",
+      "Nu s-a găsit nimic pentru „{}”. Încearcă mai puține cuvinte sau altele."
+    ],
+    ["Now Playing", "Now Playing"],
+    [
+      "Now Playing takes its accent from the song's cover.",
+      "Now Playing preia culoarea de accent de pe coperta melodiei."
+    ],
+    ["Now playing", "Se redă acum"],
+    ["Off", "Dezactivat"],
+    ["Oldest First", "Cele mai vechi mai întâi"],
+    ["Only individual audio files can be deleted.", "Pot fi șterse doar fișierele audio individuale."],
+    ["Only network files can be permanently deleted here.", "Aici pot fi șterse definitiv doar fișierele din rețea."],
+    ["Only standard RIFF WAV files can be edited.", "Pot fi editate doar fișierele RIFF WAV standard."],
+    ["Open", "Deschide"],
+    ["Open Audio Files", "Deschide fișiere audio"],
+    ["Open Data Folder", "Deschide folderul de date"],
+    ["Open Files", "Deschide fișiere"],
+    ["Open Files...", "Deschide fișiere..."],
+    ["Open Now Playing", "Deschide Now Playing"],
+    ["Open the full-screen player", "Deschide playerul pe tot ecranul"],
+    ["Opens submenu", "Deschide un submeniu"],
+    ["Original", "Original"],
+    ["PLAYLIST", "LISTĂ DE REDARE"],
+    ["Parts of Windows (used, Not Included)", "Componente Windows (folosite, nu sunt incluse)"],
+    ["Path", "Cale"],
+    ["Path Copied", "Calea a fost copiată"],
+    ["Pause", "Pauză"],
+    ["Pause (Anywhere)", "Pauză (oriunde)"],
+    [
+      "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
+      {"parts": [
+        "Ștergi definitiv acest fișier audio de pe unitatea din rețea și îl elimini din bibliotecă, coadă și ",
+        "listele de redare?"
+      ]}
+    ],
+    ["Permanently delete track?", "Ștergi definitiv piesa?"],
+    ["Permanently deleting the network file...", "Se șterge definitiv fișierul din rețea..."],
+    ["Pick a Song's Cover", "Alege coperta unei melodii"],
+    ["Pick a song to start", "Alege o melodie pentru a începe"],
+    [
+      "Picture to crop. Drag to move, scroll to zoom.",
+      "Imagine de decupat. Trage pentru a muta, derulează pentru zoom."
+    ],
+    ["Pictures", "Imagini"],
+    ["Pitch", "Înălțime"],
+    ["Play", "Redă"],
+    ["Play / Pause", "Redă / Pauză"],
+    ["Play Copy", "Redă copia"],
+    ["Play Last Saved Copy", "Redă ultima copie salvată"],
+    ["Play Next", "Redă următoarea"],
+    ["Play Preview", "Redă previzualizarea"],
+    ["Play a random song and keep shuffling", "Redă o melodie aleatorie și continuă amestecarea"],
+    ["Play all", "Redă tot"],
+    ["Play files without adding a music folder.", "Redă fișiere fără a adăuga un folder de muzică."],
+    ["Play most played", "Redă cele mai redate"],
+    ["Play some songs and they will show up here.", "Redă câteva melodii și vor apărea aici."],
+    [
+      "Play the last saved copy; your current edits are not saved",
+      "Redă ultima copie salvată; editările curente nu se salvează"
+    ],
+    ["Play the saved copy without applying effects again", "Redă copia salvată fără a aplica din nou efectele"],
+    ["Play your whole library in a random order", "Redă întreaga bibliotecă în ordine aleatorie"],
+    ["Play {}", "Redă {}"],
+    ["Playback", "Redare"],
+    ["Playback Effects", "Efecte de redare"],
+    ["Playback Presets", "Presetări de redare"],
+    ["Player", "Player"],
+    ["Player Only", "Doar player"],
+    ["Playing next", "Se redă în continuare"],
+    [
+      "Playing next: {} song|Playing next: {} songs",
+      [
+        "Se redă în continuare: {} melodie",
+        "Se redă în continuare: {} melodii",
+        "Se redă în continuare: {} de melodii"
+      ]
+    ],
+    ["Playing the saved copy. Your original is unchanged.", "Se redă copia salvată. Originalul tău nu s-a modificat."],
+    ["Playing {}", "Se redă {}"],
+    ["Playing {} files", "Se redau {} fișiere"],
+    ["Playlist Name", "Numele listei de redare"],
+    ["Playlist Not Found", "Lista de redare nu a fost găsită"],
+    ["Playlist Order", "Ordinea listei de redare"],
+    ["Playlist artwork updated", "Coperta listei de redare a fost actualizată"],
+    ["Playlist deleted", "Lista de redare a fost ștearsă"],
+    ["Playlists", "Liste de redare"],
+    [
+      "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
+      "Redă sunetul prin dispozitivul tău audio și decodifică MP3, FLAC și WAV."
+    ],
+    ["Please Read", "Te rugăm să citești"],
+    ["Pop", "Pop"],
+    ["Position", "Poziție"],
+    ["Preparing and verifying a safe replacement...", "Se pregătește și se verifică un înlocuitor sigur..."],
+    ["Preparing the saved copy for playback...", "Se pregătește copia salvată pentru redare..."],
+    ["Preset Name", "Numele presetării"],
+    ["Preset Pitch", "Înălțimea presetării"],
+    ["Preset Speed", "Viteza presetării"],
+    ["Preset colour", "Culoarea presetării"],
+    [
+      "Press a controller button for {}. Escape cancels.",
+      "Apasă un buton al controlerului pentru {}. Escape anulează."
+    ],
+    ["Press a key for {}. Escape cancels.", "Apasă o tastă pentru {}. Escape anulează."],
+    ["Preview", "Previzualizare"],
+    ["Preview Volume", "Volumul previzualizării"],
+    ["Preview your edits, then save a new copy.", "Previzualizează editările, apoi salvează o copie nouă."],
+    ["Previous", "Anterioara"],
+    ["Previous Track", "Piesa anterioară"],
+    ["Previous song", "Melodia anterioară"],
+    ["Processed", "Procesat"],
+    [
+      "Put a .lrc file with the same name next to the song, or embed lyrics in its tags.",
+      "Pune un fișier .lrc cu același nume lângă melodie sau încorporează versurile în etichetele ei."
+    ],
+    ["Queue", "Coadă"],
+    ["Queue and lyrics", "Coadă și versuri"],
+    ["Reading file metadata...", "Se citesc metadatele fișierului..."],
+    [
+      "Reads and writes the app's settings, library cache and playlists.",
+      "Citește și scrie setările aplicației, cache-ul bibliotecii și listele de redare."
+    ],
+    [
+      {"parts": [
+        "Reads and writes track metadata. Unmodified source and its bundled UTF8-CPP license are included in the ",
+        "licenses folder."
+      ]},
+      {"parts": [
+        "Citește și scrie metadatele pieselor. Codul sursă nemodificat și licența UTF8-CPP inclusă se află în ",
+        "folderul de licențe."
+      ]}
+    ],
+    ["Rebuild", "Reconstruiește"],
+    ["Rebuild from Scratch", "Reconstruiește de la zero"],
+    ["Rebuild library?", "Reconstruiești biblioteca?"],
+    ["Rebuilding the library...", "Se reconstruiește biblioteca..."],
+    ["Recent Searches", "Căutări recente"],
+    ["Recently Added", "Adăugate recent"],
+    ["Recently Played", "Redate recent"],
+    ["Recording Date", "Data înregistrării"],
+    ["Recording Date (YYYY-MM-DD)", "Data înregistrării (AAAA-LL-ZZ)"],
+    ["Recovery copy: Windows Recycle Bin", "Copie de recuperare: Coșul de reciclare Windows"],
+    ["Recovery copy: local recovery folder", "Copie de recuperare: folderul local de recuperare"],
+    ["Recovery copy: {}", "Copie de recuperare: {}"],
+    ["Recovery identifier failed", "Identificatorul de recuperare a eșuat"],
+    [
+      "Recovery storage must be on a local fixed drive",
+      "Stocarea pentru recuperare trebuie să fie pe o unitate fixă locală"
+    ],
+    ["Remove", "Elimină"],
+    ["Remove Artwork", "Elimină coperta"],
+    ["Remove folder", "Elimină folderul"],
+    ["Remove folder {}", "Elimină folderul {}"],
+    ["Remove from Favourites", "Elimină din favorite"],
+    ["Remove from This Playlist", "Elimină din această listă de redare"],
+    ["Remove from queue", "Elimină din coadă"],
+    ["Rename", "Redenumește"],
+    ["Rename \"{}\"...", "Redenumește „{}”..."],
+    ["Rename Playlist", "Redenumește lista de redare"],
+    ["Rename Preset", "Redenumește presetarea"],
+    ["Reorder queue item", "Reordonează elementul din coadă"],
+    ["Repeat", "Repetă"],
+    ["Repeat all", "Repetă tot"],
+    ["Repeat off", "Repetare dezactivată"],
+    ["Repeat one", "Repetă una"],
+    ["Repeat the selected region during preview.", "Repetă zona selectată în timpul previzualizării."],
+    ["Rescan", "Scanează din nou"],
+    ["Reset", "Resetează"],
+    [
+      "Reset all preview and full-screen settings for {} to factory defaults?",
+      "Resetezi toate setările de previzualizare și ecran complet pentru {} la valorile din fabrică?"
+    ],
+    ["Reset to Factory", "Resetează la valorile din fabrică"],
+    ["Reset visualizer profile?", "Resetezi profilul vizualizării?"],
+    ["Reset {}", "Resetează {}"],
+    ["Resonance", "Rezonanță"],
+    ["Restore", "Restaurează"],
+    ["Restore Defaults", "Restaurează valorile implicite"],
+    ["Restore FX Studio", "Restaurează FX Studio"],
+    ["Restore Previous Session", "Restaurează sesiunea anterioară"],
+    [
+      "Restore could not finish. The recovery copy was kept.",
+      "Restaurarea nu a putut fi finalizată. Copia de recuperare a fost păstrată."
+    ],
+    [
+      "Restore existing network recovery copies from earlier versions.",
+      "Restaurează copiile de recuperare din rețea rămase de la versiunile anterioare."
+    ],
+    [
+      {"parts": [
+        "Restore recovery copies saved by earlier versions to their original location. New network deletions are ",
+        "permanent. Existing files are never overwritten."
+      ]},
+      {"parts": [
+        "Restaurează în locațiile inițiale copiile de recuperare salvate de versiunile anterioare. Ștergerile ",
+        "noi din rețea sunt definitive. Fișierele existente nu sunt niciodată suprascrise."
+      ]}
+    ],
+    [
+      "Restore this profile as it was when the app last closed",
+      "Restaurează acest profil la starea de la ultima închidere a aplicației"
+    ],
+    ["Restore to the original network location", "Restaurează în locația inițială din rețea"],
+    ["Restoring and verifying the track...", "Se restaurează și se verifică piesa..."],
+    ["Results for \"{}\"", "Rezultate pentru „{}”"],
+    ["Return to Editor", "Înapoi la editor"],
+    ["Reverse Order", "Inversează ordinea"],
+    ["Rise", "Creștere"],
+    ["Rock", "Rock"],
+    ["Rotate 180 degrees", "Rotește cu 180 de grade"],
+    ["Rotate 90 degrees", "Rotește cu 90 de grade"],
+    ["Rush", "Rush"],
+    ["Save", "Salvează"],
+    ["Save New Audio Copy", "Salvează o copie audio nouă"],
+    ["Save New Copy", "Salvează o copie nouă"],
+    ["Save Preset", "Salvează presetarea"],
+    ["Save Presets", "Salvează presetările"],
+    ["Save This Copy as FLAC?", "Salvezi această copie în format FLAC?"],
+    ["Save This Copy as MP3?", "Salvezi această copie în format MP3?"],
+    ["Save Track", "Salvează piesa"],
+    ["Save Your Changes?", "Salvezi modificările?"],
+    ["Save a Lossless Copy", "Salvează o copie fără pierderi"],
+    [
+      "Save a new copy with playback effects. Your original stays unchanged.",
+      "Salvează o copie nouă cu efectele de redare. Originalul tău rămâne nemodificat."
+    ],
+    [
+      "Save a smaller copy as MP3, or keep {} for full-quality audio.",
+      "Salvează o copie mai mică în format MP3 sau păstrează {} pentru sunet la calitate maximă."
+    ],
+    ["Save as FLAC", "Salvează ca FLAC"],
+    ["Save as MP3", "Salvează ca MP3"],
+    ["Save as WAV", "Salvează ca WAV"],
+    ["Save current sound as...", "Salvează sunetul curent ca..."],
+    ["Saving...", "Se salvează..."],
+    ["Scanning your library...", "Se scanează biblioteca..."],
+    ["Scanning your music...", "Se scanează muzica..."],
+    ["Scanning {}...", "Se scanează {}..."],
+    ["Scanning... {} / {}", "Se scanează... {} / {}"],
+    ["Search", "Căutare"],
+    ["Search results", "Rezultatele căutării"],
+    ["Search songs, artists or albums", "Caută melodii, artiști sau albume"],
+    ["Seek", "Derulează"],
+    ["Seek Back", "Derulează înapoi"],
+    ["Seek Forward", "Derulează înainte"],
+    ["Seek to this lyric", "Mergi la această linie de versuri"],
+    ["Select / Activate", "Selectează / Activează"],
+    [
+      "Selectable text. Drag to select, Ctrl+A to select all, Ctrl+C to copy.",
+      "Text selectabil. Trage pentru a selecta, Ctrl+A pentru a selecta tot, Ctrl+C pentru a copia."
+    ]
+  ]
+}

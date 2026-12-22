@@ -1,0 +1,277 @@
+{
+  "strings": [
+    ["Set Default", "Nastavit jako výchozí"],
+    ["Set End", "Nastavit konec"],
+    ["Set Start", "Nastavit začátek"],
+    ["Settings", "Nastavení"],
+    ["Shift", "Shift"],
+    ["Shortcuts", "Klávesové zkratky"],
+    ["Shortcuts saved", "Klávesové zkratky byly uloženy"],
+    ["Shortest First", "Nejkratší první"],
+    ["Show Saved Copy in Explorer", "Zobrazit uloženou kopii v Průzkumníku"],
+    ["Show in Explorer", "Zobrazit v Průzkumníku"],
+    ["Show in File Explorer", "Zobrazit v Průzkumníku souborů"],
+    ["Show or hide expanded tuning", "Zobrazit nebo skrýt rozšířené ladění"],
+    ["Show or hide visualizer tuner", "Zobrazit nebo skrýt ladění vizualizace"],
+    ["Show the Visualizer Tuner controls in FX Studio.", "Zobrazí ovládací prvky ladění vizualizace ve FX Studiu."],
+    ["Showing {} of {} songs", "Zobrazeno {} z {} skladeb"],
+    ["Shuffle", "Zamíchat"],
+    ["Size", "Velikost"],
+    ["Skip Intro", "Přeskočit úvod"],
+    ["Slider", "Posuvník"],
+    ["Slow modes", "Pomalé režimy"],
+    ["Slowed", "Zpomalené"],
+    ["Software and Fonts in Vaporwave", "Software a písma ve Vaporwave"],
+    [
+      "Some cache files could not be cleared. Try again.",
+      "Některé soubory mezipaměti se nepodařilo vymazat. Zkuste to znovu."
+    ],
+    [
+      "Some of the player's button shapes (shuffle, repeat, favourite and others).",
+      "Některé tvary tlačítek přehrávače (zamíchat, opakovat, oblíbené a další)."
+    ],
+    ["Songs", "Skladby"],
+    ["Songs appear here as they are found.", "Skladby se zde zobrazují průběžně, jak se nacházejí."],
+    ["Sort by", "Seřadit podle"],
+    ["Space", "Mezerník"],
+    ["Spectrum of the playing song", "Spektrum právě hrající skladby"],
+    ["Speed", "Rychlost"],
+    ["Speed and pitch linked", "Rychlost a výška tónu jsou propojeny"],
+    ["Speed and pitch not linked", "Rychlost a výška tónu nejsou propojeny"],
+    ["Spotlight", "Ve světle reflektorů"],
+    ["Start", "Začátek"],
+    ["Stereo", "Stereo"],
+    ["Switch", "Přepnout"],
+    ["System", "Systém"],
+    ["Tempo & Pitch", "Tempo a výška tónu"],
+    [
+      "Text fields, menus, sliders and hardware media keys keep their controls.",
+      "Textová pole, nabídky, posuvníky a hardwarové multimediální klávesy si ponechávají svá ovládání."
+    ],
+    ["That picture could not be opened", "Tento obrázek se nepodařilo otevřít"],
+    ["That picture could not be shown", "Tento obrázek se nepodařilo zobrazit"],
+    ["That song is no longer in the library", "Tato skladba už není v knihovně"],
+    ["That song is no longer in the playlist", "Tato skladba už není v playlistu"],
+    ["The artwork could not be prepared.", "Obal se nepodařilo připravit."],
+    ["The artwork is empty or too large.", "Obal je prázdný nebo příliš velký."],
+    ["The audio file is locked by another application.", "Zvukový soubor je uzamčen jinou aplikací."],
+    ["The audio file is locked or unavailable.", "Zvukový soubor je uzamčen nebo nedostupný."],
+    ["The audio file is read-only.", "Zvukový soubor je jen pro čtení."],
+    [
+      "The bar's buttons and sliders take the cover's colour too.",
+      "Tlačítka a posuvníky na liště také přebírají barvu obalu."
+    ],
+    [
+      "The fast Fourier transform used by Signalsmith Stretch.",
+      "Rychlá Fourierova transformace, kterou používá Signalsmith Stretch."
+    ],
+    ["The file can be restored from the Windows Recycle Bin.", "Soubor lze obnovit z Koše Windows."],
+    ["The file cannot represent one or more edited fields.", "Soubor nemůže vyjádřit jedno nebo více upravených polí."],
+    [
+      "The file changed outside Vaporwave. Close and reopen the editor before saving.",
+      "Soubor byl změněn mimo Vaporwave. Před uložením zavřete a znovu otevřete editor."
+    ],
+    [
+      "The file could not be read or is being changed by another application.",
+      "Soubor se nepodařilo přečíst, nebo ho mění jiná aplikace."
+    ],
+    ["The file's metadata could not be read safely.", "Metadata souboru se nepodařilo bezpečně přečíst."],
+    [
+      "The filename extension must match the selected format.",
+      "Přípona názvu souboru musí odpovídat vybranému formátu."
+    ],
+    ["The filename is chosen separately in the next window.", "Název souboru se vybírá samostatně v dalším okně."],
+    ["The handwritten font of the start-up animation.", "Ručně psané písmo úvodní animace."],
+    [
+      "The original changed while saving. Reopen the editor before trying again.",
+      "Originál se během ukládání změnil. Před dalším pokusem znovu otevřete editor."
+    ],
+    [
+      "The original folder is unavailable. Reconnect the network drive and try again.",
+      "Původní složka není dostupná. Znovu připojte síťový disk a zkuste to znovu."
+    ],
+    ["The picture could not be saved", "Obrázek se nepodařilo uložit"],
+    [
+      "The recovery copy is unavailable. It may have been removed from the Recycle Bin.",
+      "Záložní kopie není dostupná. Mohla být odstraněna z Koše."
+    ],
+    ["The saved metadata failed validation.", "Uložená metadata neprošla ověřením."],
+    ["The selected region is too short.", "Vybraná oblast je příliš krátká."],
+    [
+      "The source audio ended unexpectedly or could not be read.",
+      "Zdrojový zvuk neočekávaně skončil nebo ho nebylo možné přečíst."
+    ],
+    ["The source changed during MP3 export.", "Zdroj se změnil během exportu MP3."],
+    ["The source changed during export. Please try again.", "Zdroj se změnil během exportu. Zkuste to prosím znovu."],
+    ["The source duration changed. Reopen Export Audio.", "Délka zdroje se změnila. Znovu otevřete Exportovat zvuk."],
+    ["The text of this license is not available in this build.", "Text této licence není v tomto sestavení dostupný."],
+    ["The trim end is beyond the playable audio.", "Konec ořezu je za koncem přehratelného zvuku."],
+    ["The trim start is beyond the playable audio.", "Začátek ořezu je za koncem přehratelného zvuku."],
+    ["Theme", "Motiv"],
+    ["There are no changes to save.", "Žádné změny k uložení."],
+    ["This MP3 export is too long.", "Tento export MP3 je příliš dlouhý."],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than our transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "Tento soubor MP3 vyžaduje větší korekci špiček, než umožňuje náš limit transparentního exportu. Uložte ",
+        "jako FLAC, abyste zachovali zpracovaný zvuk, nebo se vraťte k úpravám."
+      ]}
+    ],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than the transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "Tento soubor MP3 vyžaduje větší korekci špiček, než umožňuje limit transparentního exportu. Uložte jako ",
+        "FLAC, abyste zachovali zpracovaný zvuk, nebo se vraťte k úpravám."
+      ]}
+    ],
+    [
+      "This MP3 needs more peak correction. Save as FLAC to keep your edited audio.",
+      "Tento soubor MP3 vyžaduje větší korekci špiček. Uložte jako FLAC, abyste zachovali upravený zvuk."
+    ],
+    ["This Playlist Is Empty", "Tento playlist je prázdný"],
+    ["This file cannot store the replacement artwork.", "Tento soubor nemůže uložit náhradní obal."],
+    ["This file has no verifiable audio payload.", "Tento soubor neobsahuje žádná ověřitelná zvuková data."],
+    [
+      "This file will not go to the Recycle Bin. It cannot be restored through Vaporwave or the Windows Recycle Bin.",
+      "Tento soubor nepůjde do koše. Nelze ho obnovit pomocí Vaporwave ani z Koše Windows."
+    ],
+    ["This format cannot be exported.", "Tento formát nelze exportovat."],
+    ["This group is no longer in the library", "Tato skupina už není v knihovně"],
+    ["This playlist no longer exists", "Tento playlist už neexistuje"],
+    ["This recovery record is unavailable.", "Tento záznam obnovení není dostupný."],
+    ["Title", "Název"],
+    ["Title bar", "Záhlaví okna"],
+    ["Toggle expanded tuning", "Přepnout rozšířené ladění"],
+    ["Toggle visualizer tuner", "Přepnout ladění vizualizace"],
+    ["Track Details", "Podrobnosti skladby"],
+    ["Track Editor", "Editor skladby"],
+    ["Track Information", "Informace o skladbě"],
+    ["Track Number", "Číslo skladby"],
+    ["Track Order", "Pořadí skladeb"],
+    ["Track Recovery", "Obnovení skladby"],
+    ["Track Title", "Název skladby"],
+    [
+      "Track and disc numbers must be 1 to 9999, or blank to remove them.",
+      "Čísla skladby a disku musí být od 1 do 9999, nebo prázdná pro odebrání."
+    ],
+    ["Track controls", "Ovládání skladby"],
+    ["Track moved to the Recycle Bin", "Skladba byla přesunuta do koše"],
+    ["Track permanently deleted", "Skladba byla trvale smazána"],
+    ["Track restored to its original location.", "Skladba byla obnovena na původní umístění."],
+    [
+      "Track restored. Its recovery record could not be marked complete.",
+      "Skladba byla obnovena. Její záznam obnovení se nepodařilo označit jako dokončený."
+    ],
+    ["Track updated", "Skladba byla aktualizována"],
+    ["Track {}", "Skladba {}"],
+    ["Track {}, {}", "Skladba {}, {}"],
+    ["Tracks", "Skladby"],
+    ["Transformer", "Transformer"],
+    ["Treble Boost", "Zesílení výšek"],
+    ["Trim Audio", "Oříznout zvuk"],
+    ["Trim End", "Konec ořezu"],
+    ["Trim Start", "Začátek ořezu"],
+    ["Trim Waveform", "Oříznout vlnový průběh"],
+    ["Unassigned", "Nepřiřazeno"],
+    ["Unlimited", "Neomezené"],
+    ["Unmute", "Zrušit ztlumení"],
+    ["Unsupported ID3 version.", "Verze ID3 není podporována."],
+    ["Unsupported MP4 movie layout.", "Rozvržení filmu MP4 není podporováno."],
+    ["Unsupported file format.", "Formát souboru není podporován."],
+    [
+      "Use \"Add to playlist\" on any song to fill it.",
+      "Naplníte ho tak, že u libovolné skladby použijete „Přidat do playlistu“."
+    ],
+    ["Use Image", "Použít obrázek"],
+    [
+      "Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.",
+      "Pro datum nahrání použijte RRRR, RRRR-MM nebo RRRR-MM-DD."
+    ],
+    ["Use key and remove conflicting binding", "Použít klávesu a odebrat kolidující přiřazení"],
+    ["Use the preview playhead", "Použít pozici přehrávání z náhledu"],
+    ["Vaporwave for Windows", "Vaporwave pro Windows"],
+    ["Variation", "Variace"],
+    ["Version 1.0.0", "Verze 1.0.0"],
+    ["Version {}  -  {}", "Verze {}  -  {}"],
+    ["Visualizer Gradients", "Barevné přechody vizualizace"],
+    ["Visualizer Tuner", "Ladění vizualizace"],
+    ["Vocal", "Vokály"],
+    ["Volume", "Hlasitost"],
+    ["Volume Down", "Ztišit"],
+    ["Volume Up", "Zesílit"],
+    ["WAV does not support these editing controls.", "WAV tyto ovládací prvky úprav nepodporuje."],
+    ["WAV exceeds 4 GiB. Choose FLAC.", "WAV přesahuje 4 GiB. Zvolte FLAC."],
+    [
+      "WAV: artwork, album artist and disc editing are unavailable.",
+      "WAV: úpravy obalu, interpreta alba a disku nejsou dostupné."
+    ],
+    [
+      "Waveform unavailable. Preview and trim controls still work.",
+      "Vlnový průběh není dostupný. Náhled a ovládání ořezu fungují i tak."
+    ],
+    [
+      "What Vaporwave is built from, and the terms that come with it",
+      "Z čeho je Vaporwave postaven a za jakých podmínek"
+    ],
+    ["Windows could not replace the audio file.", "Windows nemohl zvukový soubor nahradit."],
+    [
+      "Windows graphics and image parts, used to draw the app and read cover art.",
+      "Grafické a obrazové součásti Windows používané ke kreslení aplikace a čtení obalů."
+    ],
+    ["YYYY-MM-DD (year or year-month also accepted)", "RRRR-MM-DD (přijímá se i rok nebo rok-měsíc)"],
+    ["Year", "Rok"],
+    [
+      "You have unsaved audio edits. Save a new copy or keep editing.",
+      "Máte neuložené úpravy zvuku. Uložte novou kopii nebo pokračujte v úpravách."
+    ],
+    ["You have unsaved playback preset changes.", "Máte neuložené změny předvoleb přehrávání."],
+    ["Your Library Is Empty", "Vaše knihovna je prázdná"],
+    ["Your Playlists", "Vaše playlisty"],
+    ["Your changes have not been saved to the audio file.", "Vaše změny nebyly uloženy do zvukového souboru."],
+    ["Z to A", "Z až A"],
+    ["Zoom", "Zoom"],
+    ["matching your search", "odpovídající vašemu hledání"],
+    ["player", "jen přehrávač"],
+    ["scanning {} / {}", "prohledávám {} / {}"],
+    ["{:.0f} ms", "{:.0f} ms"],
+    ["{:.2f}× · {} bars", "{:.2f}× · {} sloupců"],
+    ["{}  -  {}", "{}  -  {}"],
+    ["{} (opens submenu)", "{} (otevře podnabídku)"],
+    ["{} accent colour", "Barva zvýraznění {}"],
+    ["{} albums and songs", "Alba a skladby interpreta {}"],
+    ["{} album|{} albums", ["{} album", "{} alba", "{} alb"]],
+    ["{} cached artwork", "{} obalů v mezipaměti"],
+    ["{} cached artwork. Some data is unavailable.", "{} obalů v mezipaměti. Některá data nejsou dostupná."],
+    ["{} channel|{} channels", ["{} kanál", "{} kanály", "{} kanálů"]],
+    ["{} displayed bars; {} measured frequency ranges", "Zobrazeno sloupců: {}; změřeno frekvenčních rozsahů: {}"],
+    ["{} hr {} min", "{} h {} min"],
+    [
+      "{} is assigned to {}. Replace it below, or choose another key.",
+      "{} je přiřazeno k {}. Nahraďte ho níže nebo vyberte jinou klávesu."
+    ],
+    ["{} is now on {}.", "{} je nyní v {}."],
+    ["{} license text", "Text licence {}"],
+    ["{} min", "{} min"],
+    [
+      "{} song in your library|{} songs in your library",
+      [
+        "{} skladba ve vaší knihovně",
+        "{} skladby ve vaší knihovně",
+        "{} skladeb ve vaší knihovně"
+      ]
+    ],
+    ["{} songs", "Skladby interpreta {}"],
+    ["{} song|{} songs", ["{} skladba", "{} skladby", "{} skladeb"]],
+    ["{} theme", "Motiv {}"],
+    ["{}: Click to slow, arrow for options.", "{}: kliknutím zpomalíte, šipka otevře možnosti."],
+    ["{}: Click to speed up, arrow for options.", "{}: kliknutím zrychlíte, šipka otevře možnosti."],
+    ["{}: Click to switch off, arrow for options.", "{}: kliknutím vypnete, šipka otevře možnosti."],
+    ["{}: {}", "{}: {}"]
+  ]
+}

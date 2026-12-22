@@ -1,0 +1,257 @@
+{
+  "strings": [
+    ["Default ({})", "Mặc định ({})"],
+    ["Default Player", "Trình phát mặc định"],
+    ["Delete", "Xóa"],
+    ["Delete \"{}\"", "Xóa \"{}\""],
+    ["Delete \"{}\"?", "Xóa \"{}\"?"],
+    ["Delete Permanently", "Xóa vĩnh viễn"],
+    ["Delete Playlist", "Xóa danh sách phát"],
+    ["Delete Playlist?", "Xóa danh sách phát?"],
+    ["Delete Preset", "Xóa cấu hình có sẵn"],
+    ["Delete Track", "Xóa bản nhạc"],
+    ["Delete Track?", "Xóa bản nhạc?"],
+    ["Disc Number", "Số đĩa"],
+    ["Disc {}", "Đĩa {}"],
+    ["Discard", "Bỏ"],
+    ["Discard Changes", "Bỏ thay đổi"],
+    ["Discard Changes?", "Bỏ thay đổi?"],
+    ["Discard changes?", "Bỏ thay đổi?"],
+    ["Dismiss Export Status", "Đóng trạng thái xuất"],
+    ["Done", "Xong"],
+    [
+      "Drag the handles or enter trim times as m:ss.mmm.",
+      "Kéo các tay cầm, hoặc nhập thời gian cắt theo định dạng m:ss.mmm."
+    ],
+    [
+      "Drag to move the picture, scroll or use the slider to zoom.",
+      "Kéo để di chuyển hình ảnh, cuộn hoặc dùng thanh trượt để thu phóng."
+    ],
+    ["Drag to reorder", "Kéo để sắp xếp lại"],
+    ["Drag to reorder, or activate to enter Move mode.", "Kéo để sắp xếp lại, hoặc kích hoạt để vào chế độ di chuyển."],
+    ["Drag to reorder, or use Alt+Up and Alt+Down.", "Kéo để sắp xếp lại, hoặc dùng Alt+Lên và Alt+Xuống."],
+    ["Edit Playback Presets", "Chỉnh sửa cấu hình phát"],
+    ["Edit Track", "Chỉnh sửa bản nhạc"],
+    ["Edit {}", "Chỉnh sửa {}"],
+    ["Editing is available for MP3, FLAC, M4A and WAV files.", "Có thể chỉnh sửa tệp MP3, FLAC, M4A và WAV."],
+    ["Editing this audio format is not supported.", "Chưa hỗ trợ chỉnh sửa định dạng âm thanh này."],
+    ["Electronic", "Điện tử"],
+    ["Embedded", "Nhúng"],
+    ["Enable Visualizer Tuning", "Bật tinh chỉnh hình ảnh âm thanh"],
+    [
+      {"parts": [
+        "Encodes MP3 exports. The replaceable DLL, corresponding source and build instructions are included with ",
+        "the release."
+      ]},
+      {"parts": [
+        "Mã hóa bản xuất MP3. DLL có thể thay thế, mã nguồn tương ứng và hướng dẫn biên dịch được đính kèm trong ",
+        "bản phát hành."
+      ]}
+    ],
+    ["Encodes lossless FLAC exports.", "Mã hóa bản xuất FLAC không mất dữ liệu."],
+    ["Encoding is read-only.", "Mã hóa chỉ ở chế độ chỉ đọc."],
+    ["End", "Kết thúc"],
+    ["Enter Text", "Nhập văn bản"],
+    ["Enter a track title to continue.", "Nhập tiêu đề bản nhạc để tiếp tục."],
+    ["Enter a valid trim range before exporting.", "Nhập phạm vi cắt hợp lệ trước khi xuất."],
+    ["Enter trim times as m:ss.mmm, or as seconds.", "Nhập thời gian cắt theo định dạng m:ss.mmm hoặc bằng giây."],
+    ["Equaliser", "Bộ cân bằng"],
+    ["Equaliser band {} Hz", "Dải cân bằng {} Hz"],
+    ["Equaliser on", "Bộ cân bằng đang bật"],
+    [
+      "Every file is read again. This can take a minute for big libraries.",
+      "Mọi tệp sẽ được đọc lại. Thư viện lớn có thể mất khoảng một phút."
+    ],
+    ["Expand visualizer", "Mở rộng hình ảnh âm thanh"],
+    ["Export Audio", "Xuất âm thanh"],
+    [
+      "Export Audio supports mono and stereo tracks with a known duration.",
+      "Xuất âm thanh hỗ trợ các bản nhạc mono và stereo có độ dài đã biết."
+    ],
+    ["Export cancelled", "Đã hủy xuất"],
+    ["Export cancelled. The original is unchanged.", "Đã hủy xuất. Tệp gốc không thay đổi."],
+    ["Exporting Audio", "Đang xuất âm thanh"],
+    ["Exporting... {:.0f}%", "Đang xuất... {:.0f}%"],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. Original-format ",
+        "encoding is not available for this source."
+      ]},
+      {"parts": [
+        "FLAC giữ âm thanh đã chỉnh sửa của bạn ở chất lượng đầy đủ, nhưng tệp có thể lớn hơn. Không thể mã hóa ",
+        "theo định dạng gốc cho nguồn này."
+      ]}
+    ],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. You can also keep the ",
+        "original MP3 format."
+      ]},
+      {"parts": [
+        "FLAC giữ âm thanh đã chỉnh sửa của bạn ở chất lượng đầy đủ, nhưng tệp có thể lớn hơn. Bạn cũng có thể ",
+        "giữ định dạng MP3 gốc."
+      ]}
+    ],
+    ["FX Studio", "FX Studio"],
+    ["Fall", "Suy giảm"],
+    ["Fast modes", "Chế độ nhanh"],
+    ["Favourite", "Yêu thích"],
+    [
+      "Favourite a song from the Now Playing screen or its menu and it will show up here.",
+      "Đánh dấu yêu thích một bài hát từ màn hình Now Playing hoặc menu của nó và bài hát sẽ xuất hiện ở đây."
+    ],
+    ["Favourites", "Yêu thích"],
+    [
+      "Fields must be single-line text of at most 65,536 bytes.",
+      "Trường phải là văn bản một dòng, tối đa 65.536 byte."
+    ],
+    ["Flat", "Phẳng"],
+    ["Flutter Reduction", "Giảm rung méo"],
+    [
+      "Fonts that come with Windows. Vaporwave draws with them but does not include them.",
+      "Phông chữ có sẵn trong Windows. Vaporwave dùng chúng để vẽ giao diện nhưng không đi kèm theo."
+    ],
+    ["Format", "Định dạng"],
+    ["Forward 5 seconds", "Tua tới 5 giây"],
+    ["Fragmented MP4 editing is not supported.", "Chưa hỗ trợ chỉnh sửa MP4 phân mảnh."],
+    ["Full Screen", "Toàn màn hình"],
+    ["Full Track", "Toàn bộ bản nhạc"],
+    ["Fullness", "Độ dày"],
+    ["GENRE", "Thể loại"],
+    ["Genre", "Thể loại"],
+    ["Genre Not Found", "Không tìm thấy thể loại"],
+    ["Genres", "Thể loại"],
+    ["Go Back", "Quay lại"],
+    ["Go straight to your library when the app starts.", "Chuyển thẳng đến thư viện của bạn khi ứng dụng khởi động."],
+    ["Go to Album", "Đến album"],
+    ["Go to Artist", "Đến nghệ sĩ"],
+    ["Go to artist: {}", "Đến nghệ sĩ: {}"],
+    ["Hearted songs show up here", "Những bài hát bạn đánh dấu yêu thích sẽ xuất hiện ở đây"],
+    ["Height", "Chiều cao"],
+    ["Highest First", "Cao nhất trước"],
+    ["Incomplete or nonstandard WAV file.", "Tệp WAV không đầy đủ hoặc không theo chuẩn."],
+    ["Intro animation. Click or press Escape to skip.", "Hoạt ảnh mở đầu. Nhấp hoặc nhấn Escape để bỏ qua."],
+    ["Invalid APE tag.", "Thẻ APE không hợp lệ."],
+    ["Invalid FLAC header.", "Tiêu đề FLAC không hợp lệ."],
+    ["Invalid FLAC metadata block.", "Khối siêu dữ liệu FLAC không hợp lệ."],
+    ["Invalid ID3 size.", "Kích thước ID3 không hợp lệ."],
+    ["Invalid MP3 audio extent.", "Phạm vi âm thanh MP3 không hợp lệ."],
+    ["Invalid MP4 box.", "Hộp MP4 không hợp lệ."],
+    ["Invalid WAV chunk.", "Khối WAV không hợp lệ."],
+    ["Invalid WAV padding.", "Phần đệm WAV không hợp lệ."],
+    ["Invalid audio payload.", "Dữ liệu âm thanh không hợp lệ."],
+    ["Invalid encoded audio sample.", "Mẫu âm thanh đã mã hóa không hợp lệ."],
+    ["Invalid processing block size.", "Kích thước khối xử lý không hợp lệ."],
+    ["Invalid recovery record.", "Bản ghi khôi phục không hợp lệ."],
+    ["It may have been deleted.", "Có thể nó đã bị xóa."],
+    ["It may have been removed from the library.", "Có thể nó đã bị xóa khỏi thư viện."],
+    ["Jump To", "Chuyển đến"],
+    ["Jump to Letter", "Chuyển đến chữ cái"],
+    ["Jump to {}", "Chuyển đến {}"],
+    ["Keep Editing", "Tiếp tục chỉnh sửa"],
+    ["Keep Your Processed Audio", "Giữ âm thanh đã xử lý"],
+    ["Keep {}", "Giữ {}"],
+    ["Key {}", "Phím {}"],
+    ["Keyboard", "Bàn phím"],
+    ["LIBRARY", "Thư viện"],
+    ["Language", "Ngôn ngữ"],
+    ["Last Copy", "Bản sao mới nhất"],
+    ["Least First", "Ít nhất trước"],
+    ["Least Tracks", "Ít bản nhạc nhất"],
+    [
+      "Left-click to seek. Hold right-click and drag to pan when zoomed in.",
+      "Nhấp chuột trái để tua. Khi đang phóng to, giữ chuột phải và kéo để di chuyển."
+    ],
+    ["Length", "Độ dài"],
+    ["Library", "Thư viện"],
+    ["Licenses", "Giấy phép"],
+    ["Licenses page", "Trang giấy phép"],
+    ["Light", "Sáng"],
+    ["Link Speed and Pitch", "Liên kết tốc độ và cao độ"],
+    [
+      "Linked: Moving one slider moves the other. Click to unlink.",
+      "Đã liên kết: kéo cái này thì cái kia cũng di chuyển. Nhấp để hủy liên kết."
+    ],
+    ["Links and directories cannot be edited.", "Không thể chỉnh sửa liên kết và thư mục."],
+    ["Load 200 more", "Tải thêm 200"],
+    ["Load {} more", "Tải thêm {}"],
+    ["Load {} more songs", "Tải thêm {} bài hát"],
+    ["Local recovery storage unavailable", "Bộ nhớ phục hồi cục bộ không khả dụng"],
+    ["Longest First", "Dài nhất trước"],
+    ["Loop Selection", "Lặp lại phần đã chọn"],
+    ["Lossless", "Không mất dữ liệu"],
+    ["Lowest First", "Thấp nhất trước"],
+    ["Lyrics", "Lời bài hát"],
+    [
+      "MP3 verification could not align encoder padding.",
+      "Quá trình xác minh MP3 không thể điều chỉnh phần đệm của bộ mã hóa."
+    ],
+    ["Make Vaporwave look and sound the way you like", "Làm cho Vaporwave trông và nghe đúng ý bạn"],
+    ["Malformed audio container.", "Vùng chứa âm thanh bị lỗi định dạng."],
+    ["Maximize", "Phóng to"],
+    ["Measuring...", "Đang đo..."],
+    ["Mellow", "Mellow"],
+    ["Menu", "Menu"],
+    [
+      "Metadata preservation check failed. The original has not been changed.",
+      "Kiểm tra bảo toàn siêu dữ liệu không thành công. Tệp gốc không thay đổi."
+    ],
+    ["Minimize", "Thu nhỏ"],
+    ["Mono", "Mono"],
+    ["More", "Thêm"],
+    ["Most First", "Nhiều nhất trước"],
+    ["Most Played", "Phát nhiều nhất"],
+    ["Most Tracks", "Nhiều bản nhạc nhất"],
+    [
+      "Move mode: Up or Down to reorder. Press again to finish.",
+      "Chế độ di chuyển: nhấn Lên hoặc Xuống để sắp xếp lại. Nhấn lại để thoát."
+    ],
+    [
+      "Move this audio file to the Recycle Bin and remove it from your library, queue and playlists?",
+      "Chuyển tệp âm thanh này vào Thùng rác và xóa khỏi thư viện, hàng đợi và danh sách phát của bạn?"
+    ],
+    ["Move to Recycle Bin", "Chuyển vào Thùng rác"],
+    ["Moving file to the Recycle Bin...", "Đang chuyển tệp vào Thùng rác..."],
+    ["Music Folders", "Thư mục nhạc"],
+    ["Mute", "Tắt tiếng"],
+    ["Mute / Unmute", "Tắt tiếng / Bật tiếng"],
+    ["Mute Preview", "Tắt tiếng nghe thử"],
+    ["My equaliser presets", "Cấu hình bộ cân bằng của tôi"],
+    ["My presets", "Cấu hình của tôi"],
+    ["My presets: {}", "Cấu hình của tôi: {}"],
+    ["Name", "Tên"],
+    ["Navigation", "Điều hướng"],
+    ["Neighbour Blend", "Pha trộn lân cận"],
+    ["New Playlist", "Danh sách phát mới"],
+    ["New Playlist...", "Danh sách phát mới..."],
+    [
+      "New copy saved with local MP3 peak protection. Your original is unchanged.",
+      "Đã lưu bản sao mới với tính năng bảo vệ đỉnh MP3 cục bộ. Tệp gốc của bạn không thay đổi."
+    ],
+    ["New copy saved. Your original is unchanged.", "Đã lưu bản sao mới. Tệp gốc của bạn không thay đổi."],
+    ["Newest First", "Mới nhất trước"],
+    ["Next", "Tiếp theo"],
+    ["Next Track", "Bản nhạc tiếp theo"],
+    ["Next song", "Bài hát tiếp theo"],
+    ["Nightcore", "Nightcore"],
+    ["No Favourites Yet", "Chưa có mục yêu thích nào"],
+    ["No Lyrics for This Song", "Không có lời cho bài hát này"],
+    ["No Playlists Yet", "Chưa có danh sách phát nào"],
+    ["No Songs Match", "Không có bài hát phù hợp"],
+    ["No button was pressed. Choose a command to try again.", "Chưa nhấn nút nào. Hãy chọn một lệnh rồi thử lại."],
+    ["No changes yet.", "Chưa có thay đổi nào."],
+    [
+      "No edits have been made. You can still save a lossless copy as FLAC or WAV.",
+      "Chưa có chỉnh sửa nào. Bạn vẫn có thể lưu bản sao không mất dữ liệu dưới dạng FLAC hoặc WAV."
+    ],
+    [
+      "No folders yet. Add the folder that holds your music.",
+      "Chưa có thư mục nào. Hãy thêm thư mục chứa nhạc của bạn."
+    ],
+    ["No network tracks are waiting to be restored.", "Không có bản nhạc mạng nào đang chờ khôi phục."],
+    ["No playable audio files found", "Không tìm thấy tệp âm thanh nào có thể phát"],
+    ["No playlists yet", "Chưa có danh sách phát nào"],
+    ["Normal", "Bình thường"],
+    ["Normal Speed", "Tốc độ bình thường"]
+  ]
+}

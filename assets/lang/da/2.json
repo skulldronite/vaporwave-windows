@@ -1,0 +1,269 @@
+{
+  "strings": [
+    ["Default ({})", "Standard ({})"],
+    ["Default Player", "Standardafspiller"],
+    ["Delete", "Slet"],
+    ["Delete \"{}\"", "Slet \"{}\""],
+    ["Delete \"{}\"?", "Slet \"{}\"?"],
+    ["Delete Permanently", "Slet permanent"],
+    ["Delete Playlist", "Slet afspilningsliste"],
+    ["Delete Playlist?", "Slet afspilningslisten?"],
+    ["Delete Preset", "Slet forudindstilling"],
+    ["Delete Track", "Slet nummer"],
+    ["Delete Track?", "Slet nummeret?"],
+    ["Disc Number", "Disknummer"],
+    ["Disc {}", "Disk {}"],
+    ["Discard", "Kassér"],
+    ["Discard Changes", "Kassér ændringer"],
+    ["Discard Changes?", "Kassér ændringerne?"],
+    ["Discard changes?", "Kassér ændringerne?"],
+    ["Dismiss Export Status", "Skjul eksportstatus"],
+    ["Done", "Færdig"],
+    [
+      "Drag the handles or enter trim times as m:ss.mmm.",
+      "Træk i håndtagene, eller indtast beskæringstider som m:ss.mmm."
+    ],
+    [
+      "Drag to move the picture, scroll or use the slider to zoom.",
+      "Træk for at flytte billedet, rul eller brug skyderen til at zoome."
+    ],
+    ["Drag to reorder", "Træk for at omarrangere"],
+    [
+      "Drag to reorder, or activate to enter Move mode.",
+      "Træk for at omarrangere, eller aktivér for at gå i flyttetilstand."
+    ],
+    ["Drag to reorder, or use Alt+Up and Alt+Down.", "Træk for at omarrangere, eller brug Alt+Op og Alt+Ned."],
+    ["Edit Playback Presets", "Rediger afspilningsforudindstillinger"],
+    ["Edit Track", "Rediger nummer"],
+    ["Edit {}", "Rediger {}"],
+    [
+      "Editing is available for MP3, FLAC, M4A and WAV files.",
+      "Redigering er tilgængelig for MP3-, FLAC-, M4A- og WAV-filer."
+    ],
+    ["Editing this audio format is not supported.", "Redigering af dette lydformat understøttes ikke."],
+    ["Electronic", "Elektronisk"],
+    ["Embedded", "Indlejret"],
+    ["Enable Visualizer Tuning", "Aktivér visualizerjustering"],
+    [
+      {"parts": [
+        "Encodes MP3 exports. The replaceable DLL, corresponding source and build instructions are included with ",
+        "the release."
+      ]},
+      {"parts": [
+        "Koder MP3-eksporter. Den udskiftelige DLL, den tilhørende kildekode og byggeinstruktioner følger med ",
+        "udgivelsen."
+      ]}
+    ],
+    ["Encodes lossless FLAC exports.", "Koder tabsfri FLAC-eksporter."],
+    ["Encoding is read-only.", "Kodning er skrivebeskyttet."],
+    ["End", "Slut"],
+    ["Enter Text", "Indtast tekst"],
+    ["Enter a track title to continue.", "Indtast en nummertitel for at fortsætte."],
+    ["Enter a valid trim range before exporting.", "Indtast et gyldigt beskæringsområde, før du eksporterer."],
+    ["Enter trim times as m:ss.mmm, or as seconds.", "Indtast beskæringstider som m:ss.mmm eller i sekunder."],
+    ["Equaliser", "Equalizer"],
+    ["Equaliser band {} Hz", "Equalizerbånd {} Hz"],
+    ["Equaliser on", "Equalizer til"],
+    [
+      "Every file is read again. This can take a minute for big libraries.",
+      "Hver fil læses igen. Det kan tage et minut for store biblioteker."
+    ],
+    ["Expand visualizer", "Udvid visualizer"],
+    ["Export Audio", "Eksportér lyd"],
+    [
+      "Export Audio supports mono and stereo tracks with a known duration.",
+      "Eksportér lyd understøtter mono- og stereonumre med kendt varighed."
+    ],
+    ["Export cancelled", "Eksport annulleret"],
+    ["Export cancelled. The original is unchanged.", "Eksport annulleret. Originalen er uændret."],
+    ["Exporting Audio", "Eksporterer lyd"],
+    ["Exporting... {:.0f}%", "Eksporterer... {:.0f} %"],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. Original-format ",
+        "encoding is not available for this source."
+      ]},
+      {"parts": [
+        "FLAC bevarer din redigerede lyd i fuld kvalitet, men kan give en større fil. Kodning i det oprindelige ",
+        "format er ikke tilgængelig for denne kilde."
+      ]}
+    ],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. You can also keep the ",
+        "original MP3 format."
+      ]},
+      {"parts": [
+        "FLAC bevarer din redigerede lyd i fuld kvalitet, men kan give en større fil. Du kan også beholde det ",
+        "oprindelige MP3-format."
+      ]}
+    ],
+    ["FX Studio", "FX Studio"],
+    ["Fall", "Fald"],
+    ["Fast modes", "Hurtige tilstande"],
+    ["Favourite", "Favorit"],
+    [
+      "Favourite a song from the Now Playing screen or its menu and it will show up here.",
+      "Gør en sang til favorit fra Now Playing-skærmen eller dens menu, så dukker den op her."
+    ],
+    ["Favourites", "Favoritter"],
+    [
+      "Fields must be single-line text of at most 65,536 bytes.",
+      "Felter skal være tekst på én linje på højst 65.536 bytes."
+    ],
+    ["Flat", "Flad"],
+    ["Flutter Reduction", "Flutterreduktion"],
+    [
+      "Fonts that come with Windows. Vaporwave draws with them but does not include them.",
+      "Skrifttyper, der følger med Windows. Vaporwave tegner med dem, men indeholder dem ikke."
+    ],
+    ["Format", "Format"],
+    ["Forward 5 seconds", "5 sekunder frem"],
+    ["Fragmented MP4 editing is not supported.", "Redigering af fragmenteret MP4 understøttes ikke."],
+    ["Full Screen", "Fuld skærm"],
+    ["Full Track", "Hele nummeret"],
+    ["Fullness", "Fylde"],
+    ["GENRE", "GENRE"],
+    ["Genre", "Genre"],
+    ["Genre Not Found", "Genre ikke fundet"],
+    ["Genres", "Genrer"],
+    ["Go Back", "Gå tilbage"],
+    ["Go straight to your library when the app starts.", "Gå direkte til dit bibliotek, når appen starter."],
+    ["Go to Album", "Gå til album"],
+    ["Go to Artist", "Gå til kunstner"],
+    ["Go to artist: {}", "Gå til kunstner: {}"],
+    ["Hearted songs show up here", "Favoritmarkerede sange vises her"],
+    ["Height", "Højde"],
+    ["Highest First", "Højeste først"],
+    ["Incomplete or nonstandard WAV file.", "Ufuldstændig eller ikke-standard WAV-fil."],
+    [
+      "Intro animation. Click or press Escape to skip.",
+      "Introanimation. Klik eller tryk på Escape for at springe over."
+    ],
+    ["Invalid APE tag.", "Ugyldigt APE-tag."],
+    ["Invalid FLAC header.", "Ugyldigt FLAC-hoved."],
+    ["Invalid FLAC metadata block.", "Ugyldig FLAC-metadatablok."],
+    ["Invalid ID3 size.", "Ugyldig ID3-størrelse."],
+    ["Invalid MP3 audio extent.", "Ugyldigt MP3-lydområde."],
+    ["Invalid MP4 box.", "Ugyldig MP4-boks."],
+    ["Invalid WAV chunk.", "Ugyldig WAV-chunk."],
+    ["Invalid WAV padding.", "Ugyldig WAV-udfyldning."],
+    ["Invalid audio payload.", "Ugyldig lastdata."],
+    ["Invalid encoded audio sample.", "Ugyldig kodet lydsample."],
+    ["Invalid processing block size.", "Ugyldig behandlingsblokstørrelse."],
+    ["Invalid recovery record.", "Ugyldig gendannelsespost."],
+    ["It may have been deleted.", "Den kan være blevet slettet."],
+    ["It may have been removed from the library.", "Den kan være blevet fjernet fra biblioteket."],
+    ["Jump To", "Hop til"],
+    ["Jump to Letter", "Hop til bogstav"],
+    ["Jump to {}", "Hop til {}"],
+    ["Keep Editing", "Fortsæt redigering"],
+    ["Keep Your Processed Audio", "Behold din behandlede lyd"],
+    ["Keep {}", "Behold {}"],
+    ["Key {}", "Tast {}"],
+    ["Keyboard", "Tastatur"],
+    ["LIBRARY", "BIBLIOTEK"],
+    ["Language", "Sprog"],
+    ["Last Copy", "Seneste kopi"],
+    ["Least First", "Færrest først"],
+    ["Least Tracks", "Færrest numre"],
+    [
+      "Left-click to seek. Hold right-click and drag to pan when zoomed in.",
+      "Venstreklik for at søge. Hold højreklik nede og træk for at panorere, når der er zoomet ind."
+    ],
+    ["Length", "Længde"],
+    ["Library", "Bibliotek"],
+    ["Licenses", "Licenser"],
+    ["Licenses page", "Licenside"],
+    ["Light", "Lys"],
+    ["Link Speed and Pitch", "Sammenkæd hastighed og tonehøjde"],
+    [
+      "Linked: Moving one slider moves the other. Click to unlink.",
+      "Sammenkædet: Når du flytter den ene, flyttes den anden. Klik for at fjerne sammenkædningen."
+    ],
+    ["Links and directories cannot be edited.", "Links og mapper kan ikke redigeres."],
+    ["Load 200 more", "Indlæs 200 flere"],
+    ["Load {} more", "Indlæs {} flere"],
+    ["Load {} more songs", "Indlæs {} flere sange"],
+    ["Local recovery storage unavailable", "Lokal gendannelseslagring er ikke tilgængelig"],
+    ["Longest First", "Længste først"],
+    ["Loop Selection", "Gentag markering"],
+    ["Lossless", "Tabsfri"],
+    ["Lowest First", "Laveste først"],
+    ["Lyrics", "Sangtekster"],
+    [
+      "MP3 verification could not align encoder padding.",
+      "MP3-verificeringen kunne ikke justere indkoderens udfyldning."
+    ],
+    ["Make Vaporwave look and sound the way you like", "Få Vaporwave til at se ud og lyde, som du vil have det"],
+    ["Malformed audio container.", "Misdannet lydbeholder."],
+    ["Maximize", "Maksimer"],
+    ["Measuring...", "Måler..."],
+    ["Mellow", "Mellow"],
+    ["Menu", "Menu"],
+    [
+      "Metadata preservation check failed. The original has not been changed.",
+      "Kontrollen af metadatabevarelse mislykkedes. Originalen er ikke ændret."
+    ],
+    ["Minimize", "Minimer"],
+    ["Mono", "Mono"],
+    ["More", "Mere"],
+    ["Most First", "Flest først"],
+    ["Most Played", "Mest afspillede"],
+    ["Most Tracks", "Flest numre"],
+    [
+      "Move mode: Up or Down to reorder. Press again to finish.",
+      "Flyttetilstand: Op eller Ned for at omarrangere. Tryk igen for at afslutte."
+    ],
+    [
+      "Move this audio file to the Recycle Bin and remove it from your library, queue and playlists?",
+      "Flyt denne lydfil til Papirkurven og fjern den fra dit bibliotek, din kø og dine afspilningslister?"
+    ],
+    ["Move to Recycle Bin", "Flyt til Papirkurven"],
+    ["Moving file to the Recycle Bin...", "Flytter filen til Papirkurven..."],
+    ["Music Folders", "Musikmapper"],
+    ["Mute", "Slå lyden fra"],
+    ["Mute / Unmute", "Slå lyden fra / til"],
+    ["Mute Preview", "Slå lyden fra i eksempelvisning"],
+    ["My equaliser presets", "Mine equalizerforudindstillinger"],
+    ["My presets", "Mine forudindstillinger"],
+    ["My presets: {}", "Mine forudindstillinger: {}"],
+    ["Name", "Navn"],
+    ["Navigation", "Navigation"],
+    ["Neighbour Blend", "Naboblanding"],
+    ["New Playlist", "Ny afspilningsliste"],
+    ["New Playlist...", "Ny afspilningsliste..."],
+    [
+      "New copy saved with local MP3 peak protection. Your original is unchanged.",
+      "Ny kopi gemt med lokal MP3-topbeskyttelse. Din original er uændret."
+    ],
+    ["New copy saved. Your original is unchanged.", "Ny kopi gemt. Din original er uændret."],
+    ["Newest First", "Nyeste først"],
+    ["Next", "Næste"],
+    ["Next Track", "Næste nummer"],
+    ["Next song", "Næste sang"],
+    ["Nightcore", "Nightcore"],
+    ["No Favourites Yet", "Ingen favoritter endnu"],
+    ["No Lyrics for This Song", "Ingen sangtekster til denne sang"],
+    ["No Playlists Yet", "Ingen afspilningslister endnu"],
+    ["No Songs Match", "Ingen sange matcher"],
+    [
+      "No button was pressed. Choose a command to try again.",
+      "Der blev ikke trykket på nogen knap. Vælg en kommando for at prøve igen."
+    ],
+    ["No changes yet.", "Ingen ændringer endnu."],
+    [
+      "No edits have been made. You can still save a lossless copy as FLAC or WAV.",
+      "Der er ikke foretaget nogen redigeringer. Du kan stadig gemme en tabsfri kopi som FLAC eller WAV."
+    ],
+    [
+      "No folders yet. Add the folder that holds your music.",
+      "Ingen mapper endnu. Tilføj den mappe, der indeholder din musik."
+    ],
+    ["No network tracks are waiting to be restored.", "Ingen netværksnumre venter på at blive gendannet."],
+    ["No playable audio files found", "Der blev ikke fundet nogen afspilbare lydfiler"],
+    ["No playlists yet", "Ingen afspilningslister endnu"],
+    ["Normal", "Normal"],
+    ["Normal Speed", "Normal hastighed"]
+  ]
+}

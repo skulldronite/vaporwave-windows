@@ -1,0 +1,304 @@
+{
+  "strings": [
+    [
+      "\"{}\" will be deleted. Your songs stay in the library.",
+      "\"{}\" کو ہٹا دیا جائے گا۔ آپ کے گانے لائبریری میں رہیں گے۔"
+    ],
+    ["(missing file)", "(فائل غائب ہے)"],
+    ["+ Add key", "+ کلید شامل کریں"],
+    ["A cleared field did not save correctly.", "صاف کی گئی فیلڈ درست طریقے سے محفوظ نہیں ہوئی۔"],
+    [
+      "A file already exists at the original location. Nothing was overwritten.",
+      "اصل مقام پر پہلے سے ایک فائل موجود ہے۔ کچھ بھی اوور رائٹ نہیں ہوا۔"
+    ],
+    ["A music player for your own audio files", "آپ کی اپنی آڈیو فائلوں کے لیے میوزک پلیئر"],
+    ["A playlist with that name already exists", "اس نام کی پلے لسٹ پہلے سے موجود ہے"],
+    ["A to Z", "A تا Z"],
+    ["ALBUM", "البم"],
+    ["ARTIST", "فنکار"],
+    ["Accent Colour", "ایکسنٹ رنگ"],
+    ["Add Folder", "فولڈر شامل کریں"],
+    ["Add Music Folder", "میوزک فولڈر شامل کریں"],
+    ["Add a key for {}", "{} کے لیے کلید شامل کریں"],
+    ["Add some music to your library first.", "پہلے اپنی لائبریری میں موسیقی شامل کریں۔"],
+    ["Add some songs first", "پہلے کچھ گانے شامل کریں"],
+    [
+      "Add the folder that holds your music, or drop audio files onto the window.",
+      "موسیقی والا فولڈر شامل کریں، یا آڈیو فائلیں ونڈو پر چھوڑ دیں۔"
+    ],
+    ["Add to Favourites", "پسندیدہ میں شامل کریں"],
+    ["Add to Playlist", "پلے لسٹ میں شامل کریں"],
+    ["Add to Queue", "قطار میں شامل کریں"],
+    [
+      "Add your music folder in Settings and your library will fill in.",
+      "سیٹنگز میں اپنے میوزک فولڈر شامل کریں تاکہ لائبریری بھر جائے۔"
+    ],
+    ["Added to queue", "قطار میں شامل کر دیا گیا"],
+    [
+      "Added to queue: {} song|Added to queue: {} songs",
+      [
+        "قطار میں شامل کیا گیا: {} گانا",
+        "قطار میں شامل کیے گئے: {} گانے"
+      ]
+    ],
+    ["Added to the queue", "قطار میں شامل کر دیا گیا"],
+    ["Added to {}", "{} میں شامل کر دیا گیا"],
+    ["Album", "البم"],
+    ["Album Art Colours", "کور کے رنگ"],
+    ["Album Art Colours on the Player Bar", "پلیئر بار میں کور کے رنگ استعمال کریں"],
+    ["Album Artist", "البم فنکار"],
+    ["Album Not Found", "البم نہیں ملا"],
+    ["Album Order", "البم کی ترتیب"],
+    ["Albums", "البمز"],
+    ["All Songs", "تمام گانے"],
+    ["All artwork cache cleared", "کور کیش مکمل طور پر صاف ہو گیا"],
+    ["All files", "تمام فائلیں"],
+    ["Already in {}", "پہلے ہی {} میں ہے"],
+    ["Alternative", "متبادل"],
+    [
+      "An audio export is already running. Wait for it or cancel it first.",
+      "آڈیو ایکسپورٹ پہلے سے جاری ہے۔ اس کے ختم ہونے کا انتظار کریں، یا پہلے اسے منسوخ کریں۔"
+    ],
+    [
+      "An audio export is already running. You can cancel it below the search bar.",
+      "آڈیو ایکسپورٹ پہلے سے جاری ہے۔ آپ اسے سرچ باکس کے نیچے سے منسوخ کر سکتے ہیں۔"
+    ],
+    ["Appearance", "ظاہری شکل"],
+    ["Artist", "فنکار"],
+    ["Artist Not Found", "فنکار نہیں ملا"],
+    ["Artist album sections", "فنکار کے البمز کا حصہ"],
+    ["Artist albums", "فنکار کے البمز"],
+    ["Artists", "فنکار"],
+    ["Artwork Cache", "کور کیش"],
+    ["Artwork preservation check failed.", "کور کے تحفظ کی جانچ ناکام ہو گئی۔"],
+    ["Artwork verification failed.", "کور کی توثیق ناکام ہو گئی۔"],
+    ["Audio Copy", "آڈیو کاپی"],
+    ["Audio Export Progress", "آڈیو ایکسپورٹ کی پیش رفت"],
+    ["Audio Files", "آڈیو فائل"],
+    ["Audio copy saved", "آڈیو کاپی محفوظ ہو گئی"],
+    ["Audio file", "آڈیو فائلیں"],
+    [
+      "Audio preservation check failed. The original has not been changed.",
+      "آڈیو کے تحفظ کی جانچ ناکام ہو گئی۔ اصل فائل میں کوئی تبدیلی نہیں ہوئی۔"
+    ],
+    ["Audio processing produced an invalid sample.", "آڈیو پروسیسنگ سے غلط سیمپل بنے۔"],
+    ["Audio verification failed.", "آڈیو کی توثیق ناکام ہو گئی۔"],
+    ["Back", "واپس"],
+    ["Back / Cancel", "واپس / منسوخ"],
+    ["Back 5 seconds", "5 سیکنڈ پیچھے جائیں"],
+    ["Back to Queue", "قطار پر واپس"],
+    ["Backspace", "Backspace"],
+    ["Bars", "بارز"],
+    ["Bass Boost", "باس بوسٹ"],
+    ["Blend Width", "ملاپ کی چوڑائی"],
+    [
+      "Blend colours across the visualizer. Turn off to use shades of your accent colour.",
+      "رنگوں کو ویژولائزر میں آپس میں ملاتا ہے۔ بند ہونے پر ایکسنٹ رنگ کے شیڈز استعمال ہوتے ہیں۔"
+    ],
+    ["Cache: Unlimited", "کیش: لامحدود"],
+    ["Cache: {}", "کیش: {}"],
+    ["Cached artwork size", "کور کیش کا سائز"],
+    [
+      "Cached artwork will be rebuilt as you browse. Your music, library, playlists and settings are kept.",
+      "کیش شدہ کور براؤز کرتے وقت دوبارہ بنائے جاتے ہیں۔ آپ کی موسیقی، لائبریری، پلے لسٹس اور سیٹنگز محفوظ رہتی ہیں۔"
+    ],
+    ["Cancel", "منسوخ کریں"],
+    ["Cancel Export", "ایکسپورٹ منسوخ کریں"],
+    ["Cancelling export...", "ایکسپورٹ منسوخ ہو رہا ہے..."],
+    ["Change Artwork", "کور تبدیل کریں"],
+    ["Change Artwork...", "کور تبدیل کریں..."],
+    ["Change button for {}", "{} کا بٹن تبدیل کریں"],
+    ["Changes are saved into the audio file.", "تبدیلیاں آڈیو فائل میں محفوظ ہوتی ہیں۔"],
+    [
+      {"parts": [
+        "Changes take effect when you choose Save. Player-only bindings keep their context; text fields and ",
+        "control navigation remain protected."
+      ]},
+      {"parts": [
+        "تبدیلیاں محفوظ کرنے پر لاگو ہوتی ہیں۔ صرف پلیئر کے لیے محفوظ کی گئی کلیدیں اپنا اصل دائرہ برقرار رکھتی ",
+        "ہیں، اور ٹیکسٹ فیلڈز اور کنٹرولر نیویگیشن محفوظ رہتے ہیں۔"
+      ]}
+    ],
+    ["Changes tempo and pitch without changing the other.", "ٹیمپو یا پچ کو ایک دوسرے پر اثر ڈالے بغیر تبدیل کریں۔"],
+    ["Channels", "چینلز"],
+    ["Check the trim range, channel count, speed and pitch.", "ٹرم کی حد، چینلز کی تعداد، رفتار اور پچ کی جانچ کریں۔"],
+    ["Checking MP3 Peaks", "MP3 کی چوٹیاں جانچی جا رہی ہیں"],
+    ["Checking MP3 peaks...", "MP3 کی چوٹیاں جانچی جا رہی ہیں..."],
+    ["Choose Mellow or Slowed", "Mellow یا سست منتخب کریں"],
+    ["Choose Rush or Nightcore", "Rush یا Nightcore منتخب کریں"],
+    ["Choose Vaporwave for audio files in Windows.", "Windows میں آڈیو فائلوں کے لیے Vaporwave منتخب کریں۔"],
+    [
+      {"parts": [
+        "Choose a command, then press the button you want for it. If that button already has a job, the two ",
+        "commands trade places. The D-pad and left stick always move around."
+      ]},
+      {"parts": [
+        "ایک کمانڈ منتخب کریں، پھر وہ بٹن دبائیں جو آپ اس کے لیے استعمال کرنا چاہتے ہیں۔ اگر اس بٹن کا پہلے سے ",
+        "کوئی کام ہے تو دونوں کمانڈز آپس میں بدل جاتی ہیں۔ ڈی پیڈ اور بایاں اسٹک ہمیشہ نیویگیشن کے لیے ہیں۔"
+      ]}
+    ],
+    [
+      {"parts": [
+        "Choose a key to replace it, or add an alternative. Escape cancels key capture. Seek: 5 seconds per ",
+        "press, 2-second steps while held. Volume: 5% steps."
+      ]},
+      {"parts": [
+        "بدلنے کے لیے کلید منتخب کریں، یا متبادل کلید شامل کریں۔ کلید پکڑنا منسوخ کرنے کے لیے Escape دبائیں۔ ",
+        "سیک: ایک بار دبانے سے 5 سیکنڈ، دبائے رکھنے سے ہر قدم پر 2 سیکنڈ۔ والیوم: ہر قدم پر 5%۔"
+      ]}
+    ],
+    [
+      "Choose a new filename. Existing files are never overwritten.",
+      "نئی فائل کا نام منتخب کریں۔ موجودہ فائلیں کبھی اوور رائٹ نہیں ہوتیں۔"
+    ],
+    [
+      "Choose a preset, then adjust its speed and pitch.",
+      "پہلے سے طے شدہ ترتیب منتخب کریں، پھر اس کی رفتار اور پچ ایڈجسٹ کریں۔"
+    ],
+    [
+      "Choose a start before the end, within the track duration.",
+      "ٹریک کی لمبائی کے اندر، اختتام سے پہلے کا نقطۂ آغاز منتخب کریں۔"
+    ],
+    ["Choose a visualizer profile", "ویژولائزر پروفائل منتخب کریں"],
+    ["Choose an image...", "تصویر منتخب کریں..."],
+    [
+      "Choose another key. Modifier-only and reserved system keys stay available.",
+      "کوئی اور کلید منتخب کریں۔ صرف ترمیمی کلیدیں اور محفوظ سسٹم کلیدیں اب بھی دستیاب ہیں۔"
+    ],
+    ["Choose audio files to play", "چلانے کے لیے آڈیو فائلیں منتخب کریں"],
+    ["Choose from the songs in this playlist", "اس پلے لسٹ کے گانوں میں سے منتخب کریں"],
+    ["Choose the language Vaporwave uses.", "وہ زبان منتخب کریں جو Vaporwave استعمال کرتا ہے۔"],
+    ["Choose the maximum artwork cache stored on disk", "ڈسک پر کور کیش کا زیادہ سے زیادہ سائز منتخب کریں"],
+    ["Choose the part to keep.", "وہ حصہ منتخب کریں جو آپ رکھنا چاہتے ہیں۔"],
+    ["Classical", "کلاسک"],
+    ["Clear", "صاف کریں"],
+    ["Clear Cache", "کیش صاف کریں"],
+    ["Clear Upcoming", "اگلا چلنے والا صاف کریں"],
+    ["Clear artwork cache?", "کور کیش صاف کریں؟"],
+    [
+      "Clear cached artwork; keep your music, playlists and settings",
+      "کیش شدہ کور صاف کرتا ہے؛ آپ کی موسیقی، پلے لسٹس اور سیٹنگز محفوظ رہتی ہیں"
+    ],
+    ["Clear search", "تلاش صاف کریں"],
+    ["Click to change this key", "یہ کلید بدلنے کے لیے کلک کریں"],
+    ["Click to reverse the order", "ترتیب الٹنے کے لیے کلک کریں"],
+    ["Close", "بند کریں"],
+    ["Close Lyrics", "بول بند کریں"],
+    ["Close Now Playing", "Now Playing بند کریں"],
+    ["Close Transformer", "Transformer بند کریں"],
+    ["Close panel", "پینل بند کریں"],
+    ["Close the full-screen player", "فل اسکرین پلیئر بند کریں"],
+    ["Close track editor", "ٹریک ایڈیٹر بند کریں"],
+    ["Close track information", "ٹریک کی تفصیلات بند کریں"],
+    ["Colour", "رنگ"],
+    ["Colour as hex", "ہیکسا ڈیسیمل رنگ"],
+    ["Content", "مواد"],
+    ["Context Menu", "سیاق و سباق کا مینو"],
+    ["Controller", "کنٹرولر"],
+    ["Controller buttons saved", "کنٹرولر کے بٹن محفوظ ہو گئے"],
+    ["Copy Path", "راستہ کاپی کریں"],
+    [
+      "Copy saved. Some processed peaks exceeded full scale and were clipped.",
+      "کاپی محفوظ ہو گئی۔ پروسیسنگ کے بعد کچھ چوٹیاں مکمل پیمانے سے تجاوز کر گئیں اور کاٹ دی گئیں۔"
+    ],
+    [
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Use, modify and redistribute Vaporwave's original ",
+        "source code, including in closed-source products, under the conditions below. Third-party components ",
+        "retain their own licenses."
+      ]},
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Vaporwave کا اصل سورس کوڈ، بشمول بند سورس مصنوعات ",
+        "میں، نیچے دی گئی شرائط کے تحت استعمال، ترمیم اور دوبارہ تقسیم کیا جا سکتا ہے۔ تیسرے فریق کے اجزاء اپنے ",
+        "لائسنسوں کے تحت رہتے ہیں۔"
+      ]}
+    ],
+    ["Could not copy path", "راستہ کاپی نہیں ہو سکا"],
+    ["Could not copy text", "متن کاپی نہیں ہو سکا"],
+    ["Could not create a file in the destination folder.", "منزل کے فولڈر میں فائل نہیں بن سکی۔"],
+    ["Could not create a temporary file identity.", "فائل کی عارضی شناخت نہیں بن سکی۔"],
+    [
+      "Could not create a working copy beside the audio file. Check free space and folder permissions.",
+      "آڈیو فائل کے ساتھ ورکنگ کاپی نہیں بن سکی۔ خالی جگہ اور فولڈر کی اجازتیں جانچیں۔"
+    ],
+    ["Could not create an export identity.", "ایکسپورٹ کی شناخت نہیں بن سکی۔"],
+    [
+      "Could not delete this file. Nothing was removed from your library.",
+      "یہ فائل حذف نہیں ہو سکی۔ آپ کی لائبریری سے کچھ نہیں ہٹایا گیا۔"
+    ],
+    [
+      "Could not delete this track. Nothing was removed from your library.",
+      "یہ ٹریک حذف نہیں ہو سکا۔ آپ کی لائبریری سے کچھ نہیں ہٹایا گیا۔"
+    ],
+    ["Could not encode or write the exported audio.", "ایکسپورٹ کی گئی آڈیو انکوڈ یا تحریر نہیں ہو سکی۔"],
+    [
+      "Could not finish saving. Check the folder and choose a new filename.",
+      "محفوظ کرنا مکمل نہیں ہو سکا۔ فولڈر جانچیں اور نئی فائل کا نام منتخب کریں۔"
+    ],
+    ["Could not flush the replacement file to disk.", "متبادل فائل ڈسک پر نہیں لکھی جا سکی۔"],
+    ["Could not format a temporary file identity.", "فائل کی عارضی شناخت کی شکل نہیں بن سکی۔"],
+    ["Could not initialise audio verification.", "آڈیو کی توثیق شروع نہیں ہو سکی۔"],
+    ["Could not inspect the audio file.", "آڈیو فائل کا معائنہ نہیں ہو سکا۔"],
+    ["Could not inspect the network file.", "نیٹ ورک فائل کا معائنہ نہیں ہو سکا۔"],
+    [
+      "Could not move this file to the Recycle Bin. The original was kept.",
+      "یہ فائل ری سائیکل بن میں نہیں جا سکی۔ اصل فائل محفوظ رہی۔"
+    ],
+    ["Could not name the export.", "ایکسپورٹ کا نام نہیں رکھا جا سکا۔"],
+    ["Could not open the network file for deletion.", "نیٹ ورک فائل حذف کرنے کے لیے نہیں کھل سکی۔"],
+    ["Could not open the new copy for metadata.", "میٹا ڈیٹا کے لیے نئی کاپی نہیں کھل سکی۔"],
+    [
+      "Could not open the preview audio output. Main playback is unchanged.",
+      "پیش نظارہ کی آڈیو آؤٹ پٹ نہیں کھل سکی۔ مرکزی پلے بیک میں کوئی تبدیلی نہیں ہوئی۔"
+    ],
+    ["Could not open the source audio.", "ماخذ آڈیو نہیں کھل سکی۔"],
+    ["Could not open the working copy.", "ورکنگ کاپی نہیں کھل سکی۔"],
+    ["Could not permanently delete the network file.", "نیٹ ورک فائل مستقل طور پر حذف نہیں ہو سکی۔"],
+    ["Could not read audio for verification.", "توثیق کے لیے آڈیو پڑھی نہیں جا سکی۔"],
+    [
+      "Could not read preview audio. Main playback is unchanged.",
+      "پیش نظارہ کی آڈیو پڑھی نہیں جا سکی۔ مرکزی پلے بیک میں کوئی تبدیلی نہیں ہوئی۔"
+    ],
+    ["Could not read the complete audio container.", "پوری آڈیو کنٹینر پڑھا نہیں جا سکا۔"],
+    ["Could not read the preview audio.", "پیش نظارہ کی آڈیو پڑھی نہیں جا سکی۔"],
+    ["Could not read the source audio.", "ماخذ آڈیو پڑھی نہیں جا سکی۔"],
+    ["Could not read the waveform audio.", "ویو فارم کے لیے آڈیو پڑھی نہیں جا سکی۔"],
+    ["Could not reopen the source audio.", "ماخذ آڈیو دوبارہ نہیں کھل سکی۔"],
+    [
+      "Could not restore to the original location. Nothing was overwritten.",
+      "اصل مقام پر بحال نہیں ہو سکا۔ کچھ بھی اوور رائٹ نہیں ہوا۔"
+    ],
+    ["Could not save metadata to the new copy.", "نئی کاپی میں میٹا ڈیٹا محفوظ نہیں ہو سکا۔"],
+    ["Could not save the working copy.", "ورکنگ کاپی محفوظ نہیں ہو سکی۔"],
+    ["Could not seek to the source start.", "ماخذ آڈیو کے آغاز پر نہیں جا سکا۔"],
+    ["Could not seek to the trim start.", "ٹرم کے آغاز پر نہیں جا سکا۔"],
+    ["Could not show this file in File Explorer", "یہ فائل File Explorer میں نہیں دکھائی جا سکی"],
+    ["Could not start restoring this track.", "اس ٹریک کی بحالی شروع نہیں ہو سکی۔"],
+    ["Could not verify the encoded MP3 copy.", "انکوڈ شدہ MP3 کاپی کی توثیق نہیں ہو سکی۔"],
+    [
+      "Could not verify the restored copy. The recovery copy was kept.",
+      "بحال کی گئی کاپی کی توثیق نہیں ہو سکی۔ بحالی کی کاپی محفوظ رہی۔"
+    ],
+    ["Couldn't open that file", "وہ فائل نہیں کھل سکی"],
+    ["Couldn't play \"{}\"", "\"{}\" نہیں چل سکا"],
+    ["Create", "بنائیں"],
+    ["Create an empty playlist", "خالی پلے لسٹ بنائیں"],
+    [
+      "Create one here, or use \"Add to playlist\" on any song.",
+      "یہاں ایک بنائیں، یا کسی بھی گانے پر \"پلے لسٹ میں شامل کریں\" استعمال کریں۔"
+    ],
+    ["Created \"{}\"", "\"{}\" بن گئی"],
+    ["Crop Artwork", "کور کاٹیں"],
+    ["Custom", "حسب ضرورت"],
+    ["Customize Controller", "کنٹرولر حسب ضرورت بنائیں"],
+    ["Customize Shortcuts", "شارٹ کٹس حسب ضرورت بنائیں"],
+    ["Dark", "گہرا"],
+    ["Date Added", "شامل کرنے کی تاریخ"],
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Windows کے ساتھ آنے والے کوڈیکس سے AAC اور M4A فائلیں ڈی کوڈ کرتا ہے۔"
+    ],
+    ["Decodes Ogg Vorbis files.", "Ogg Vorbis فائلیں ڈی کوڈ کرتا ہے۔"],
+    ["Default", "پہلے سے طے شدہ"]
+  ]
+}

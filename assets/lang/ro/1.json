@@ -1,0 +1,318 @@
+{
+  "strings": [
+    [
+      "\"{}\" will be deleted. Your songs stay in the library.",
+      "„{}” va fi șters. Melodiile tale rămân în bibliotecă."
+    ],
+    ["(missing file)", "(fișier lipsă)"],
+    ["+ Add key", "+ Adaugă tastă"],
+    ["A cleared field did not save correctly.", "Un câmp golit nu a fost salvat corect."],
+    [
+      "A file already exists at the original location. Nothing was overwritten.",
+      "La locația inițială există deja un fișier. Nu s-a suprascris nimic."
+    ],
+    ["A music player for your own audio files", "Un player muzical pentru propriile fișiere audio"],
+    ["A playlist with that name already exists", "Există deja o listă de redare cu acest nume"],
+    ["A to Z", "A–Z"],
+    ["ALBUM", "ALBUM"],
+    ["ARTIST", "ARTIST"],
+    ["Accent Colour", "Culoare de accent"],
+    ["Add Folder", "Adaugă folder"],
+    ["Add Music Folder", "Adaugă folder de muzică"],
+    ["Add a key for {}", "Adaugă o tastă pentru {}"],
+    ["Add some music to your library first.", "Mai întâi adaugă muzică în bibliotecă."],
+    ["Add some songs first", "Mai întâi adaugă câteva melodii"],
+    [
+      "Add the folder that holds your music, or drop audio files onto the window.",
+      "Adaugă folderul cu muzica ta sau trage fișiere audio în fereastră."
+    ],
+    ["Add to Favourites", "Adaugă la favorite"],
+    ["Add to Playlist", "Adaugă în lista de redare"],
+    ["Add to Queue", "Adaugă în coadă"],
+    [
+      "Add your music folder in Settings and your library will fill in.",
+      "Adaugă folderul cu muzică în Setări și biblioteca se va umple."
+    ],
+    ["Added to queue", "Adăugat în coadă"],
+    [
+      "Added to queue: {} song|Added to queue: {} songs",
+      [
+        "Adăugată în coadă: {} melodie",
+        "Adăugate în coadă: {} melodii",
+        "Adăugate în coadă: {} de melodii"
+      ]
+    ],
+    ["Added to the queue", "Adăugat în coadă"],
+    ["Added to {}", "Adăugat în {}"],
+    ["Album", "Album"],
+    ["Album Art Colours", "Culorile copertelor"],
+    ["Album Art Colours on the Player Bar", "Culorile copertelor în bara playerului"],
+    ["Album Artist", "Artistul albumului"],
+    ["Album Not Found", "Albumul nu a fost găsit"],
+    ["Album Order", "Ordinea albumelor"],
+    ["Albums", "Albume"],
+    ["All Songs", "Toate melodiile"],
+    ["All artwork cache cleared", "Memoria cache a copertelor a fost golită complet"],
+    ["All files", "Toate fișierele"],
+    ["Already in {}", "Deja în {}"],
+    ["Alternative", "Alternativă"],
+    [
+      "An audio export is already running. Wait for it or cancel it first.",
+      "O exportare audio este deja în curs. Așteaptă să se termine sau anulează-o mai întâi."
+    ],
+    [
+      "An audio export is already running. You can cancel it below the search bar.",
+      "O exportare audio este deja în curs. O poți anula sub câmpul de căutare."
+    ],
+    ["Appearance", "Aspect"],
+    ["Artist", "Artist"],
+    ["Artist Not Found", "Artistul nu a fost găsit"],
+    ["Artist album sections", "Secțiunile de albume ale artistului"],
+    ["Artist albums", "Albumele artistului"],
+    ["Artists", "Artiști"],
+    ["Artwork Cache", "Cache pentru coperte"],
+    ["Artwork preservation check failed.", "Verificarea păstrării copertei a eșuat."],
+    ["Artwork verification failed.", "Verificarea copertei a eșuat."],
+    ["Audio Copy", "Copie audio"],
+    ["Audio Export Progress", "Progresul exportării audio"],
+    ["Audio Files", "Fișiere audio"],
+    ["Audio copy saved", "Copia audio a fost salvată"],
+    ["Audio file", "Fișier audio"],
+    [
+      "Audio preservation check failed. The original has not been changed.",
+      "Verificarea păstrării sunetului a eșuat. Originalul nu a fost modificat."
+    ],
+    ["Audio processing produced an invalid sample.", "Procesarea audio a produs un eșantion nevalid."],
+    ["Audio verification failed.", "Verificarea sunetului a eșuat."],
+    ["Back", "Înapoi"],
+    ["Back / Cancel", "Înapoi / Anulează"],
+    ["Back 5 seconds", "Înapoi 5 secunde"],
+    ["Back to Queue", "Înapoi la coadă"],
+    ["Backspace", "Backspace"],
+    ["Bars", "Bare"],
+    ["Bass Boost", "Accentuare bași"],
+    ["Blend Width", "Lățimea amestecului"],
+    [
+      "Blend colours across the visualizer. Turn off to use shades of your accent colour.",
+      "Amestecă culorile pe toată vizualizarea. Dezactivează pentru a folosi nuanțe ale culorii tale de accent."
+    ],
+    ["Cache: Unlimited", "Cache: nelimitat"],
+    ["Cache: {}", "Cache: {}"],
+    ["Cached artwork size", "Dimensiunea cache-ului pentru coperte"],
+    [
+      "Cached artwork will be rebuilt as you browse. Your music, library, playlists and settings are kept.",
+      {"parts": [
+        "Copertele din cache se refac pe măsură ce navighezi. Muzica, biblioteca, listele de redare și setările ",
+        "tale se păstrează."
+      ]}
+    ],
+    ["Cancel", "Anulează"],
+    ["Cancel Export", "Anulează exportarea"],
+    ["Cancelling export...", "Se anulează exportarea..."],
+    ["Change Artwork", "Schimbă coperta"],
+    ["Change Artwork...", "Schimbă coperta..."],
+    ["Change button for {}", "Schimbă butonul pentru {}"],
+    ["Changes are saved into the audio file.", "Modificările se salvează în fișierul audio."],
+    [
+      {"parts": [
+        "Changes take effect when you choose Save. Player-only bindings keep their context; text fields and ",
+        "control navigation remain protected."
+      ]},
+      {"parts": [
+        "Modificările au efect când alegi Salvează. Asocierile doar pentru player își păstrează contextul; ",
+        "câmpurile de text și navigarea cu controlerul rămân protejate."
+      ]}
+    ],
+    [
+      "Changes tempo and pitch without changing the other.",
+      "Schimbă tempoul și înălțimea sunetului fără a le modifica pe cealaltă."
+    ],
+    ["Channels", "Canale"],
+    [
+      "Check the trim range, channel count, speed and pitch.",
+      "Verifică intervalul de tăiere, numărul de canale, viteza și înălțimea sunetului."
+    ],
+    ["Checking MP3 Peaks", "Se verifică vârfurile MP3"],
+    ["Checking MP3 peaks...", "Se verifică vârfurile MP3..."],
+    ["Choose Mellow or Slowed", "Alege Mellow sau Încetinit"],
+    ["Choose Rush or Nightcore", "Alege Rush sau Nightcore"],
+    ["Choose Vaporwave for audio files in Windows.", "Alege Vaporwave pentru fișiere audio în Windows."],
+    [
+      {"parts": [
+        "Choose a command, then press the button you want for it. If that button already has a job, the two ",
+        "commands trade places. The D-pad and left stick always move around."
+      ]},
+      {"parts": [
+        "Alege o comandă, apoi apasă butonul pe care îl dorești pentru ea. Dacă butonul are deja o funcție, cele ",
+        "două comenzi își schimbă locurile. Crucea direcțională și joystick-ul stâng sunt mereu folosite pentru ",
+        "navigare."
+      ]}
+    ],
+    [
+      {"parts": [
+        "Choose a key to replace it, or add an alternative. Escape cancels key capture. Seek: 5 seconds per ",
+        "press, 2-second steps while held. Volume: 5% steps."
+      ]},
+      {"parts": [
+        "Alege o tastă de înlocuit sau adaugă una alternativă. Escape anulează captarea tastelor. Derulare: 5 ",
+        "secunde per apăsare, pași de 2 secunde la menținere. Volum: pași de 5 %."
+      ]}
+    ],
+    [
+      "Choose a new filename. Existing files are never overwritten.",
+      "Alege un nou nume de fișier. Fișierele existente nu sunt niciodată suprascrise."
+    ],
+    [
+      "Choose a preset, then adjust its speed and pitch.",
+      "Alege o presetare, apoi ajustează viteza și înălțimea sunetului."
+    ],
+    [
+      "Choose a start before the end, within the track duration.",
+      "Alege un început înainte de final, în limitele duratei piesei."
+    ],
+    ["Choose a visualizer profile", "Alege un profil de vizualizare"],
+    ["Choose an image...", "Alege o imagine..."],
+    [
+      "Choose another key. Modifier-only and reserved system keys stay available.",
+      "Alege altă tastă. Tastele modificatoare simple și tastele de sistem rezervate rămân disponibile."
+    ],
+    ["Choose audio files to play", "Alege fișierele audio de redat"],
+    ["Choose from the songs in this playlist", "Alege dintre melodiile din această listă de redare"],
+    ["Choose the language Vaporwave uses.", "Alege limba folosită de Vaporwave."],
+    [
+      "Choose the maximum artwork cache stored on disk",
+      "Alege dimensiunea maximă a cache-ului copertelor stocat pe disc"
+    ],
+    ["Choose the part to keep.", "Alege partea care se păstrează."],
+    ["Classical", "Clasic"],
+    ["Clear", "Golește"],
+    ["Clear Cache", "Golește cache-ul"],
+    ["Clear Upcoming", "Golește ce urmează"],
+    ["Clear artwork cache?", "Golești cache-ul copertelor?"],
+    [
+      "Clear cached artwork; keep your music, playlists and settings",
+      "Golește copertele din cache; muzica, listele de redare și setările tale se păstrează"
+    ],
+    ["Clear search", "Șterge căutarea"],
+    ["Click to change this key", "Fă clic pentru a schimba această tastă"],
+    ["Click to reverse the order", "Fă clic pentru a inversa ordinea"],
+    ["Close", "Închide"],
+    ["Close Lyrics", "Închide versurile"],
+    ["Close Now Playing", "Închide Now Playing"],
+    ["Close Transformer", "Închide Transformer"],
+    ["Close panel", "Închide panoul"],
+    ["Close the full-screen player", "Închide playerul pe tot ecranul"],
+    ["Close track editor", "Închide editorul de piese"],
+    ["Close track information", "Închide informațiile despre piesă"],
+    ["Colour", "Culoare"],
+    ["Colour as hex", "Culoare în hex"],
+    ["Content", "Conținut"],
+    ["Context Menu", "Meniu contextual"],
+    ["Controller", "Controler"],
+    ["Controller buttons saved", "Butoanele controlerului au fost salvate"],
+    ["Copy Path", "Copiază calea"],
+    [
+      "Copy saved. Some processed peaks exceeded full scale and were clipped.",
+      "Copia a fost salvată. Unele vârfuri procesate au depășit scala maximă și au fost tăiate."
+    ],
+    [
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Use, modify and redistribute Vaporwave's original ",
+        "source code, including in closed-source products, under the conditions below. Third-party components ",
+        "retain their own licenses."
+      ]},
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Folosește, modifică și redistribuie codul sursă ",
+        "original Vaporwave, inclusiv în produse închise, în condițiile de mai jos. Componentele terților își ",
+        "păstrează propriile licențe."
+      ]}
+    ],
+    ["Could not copy path", "Nu s-a putut copia calea"],
+    ["Could not copy text", "Nu s-a putut copia textul"],
+    ["Could not create a file in the destination folder.", "Nu s-a putut crea un fișier în folderul țintă."],
+    ["Could not create a temporary file identity.", "Nu s-a putut crea o identitate temporară de fișier."],
+    [
+      "Could not create a working copy beside the audio file. Check free space and folder permissions.",
+      "Nu s-a putut crea o copie de lucru lângă fișierul audio. Verifică spațiul liber și permisiunile folderului."
+    ],
+    ["Could not create an export identity.", "Nu s-a putut crea o identitate de exportare."],
+    [
+      "Could not delete this file. Nothing was removed from your library.",
+      "Nu s-a putut șterge acest fișier. Nimic nu a fost eliminat din bibliotecă."
+    ],
+    [
+      "Could not delete this track. Nothing was removed from your library.",
+      "Nu s-a putut șterge această piesă. Nimic nu a fost eliminat din bibliotecă."
+    ],
+    ["Could not encode or write the exported audio.", "Nu s-a putut codifica sau scrie sunetul exportat."],
+    [
+      "Could not finish saving. Check the folder and choose a new filename.",
+      "Nu s-a putut finaliza salvarea. Verifică folderul și alege un nou nume de fișier."
+    ],
+    ["Could not flush the replacement file to disk.", "Nu s-a putut scrie pe disc fișierul de înlocuire."],
+    ["Could not format a temporary file identity.", "Nu s-a putut formata o identitate temporară de fișier."],
+    ["Could not initialise audio verification.", "Nu s-a putut inițializa verificarea sunetului."],
+    ["Could not inspect the audio file.", "Nu s-a putut inspecta fișierul audio."],
+    ["Could not inspect the network file.", "Nu s-a putut inspecta fișierul din rețea."],
+    [
+      "Could not move this file to the Recycle Bin. The original was kept.",
+      "Nu s-a putut muta acest fișier în Coșul de reciclare. Originalul a fost păstrat."
+    ],
+    ["Could not name the export.", "Nu s-a putut da un nume exportării."],
+    ["Could not open the network file for deletion.", "Nu s-a putut deschide fișierul din rețea pentru ștergere."],
+    ["Could not open the new copy for metadata.", "Nu s-a putut deschide noua copie pentru metadate."],
+    [
+      "Could not open the preview audio output. Main playback is unchanged.",
+      "Nu s-a putut deschide ieșirea audio a previzualizării. Redarea principală nu s-a schimbat."
+    ],
+    ["Could not open the source audio.", "Nu s-a putut deschide sunetul sursă."],
+    ["Could not open the working copy.", "Nu s-a putut deschide copia de lucru."],
+    ["Could not permanently delete the network file.", "Nu s-a putut șterge definitiv fișierul din rețea."],
+    ["Could not read audio for verification.", "Nu s-a putut citi sunetul pentru verificare."],
+    [
+      "Could not read preview audio. Main playback is unchanged.",
+      "Nu s-a putut citi sunetul previzualizării. Redarea principală nu s-a schimbat."
+    ],
+    ["Could not read the complete audio container.", "Nu s-a putut citi întregul container audio."],
+    ["Could not read the preview audio.", "Nu s-a putut citi sunetul previzualizării."],
+    ["Could not read the source audio.", "Nu s-a putut citi sunetul sursă."],
+    ["Could not read the waveform audio.", "Nu s-a putut citi sunetul pentru forma de undă."],
+    ["Could not reopen the source audio.", "Nu s-a putut redeschide sunetul sursă."],
+    [
+      "Could not restore to the original location. Nothing was overwritten.",
+      "Nu s-a putut restaura la locația inițială. Nu s-a suprascris nimic."
+    ],
+    ["Could not save metadata to the new copy.", "Nu s-au putut salva metadatele în noua copie."],
+    ["Could not save the working copy.", "Nu s-a putut salva copia de lucru."],
+    ["Could not seek to the source start.", "Nu s-a putut căuta începutul sursei."],
+    ["Could not seek to the trim start.", "Nu s-a putut căuta începutul tăierii."],
+    ["Could not show this file in File Explorer", "Nu s-a putut afișa acest fișier în Explorer"],
+    ["Could not start restoring this track.", "Nu s-a putut începe restaurarea acestei piese."],
+    ["Could not verify the encoded MP3 copy.", "Nu s-a putut verifica copia MP3 codificată."],
+    [
+      "Could not verify the restored copy. The recovery copy was kept.",
+      "Nu s-a putut verifica copia restaurată. Copia de recuperare a fost păstrată."
+    ],
+    ["Couldn't open that file", "Nu s-a putut deschide acel fișier"],
+    ["Couldn't play \"{}\"", "Nu s-a putut reda „{}”"],
+    ["Create", "Creează"],
+    ["Create an empty playlist", "Creează o listă de redare goală"],
+    [
+      "Create one here, or use \"Add to playlist\" on any song.",
+      "Creează una aici sau folosește „Adaugă în lista de redare” la orice melodie."
+    ],
+    ["Created \"{}\"", "S-a creat „{}”"],
+    ["Crop Artwork", "Decupează coperta"],
+    ["Custom", "Personalizat"],
+    ["Customize Controller", "Personalizează controlerul"],
+    ["Customize Shortcuts", "Personalizează comenzile rapide"],
+    ["Dark", "Întunecat"],
+    ["Date Added", "Data adăugării"],
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Decodifică fișiere AAC și M4A cu codecurile incluse în Windows."
+    ],
+    ["Decodes Ogg Vorbis files.", "Decodifică fișiere Ogg Vorbis."],
+    ["Default", "Implicit"]
+  ]
+}

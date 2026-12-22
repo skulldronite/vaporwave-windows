@@ -1,0 +1,248 @@
+{
+  "strings": [
+    [
+      "Not linked: Speed and pitch move separately. Click to link.",
+      "Tidak tertaut: kecepatan dan nada bergerak terpisah. Klik untuk menautkan."
+    ],
+    ["Nothing Here Yet", "Belum ada apa pun di sini"],
+    ["Nothing Playing", "Tidak ada yang diputar"],
+    ["Nothing Yet", "Belum ada apa pun"],
+    [
+      "Nothing found for \"{}\". Try fewer or different words.",
+      "Tidak ada hasil untuk \"{}\". Coba kata yang lebih sedikit atau berbeda."
+    ],
+    ["Now Playing", "Now Playing"],
+    ["Now Playing takes its accent from the song's cover.", "Now Playing mengambil warna aksennya dari sampul lagu."],
+    ["Now playing", "Sedang diputar"],
+    ["Off", "Mati"],
+    ["Oldest First", "Terlama dulu"],
+    ["Only individual audio files can be deleted.", "Hanya file audio tunggal yang dapat dihapus."],
+    ["Only network files can be permanently deleted here.", "Hanya file jaringan yang dapat dihapus permanen di sini."],
+    ["Only standard RIFF WAV files can be edited.", "Hanya file RIFF WAV standar yang dapat diedit."],
+    ["Open", "Buka"],
+    ["Open Audio Files", "Buka file audio"],
+    ["Open Data Folder", "Buka folder data"],
+    ["Open Files", "Buka file"],
+    ["Open Files...", "Buka file..."],
+    ["Open Now Playing", "Buka Now Playing"],
+    ["Open the full-screen player", "Buka pemutar layar penuh"],
+    ["Opens submenu", "Membuka submenu"],
+    ["Original", "Asli"],
+    ["PLAYLIST", "DAFTAR PUTAR"],
+    ["Parts of Windows (used, Not Included)", "Komponen Windows (digunakan, tidak disertakan)"],
+    ["Path", "Jalur"],
+    ["Path Copied", "Jalur disalin"],
+    ["Pause", "Jeda"],
+    ["Pause (Anywhere)", "Jeda (di mana saja)"],
+    [
+      "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
+      "Hapus permanen file audio ini dari drive jaringan dan hapus dari pustaka, antrean, dan daftar putar Anda?"
+    ],
+    ["Permanently delete track?", "Hapus trek secara permanen?"],
+    ["Permanently deleting the network file...", "Menghapus file jaringan secara permanen..."],
+    ["Pick a Song's Cover", "Pilih sampul untuk sebuah lagu"],
+    ["Pick a song to start", "Pilih lagu untuk memulai"],
+    [
+      "Picture to crop. Drag to move, scroll to zoom.",
+      "Gambar yang akan dipangkas. Seret untuk memindahkan, gulir untuk zoom."
+    ],
+    ["Pictures", "Gambar"],
+    ["Pitch", "Nada"],
+    ["Play", "Putar"],
+    ["Play / Pause", "Putar / Jeda"],
+    ["Play Copy", "Putar salinan"],
+    ["Play Last Saved Copy", "Putar salinan yang terakhir disimpan"],
+    ["Play Next", "Putar berikutnya"],
+    ["Play Preview", "Putar pratinjau"],
+    ["Play a random song and keep shuffling", "Memutar lagu acak dan terus mengacak"],
+    ["Play all", "Putar semua"],
+    ["Play files without adding a music folder.", "Putar file tanpa menambahkan folder musik."],
+    ["Play most played", "Putar yang paling sering diputar"],
+    ["Play some songs and they will show up here.", "Putar beberapa lagu dan lagu itu akan muncul di sini."],
+    [
+      "Play the last saved copy; your current edits are not saved",
+      "Memutar salinan yang terakhir disimpan; pengeditan Anda saat ini tidak disimpan"
+    ],
+    ["Play the saved copy without applying effects again", "Memutar salinan yang disimpan tanpa menerapkan ulang efek"],
+    ["Play your whole library in a random order", "Memutar seluruh pustaka Anda dalam urutan acak"],
+    ["Play {}", "Putar {}"],
+    ["Playback", "Pemutaran"],
+    ["Playback Effects", "Efek pemutaran"],
+    ["Playback Presets", "Preset pemutaran"],
+    ["Player", "Pemutar"],
+    ["Player Only", "Pemutar saja"],
+    ["Playing next", "Diputar berikutnya"],
+    ["Playing next: {} song|Playing next: {} songs", ["Diputar berikutnya: {} lagu"]],
+    [
+      "Playing the saved copy. Your original is unchanged.",
+      "Memutar salinan yang disimpan. File asli Anda tidak berubah."
+    ],
+    ["Playing {}", "Memutar {}"],
+    ["Playing {} files", "Memutar {} file"],
+    ["Playlist Name", "Nama daftar putar"],
+    ["Playlist Not Found", "Daftar putar tidak ditemukan"],
+    ["Playlist Order", "Urutan daftar putar"],
+    ["Playlist artwork updated", "Sampul daftar putar diperbarui"],
+    ["Playlist deleted", "Daftar putar dihapus"],
+    ["Playlists", "Daftar putar"],
+    [
+      "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
+      "Memutar audio melalui perangkat audio Anda dan mendekode MP3, FLAC, dan WAV."
+    ],
+    ["Please Read", "Harap baca"],
+    ["Pop", "Pop"],
+    ["Position", "Posisi"],
+    ["Preparing and verifying a safe replacement...", "Menyiapkan dan memverifikasi pengganti yang aman..."],
+    ["Preparing the saved copy for playback...", "Menyiapkan salinan yang disimpan untuk diputar..."],
+    ["Preset Name", "Nama preset"],
+    ["Preset Pitch", "Nada preset"],
+    ["Preset Speed", "Kecepatan preset"],
+    ["Preset colour", "Warna preset"],
+    ["Press a controller button for {}. Escape cancels.", "Tekan tombol pengontrol untuk {}. Escape membatalkan."],
+    ["Press a key for {}. Escape cancels.", "Tekan tombol untuk {}. Escape membatalkan."],
+    ["Preview", "Pratinjau"],
+    ["Preview Volume", "Volume pratinjau"],
+    ["Preview your edits, then save a new copy.", "Pratinjau hasil edit Anda, lalu simpan salinan baru."],
+    ["Previous", "Sebelumnya"],
+    ["Previous Track", "Trek sebelumnya"],
+    ["Previous song", "Lagu sebelumnya"],
+    ["Processed", "Diproses"],
+    [
+      "Put a .lrc file with the same name next to the song, or embed lyrics in its tags.",
+      "Letakkan file .lrc dengan nama yang sama di samping lagu atau sematkan lirik di tag-nya."
+    ],
+    ["Queue", "Antrean"],
+    ["Queue and lyrics", "Antrean dan lirik"],
+    ["Reading file metadata...", "Membaca metadata file..."],
+    [
+      "Reads and writes the app's settings, library cache and playlists.",
+      "Membaca dan menulis pengaturan aplikasi, cache pustaka, dan daftar putar."
+    ],
+    [
+      {"parts": [
+        "Reads and writes track metadata. Unmodified source and its bundled UTF8-CPP license are included in the ",
+        "licenses folder."
+      ]},
+      {"parts": [
+        "Membaca dan menulis metadata trek. Kode sumber yang tidak dimodifikasi dan lisensi UTF8-CPP yang ",
+        "disertakan ada di folder lisensi."
+      ]}
+    ],
+    ["Rebuild", "Bangun ulang"],
+    ["Rebuild from Scratch", "Bangun ulang dari awal"],
+    ["Rebuild library?", "Bangun ulang pustaka?"],
+    ["Rebuilding the library...", "Membangun ulang pustaka..."],
+    ["Recent Searches", "Pencarian terbaru"],
+    ["Recently Added", "Baru ditambahkan"],
+    ["Recently Played", "Baru diputar"],
+    ["Recording Date", "Tanggal rekaman"],
+    ["Recording Date (YYYY-MM-DD)", "Tanggal rekaman (YYYY-MM-DD)"],
+    ["Recovery copy: Windows Recycle Bin", "Salinan pemulihan: Recycle Bin Windows"],
+    ["Recovery copy: local recovery folder", "Salinan pemulihan: folder pemulihan lokal"],
+    ["Recovery copy: {}", "Salinan pemulihan: {}"],
+    ["Recovery identifier failed", "Pengenal pemulihan gagal"],
+    ["Recovery storage must be on a local fixed drive", "Penyimpanan pemulihan harus berada di drive tetap lokal"],
+    ["Remove", "Hapus"],
+    ["Remove Artwork", "Hapus sampul"],
+    ["Remove folder", "Hapus folder"],
+    ["Remove folder {}", "Hapus folder {}"],
+    ["Remove from Favourites", "Hapus dari favorit"],
+    ["Remove from This Playlist", "Hapus dari daftar putar ini"],
+    ["Remove from queue", "Hapus dari antrean"],
+    ["Rename", "Ganti nama"],
+    ["Rename \"{}\"...", "Ganti nama \"{}\"..."],
+    ["Rename Playlist", "Ganti nama daftar putar"],
+    ["Rename Preset", "Ganti nama preset"],
+    ["Reorder queue item", "Urutkan ulang item antrean"],
+    ["Repeat", "Ulangi"],
+    ["Repeat all", "Ulangi semua"],
+    ["Repeat off", "Ulangi mati"],
+    ["Repeat one", "Ulangi satu"],
+    ["Repeat the selected region during preview.", "Mengulang area yang dipilih selama pratinjau."],
+    ["Rescan", "Pindai ulang"],
+    ["Reset", "Setel ulang"],
+    [
+      "Reset all preview and full-screen settings for {} to factory defaults?",
+      "Setel ulang semua pengaturan pratinjau dan layar penuh untuk {} ke default pabrik?"
+    ],
+    ["Reset to Factory", "Setel ulang ke default pabrik"],
+    ["Reset visualizer profile?", "Setel ulang profil visualisasi?"],
+    ["Reset {}", "Setel ulang {}"],
+    ["Resonance", "Resonansi"],
+    ["Restore", "Pulihkan"],
+    ["Restore Defaults", "Pulihkan default"],
+    ["Restore FX Studio", "Pulihkan FX Studio"],
+    ["Restore Previous Session", "Pulihkan sesi sebelumnya"],
+    [
+      "Restore could not finish. The recovery copy was kept.",
+      "Pemulihan tidak dapat diselesaikan. Salinan pemulihan dipertahankan."
+    ],
+    [
+      "Restore existing network recovery copies from earlier versions.",
+      "Memulihkan salinan pemulihan jaringan yang ada dari versi sebelumnya."
+    ],
+    [
+      {"parts": [
+        "Restore recovery copies saved by earlier versions to their original location. New network deletions are ",
+        "permanent. Existing files are never overwritten."
+      ]},
+      {"parts": [
+        "Memulihkan salinan pemulihan yang disimpan oleh versi sebelumnya ke lokasi aslinya. Penghapusan ",
+        "jaringan yang baru bersifat permanen. File yang sudah ada tidak pernah ditimpa."
+      ]}
+    ],
+    [
+      "Restore this profile as it was when the app last closed",
+      "Memulihkan profil ini seperti saat aplikasi terakhir ditutup"
+    ],
+    ["Restore to the original network location", "Pulihkan ke lokasi jaringan asli"],
+    ["Restoring and verifying the track...", "Memulihkan dan memverifikasi trek..."],
+    ["Results for \"{}\"", "Hasil untuk \"{}\""],
+    ["Return to Editor", "Kembali ke editor"],
+    ["Reverse Order", "Balik urutan"],
+    ["Rise", "Naik"],
+    ["Rock", "Rock"],
+    ["Rotate 180 degrees", "Putar 180 derajat"],
+    ["Rotate 90 degrees", "Putar 90 derajat"],
+    ["Rush", "Rush"],
+    ["Save", "Simpan"],
+    ["Save New Audio Copy", "Simpan salinan audio baru"],
+    ["Save New Copy", "Simpan salinan baru"],
+    ["Save Preset", "Simpan preset"],
+    ["Save Presets", "Simpan preset"],
+    ["Save This Copy as FLAC?", "Simpan salinan ini sebagai FLAC?"],
+    ["Save This Copy as MP3?", "Simpan salinan ini sebagai MP3?"],
+    ["Save Track", "Simpan trek"],
+    ["Save Your Changes?", "Simpan perubahan?"],
+    ["Save a Lossless Copy", "Simpan salinan lossless"],
+    [
+      "Save a new copy with playback effects. Your original stays unchanged.",
+      "Menyimpan salinan baru dengan efek pemutaran. File asli Anda tetap tidak berubah."
+    ],
+    [
+      "Save a smaller copy as MP3, or keep {} for full-quality audio.",
+      "Simpan salinan yang lebih kecil sebagai MP3, atau pertahankan {} untuk audio berkualitas penuh."
+    ],
+    ["Save as FLAC", "Simpan sebagai FLAC"],
+    ["Save as MP3", "Simpan sebagai MP3"],
+    ["Save as WAV", "Simpan sebagai WAV"],
+    ["Save current sound as...", "Simpan audio saat ini sebagai..."],
+    ["Saving...", "Menyimpan..."],
+    ["Scanning your library...", "Memindai pustaka Anda..."],
+    ["Scanning your music...", "Memindai musik Anda..."],
+    ["Scanning {}...", "Memindai {}..."],
+    ["Scanning... {} / {}", "Memindai... {} / {}"],
+    ["Search", "Cari"],
+    ["Search results", "Hasil pencarian"],
+    ["Search songs, artists or albums", "Cari lagu, artis, atau album"],
+    ["Seek", "Cari posisi"],
+    ["Seek Back", "Putar mundur"],
+    ["Seek Forward", "Putar maju"],
+    ["Seek to this lyric", "Lompat ke baris lirik ini"],
+    ["Select / Activate", "Pilih / Aktifkan"],
+    [
+      "Selectable text. Drag to select, Ctrl+A to select all, Ctrl+C to copy.",
+      "Teks yang dapat dipilih. Seret untuk memilih, Ctrl+A untuk memilih semua, Ctrl+C untuk menyalin."
+    ]
+  ]
+}

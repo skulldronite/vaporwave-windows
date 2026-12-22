@@ -1,0 +1,267 @@
+{
+  "strings": [
+    ["Set Default", "ডিফল্ট করুন"],
+    ["Set End", "শেষ বিন্দু নির্ধারণ করুন"],
+    ["Set Start", "শুরুর বিন্দু নির্ধারণ করুন"],
+    ["Settings", "সেটিংস"],
+    ["Shift", "Shift"],
+    ["Shortcuts", "শর্টকাট"],
+    ["Shortcuts saved", "শর্টকাট সংরক্ষিত হয়েছে"],
+    ["Shortest First", "সবচেয়ে ছোট আগে"],
+    ["Show Saved Copy in Explorer", "সংরক্ষিত কপি Explorer-এ দেখান"],
+    ["Show in Explorer", "Explorer-এ দেখান"],
+    ["Show in File Explorer", "ফাইল এক্সপ্লোরারে দেখান"],
+    ["Show or hide expanded tuning", "উন্নত টিউনিং দেখান বা লুকান"],
+    ["Show or hide visualizer tuner", "ভিজ্যুয়ালাইজার টিউনিং দেখান বা লুকান"],
+    ["Show the Visualizer Tuner controls in FX Studio.", "FX Studio-তে ভিজ্যুয়ালাইজার টিউনিং নিয়ন্ত্রণ দেখায়।"],
+    ["Showing {} of {} songs", "{} / {}টি গান দেখানো হচ্ছে"],
+    ["Shuffle", "শাফল"],
+    ["Size", "আকার"],
+    ["Skip Intro", "ভূমিকা এড়িয়ে যান"],
+    ["Slider", "স্লাইডার"],
+    ["Slow modes", "ধীর মোড"],
+    ["Slowed", "ধীর"],
+    ["Software and Fonts in Vaporwave", "Vaporwave-এর সফটওয়্যার ও ফন্ট"],
+    ["Some cache files could not be cleared. Try again.", "কিছু ক্যাশ ফাইল মোছা যায়নি। আবার চেষ্টা করুন।"],
+    [
+      "Some of the player's button shapes (shuffle, repeat, favourite and others).",
+      "প্লেয়ারের কিছু বোতামের আকৃতি (শাফল, পুনরাবৃত্তি, প্রিয় ও আরও)।"
+    ],
+    ["Songs", "গান"],
+    ["Songs appear here as they are found.", "গান পাওয়া গেলে এখানে দেখা যাবে।"],
+    ["Sort by", "সাজান"],
+    ["Space", "স্পেস"],
+    ["Spectrum of the playing song", "চলমান গানের স্পেকট্রাম"],
+    ["Speed", "গতি"],
+    ["Speed and pitch linked", "গতি ও পিচ যুক্ত"],
+    ["Speed and pitch not linked", "গতি ও পিচ যুক্ত নয়"],
+    ["Spotlight", "স্পটলাইট"],
+    ["Start", "শুরু"],
+    ["Stereo", "স্টেরিও"],
+    ["Switch", "টগল করুন"],
+    ["System", "সিস্টেম"],
+    ["Tempo & Pitch", "টেম্পো ও পিচ"],
+    [
+      "Text fields, menus, sliders and hardware media keys keep their controls.",
+      "টেক্সট ফিল্ড, মেনু, স্লাইডার ও হার্ডওয়্যার মিডিয়া কী নিজেদের নিয়ন্ত্রণ নিজেদের কাছেই রাখে।"
+    ],
+    ["That picture could not be opened", "সেই ছবিটি খোলা যায়নি"],
+    ["That picture could not be shown", "সেই ছবিটি দেখানো যায়নি"],
+    ["That song is no longer in the library", "সেই গানটি আর আপনার লাইব্রেরিতে নেই"],
+    ["That song is no longer in the playlist", "সেই গানটি আর প্লেলিস্টে নেই"],
+    ["The artwork could not be prepared.", "কভার প্রস্তুত করা যায়নি।"],
+    ["The artwork is empty or too large.", "কভারটি খালি বা খুব বড়।"],
+    ["The audio file is locked by another application.", "অডিও ফাইলটি অন্য একটি অ্যাপ লক করে রেখেছে।"],
+    ["The audio file is locked or unavailable.", "অডিও ফাইলটি লক করা আছে বা উপলব্ধ নয়।"],
+    ["The audio file is read-only.", "অডিও ফাইলটি শুধু পড়ার জন্য।"],
+    ["The bar's buttons and sliders take the cover's colour too.", "বারের বোতাম ও স্লাইডারও কভারের রং ব্যবহার করে।"],
+    [
+      "The fast Fourier transform used by Signalsmith Stretch.",
+      "Signalsmith Stretch যে ফাস্ট ফুরিয়ে ট্রান্সফর্ম ব্যবহার করে।"
+    ],
+    ["The file can be restored from the Windows Recycle Bin.", "ফাইলটি Windows রিসাইকেল বিন থেকে ফিরিয়ে আনা যায়।"],
+    ["The file cannot represent one or more edited fields.", "ফাইলটি সম্পাদিত এক বা একাধিক ফিল্ড ধারণ করতে পারে না।"],
+    [
+      "The file changed outside Vaporwave. Close and reopen the editor before saving.",
+      "ফাইলটি Vaporwave-এর বাইরে পরিবর্তিত হয়েছে। সংরক্ষণের আগে এডিটর বন্ধ করে আবার খুলুন।"
+    ],
+    [
+      "The file could not be read or is being changed by another application.",
+      "ফাইলটি পড়া যাচ্ছে না, অথবা অন্য একটি অ্যাপ এটি পরিবর্তন করছে।"
+    ],
+    ["The file's metadata could not be read safely.", "ফাইলের মেটাডেটা নিরাপদে পড়া যায়নি।"],
+    [
+      "The filename extension must match the selected format.",
+      "ফাইলের নামের এক্সটেনশন বেছে নেওয়া ফরম্যাটের সাথে মিলতে হবে।"
+    ],
+    ["The filename is chosen separately in the next window.", "ফাইলের নাম পরের উইন্ডোতে আলাদাভাবে বেছে নেওয়া হয়।"],
+    ["The handwritten font of the start-up animation.", "শুরুর অ্যানিমেশনের জন্য হাতে লেখা ফন্ট।"],
+    [
+      "The original changed while saving. Reopen the editor before trying again.",
+      "সংরক্ষণের সময় মূল ফাইল পরিবর্তিত হয়েছে। আবার চেষ্টা করার আগে এডিটর আবার খুলুন।"
+    ],
+    [
+      "The original folder is unavailable. Reconnect the network drive and try again.",
+      "মূল ফোল্ডার উপলব্ধ নয়। নেটওয়ার্ক ড্রাইভ আবার সংযুক্ত করে চেষ্টা করুন।"
+    ],
+    ["The picture could not be saved", "সেই ছবিটি সংরক্ষণ করা যায়নি"],
+    [
+      "The recovery copy is unavailable. It may have been removed from the Recycle Bin.",
+      "রিকভারি কপি উপলব্ধ নয়। এটি রিসাইকেল বিন থেকে সরে গিয়ে থাকতে পারে।"
+    ],
+    ["The saved metadata failed validation.", "সংরক্ষিত মেটাডেটা যাচাইয়ে উত্তীর্ণ হয়নি।"],
+    ["The selected region is too short.", "নির্বাচিত অংশটি খুব ছোট।"],
+    [
+      "The source audio ended unexpectedly or could not be read.",
+      "সোর্স অডিও অপ্রত্যাশিতভাবে শেষ হয়েছে বা পড়া যায়নি।"
+    ],
+    ["The source changed during MP3 export.", "MP3 এক্সপোর্টের সময় সোর্স পরিবর্তিত হয়েছে।"],
+    [
+      "The source changed during export. Please try again.",
+      "এক্সপোর্টের সময় সোর্স পরিবর্তিত হয়েছে। আবার চেষ্টা করুন।"
+    ],
+    ["The source duration changed. Reopen Export Audio.", "সোর্সের দৈর্ঘ্য বদলে গেছে। অডিও এক্সপোর্ট আবার খুলুন।"],
+    ["The text of this license is not available in this build.", "এই বিল্ডে ওই লাইসেন্সের পূর্ণ পাঠ অন্তর্ভুক্ত নেই।"],
+    ["The trim end is beyond the playable audio.", "ট্রিমের শেষ বিন্দু চালানোযোগ্য অডিওর সীমার বাইরে।"],
+    ["The trim start is beyond the playable audio.", "ট্রিমের শুরুর বিন্দু চালানোযোগ্য অডিওর সীমার বাইরে।"],
+    ["Theme", "থিম"],
+    ["There are no changes to save.", "সংরক্ষণ করার মতো কোনো পরিবর্তন নেই।"],
+    ["This MP3 export is too long.", "এই MP3 এক্সপোর্টটি খুব দীর্ঘ।"],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than our transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "এই MP3-র জন্য স্বচ্ছ এক্সপোর্টের সীমা যতটা অনুমোদন করে তার চেয়ে বেশি পিক সংশোধন দরকার। প্রসেস করা অডিও ",
+        "রাখতে FLAC হিসেবে সংরক্ষণ করুন, অথবা সম্পাদনায় ফিরে যান।"
+      ]}
+    ],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than the transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "এই MP3-র জন্য স্বচ্ছ এক্সপোর্টের সীমা যতটা অনুমোদন করে তার চেয়ে বেশি পিক সংশোধন দরকার। প্রসেস করা অডিও ",
+        "রাখতে FLAC হিসেবে সংরক্ষণ করুন, অথবা সম্পাদনায় ফিরে যান।"
+      ]}
+    ],
+    [
+      "This MP3 needs more peak correction. Save as FLAC to keep your edited audio.",
+      "এই MP3-র আরও পিক সংশোধন দরকার। আপনার সম্পাদিত অডিও রাখতে FLAC হিসেবে সংরক্ষণ করুন।"
+    ],
+    ["This Playlist Is Empty", "এই প্লেলিস্টটি খালি"],
+    ["This file cannot store the replacement artwork.", "এই ফাইলে প্রতিস্থাপন কভার সংরক্ষণ করা যায় না।"],
+    ["This file has no verifiable audio payload.", "এই ফাইলে যাচাইযোগ্য অডিও ডেটা নেই।"],
+    [
+      "This file will not go to the Recycle Bin. It cannot be restored through Vaporwave or the Windows Recycle Bin.",
+      "এই ফাইলটি রিসাইকেল বিনে সরানো হবে না। Vaporwave বা Windows রিসাইকেল বিন থেকে এটি ফিরিয়ে আনা যাবে না।"
+    ],
+    ["This format cannot be exported.", "এই ফরম্যাট এক্সপোর্ট করা যায় না।"],
+    ["This group is no longer in the library", "এই গ্রুপটি আর আপনার লাইব্রেরিতে নেই"],
+    ["This playlist no longer exists", "এই প্লেলিস্টটি আর নেই"],
+    ["This recovery record is unavailable.", "এই রিকভারি রেকর্ড উপলব্ধ নয়।"],
+    ["Title", "শিরোনাম"],
+    ["Title bar", "শিরোনাম বার"],
+    ["Toggle expanded tuning", "উন্নত টিউনিং টগল করুন"],
+    ["Toggle visualizer tuner", "ভিজ্যুয়ালাইজার টিউনিং টগল করুন"],
+    ["Track Details", "ট্র্যাকের বিবরণ"],
+    ["Track Editor", "ট্র্যাক এডিটর"],
+    ["Track Information", "ট্র্যাকের তথ্য"],
+    ["Track Number", "ট্র্যাক নম্বর"],
+    ["Track Order", "ট্র্যাকের ক্রম"],
+    ["Track Recovery", "ট্র্যাক পুনরুদ্ধার"],
+    ["Track Title", "ট্র্যাকের শিরোনাম"],
+    [
+      "Track and disc numbers must be 1 to 9999, or blank to remove them.",
+      "ট্র্যাক নম্বর ও ডিস্ক নম্বর ১ থেকে ৯৯৯৯-এর মধ্যে হতে হবে, অথবা সরাতে খালি রাখুন।"
+    ],
+    ["Track controls", "ট্র্যাক নিয়ন্ত্রণ"],
+    ["Track moved to the Recycle Bin", "ট্র্যাক রিসাইকেল বিনে সরানো হয়েছে"],
+    ["Track permanently deleted", "ট্র্যাক স্থায়ীভাবে মোছা হয়েছে"],
+    ["Track restored to its original location.", "ট্র্যাক মূল স্থানে পুনরুদ্ধার করা হয়েছে।"],
+    [
+      "Track restored. Its recovery record could not be marked complete.",
+      "ট্র্যাক পুনরুদ্ধার হয়েছে। রিকভারি রেকর্ড সম্পন্ন হিসেবে চিহ্নিত করা যায়নি।"
+    ],
+    ["Track updated", "ট্র্যাক আপডেট হয়েছে"],
+    ["Track {}", "ট্র্যাক {}"],
+    ["Track {}, {}", "ট্র্যাক {}, {}"],
+    ["Tracks", "ট্র্যাক"],
+    ["Transformer", "Transformer"],
+    ["Treble Boost", "ট্রেবল বুস্ট"],
+    ["Trim Audio", "অডিও ট্রিম করুন"],
+    ["Trim End", "ট্রিমের শেষ"],
+    ["Trim Start", "ট্রিমের শুরু"],
+    ["Trim Waveform", "ওয়েভফর্ম ট্রিম করুন"],
+    ["Unassigned", "বরাদ্দ করা হয়নি"],
+    ["Unlimited", "সীমাহীন"],
+    ["Unmute", "আনমিউট"],
+    ["Unsupported ID3 version.", "অসমর্থিত ID3 সংস্করণ।"],
+    ["Unsupported MP4 movie layout.", "অসমর্থিত MP4 মুভি কাঠামো।"],
+    ["Unsupported file format.", "অসমর্থিত ফাইল ফরম্যাট।"],
+    ["Use \"Add to playlist\" on any song to fill it.", "এটি ভরতে যেকোনো গানে \"প্লেলিস্টে যোগ করুন\" ব্যবহার করুন।"],
+    ["Use Image", "ছবি ব্যবহার করুন"],
+    [
+      "Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.",
+      "রেকর্ডিংয়ের তারিখের জন্য YYYY, YYYY-MM বা YYYY-MM-DD ব্যবহার করুন।"
+    ],
+    ["Use key and remove conflicting binding", "কী ব্যবহার করুন এবং সংঘর্ষপূর্ণ বরাদ্দ সরান"],
+    ["Use the preview playhead", "প্রিভিউয়ের অবস্থান ব্যবহার করুন"],
+    ["Vaporwave for Windows", "Windows-এর জন্য Vaporwave"],
+    ["Variation", "বৈচিত্র্য"],
+    ["Version 1.0.0", "সংস্করণ ১.০.০"],
+    ["Version {}  -  {}", "সংস্করণ {}  -  {}"],
+    ["Visualizer Gradients", "ভিজ্যুয়ালাইজার রঙের গ্রেডিয়েন্ট"],
+    ["Visualizer Tuner", "ভিজ্যুয়ালাইজার টিউনিং"],
+    ["Vocal", "ভোকাল"],
+    ["Volume", "ভলিউম"],
+    ["Volume Down", "ভলিউম কমান"],
+    ["Volume Up", "ভলিউম বাড়ান"],
+    ["WAV does not support these editing controls.", "WAV এই সম্পাদনা নিয়ন্ত্রণগুলো সমর্থন করে না।"],
+    ["WAV exceeds 4 GiB. Choose FLAC.", "WAV ৪ GiB-এর বেশি। FLAC বেছে নিন।"],
+    [
+      "WAV: artwork, album artist and disc editing are unavailable.",
+      "WAV: কভার, অ্যালবাম শিল্পী ও ডিস্ক সম্পাদনা উপলব্ধ নয়।"
+    ],
+    [
+      "Waveform unavailable. Preview and trim controls still work.",
+      "ওয়েভফর্ম উপলব্ধ নয়। প্রিভিউ ও ট্রিম নিয়ন্ত্রণ এখনও কাজ করে।"
+    ],
+    [
+      "What Vaporwave is built from, and the terms that come with it",
+      "Vaporwave-এর উপাদান এবং সেগুলোর প্রযোজ্য শর্তাবলি"
+    ],
+    ["Windows could not replace the audio file.", "Windows অডিও ফাইলটি প্রতিস্থাপন করতে পারেনি।"],
+    [
+      "Windows graphics and image parts, used to draw the app and read cover art.",
+      "অ্যাপ আঁকতে ও কভার পড়তে ব্যবহৃত Windows-এর গ্রাফিক্স ও ইমেজিং উপাদান।"
+    ],
+    ["YYYY-MM-DD (year or year-month also accepted)", "YYYY-MM-DD (অথবা শুধু বছর, কিংবা বছর-মাস)"],
+    ["Year", "বছর"],
+    [
+      "You have unsaved audio edits. Save a new copy or keep editing.",
+      "আপনার অডিও সম্পাদনা সংরক্ষিত হয়নি। একটি নতুন কপি সংরক্ষণ করুন, অথবা সম্পাদনা চালিয়ে যান।"
+    ],
+    ["You have unsaved playback preset changes.", "আপনার প্লেব্যাক প্রিসেটের পরিবর্তন সংরক্ষিত হয়নি।"],
+    ["Your Library Is Empty", "আপনার লাইব্রেরি খালি"],
+    ["Your Playlists", "আপনার প্লেলিস্ট"],
+    ["Your changes have not been saved to the audio file.", "আপনার পরিবর্তন অডিও ফাইলে সংরক্ষিত হয়নি।"],
+    ["Z to A", "Z থেকে A"],
+    ["Zoom", "জুম"],
+    ["matching your search", "আপনার অনুসন্ধানের সাথে মিলে যায়"],
+    ["player", "শুধু প্লেয়ার"],
+    ["scanning {} / {}", "স্ক্যান করা হচ্ছে {} / {}"],
+    ["{:.0f} ms", "{:.0f} ms"],
+    ["{:.2f}× · {} bars", "{:.2f}× · {}টি বার"],
+    ["{}  -  {}", "{}  -  {}"],
+    ["{} (opens submenu)", "{} (সাবমেনু খুলুন)"],
+    ["{} accent colour", "{}-এর অ্যাকসেন্ট রং"],
+    ["{} albums and songs", "{}-এর অ্যালবাম ও গান"],
+    ["{} album|{} albums", ["{}টি অ্যালবাম", "{}টি অ্যালবাম"]],
+    ["{} cached artwork", "{}টি ক্যাশ করা কভার"],
+    ["{} cached artwork. Some data is unavailable.", "{}টি ক্যাশ করা কভার। কিছু ডেটা উপলব্ধ নয়।"],
+    ["{} channel|{} channels", ["{}টি চ্যানেল", "{}টি চ্যানেল"]],
+    [
+      "{} displayed bars; {} measured frequency ranges",
+      "{}টি বার দেখানো হচ্ছে, {}টি ফ্রিকোয়েন্সি ব্যান্ড মাপা হয়েছে"
+    ],
+    ["{} hr {} min", "{} ঘণ্টা {} মিনিট"],
+    [
+      "{} is assigned to {}. Replace it below, or choose another key.",
+      "{} {}-এ বরাদ্দ আছে। নিচে প্রতিস্থাপন করুন, অথবা অন্য একটি কী বেছে নিন।"
+    ],
+    ["{} is now on {}.", "{} এখন {}-এ আছে।"],
+    ["{} license text", "{} লাইসেন্সের পূর্ণ পাঠ"],
+    ["{} min", "{} মিনিট"],
+    ["{} song in your library|{} songs in your library", ["আপনার লাইব্রেরিতে {}টি গান", "আপনার লাইব্রেরিতে {}টি গান"]],
+    ["{} songs", "{}-এর গান"],
+    ["{} song|{} songs", ["{}টি গান", "{}টি গান"]],
+    ["{} theme", "{} থিম"],
+    ["{}: Click to slow, arrow for options.", "{}: ধীর করতে ক্লিক করুন, বিকল্পের জন্য তীর।"],
+    ["{}: Click to speed up, arrow for options.", "{}: দ্রুত করতে ক্লিক করুন, বিকল্পের জন্য তীর।"],
+    ["{}: Click to switch off, arrow for options.", "{}: বন্ধ করতে ক্লিক করুন, বিকল্পের জন্য তীর।"],
+    ["{}: {}", "{}: {}"]
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "strings": [
+    ["Default ({})", "Výchozí ({})"],
+    ["Default Player", "Výchozí přehrávač"],
+    ["Delete", "Smazat"],
+    ["Delete \"{}\"", "Smazat „{}“"],
+    ["Delete \"{}\"?", "Smazat „{}“?"],
+    ["Delete Permanently", "Smazat trvale"],
+    ["Delete Playlist", "Smazat playlist"],
+    ["Delete Playlist?", "Smazat playlist?"],
+    ["Delete Preset", "Smazat předvolbu"],
+    ["Delete Track", "Smazat skladbu"],
+    ["Delete Track?", "Smazat skladbu?"],
+    ["Disc Number", "Číslo disku"],
+    ["Disc {}", "Disk {}"],
+    ["Discard", "Zahodit"],
+    ["Discard Changes", "Zahodit změny"],
+    ["Discard Changes?", "Zahodit změny?"],
+    ["Discard changes?", "Zahodit změny?"],
+    ["Dismiss Export Status", "Zavřít stav exportu"],
+    ["Done", "Hotovo"],
+    [
+      "Drag the handles or enter trim times as m:ss.mmm.",
+      "Přetáhněte úchyty nebo zadejte časy ořezu ve tvaru m:ss.mmm."
+    ],
+    [
+      "Drag to move the picture, scroll or use the slider to zoom.",
+      "Obrázek posunete tažením, přibližte kolečkem nebo posuvníkem."
+    ],
+    ["Drag to reorder", "Přetažením změníte pořadí"],
+    [
+      "Drag to reorder, or activate to enter Move mode.",
+      "Přetažením změníte pořadí, nebo aktivací přejdete do režimu přesunu."
+    ],
+    ["Drag to reorder, or use Alt+Up and Alt+Down.", "Přetažením změníte pořadí, nebo použijte Alt+Nahoru a Alt+Dolů."],
+    ["Edit Playback Presets", "Upravit předvolby přehrávání"],
+    ["Edit Track", "Upravit skladbu"],
+    ["Edit {}", "Upravit {}"],
+    [
+      "Editing is available for MP3, FLAC, M4A and WAV files.",
+      "Úpravy jsou dostupné pro soubory MP3, FLAC, M4A a WAV."
+    ],
+    ["Editing this audio format is not supported.", "Úpravy tohoto zvukového formátu nejsou podporovány."],
+    ["Electronic", "Elektronická"],
+    ["Embedded", "Vložený"],
+    ["Enable Visualizer Tuning", "Povolit ladění vizualizace"],
+    [
+      {"parts": [
+        "Encodes MP3 exports. The replaceable DLL, corresponding source and build instructions are included with ",
+        "the release."
+      ]},
+      {"parts": [
+        "Kóduje exporty MP3. Vyměnitelná knihovna DLL, odpovídající zdrojový kód a pokyny k sestavení jsou ",
+        "součástí vydání."
+      ]}
+    ],
+    ["Encodes lossless FLAC exports.", "Kóduje bezeztrátové exporty FLAC."],
+    ["Encoding is read-only.", "Kódování je jen pro čtení."],
+    ["End", "Konec"],
+    ["Enter Text", "Zadejte text"],
+    ["Enter a track title to continue.", "Pro pokračování zadejte název skladby."],
+    ["Enter a valid trim range before exporting.", "Před exportem zadejte platný rozsah ořezu."],
+    ["Enter trim times as m:ss.mmm, or as seconds.", "Zadejte časy ořezu ve tvaru m:ss.mmm nebo v sekundách."],
+    ["Equaliser", "Ekvalizér"],
+    ["Equaliser band {} Hz", "Pásmo ekvalizéru {} Hz"],
+    ["Equaliser on", "Ekvalizér zapnut"],
+    [
+      "Every file is read again. This can take a minute for big libraries.",
+      "Každý soubor se načte znovu. U velkých knihoven to může trvat minutu."
+    ],
+    ["Expand visualizer", "Rozbalit vizualizaci"],
+    ["Export Audio", "Exportovat zvuk"],
+    [
+      "Export Audio supports mono and stereo tracks with a known duration.",
+      "Export zvuku podporuje mono a stereo skladby se známou délkou."
+    ],
+    ["Export cancelled", "Export byl zrušen"],
+    ["Export cancelled. The original is unchanged.", "Export byl zrušen. Originál zůstal beze změny."],
+    ["Exporting Audio", "Exportuji zvuk"],
+    ["Exporting... {:.0f}%", "Exportuji... {:.0f} %"],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. Original-format ",
+        "encoding is not available for this source."
+      ]},
+      {"parts": [
+        "FLAC zachová váš upravený zvuk v plné kvalitě, ale soubor může být větší. Kódování v původním formátu ",
+        "není pro tento zdroj dostupné."
+      ]}
+    ],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. You can also keep the ",
+        "original MP3 format."
+      ]},
+      {"parts": [
+        "FLAC zachová váš upravený zvuk v plné kvalitě, ale soubor může být větší. Můžete také ponechat původní ",
+        "formát MP3."
+      ]}
+    ],
+    ["FX Studio", "FX Studio"],
+    ["Fall", "Pokles"],
+    ["Fast modes", "Rychlé režimy"],
+    ["Favourite", "Oblíbené"],
+    [
+      "Favourite a song from the Now Playing screen or its menu and it will show up here.",
+      "Označte skladbu jako oblíbenou na obrazovce Now Playing nebo v její nabídce a zobrazí se tady."
+    ],
+    ["Favourites", "Oblíbené"],
+    [
+      "Fields must be single-line text of at most 65,536 bytes.",
+      "Pole musí být jednořádkový text o délce nejvýše 65 536 bajtů."
+    ],
+    ["Flat", "Plochý"],
+    ["Flutter Reduction", "Redukce flutteru"],
+    [
+      "Fonts that come with Windows. Vaporwave draws with them but does not include them.",
+      "Písma dodávaná s Windows. Vaporwave jimi kreslí, ale neobsahuje je."
+    ],
+    ["Format", "Formát"],
+    ["Forward 5 seconds", "Vpřed o 5 sekund"],
+    ["Fragmented MP4 editing is not supported.", "Úpravy fragmentovaného MP4 nejsou podporovány."],
+    ["Full Screen", "Celá obrazovka"],
+    ["Full Track", "Celá skladba"],
+    ["Fullness", "Plnost"],
+    ["GENRE", "ŽÁNR"],
+    ["Genre", "Žánr"],
+    ["Genre Not Found", "Žánr nebyl nalezen"],
+    ["Genres", "Žánry"],
+    ["Go Back", "Přejít zpět"],
+    ["Go straight to your library when the app starts.", "Po spuštění aplikace přejít rovnou do knihovny."],
+    ["Go to Album", "Přejít na album"],
+    ["Go to Artist", "Přejít na interpreta"],
+    ["Go to artist: {}", "Přejít na interpreta: {}"],
+    ["Hearted songs show up here", "Skladby označené jako oblíbené se zobrazí zde"],
+    ["Height", "Výška"],
+    ["Highest First", "Nejvyšší první"],
+    ["Incomplete or nonstandard WAV file.", "Neúplný nebo nestandardní soubor WAV."],
+    [
+      "Intro animation. Click or press Escape to skip.",
+      "Úvodní animace. Kliknutím nebo stisknutím Escape ji přeskočíte."
+    ],
+    ["Invalid APE tag.", "Neplatný štítek APE."],
+    ["Invalid FLAC header.", "Neplatná hlavička FLAC."],
+    ["Invalid FLAC metadata block.", "Neplatný blok metadat FLAC."],
+    ["Invalid ID3 size.", "Neplatná velikost ID3."],
+    ["Invalid MP3 audio extent.", "Neplatná zvuková oblast MP3."],
+    ["Invalid MP4 box.", "Neplatný box MP4."],
+    ["Invalid WAV chunk.", "Neplatný blok WAV."],
+    ["Invalid WAV padding.", "Neplatné zarovnání WAV."],
+    ["Invalid audio payload.", "Neplatná zvuková data."],
+    ["Invalid encoded audio sample.", "Neplatný zakódovaný zvukový vzorek."],
+    ["Invalid processing block size.", "Neplatná velikost bloku zpracování."],
+    ["Invalid recovery record.", "Neplatný záznam obnovení."],
+    ["It may have been deleted.", "Mohl být smazán."],
+    ["It may have been removed from the library.", "Mohl být odstraněn z knihovny."],
+    ["Jump To", "Přejít na"],
+    ["Jump to Letter", "Přejít na písmeno"],
+    ["Jump to {}", "Přejít na {}"],
+    ["Keep Editing", "Pokračovat v úpravách"],
+    ["Keep Your Processed Audio", "Zachovat zpracovaný zvuk"],
+    ["Keep {}", "Zachovat {}"],
+    ["Key {}", "Klávesa {}"],
+    ["Keyboard", "Klávesnice"],
+    ["LIBRARY", "KNIHOVNA"],
+    ["Language", "Jazyk"],
+    ["Last Copy", "Poslední kopie"],
+    ["Least First", "Nejméně první"],
+    ["Least Tracks", "Nejméně skladeb"],
+    [
+      "Left-click to seek. Hold right-click and drag to pan when zoomed in.",
+      "Levým tlačítkem hledejte. Při přiblížení podržte pravé tlačítko a tažením posouvejte."
+    ],
+    ["Length", "Délka"],
+    ["Library", "Knihovna"],
+    ["Licenses", "Licence"],
+    ["Licenses page", "Stránka licencí"],
+    ["Light", "Světlý"],
+    ["Link Speed and Pitch", "Propojit rychlost a výšku tónu"],
+    [
+      "Linked: Moving one slider moves the other. Click to unlink.",
+      "Propojeno: když pohnete jedním, pohne se i druhé. Kliknutím propojení zrušíte."
+    ],
+    ["Links and directories cannot be edited.", "Odkazy a adresáře nelze upravovat."],
+    ["Load 200 more", "Načíst dalších 200"],
+    ["Load {} more", "Načíst dalších {}"],
+    ["Load {} more songs", "Načíst dalších {} skladeb"],
+    ["Local recovery storage unavailable", "Místní úložiště pro obnovení není dostupné"],
+    ["Longest First", "Nejdelší první"],
+    ["Loop Selection", "Opakovat výběr"],
+    ["Lossless", "Bezeztrátový"],
+    ["Lowest First", "Nejnižší první"],
+    ["Lyrics", "Texty písní"],
+    ["MP3 verification could not align encoder padding.", "Ověření MP3 nemohlo upravit zarovnání kodéru."],
+    ["Make Vaporwave look and sound the way you like", "Nastavte si Vaporwave tak, aby vypadal a zněl podle vás"],
+    ["Malformed audio container.", "Poškozený zvukový kontejner."],
+    ["Maximize", "Maximalizovat"],
+    ["Measuring...", "Měřím..."],
+    ["Mellow", "Mellow"],
+    ["Menu", "Nabídka"],
+    [
+      "Metadata preservation check failed. The original has not been changed.",
+      "Kontrola zachování metadat se nezdařila. Originál nebyl změněn."
+    ],
+    ["Minimize", "Minimalizovat"],
+    ["Mono", "Mono"],
+    ["More", "Více"],
+    ["Most First", "Nejvíce první"],
+    ["Most Played", "Nejčastěji přehrávané"],
+    ["Most Tracks", "Nejvíce skladeb"],
+    [
+      "Move mode: Up or Down to reorder. Press again to finish.",
+      "Režim přesunu: pořadí změníte šipkou Nahoru nebo Dolů. Dalším stisknutím ukončíte."
+    ],
+    [
+      "Move this audio file to the Recycle Bin and remove it from your library, queue and playlists?",
+      "Přesunout tento zvukový soubor do koše a odebrat ho z knihovny, fronty a playlistů?"
+    ],
+    ["Move to Recycle Bin", "Přesunout do koše"],
+    ["Moving file to the Recycle Bin...", "Přesouvám soubor do koše..."],
+    ["Music Folders", "Složky s hudbou"],
+    ["Mute", "Ztlumit"],
+    ["Mute / Unmute", "Ztlumit / Zrušit ztlumení"],
+    ["Mute Preview", "Ztlumit náhled"],
+    ["My equaliser presets", "Moje předvolby ekvalizéru"],
+    ["My presets", "Moje předvolby"],
+    ["My presets: {}", "Moje předvolby: {}"],
+    ["Name", "Název"],
+    ["Navigation", "Navigace"],
+    ["Neighbour Blend", "Prolnutí sousedů"],
+    ["New Playlist", "Nový playlist"],
+    ["New Playlist...", "Nový playlist..."],
+    [
+      "New copy saved with local MP3 peak protection. Your original is unchanged.",
+      "Nová kopie byla uložena s místní ochranou špiček MP3. Váš originál zůstal beze změny."
+    ],
+    ["New copy saved. Your original is unchanged.", "Nová kopie byla uložena. Váš originál zůstal beze změny."],
+    ["Newest First", "Nejnovější první"],
+    ["Next", "Další"],
+    ["Next Track", "Další skladba"],
+    ["Next song", "Další skladba"],
+    ["Nightcore", "Nightcore"],
+    ["No Favourites Yet", "Zatím žádné oblíbené"],
+    ["No Lyrics for This Song", "Pro tuto skladbu nejsou k dispozici texty"],
+    ["No Playlists Yet", "Zatím žádné playlisty"],
+    ["No Songs Match", "Žádné skladby neodpovídají"],
+    [
+      "No button was pressed. Choose a command to try again.",
+      "Nebylo stisknuto žádné tlačítko. Vyberte příkaz a zkuste to znovu."
+    ],
+    ["No changes yet.", "Zatím žádné změny."],
+    [
+      "No edits have been made. You can still save a lossless copy as FLAC or WAV.",
+      "Nebyly provedeny žádné úpravy. Bezeztrátovou kopii můžete přesto uložit jako FLAC nebo WAV."
+    ],
+    ["No folders yet. Add the folder that holds your music.", "Zatím žádné složky. Přidejte složku s vaší hudbou."],
+    ["No network tracks are waiting to be restored.", "Žádné síťové skladby nečekají na obnovení."],
+    ["No playable audio files found", "Nebyly nalezeny žádné přehratelné zvukové soubory"],
+    ["No playlists yet", "Zatím žádné playlisty"],
+    ["Normal", "Normální"],
+    ["Normal Speed", "Normální rychlost"]
+  ]
+}

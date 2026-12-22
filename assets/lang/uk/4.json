@@ -1,0 +1,286 @@
+{
+  "strings": [
+    ["Set Default", "Зробити типовим"],
+    ["Set End", "Задати кінець"],
+    ["Set Start", "Задати початок"],
+    ["Settings", "Налаштування"],
+    ["Shift", "Shift"],
+    ["Shortcuts", "Комбінації клавіш"],
+    ["Shortcuts saved", "Комбінації клавіш збережено"],
+    ["Shortest First", "Спершу найкоротші"],
+    ["Show Saved Copy in Explorer", "Показати збережену копію у Провіднику"],
+    ["Show in Explorer", "Показати у Провіднику"],
+    ["Show in File Explorer", "Показати у Провіднику"],
+    ["Show or hide expanded tuning", "Показати або приховати розширене налаштування"],
+    ["Show or hide visualizer tuner", "Показати або приховати тюнер візуалізатора"],
+    [
+      "Show the Visualizer Tuner controls in FX Studio.",
+      "Показує елементи керування тюнера візуалізатора у FX Studio."
+    ],
+    ["Showing {} of {} songs", "Показано пісень: {} з {}"],
+    ["Shuffle", "Випадково"],
+    ["Size", "Розмір"],
+    ["Skip Intro", "Пропустити вступ"],
+    ["Slider", "Повзунок"],
+    ["Slow modes", "Повільні режими"],
+    ["Slowed", "Уповільнений"],
+    ["Software and Fonts in Vaporwave", "Програми та шрифти у Vaporwave"],
+    ["Some cache files could not be cleared. Try again.", "Деякі файли кешу не вдалося очистити. Спробуйте ще раз."],
+    [
+      "Some of the player's button shapes (shuffle, repeat, favourite and others).",
+      "Деякі форми кнопок програвача (випадковий порядок, повтор, обране та інші)."
+    ],
+    ["Songs", "Пісні"],
+    ["Songs appear here as they are found.", "Пісні з'являються тут у міру виявлення."],
+    ["Sort by", "Сортування"],
+    ["Space", "Пробіл"],
+    ["Spectrum of the playing song", "Спектр пісні, що відтворюється"],
+    ["Speed", "Швидкість"],
+    ["Speed and pitch linked", "Швидкість і висота тону зв'язані"],
+    ["Speed and pitch not linked", "Швидкість і висота тону не зв'язані"],
+    ["Spotlight", "У центрі уваги"],
+    ["Start", "Початок"],
+    ["Stereo", "Стерео"],
+    ["Switch", "Перемкнути"],
+    ["System", "Система"],
+    ["Tempo & Pitch", "Темп і висота тону"],
+    [
+      "Text fields, menus, sliders and hardware media keys keep their controls.",
+      "Текстові поля, меню, повзунки та апаратні мультимедійні клавіші зберігають свої функції."
+    ],
+    ["That picture could not be opened", "Не вдалося відкрити це зображення"],
+    ["That picture could not be shown", "Не вдалося показати це зображення"],
+    ["That song is no longer in the library", "Цієї пісні вже немає в медіатеці"],
+    ["That song is no longer in the playlist", "Цієї пісні вже немає в плейлисті"],
+    ["The artwork could not be prepared.", "Не вдалося підготувати обкладинку."],
+    ["The artwork is empty or too large.", "Обкладинка порожня або завелика."],
+    ["The audio file is locked by another application.", "Аудіофайл заблоковано іншим застосунком."],
+    ["The audio file is locked or unavailable.", "Аудіофайл заблоковано або недоступний."],
+    ["The audio file is read-only.", "Аудіофайл доступний лише для читання."],
+    [
+      "The bar's buttons and sliders take the cover's colour too.",
+      "Кнопки й повзунки панелі теж набувають кольору обкладинки."
+    ],
+    [
+      "The fast Fourier transform used by Signalsmith Stretch.",
+      "Швидке перетворення Фур'є, яке використовує Signalsmith Stretch."
+    ],
+    ["The file can be restored from the Windows Recycle Bin.", "Файл можна відновити з Кошика Windows."],
+    [
+      "The file cannot represent one or more edited fields.",
+      "Файл не може подати одне або кілька відредагованих полів."
+    ],
+    [
+      "The file changed outside Vaporwave. Close and reopen the editor before saving.",
+      "Файл було змінено поза Vaporwave. Закрийте й знову відкрийте редактор перед збереженням."
+    ],
+    [
+      "The file could not be read or is being changed by another application.",
+      "Не вдалося прочитати файл, або його змінює інший застосунок."
+    ],
+    ["The file's metadata could not be read safely.", "Не вдалося безпечно прочитати метадані файлу."],
+    [
+      "The filename extension must match the selected format.",
+      "Розширення імені файлу має відповідати вибраному формату."
+    ],
+    ["The filename is chosen separately in the next window.", "Ім'я файлу вибирається окремо в наступному вікні."],
+    ["The handwritten font of the start-up animation.", "Рукописний шрифт анімації запуску."],
+    [
+      "The original changed while saving. Reopen the editor before trying again.",
+      "Оригінал змінився під час збереження. Знову відкрийте редактор, перш ніж повторювати спробу."
+    ],
+    [
+      "The original folder is unavailable. Reconnect the network drive and try again.",
+      "Вихідна папка недоступна. Підключіть мережевий диск знову й повторіть спробу."
+    ],
+    ["The picture could not be saved", "Не вдалося зберегти зображення"],
+    [
+      "The recovery copy is unavailable. It may have been removed from the Recycle Bin.",
+      "Резервна копія недоступна. Можливо, її було вилучено з Кошика."
+    ],
+    ["The saved metadata failed validation.", "Збережені метадані не пройшли перевірку."],
+    ["The selected region is too short.", "Вибрана ділянка закоротка."],
+    [
+      "The source audio ended unexpectedly or could not be read.",
+      "Вихідне аудіо несподівано закінчилося або його не вдалося прочитати."
+    ],
+    ["The source changed during MP3 export.", "Джерело змінилося під час експорту в MP3."],
+    ["The source changed during export. Please try again.", "Джерело змінилося під час експорту. Повторіть спробу."],
+    [
+      "The source duration changed. Reopen Export Audio.",
+      "Тривалість джерела змінилася. Знову відкрийте «Експорт аудіо»."
+    ],
+    ["The text of this license is not available in this build.", "Текст цієї ліцензії недоступний у цій збірці."],
+    ["The trim end is beyond the playable audio.", "Кінець обрізання виходить за межі відтворюваного аудіо."],
+    ["The trim start is beyond the playable audio.", "Початок обрізання виходить за межі відтворюваного аудіо."],
+    ["Theme", "Тема"],
+    ["There are no changes to save.", "Немає змін для збереження."],
+    ["This MP3 export is too long.", "Цей експорт у MP3 задовгий."],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than our transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "Цьому MP3 потрібно більше корекції піків, ніж дозволяє наша межа прозорого експорту. Збережіть як FLAC, ",
+        "щоб зберегти оброблене аудіо, або поверніться до редагування."
+      ]}
+    ],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than the transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "Цьому MP3 потрібно більше корекції піків, ніж дозволяє межа прозорого експорту. Збережіть як FLAC, щоб ",
+        "зберегти оброблене аудіо, або поверніться до редагування."
+      ]}
+    ],
+    [
+      "This MP3 needs more peak correction. Save as FLAC to keep your edited audio.",
+      "Цьому MP3 потрібно більше корекції піків. Збережіть як FLAC, щоб зберегти відредаговане аудіо."
+    ],
+    ["This Playlist Is Empty", "Цей плейлист порожній"],
+    ["This file cannot store the replacement artwork.", "Цей файл не може зберігати обкладинку-заміну."],
+    ["This file has no verifiable audio payload.", "У цьому файлі немає аудіоданих, що піддаються перевірці."],
+    [
+      "This file will not go to the Recycle Bin. It cannot be restored through Vaporwave or the Windows Recycle Bin.",
+      "Цей файл не потрапить до Кошика. Його не можна буде відновити ні через Vaporwave, ні з Кошика Windows."
+    ],
+    ["This format cannot be exported.", "Цей формат неможливо експортувати."],
+    ["This group is no longer in the library", "Цієї групи більше немає в медіатеці"],
+    ["This playlist no longer exists", "Цього плейлиста більше не існує"],
+    ["This recovery record is unavailable.", "Цей запис відновлення недоступний."],
+    ["Title", "Назва"],
+    ["Title bar", "Рядок заголовка"],
+    ["Toggle expanded tuning", "Перемкнути розширене налаштування"],
+    ["Toggle visualizer tuner", "Перемкнути тюнер візуалізатора"],
+    ["Track Details", "Відомості про трек"],
+    ["Track Editor", "Редактор треку"],
+    ["Track Information", "Відомості про трек"],
+    ["Track Number", "Номер треку"],
+    ["Track Order", "Порядок треків"],
+    ["Track Recovery", "Відновлення треків"],
+    ["Track Title", "Назва треку"],
+    [
+      "Track and disc numbers must be 1 to 9999, or blank to remove them.",
+      "Номери треку й диска мають бути від 1 до 9999 або порожніми, щоб їх вилучити."
+    ],
+    ["Track controls", "Керування треком"],
+    ["Track moved to the Recycle Bin", "Трек переміщено до Кошика"],
+    ["Track permanently deleted", "Трек остаточно видалено"],
+    ["Track restored to its original location.", "Трек відновлено у вихідне розташування."],
+    [
+      "Track restored. Its recovery record could not be marked complete.",
+      "Трек відновлено. Не вдалося позначити його запис відновлення як завершений."
+    ],
+    ["Track updated", "Трек оновлено"],
+    ["Track {}", "Трек {}"],
+    ["Track {}, {}", "Трек {}, {}"],
+    ["Tracks", "Треки"],
+    ["Transformer", "Transformer"],
+    ["Treble Boost", "Підсилення високих частот"],
+    ["Trim Audio", "Обрізати аудіо"],
+    ["Trim End", "Кінець обрізання"],
+    ["Trim Start", "Початок обрізання"],
+    ["Trim Waveform", "Обрізати хвильову форму"],
+    ["Unassigned", "Не призначено"],
+    ["Unlimited", "Без обмежень"],
+    ["Unmute", "Увімкнути звук"],
+    ["Unsupported ID3 version.", "Непідтримувана версія ID3."],
+    ["Unsupported MP4 movie layout.", "Непідтримувана структура фільму MP4."],
+    ["Unsupported file format.", "Непідтримуваний формат файлу."],
+    [
+      "Use \"Add to playlist\" on any song to fill it.",
+      "Скористайтеся «Додати до плейлиста» на будь-якій пісні, щоб наповнити його."
+    ],
+    ["Use Image", "Використати зображення"],
+    [
+      "Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.",
+      "Використовуйте РРРР, РРРР-ММ або РРРР-ММ-ДД для дати запису."
+    ],
+    ["Use key and remove conflicting binding", "Використати клавішу та вилучити конфліктну прив'язку"],
+    ["Use the preview playhead", "Використати позицію відтворення попереднього прослуховування"],
+    ["Vaporwave for Windows", "Vaporwave для Windows"],
+    ["Variation", "Варіація"],
+    ["Version 1.0.0", "Версія 1.0.0"],
+    ["Version {}  -  {}", "Версія {}  -  {}"],
+    ["Visualizer Gradients", "Градієнти візуалізатора"],
+    ["Visualizer Tuner", "Тюнер візуалізатора"],
+    ["Vocal", "Вокал"],
+    ["Volume", "Гучність"],
+    ["Volume Down", "Тихіше"],
+    ["Volume Up", "Гучніше"],
+    ["WAV does not support these editing controls.", "WAV не підтримує ці елементи редагування."],
+    ["WAV exceeds 4 GiB. Choose FLAC.", "Розмір WAV перевищує 4 ГіБ. Виберіть FLAC."],
+    [
+      "WAV: artwork, album artist and disc editing are unavailable.",
+      "WAV: редагування обкладинки, виконавця альбому та диска недоступне."
+    ],
+    [
+      "Waveform unavailable. Preview and trim controls still work.",
+      "Хвильова форма недоступна. Попереднє прослуховування та елементи обрізання, як і раніше, працюють."
+    ],
+    [
+      "What Vaporwave is built from, and the terms that come with it",
+      "З чого складається Vaporwave та які умови до цього додаються"
+    ],
+    ["Windows could not replace the audio file.", "Windows не вдалося замінити аудіофайл."],
+    [
+      "Windows graphics and image parts, used to draw the app and read cover art.",
+      {"parts": [
+        "Графічні компоненти й компоненти обробки зображень Windows, що використовуються для малювання ",
+        "застосунку та читання обкладинок."
+      ]}
+    ],
+    ["YYYY-MM-DD (year or year-month also accepted)", "РРРР-ММ-ДД (також приймається рік або рік-місяць)"],
+    ["Year", "Рік"],
+    [
+      "You have unsaved audio edits. Save a new copy or keep editing.",
+      "У вас є незбережені правки аудіо. Збережіть нову копію або продовжте редагування."
+    ],
+    ["You have unsaved playback preset changes.", "У вас є незбережені зміни пресетів відтворення."],
+    ["Your Library Is Empty", "Ваша медіатека порожня"],
+    ["Your Playlists", "Ваші плейлисти"],
+    ["Your changes have not been saved to the audio file.", "Ваші зміни не було збережено в аудіофайл."],
+    ["Z to A", "Від Я до А"],
+    ["Zoom", "Масштаб"],
+    ["matching your search", "за вашим запитом"],
+    ["player", "лише програвач"],
+    ["scanning {} / {}", "сканування {} / {}"],
+    ["{:.0f} ms", "{:.0f} мс"],
+    ["{:.2f}× · {} bars", "{:.2f}× · смуг: {}"],
+    ["{}  -  {}", "{}  -  {}"],
+    ["{} (opens submenu)", "{} (відкриває підменю)"],
+    ["{} accent colour", "Акцентний колір: {}"],
+    ["{} albums and songs", "Альбоми та пісні: {}"],
+    ["{} album|{} albums", ["{} альбом", "{} альбоми", "{} альбомів"]],
+    ["{} cached artwork", "Кеш обкладинок: {}"],
+    ["{} cached artwork. Some data is unavailable.", "Кеш обкладинок: {}. Деякі дані недоступні."],
+    ["{} channel|{} channels", ["{} канал", "{} канали", "{} каналів"]],
+    ["{} displayed bars; {} measured frequency ranges", "Показано смуг: {}; виміряно діапазонів частот: {}"],
+    ["{} hr {} min", "{} год {} хв"],
+    [
+      "{} is assigned to {}. Replace it below, or choose another key.",
+      "Клавішу «{}» призначено для «{}». Замініть її нижче або виберіть іншу клавішу."
+    ],
+    ["{} is now on {}.", "«{}» тепер у «{}»."],
+    ["{} license text", "Текст ліцензії: {}"],
+    ["{} min", "{} хв"],
+    [
+      "{} song in your library|{} songs in your library",
+      [
+        "{} пісня у вашій медіатеці",
+        "{} пісні у вашій медіатеці",
+        "{} пісень у вашій медіатеці"
+      ]
+    ],
+    ["{} songs", "Пісні: {}"],
+    ["{} song|{} songs", ["{} пісня", "{} пісні", "{} пісень"]],
+    ["{} theme", "Тема «{}»"],
+    ["{}: Click to slow, arrow for options.", "{}: натисніть, щоб уповільнити; стрілка відкриває параметри."],
+    ["{}: Click to speed up, arrow for options.", "{}: натисніть, щоб прискорити; стрілка відкриває параметри."],
+    ["{}: Click to switch off, arrow for options.", "{}: натисніть, щоб вимкнути; стрілка відкриває параметри."],
+    ["{}: {}", "{}: {}"]
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "strings": [
+    ["Default ({})", "Par défaut ({})"],
+    ["Default Player", "Lecteur par défaut"],
+    ["Delete", "Supprimer"],
+    ["Delete \"{}\"", "Supprimer « {} »"],
+    ["Delete \"{}\"?", "Supprimer « {} » ?"],
+    ["Delete Permanently", "Supprimer définitivement"],
+    ["Delete Playlist", "Supprimer la playlist"],
+    ["Delete Playlist?", "Supprimer la playlist ?"],
+    ["Delete Preset", "Supprimer le préréglage"],
+    ["Delete Track", "Supprimer le morceau"],
+    ["Delete Track?", "Supprimer le morceau ?"],
+    ["Disc Number", "Numéro de disque"],
+    ["Disc {}", "Disque {}"],
+    ["Discard", "Abandonner"],
+    ["Discard Changes", "Abandonner les modifications"],
+    ["Discard Changes?", "Abandonner les modifications ?"],
+    ["Discard changes?", "Abandonner les modifications ?"],
+    ["Dismiss Export Status", "Masquer l'état de l'exportation"],
+    ["Done", "Terminé"],
+    [
+      "Drag the handles or enter trim times as m:ss.mmm.",
+      "Faites glisser les poignées ou saisissez les durées de découpe au format m:ss.mmm."
+    ],
+    [
+      "Drag to move the picture, scroll or use the slider to zoom.",
+      "Faites glisser pour déplacer l'image, faites défiler ou utilisez le curseur pour zoomer."
+    ],
+    ["Drag to reorder", "Faites glisser pour réorganiser"],
+    [
+      "Drag to reorder, or activate to enter Move mode.",
+      "Faites glisser pour réorganiser, ou activez pour passer en mode Déplacement."
+    ],
+    [
+      "Drag to reorder, or use Alt+Up and Alt+Down.",
+      "Faites glisser pour réorganiser, ou utilisez Alt+Haut et Alt+Bas."
+    ],
+    ["Edit Playback Presets", "Modifier les préréglages de lecture"],
+    ["Edit Track", "Modifier le morceau"],
+    ["Edit {}", "Modifier {}"],
+    [
+      "Editing is available for MP3, FLAC, M4A and WAV files.",
+      "La modification est disponible pour les fichiers MP3, FLAC, M4A et WAV."
+    ],
+    ["Editing this audio format is not supported.", "La modification de ce format audio n'est pas prise en charge."],
+    ["Electronic", "Électronique"],
+    ["Embedded", "Intégrée"],
+    ["Enable Visualizer Tuning", "Activer le réglage du visualiseur"],
+    [
+      {"parts": [
+        "Encodes MP3 exports. The replaceable DLL, corresponding source and build instructions are included with ",
+        "the release."
+      ]},
+      {"parts": [
+        "Encode les exportations MP3. La DLL remplaçable, le code source correspondant et les instructions de ",
+        "compilation sont fournis avec la version."
+      ]}
+    ],
+    ["Encodes lossless FLAC exports.", "Encode les exportations FLAC sans perte."],
+    ["Encoding is read-only.", "L'encodage est en lecture seule."],
+    ["End", "Fin"],
+    ["Enter Text", "Saisir du texte"],
+    ["Enter a track title to continue.", "Saisissez un titre de morceau pour continuer."],
+    ["Enter a valid trim range before exporting.", "Saisissez une plage de découpe valide avant d'exporter."],
+    [
+      "Enter trim times as m:ss.mmm, or as seconds.",
+      "Saisissez les durées de découpe au format m:ss.mmm, ou en secondes."
+    ],
+    ["Equaliser", "Égaliseur"],
+    ["Equaliser band {} Hz", "Bande d'égaliseur {} Hz"],
+    ["Equaliser on", "Égaliseur activé"],
+    [
+      "Every file is read again. This can take a minute for big libraries.",
+      "Chaque fichier est relu. Cela peut prendre une minute pour les grandes bibliothèques."
+    ],
+    ["Expand visualizer", "Agrandir le visualiseur"],
+    ["Export Audio", "Exporter l'audio"],
+    [
+      "Export Audio supports mono and stereo tracks with a known duration.",
+      "L'exportation audio prend en charge les morceaux mono et stéréo de durée connue."
+    ],
+    ["Export cancelled", "Exportation annulée"],
+    ["Export cancelled. The original is unchanged.", "Exportation annulée. L'original est inchangé."],
+    ["Exporting Audio", "Exportation de l'audio"],
+    ["Exporting... {:.0f}%", "Exportation... {:.0f} %"],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. Original-format ",
+        "encoding is not available for this source."
+      ]},
+      {"parts": [
+        "FLAC conserve votre audio modifié en pleine qualité, mais peut créer un fichier plus volumineux. ",
+        "L'encodage au format d'origine n'est pas disponible pour cette source."
+      ]}
+    ],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. You can also keep the ",
+        "original MP3 format."
+      ]},
+      {"parts": [
+        "FLAC conserve votre audio modifié en pleine qualité, mais peut créer un fichier plus volumineux. Vous ",
+        "pouvez aussi conserver le format MP3 d'origine."
+      ]}
+    ],
+    ["FX Studio", "FX Studio"],
+    ["Fall", "Chute"],
+    ["Fast modes", "Modes rapides"],
+    ["Favourite", "Favori"],
+    [
+      "Favourite a song from the Now Playing screen or its menu and it will show up here.",
+      "Ajoutez un morceau aux favoris depuis l'écran Now Playing ou son menu, et il apparaîtra ici."
+    ],
+    ["Favourites", "Favoris"],
+    [
+      "Fields must be single-line text of at most 65,536 bytes.",
+      "Les champs doivent être du texte sur une seule ligne de 65 536 octets au maximum."
+    ],
+    ["Flat", "Plat"],
+    ["Flutter Reduction", "Réduction du flutter"],
+    [
+      "Fonts that come with Windows. Vaporwave draws with them but does not include them.",
+      "Polices fournies avec Windows. Vaporwave s'en sert pour dessiner, mais ne les inclut pas."
+    ],
+    ["Format", "Format"],
+    ["Forward 5 seconds", "Avancer de 5 secondes"],
+    ["Fragmented MP4 editing is not supported.", "La modification des MP4 fragmentés n'est pas prise en charge."],
+    ["Full Screen", "Plein écran"],
+    ["Full Track", "Morceau entier"],
+    ["Fullness", "Rondeur"],
+    ["GENRE", "GENRE"],
+    ["Genre", "Genre"],
+    ["Genre Not Found", "Genre introuvable"],
+    ["Genres", "Genres"],
+    ["Go Back", "Retour"],
+    [
+      "Go straight to your library when the app starts.",
+      "Aller directement à votre bibliothèque au démarrage de l'application."
+    ],
+    ["Go to Album", "Aller à l'album"],
+    ["Go to Artist", "Aller à l'artiste"],
+    ["Go to artist: {}", "Aller à l'artiste : {}"],
+    ["Hearted songs show up here", "Les morceaux favoris apparaissent ici"],
+    ["Height", "Hauteur"],
+    ["Highest First", "Le plus élevé d'abord"],
+    ["Incomplete or nonstandard WAV file.", "Fichier WAV incomplet ou non standard."],
+    [
+      "Intro animation. Click or press Escape to skip.",
+      "Animation d'introduction. Cliquez ou appuyez sur Échap pour l'ignorer."
+    ],
+    ["Invalid APE tag.", "Balise APE non valide."],
+    ["Invalid FLAC header.", "En-tête FLAC non valide."],
+    ["Invalid FLAC metadata block.", "Bloc de métadonnées FLAC non valide."],
+    ["Invalid ID3 size.", "Taille ID3 non valide."],
+    ["Invalid MP3 audio extent.", "Étendue audio MP3 non valide."],
+    ["Invalid MP4 box.", "Boîte MP4 non valide."],
+    ["Invalid WAV chunk.", "Bloc WAV non valide."],
+    ["Invalid WAV padding.", "Remplissage WAV non valide."],
+    ["Invalid audio payload.", "Données audio non valides."],
+    ["Invalid encoded audio sample.", "Échantillon audio encodé non valide."],
+    ["Invalid processing block size.", "Taille de bloc de traitement non valide."],
+    ["Invalid recovery record.", "Enregistrement de récupération non valide."],
+    ["It may have been deleted.", "Il a peut-être été supprimé."],
+    ["It may have been removed from the library.", "Il a peut-être été retiré de la bibliothèque."],
+    ["Jump To", "Aller à"],
+    ["Jump to Letter", "Aller à la lettre"],
+    ["Jump to {}", "Aller à {}"],
+    ["Keep Editing", "Continuer à modifier"],
+    ["Keep Your Processed Audio", "Conserver votre audio traité"],
+    ["Keep {}", "Conserver {}"],
+    ["Key {}", "Touche {}"],
+    ["Keyboard", "Clavier"],
+    ["LIBRARY", "BIBLIOTHÈQUE"],
+    ["Language", "Langue"],
+    ["Last Copy", "Dernière copie"],
+    ["Least First", "Le moins d'abord"],
+    ["Least Tracks", "Moins de morceaux"],
+    [
+      "Left-click to seek. Hold right-click and drag to pan when zoomed in.",
+      "Clic gauche pour se déplacer. Maintenez le clic droit et faites glisser pour naviguer lorsque vous zoomez."
+    ],
+    ["Length", "Durée"],
+    ["Library", "Bibliothèque"],
+    ["Licenses", "Licences"],
+    ["Licenses page", "Page des licences"],
+    ["Light", "Clair"],
+    ["Link Speed and Pitch", "Lier la vitesse et la hauteur"],
+    [
+      "Linked: Moving one slider moves the other. Click to unlink.",
+      "Lié : déplacer un curseur déplace l'autre. Cliquez pour dissocier."
+    ],
+    ["Links and directories cannot be edited.", "Les liens et les répertoires ne peuvent pas être modifiés."],
+    ["Load 200 more", "Charger 200 de plus"],
+    ["Load {} more", "Charger {} de plus"],
+    ["Load {} more songs", "Charger {} morceaux de plus"],
+    ["Local recovery storage unavailable", "Stockage de récupération local indisponible"],
+    ["Longest First", "Le plus long d'abord"],
+    ["Loop Selection", "Répéter la sélection"],
+    ["Lossless", "Sans perte"],
+    ["Lowest First", "Le plus bas d'abord"],
+    ["Lyrics", "Paroles"],
+    [
+      "MP3 verification could not align encoder padding.",
+      "La vérification MP3 n'a pas pu aligner le remplissage de l'encodeur."
+    ],
+    ["Make Vaporwave look and sound the way you like", "Donnez à Vaporwave l'apparence et le son que vous aimez"],
+    ["Malformed audio container.", "Conteneur audio mal formé."],
+    ["Maximize", "Agrandir"],
+    ["Measuring...", "Mesure en cours..."],
+    ["Mellow", "Mellow"],
+    ["Menu", "Menu"],
+    [
+      "Metadata preservation check failed. The original has not been changed.",
+      "La vérification de la conservation des métadonnées a échoué. L'original n'a pas été modifié."
+    ],
+    ["Minimize", "Réduire"],
+    ["Mono", "Mono"],
+    ["More", "Plus"],
+    ["Most First", "Le plus d'abord"],
+    ["Most Played", "Les plus écoutés"],
+    ["Most Tracks", "Le plus de morceaux"],
+    [
+      "Move mode: Up or Down to reorder. Press again to finish.",
+      "Mode Déplacement : Haut ou Bas pour réorganiser. Appuyez de nouveau pour terminer."
+    ],
+    [
+      "Move this audio file to the Recycle Bin and remove it from your library, queue and playlists?",
+      {"parts": [
+        "Déplacer ce fichier audio vers la Corbeille et le retirer de votre bibliothèque, de la file d'attente ",
+        "et des playlists ?"
+      ]}
+    ],
+    ["Move to Recycle Bin", "Déplacer vers la Corbeille"],
+    ["Moving file to the Recycle Bin...", "Déplacement du fichier vers la Corbeille..."],
+    ["Music Folders", "Dossiers de musique"],
+    ["Mute", "Muet"],
+    ["Mute / Unmute", "Couper / Rétablir le son"],
+    ["Mute Preview", "Couper le son de l'aperçu"],
+    ["My equaliser presets", "Mes préréglages d'égaliseur"],
+    ["My presets", "Mes préréglages"],
+    ["My presets: {}", "Mes préréglages : {}"],
+    ["Name", "Nom"],
+    ["Navigation", "Navigation"],
+    ["Neighbour Blend", "Mélange avec les voisins"],
+    ["New Playlist", "Nouvelle playlist"],
+    ["New Playlist...", "Nouvelle playlist..."],
+    [
+      "New copy saved with local MP3 peak protection. Your original is unchanged.",
+      "Nouvelle copie enregistrée avec protection locale des pics MP3. Votre original est inchangé."
+    ],
+    ["New copy saved. Your original is unchanged.", "Nouvelle copie enregistrée. Votre original est inchangé."],
+    ["Newest First", "Le plus récent d'abord"],
+    ["Next", "Suivant"],
+    ["Next Track", "Morceau suivant"],
+    ["Next song", "Morceau suivant"],
+    ["Nightcore", "Nightcore"],
+    ["No Favourites Yet", "Aucun favori pour l'instant"],
+    ["No Lyrics for This Song", "Pas de paroles pour ce morceau"],
+    ["No Playlists Yet", "Aucune playlist pour l'instant"],
+    ["No Songs Match", "Aucun morceau ne correspond"],
+    [
+      "No button was pressed. Choose a command to try again.",
+      "Aucun bouton n'a été pressé. Choisissez une commande pour réessayer."
+    ],
+    ["No changes yet.", "Aucune modification pour l'instant."],
+    [
+      "No edits have been made. You can still save a lossless copy as FLAC or WAV.",
+      "Aucune modification n'a été faite. Vous pouvez quand même enregistrer une copie sans perte en FLAC ou WAV."
+    ],
+    [
+      "No folders yet. Add the folder that holds your music.",
+      "Aucun dossier pour l'instant. Ajoutez le dossier qui contient votre musique."
+    ],
+    ["No network tracks are waiting to be restored.", "Aucun morceau réseau n'attend d'être restauré."],
+    ["No playable audio files found", "Aucun fichier audio lisible trouvé"],
+    ["No playlists yet", "Aucune playlist pour l'instant"],
+    ["Normal", "Normal"],
+    ["Normal Speed", "Vitesse normale"]
+  ]
+}

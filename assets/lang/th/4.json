@@ -1,0 +1,255 @@
+{
+  "strings": [
+    ["Set Default", "ตั้งเป็นค่าเริ่มต้น"],
+    ["Set End", "ตั้งจุดสิ้นสุด"],
+    ["Set Start", "ตั้งจุดเริ่มต้น"],
+    ["Settings", "การตั้งค่า"],
+    ["Shift", "Shift"],
+    ["Shortcuts", "ทางลัด"],
+    ["Shortcuts saved", "บันทึกทางลัดแล้ว"],
+    ["Shortest First", "สั้นสุดก่อน"],
+    ["Show Saved Copy in Explorer", "แสดงสำเนาที่บันทึกใน File Explorer"],
+    ["Show in Explorer", "แสดงใน Explorer"],
+    ["Show in File Explorer", "แสดงใน File Explorer"],
+    ["Show or hide expanded tuning", "แสดงหรือซ่อนการปรับแต่งขั้นสูง"],
+    ["Show or hide visualizer tuner", "แสดงหรือซ่อนการปรับแต่งภาพเสียง"],
+    ["Show the Visualizer Tuner controls in FX Studio.", "แสดงตัวควบคุมการปรับแต่งภาพเสียงใน FX Studio"],
+    ["Showing {} of {} songs", "แสดง {} / {} เพลง"],
+    ["Shuffle", "สุ่มเพลง"],
+    ["Size", "ขนาด"],
+    ["Skip Intro", "ข้ามบทนำ"],
+    ["Slider", "แถบเลื่อน"],
+    ["Slow modes", "โหมดช้า"],
+    ["Slowed", "ช้า"],
+    ["Software and Fonts in Vaporwave", "ซอฟต์แวร์และฟอนต์ของ Vaporwave"],
+    ["Some cache files could not be cleared. Try again.", "ล้างไฟล์แคชบางไฟล์ไม่ได้ ลองอีกครั้ง"],
+    [
+      "Some of the player's button shapes (shuffle, repeat, favourite and others).",
+      "รูปทรงของปุ่มเครื่องเล่นบางปุ่ม (สุ่มเพลง เล่นซ้ำ รายการโปรด และอื่น ๆ)"
+    ],
+    ["Songs", "เพลง"],
+    ["Songs appear here as they are found.", "เพลงจะปรากฏที่นี่เมื่อพบ"],
+    ["Sort by", "เรียงตาม"],
+    ["Space", "สเปซ"],
+    ["Spectrum of the playing song", "สเปกตรัมของเพลงที่กำลังเล่น"],
+    ["Speed", "ความเร็ว"],
+    ["Speed and pitch linked", "ความเร็วและระดับเสียงเชื่อมโยงกัน"],
+    ["Speed and pitch not linked", "ความเร็วและระดับเสียงไม่ได้เชื่อมโยงกัน"],
+    ["Spotlight", "สปอตไลต์"],
+    ["Start", "เริ่ม"],
+    ["Stereo", "สเตอริโอ"],
+    ["Switch", "สลับ"],
+    ["System", "ระบบ"],
+    ["Tempo & Pitch", "จังหวะและระดับเสียง"],
+    [
+      "Text fields, menus, sliders and hardware media keys keep their controls.",
+      "ช่องข้อความ เมนู แถบเลื่อน และปุ่มมีเดียของฮาร์ดแวร์ยังคงการควบคุมของตนเอง"
+    ],
+    ["That picture could not be opened", "เปิดรูปภาพนั้นไม่ได้"],
+    ["That picture could not be shown", "แสดงรูปภาพนั้นไม่ได้"],
+    ["That song is no longer in the library", "เพลงนั้นไม่อยู่ในคลังของคุณแล้ว"],
+    ["That song is no longer in the playlist", "เพลงนั้นไม่อยู่ในเพลย์ลิสต์แล้ว"],
+    ["The artwork could not be prepared.", "เตรียมปกไม่ได้"],
+    ["The artwork is empty or too large.", "ปกว่างเปล่าหรือใหญ่เกินไป"],
+    ["The audio file is locked by another application.", "ไฟล์เสียงถูกแอปอื่นล็อกอยู่"],
+    ["The audio file is locked or unavailable.", "ไฟล์เสียงถูกล็อกหรือใช้งานไม่ได้"],
+    ["The audio file is read-only.", "ไฟล์เสียงเป็นแบบอ่านอย่างเดียว"],
+    ["The bar's buttons and sliders take the cover's colour too.", "ปุ่มและแถบเลื่อนในแถบก็ใช้สีปกเช่นกัน"],
+    ["The fast Fourier transform used by Signalsmith Stretch.", "การแปลงฟูเรียร์แบบเร็วที่ Signalsmith Stretch ใช้"],
+    ["The file can be restored from the Windows Recycle Bin.", "สามารถกู้คืนไฟล์ได้จากถังขยะของ Windows"],
+    ["The file cannot represent one or more edited fields.", "ไฟล์ไม่สามารถแสดงฟิลด์ที่แก้ไขได้อย่างน้อยหนึ่งฟิลด์"],
+    [
+      "The file changed outside Vaporwave. Close and reopen the editor before saving.",
+      "ไฟล์ถูกเปลี่ยนแปลงนอก Vaporwave ปิดและเปิดตัวแก้ไขใหม่ก่อนบันทึก"
+    ],
+    [
+      "The file could not be read or is being changed by another application.",
+      "อ่านไฟล์ไม่ได้ หรือมีแอปอื่นกำลังเปลี่ยนแปลงอยู่"
+    ],
+    ["The file's metadata could not be read safely.", "อ่านเมทาดาทาของไฟล์อย่างปลอดภัยไม่ได้"],
+    ["The filename extension must match the selected format.", "นามสกุลชื่อไฟล์ต้องตรงกับรูปแบบที่เลือก"],
+    ["The filename is chosen separately in the next window.", "จะเลือกชื่อไฟล์แยกต่างหากในหน้าต่างถัดไป"],
+    ["The handwritten font of the start-up animation.", "ฟอนต์ลายมือสำหรับแอนิเมชันเปิดแอป"],
+    [
+      "The original changed while saving. Reopen the editor before trying again.",
+      "ไฟล์ต้นฉบับเปลี่ยนแปลงขณะบันทึก เปิดตัวแก้ไขใหม่ก่อนลองอีกครั้ง"
+    ],
+    [
+      "The original folder is unavailable. Reconnect the network drive and try again.",
+      "ใช้โฟลเดอร์ต้นฉบับไม่ได้ เชื่อมต่อไดรฟ์เครือข่ายอีกครั้งแล้วลองใหม่"
+    ],
+    ["The picture could not be saved", "บันทึกรูปภาพนั้นไม่ได้"],
+    [
+      "The recovery copy is unavailable. It may have been removed from the Recycle Bin.",
+      "ไม่มีสำเนากู้คืน อาจถูกลบออกจากถังขยะแล้ว"
+    ],
+    ["The saved metadata failed validation.", "เมทาดาทาที่บันทึกไว้ไม่ผ่านการตรวจสอบ"],
+    ["The selected region is too short.", "ส่วนที่เลือกสั้นเกินไป"],
+    ["The source audio ended unexpectedly or could not be read.", "เสียงต้นฉบับสิ้นสุดโดยไม่คาดคิด หรืออ่านไม่ได้"],
+    ["The source changed during MP3 export.", "ต้นฉบับเปลี่ยนแปลงระหว่างการส่งออก MP3"],
+    ["The source changed during export. Please try again.", "ต้นฉบับเปลี่ยนแปลงระหว่างการส่งออก ลองอีกครั้ง"],
+    ["The source duration changed. Reopen Export Audio.", "ความยาวของต้นฉบับเปลี่ยนไป เปิดการส่งออกเสียงใหม่"],
+    ["The text of this license is not available in this build.", "บิลด์นี้ไม่ได้รวมข้อความฉบับเต็มของใบอนุญาตนี้"],
+    ["The trim end is beyond the playable audio.", "จุดสิ้นสุดของช่วงตัดอยู่เกินช่วงเสียงที่เล่นได้"],
+    ["The trim start is beyond the playable audio.", "จุดเริ่มต้นของช่วงตัดอยู่เกินช่วงเสียงที่เล่นได้"],
+    ["Theme", "ธีม"],
+    ["There are no changes to save.", "ไม่มีการเปลี่ยนแปลงที่ต้องบันทึก"],
+    ["This MP3 export is too long.", "การส่งออก MP3 นี้ยาวเกินไป"],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than our transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "MP3 นี้ต้องแก้ไขพีกมากกว่าที่ขีดจำกัดการส่งออกแบบโปร่งใสอนุญาต บันทึกเป็น FLAC ",
+        "เพื่อเก็บเสียงที่ประมวลผลแล้ว หรือกลับไปแก้ไข"
+      ]}
+    ],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than the transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "MP3 นี้ต้องแก้ไขพีกมากกว่าที่ขีดจำกัดการส่งออกแบบโปร่งใสอนุญาต บันทึกเป็น FLAC ",
+        "เพื่อเก็บเสียงที่ประมวลผลแล้ว หรือกลับไปแก้ไข"
+      ]}
+    ],
+    [
+      "This MP3 needs more peak correction. Save as FLAC to keep your edited audio.",
+      "MP3 นี้ต้องแก้ไขพีกเพิ่มเติม บันทึกเป็น FLAC เพื่อเก็บเสียงที่คุณแก้ไข"
+    ],
+    ["This Playlist Is Empty", "เพลย์ลิสต์นี้ว่างเปล่า"],
+    ["This file cannot store the replacement artwork.", "เก็บปกที่ใช้แทนในไฟล์นี้ไม่ได้"],
+    ["This file has no verifiable audio payload.", "ไฟล์นี้ไม่มีข้อมูลเสียงที่ตรวจสอบได้"],
+    [
+      "This file will not go to the Recycle Bin. It cannot be restored through Vaporwave or the Windows Recycle Bin.",
+      "ไฟล์นี้จะไม่ถูกย้ายไปยังถังขยะ ไม่สามารถกู้คืนจาก Vaporwave หรือถังขยะของ Windows ได้"
+    ],
+    ["This format cannot be exported.", "ส่งออกรูปแบบนี้ไม่ได้"],
+    ["This group is no longer in the library", "กลุ่มนี้ไม่อยู่ในคลังของคุณแล้ว"],
+    ["This playlist no longer exists", "เพลย์ลิสต์นี้ไม่มีอยู่แล้ว"],
+    ["This recovery record is unavailable.", "ไม่มีระเบียนการกู้คืนนี้"],
+    ["Title", "ชื่อเรื่อง"],
+    ["Title bar", "แถบชื่อเรื่อง"],
+    ["Toggle expanded tuning", "สลับการปรับแต่งขั้นสูง"],
+    ["Toggle visualizer tuner", "สลับการปรับแต่งภาพเสียง"],
+    ["Track Details", "รายละเอียดแทร็ก"],
+    ["Track Editor", "ตัวแก้ไขแทร็ก"],
+    ["Track Information", "ข้อมูลแทร็ก"],
+    ["Track Number", "หมายเลขแทร็ก"],
+    ["Track Order", "ลำดับแทร็ก"],
+    ["Track Recovery", "การกู้คืนแทร็ก"],
+    ["Track Title", "ชื่อแทร็ก"],
+    [
+      "Track and disc numbers must be 1 to 9999, or blank to remove them.",
+      "หมายเลขแทร็กและหมายเลขแผ่นต้องอยู่ระหว่าง 1 ถึง 9999 หรือเว้นว่างไว้เพื่อลบออก"
+    ],
+    ["Track controls", "ตัวควบคุมแทร็ก"],
+    ["Track moved to the Recycle Bin", "ย้ายแทร็กไปยังถังขยะแล้ว"],
+    ["Track permanently deleted", "ลบแทร็กอย่างถาวรแล้ว"],
+    ["Track restored to its original location.", "กู้คืนแทร็กไปยังตำแหน่งเดิมแล้ว"],
+    [
+      "Track restored. Its recovery record could not be marked complete.",
+      "กู้คืนแทร็กแล้ว แต่ทำเครื่องหมายระเบียนการกู้คืนว่าเสร็จสิ้นไม่ได้"
+    ],
+    ["Track updated", "อัปเดตแทร็กแล้ว"],
+    ["Track {}", "แทร็ก {}"],
+    ["Track {}, {}", "แทร็ก {}, {}"],
+    ["Tracks", "แทร็ก"],
+    ["Transformer", "Transformer"],
+    ["Treble Boost", "เพิ่มเสียงแหลม"],
+    ["Trim Audio", "ตัดเสียง"],
+    ["Trim End", "จุดสิ้นสุดการตัด"],
+    ["Trim Start", "จุดเริ่มต้นการตัด"],
+    ["Trim Waveform", "ตัดรูปคลื่น"],
+    ["Unassigned", "ยังไม่ได้กำหนด"],
+    ["Unlimited", "ไม่จำกัด"],
+    ["Unmute", "เปิดเสียง"],
+    ["Unsupported ID3 version.", "ไม่รองรับ ID3 เวอร์ชันนี้"],
+    ["Unsupported MP4 movie layout.", "ไม่รองรับโครงสร้างภาพยนตร์ MP4 นี้"],
+    ["Unsupported file format.", "ไม่รองรับรูปแบบไฟล์นี้"],
+    [
+      "Use \"Add to playlist\" on any song to fill it.",
+      "ใช้ \"เพิ่มในเพลย์ลิสต์\" กับเพลงใดก็ได้เพื่อเติมเพลย์ลิสต์นี้"
+    ],
+    ["Use Image", "ใช้รูปภาพ"],
+    [
+      "Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.",
+      "ใช้ YYYY, YYYY-MM หรือ YYYY-MM-DD สำหรับวันที่บันทึกเสียง"
+    ],
+    ["Use key and remove conflicting binding", "ใช้ปุ่มและลบการกำหนดที่ขัดแย้ง"],
+    ["Use the preview playhead", "ใช้ตำแหน่งตัวอย่าง"],
+    ["Vaporwave for Windows", "Vaporwave สำหรับ Windows"],
+    ["Variation", "รูปแบบต่าง"],
+    ["Version 1.0.0", "เวอร์ชัน 1.0.0"],
+    ["Version {}  -  {}", "เวอร์ชัน {}  -  {}"],
+    ["Visualizer Gradients", "ไล่สีภาพเสียง"],
+    ["Visualizer Tuner", "การปรับแต่งภาพเสียง"],
+    ["Vocal", "เสียงร้อง"],
+    ["Volume", "ระดับเสียง"],
+    ["Volume Down", "ลดระดับเสียง"],
+    ["Volume Up", "เพิ่มระดับเสียง"],
+    ["WAV does not support these editing controls.", "WAV ไม่รองรับตัวควบคุมการแก้ไขเหล่านี้"],
+    ["WAV exceeds 4 GiB. Choose FLAC.", "WAV มีขนาดเกิน 4 GiB เลือก FLAC"],
+    [
+      "WAV: artwork, album artist and disc editing are unavailable.",
+      "WAV: ไม่สามารถแก้ไขปก ศิลปินของอัลบั้ม และแผ่นได้"
+    ],
+    [
+      "Waveform unavailable. Preview and trim controls still work.",
+      "ไม่มีรูปคลื่น ตัวควบคุมตัวอย่างและการตัดยังใช้งานได้"
+    ],
+    [
+      "What Vaporwave is built from, and the terms that come with it",
+      "ส่วนประกอบของ Vaporwave และข้อกำหนดที่มากับส่วนประกอบเหล่านั้น"
+    ],
+    ["Windows could not replace the audio file.", "Windows แทนที่ไฟล์เสียงไม่ได้"],
+    [
+      "Windows graphics and image parts, used to draw the app and read cover art.",
+      "ส่วนประกอบกราฟิกและการประมวลผลภาพของ Windows ที่ใช้วาดแอปและอ่านปก"
+    ],
+    ["YYYY-MM-DD (year or year-month also accepted)", "YYYY-MM-DD (หรือใส่เฉพาะปี หรือปี-เดือน)"],
+    ["Year", "ปี"],
+    [
+      "You have unsaved audio edits. Save a new copy or keep editing.",
+      "คุณมีการแก้ไขเสียงที่ยังไม่ได้บันทึก บันทึกสำเนาใหม่ หรือแก้ไขต่อ"
+    ],
+    ["You have unsaved playback preset changes.", "คุณมีการเปลี่ยนแปลงพรีเซ็ตการเล่นที่ยังไม่ได้บันทึก"],
+    ["Your Library Is Empty", "คลังของคุณว่างเปล่า"],
+    ["Your Playlists", "เพลย์ลิสต์ของคุณ"],
+    ["Your changes have not been saved to the audio file.", "การเปลี่ยนแปลงของคุณยังไม่ได้บันทึกลงในไฟล์เสียง"],
+    ["Z to A", "Z ถึง A"],
+    ["Zoom", "ซูม"],
+    ["matching your search", "ที่ตรงกับการค้นหาของคุณ"],
+    ["player", "เฉพาะเครื่องเล่น"],
+    ["scanning {} / {}", "กำลังสแกน {} / {}"],
+    ["{:.0f} ms", "{:.0f} ms"],
+    ["{:.2f}× · {} bars", "{:.2f}× · {} แท่ง"],
+    ["{}  -  {}", "{}  -  {}"],
+    ["{} (opens submenu)", "{} (เปิดเมนูย่อย)"],
+    ["{} accent colour", "สีเน้น {}"],
+    ["{} albums and songs", "อัลบั้มและเพลงของ {}"],
+    ["{} album|{} albums", ["{} อัลบั้ม"]],
+    ["{} cached artwork", "{} ปกที่แคชไว้"],
+    ["{} cached artwork. Some data is unavailable.", "{} ปกที่แคชไว้ ข้อมูลบางส่วนใช้งานไม่ได้"],
+    ["{} channel|{} channels", ["{} ช่องสัญญาณ"]],
+    ["{} displayed bars; {} measured frequency ranges", "แสดง {} แท่ง วัด {} ย่านความถี่"],
+    ["{} hr {} min", "{} ชม. {} นาที"],
+    [
+      "{} is assigned to {}. Replace it below, or choose another key.",
+      "{} ถูกกำหนดให้กับ {} แทนที่ด้านล่าง หรือเลือกปุ่มอื่น"
+    ],
+    ["{} is now on {}.", "ตอนนี้ {} อยู่ที่ {}"],
+    ["{} license text", "ข้อความใบอนุญาต {} ฉบับเต็ม"],
+    ["{} min", "{} นาที"],
+    ["{} song in your library|{} songs in your library", ["{} เพลงในคลังของคุณ"]],
+    ["{} songs", "เพลงของ {}"],
+    ["{} song|{} songs", ["{} เพลง"]],
+    ["{} theme", "ธีม {}"],
+    ["{}: Click to slow, arrow for options.", "{}: คลิกเพื่อลดความเร็ว ลูกศรสำหรับตัวเลือก"],
+    ["{}: Click to speed up, arrow for options.", "{}: คลิกเพื่อเพิ่มความเร็ว ลูกศรสำหรับตัวเลือก"],
+    ["{}: Click to switch off, arrow for options.", "{}: คลิกเพื่อปิด ลูกศรสำหรับตัวเลือก"],
+    ["{}: {}", "{}: {}"]
+  ]
+}
