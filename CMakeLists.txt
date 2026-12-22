@@ -126,7 +126,7 @@ add_custom_command(TARGET Vaporwave POST_BUILD
 add_custom_command(TARGET Vaporwave POST_BUILD
   COMMAND "${CMAKE_COMMAND}" -E make_directory "$<TARGET_FILE_DIR:Vaporwave>/licenses/lame-build"
   COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-    "${PROJECT_SOURCE_DIR}/third_party/lame-3.100.tar.gz"
+    "${PROJECT_SOURCE_DIR}/third_party/lame-4.1.tar.gz"
     "${PROJECT_SOURCE_DIR}/third_party/flac-1.5.0.tar.xz"
     "${PROJECT_SOURCE_DIR}/assets/licenses/lame-NOTICE.txt"
     "${PROJECT_SOURCE_DIR}/assets/licenses/lame-BUILD.txt"
@@ -134,10 +134,10 @@ add_custom_command(TARGET Vaporwave POST_BUILD
     "${PROJECT_SOURCE_DIR}/assets/licenses/flac-NOTICE.txt"
     "$<TARGET_FILE_DIR:Vaporwave>/licenses"
   COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-    "${PROJECT_SOURCE_DIR}/third_party/lame-3.100/COPYING"
+    "${PROJECT_SOURCE_DIR}/third_party/lame-4.1/COPYING"
     "$<TARGET_FILE_DIR:Vaporwave>/licenses/lame-COPYING.txt"
   COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-    "${PROJECT_SOURCE_DIR}/third_party/lame-3.100/LICENSE"
+    "${PROJECT_SOURCE_DIR}/third_party/lame-4.1/LICENSE"
     "$<TARGET_FILE_DIR:Vaporwave>/licenses/lame-LICENSE.txt"
   COMMAND "${CMAKE_COMMAND}" -E copy_if_different
     "${PROJECT_SOURCE_DIR}/third_party/export/CMakeLists.txt"

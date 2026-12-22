@@ -15,7 +15,7 @@ namespace cr {
 const std::vector<LicenseEntry>& LicenseEntries() {
   static const std::vector<LicenseEntry> entries = {
       {.name = L"LAME",
-       .version = L"3.100",
+       .version = L"4.1",
        .license = L"LGPL 2.1",
        .use = TrNoop(L"Encodes MP3 exports. The replaceable DLL, corresponding source and build "
                      L"instructions are included with the release."),

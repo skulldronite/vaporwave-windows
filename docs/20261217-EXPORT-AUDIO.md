@@ -33,7 +33,7 @@ Metadata is copied; MP3 and FLAC preserve supported cover images. ReplayGain and
 old duration values are removed. Timestamped text lyrics are omitted after
 trimming or speed changes; plain lyrics remain.
 
-Stable dependencies are LAME 3.100 and libFLAC 1.5.0. Upstream sources are
+Stable dependencies are LAME 4.1 and libFLAC 1.5.0. Upstream sources are
 unmodified. LAME is a replaceable DLL built only from the encoder components.
 The release and packaging rules include corresponding source archives, notices,
 LGPL text and a standalone LAME CMake build. Application code remains BSD
