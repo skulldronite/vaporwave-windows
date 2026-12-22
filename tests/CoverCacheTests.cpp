@@ -196,6 +196,59 @@ void JpegShrinksWhileDecoding() {
   Check(odd.ok() && odd.width == 799, "a target just under the size is still met exactly");
 }
 
+// A black-and-white PNG: tiny on disk whatever its size in memory.
+std::vector<uint8_t> MakeBlankPng(UINT width, UINT height) {
+  ComPtr<IWICImagingFactory> factory;
+  ComPtr<IStream> stream;
+  stream.Attach(SHCreateMemStream(nullptr, 0));
+  ComPtr<IWICBitmapEncoder> enc;
+  ComPtr<IWICBitmapFrameEncode> frame;
+  Check(SUCCEEDED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER,
+                                   IID_PPV_ARGS(&factory))) &&
+            SUCCEEDED(factory->CreateEncoder(GUID_ContainerFormatPng, nullptr, &enc)) &&
+            SUCCEEDED(enc->Initialize(stream.Get(), WICBitmapEncoderNoCache)) &&
+            SUCCEEDED(enc->CreateNewFrame(&frame, nullptr)) && SUCCEEDED(frame->Initialize(nullptr)),
+        "PNG encoder");
+  WICPixelFormatGUID format = GUID_WICPixelFormatBlackWhite;
+  Check(SUCCEEDED(frame->SetSize(width, height)) && SUCCEEDED(frame->SetPixelFormat(&format)),
+        "PNG size");
+  UINT const stride = (width + 7) / 8;
+  std::vector<uint8_t> row(stride);
+  for (UINT y = 0; y < height; ++y)
+    Check(SUCCEEDED(frame->WritePixels(1, stride, stride, row.data())), "PNG row");
+  Check(SUCCEEDED(frame->Commit()) && SUCCEEDED(enc->Commit()), "finish PNG");
+  STATSTG stat{};
+  LARGE_INTEGER zero{};
+  Check(SUCCEEDED(stream->Stat(&stat, STATFLAG_NONAME)) &&
+            SUCCEEDED(stream->Seek(zero, STREAM_SEEK_SET, nullptr)),
+        "PNG rewind");
+  std::vector<uint8_t> out(static_cast<size_t>(stat.cbSize.QuadPart));
+  ULONG read = 0;
+  Check(SUCCEEDED(stream->Read(out.data(), static_cast<ULONG>(out.size()), &read)), "read PNG");
+  return out;
+}
+
+void OversizedPictureIsRefused() {
+  const ComApartment apartment(COINIT_MULTITHREADED);
+  auto const png = MakeBlankPng(8192, 8193);  // just over 256 MiB once decoded
+  Check(!DecodeImageMemory(png.data(), png.size(), 0).ok(), "refused before the memory is taken");
+  Check(DecodeImageMemory(png.data(), png.size(), 96).ok(), "shrunk to a thumbnail it is fine");
+}
+
+void FailingLoaderDoesNotEndTheProgram() {
+  ImageCache cache;
+  cache.init(nullptr, nullptr, 0, 1);
+  bool answered = false;
+  cache.request("broken", []() -> DecodedImage { throw std::bad_alloc(); },
+                [&answered] { answered = true; });
+  auto const deadline = std::chrono::steady_clock::now() + std::chrono::seconds(2);
+  while (!answered && std::chrono::steady_clock::now() < deadline) {
+    cache.pump();
+    std::this_thread::sleep_for(std::chrono::milliseconds(5));
+  }
+  Check(answered, "a cover that cannot be loaded is answered with no picture");
+}
+
 // A cover that was read but is not a picture is not read again this session; one that could not be
 // read at all is (the share may be back), and a file that changed gets another try.
 void BadCoversAreNotRetried() {
@@ -405,6 +458,8 @@ std::span<const Case> CoverCacheCases() {
       {.name = "disk-cache-stays-bounded", .run = DiskCacheStaysBoundedWhileRunning},
       {.name = "jpeg-shrinks-while-decoding", .run = JpegShrinksWhileDecoding},
       {.name = "bad-covers-not-retried", .run = BadCoversAreNotRetried},
+      {.name = "oversized-picture", .run = OversizedPictureIsRefused},
+      {.name = "failing-loader", .run = FailingLoaderDoesNotEndTheProgram},
       {.name = "group-sizes-persist-and-invalidate", .run = GroupSizesPersistAndInvalidate},
       {.name = "external-and-playlist-share-pipeline", .run = ExternalAndPlaylistSharePipeline},
       {.name = "image-queue-keeps-newest", .run = ImageQueueKeepsNewest},

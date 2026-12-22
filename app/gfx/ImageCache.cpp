@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "gfx/ImageCache.h"
 #include "gfx/CoverMetrics.h"
+#include "util/Log.h"
 
 #include <objbase.h>
 
@@ -73,7 +74,12 @@ void ImageCache::workerMain() {
       job = std::move(m_jobs.front());
       m_jobs.pop_front();
     }
-    DecodedImage img = job.load();
+    DecodedImage img;
+    try {
+      img = job.load();
+    } catch (const std::exception& error) {  // e.g. out of memory: no picture, not the end
+      vw::Log("cover could not be loaded: {}", error.what());
+    }
     {
       std::scoped_lock const lock(m_mtx);
       if (job.generation != m_generation) continue;

@@ -28,6 +28,10 @@ ComPtr<IWICImagingFactory> Factory() {
   return shared;
 }
 
+// No cover or picked photo needs more than this once decoded; a broken or hostile file that claims
+// to is refused before the memory is asked for.
+constexpr UINT kMaxDecodedBytes = 256u << 20;
+
 // A JPEG decoder can produce a picture 1/2, 1/4 or 1/8 the size directly (the inverse transform
 // simply works on fewer coefficients), which skips most of a full-size decode. Returns the
 // smallest such picture that is still at least `target` wide, or null when the codec cannot (PNG,
@@ -97,6 +101,7 @@ DecodedImage Convert(IWICImagingFactory* f, IWICBitmapDecoder* dec, UINT targetW
   const UINT stride = w * 4;
   if (h > std::numeric_limits<UINT>::max() / stride) return out;
   const UINT byteCount = stride * h;
+  if (byteCount > kMaxDecodedBytes) return out;
   out.bgra.resize(byteCount);
   if (FAILED(conv->CopyPixels(nullptr, stride, byteCount, out.bgra.data()))) {
     out.bgra.clear();
@@ -105,7 +110,8 @@ DecodedImage Convert(IWICImagingFactory* f, IWICBitmapDecoder* dec, UINT targetW
   auto const t1 = std::chrono::steady_clock::now();
   out.width = w;
   out.height = h;
-  ComputeAccent(out.bgra, out.accent, out.width);  // the picture's colour, for the controls and the glow
+  // the picture's colour, for the controls and the glow
+  ComputeAccent(out.bgra, out.accent, out.width);
   if (lag::Enabled()) {
     auto const ms = [](auto a, auto b) {
       return std::chrono::duration<double, std::milli>(b - a).count();
