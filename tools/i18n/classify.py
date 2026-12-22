@@ -75,7 +75,7 @@ def classify(path, text):
         elif re.search(r'\+\s*$', before) or re.match(r'\s*\+', after): kind = 'FRAGMENT'
         elif dec != dec.strip() or dec.endswith((':', '"', '(')): kind = 'FRAGMENT'
         elif re.search(r'(?:std::format|std::vformat)\(\s*$', before): kind = 'FORMAT'
-        elif re.search(r'\b(?:Tr|TrN|Fmt|TrNoop)\(\s*$', before): kind = 'DONE'
+        elif re.search(r'\b(?:Tr|TrN|TrP|Fmt|TrNoop)\(\s*$', before): kind = 'DONE'
         line = text.count('\n', 0, start) + 1
         res.append((path, line, start, end, prefix, dec, kind))
     return res
