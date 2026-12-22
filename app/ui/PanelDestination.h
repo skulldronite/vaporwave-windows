@@ -5,6 +5,7 @@
 #include "ui/AccentRoles.h"
 #include "ui/MatIcons.h"
 #include "ui/NowPlaying.h"
+#include "util/I18n.h"
 
 namespace cr {
 class PanelDestination : public Button {
@@ -16,7 +17,7 @@ class PanelDestination : public Button {
   void setBack(bool back) {
     if (m_ready && m_back == back) return;
     m_back = back;
-    a11y.name = tooltip = back ? L"Back to Queue" : L"Lyrics";
+    a11y.name = tooltip = back ? Tr(L"Back to Queue") : Tr(L"Lyrics");
     TextStyle label;
     label.size = 13;
     label.weight = 600;
@@ -40,7 +41,7 @@ class PanelDestination : public Button {
     label.size = 13;
     label.weight = 600;
     label.trim = false;
-    return H()->text().measure(L"Lyrics", label).widthIncludingTrailingWhitespace + 48;
+    return H()->text().measure(Tr(L"Lyrics"), label).widthIncludingTrailingWhitespace + 48;
   }
   Size measure(Size) override { return {.w = m_width.value(), .h = 34}; }
   void setShown(bool shown, bool animate = true) {
@@ -76,7 +77,7 @@ class PanelDestination : public Button {
       label.size = 13;
       label.weight = 600;
       label.trim = false;
-      auto text = p.text().layout(back ? L"Back to Queue" : L"Lyrics", label, 300);
+      auto text = p.text().layout(back ? Tr(L"Back to Queue") : Tr(L"Lyrics"), label, 300);
       DWRITE_TEXT_METRICS metrics{};
       text->GetMetrics(&metrics);
       float const x = 12;

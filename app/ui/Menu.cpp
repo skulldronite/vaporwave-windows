@@ -3,6 +3,7 @@
 #include "ui/Automation.h"
 #include "ui/Controls.h"
 #include "ui/Scroll.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <limits>
@@ -41,7 +42,7 @@ class MenuWidget : public ScrollView {
       : m_parentMenu(std::move(parent)), m_options(std::move(options)) {
     reserveScrollbar = false;
     a11y.role = Role::Menu;
-    a11y.name = L"Menu";
+    a11y.name = Tr(L"Menu");
     auto const stack = std::make_shared<Stack>(true);
     stack->cross = Align::Stretch;
     stack->padding = Insets(4);
@@ -212,9 +213,9 @@ MenuRow::MenuRow(MenuWidget& owner, MenuItem menuItem, size_t index, bool compac
   a11y.role = m_item.separator ? Role::None : Role::MenuItem;
   a11y.name = m_item.label;
   a11y.enabled = m_item.enabled;
-  a11y.description = m_item.children.empty() ? m_item.shortcut : L"Opens submenu";
+  a11y.description = m_item.children.empty() ? m_item.shortcut : Tr(L"Opens submenu");
   focusable = m_item.enabled && !m_item.separator;
-  tooltip = m_item.label + (m_item.children.empty() ? L"" : L" (opens submenu)");
+  tooltip = m_item.children.empty() ? m_item.label : Fmt(L"{} (opens submenu)", m_item.label);
 }
 void MenuRow::paint(Painter& p) {
   Rect const r = localBounds();

@@ -182,6 +182,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
       };
     }
     vw::TaskbarButtons taskbar;
+    cr::OnLanguageChanged([&taskbar] { taskbar.retranslate(); });
     const UINT taskbarMsg = RegisterWindowMessageW(L"TaskbarButtonCreated");
     ChangeWindowMessageFilterEx(w.hwnd(), taskbarMsg, MSGFLT_ALLOW, nullptr);
     ChangeWindowMessageFilterEx(w.hwnd(), WM_COPYDATA, MSGFLT_ALLOW, nullptr);

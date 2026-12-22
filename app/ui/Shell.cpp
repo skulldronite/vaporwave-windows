@@ -14,6 +14,7 @@
 #include "ui/ShellInternal.h"
 #include "ui/TextInput.h"
 #include "ui/VisualizerTuning.h"
+#include "util/I18n.h"
 
 namespace cr {
 
@@ -91,27 +92,27 @@ Shell::Shell(Window& w) : m_win(w) {
   side->spacing = 2;
   side->cross = Align::Stretch;
   side->a11y.role = Role::Pane;
-  side->a11y.name = L"Navigation";
+  side->a11y.name = Tr(L"Navigation");
   TextStyle sec;
   sec.size = 11.5f;
   sec.weight = 700;
   sec.trim = false;
-  auto const libLabel = std::make_shared<Label>(L"LIBRARY", sec, true);
+  auto const libLabel = std::make_shared<Label>(Tr(L"LIBRARY"), sec, true);
   libLabel->margin = Insets(16, 8, 0, 8);
   side->add(libLabel);
   struct Item {
     Dest d;
     const wchar_t* glyph;
-    const wchar_t* name;
+    std::wstring name;
   };
-  const Item top[] = {{.d = Dest::Tracks, .glyph = icon::Music, .name = L"Tracks"},
-                      {.d = Dest::Albums, .glyph = icon::Album, .name = L"Albums"},
-                      {.d = Dest::Artists, .glyph = icon::Artist, .name = L"Artists"},
-                      {.d = Dest::Genres, .glyph = icon::Genre, .name = L"Genres"},
-                      {.d = Dest::Playlists, .glyph = icon::Playlist, .name = L"Playlists"},
-                      {.d = Dest::Favourites, .glyph = icon::Heart, .name = L"Favourites"}};
-  const Item bottom[] = {{.d = Dest::Effects, .glyph = icon::Bolt, .name = L"FX Studio"},
-                         {.d = Dest::Settings, .glyph = icon::Settings, .name = L"Settings"}};
+  const Item top[] = {{.d = Dest::Tracks, .glyph = icon::Music, .name = Tr(L"Tracks")},
+                      {.d = Dest::Albums, .glyph = icon::Album, .name = Tr(L"Albums")},
+                      {.d = Dest::Artists, .glyph = icon::Artist, .name = Tr(L"Artists")},
+                      {.d = Dest::Genres, .glyph = icon::Genre, .name = Tr(L"Genres")},
+                      {.d = Dest::Playlists, .glyph = icon::Playlist, .name = Tr(L"Playlists")},
+                      {.d = Dest::Favourites, .glyph = icon::Heart, .name = Tr(L"Favourites")}};
+  const Item bottom[] = {{.d = Dest::Effects, .glyph = icon::Bolt, .name = Tr(L"FX Studio")},
+                         {.d = Dest::Settings, .glyph = icon::Settings, .name = Tr(L"Settings")}};
   auto const addNav = [&](const Item& it) {
     Dest const d = it.d;
     auto const b = std::make_shared<NavButton>(it.glyph, it.name, [this, d] { navigate(d); });

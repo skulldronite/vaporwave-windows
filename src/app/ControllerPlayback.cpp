@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "app/Controller.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <iterator>
@@ -59,7 +60,7 @@ void Controller::queueTrack(TrackId id, bool playNext) {
     queue.addToQueue(id);
   ++queueSerial;
   if (wasEmpty) loadCurrent(false);
-  toast(playNext ? "Playing next" : "Added to queue");
+  toast(playNext ? Tr("Playing next") : Tr("Added to queue"));
 }
 
 void Controller::queueTracks(const std::vector<TrackId>& ids, bool playNext) {
@@ -73,8 +74,9 @@ void Controller::queueTracks(const std::vector<TrackId>& ids, bool playNext) {
       queue.addToQueue(id);
   ++queueSerial;
   if (wasEmpty) loadCurrent(false);
-  toast(std::string(playNext ? "Playing next: " : "Added to queue: ") + std::to_string(ids.size()) +
-        (ids.size() == 1 ? " song" : " songs"));
+  auto const count = static_cast<long long>(ids.size());
+  toast(playNext ? TrN(count, "Playing next: {} song", "Playing next: {} songs")
+                 : TrN(count, "Added to queue: {} song", "Added to queue: {} songs"));
 }
 
 void Controller::command(MediaCommand cmd) {

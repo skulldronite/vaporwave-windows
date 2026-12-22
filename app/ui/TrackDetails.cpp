@@ -14,6 +14,7 @@
 #include "ui/SelectableText.h"
 #include "ui/TrackActions.h"
 #include "util/Text.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 
@@ -23,20 +24,20 @@ class CopyPathButton : public IconButton {
  public:
   explicit CopyPathButton(std::wstring path)
       : IconButton(L"", 14, 28, {}, false), m_path(std::move(path)) {
-    a11y.name = tooltip = L"Copy Path";
+    a11y.name = tooltip = Tr(L"Copy Path");
     onClick = [this] {
       if (!CopyTextToClipboard(m_path)) {
-        H()->showToast(L"Could not copy path"); return;
+        H()->showToast(Tr(L"Could not copy path")); return;
       }
       m_until = NowMs() + 1600; m_tick.animateTo(1, 180);
-      a11y.name = tooltip = L"Path Copied"; invalidate();
+      a11y.name = tooltip = Tr(L"Path Copied"); invalidate();
     };
   }
  protected:
   void paintGlyph(Painter& p, Rect r, Color ink) override {
     if (m_until > 0 && NowMs() >= m_until) {
       m_until = 0; m_tick.animateTo(0, 180);
-      a11y.name = tooltip = L"Copy Path";
+      a11y.name = tooltip = Tr(L"Copy Path");
     }
     float const t = m_tick.value();
     TextStyle style;
@@ -81,45 +82,45 @@ class TrackDetails : public Widget {
     m_scroll = std::make_shared<ScrollView>();
     m_scroll->setContent(m_content);
     m_scroll->a11y.role = Role::Pane;
-    m_scroll->a11y.name = L"Track Information";
+    m_scroll->a11y.name = Tr(L"Track Information");
     add(m_scroll);
-    row(L"Artist", track.artist);
-    row(L"Album", track.album);
-    row(L"Genre", track.genreRaw);
-    row(L"Year", track.year != 0 ? std::to_string(track.year) : "");
+    row(Tr(L"Artist"), track.artist);
+    row(Tr(L"Album"), track.album);
+    row(Tr(L"Genre"), track.genreRaw);
+    row(Tr(L"Year"), track.year != 0 ? std::to_string(track.year) : "");
     std::string position;
-    if (track.trackNo != 0) position = "Track " + std::to_string(track.trackNo);
+    if (track.trackNo != 0) position = Fmt("Track {}", track.trackNo);
     if (track.discNo != 0)
       position +=
-          (position.empty() ? "" : "  -  ") + std::string("Disc ") + std::to_string(track.discNo);
-    row(L"Position", position);
-    row(L"Length", vw::FormatDuration(track.durationSec));
-    row(L"Format", vw::TechnicalDetails(track));
+          std::string(position.empty() ? "" : "  -  ") + Fmt("Disc {}", track.discNo);
+    row(Tr(L"Position"), position);
+    row(Tr(L"Length"), vw::FormatDuration(track.durationSec));
+    row(Tr(L"Format"), vw::TechnicalDetails(track));
     std::string channels;
     if (track.channels == 1)
-      channels = "Mono";
+      channels = Tr("Mono");
     else if (track.channels == 2)
-      channels = "Stereo";
+      channels = Tr("Stereo");
     else if (track.channels > 0)
-      channels = std::to_string(track.channels) + " channels";
-    row(L"Channels", channels);
-    row(L"Size", vw::FormatFileSize(track.sizeBytes));
-    row(L"Lyrics", track.hasLyrics ? "Embedded" : "");
+      channels = TrN(track.channels, "{} channel", "{} channels");
+    row(Tr(L"Channels"), channels);
+    row(Tr(L"Size"), vw::FormatFileSize(track.sizeBytes));
+    row(Tr(L"Lyrics"), track.hasLyrics ? Tr("Embedded") : "");
     auto pathHead = std::make_shared<Stack>(false);
     pathHead->cross = Align::Center;
     pathHead->spacing = 4;
-    pathHead->add(DimLabel(L"Path", 12.0f, 400));
+    pathHead->add(DimLabel(Tr(L"Path"), 12.0f, 400));
     auto copy = std::make_shared<CopyPathButton>(vw::Widen(track.path));
     pathHead->add(copy);
     auto explorer = std::make_shared<IconButton>(L"\xE838", 14.0f, 28.0f,
         [path = track.path] { ShowTrackInExplorer(path); }, false, L"Segoe Fluent Icons");
-    explorer->a11y.name = explorer->tooltip = L"Show in Explorer";
+    explorer->a11y.name = explorer->tooltip = Tr(L"Show in Explorer");
     pathHead->add(explorer);
     m_content->add(pathHead);
     m_content->add(std::make_shared<SelectableText>(vw::Widen(track.path)));
     m_close = std::make_shared<IconButton>(L"\xE711", 14.0f, 32.0f,
         [] { H()->closePopups(); }, false, L"Segoe Fluent Icons");
-    m_close->a11y.name = m_close->tooltip = L"Close track information";
+    m_close->a11y.name = m_close->tooltip = Tr(L"Close track information");
     add(m_close);
     m_edit = std::make_shared<IconButton>(L"\xE70F", 16.0f, 32.0f,
         [this, track] {
@@ -132,17 +133,17 @@ class TrackDetails : public Widget {
             }
           });
         }, false, L"Segoe Fluent Icons");
-    m_edit->a11y.name = m_edit->tooltip = L"Edit Track";
+    m_edit->a11y.name = m_edit->tooltip = Tr(L"Edit Track");
     if (!vw::EditorSupports(vw::PathFromUtf8(track.path))) {
       m_edit->setEnabled(false);
-      m_edit->tooltip = L"Editing is available for MP3, FLAC, M4A and WAV files.";
+      m_edit->tooltip = Tr(L"Editing is available for MP3, FLAC, M4A and WAV files.");
     }
     add(m_edit);
     m_export.reset();
     if (vw::CanExportAudio(track)) {
       m_export = std::make_shared<ExportFileButton>(false,
           [this, track] { ShowExportAudio(track, this); });
-      m_export->a11y.name = m_export->tooltip = L"Transformer";
+      m_export->a11y.name = m_export->tooltip = Tr(L"Transformer");
       add(m_export);
     }
   }
@@ -169,7 +170,7 @@ class TrackDetails : public Widget {
   }
 
  private:
-  void row(const wchar_t* label, const std::string& value) {
+  void row(const std::wstring& label, const std::string& value) {
     if (value.empty()) return;
     auto const pair = std::make_shared<Stack>(true);
     pair->cross = Align::Stretch;

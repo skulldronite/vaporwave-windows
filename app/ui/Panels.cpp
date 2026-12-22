@@ -9,6 +9,7 @@
 #include "ui/NetworkVisualizer.h"
 #include "ui/VisualizerTuningControls.h"
 #include "util/Text.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <cmath>
@@ -185,7 +186,7 @@ void Spectrum::arrange(Rect rect) {
     m_networkFilter.assign(m_level.size(), 0);
   int const measured = mode == VisualizerMode::Resonance ? 256 : 24;
   m_samples.resize(static_cast<size_t>(measured), 0);
-  a11y.description = std::format(L"{} displayed bars; {} measured frequency ranges", bars, measured);
+  a11y.description = Fmt(L"{} displayed bars; {} measured frequency ranges", bars, measured);
   m_mode = mode;
 }
 void Spectrum::paint(Painter& p) {

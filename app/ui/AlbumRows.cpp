@@ -3,6 +3,7 @@
 #include "ui/AlbumRows.h"
 
 #include "ui/EmptyState.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <iterator>
@@ -25,7 +26,7 @@ std::vector<AlbumRowEntry> BuildAlbumRows(const vw::LibrarySnapshot& snap,
       discPosition = 0;
       if (groupDiscs && discs.size() > 1)
         rows.push_back(
-            {.position = -1, .label = L"Disc " + std::to_wstring(std::max(1, track.discNo))});
+            {.position = -1, .label = Fmt(L"Disc {}", std::max(1, track.discNo))});
     }
     ++discPosition;
     rows.push_back({.position = static_cast<int>(position),

@@ -3,6 +3,7 @@
 #include "app/Controller.h"
 #include "library/TagReader.h"
 #include "util/Text.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 
@@ -18,7 +19,7 @@ void Controller::addLibraryFolder(const std::string& dir) {
   user.markDirty();
   lib.setFolders(folders);
   lib.rescan(false);
-  toast("Scanning " + Narrow(PathFromUtf8(dir).filename().wstring()) + "...");
+  toast(Fmt("Scanning {}...", Narrow(PathFromUtf8(dir).filename().wstring())));
 }
 
 void Controller::removeLibraryFolder(const std::string& dir) {
@@ -55,7 +56,7 @@ void Controller::openPaths(const std::vector<std::string>& paths) {
     }
   }
   if (files.empty()) {
-    if (!paths.empty()) toast("No playable audio files found");
+    if (!paths.empty()) toast(Tr("No playable audio files found"));
     return;
   }
   std::string const first = files[0];
@@ -66,7 +67,7 @@ void Controller::openPaths(const std::vector<std::string>& paths) {
 void Controller::playExternal(const std::string& path, const std::vector<std::string>& more) {
   Track t;
   if (!lib.openExternal(path, t)) {
-    toast("Couldn't open that file");
+    toast(Tr("Couldn't open that file"));
     return;
   }
   user.addRecent(path, t.title, t.sizeBytes);
@@ -77,7 +78,7 @@ void Controller::playExternal(const std::string& path, const std::vector<std::st
     if (lib.openExternal(p, x)) ids.push_back(x.id);
   }
   playIds(ids, 0, false);
-  toast(ids.size() > 1 ? "Playing " + std::to_string(ids.size()) + " files" : "Playing " + t.title);
+  toast(ids.size() > 1 ? Fmt("Playing {} files", ids.size()) : Fmt("Playing {}", t.title));
 }
 
 }  // namespace vw

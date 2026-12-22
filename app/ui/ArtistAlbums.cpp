@@ -6,6 +6,8 @@
 #include "ui/EmptyState.h"
 #include "ui/GroupActions.h"
 #include "util/Text.h"
+#include "util/I18n.h"
+#include "util/Counts.h"
 
 #include <algorithm>
 #include <utility>
@@ -13,12 +15,12 @@
 namespace cr {
 ArtistAlbums::ArtistAlbums() : m_grid(std::make_shared<VirtualItems>()) {
   a11y.role = Role::Pane;
-  a11y.name = L"Artist album sections";
+  a11y.name = Tr(L"Artist album sections");
   TextStyle title;
   title.size = 20;
   title.weight = 700;
-  m_title = std::make_shared<Label>(L"Albums", title);
-  m_allSongs = std::make_shared<Label>(L"All Songs", title);
+  m_title = std::make_shared<Label>(Tr(L"Albums"), title);
+  m_allSongs = std::make_shared<Label>(Tr(L"All Songs"), title);
   TextStyle count;
   count.size = 14;
   count.align = DWRITE_TEXT_ALIGNMENT_TRAILING;
@@ -31,7 +33,7 @@ ArtistAlbums::ArtistAlbums() : m_grid(std::make_shared<VirtualItems>()) {
   m_grid->padding = Insets(6, 0, 6, 12);
   m_grid->cellHeight = [](float cellWidth) { return cellWidth + 50; };
   m_grid->a11y.role = Role::List;
-  m_grid->a11y.name = L"Artist albums";
+  m_grid->a11y.name = Tr(L"Artist albums");
   m_grid->create = [] { return std::make_shared<CoverCard>(); };
   m_grid->bind = [this](Widget& widget, int index) {
     auto& card = dynamic_cast<CoverCard&>(widget);
@@ -60,8 +62,7 @@ void ArtistAlbums::setArtist(const std::string& artist, size_t songCount) {
       Album item;
       item.data.title = Wide(album.name);
       auto const year = album.year != 0 ? std::to_string(album.year) + "  -  " : std::string{};
-      item.data.subtitle = Wide(year + std::to_string(album.tracks.size()) +
-                                (album.tracks.size() == 1 ? " song" : " songs"));
+      item.data.subtitle = Wide(year + SongCount(album.tracks.size()));
       if (album.coverTrack >= 0 && std::cmp_less(album.coverTrack, snapshot->tracks.size()))
         FillCover(item.data, snapshot->tracks[static_cast<size_t>(album.coverTrack)], 256,
                    CoverUse::Albums);
@@ -74,7 +75,7 @@ void ArtistAlbums::setArtist(const std::string& artist, size_t songCount) {
   m_grid->setCount(static_cast<int>(m_albums.size()));
   SetPageSectionVisible(*m_title, !m_albums.empty());
   SetPageSectionVisible(*m_grid, !m_albums.empty());
-  m_count->setText(std::to_wstring(songCount) + (songCount == 1 ? L" song" : L" songs"));
+  m_count->setText(SongCountW(songCount));
   SetPageSectionVisible(*this, snapshot && !artist.empty());
   invalidateLayout();
 }

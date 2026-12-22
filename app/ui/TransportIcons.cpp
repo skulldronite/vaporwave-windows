@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 // Native transport paths: the arrows move, rather than spinning a font glyph.
 #include "ui/Controls.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <cmath>
@@ -80,7 +81,7 @@ void IconButton::setRepeatState(int mode, bool animate) {
   m_previousRepeat = m_repeatMode;
   m_repeatMode = mode;
   setActive(mode != 0);
-  a11y.name = mode == 0 ? L"Repeat off" : mode == 1 ? L"Repeat all" : L"Repeat one";
+  a11y.name = mode == 0 ? Tr(L"Repeat off") : mode == 1 ? Tr(L"Repeat all") : Tr(L"Repeat one");
   tooltip = a11y.name;
   if (animate) {
     m_transportT.set(0);

@@ -3,6 +3,7 @@
 #pragma once
 #include "ui/Widget.h"
 #include "ui/PathGeometry.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <cmath>
@@ -15,8 +16,8 @@ class ExportWaveform : public Widget {
     focusable = true;
     height = 164;
     a11y.role = Role::Pane;
-    a11y.name = L"Trim Waveform";
-    tooltip = L"Left-click to seek. Hold right-click and drag to pan when zoomed in.";
+    a11y.name = Tr(L"Trim Waveform");
+    tooltip = Tr(L"Left-click to seek. Hold right-click and drag to pan when zoomed in.");
   }
   std::vector<float> peaks, energy;
   void setEnvelope(std::vector<float> newPeaks, std::vector<float> newEnergy) {

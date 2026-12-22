@@ -4,6 +4,7 @@
 #include "ui/ExportDialog.h"
 #include "util/Text.h"
 #include "util/Apartment.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <chrono>
@@ -54,7 +55,7 @@ void ExportDialog::preparePreview() {
     if (!m_device) {
       m_playWhenReady = m_handoff = false;
       m_pendingCopy = false;
-      status(L"Could not open the preview audio output. Main playback is unchanged.");
+      status(Tr(L"Could not open the preview audio output. Main playback is unchanged."));
     }
   }
   if (m_device && m_pendingCopy) {
@@ -78,7 +79,7 @@ void ExportDialog::preparePreview() {
   }
   if (m_preview->consumeLoadFailed()) {
     m_handoff = m_playWhenReady = m_pendingStart = false;
-    status(L"Could not read preview audio. Main playback is unchanged.");
+    status(Tr(L"Could not read preview audio. Main playback is unchanged."));
     return;
   }
   if (!m_preview->readyToPlay()) return;
@@ -165,7 +166,7 @@ void ExportDialog::playCopy() {
   if (!m_device) {
     startPreviewDevice();
     m_pendingCopy = true;
-    status(L"Preparing the saved copy for playback...");
+    status(Tr(L"Preparing the saved copy for playback..."));
     H()->requestFrame();
     return;
   }
@@ -188,15 +189,15 @@ void ExportDialog::playCopy() {
   double const at = std::clamp((sourceTime - m_savedStart) / m_savedSpeed, 0.0, m_savedDuration);
   m_preview->load(vw::PathToUtf8(m_savedPath), m_savedDuration, at >= m_savedDuration ? 0 : at,
                  true);
-  status(L"Playing the saved copy. Your original is unchanged.");
+  status(Tr(L"Playing the saved copy. Your original is unchanged."));
   H()->requestFrame();
 }
 void ExportDialog::updateCopy() {
   if (!m_playCopy || !m_saved) return;
-  m_playCopy->setLabel(dirty() ? L"Last Copy" : L"Play Copy");
-  m_playCopy->tooltip = dirty() ? L"Play the last saved copy; your current edits are not saved"
-                                : L"Play the saved copy without applying effects again";
-  m_playCopy->a11y.name = dirty() ? L"Play Last Saved Copy" : L"Play Copy";
+  m_playCopy->setLabel(dirty() ? Tr(L"Last Copy") : Tr(L"Play Copy"));
+  m_playCopy->tooltip = dirty() ? Tr(L"Play the last saved copy; your current edits are not saved")
+                                : Tr(L"Play the saved copy without applying effects again");
+  m_playCopy->a11y.name = dirty() ? Tr(L"Play Last Saved Copy") : Tr(L"Play Copy");
 }
 void ExportDialog::setTrim(bool on) {
   if (m_trim == on) return;
@@ -209,7 +210,7 @@ void ExportDialog::setTrim(bool on) {
   m_trimReveal->setOpen(on);
   m_loopReveal->setOpen(on);
   range(on ? m_trimStart : 0, on ? m_trimEnd : m_options.source.durationSec);
-  status(L"Preview your edits, then save a new copy.");
+  status(Tr(L"Preview your edits, then save a new copy."));
   invalidateLayout();
 }
 }  // namespace cr

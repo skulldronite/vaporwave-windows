@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/SettingsInternal.h"
 #include "ui/TrackActions.h"
+#include "util/I18n.h"
 
 namespace cr::settings_detail {
 
@@ -10,13 +11,15 @@ void SettingsPage::buildDefaultPlayer() {
   card->padding = Insets(22, 18, 22, 20);
   card->spacing = 12;
   card->cross = Align::Stretch;
-  card->add(SectionHead(L"\xE8D6", L"Default Player"));
+  card->add(SectionHead(L"\xE8D6", Tr(L"Default Player")));
   auto const defaults = std::make_shared<Stack>(false);
   defaults->spacing = 16; defaults->cross = Align::Center;
-  auto const descriptionDefault = DimLabel(L"Choose Vaporwave for audio files in Windows.", 13, 400);
+  auto const descriptionDefault =
+      DimLabel(Tr(L"Choose Vaporwave for audio files in Windows."), 13, 400);
   descriptionDefault->style.trim = false; descriptionDefault->flex = 1;
   defaults->add(descriptionDefault);
-  defaults->add(std::make_shared<Button>(L"Set Default", [] { OpenDefaultAppsSettings(); }, true));
+  defaults->add(
+      std::make_shared<Button>(Tr(L"Set Default"), [] { OpenDefaultAppsSettings(); }, true));
   card->add(defaults);
   auto const openRow = std::make_shared<Stack>(false);
   openRow->spacing = 16;
@@ -28,26 +31,27 @@ void SettingsPage::buildDefaultPlayer() {
   TextStyle settingTitle;
   settingTitle.size = 14;
   settingTitle.weight = 500;
-  description->add(std::make_shared<Label>(L"Audio Files", settingTitle));
-  description->add(DimLabel(L"Play files without adding a music folder.", 12.5f, 400));
+  description->add(std::make_shared<Label>(Tr(L"Audio Files"), settingTitle));
+  description->add(DimLabel(Tr(L"Play files without adding a music folder."), 12.5f, 400));
   openRow->add(description);
-  auto const open = std::make_shared<Button>(L"Open Files...", [] {
+  auto const open = std::make_shared<Button>(Tr(L"Open Files..."), [] {
     auto const files = PickPaths(H()->hwnd(), false, true);
     std::vector<std::string> paths;
     paths.reserve(files.size());
     for (auto const& file : files) paths.push_back(vw::Narrow(file));
     if (!paths.empty()) Ctl().openPaths(paths);
   });
-  open->a11y.name = L"Open Audio Files";
-  open->tooltip = L"Choose audio files to play";
+  open->a11y.name = Tr(L"Open Audio Files");
+  open->tooltip = Tr(L"Choose audio files to play");
   openRow->add(open);
   card->add(openRow);
   auto const recoveryRow = std::make_shared<Stack>(false);
   recoveryRow->spacing = 16; recoveryRow->cross = Align::Center;
-  auto const recoveryText = DimLabel(L"Restore existing network recovery copies from earlier versions.", 12.5f, 400);
+  auto const recoveryText =
+      DimLabel(Tr(L"Restore existing network recovery copies from earlier versions."), 12.5f, 400);
   recoveryText->style.trim = false; recoveryText->flex = 1;
   recoveryRow->add(recoveryText);
-  recoveryRow->add(std::make_shared<Button>(L"Track Recovery", [] { ShowTrackRecovery(); }));
+  recoveryRow->add(std::make_shared<Button>(Tr(L"Track Recovery"), [] { ShowTrackRecovery(); }));
   card->add(recoveryRow);
   fold->addSection(card, false, 1);
 }
@@ -62,16 +66,16 @@ void SettingsPage::buildAbout() {
   TextStyle title;
   title.size = 15;
   title.weight = 650;
-  info->add(std::make_shared<Label>(L"Vaporwave for Windows", title));
-  info->add(DimLabel(L"Version 1.0.0", 12.5f, 400));
+  info->add(std::make_shared<Label>(Tr(L"Vaporwave for Windows"), title));
+  info->add(DimLabel(Tr(L"Version 1.0.0"), 12.5f, 400));
   card->add(info);
   auto const buttons = std::make_shared<WrapRow>();
   buttons->hGap = 8;
   buttons->vGap = 8;
-  auto const licenses = std::make_shared<Button>(L"Licenses", [] { OpenLicenses(); });
+  auto const licenses = std::make_shared<Button>(Tr(L"Licenses"), [] { OpenLicenses(); });
   licenses->style.size = 13;
   buttons->add(licenses);
-  auto const folder = std::make_shared<Button>(L"Open Data Folder", [] {
+  auto const folder = std::make_shared<Button>(Tr(L"Open Data Folder"), [] {
     ShellExecuteW(nullptr, L"open", vw::AppDataDir().c_str(), nullptr, nullptr, SW_SHOWNORMAL);
   });
   folder->style.size = 13;

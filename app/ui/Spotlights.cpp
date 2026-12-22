@@ -7,14 +7,17 @@
 #include "ui/Icons.h"
 #include "ui/Panels.h"
 #include "util/Text.h"
+#include "util/I18n.h"
+#include "util/Counts.h"
 
 #include <algorithm>
 #include <cmath>
 
 namespace cr {
 const wchar_t* SpotlightTitle(SpotlightKind kind) {
-  static const wchar_t* titles[] = {L"Recently Added", L"Most Played", L"Recently Played"};
-  return titles[static_cast<size_t>(kind)];
+  static const wchar_t* titles[] = {TrNoop(L"Recently Added"), TrNoop(L"Most Played"),
+                                        TrNoop(L"Recently Played")};
+  return TrP(titles[static_cast<size_t>(kind)]);
 }
 const wchar_t* SpotlightGlyph(SpotlightKind kind) {
   static const wchar_t* glyphs[] = {icon::Recent, icon::Trending, icon::Music};
@@ -40,7 +43,7 @@ class SpotlightArtwork : public ClickPanel {
     width = height = hero ? 148.0f : 72.0f;
     focusable = hero && kind == SpotlightKind::MostPlayed;
     a11y.role = focusable ? Role::Button : Role::Image;
-    a11y.name = focusable ? L"Play most played" : SpotlightTitle(kind);
+    a11y.name = focusable ? Tr(L"Play most played") : SpotlightTitle(kind);
     m_image = std::make_shared<ImageView>(hero ? 16.0f : 12.0f);
     m_placeholder = IconGlyph(SpotlightGlyph(kind), hero ? 52.0f : 26.0f);
     m_placeholder->style.align = DWRITE_TEXT_ALIGNMENT_CENTER;
@@ -55,7 +58,7 @@ class SpotlightArtwork : public ClickPanel {
     if (!active && H()->focus() == this) H()->setFocus(nullptr);
     focusable = active;
     a11y.role = active ? Role::Button : Role::Image;
-    a11y.name = active ? L"Play most played" : SpotlightTitle(m_kind);
+    a11y.name = active ? Tr(L"Play most played") : SpotlightTitle(m_kind);
     onClick = active ? std::function<void()>{[kind = m_kind] {
       auto const current = SpotlightTracks(kind);
       if (!current.empty()) Ctl().playIndices(current, 0);
@@ -160,9 +163,8 @@ class SpotlightTile : public ClickPanel {
   }
   void refresh() {
     auto const tracks = SpotlightTracks(m_kind);
-    std::wstring const count = tracks.empty() ? L"Nothing Yet"
-                                              : std::to_wstring(tracks.size()) +
-                                                    (tracks.size() == 1 ? L" song" : L" songs");
+    std::wstring const count = tracks.empty() ? Tr(L"Nothing Yet")
+                                              : SongCountW(tracks.size());
     m_count->setText(count);
     a11y.name = std::wstring(SpotlightTitle(m_kind)) + L", " + count;
     m_art->update(tracks);
@@ -177,7 +179,7 @@ class SpotlightTiles : public Widget {
  public:
   SpotlightTiles() {
     a11y.role = Role::Pane;
-    a11y.name = L"Spotlight";
+    a11y.name = Tr(L"Spotlight");
     for (auto const kind :
          {SpotlightKind::RecentlyAdded, SpotlightKind::MostPlayed, SpotlightKind::RecentlyPlayed})
       add(std::make_shared<SpotlightTile>(kind));

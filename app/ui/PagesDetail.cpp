@@ -17,6 +17,8 @@
 #include "ui/TrackSections.h"
 #include "ui/TrackToolbar.h"
 #include "util/Text.h"
+#include "util/I18n.h"
+#include "util/Counts.h"
 
 #include <algorithm>
 #include <utility>
@@ -31,8 +33,8 @@ class DetailPage : public Page {
     auto const head = MakeDetailHeader();
     auto const backBtn = std::make_shared<IconButton>(L"\xE72B", 18.0f, 40.0f, std::move(back),
                                                       false, L"Segoe Fluent Icons");
-    backBtn->a11y.name = L"Back";
-    backBtn->tooltip = L"Back";
+    backBtn->a11y.name = Tr(L"Back");
+    backBtn->tooltip = Tr(L"Back");
     head->add(backBtn);
     m_cover = std::make_shared<ImageView>(d.kind == Detail::Artist ? 105.0f : 20.0f);
     m_cover->circle = d.kind == Detail::Artist;
@@ -57,8 +59,9 @@ class DetailPage : public Page {
     TextStyle s;
     s.size = 14;
     s.trim = false;
-    static const wchar_t* kinds[] = {L"ALBUM", L"ARTIST", L"GENRE", L"PLAYLIST"};
-    auto const kind = std::make_shared<Label>(kinds[static_cast<size_t>(d.kind)], k);
+    static const wchar_t* kinds[] = {TrNoop(L"ALBUM"), TrNoop(L"ARTIST"), TrNoop(L"GENRE"),
+                                         TrNoop(L"PLAYLIST")};
+    auto const kind = std::make_shared<Label>(TrP(kinds[static_cast<size_t>(d.kind)]), k);
     kind->accent = true;
     col->add(kind);
     m_title = std::make_shared<Label>(L"", t);
@@ -76,14 +79,14 @@ class DetailPage : public Page {
     auto const playTracks = [this](bool random) {
       auto const& tracks = m_list->indices();
       if (tracks.empty()) {
-        if (m_d.kind == Detail::Playlist) H()->showToast(L"This Playlist Is Empty");
+        if (m_d.kind == Detail::Playlist) H()->showToast(Tr(L"This Playlist Is Empty"));
         return;
       }
       if (random) Ctl().shuffleIndices(tracks);
       else Ctl().playIndices(tracks, 0);
     };
-    auto const natural = d.kind == Detail::Playlist ? L"Playlist Order"
-        : d.kind == Detail::Genre ? L"Title" : L"Album Order";
+    auto const natural = d.kind == Detail::Playlist ? Tr(L"Playlist Order")
+        : d.kind == Detail::Genre ? Tr(L"Title") : Tr(L"Album Order");
     m_toolbar = std::make_shared<TrackToolbar>(natural, true, [this] {
       build(true);
       m_list->scrollTo(0, true);
@@ -165,7 +168,7 @@ class DetailPage : public Page {
           if (!a.artist.empty()) {
             auto const artist = snap->tracks[static_cast<size_t>(a.tracks[0])].primaryArtist;
             SetArtistLinkText(*m_artist, Wide(a.artist));
-            m_artist->a11y.name = L"Go to artist: " + Wide(a.artist);
+            m_artist->a11y.name = Fmt(L"Go to artist: {}", Wide(a.artist));
             m_artist->tooltip = Wide(a.artist);
             m_artist->maxWidth = -1;
             m_artist->maxWidth = m_artist->desired(Size{.w = 10000, .h = 28}).w;
@@ -186,7 +189,7 @@ class DetailPage : public Page {
           found = true;
           idx = SortedTracks(a.tracks, TrackSort::Album, true);
           title = a.name;
-          meta = std::to_string(a.albumCount) + (a.albumCount == 1 ? " album" : " albums");
+          meta = AlbumCount(static_cast<size_t>(a.albumCount));
           cover = a.coverTrack;
           break;
         }
@@ -234,35 +237,36 @@ class DetailPage : public Page {
     SetPageSectionVisible(*m_empty, !found || idx.empty());
     if (!found) {
       static const wchar_t* glyphs[] = {icon::Album, icon::Artist, icon::Genre, icon::Playlist};
-      static const wchar_t* missing[] = {L"Album Not Found", L"Artist Not Found",
-                                         L"Genre Not Found", L"Playlist Not Found"};
+      static const wchar_t* missing[] = {TrNoop(L"Album Not Found"), TrNoop(L"Artist Not Found"),
+                                         TrNoop(L"Genre Not Found"), TrNoop(L"Playlist Not Found")};
       auto const kind = static_cast<size_t>(m_d.kind);
-      m_empty->setContent(glyphs[kind], missing[kind],
+      m_empty->setContent(glyphs[kind], TrP(missing[kind]),
                           m_d.kind == Detail::Playlist
-                              ? L"It may have been deleted."
-                              : L"It may have been removed from the library.");
+                              ? Tr(L"It may have been deleted.")
+                              : Tr(L"It may have been removed from the library."));
       m_title->setText(L"");
       m_meta->setText(L"");
-      a11y.name = missing[kind];
+      a11y.name = TrP(missing[kind]);
       m_list->a11y.name.clear();
       m_list->setIndices({});
       m_cover->setBitmap(nullptr);
       m_cover->noArt = true;
       return;
     }
-    m_empty->setContent(icon::Music, L"This Playlist Is Empty",
-                        L"Use \"Add to playlist\" on any song to fill it.");
+    m_empty->setContent(icon::Music, Tr(L"This Playlist Is Empty"),
+                        Tr(L"Use \"Add to playlist\" on any song to fill it."));
     double const total = std::accumulate(idx.begin(), idx.end(), 0.0, [&](double sum, int index) {
       return sum + snap->tracks[static_cast<size_t>(index)].durationSec;
     });
-    std::string line = std::to_string(idx.size()) + (idx.size() == 1 ? " song" : " songs");
+    std::string line = SongCount(idx.size());
     if (!idx.empty()) line += "  -  " + vw::FormatTotalDuration(total);
     if (!meta.empty()) line = meta + "  -  " + line;
     m_title->setText(Wide(title));
     m_meta->setText(Wide(line));
     a11y.name = Wide(title);
     m_list->a11y.name =
-        Wide(title) + (m_d.kind == Detail::Artist ? L" albums and songs" : L" songs");
+        m_d.kind == Detail::Artist ? Fmt(L"{} albums and songs", Wide(title))
+                                   : Fmt(L"{} songs", Wide(title));
     m_list->setIndices(idx, keepScroll, std::move(playlistPositions));
     // the big picture
     ItemData d;

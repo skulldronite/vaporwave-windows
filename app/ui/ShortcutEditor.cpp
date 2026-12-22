@@ -6,6 +6,7 @@
 #include "library/Shortcuts.h"
 #include "ui/KeyCap.h"
 #include "ui/Panels.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <utility>
@@ -20,13 +21,14 @@ struct Group {
 };
 const std::vector<Group>& Groups() {
   static const std::vector<Group> groups = {
-      {.title = L"Playback",
+      {.title = TrNoop(L"Playback"),
        .actions = {ShortcutAction::PlayPause, ShortcutAction::Shuffle, ShortcutAction::Normal,
                    ShortcutAction::Slowed, ShortcutAction::Nightcore}},
-      {.title = L"Seek", .actions = {ShortcutAction::SeekBack, ShortcutAction::SeekForward}},
-      {.title = L"Volume",
+      {.title = TrNoop(L"Seek"),
+       .actions = {ShortcutAction::SeekBack, ShortcutAction::SeekForward}},
+      {.title = TrNoop(L"Volume"),
        .actions = {ShortcutAction::VolumeUp, ShortcutAction::VolumeDown, ShortcutAction::Mute}},
-      {.title = L"Player",
+      {.title = TrNoop(L"Player"),
        .actions = {ShortcutAction::OpenPlayer, ShortcutAction::ClosePlayer}}};
   return groups;
 }
@@ -39,13 +41,14 @@ class ShortcutEditor : public Panel {
     cross = Align::Stretch;
     focusable = true;
     a11y.role = Role::Pane;
-    a11y.name = L"Customize Shortcuts";
+    a11y.name = Tr(L"Customize Shortcuts");
     add(SectionHead(L"\xE765", a11y.name));
-    add(DimLabel(L"Choose a key to replace it, or add an alternative. Escape cancels key capture. "
-                 L"Seek: 5 seconds per press, 2-second steps while held. Volume: 5% steps.",
-                 12.5f, 400));
-    m_message = DimLabel(L"Text fields, menus, sliders and hardware media keys "
-                         L"keep their controls.",
+    add(DimLabel(
+        Tr(L"Choose a key to replace it, or add an alternative. Escape cancels key capture. "
+           L"Seek: 5 seconds per press, 2-second steps while held. Volume: 5% steps."),
+        12.5f, 400));
+    m_message = DimLabel(Tr(L"Text fields, menus, sliders and hardware media keys "
+                         L"keep their controls."),
                          12.5f, 400);
     add(m_message);
     auto const scroll = std::make_shared<ScrollView>();
@@ -55,7 +58,7 @@ class ShortcutEditor : public Panel {
     m_rows->cross = Align::Stretch;
     scroll->setContent(m_rows);
     add(scroll);
-    m_conflict = std::make_shared<Button>(L"Use key and remove conflicting binding", [this] {
+    m_conflict = std::make_shared<Button>(Tr(L"Use key and remove conflicting binding"), [this] {
       for (size_t action = 0; action < m_draft.size(); ++action) {
         auto& bindings = m_draft[action];
         for (size_t slot = bindings.size(); slot-- > 0;)
@@ -77,16 +80,16 @@ class ShortcutEditor : public Panel {
     add(m_conflict);
     auto const actions = std::make_shared<WrapRow>();
     actions->hGap = 8;
-    actions->add(std::make_shared<Button>(L"Restore Defaults", [this] {
+    actions->add(std::make_shared<Button>(Tr(L"Restore Defaults"), [this] {
       m_draft = vw::DefaultShortcuts();
       finishCapture();
     }));
-    actions->add(std::make_shared<Button>(L"Cancel", [] { H()->closePopups(); }));
-    m_save = std::make_shared<Button>(L"Save", [this] {
+    actions->add(std::make_shared<Button>(Tr(L"Cancel"), [] { H()->closePopups(); }));
+    m_save = std::make_shared<Button>(Tr(L"Save"), [this] {
       Ctl().user.settings.shortcuts = m_draft;
       Ctl().user.markDirty();
       H()->closePopups();
-      H()->showToast(L"Shortcuts saved");
+      H()->showToast(Tr(L"Shortcuts saved"));
     }, true);
     actions->add(m_save);
     add(actions);
@@ -108,8 +111,8 @@ class ShortcutEditor : public Panel {
     vw::ShortcutBinding binding{.key = e.vk, .ctrl = e.ctrl, .shift = e.shift,
                                 .alt = e.alt, .playerOnly = m_original.playerOnly};
     if (!vw::AllowedShortcut(binding) || GetKeyState(VK_LWIN) < 0 || GetKeyState(VK_RWIN) < 0) {
-      m_message->setText(L"Choose another key. Modifier-only and reserved system keys "
-                         L"stay available.");
+      m_message->setText(Tr(L"Choose another key. Modifier-only and reserved system keys "
+                         L"stay available."));
       return true;
     }
     if (e.vk == VK_LEFT || e.vk == VK_RIGHT || e.vk == VK_UP || e.vk == VK_DOWN)
@@ -119,9 +122,8 @@ class ShortcutEditor : public Panel {
       for (size_t slot = 0; slot < m_draft[action].size(); ++slot)
         if (!(action == m_action && slot == m_slot) &&
             m_draft[action][slot].sameKey(binding)) {
-          m_message->setText(vw::ShortcutKeyName(binding) + L" is assigned to " +
-                             vw::ShortcutName(action) +
-                             L". Replace it below, or choose another key.");
+          m_message->setText(Fmt(L"{} is assigned to {}. Replace it below, or choose another key.",
+                                 vw::ShortcutKeyName(binding), vw::ShortcutName(action)));
           m_conflict->visible = true;
           invalidateLayout();
           return true;
@@ -148,16 +150,15 @@ class ShortcutEditor : public Panel {
     }
     m_capturing = true;
     m_conflict->visible = false;
-    m_message->setText(std::wstring(L"Press a key for ") + vw::ShortcutName(action) +
-                       L". Escape cancels.");
+    m_message->setText(Fmt(L"Press a key for {}. Escape cancels.", vw::ShortcutName(action)));
     H()->setFocus(this);
     invalidateLayout();
   }
   void finishCapture() {
     m_capturing = false;
     m_conflict->visible = false;
-    m_message->setText(L"Changes take effect when you choose Save. Player-only bindings keep "
-                       L"their context; text fields and control navigation remain protected.");
+    m_message->setText(Tr(L"Changes take effect when you choose Save. Player-only bindings keep "
+                       L"their context; text fields and control navigation remain protected."));
     auto const self = std::static_pointer_cast<ShortcutEditor>(shared_from_this());
     H()->defer([self] {
       self->rebuild();
@@ -169,7 +170,7 @@ class ShortcutEditor : public Panel {
     m_rows->clearChildren();
     m_rows->spacing = 6;
     for (const Group& group : Groups()) {
-      auto const heading = DimLabel(group.title, 12.5f, 700);
+      auto const heading = DimLabel(TrP(group.title), 12.5f, 700);
       heading->margin = Insets(4, 8, 0, 0);
       m_rows->add(heading);
       auto const card = std::make_shared<Panel>(true, Panel::High, 12.0f);
@@ -198,26 +199,26 @@ class ShortcutEditor : public Panel {
       auto const& binding = m_draft[action][slot];
       contextual = contextual || binding.playerOnly;
       auto const cap = std::make_shared<KeyCap>(vw::ShortcutKeyName(binding));
-      cap->a11y.name = std::wstring(vw::ShortcutName(action)) + L": " + cap->a11y.name;
+      cap->a11y.name = Fmt(L"{}: {}", vw::ShortcutName(action), cap->a11y.name);
       cap->activate([this, action, slot] { beginCapture(action, slot); },
                     [this, action, slot] {
                       auto& bindings = m_draft[action];
                       bindings.erase(bindings.begin() + static_cast<std::ptrdiff_t>(slot));
                       finishCapture();
                     });
-      cap->tooltip = L"Click to change this key";
+      cap->tooltip = Tr(L"Click to change this key");
       caps->add(cap);
     }
     if (m_draft[action].size() < 3) {
-      auto const add = std::make_shared<KeyCap>(L"+ Add key");
+      auto const add = std::make_shared<KeyCap>(Tr(L"+ Add key"));
       add->dashed = true;
       add->reserveBadge = true;
-      add->a11y.name = std::wstring(L"Add a key for ") + vw::ShortcutName(action);
+      add->a11y.name = Fmt(L"Add a key for {}", vw::ShortcutName(action));
       add->activate([this, action] { beginCapture(action, m_draft[action].size()); });
       caps->add(add);
     }
     row->add(caps);
-    if (contextual) row->add(DimLabel(L"Player Only", 12, 400));
+    if (contextual) row->add(DimLabel(Tr(L"Player Only"), 12, 400));
     return row;
   }
   vw::ShortcutMap m_draft;

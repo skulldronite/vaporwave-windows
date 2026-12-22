@@ -5,6 +5,7 @@
 #include "core/App.h"
 #include "ui/Controls.h"
 #include "ui/MatIcons.h"
+#include "util/I18n.h"
 
 #include <array>
 
@@ -53,8 +54,8 @@ class TempoButton final : public IconButton {
     width = 44;
     m_menu = std::make_shared<TempoChevron>([this] { menu(); });
     m_menu->setNoShrink();
-    m_menu->a11y.name = fast ? L"Fast modes" : L"Slow modes";
-    m_menu->tooltip = fast ? L"Choose Rush or Nightcore" : L"Choose Mellow or Slowed";
+    m_menu->a11y.name = fast ? Tr(L"Fast modes") : Tr(L"Slow modes");
+    m_menu->tooltip = fast ? Tr(L"Choose Rush or Nightcore") : Tr(L"Choose Mellow or Slowed");
     add(m_menu);
     sync();
   }
@@ -90,11 +91,11 @@ class TempoButton final : public IconButton {
       if (m_stage.target() != stage) m_stage.animateTo(stage, 320);
     }
     setActive(active);
-    std::wstring const name = kTempoNames[selected];
+    std::wstring const name = TrP(kTempoNames[selected]);
     a11y.name = name;
-    tooltip = name + (active ? L": Click to switch off, arrow for options."
-        : m_fast ? L": Click to speed up, arrow for options."
-                 : L": Click to slow, arrow for options.");
+    tooltip = name + (active ? Tr(L": Click to switch off, arrow for options.")
+        : m_fast ? Tr(L": Click to speed up, arrow for options.")
+                 : Tr(L": Click to slow, arrow for options."));
   }
 
  protected:
@@ -148,12 +149,12 @@ class TempoButton final : public IconButton {
   }
   void menu() {
     std::vector<MenuItem> items;
-    items.push_back(MenuItem{.label = L"Normal", .onClick = [] { ApplyTempoPreset(-1); },
+    items.push_back(MenuItem{.label = Tr(L"Normal"), .onClick = [] { ApplyTempoPreset(-1); },
                              .checked = IsTempo(Ctl().audio.speed(), Ctl().audio.pitch(), 1, 1)});
     std::array<int, 2> const order = m_fast ? std::array{2, 3} : std::array{1, 0};
     for (int i : order) {
       MenuItem item;
-      item.label = kTempoNames[i];
+      item.label = TrP(kTempoNames[i]);
       item.checked = Matches(i);
       bool const fast = m_fast;
       item.onClick = [fast, i] {

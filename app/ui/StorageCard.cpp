@@ -8,6 +8,7 @@
 #include "gfx/StorageUsage.h"
 #include "util/Text.h"
 #include "util/Log.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <chrono>
@@ -30,11 +31,11 @@ class StorageCard : public Panel {
     spacing = 12;
     cross = Align::Stretch;
     a11y.role = Role::Pane;
-    a11y.name = L"Artwork Cache";
-    add(SectionHead(L"\xE7F1", L"Artwork Cache"));
+    a11y.name = Tr(L"Artwork Cache");
+    add(SectionHead(L"\xE7F1", Tr(L"Artwork Cache")));
     m_usage = std::make_shared<StorageUsageView>();
     m_usage->a11y.role = Role::Image;
-    m_usage->a11y.name = L"Cached artwork size";
+    m_usage->a11y.name = Tr(L"Cached artwork size");
     auto const row = std::make_shared<Stack>(false);
     row->spacing = 16;
     row->cross = Align::Center;
@@ -44,19 +45,20 @@ class StorageCard : public Panel {
     actions->spacing = 8;
     actions->cross = Align::Center;
     m_limit = std::make_shared<Button>(L"", [this] { showLimits(); });
-    m_limit->tooltip = L"Choose the maximum artwork cache stored on disk";
+    m_limit->tooltip = Tr(L"Choose the maximum artwork cache stored on disk");
     actions->add(m_limit);
-    m_clear = std::make_shared<Button>(L"Clear Cache", [this] {
+    m_clear = std::make_shared<Button>(Tr(L"Clear Cache"), [this] {
       auto weak = weak_from_this();
-      ShowDialog(L"Clear artwork cache?",
-          L"Cached artwork will be rebuilt as you browse. Your music, library, playlists and settings are kept.",
-          {{.label = L"Cancel"}, {.label = L"Clear Cache", .primary = true,
-            .onClick = [weak] {
-              if (auto card = weak.lock()) static_cast<StorageCard&>(*card).start(2);
-            }}});
+      ShowDialog(Tr(L"Clear artwork cache?"),
+                 Tr(L"Cached artwork will be rebuilt as you browse. Your music, library, playlists "
+                    L"and settings are kept."),
+                 {{.label = Tr(L"Cancel")},
+                  {.label = Tr(L"Clear Cache"), .primary = true, .onClick = [weak] {
+                     if (auto card = weak.lock()) static_cast<StorageCard&>(*card).start(2);
+                   }}});
     });
-    m_clear->a11y.name = L"Clear Cache";
-    m_clear->tooltip = L"Clear cached artwork; keep your music, playlists and settings";
+    m_clear->a11y.name = Tr(L"Clear Cache");
+    m_clear->tooltip = Tr(L"Clear cached artwork; keep your music, playlists and settings");
     actions->add(m_clear);
     row->add(actions);
     add(row);
@@ -69,13 +71,13 @@ class StorageCard : public Panel {
       auto const result = m_pending.get();
       m_usage->usage = result.usage;
       m_usage->measured = true;
-      m_usage->a11y.description = StorageSize(result.usage.bytes[0]) + L" cached artwork";
-      if (!result.usage.complete) m_usage->a11y.description += L". Some data is unavailable.";
+      m_usage->a11y.description = Fmt(L"{} cached artwork", StorageSize(result.usage.bytes[0]));
+      if (!result.usage.complete) m_usage->a11y.description += Tr(L". Some data is unavailable.");
       if (result.operation >= 2) {
         if (result.operation == 2) H()->images().clear();
-        auto const success = L"All artwork cache cleared";
+        auto const success = Tr(L"All artwork cache cleared");
         H()->showToast(result.ok ? success :
-                                  L"Some cache files could not be cleared. Try again.");
+                                  Tr(L"Some cache files could not be cleared. Try again."));
       }
       m_clear->setEnabled(true);
       m_limit->setEnabled(true);
@@ -89,14 +91,15 @@ class StorageCard : public Panel {
  private:
   void updateLimit() {
     auto const mib = Ctl().user.settings.artworkCacheMiB;
-    m_limit->setLabel(mib == 0 ? L"Cache: Unlimited" : L"Cache: " + StorageSize(mib << 20));
+    m_limit->setLabel(mib == 0 ? Tr(L"Cache: Unlimited")
+                               : Fmt(L"Cache: {}", StorageSize(mib << 20)));
   }
   void showLimits() {
     std::vector<MenuItem> items;
     for (uint64_t mib : {uint64_t{0}, 128ull, 256ull, 512ull, 1024ull, 2048ull, 5120ull,
                          10240ull}) {
       MenuItem item;
-      item.label = mib == 0 ? L"Unlimited" : StorageSize(mib << 20);
+      item.label = mib == 0 ? Tr(L"Unlimited") : StorageSize(mib << 20);
       item.checked = Ctl().user.settings.artworkCacheMiB == mib;
       item.onClick = [this, mib] {
         Ctl().user.settings.artworkCacheMiB = mib;
@@ -118,8 +121,8 @@ class StorageCard : public Panel {
     m_pending = std::async(std::launch::async, [root, operation] {
       Measurement result;
       result.operation = operation;
-      if (operation == 2) result.ok = CoverDiskClear(root / L"cover-cache");
-      if (operation == 1) CoverDiskTrim(root / L"cover-cache");
+      if (operation == 2) result.ok = CoverDiskClear(root / Tr(L"cover-cache"));
+      if (operation == 1) CoverDiskTrim(root / Tr(L"cover-cache"));
       result.usage = ReadStorageUsage(root);
       return result;
     });
@@ -133,4 +136,3 @@ class StorageCard : public Panel {
 std::shared_ptr<Panel> MakeStorageCard() { return std::make_shared<StorageCard>(); }
 void TickStorageCard(Panel& card) { dynamic_cast<StorageCard&>(card).tick(); }
 }  // namespace cr
-

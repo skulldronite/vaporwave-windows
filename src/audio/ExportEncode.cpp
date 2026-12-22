@@ -5,6 +5,7 @@
 #include "audio/Mp3Correction.h"
 #include "audio/TruePeak.h"
 #include "util/Log.h"
+#include "util/I18n.h"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -16,7 +17,7 @@ std::vector<float> DecodedPeaks(const std::filesystem::path& path, uint32_t rate
                                uint64_t frames, ExportProgress& progress) {
   auto decoder = CreateDecoderFor(path.wstring());
   if (!decoder->open(path.wstring(), rate) || !decoder->seek(0))
-    throw std::runtime_error("Could not verify the encoded MP3 copy.");
+    throw std::runtime_error(Tr("Could not verify the encoded MP3 copy."));
   std::vector<float> peaks(static_cast<size_t>(frames / Mp3Correction::stride + 2));
   std::array<float, 8192> samples{};
   TruePeakMeter meter;
@@ -33,11 +34,12 @@ std::vector<float> DecodedPeaks(const std::filesystem::path& path, uint32_t rate
   };
   while (!progress.cancel.load()) {
     size_t const n = decoder->read(samples.data(), samples.size() / 2);
-    if (decoder->readFailed()) throw std::runtime_error("Could not verify the encoded MP3 copy.");
+    if (decoder->readFailed())
+      throw std::runtime_error(Tr("Could not verify the encoded MP3 copy."));
     if (!n) break;
     for (size_t i = 0; i < n * 2; i += 2) {
       if (!std::isfinite(samples[i]) || !std::isfinite(samples[i + 1]))
-        throw std::runtime_error("Invalid encoded audio sample.");
+        throw std::runtime_error(Tr("Invalid encoded audio sample."));
       measure(samples[i], samples[i + 1]);
     }
   }
@@ -45,7 +47,7 @@ std::vector<float> DecodedPeaks(const std::filesystem::path& path, uint32_t rate
   // Our decoder removes the LAME tag's encoder delay and padding. Never guess
   // an offset when verification has a different length from the original PCM.
   if (position != frames)
-    throw std::runtime_error("MP3 verification could not align encoder padding.");
+    throw std::runtime_error(Tr("MP3 verification could not align encoder padding."));
   for (uint32_t i = 0; i < TruePeakMeter::taps; ++i) measure(0, 0);
   return peaks;
 }
@@ -87,7 +89,7 @@ ExportResult EncodeCopy(const ExportOptions& options, const std::filesystem::pat
       expectedFrames = position; correction.prepare(position, ExportSampleRate(options));
     }
     if (position != expectedFrames)
-      throw std::runtime_error("The source changed during MP3 export.");
+      throw std::runtime_error(Tr("The source changed during MP3 export."));
     result.levelChangeDb = originalEnergy > 0 && correctedEnergy > 0
         ? static_cast<float>(10 * std::log10(correctedEnergy / originalEnergy)) : 0;
     // Refuse a result whose accumulated local corrections become a volume change.

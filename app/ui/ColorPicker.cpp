@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/Panels.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 
@@ -8,7 +9,7 @@ namespace cr {
 // colour picker
 ColorPicker::ColorPicker() {
   a11y.role = Role::Slider;
-  a11y.name = L"Colour";
+  a11y.name = Tr(L"Colour");
 }
 void ColorPicker::paint(Painter& p) {
   float const w = m_bounds.w;

@@ -4,6 +4,7 @@
 
 #include "core/App.h"
 #include "ui/Panels.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <chrono>
@@ -22,9 +23,9 @@ class PadEditor : public Panel {
     cross = Align::Stretch;
     focusable = true;
     a11y.role = Role::Pane;
-    a11y.name = L"Customize Controller";
+    a11y.name = Tr(L"Customize Controller");
     add(SectionHead(L"\xE7FC", a11y.name));
-    m_message = DimLabel(kIdle, 12.5f, 400);
+    m_message = DimLabel(Tr(kIdle), 12.5f, 400);
     add(m_message);
     auto const scroll = std::make_shared<ScrollView>();
     scroll->flex = 1;
@@ -36,13 +37,13 @@ class PadEditor : public Panel {
     add(scroll);
     auto const actions = std::make_shared<WrapRow>();
     actions->hGap = 8;
-    actions->add(std::make_shared<Button>(L"Restore Defaults", [this] {
+    actions->add(std::make_shared<Button>(Tr(L"Restore Defaults"), [this] {
       stopCapture();
       m_draft = vw::DefaultPadBindings();
       refresh();
     }));
-    actions->add(std::make_shared<Button>(L"Cancel", [this] { close(false); }));
-    m_save = std::make_shared<Button>(L"Save", [this] { close(true); }, true);
+    actions->add(std::make_shared<Button>(Tr(L"Cancel"), [this] { close(false); }));
+    m_save = std::make_shared<Button>(Tr(L"Save"), [this] { close(true); }, true);
     actions->add(m_save);
     add(actions);
   }
@@ -56,9 +57,9 @@ class PadEditor : public Panel {
   }
 
  private:
-  static constexpr const wchar_t* kIdle =
+  static constexpr const wchar_t* kIdle = TrNoop(
       L"Choose a command, then press the button you want for it. If that button already has a "
-      L"job, the two commands trade places. The D-pad and left stick always move around.";
+      L"job, the two commands trade places. The D-pad and left stick always move around.");
 
   std::shared_ptr<Widget> row(size_t command) {
     auto const line = std::make_shared<Stack>(false);
@@ -70,7 +71,7 @@ class PadEditor : public Panel {
     line->add(name);
     auto const button = std::make_shared<Button>(L"", [this, command] { begin(command); });
     button->width = 130;
-    button->a11y.name = std::wstring(L"Change button for ") + vw::PadCommandName(command);
+    button->a11y.name = Fmt(L"Change button for {}", vw::PadCommandName(command));
     m_buttons.push_back(button);
     line->add(button);
     refresh();
@@ -85,13 +86,13 @@ class PadEditor : public Panel {
     m_waiting = true;
     m_until = Clock::now() + kCaptureTime;
     watch(++m_session);
-    m_message->setText(std::wstring(L"Press a controller button for ") +
-                       vw::PadCommandName(command) + L". Escape cancels.");
+    m_message->setText(
+        Fmt(L"Press a controller button for {}. Escape cancels.", vw::PadCommandName(command)));
     H()->capturePadButton([this, command](vw::PadButton button) {
       m_waiting = false;
       vw::RebindPad(m_draft, static_cast<vw::PadCommand>(command), button);
-      m_message->setText(std::wstring(vw::PadCommandName(command)) + L" is now on " +
-                         vw::PadButtonName(static_cast<size_t>(button)) + L".");
+      m_message->setText(Fmt(L"{} is now on {}.", vw::PadCommandName(command),
+                         vw::PadButtonName(static_cast<size_t>(button))));
       refresh();
       if (command < m_buttons.size()) H()->setFocus(m_buttons[command].get());
     });
@@ -104,7 +105,7 @@ class PadEditor : public Panel {
       if (self.expired() || !m_waiting || session != m_session) return;
       if (Clock::now() > m_until) {
         stopCapture();
-        m_message->setText(L"No button was pressed. Choose a command to try again.");
+        m_message->setText(Tr(L"No button was pressed. Choose a command to try again."));
       } else {
         watch(session);
       }
@@ -114,7 +115,7 @@ class PadEditor : public Panel {
     if (!m_waiting) return;
     m_waiting = false;
     H()->capturePadButton(nullptr);
-    m_message->setText(kIdle);
+    m_message->setText(Tr(kIdle));
   }
   void close(bool save) {
     stopCapture();
@@ -122,7 +123,7 @@ class PadEditor : public Panel {
       Ctl().user.settings.padBindings = m_draft;
       Ctl().user.markDirty();
       H()->setPadBindings(m_draft);
-      H()->showToast(L"Controller buttons saved");
+      H()->showToast(Tr(L"Controller buttons saved"));
     }
     H()->closePopups();
   }

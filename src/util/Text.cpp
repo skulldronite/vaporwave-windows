@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "util/Text.h"
+#include "util/I18n.h"
 
 #include <windows.h>
 
@@ -183,8 +184,8 @@ std::string FormatTotalDuration(double seconds) {
   const auto t = RoundedSeconds(seconds);
   const auto h = t / 3600;
   const auto m = (t % 3600) / 60;
-  if (h > 0) return std::format("{} hr {} min", h, m);
-  return std::format("{} min", m);
+  if (h > 0) return Fmt("{} hr {} min", h, m);
+  return Fmt("{} min", m);
 }
 
 std::string FormatFileSize(uint64_t bytes) {

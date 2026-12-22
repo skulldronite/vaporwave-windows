@@ -3,6 +3,7 @@
 #include "core/Pickers.h"
 
 #include "util/Env.h"
+#include "util/I18n.h"
 
 #include <shobjidl.h>
 #include <shlobj.h>
@@ -17,11 +18,12 @@ std::wstring PickAudioDestination(HWND owner, const std::wstring& name,
   if (FAILED(CoCreateInstance(CLSID_FileSaveDialog, nullptr, CLSCTX_INPROC_SERVER,
                              IID_PPV_ARGS(&dialog)))) return {};
   std::wstring pattern = std::wstring(L"*.") + extension;
-  COMDLG_FILTERSPEC filter{L"Audio Copy", pattern.c_str()};
+  const std::wstring copyName = Tr(L"Audio Copy");
+  COMDLG_FILTERSPEC filter{copyName.c_str(), pattern.c_str()};
   dialog->SetFileTypes(1, &filter);
   dialog->SetDefaultExtension(extension);
   dialog->SetFileName(name.c_str());
-  dialog->SetTitle(L"Save New Audio Copy");
+  dialog->SetTitle(Tr(L"Save New Audio Copy").c_str());
   dialog->SetOptions(FOS_FORCEFILESYSTEM | FOS_PATHMUSTEXIST | FOS_OVERWRITEPROMPT |
                     FOS_NOCHANGEDIR);
   PWSTR musicPath = nullptr;
@@ -59,13 +61,16 @@ std::vector<std::wstring> PickPaths(HWND owner, bool folder, bool multi, bool im
   if (multi) opts |= DWORD{FOS_ALLOWMULTISELECT};
   if (FAILED(dlg->SetOptions(opts))) return out;
   if (!folder) {
+    const std::wstring audioName = Tr(L"Audio Files");
+    const std::wstring picsName = Tr(L"Pictures");
+    const std::wstring allName = Tr(L"All files");
     COMDLG_FILTERSPEC audio[] = {
-        {.pszName = L"Audio Files",
+        {.pszName = audioName.c_str(),
          .pszSpec = L"*.mp3;*.flac;*.wav;*.m4a;*.ogg;*.aac;*.mp4;*.wma;*.oga"},
-        {.pszName = L"All files", .pszSpec = L"*.*"}};
+        {.pszName = allName.c_str(), .pszSpec = L"*.*"}};
     COMDLG_FILTERSPEC pics[] = {
-        {.pszName = L"Pictures", .pszSpec = L"*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp"},
-        {.pszName = L"All files", .pszSpec = L"*.*"}};
+        {.pszName = picsName.c_str(), .pszSpec = L"*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp"},
+        {.pszName = allName.c_str(), .pszSpec = L"*.*"}};
     dlg->SetFileTypes(2, images ? pics : audio);
   }
   if (SUCCEEDED(dlg->Show(owner))) {

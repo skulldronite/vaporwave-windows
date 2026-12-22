@@ -3,6 +3,7 @@
 #include "ui/Intro.h"
 
 #include "util/Log.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <cmath>
@@ -57,7 +58,7 @@ ComPtr<ID2D1PathGeometry> Trace(const intro_detail::Lettering& word, float progr
 Intro::Intro(std::shared_ptr<Widget> content) : m_content(std::move(content)) {
   a11y.role = Role::Window;
   a11y.name = L"Vaporwave";
-  a11y.description = L"Intro animation. Click or press Escape to skip.";
+  a11y.description = Tr(L"Intro animation. Click or press Escape to skip.");
   m_content->visible = false;
   add(m_content);
 }

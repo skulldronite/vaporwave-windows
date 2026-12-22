@@ -16,6 +16,7 @@
 #include "ui/TrackSections.h"
 #include "ui/TrackSortControls.h"
 #include "util/Text.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <utility>
@@ -30,8 +31,9 @@ namespace {
 class GroupsPage : public Page {
  public:
   explicit GroupsPage(Kind kind) : m_kind(kind) {
-    static const wchar_t* names[] = {L"Albums", L"Artists", L"Genres", L"Playlists"};
-    a11y.name = names[static_cast<int>(kind)];
+    static const wchar_t* names[] = {TrNoop(L"Albums"), TrNoop(L"Artists"), TrNoop(L"Genres"),
+                                         TrNoop(L"Playlists")};
+    a11y.name = TrP(names[static_cast<int>(kind)]);
     auto const head = std::make_shared<Stack>(false);
     head->padding = Insets(28, 22, 20, 8);
     head->cross = Align::Center;
@@ -55,33 +57,33 @@ class GroupsPage : public Page {
     controls->spacing = 8;
     controls->cross = Align::Center;
     if (kind == Kind::Playlists) {
-      auto const add = std::make_shared<Button>(L"New Playlist", [] { newPlaylist(); }, true);
-      add->tooltip = L"Create an empty playlist";
+      auto const add = std::make_shared<Button>(Tr(L"New Playlist"), [] { newPlaylist(); }, true);
+      add->tooltip = Tr(L"Create an empty playlist");
       controls->add(add);
     } else {
       auto const shuffle = std::make_shared<Button>(
-          L"Shuffle",
+          Tr(L"Shuffle"),
           [] {
             auto const all = AllTrackIndices();
             if (!all.empty()) Ctl().shuffleIndices(all);
           },
           true);
       shuffle->setCardShuffle(true);
-      shuffle->tooltip = L"Play your whole library in a random order";
+      shuffle->tooltip = Tr(L"Play your whole library in a random order");
       controls->add(shuffle);
     }
     m_sortBtn = std::make_shared<TrackSortButton>(nullptr, false);
-    m_sortBtn->tooltip = L"Sort by";
+    m_sortBtn->tooltip = Tr(L"Sort by");
     Button const* sb = m_sortBtn.get();
     m_sortBtn->onClick = [this, sb] {
       std::vector<MenuItem> items;
       for (int k = 0; std::cmp_less(k, sortNames().size()); ++k) {
         MenuItem it;
-        it.label = sortNames()[static_cast<size_t>(k)];
+        it.label = TrP(sortNames()[static_cast<size_t>(k)]);
         it.glyph = SortGlyph(it.label.c_str());
-        if (it.label == L"Most Tracks") it.glyph = icon::Up;
-        if (it.label == L"Least Tracks") it.glyph = icon::Down;
-        if (it.label == L"Albums") it.glyph = icon::Album;
+        if (it.label == Tr(L"Most Tracks")) it.glyph = icon::Up;
+        if (it.label == Tr(L"Least Tracks")) it.glyph = icon::Down;
+        if (it.label == Tr(L"Albums")) it.glyph = icon::Album;
         it.systemIcon = true;
         it.checked = k == m_sort;
         it.onClick = [this, k] {
@@ -135,9 +137,10 @@ class GroupsPage : public Page {
     static const wchar_t* glyphs[] = {icon::Album, icon::Artist, icon::Genre, icon::Playlist};
     bool const playlists = kind == Kind::Playlists;
     m_empty = std::make_shared<EmptyState>(
-        glyphs[static_cast<size_t>(kind)], playlists ? L"No Playlists Yet" : L"Nothing Here Yet",
-        playlists ? L"Create one here, or use \"Add to playlist\" on any song."
-                  : L"Add your music folder in Settings and your library will fill in.");
+        glyphs[static_cast<size_t>(kind)],
+        playlists ? Tr(L"No Playlists Yet") : Tr(L"Nothing Here Yet"),
+        playlists ? Tr(L"Create one here, or use \"Add to playlist\" on any song.")
+                  : Tr(L"Add your music folder in Settings and your library will fill in."));
     if (playlists) {
       m_leading = std::make_shared<Stack>(true);
       m_leading->cross = Align::Stretch;
@@ -148,7 +151,7 @@ class GroupsPage : public Page {
       TextStyle heading;
       heading.size = 18;
       heading.weight = 650;
-      m_leading->add(std::make_shared<Label>(L"Your Playlists", heading));
+      m_leading->add(std::make_shared<Label>(Tr(L"Your Playlists"), heading));
       m_empty->height = 200;
       m_empty->flex = 0;
       m_leading->add(m_empty);
@@ -186,11 +189,12 @@ class GroupsPage : public Page {
   }
   const std::vector<const wchar_t*>& sortNames() const {
     static const std::vector<const wchar_t*> albums = {
-        L"Name", L"Artist", L"Year", L"Date Added", L"Most Tracks", L"Least Tracks"};
-    static const std::vector<const wchar_t*> artists = {L"Name", L"Songs", L"Date Added",
-                                                        L"Albums"};
-    static const std::vector<const wchar_t*> genres = {L"Name", L"Songs"};
-    static const std::vector<const wchar_t*> lists = {L"Name", L"Songs"};
+        TrNoop(L"Name"),       TrNoop(L"Artist"),      TrNoop(L"Year"),
+        TrNoop(L"Date Added"), TrNoop(L"Most Tracks"), TrNoop(L"Least Tracks")};
+    static const std::vector<const wchar_t*> artists = {TrNoop(L"Name"), TrNoop(L"Songs"),
+                                                        TrNoop(L"Date Added"), TrNoop(L"Albums")};
+    static const std::vector<const wchar_t*> genres = {TrNoop(L"Name"), TrNoop(L"Songs")};
+    static const std::vector<const wchar_t*> lists = {TrNoop(L"Name"), TrNoop(L"Songs")};
     switch (m_kind) {
       case Kind::Albums:
         return albums;
@@ -204,25 +208,26 @@ class GroupsPage : public Page {
   }
 
   void recompute(bool keepScroll = false) {
-    m_groups = BuildGroups(m_kind, m_filter, sortNames()[static_cast<size_t>(m_sort)], m_asc);
+    m_groups = BuildGroups(m_kind, m_filter, TrP(sortNames()[static_cast<size_t>(m_sort)]), m_asc);
     float const off = m_scroll->offset();
     m_items->setCount(static_cast<int>(m_groups.size()));
     m_scroll->scrollTo(keepScroll ? off : 0, false);
-    std::wstring const sort = sortNames()[static_cast<size_t>(m_sort)];
+    std::wstring const sort = TrP(sortNames()[static_cast<size_t>(m_sort)]);
     bool const fixed = m_kind == Kind::Albums && m_sort >= 4;
     SetPageSectionVisible(*m_dirBtn, !fixed);
-    bool const count = sort == L"Songs" || sort == L"Albums";
-    bool const mostFirst = sort == L"Albums" ? m_asc : !m_asc;
-    std::wstring order = m_asc ? L"A to Z" : L"Z to A";
+    bool const count = sort == Tr(L"Songs") || sort == Tr(L"Albums");
+    bool const mostFirst = sort == Tr(L"Albums") ? m_asc : !m_asc;
+    std::wstring order = m_asc ? Tr(L"A to Z") : Tr(L"Z to A");
     if (count)
-      order = mostFirst ? L"Most First" : L"Least First";
-    else if (sort == L"Year" || sort == L"Date Added")
-      order = m_asc ? L"Oldest First" : L"Newest First";
+      order = mostFirst ? Tr(L"Most First") : Tr(L"Least First");
+    else if (sort == Tr(L"Year") || sort == Tr(L"Date Added"))
+      order = m_asc ? Tr(L"Oldest First") : Tr(L"Newest First");
     UpdateSortButtons(*m_sortBtn, *m_dirBtn, sort, order, m_asc);
     static const char* unit[] = {"album", "artist", "genre", "playlist"};
     std::string s = std::to_string(m_groups.size()) + " " + unit[static_cast<int>(m_kind)] +
                     (m_groups.size() == 1 ? "" : "s");
-    if (m_kind == Kind::Playlists && m_groups.empty() && m_filter.empty()) s = "No playlists yet";
+    if (m_kind == Kind::Playlists && m_groups.empty() && m_filter.empty())
+      s = Tr("No playlists yet");
     m_sub->setTextNoLayout(Wide(s));
     if (m_spotlights) RefreshSpotlightTiles(*m_spotlights);
     SetPageSectionVisible(*m_scroll, m_kind == Kind::Playlists || !m_groups.empty());
@@ -256,15 +261,16 @@ class GroupsPage : public Page {
   }
 
   static void newPlaylist() {
-    ShowTextDialog(L"New Playlist", L"Playlist Name", L"", L"Create", [](const std::wstring& name) {
-      std::string const n = vw::Narrow(name);
-      if (Ctl().user.playlistNameTaken(n)) {
-        H()->showToast(L"A playlist with that name already exists");
-        return;
-      }
-      Ctl().user.createPlaylist(n);
-      Ctl().notifyUserChanged();
-    });
+    ShowTextDialog(Tr(L"New Playlist"), Tr(L"Playlist Name"), L"", Tr(L"Create"),
+                   [](const std::wstring& name) {
+                     std::string const n = vw::Narrow(name);
+                     if (Ctl().user.playlistNameTaken(n)) {
+                       H()->showToast(Tr(L"A playlist with that name already exists"));
+                       return;
+                     }
+                     Ctl().user.createPlaylist(n);
+                     Ctl().notifyUserChanged();
+                   });
   }
 
   Kind m_kind;

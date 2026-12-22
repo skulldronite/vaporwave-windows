@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "library/Shortcuts.h"
+#include "util/I18n.h"
 
 #include <windows.h>
 
@@ -40,10 +41,13 @@ const char* ShortcutId(size_t action) {
 }
 const wchar_t* ShortcutName(size_t action) {
   static constexpr const wchar_t* names[] = {
-      L"Play / Pause", L"Seek Back",     L"Seek Forward",     L"Volume Up",
-      L"Volume Down",  L"Mute / Unmute", L"Open Now Playing", L"Close Now Playing",
-      L"Shuffle",      L"Normal Speed",  L"Slowed",           L"Nightcore"};
-  return action < kShortcutActions ? names[action] : L"";
+      TrNoop(L"Play / Pause"),     TrNoop(L"Seek Back"),
+      TrNoop(L"Seek Forward"),     TrNoop(L"Volume Up"),
+      TrNoop(L"Volume Down"),      TrNoop(L"Mute / Unmute"),
+      TrNoop(L"Open Now Playing"), TrNoop(L"Close Now Playing"),
+      TrNoop(L"Shuffle"),          TrNoop(L"Normal Speed"),
+      TrNoop(L"Slowed"),           TrNoop(L"Nightcore")};
+  return action < kShortcutActions ? TrP(names[action]) : L"";
 }
 
 bool AllowedShortcut(const ShortcutBinding& b) {
@@ -74,7 +78,7 @@ std::wstring ShortcutKeyName(const ShortcutBinding& b) {
   if (GetKeyNameTextW(static_cast<LONG>(scan << 16), name, 80) > 0)
     result += name;
   else
-    result += L"Key " + std::to_wstring(b.key);
+    result += Fmt(L"Key {}", b.key);
   return result;
 }
 
@@ -83,8 +87,8 @@ std::wstring ShortcutDescription(const std::vector<ShortcutBinding>& bindings) {
   for (const auto& b : bindings) {
     if (!result.empty()) result += L" / ";
     result += ShortcutKeyName(b);
-    if (b.playerOnly) result += L" (player)";
+    if (b.playerOnly) result += Tr(L" (player)");
   }
-  return result.empty() ? L"Unassigned" : result;
+  return result.empty() ? Tr(L"Unassigned") : result;
 }
 }  // namespace vw

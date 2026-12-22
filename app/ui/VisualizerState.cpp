@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/VisualizerTuning.h"
 #include "core/App.h"
+#include "util/I18n.h"
 #include <algorithm>
 #include <cmath>
 namespace cr {
@@ -26,7 +27,7 @@ VisualizerTuning VisualizerDefaults(VisualizerMode mode, bool preview) {
   return vw::VisualizerFactory(mode).views[preview ? 0 : 1];
 }
 const wchar_t* VisualizerModeName(VisualizerMode mode) {
-  return mode == VisualizerMode::Resonance ? L"Resonance" : L"Alternative";
+  return mode == VisualizerMode::Resonance ? TrP(L"Resonance") : TrP(L"Alternative");
 }
 int VisualizerBarCount(float previewWidth, float multiplier) {
   int const original = std::clamp(static_cast<int>(previewWidth / 16), 16, 256);

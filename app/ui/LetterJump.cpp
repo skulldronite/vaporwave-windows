@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/LetterJump.h"
 #include "ui/ArtDialogWidgets.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 
@@ -23,7 +24,7 @@ void FocusFirstRow(const std::shared_ptr<ScrollView>& scroll) {
 void ShowLetterJump(std::shared_ptr<ScrollView> scroll) {
   auto const stops = scroll->labelStops();
   if (stops.size() < 2) return;
-  auto card = std::make_shared<art_detail::ModalCard>(L"Jump To", 420.0f);
+  auto card = std::make_shared<art_detail::ModalCard>(Tr(L"Jump To"), 420.0f);
   card->dismissOnBackdrop = true;
   std::wstring const current = scroll->bubbleText(scroll->offset());
   Widget* start = nullptr;
@@ -41,7 +42,7 @@ void ShowLetterJump(std::shared_ptr<ScrollView> scroll) {
     });
     button->width = 50;
     button->height = 40;
-    button->a11y.name = L"Jump to " + stops[i].label;
+    button->a11y.name = Fmt(L"Jump to {}", stops[i].label);
     if (stops[i].label == current) start = button.get();
     row->add(button);
   }

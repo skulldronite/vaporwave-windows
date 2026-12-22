@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "library/PadBindings.h"
+#include "util/I18n.h"
 
 namespace vw {
 namespace {
@@ -51,10 +52,11 @@ const char* PadCommandId(size_t command) {
 
 const wchar_t* PadCommandName(size_t command) {
   static constexpr const wchar_t* names[] = {
-      L"Select / Activate", L"Back / Cancel", L"Context Menu",     L"Play / Pause",
-      L"Pause (Anywhere)",  L"Previous Track", L"Next Track",      L"Volume Down",
-      L"Volume Up",         L"Mute / Unmute", L"Open Now Playing", L"Jump to Letter"};
-  return command < kPadCommands ? names[command] : L"";
+      TrNoop(L"Select / Activate"), TrNoop(L"Back / Cancel"),    TrNoop(L"Context Menu"),
+      TrNoop(L"Play / Pause"),      TrNoop(L"Pause (Anywhere)"), TrNoop(L"Previous Track"),
+      TrNoop(L"Next Track"),        TrNoop(L"Volume Down"),      TrNoop(L"Volume Up"),
+      TrNoop(L"Mute / Unmute"),     TrNoop(L"Open Now Playing"), TrNoop(L"Jump to Letter")};
+  return command < kPadCommands ? TrP(names[command]) : L"";
 }
 
 const char* PadButtonId(size_t button) {

@@ -3,6 +3,7 @@
 #include "ui/TrackSortControls.h"
 
 #include "ui/Icons.h"
+#include "util/I18n.h"
 
 #include <utility>
 
@@ -11,7 +12,7 @@ TrackSortButton::TrackSortButton(std::function<void()> click, bool direction)
     : Button(L"", std::move(click)), m_direction(direction) {
   style.size = 13.5f;
   style.weight = 500;
-  tooltip = direction ? L"Click to reverse the order" : L"Sort by";
+  tooltip = direction ? Tr(L"Click to reverse the order") : Tr(L"Sort by");
 }
 void TrackSortButton::setOrder(const std::wstring& text, bool ascending) {
   if (text == m_order && ascending == m_ascending) return;
@@ -19,8 +20,9 @@ void TrackSortButton::setOrder(const std::wstring& text, bool ascending) {
   m_previous = m_order;
   m_order = text;
   m_ascending = ascending;
-  float const capsuleWidth = std::ceil(H()->text().measure(text, style).widthIncludingTrailingWhitespace)
-                              + (m_direction ? 52.0f : 70.0f);
+  float const capsuleWidth =
+      std::ceil(H()->text().measure(text, style).widthIncludingTrailingWhitespace) +
+      (m_direction ? 52.0f : 70.0f);
   if (initial) {
     m_width.set(capsuleWidth);
     m_arrow.set(ascending ? 0.0f : 1.0f);
@@ -71,7 +73,8 @@ void TrackSortButton::paint(Painter& p) {
       p.translate((m_bounds.w - textWidth - 24) / 2 + 8, center);
       p.rotate(180 * m_arrow.value(), 0, 0);
       p.fillRound({.x = -0.85f, .y = -5, .w = 1.7f, .h = 11}, 0.85f, Pal().textDim);
-      p.fillPolygon({{-4.5f, -1}, {0, -5.5f}, {4.5f, -1}, {3.3f, 0.2f}, {0, -3.1f}, {-3.3f, 0.2f}}, Pal().textDim);
+      p.fillPolygon({{-4.5f, -1}, {0, -5.5f}, {4.5f, -1}, {3.3f, 0.2f}, {0, -3.1f}, {-3.3f, 0.2f}},
+                    Pal().textDim);
       p.restore();
     } else {
       TextStyle glyph;
@@ -84,7 +87,8 @@ void TrackSortButton::paint(Painter& p) {
       iconLayout->GetMetrics(&metrics);
       float const textWidth = p.text().measure(m_order, style).widthIncludingTrailingWhitespace;
       float const groupLeft = (m_bounds.w - textWidth - 50) / 2;
-      p.drawText(iconLayout.Get(), {.x = groupLeft, .y = (m_bounds.h - metrics.height) / 2}, Pal().textDim);
+      p.drawText(iconLayout.Get(), {.x = groupLeft, .y = (m_bounds.h - metrics.height) / 2},
+                 Pal().textDim);
       p.save();
       p.translate(groupLeft + 26 + textWidth + 16, m_bounds.h / 2);
       p.fillPolygon({{-5, -1.5f}, {-3.8f, -2.7f}, {0, 1.1f}, {3.8f, -2.7f}, {5, -1.5f}, {0, 3.5f}},
@@ -100,11 +104,11 @@ void TrackSortButton::paint(Painter& p) {
 void UpdateTrackSortButtons(Button& chip, Button& direction, TrackSort key, bool ascending) {
   std::wstring order;
   if (key == TrackSort::Duration)
-    order = ascending ? L"Shortest First" : L"Longest First";
+    order = ascending ? Tr(L"Shortest First") : Tr(L"Longest First");
   else if (key == TrackSort::DateAdded || key == TrackSort::Year)
-    order = ascending ? L"Oldest First" : L"Newest First";
+    order = ascending ? Tr(L"Oldest First") : Tr(L"Newest First");
   else
-    order = ascending ? L"A to Z" : L"Z to A";
+    order = ascending ? Tr(L"A to Z") : Tr(L"Z to A");
   UpdateSortButtons(chip, direction, TrackSortName(key), order, ascending);
 }
 void UpdateSortButtons(Button& chip, Button& direction, const std::wstring& name,

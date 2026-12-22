@@ -3,6 +3,7 @@
 #include "audio/ExportWriter.h"
 
 #include "util/File.h"
+#include "util/I18n.h"
 
 #include <FLAC/stream_encoder.h>
 #include <lame.h>
@@ -15,7 +16,7 @@
 namespace vw::export_detail {
 namespace {
 void Require(bool ok) {
-  if (!ok) throw std::runtime_error("Could not encode or write the exported audio.");
+  if (!ok) throw std::runtime_error(Tr("Could not encode or write the exported audio."));
 }
 }  // namespace
 struct Writer::Impl {
@@ -123,7 +124,7 @@ Writer::Writer(const ExportOptions& options, const std::filesystem::path& tempor
     Require(options.bits == 8 || options.bits == 16 || options.bits == 24 || options.bits == 32);
     if (options.format == ExportFormat::Wave) {
       double const bytes = ExportDuration(options) * m->rate * m->channels * options.bits / 8;
-      if (bytes > 4294967000.0) throw std::runtime_error("WAV exceeds 4 GiB. Choose FLAC.");
+      if (bytes > 4294967000.0) throw std::runtime_error(Tr("WAV exceeds 4 GiB. Choose FLAC."));
       m->waveHeader(0);
       m->bytes = 0;
     } else {
@@ -151,7 +152,8 @@ void Writer::write(std::span<const float> stereo, float gain) {
   for (size_t i = 0; i < m->samples.size(); ++i) {
     float x = m->channels == 1 ? (stereo[i * 2] + stereo[i * 2 + 1]) * .5f : stereo[i];
     x *= gain;
-    if (!std::isfinite(x)) throw std::runtime_error("Audio processing produced an invalid sample.");
+    if (!std::isfinite(x))
+      throw std::runtime_error(Tr("Audio processing produced an invalid sample."));
     if (std::abs(x) > 1) ++m->clipped;
     m->samples[i] = std::clamp(x, -1.0f, 1.0f);
   }

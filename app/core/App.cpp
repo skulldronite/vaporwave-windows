@@ -3,6 +3,7 @@
 #include "core/App.h"
 
 #include "util/Text.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 
@@ -22,16 +23,16 @@ bool HasCtl() {
 }
 const wchar_t* SortGlyph(const wchar_t* label) {
   std::wstring const l = label;
-  if (l == L"Title" || l == L"Name") return L"\xE8D2";
-  if (l == L"Album Order") return L"\xE958";
-  if (l == L"Playlist Order") return L"\xE8FD";
-  if (l == L"Recently Added") return L"\xE787";
-  if (l == L"Recently Played") return L"\xE81C";
-  if (l == L"Most Played") return L"\xE768";
-  if (l == L"Artist") return L"\xE77B";
-  if (l == L"Album") return L"\xE958";
-  if (l == L"Length") return L"\xE916";
-  if (l == L"Year" || l == L"Date Added") return L"\xE787";
+  if (l == Tr(L"Title") || l == Tr(L"Name")) return L"\xE8D2";
+  if (l == Tr(L"Album Order")) return L"\xE958";
+  if (l == Tr(L"Playlist Order")) return L"\xE8FD";
+  if (l == Tr(L"Recently Added")) return L"\xE787";
+  if (l == Tr(L"Recently Played")) return L"\xE81C";
+  if (l == Tr(L"Most Played")) return L"\xE768";
+  if (l == Tr(L"Artist")) return L"\xE77B";
+  if (l == Tr(L"Album")) return L"\xE958";
+  if (l == Tr(L"Length")) return L"\xE916";
+  if (l == Tr(L"Year") || l == Tr(L"Date Added")) return L"\xE787";
   return L"\xE8CB";
 }
 void SetController(vw::Controller* c) {
@@ -60,17 +61,17 @@ wchar_t JumpLetter(const std::string& s) {
 const wchar_t* TrackSortName(TrackSort s) {
   switch (s) {
     case TrackSort::Title:
-      return L"Title";
+      return TrP(L"Title");
     case TrackSort::Artist:
-      return L"Artist";
+      return TrP(L"Artist");
     case TrackSort::Album:
-      return L"Album";
+      return TrP(L"Album");
     case TrackSort::DateAdded:
-      return L"Date Added";
+      return TrP(L"Date Added");
     case TrackSort::Duration:
-      return L"Length";
+      return TrP(L"Length");
     case TrackSort::Year:
-      return L"Year";
+      return TrP(L"Year");
   }
   return L"";
 }

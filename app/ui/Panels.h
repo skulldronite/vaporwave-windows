@@ -9,6 +9,7 @@
 #include "ui/Shell.h"
 #include "ui/SpectrumResponse.h"
 #include "ui/Widget.h"
+#include "util/I18n.h"
 
 #include <functional>
 #include <memory>
@@ -145,7 +146,7 @@ class Spectrum : public Widget {
   static constexpr int kBars = 40;
   Spectrum() {
     a11y.role = Role::Image;
-    a11y.name = L"Spectrum of the playing song";
+    a11y.name = Tr(L"Spectrum of the playing song");
   }
   Size measure(Size avail) override { return Size{.w = avail.w, .h = 232}; }
   void paint(Painter& p) override;

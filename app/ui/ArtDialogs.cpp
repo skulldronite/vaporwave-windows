@@ -13,6 +13,7 @@
 #include "ui/Panels.h"
 #include "util/Log.h"
 #include "util/Text.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <chrono>
@@ -94,10 +95,10 @@ void ShowSongPicker(uint64_t pid) {
   auto const songs =
       std::make_shared<const std::vector<vw::TrackId>>(available.begin(), available.end());
   if (songs->empty()) {
-    H()->showToast(L"Add some songs first");
+    H()->showToast(Tr(L"Add some songs first"));
     return;
   }
-  auto const card = std::make_shared<ModalCard>(L"Pick a Song's Cover", 480.0f);
+  auto const card = std::make_shared<ModalCard>(Tr(L"Pick a Song's Cover"), 480.0f);
   auto const items = std::make_shared<VirtualItems>();
   items->itemHeight = 56;
   items->gapY = 2;
@@ -116,11 +117,11 @@ void ShowSongPicker(uint64_t pid) {
       auto const* current = Ctl().user.findPlaylist(pid);
       if (current == nullptr) return;
       if (std::ranges::find(current->tracks, id) == current->tracks.end()) {
-        H()->showToast(L"That song is no longer in the playlist");
+        H()->showToast(Tr(L"That song is no longer in the playlist"));
         return;
       }
       if (!Ctl().snap || Ctl().snap->indexOf(id) < 0) {
-        H()->showToast(L"That song is no longer in the library");
+        H()->showToast(Tr(L"That song is no longer in the library"));
         return;
       }
       Ctl().user.setPlaylistCover(pid, id);
@@ -132,7 +133,8 @@ void ShowSongPicker(uint64_t pid) {
   scroll->setContent(items);
   scroll->height = 360;
   card->add(scroll);
-  card->add(ButtonRow({std::make_shared<Button>(L"Cancel", [] { H()->closePopups(); }, false)}));
+  card->add(
+      ButtonRow({std::make_shared<Button>(Tr(L"Cancel"), [] { H()->closePopups(); }, false)}));
   H()->showPopup(card, Point{.x = -1, .y = -1}, true);
 }
 
@@ -141,13 +143,13 @@ void ShowSongPicker(uint64_t pid) {
 void ShowPlaylistArtworkMenu(uint64_t pid, Point at) {
   auto const* playlist = Ctl().user.findPlaylist(pid);
   if (playlist == nullptr) return;
-  std::vector<MenuItem> items = {{.label = L"Choose from the songs in this playlist",
+  std::vector<MenuItem> items = {{.label = Tr(L"Choose from the songs in this playlist"),
                                   .glyph = icon::Music,
                                   .shortcut = L"",
                                   .onClick = [pid] { ShowSongPicker(pid); },
                                   .systemIcon = true,
                                   .children = {}},
-                                 {.label = L"Choose an image...",
+                                 {.label = Tr(L"Choose an image..."),
                                   .glyph = icon::File,
                                   .shortcut = L"",
                                   .onClick =
@@ -159,7 +161,7 @@ void ShowPlaylistArtworkMenu(uint64_t pid, Point at) {
                                   .systemIcon = true,
                                   .children = {}}};
   if (!playlist->customArt.empty() || playlist->coverTrack != 0)
-    items.push_back({.label = L"Remove Artwork",
+    items.push_back({.label = Tr(L"Remove Artwork"),
                      .glyph = icon::Delete,
                      .shortcut = L"",
                      .onClick =

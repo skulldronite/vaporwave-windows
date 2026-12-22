@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "core/ExportJobs.h"
 #include "util/Text.h"
+#include "util/I18n.h"
 #include <chrono>
 
 namespace cr {
@@ -26,7 +27,7 @@ bool ExportJobs::start(vw::ExportOptions next) {
   result = {};
   offerFlac = false;
   state = State::Running;
-  message = L"Exporting Audio";
+  message = Tr(L"Exporting Audio");
   ++revision;
   return true;
 }
@@ -39,11 +40,11 @@ void ExportJobs::poll() {
   try {
     result = m_job.get();
     state = result.cancelled ? State::Cancelled : State::Saved;
-    message = result.cancelled ? L"Export cancelled" : L"Audio copy saved";
+    message = result.cancelled ? Tr(L"Export cancelled") : Tr(L"Audio copy saved");
   } catch (const vw::Mp3ProtectionError&) {
     state = State::Failed;
     offerFlac = true;
-    message = L"This MP3 needs more peak correction. Save as FLAC to keep your edited audio.";
+    message = Tr(L"This MP3 needs more peak correction. Save as FLAC to keep your edited audio.");
   } catch (const std::exception& e) {
     state = State::Failed;
     message = vw::Widen(e.what());

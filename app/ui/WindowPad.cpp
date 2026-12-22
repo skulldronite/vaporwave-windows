@@ -7,6 +7,7 @@
 #include "ui/ControllerKeyboard.h"
 #include "ui/LetterJump.h"
 #include "ui/WindowNavigation.h"
+#include "util/I18n.h"
 #include <xinput.h>
 #include <cmath>
 #include <limits>
@@ -70,7 +71,7 @@ void Window::padDirection(PadAction action) {
   bool const menu = !m_popups.empty() && m_popups.back()->w->a11y.role == Role::Menu;
   // Move-mode grips consume Up/Down and text fields consume Left/Right while the caret can still
   // move; everything else (including a caret at the end of its text) navigates spatially.
-  if (m_focus && (editor || menu || m_focus->a11y.name == L"Reorder queue item") &&
+  if (m_focus && (editor || menu || m_focus->a11y.name == Tr(L"Reorder queue item")) &&
       m_focus->key(KeyEvent{.vk = vk})) return;
   focusDirection(vk == VK_LEFT ? -1 : vk == VK_RIGHT ? 1 : 0,
                  vk == VK_UP ? -1 : vk == VK_DOWN ? 1 : 0);

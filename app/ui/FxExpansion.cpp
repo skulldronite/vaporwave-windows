@@ -4,6 +4,7 @@
 
 #include "core/App.h"
 #include "ui/VisualizerTuning.h"
+#include "util/I18n.h"
 #include <algorithm>
 
 namespace cr {
@@ -17,7 +18,7 @@ class ExpandButton final : public IconButton {
   }
   void paint(Painter& painter) override {
     bool const expanded = Ctl().user.settings.fxVisualizerExpanded;
-    a11y.name = expanded ? L"Restore FX Studio" : L"Expand visualizer";
+    a11y.name = expanded ? Tr(L"Restore FX Studio") : Tr(L"Expand visualizer");
     tooltip = a11y.name;
     setPresence(0.5f + 0.5f * m_hot.value());
     IconButton::paint(painter);
@@ -64,7 +65,7 @@ class VisualizerCard final : public Panel {
       : Panel(true), m_spectrum(std::move(spectrum)),
         m_expand(std::make_shared<ExpandButton>(std::move(toggle))) {
     m_expand->a11y.name = Ctl().user.settings.fxVisualizerExpanded
-        ? L"Restore FX Studio" : L"Expand visualizer";
+        ? Tr(L"Restore FX Studio") : Tr(L"Expand visualizer");
     add(m_spectrum);
     m_preview = std::make_shared<IconButton>(L"\xE9E9", 16.0f, 28.0f, [this] {
       auto& open = Ctl().user.settings.fxVisualizerExpanded
@@ -76,8 +77,8 @@ class VisualizerCard final : public Panel {
     m_preview->setPlain();
     m_preview->setNoShrink();
     m_preview->setActive(PreviewVisualizerTuningOpen());
-    m_preview->a11y.name = L"Toggle visualizer tuner";
-    m_preview->tooltip = L"Show or hide visualizer tuner";
+    m_preview->a11y.name = Tr(L"Toggle visualizer tuner");
+    m_preview->tooltip = Tr(L"Show or hide visualizer tuner");
     add(m_preview);
     add(m_expand);
   }
@@ -93,8 +94,10 @@ class VisualizerCard final : public Panel {
     m_expand->arrange(Rect{.x = std::max(0.0f, rect.w - 38), .y = 8, .w = 28, .h = 28});
     bool const expanded = Ctl().user.settings.fxVisualizerExpanded;
     m_preview->setActive(expanded ? ExpandedVisualizerTuningOpen() : PreviewVisualizerTuningOpen());
-    m_preview->a11y.name = expanded ? L"Toggle expanded tuning" : L"Toggle visualizer tuner";
-    m_preview->tooltip = expanded ? L"Show or hide expanded tuning" : L"Show or hide visualizer tuner";
+    m_preview->a11y.name =
+        expanded ? Tr(L"Toggle expanded tuning") : Tr(L"Toggle visualizer tuner");
+    m_preview->tooltip =
+        expanded ? Tr(L"Show or hide expanded tuning") : Tr(L"Show or hide visualizer tuner");
     m_preview->visible = Ctl().user.settings.visualizer.enabled;
     m_preview->arrange(Rect{.x = std::max(0.0f, rect.w - 72), .y = 8, .w = 28, .h = 28});
   }

@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/Panels.h"
 #include "ui/AnimatedNumber.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <cmath>
@@ -39,8 +40,8 @@ SliderRow::SliderRow(const wchar_t* glyph, const std::wstring& label, double lo,
         if (m_onChange) m_onChange(m_def);
       },
       false, L"Segoe Fluent Icons");
-  m_reset->a11y.name = L"Reset " + label;
-  m_reset->tooltip = L"Reset";
+  m_reset->a11y.name = Fmt(L"Reset {}", label);
+  m_reset->tooltip = Tr(L"Reset");
   head->add(m_reset);
   TextStyle v;
   v.size = 14;

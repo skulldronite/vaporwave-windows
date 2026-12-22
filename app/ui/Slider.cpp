@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/Controls.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <cmath>
@@ -12,7 +13,7 @@ Slider::Slider() {
   focusable = true;
   height = 24;
   a11y.role = Role::Slider;
-  a11y.name = L"Slider";
+  a11y.name = Tr(L"Slider");
 }
 void Slider::setEnabled(bool on) {
   if (a11y.enabled == on) return;

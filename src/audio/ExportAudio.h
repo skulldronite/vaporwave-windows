@@ -3,6 +3,7 @@
 #pragma once
 #include "audio/AudioProtection.h"
 #include "library/Track.h"
+#include "util/I18n.h"
 
 #include <atomic>
 #include <filesystem>
@@ -44,8 +45,8 @@ struct ExportResult {
 class Mp3ProtectionError : public std::runtime_error {
  public:
   Mp3ProtectionError() : std::runtime_error(
-      "This MP3 needs more peak correction than the transparent export limit allows. "
-      "Save as FLAC to keep your processed audio, or return to editing.") {}
+      Tr("This MP3 needs more peak correction than the transparent export limit allows. "
+      "Save as FLAC to keep your processed audio, or return to editing.")) {}
 };
 bool CanExportAudio(const Track& track);
 uint32_t ExportSampleRate(const ExportOptions& options);

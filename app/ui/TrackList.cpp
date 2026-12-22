@@ -6,6 +6,7 @@
 #include "ui/MatIcons.h"
 #include "ui/TrackSections.h"
 #include "util/Text.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <utility>
@@ -36,12 +37,12 @@ TrackList::TrackList(bool album, std::shared_ptr<Widget> leading)
     setContent(MakeTrackSections(std::move(leading), m_items));
     a11y.role = Role::Pane;
     m_items->a11y.role = Role::List;
-    m_items->a11y.name = L"All Songs";
+    m_items->a11y.name = Tr(L"All Songs");
   } else {
     setContent(m_items);
     a11y.role = Role::List;
   }
-  a11y.name = L"Tracks";
+  a11y.name = Tr(L"Tracks");
   bubbleText = [this](float offset) -> std::wstring {
     if (m_album || m_idx.empty() || !bubbleFor) return L"";
     float const leadingHeight = m_items->parent() == this ? 0.0f : m_items->bounds().y;
@@ -105,7 +106,7 @@ void TrackList::setSections(std::shared_ptr<Widget> hero, std::shared_ptr<Widget
   setContent(MakeStickyTrackSections(std::move(hero), std::move(toolbar), body));
   a11y.role = Role::Pane;
   m_items->a11y.role = Role::List;
-  m_items->a11y.name = L"All Songs";
+  m_items->a11y.name = Tr(L"All Songs");
 }
 
 void TrackList::bindRow(TrackRow& row, int pos) {

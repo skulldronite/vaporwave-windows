@@ -5,6 +5,7 @@
 #include <memory>
 #include <cmath>
 #include "library/UserData.h"
+#include "util/I18n.h"
 
 namespace cr {
 
@@ -21,7 +22,8 @@ namespace cr {
 class IconButton;
 std::shared_ptr<IconButton> MakeTempoButton(bool fast, float height);
 void SyncTempoButton(IconButton& button);
-inline constexpr const wchar_t* kTempoNames[] = {L"Slowed", L"Mellow", L"Rush", L"Nightcore"};
+inline constexpr const wchar_t* kTempoNames[] = {TrNoop(L"Slowed"), TrNoop(L"Mellow"),
+                                                 TrNoop(L"Rush"), TrNoop(L"Nightcore")};
 vw::Settings::TempoPreset TempoPresetAt(int index);  // -1 is immutable Normal
 void ApplyTempoPreset(int index);
 void ShowTempoPresetEditor();

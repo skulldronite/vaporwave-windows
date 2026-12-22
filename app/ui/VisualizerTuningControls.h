@@ -6,6 +6,8 @@
 #include "ui/VisualizerTuning.h"
 
 namespace cr {
-std::shared_ptr<SliderRow> MakeTuningRow(const wchar_t* name, double lo, double hi, double step,
-    double def, std::function<std::wstring(double)> format, std::function<void(double)> change);
+std::shared_ptr<SliderRow> MakeTuningRow(const std::wstring& name, double lo, double hi,
+                                         double step, double def,
+                                         std::function<std::wstring(double)> format,
+                                         std::function<void(double)> change);
 }  // namespace cr

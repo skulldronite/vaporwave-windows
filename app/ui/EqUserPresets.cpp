@@ -4,6 +4,7 @@
 
 #include "core/App.h"
 #include "util/Text.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <cmath>
@@ -91,29 +92,29 @@ void ShowEqPresetMenu(Point at, const EqGains& current, std::function<void(const
   }
   if (!items.empty()) items.push_back(MenuItem{.separator = true});
   MenuItem save;
-  save.label = L"Save current sound as...";
+  save.label = Tr(L"Save current sound as...");
   save.enabled = Saved().size() < kMaxPresets;
   save.onClick = [current] {
-    ShowTextDialog(L"Save Preset", L"Preset Name", L"", L"Save",
+    ShowTextDialog(Tr(L"Save Preset"), Tr(L"Preset Name"), L"", Tr(L"Save"),
                    [current](const std::wstring& typed) { Save(typed, current); });
   };
   items.push_back(std::move(save));
   if (matching >= 0) {
     std::string const name = Saved()[static_cast<size_t>(matching)].name;
     MenuItem rename;
-    rename.label = L"Rename \"" + Wide(name) + L"\"...";
+    rename.label = Fmt(L"Rename \"{}\"...", Wide(name));
     rename.onClick = [name] {
-      ShowTextDialog(L"Rename Preset", L"Preset Name", Wide(name), L"Rename",
+      ShowTextDialog(Tr(L"Rename Preset"), Tr(L"Preset Name"), Wide(name), Tr(L"Rename"),
                      [name](const std::wstring& typed) { Rename(name, typed); });
     };
     items.push_back(std::move(rename));
     MenuItem remove;
-    remove.label = L"Delete \"" + Wide(name) + L"\"";
+    remove.label = Fmt(L"Delete \"{}\"", Wide(name));
     remove.onClick = [name] {
-      DialogButton const yes{.label = L"Delete", .primary = true,
+      DialogButton const yes{.label = Tr(L"Delete"), .primary = true,
                              .onClick = [name] { Delete(name); }};
-      ShowDialog(L"Delete Preset", L"Delete \"" + Wide(name) + L"\"?",
-                 {DialogButton{.label = L"Cancel"}, yes});
+      ShowDialog(Tr(L"Delete Preset"), Fmt(L"Delete \"{}\"?", Wide(name)),
+                 {DialogButton{.label = Tr(L"Cancel")}, yes});
     };
     items.push_back(std::move(remove));
   }

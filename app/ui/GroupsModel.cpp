@@ -5,6 +5,8 @@
 #include "core/App.h"
 #include "ui/TrackList.h"
 #include "util/Text.h"
+#include "util/I18n.h"
+#include "util/Counts.h"
 
 #include <algorithm>
 #include <utility>
@@ -36,9 +38,8 @@ std::vector<Group> BuildGroups(Kind kind, const std::string& filter, const std::
       for (const auto& a : snap->artists) {
         Group g;
         g.title = a.name;
-        g.subtitle = std::to_string(a.albumCount) + (a.albumCount == 1 ? " album" : " albums") +
-                     "  -  " + std::to_string(a.tracks.size()) +
-                     (a.tracks.size() == 1 ? " song" : " songs");
+        g.subtitle = Fmt("{}  -  {}", AlbumCount(static_cast<size_t>(a.albumCount)),
+                       SongCount(a.tracks.size()));
         g.coverTrack = a.coverTrack;
         g.count = static_cast<int>(a.tracks.size());
         g.albumCount = a.albumCount;
@@ -51,7 +52,7 @@ std::vector<Group> BuildGroups(Kind kind, const std::string& filter, const std::
       for (const auto& a : snap->genres) {
         Group g;
         g.title = a.name;
-        g.subtitle = std::to_string(a.tracks.size()) + (a.tracks.size() == 1 ? " song" : " songs");
+        g.subtitle = SongCount(a.tracks.size());
         g.coverTrack = a.coverTrack;
         g.count = static_cast<int>(a.tracks.size());
         g.added = a.latestAdded;
@@ -63,7 +64,7 @@ std::vector<Group> BuildGroups(Kind kind, const std::string& filter, const std::
       for (const auto& p : Ctl().user.playlists) {
         Group g;
         g.title = p.name;
-        g.subtitle = std::to_string(p.tracks.size()) + (p.tracks.size() == 1 ? " song" : " songs");
+        g.subtitle = SongCount(p.tracks.size());
         g.count = static_cast<int>(p.tracks.size());
         double duration = 0;
         int first = -1;
@@ -93,30 +94,30 @@ std::vector<Group> BuildGroups(Kind kind, const std::string& filter, const std::
   std::ranges::stable_sort(groups, [&](const Group& a, const Group& b) {
     int c = 0;
     const wchar_t* name = sortName.c_str();
-    if (!wcscmp(name, L"Name"))
+    if (!wcscmp(name, TrP(L"Name")))
       c = vw::CompareNoCase(a.title, b.title);
-    else if (!wcscmp(name, L"Artist")) {
+    else if (!wcscmp(name, TrP(L"Artist"))) {
       c = a.artistLower.compare(b.artistLower);
       if (!c) c = vw::CompareNoCase(a.title, b.title);
-    } else if (!wcscmp(name, L"Year")) {
+    } else if (!wcscmp(name, TrP(L"Year"))) {
       if (a.year != b.year)
         c = a.year < b.year ? -1 : 1;
       else
         c = vw::CompareNoCase(a.title, b.title);
-    } else if (!wcscmp(name, L"Most Tracks") || !wcscmp(name, L"Least Tracks")) {
+    } else if (!wcscmp(name, TrP(L"Most Tracks")) || !wcscmp(name, TrP(L"Least Tracks"))) {
       if (a.count == b.count) return vw::CompareNoCase(a.title, b.title) < 0;
-      return !wcscmp(name, L"Most Tracks") ? a.count > b.count : a.count < b.count;
-    } else if (!wcscmp(name, L"Albums")) {
+      return !wcscmp(name, TrP(L"Most Tracks")) ? a.count > b.count : a.count < b.count;
+    } else if (!wcscmp(name, TrP(L"Albums"))) {
       if (a.albumCount != b.albumCount)
         c = a.albumCount > b.albumCount ? -1 : 1;
       else
         c = vw::CompareNoCase(a.title, b.title);
-    } else if (!wcscmp(name, L"Songs")) {
+    } else if (!wcscmp(name, TrP(L"Songs"))) {
       if (a.count != b.count)
         c = a.count < b.count ? -1 : 1;
       else
         c = vw::CompareNoCase(a.title, b.title);
-    } else if (!wcscmp(name, L"Date Added")) {
+    } else if (!wcscmp(name, TrP(L"Date Added"))) {
       if (a.added != b.added)
         c = a.added < b.added ? -1 : 1;
       else

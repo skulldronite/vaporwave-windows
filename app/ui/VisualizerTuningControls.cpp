@@ -5,8 +5,10 @@
 #include <format>
 
 namespace cr {
-std::shared_ptr<SliderRow> MakeTuningRow(const wchar_t* name, double lo, double hi, double step,
-    double def, std::function<std::wstring(double)> format, std::function<void(double)> change) {
+std::shared_ptr<SliderRow> MakeTuningRow(const std::wstring& name, double lo, double hi,
+                                         double step, double def,
+                                         std::function<std::wstring(double)> format,
+                                         std::function<void(double)> change) {
   auto slider = std::make_shared<SliderRow>(L"", name, lo, hi, step, def,
       std::move(format), [change = std::move(change)](double v) {
         change(v);

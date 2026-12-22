@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/AppearanceTiles.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 
@@ -15,7 +16,7 @@ ThemeTile::ThemeTile(std::wstring label, Look look, std::function<void()> click)
     : m_label(std::move(label)), m_look(look), m_click(std::move(click)) {
   focusable = true;
   a11y.role = Role::Button;
-  a11y.name = m_label + L" theme";
+  a11y.name = Fmt(L"{} theme", m_label);
   m_light = BuildPalette(false, ColorKind::Default, Color{});
   m_dark = BuildPalette(true, ColorKind::Default, Color{});
 }

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/FxLayout.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <utility>
@@ -46,7 +47,7 @@ void FxLayout::arrange(Rect r) {
 }
 
 FxEqHeader::FxEqHeader(std::shared_ptr<WrapRow> presets, std::shared_ptr<Switch> toggle)
-    : m_title(SectionHead(L"\xE9E9", L"Equaliser")),
+    : m_title(SectionHead(L"\xE9E9", Tr(L"Equaliser"))),
       m_presets(std::move(presets)), m_toggle(std::move(toggle)) {
   add(m_title);
   add(m_presets);

@@ -7,6 +7,7 @@
 #include "ui/Controls.h"
 #include "ui/TrackActions.h"
 #include "util/Text.h"
+#include "util/I18n.h"
 #include <format>
 
 namespace cr {
@@ -16,7 +17,7 @@ class ExportStrip : public Widget {
   ExportStrip() {
     visible = false;
     a11y.role = Role::Pane;
-    a11y.name = L"Audio Export Progress";
+    a11y.name = Tr(L"Audio Export Progress");
     m_action = std::make_shared<IconButton>(L"\xE711", 13.f, 28.f, [this] { action(); },
                                            false, L"Segoe Fluent Icons");
     m_action->setNoShrink();
@@ -25,7 +26,7 @@ class ExportStrip : public Widget {
       m_dismissed = BackgroundExports().revision;
       m_presence.animateTo(0, 160);
     }, false, L"Segoe Fluent Icons");
-    m_close->a11y.name = m_close->tooltip = L"Dismiss Export Status";
+    m_close->a11y.name = m_close->tooltip = Tr(L"Dismiss Export Status");
     add(m_close);
   }
   void refresh() {
@@ -57,8 +58,8 @@ class ExportStrip : public Widget {
     }
     m_close->visible = !running;
     m_action->setGlyph(running ? L"\xE711" : jobs.offerFlac ? L"\xE74E" : L"\xE838");
-    m_action->a11y.name = m_action->tooltip = running ? L"Cancel Export"
-        : jobs.offerFlac ? L"Save as FLAC" : L"Show Saved Copy in Explorer";
+    m_action->a11y.name = m_action->tooltip = running ? Tr(L"Cancel Export")
+        : jobs.offerFlac ? Tr(L"Save as FLAC") : Tr(L"Show Saved Copy in Explorer");
     m_action->visible = running || jobs.offerFlac || jobs.state == ExportJobs::State::Saved;
     float const target = running ? jobs.progress->fraction.load()
         : jobs.state == ExportJobs::State::Saved ? 1.f : m_fraction.target();
@@ -68,7 +69,7 @@ class ExportStrip : public Widget {
     p.strokeRound(localBounds(), 12, 1, Pal().outlineVar);
     TextStyle style; style.size = 12; style.weight = 600;
     std::wstring text = running ? std::format(L"{}  {:.0f}%", jobs.progress->checkingPeaks.load()
-        ? L"Checking MP3 Peaks" : L"Exporting Audio", jobs.progress->fraction.load() * 100)
+        ? Tr(L"Checking MP3 Peaks") : Tr(L"Exporting Audio"), jobs.progress->fraction.load() * 100)
         : jobs.message;
     text += L"  ·  " + vw::Widen(jobs.options.source.title);
     a11y.name = text;

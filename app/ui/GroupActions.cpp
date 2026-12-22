@@ -5,6 +5,7 @@
 #include "core/App.h"
 #include "ui/Controls.h"
 #include "ui/Icons.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 
@@ -45,7 +46,7 @@ std::vector<int> GroupTracks(const Detail& group) {
 void QueueGroup(const Detail& group, bool next) {
   auto const tracks = GroupTracks(group);
   if (tracks.empty()) {
-    H()->showToast(L"This group is no longer in the library");
+    H()->showToast(Tr(L"This group is no longer in the library"));
     return;
   }
   Ctl().queueTracks(Ctl().idsOf(tracks), next);
@@ -55,7 +56,7 @@ void QueueGroup(const Detail& group, bool next) {
 void PlayGroup(const Detail& group, bool shuffle) {
   auto const tracks = GroupTracks(group);
   if (tracks.empty()) {
-    H()->showToast(L"This group is no longer in the library");
+    H()->showToast(Tr(L"This group is no longer in the library"));
     return;
   }
   if (shuffle)
@@ -65,31 +66,31 @@ void PlayGroup(const Detail& group, bool shuffle) {
 }
 
 void ShowGroupMenu(const Detail& group, Point at) {
-  ShowMenu({{.label = L"Play",
+  ShowMenu({{.label = Tr(L"Play"),
              .glyph = icon::Play,
              .shortcut = L"",
              .onClick = [group = group] { PlayGroup(group); },
              .systemIcon = true,
              .children = {}},
-            {.label = L"Shuffle",
+            {.label = Tr(L"Shuffle"),
              .glyph = icon::Shuffle,
              .shortcut = L"",
              .onClick = [group = group] { PlayGroup(group, true); },
              .systemIcon = true,
              .children = {}},
-            {.label = L"Play Next",
+            {.label = Tr(L"Play Next"),
              .glyph = icon::PlayNext,
              .shortcut = L"",
              .onClick = [group = group] { QueueGroup(group, true); },
              .systemIcon = true,
              .children = {}},
-            {.label = L"Add to Queue",
+            {.label = Tr(L"Add to Queue"),
              .glyph = icon::Queue,
              .shortcut = L"",
              .onClick = [group = group] { QueueGroup(group, false); },
              .systemIcon = true,
              .children = {}},
-            {.label = L"Open",
+            {.label = Tr(L"Open"),
              .glyph = icon::ChevronRight,
              .shortcut = L"",
              .onClick = [group = group] { OpenDetail(group); },

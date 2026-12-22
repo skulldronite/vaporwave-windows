@@ -10,6 +10,8 @@
 #include "ui/TrackSections.h"
 #include "ui/TrackToolbar.h"
 #include "util/Text.h"
+#include "util/I18n.h"
+#include "util/Counts.h"
 
 #include <algorithm>
 #include <numeric>
@@ -24,8 +26,8 @@ class SpotlightPage : public Page {
     auto const head = MakeDetailHeader();
     auto const backButton = std::make_shared<IconButton>(L"\xE72B", 18.0f, 40.0f, std::move(back),
                                                          false, L"Segoe Fluent Icons");
-    backButton->a11y.name = L"Back";
-    backButton->tooltip = L"Back";
+    backButton->a11y.name = Tr(L"Back");
+    backButton->tooltip = Tr(L"Back");
     head->add(backButton);
     m_artwork = MakeSpotlightArtwork(kind);
     head->add(m_artwork);
@@ -56,15 +58,15 @@ class SpotlightPage : public Page {
     m_footer->cross = Align::Center;
     m_progress = DimLabel(L"", 12.5f, 400);
     m_footer->add(m_progress);
-    m_more = std::make_shared<Button>(L"Load 200 more", [this] {
+    m_more = std::make_shared<Button>(Tr(L"Load 200 more"), [this] {
       m_shown = std::min(m_all.size(), m_shown + 200);
       showTracks(true);
     });
     m_footer->add(m_more);
-    m_empty = std::make_shared<EmptyState>(SpotlightGlyph(kind), L"Nothing Here Yet",
-                                           kind == SpotlightKind::RecentlyAdded
-                                               ? L"Add some music to your library first."
-                                               : L"Play some songs and they will show up here.");
+    m_empty = std::make_shared<EmptyState>(
+        SpotlightGlyph(kind), Tr(L"Nothing Here Yet"),
+        kind == SpotlightKind::RecentlyAdded ? Tr(L"Add some music to your library first.")
+                                             : Tr(L"Play some songs and they will show up here."));
     m_empty->flex = 0;
     m_empty->height = 220;
     m_list = std::make_shared<TrackList>();
@@ -101,7 +103,7 @@ class SpotlightPage : public Page {
       duration = std::accumulate(tracks.begin(), tracks.end(), 0.0, [&](double sum, int index) {
         return sum + Ctl().snap->tracks[static_cast<size_t>(index)].durationSec;
       });
-    std::string count = std::to_string(tracks.size()) + (tracks.size() == 1 ? " song" : " songs");
+    std::string count = SongCount(tracks.size());
     if (duration > 0) count += "  -  " + vw::FormatTotalDuration(duration);
     m_meta->setText(Wide(count));
     UpdateSpotlightArtwork(*m_artwork, tracks);
@@ -119,14 +121,13 @@ class SpotlightPage : public Page {
                                         static_cast<std::ptrdiff_t>(count)), keepScroll);
     SetPageSectionVisible(*m_footer, count < m_all.size());
     size_t const next = std::min(size_t{200}, m_all.size() - count);
-    m_more->setLabel(L"Load " + std::to_wstring(next) + L" more");
+    m_more->setLabel(Fmt(L"Load {} more", next));
     m_more->a11y.name = m_more->tooltip = m_moreLabel(next);
-    m_progress->setText(L"Showing " + std::to_wstring(count) + L" of " +
-                         std::to_wstring(m_all.size()) + L" songs");
+    m_progress->setText(Fmt(L"Showing {} of {} songs", count, m_all.size()));
     invalidateLayout();
   }
   static std::wstring m_moreLabel(size_t next) {
-    return L"Load " + std::to_wstring(next) + L" more songs";
+    return Fmt(L"Load {} more songs", next);
   }
   SpotlightKind m_kind;
   std::shared_ptr<Widget> m_artwork;

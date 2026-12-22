@@ -8,6 +8,7 @@
 #include "signalsmith-stretch.h"
 #include "util/Apartment.h"
 #include "util/Text.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <array>
@@ -38,12 +39,12 @@ double ExportDuration(const ExportOptions& o) {
 }
 namespace {
 void Check(const ExportOptions& o) {
-  if (!CanExportAudio(o.source)) throw std::runtime_error("This format cannot be exported.");
+  if (!CanExportAudio(o.source)) throw std::runtime_error(Tr("This format cannot be exported."));
   if (!std::isfinite(o.speed) || !std::isfinite(o.pitch) || o.speed < .5f || o.speed > 2 ||
       o.pitch < .5f || o.pitch > 1.5f || !std::isfinite(o.start) || !std::isfinite(o.end) ||
       o.start < 0 || o.end <= o.start || o.end > o.source.durationSec + .01 ||
       (o.source.channels != 1 && o.source.channels != 2))
-    throw std::runtime_error("Check the trim range, channel count, speed and pitch.");
+    throw std::runtime_error(Tr("Check the trim range, channel count, speed and pitch."));
 }
 class Input {
  public:
@@ -51,7 +52,7 @@ class Input {
       : decoder(CreateDecoderFor(Widen(o.source.path))) {
     auto const rate = ExportSampleRate(o);
     if (!decoder->open(Widen(o.source.path), rate))
-      throw std::runtime_error("Could not open the source audio.");
+      throw std::runtime_error(Tr("Could not open the source audio."));
     auto const begin = static_cast<uint64_t>(std::llround(o.start * rate));
     auto end = static_cast<uint64_t>(std::llround(o.end * rate));
     if (EqualsNoCase(o.source.format, "MP3") ||
@@ -59,12 +60,12 @@ class Input {
       // MP3 tag duration includes codec frames/delay and may be an estimate. Even
       // decoder length queries can disagree with actual reads. Count using the
       // exact read/seek path, bounded memory, then reopen for the render pass.
-      if (!decoder->seek(0)) throw std::runtime_error("Could not seek to the source start.");
+      if (!decoder->seek(0)) throw std::runtime_error(Tr("Could not seek to the source start."));
       std::array<float, 8192> scan{};
       uint64_t playable = 0;
       while (!progress.cancel.load()) {
         size_t const n = decoder->read(scan.data(), scan.size() / 2);
-        if (decoder->readFailed()) throw std::runtime_error("Could not read the source audio.");
+        if (decoder->readFailed()) throw std::runtime_error(Tr("Could not read the source audio."));
         if (!n) break;
         playable += n;
       }
@@ -72,15 +73,16 @@ class Input {
       bool const fullEnd = std::abs(o.end - o.source.durationSec) <= .001;
       if (fullEnd) end = playable;
       else if (end > playable)
-        throw std::runtime_error("The trim end is beyond the playable audio.");
-      if (begin >= end) throw std::runtime_error("The trim start is beyond the playable audio.");
+        throw std::runtime_error(Tr("The trim end is beyond the playable audio."));
+      if (begin >= end)
+        throw std::runtime_error(Tr("The trim start is beyond the playable audio."));
       decoder = CreateDecoderFor(Widen(o.source.path));
       if (!decoder->open(Widen(o.source.path), rate))
-        throw std::runtime_error("Could not reopen the source audio.");
+        throw std::runtime_error(Tr("Could not reopen the source audio."));
     }
     if (decoder->totalFrames() && end > decoder->totalFrames() + 2)
-      throw std::runtime_error("The source duration changed. Reopen Export Audio.");
-    if (!decoder->seek(begin)) throw std::runtime_error("Could not seek to the trim start.");
+      throw std::runtime_error(Tr("The source duration changed. Reopen Export Audio."));
+    if (!decoder->seek(begin)) throw std::runtime_error(Tr("Could not seek to the trim start."));
     remaining = end - begin;
   }
   void read(size_t count, std::vector<float>& left, std::vector<float>& right) {
@@ -91,8 +93,9 @@ class Input {
     size_t done = 0;
     while (done < want) {
       auto n = decoder->read(buffer.data() + done * 2, want - done);
-      if (!n) throw std::runtime_error("The source audio ended unexpectedly or could not be read.");
-      if (decoder->readFailed()) throw std::runtime_error("Could not read the source audio.");
+      if (!n)
+        throw std::runtime_error(Tr("The source audio ended unexpectedly or could not be read."));
+      if (decoder->readFailed()) throw std::runtime_error(Tr("Could not read the source audio."));
       done += n;
     }
     remaining -= want;
@@ -113,12 +116,12 @@ void RenderExport(const ExportOptions& o, ExportProgress& progress, const Export
   const ComApartment apartment;
   Check(o);
   if (!processingBlockFrames || processingBlockFrames > 1024)
-    throw std::runtime_error("Invalid processing block size.");
+    throw std::runtime_error(Tr("Invalid processing block size."));
   Input input(o, progress);
   if (progress.cancel.load()) return;
   auto const total =
       static_cast<uint64_t>(std::llround(static_cast<double>(input.remaining) / o.speed));
-  if (!total) throw std::runtime_error("The selected region is too short.");
+  if (!total) throw std::runtime_error(Tr("The selected region is too short."));
   std::vector<float> left, right, outL, outR, interleaved;
   export_detail::ProtectedSink protectedSink(o, sink);
   uint64_t emitted = 0;

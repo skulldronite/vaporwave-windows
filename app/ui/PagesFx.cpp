@@ -12,6 +12,7 @@
 #include "ui/FxLayout.h"
 #include "ui/FxExpansion.h"
 #include "ui/VisualizerTuning.h"
+#include "util/I18n.h"
 
 #include <cmath>
 #include <format>
@@ -26,14 +27,18 @@ struct EqPreset {
   float g[10];
 };
 const EqPreset kEq[] = {
-    {.name = L"Flat", .icon = EqIcon::Flat, .g = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {.name = L"Bass Boost", .icon = EqIcon::Bass, .g = {6, 5, 4, 2, 1, 0, 0, 0, 0, 0}},
-    {.name = L"Treble Boost", .icon = EqIcon::Treble, .g = {0, 0, 0, 0, 0, 1, 2, 4, 5, 6}},
-    {.name = L"Vocal", .icon = EqIcon::Vocal, .g = {-2, -2, -1, 1, 3, 4, 3, 1, 0, -1}},
-    {.name = L"Rock", .icon = EqIcon::Rock, .g = {5, 4, 2, -1, -2, -1, 2, 3, 4, 5}},
-    {.name = L"Pop", .icon = EqIcon::Pop, .g = {-1, 1, 3, 4, 3, 0, -1, -1, 1, 2}},
-    {.name = L"Electronic", .icon = EqIcon::Electronic, .g = {5, 4, 1, 0, -2, 2, 1, 1, 4, 5}},
-    {.name = L"Classical", .icon = EqIcon::Classical, .g = {0, 0, 0, 0, 0, 0, -3, -3, -3, -5}},
+    {.name = TrNoop(L"Flat"), .icon = EqIcon::Flat, .g = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {.name = TrNoop(L"Bass Boost"), .icon = EqIcon::Bass, .g = {6, 5, 4, 2, 1, 0, 0, 0, 0, 0}},
+    {.name = TrNoop(L"Treble Boost"), .icon = EqIcon::Treble, .g = {0, 0, 0, 0, 0, 1, 2, 4, 5, 6}},
+    {.name = TrNoop(L"Vocal"), .icon = EqIcon::Vocal, .g = {-2, -2, -1, 1, 3, 4, 3, 1, 0, -1}},
+    {.name = TrNoop(L"Rock"), .icon = EqIcon::Rock, .g = {5, 4, 2, -1, -2, -1, 2, 3, 4, 5}},
+    {.name = TrNoop(L"Pop"), .icon = EqIcon::Pop, .g = {-1, 1, 3, 4, 3, 0, -1, -1, 1, 2}},
+    {.name = TrNoop(L"Electronic"),
+     .icon = EqIcon::Electronic,
+     .g = {5, 4, 1, 0, -2, 2, 1, 1, 4, 5}},
+    {.name = TrNoop(L"Classical"),
+     .icon = EqIcon::Classical,
+     .g = {0, 0, 0, 0, 0, 0, -3, -3, -3, -5}},
 };
 
 std::shared_ptr<Panel> MakeCard(float spacing = 14) {
@@ -46,7 +51,7 @@ std::shared_ptr<Panel> MakeCard(float spacing = 14) {
 
 class FxPage : public ColumnPage {
  public:
-  FxPage() : ColumnPage(L"FX Studio", L"", 1020) {
+  FxPage() : ColumnPage(Tr(L"FX Studio"), L"", 1020) {
     fold->minTwoColumn = 0;
     fold->equalColumnHeights = true;
     m_spectrum = std::make_shared<Spectrum>();
@@ -102,16 +107,16 @@ class FxPage : public ColumnPage {
     tools->spacing = 4;
     auto const edit = std::make_shared<IconButton>(L"\xE70F", 16.0f, 30.0f,
         [] { ShowTempoPresetEditor(); }, false, L"Segoe Fluent Icons");
-    edit->a11y.name = L"Edit Playback Presets";
-    edit->tooltip = L"Edit Playback Presets";
+    edit->a11y.name = Tr(L"Edit Playback Presets");
+    edit->tooltip = Tr(L"Edit Playback Presets");
     tools->add(edit);
     tools->add(m_link);
-    card->add(SectionHead(L"\xE945", L"Tempo & Pitch", tools));
+    card->add(SectionHead(L"\xE945", Tr(L"Tempo & Pitch"), tools));
     m_tempoRow = std::make_shared<PresetRow>();
     for (int i = 0; i < 5; ++i) {
       int const index = i == 2 ? -1 : i > 2 ? i - 1 : i;
       auto const button = std::make_shared<PresetButton>(
-          index < 0 ? L"Normal" : kTempoNames[index], [this, index] {
+          index < 0 ? Tr(L"Normal") : TrP(kTempoNames[index]), [this, index] {
             m_referencePreset = index;
             ApplyTempoPreset(index);
             syncTempo();
@@ -123,12 +128,12 @@ class FxPage : public ColumnPage {
     card->add(m_tempoRow);
     auto const fmt = [](double v) { return std::format(L"{:.2f}x", v); };
     m_tempo = std::make_shared<SliderRow>(
-        L"\xE916", L"Speed", 0.5, 2.0, 0.05, 1.0, fmt, [this](double v) {
+        L"\xE916", Tr(L"Speed"), 0.5, 2.0, 0.05, 1.0, fmt, [this](double v) {
           applySpeedPitch(static_cast<float>(v),
                           linked() ? static_cast<float>(v) : Ctl().audio.pitch(), true);
         });
     m_pitch = std::make_shared<SliderRow>(
-        L"\xE8D6", L"Pitch", 0.5, 1.5, 0.05, 1.0, fmt, [this](double v) {
+        L"\xE8D6", Tr(L"Pitch"), 0.5, 1.5, 0.05, 1.0, fmt, [this](double v) {
           applySpeedPitch(linked() ? static_cast<float>(v) : Ctl().audio.speed(),
                           static_cast<float>(v), true);
         });
@@ -144,9 +149,9 @@ class FxPage : public ColumnPage {
   void syncLink() {
     bool const on = linked();
     m_link->setActive(on);
-    m_link->a11y.name = on ? L"Speed and pitch linked" : L"Speed and pitch not linked";
-    m_link->tooltip = on ? L"Linked: Moving one slider moves the other. Click to unlink."
-                         : L"Not linked: Speed and pitch move separately. Click to link.";
+    m_link->a11y.name = on ? Tr(L"Speed and pitch linked") : Tr(L"Speed and pitch not linked");
+    m_link->tooltip = on ? Tr(L"Linked: Moving one slider moves the other. Click to unlink.")
+                         : Tr(L"Not linked: Speed and pitch move separately. Click to link.");
   }
 
   void applySpeedPitch(float speed, float pitch, bool animate) {
@@ -183,7 +188,7 @@ class FxPage : public ColumnPage {
     auto const card = MakeCard(18);
     m_eqCard = card;
     m_eqSwitch = std::make_shared<Switch>(Ctl().audio.eqEnabled());
-    m_eqSwitch->a11y.name = L"Equaliser on";
+    m_eqSwitch->a11y.name = Tr(L"Equaliser on");
     m_eqSwitch->onChange = [this](bool on) { setEqEnabled(on); };
     auto const presets = std::make_shared<WrapRow>();
     presets->hGap = 2;
@@ -197,16 +202,16 @@ class FxPage : public ColumnPage {
             m_customMode = false;
             setEqEnabled(true);
           });
-      b->a11y.name = p.name;
-      b->tooltip = p.name;
+      b->a11y.name = TrP(p.name);
+      b->tooltip = TrP(p.name);
       b->width = b->height = 32;
       presets->add(b);
       m_presets.push_back(b);
     }
     m_custom = std::make_shared<EqPresetButton>(EqIcon::Custom, [this] { showMyPresets(); });
     m_custom->width = m_custom->height = 32;
-    m_custom->a11y.name = L"My equaliser presets";
-    m_custom->tooltip = L"My presets";
+    m_custom->a11y.name = Tr(L"My equaliser presets");
+    m_custom->tooltip = Tr(L"My presets");
     presets->add(m_custom);
     card->add(std::make_shared<FxEqHeader>(presets, m_eqSwitch));
 
@@ -240,7 +245,7 @@ class FxPage : public ColumnPage {
         lbl = std::format(L"{:.1f}k", f / 1000.0f);
       else
         lbl = std::format(L"{:.0f}", f);
-      bar->a11y.name = std::wstring(L"Equaliser band ") + lbl + L" Hz";
+      bar->a11y.name = Fmt(L"Equaliser band {} Hz", lbl);
       int const band = i;
       bar->onChange = [this, band](float v, bool) {
         float const db = std::round((v * 24.0f - 12.0f) * 2.0f) / 2.0f;
@@ -295,7 +300,7 @@ class FxPage : public ColumnPage {
     for (size_t band = 0; band < gains.size(); ++band)
       gains[band] = Ctl().audio.eqGain(static_cast<int>(band));
     std::wstring const name = EqPresetName(gains);
-    m_custom->tooltip = custom && !name.empty() ? L"My presets: " + name : L"My presets";
+    m_custom->tooltip = custom && !name.empty() ? Fmt(L"My presets: {}", name) : Tr(L"My presets");
   }
   void showMyPresets() {
     EqGains now{};

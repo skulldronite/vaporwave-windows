@@ -11,6 +11,7 @@
 #include "ui/TimeEditor.h"
 #include "ui/TrackActions.h"
 #include "util/Text.h"
+#include "util/I18n.h"
 
 #include <cmath>
 #include <format>
@@ -23,11 +24,11 @@ std::wstring Time(double seconds) {
 }
 }  // namespace
 void ExportDialog::build() {
-  m_title = DimLabel(L"Transformer", 20, 700);
+  m_title = DimLabel(Tr(L"Transformer"), 20, 700);
   add(m_title);
   m_close = std::make_shared<IconButton>(
       L"\xE711", 14.0f, 32.0f, [this] { close(); }, false, L"Segoe Fluent Icons");
-  m_close->a11y.name = m_close->tooltip = L"Close Transformer";
+  m_close->a11y.name = m_close->tooltip = Tr(L"Close Transformer");
   add(m_close);
   m_content = std::make_shared<Stack>(true);
   m_content->cross = Align::Stretch;
@@ -56,20 +57,21 @@ void ExportDialog::build() {
   details->add(DimLabel(vw::Widen(vw::TechnicalDetails(m_options.source)), 13, 400));
   source->add(details);
   m_processing->add(source);
-  auto note =
-      DimLabel(L"Save a new copy with playback effects. Your original stays unchanged.", 13, 400);
+  auto note = DimLabel(Tr(L"Save a new copy with playback effects. Your original stays unchanged."),
+                       13, 400);
   note->style.trim = false;
   m_processing->add(note);
   buildPreview(m_editable);
   buildProcessing(m_processing);
   add(m_processing);
   m_content->add(m_editable);
-  m_status = DimLabel(L"Preview your edits, then save a new copy.", 12.5f, 400);
+  m_status = DimLabel(Tr(L"Preview your edits, then save a new copy."), 12.5f, 400);
   m_status->style.trim = false;
   add(m_status);
   m_save = std::make_shared<ExportFileButton>(true, [this] { chooseFormat(); });
   add(m_save);
-  m_cancel = std::make_shared<Button>(L"Cancel Export", [this] { m_progress->cancel.store(true); });
+  m_cancel =
+      std::make_shared<Button>(Tr(L"Cancel Export"), [this] { m_progress->cancel.store(true); });
   m_cancel->visible = false;
   m_cancel->height = 30;
   m_cancel->width = 108;
@@ -77,7 +79,7 @@ void ExportDialog::build() {
   m_show = std::make_shared<IconButton>(
       L"\xE838", 17.0f, 32.0f, [this] { ShowTrackInExplorer(vw::PathToUtf8(m_savedPath)); }, false,
       L"Segoe Fluent Icons");
-  m_show->a11y.name = m_show->tooltip = L"Show Saved Copy in Explorer";
+  m_show->a11y.name = m_show->tooltip = Tr(L"Show Saved Copy in Explorer");
   m_show->visible = false;
   add(m_show);
   add(m_content);
@@ -87,16 +89,17 @@ void ExportDialog::buildPreview(const std::shared_ptr<Stack>& content) {
   m_wave->duration = m_wave->end = m_options.end;
   m_wave->changed = [this](double a, double b) { range(a, b); };
   m_wave->seek = [this](double at) { seek(at); };
-  content->add(SwitchRow(L"Trim Audio", L"Choose the part to keep.", false, [this](bool on) {
-    if (!m_busy) setTrim(on);
-  }));
-  auto loop = SwitchRow(L"Loop Selection", L"Repeat the selected region during preview.", false,
-                        [this](bool on) { m_loop = on; });
+  content->add(
+      SwitchRow(Tr(L"Trim Audio"), Tr(L"Choose the part to keep."), false, [this](bool on) {
+        if (!m_busy) setTrim(on);
+      }));
+  auto loop = SwitchRow(Tr(L"Loop Selection"), Tr(L"Repeat the selected region during preview."),
+                        false, [this](bool on) { m_loop = on; });
   m_loopReveal = std::make_shared<Reveal>(loop);
   content->add(m_loopReveal);
   content->add(m_wave);
   auto zoom = std::make_shared<ExportChoices>(
-      std::vector<std::wstring>{L"Full Track", L"2x", L"4x", L"8x"}, [this](int i) {
+      std::vector<std::wstring>{Tr(L"Full Track"), L"2x", L"4x", L"8x"}, [this](int i) {
         m_wave->setZoom(static_cast<double>(1 << i));
         invalidate();
       });
@@ -108,17 +111,18 @@ void ExportDialog::buildPreview(const std::shared_ptr<Stack>& content) {
   row->cross = Align::Center;
   m_play = std::make_shared<IconButton>(L"", 20.0f, 36.0f, [this] { preview(); }, true);
   m_play->enableMorph(false);
-  m_play->a11y.name = m_play->tooltip = L"Play Preview";
+  m_play->a11y.name = m_play->tooltip = Tr(L"Play Preview");
   row->add(m_play);
-  m_compare = std::make_shared<ExportChoices>(std::vector<std::wstring>{L"Original", L"Processed"},
-                                              [this](int mode) { previewMode(mode); });
+  m_compare =
+      std::make_shared<ExportChoices>(std::vector<std::wstring>{Tr(L"Original"), Tr(L"Processed")},
+                                      [this](int mode) { previewMode(mode); });
   m_compare->select(1);
   row->add(m_compare);
-  m_playCopy = std::make_shared<PresetButton>(L"Play Copy", [this] { playCopy(); });
+  m_playCopy = std::make_shared<PresetButton>(Tr(L"Play Copy"), [this] { playCopy(); });
   m_playCopy->setCompact(true);
   m_playCopy->width = 96;
   m_playCopy->height = 36;
-  m_playCopy->tooltip = L"Play the saved copy without applying effects again";
+  m_playCopy->tooltip = Tr(L"Play the saved copy without applying effects again");
   m_copyReveal = std::make_shared<Reveal>(m_playCopy);
   m_copyReveal->width = 96;
   row->add(m_copyReveal);
@@ -126,7 +130,7 @@ void ExportDialog::buildPreview(const std::shared_ptr<Stack>& content) {
   volume->width = 80;
   volume->animateClicks = true;
   volume->setValue(m_volume);
-  volume->a11y.name = L"Preview Volume";
+  volume->a11y.name = Tr(L"Preview Volume");
   m_mute = std::make_shared<VolumeButton>(18.0f, 30.0f, [this, volume] {
     if (m_volume > 0) {
       m_restoreVolume = m_volume;
@@ -138,7 +142,7 @@ void ExportDialog::buildPreview(const std::shared_ptr<Stack>& content) {
     m_mute->setLevel(m_volume);
   });
   m_mute->setLevel(m_volume);
-  m_mute->tooltip = m_mute->a11y.name = L"Mute Preview";
+  m_mute->tooltip = m_mute->a11y.name = Tr(L"Mute Preview");
   row->add(m_mute);
   volume->onChange = [this](float value, bool) {
     m_volume = value;
@@ -157,7 +161,7 @@ void ExportDialog::buildPreview(const std::shared_ptr<Stack>& content) {
     field->centered = true;
     field->height = 36;
     field->width = 100;
-    field->a11y.name = i == 0 ? L"Trim Start" : L"Trim End";
+    field->a11y.name = i == 0 ? Tr(L"Trim Start") : Tr(L"Trim End");
     field->padActivate = [this, weak = std::weak_ptr<TextInput>(field)](
                              std::shared_ptr<Widget> parent) {
       if (auto const target = weak.lock()) ShowTimeEditor(target, parent, m_wave->duration);
@@ -171,13 +175,13 @@ void ExportDialog::buildPreview(const std::shared_ptr<Stack>& content) {
     if (i == 1) trim->add(std::make_shared<Spacer>(0.0f, 0.0f, 1.0f));
     auto column = std::make_shared<Stack>(true);
     column->spacing = 4;
-    auto label = DimLabel(i == 0 ? L"Start" : L"End", 12, 500);
+    auto label = DimLabel(i == 0 ? Tr(L"Start") : Tr(L"End"), 12, 500);
     label->style.align = DWRITE_TEXT_ALIGNMENT_CENTER;
     label->width = 100;
     column->add(label);
     column->add(field);
     if (i == 0) trim->add(column);
-    auto set = std::make_shared<Button>(i == 0 ? L"Set Start" : L"Set End", [this, i] {
+    auto set = std::make_shared<Button>(i == 0 ? Tr(L"Set Start") : Tr(L"Set End"), [this, i] {
       leaveCopy();
       double const at = m_device ? m_preview->position() : m_wave->position;
       if (i == 0)
@@ -185,7 +189,7 @@ void ExportDialog::buildPreview(const std::shared_ptr<Stack>& content) {
       else
         range(m_options.start, at);
     });
-    set->tooltip = L"Use the preview playhead";
+    set->tooltip = Tr(L"Use the preview playhead");
     set->margin.t = 20;
     trim->add(set);
     if (i == 1) trim->add(column);
@@ -194,7 +198,7 @@ void ExportDialog::buildPreview(const std::shared_ptr<Stack>& content) {
   trimBody->cross = Align::Stretch;
   trimBody->spacing = 6;
   trimBody->add(trim);
-  auto help = DimLabel(L"Drag the handles or enter trim times as m:ss.mmm.", 12, 400);
+  auto help = DimLabel(Tr(L"Drag the handles or enter trim times as m:ss.mmm."), 12, 400);
   help->style.align = DWRITE_TEXT_ALIGNMENT_CENTER;
   trimBody->add(help);
   m_trimReveal = std::make_shared<Reveal>(trimBody);
@@ -213,12 +217,13 @@ void ExportDialog::buildProcessing(const std::shared_ptr<Stack>& content) {
         m_link->setActive(m_linked);
       },
       false, L"Segoe Fluent Icons");
-  m_link->a11y.name = m_link->tooltip = L"Link Speed and Pitch";
-  content->add(SectionHead(L"\xE945", L"Playback Effects", m_link));
+  m_link->a11y.name = m_link->tooltip = Tr(L"Link Speed and Pitch");
+  content->add(SectionHead(L"\xE945", Tr(L"Playback Effects"), m_link));
   auto choices = std::make_shared<PresetRow>();
   choices->gap = 6;
   choices->rowHeight = 36;
-  const wchar_t* names[] = {L"Slowed", L"Mellow", L"Normal", L"Rush", L"Nightcore", L"Custom"};
+  const wchar_t* names[] = {TrP(L"Slowed"), TrP(L"Mellow"),    TrP(L"Normal"),
+                            TrP(L"Rush"),   TrP(L"Nightcore"), TrP(L"Custom")};
   for (int i = 0; i < 6; ++i) {
     auto button = std::make_shared<PresetButton>(names[i], [this, i] { preset(i); });
     if (i == 3) {
@@ -233,12 +238,12 @@ void ExportDialog::buildProcessing(const std::shared_ptr<Stack>& content) {
   content->add(choices);
   auto format = [](double x) { return std::format(L"{:.2f}x", x); };
   m_speed =
-      std::make_shared<SliderRow>(L"\xE916", L"Speed", .5, 2, .05, 1, format, [this](double x) {
+      std::make_shared<SliderRow>(L"\xE916", Tr(L"Speed"), .5, 2, .05, 1, format, [this](double x) {
         values(static_cast<float>(x),
                m_linked ? std::min(1.5f, static_cast<float>(x)) : m_options.pitch);
       });
-  m_pitch =
-      std::make_shared<SliderRow>(L"\xE8D6", L"Pitch", .5, 1.5, .05, 1, format, [this](double x) {
+  m_pitch = std::make_shared<SliderRow>(
+      L"\xE8D6", Tr(L"Pitch"), .5, 1.5, .05, 1, format, [this](double x) {
         values(m_linked ? static_cast<float>(x) : m_options.speed, static_cast<float>(x));
       });
   m_speed->animatePointerClicks(true);

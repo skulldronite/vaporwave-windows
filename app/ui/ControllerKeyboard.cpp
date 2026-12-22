@@ -2,13 +2,14 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/ControllerKeyboard.h"
 #include "ui/ArtDialogWidgets.h"
+#include "util/I18n.h"
 #include <cwctype>
 
 namespace cr {
 namespace {
 class KeyboardCard : public art_detail::ModalCard {
  public:
-  KeyboardCard() : ModalCard(L"Enter Text", 540.0f) {}
+  KeyboardCard() : ModalCard(Tr(L"Enter Text"), 540.0f) {}
   std::function<void()> cancel;
   bool captureKey(const KeyEvent& event) override {
     if (event.vk != VK_ESCAPE) return false;
@@ -44,7 +45,7 @@ void ShowControllerKeyboard(std::shared_ptr<TextInput> input, std::shared_ptr<Wi
   }
   auto actions = std::make_shared<Stack>(false);
   actions->spacing = 6;
-  auto shift = std::make_shared<Button>(L"Shift", [shifted, letters] {
+  auto shift = std::make_shared<Button>(Tr(L"Shift"), [shifted, letters] {
     *shifted = !*shifted;
     for (auto const& button : letters) {
       wchar_t c = button->a11y.name.empty() ? L' ' : button->a11y.name.front();
@@ -53,14 +54,14 @@ void ShowControllerKeyboard(std::shared_ptr<TextInput> input, std::shared_ptr<Wi
     }
   });
   actions->add(shift);
-  actions->add(std::make_shared<Button>(L"Space", [draft] { draft->character(L' '); }));
-  actions->add(std::make_shared<Button>(L"Backspace", [draft] { draft->character(L'\b'); }));
+  actions->add(std::make_shared<Button>(Tr(L"Space"), [draft] { draft->character(L' '); }));
+  actions->add(std::make_shared<Button>(Tr(L"Backspace"), [draft] { draft->character(L'\b'); }));
   auto close = [parent] {
     if (parent) H()->closePopupsAfter(parent.get());
     else H()->closePopups();
   };
   card->cancel = close;
-  auto done = std::make_shared<Button>(L"Done", [input, draft, close] {
+  auto done = std::make_shared<Button>(Tr(L"Done"), [input, draft, close] {
     auto const text = draft->text();
     input->setText(text); input->caretToEnd();
     close();

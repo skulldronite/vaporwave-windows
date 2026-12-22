@@ -4,16 +4,17 @@
 #include "ui/Controls.h"
 #include "ui/Icons.h"
 #include "ui/PlaylistActions.h"
+#include "util/I18n.h"
 
 namespace cr {
 void ShowPlaylistCardMenu(uint64_t id, Point at) {
-  ShowMenu({{.label = L"Play",
+  ShowMenu({{.label = Tr(L"Play"),
              .glyph = icon::Play,
              .shortcut = L"",
              .onClick = [id] { PlayPlaylist(id); },
              .systemIcon = true,
              .children = {}},
-            {.label = L"Shuffle",
+            {.label = Tr(L"Shuffle"),
              .glyph = icon::Shuffle,
              .shortcut = L"",
              .onClick = [id] { PlayPlaylist(id, true); },
@@ -25,19 +26,19 @@ void ShowPlaylistCardMenu(uint64_t id, Point at) {
              .onClick = nullptr,
              .separator = true,
              .children = {}},
-            {.label = L"Change Artwork...",
+            {.label = Tr(L"Change Artwork..."),
              .glyph = icon::Edit,
              .shortcut = L"",
              .onClick = [id] { ShowPlaylistArtwork(id); },
              .systemIcon = true,
              .children = {}},
-            {.label = L"Rename",
+            {.label = Tr(L"Rename"),
              .glyph = icon::Edit,
              .shortcut = L"",
              .onClick = [id] { RenamePlaylist(id); },
              .systemIcon = true,
              .children = {}},
-            {.label = L"Delete",
+            {.label = Tr(L"Delete"),
              .glyph = icon::Delete,
              .shortcut = L"",
              .onClick = [id] { DeletePlaylist(id); },

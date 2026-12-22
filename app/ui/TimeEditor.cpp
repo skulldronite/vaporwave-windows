@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/TimeEditor.h"
 #include "ui/ArtDialogWidgets.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <cmath>
@@ -96,7 +97,7 @@ void ShowTimeEditor(std::shared_ptr<TextInput> field, std::shared_ptr<Widget> pa
   }
   auto actions = std::make_shared<Stack>(false);
   actions->spacing = 6;
-  actions->add(std::make_shared<Button>(L"Clear", [=, card = card.get()] {
+  actions->add(std::make_shared<Button>(Tr(L"Clear"), [=, card = card.get()] {
     typed->clear();
     card->draft = 0;
     show();
@@ -106,7 +107,7 @@ void ShowTimeEditor(std::shared_ptr<TextInput> field, std::shared_ptr<Widget> pa
     else H()->closePopups();
   };
   card->cancel = close;
-  auto done = std::make_shared<Button>(L"Done", [field, card = card.get(), close] {
+  auto done = std::make_shared<Button>(Tr(L"Done"), [field, card = card.get(), close] {
     std::wstring const text = FormatTrimTime(card->draft);
     close();
     field->setText(text);

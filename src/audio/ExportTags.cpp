@@ -4,6 +4,7 @@
 #include "audio/ExportWriter.h"
 #include "library/TagReader.h"
 #include "util/Text.h"
+#include "util/I18n.h"
 
 #include <fileref.h>
 #include <flac/flacfile.h>
@@ -37,7 +38,7 @@ bool TimedLyrics(const TagLib::StringList& values) {
 void CopyTags(const ExportOptions& o, const std::filesystem::path& temporary) {
   TagLib::FileRef source(PathFromUtf8(o.source.path).c_str(), false);
   TagLib::FileRef target(temporary.c_str(), false);
-  if (target.isNull()) throw std::runtime_error("Could not open the new copy for metadata.");
+  if (target.isNull()) throw std::runtime_error(Tr("Could not open the new copy for metadata."));
   if (!source.isNull()) {
     auto props = source.file()->properties();
     if (o.speed != 1 || o.start != 0 || o.end < o.source.durationSec - .001) {
@@ -82,6 +83,6 @@ void CopyTags(const ExportOptions& o, const std::filesystem::path& temporary) {
       }
     }
   }
-  if (!target.save()) throw std::runtime_error("Could not save metadata to the new copy.");
+  if (!target.save()) throw std::runtime_error(Tr("Could not save metadata to the new copy."));
 }
 }  // namespace vw::export_detail

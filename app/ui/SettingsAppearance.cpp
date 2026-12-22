@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/SettingsInternal.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <cwctype>
@@ -12,19 +13,20 @@ void SettingsPage::buildAppearance() {
   card->padding = Insets(22, 18, 22, 20);
   card->spacing = 16;
   card->cross = Align::Stretch;
-  card->add(SectionHead(L"\xE713", L"Appearance"));
+  card->add(SectionHead(L"\xE713", Tr(L"Appearance")));
   const vw::Settings& st = Ctl().user.settings;
   m_editMode = Pal().dark ? 1 : 0;
 
   // the theme: three little pictures of the app. The accent colour below belongs to whichever of
   // Light and Dark is showing, so choosing a tile is also choosing which colour you are editing.
-  card->add(DimLabel(L"Theme"));
+  card->add(DimLabel(Tr(L"Theme")));
   auto const tiles = std::make_shared<PresetRow>();
   tiles->rowHeight = ThemeTile::kHeight;
   tiles->gap = 12;
-  const std::pair<const wchar_t*, ThemeTile::Look> looks[] = {{L"System", ThemeTile::Look::System},
-                                                              {L"Light", ThemeTile::Look::Light},
-                                                              {L"Dark", ThemeTile::Look::Dark}};
+  const std::pair<const wchar_t*, ThemeTile::Look> looks[] = {
+      {TrP(L"System"), ThemeTile::Look::System},
+      {TrP(L"Light"), ThemeTile::Look::Light},
+      {TrP(L"Dark"), ThemeTile::Look::Dark}};
   for (int i = 0; i < 3; ++i) {
     m_themeTiles[static_cast<size_t>(i)] =
         std::make_shared<ThemeTile>(looks[i].first, looks[i].second, [this, i] {
@@ -42,13 +44,13 @@ void SettingsPage::buildAppearance() {
   // the accent colour of the theme that is showing
   auto const head = std::make_shared<Stack>(false);
   head->cross = Align::Center;
-  auto const lbl = DimLabel(L"Accent Colour");
+  auto const lbl = DimLabel(Tr(L"Accent Colour"));
   head->add(lbl);
   card->add(head);
   auto const chips = std::make_shared<PresetRow>();
   chips->rowHeight = 44;
   chips->gap = 10;
-  const wchar_t* const kindNames[] = {L"Default", L"Vaporwave", L"Custom"};
+  const wchar_t* const kindNames[] = {TrP(L"Default"), L"Vaporwave", TrP(L"Custom")};
   for (int k = 0; k < 3; ++k) {
     auto const chip = std::make_shared<PresetButton>(kindNames[k], [this, k] {
       Ctl().user.settings.colorKind[m_editMode] = k;
@@ -56,7 +58,7 @@ void SettingsPage::buildAppearance() {
       H()->applyTheme();
       highlight();
     });
-    chip->a11y.name = std::wstring(kindNames[k]) + L" accent colour";
+    chip->a11y.name = Fmt(L"{} accent colour", kindNames[k]);
     m_kindChips[static_cast<size_t>(k)] = chip;
     chips->add(chip);
   }
@@ -82,7 +84,7 @@ void SettingsPage::buildAppearance() {
   pick->add(m_swatch);
   m_hex = std::make_shared<TextInput>(L"#RRGGBB");
   m_hex->searchIcon = false;
-  m_hex->a11y.name = L"Colour as hex";
+  m_hex->a11y.name = Tr(L"Colour as hex");
   m_hex->width = 120;
   m_hex->onChange = [this](const std::wstring& t0) {
     if (m_syncing) return;
@@ -115,42 +117,43 @@ void SettingsPage::buildAppearance() {
       m_picker->set(m_h, m_s, m_v);
       applyCustom(true, true);
     });
-    d->a11y.name = L"Preset colour";
+    d->a11y.name = Tr(L"Preset colour");
     presets->add(d);
   }
   pick->add(presets);
-  auto const reset = std::make_shared<Button>(L"Reset", [this] { resetColour(); }, false);
+  auto const reset = std::make_shared<Button>(Tr(L"Reset"), [this] { resetColour(); }, false);
   pick->add(reset);
   m_custom->add(pick);
   m_customReveal = std::make_shared<Reveal>(m_custom);  // opens with an animation
   card->add(m_customReveal);
 
-  card->add(SwitchRow(L"Album Art Colours", L"Now Playing takes its accent from the song's cover.",
-                      st.artColors, [](bool on) {
+  card->add(SwitchRow(Tr(L"Album Art Colours"),
+                      Tr(L"Now Playing takes its accent from the song's cover."), st.artColors,
+                      [](bool on) {
                         Ctl().user.settings.artColors = on;
                         Ctl().user.markDirty();
                       }));
-  card->add(SwitchRow(L"Album Art Colours on the Player Bar",
-                      L"The bar's buttons and sliders take the cover's colour too.",
+  card->add(SwitchRow(Tr(L"Album Art Colours on the Player Bar"),
+                      Tr(L"The bar's buttons and sliders take the cover's colour too."),
                       st.barArtColors, [](bool on) {
                         Ctl().user.settings.barArtColors = on;
                         Ctl().user.markDirty();
                       }));
-  card->add(SwitchRow(L"Skip Intro", L"Go straight to your library when the app starts.",
+  card->add(SwitchRow(Tr(L"Skip Intro"), Tr(L"Go straight to your library when the app starts."),
                       st.skipSplash, [](bool on) {
                         Ctl().user.settings.skipSplash = on;
                         Ctl().user.markDirty();
                       }));
-  card->add(SwitchRow(L"Enable Visualizer Tuning",
-                      L"Show the Visualizer Tuner controls in FX Studio.", st.visualizer.enabled,
-                      [](bool on) {
+  card->add(SwitchRow(Tr(L"Enable Visualizer Tuning"),
+                      Tr(L"Show the Visualizer Tuner controls in FX Studio."),
+                      st.visualizer.enabled, [](bool on) {
                         Ctl().user.settings.visualizer.enabled = on;
                         Ctl().user.markDirty();
                         Widget::invalidateLayout();
                       }));
   card->add(SwitchRow(
-      L"Visualizer Gradients",
-      L"Blend colours across the visualizer. Turn off to use shades of your accent colour.",
+      Tr(L"Visualizer Gradients"),
+      Tr(L"Blend colours across the visualizer. Turn off to use shades of your accent colour."),
       st.visualizerGradients, [](bool on) {
         Ctl().user.settings.visualizerGradients = on;
         Ctl().user.markDirty();

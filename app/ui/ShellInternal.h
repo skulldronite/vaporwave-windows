@@ -10,6 +10,7 @@
 #include "ui/Shell.h"
 #include "ui/TextInput.h"
 #include "ui/VisualizerTuning.h"
+#include "util/I18n.h"
 
 namespace cr {
 class NavButton : public Widget {
@@ -157,7 +158,7 @@ class PageHost : public Widget {
  public:
   explicit PageHost(Shell* s) : m_shell(s) {
     a11y.role = Role::Pane;
-    a11y.name = L"Content";
+    a11y.name = Tr(L"Content");
   }
   void paint(Painter& p) override {
     Rect const r = localBounds();

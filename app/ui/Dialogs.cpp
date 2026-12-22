@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/Controls.h"
 #include "ui/TextInput.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <cwchar>
@@ -101,7 +102,7 @@ class TextDialogWidget : public Widget {
     m_input->onEscape = [] { H()->closePopups(); };
     m_row = std::make_shared<Stack>(false);
     m_row->spacing = 8;
-    m_row->add(std::make_shared<Button>(L"Cancel", [] { H()->closePopups(); }, false));
+    m_row->add(std::make_shared<Button>(Tr(L"Cancel"), [] { H()->closePopups(); }, false));
     m_row->add(std::make_shared<Button>(okLabel, submit, true));
     add(m_input);
     add(m_row);

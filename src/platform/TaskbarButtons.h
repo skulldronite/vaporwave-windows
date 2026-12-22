@@ -20,6 +20,8 @@ class TaskbarButtons {
   // Called when Explorer announces the taskbar button exists ("TaskbarButtonCreated").
   void init(HWND hwnd);
   void setPlaying(bool playing);
+  // The language changed: the thumbnail button tooltips are written again.
+  void retranslate();
   // WM_COMMAND from a thumbnail button; returns the media command to run (or None).
   static MediaCommand fromCommand(WPARAM wParam);
 

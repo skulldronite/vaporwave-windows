@@ -4,6 +4,7 @@
 #include "audio/ExportAudio.h"
 #include "util/Apartment.h"
 #include "util/Text.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <chrono>
@@ -66,7 +67,7 @@ ExportEnvelope ReadExportWaveform(const Track& track, const std::atomic<bool>& c
   };
   while (!cancel.load()) {
     size_t const n = decoder->read(buffer.data(), buffer.size() / 2);
-    if (decoder->readFailed()) throw std::runtime_error("Could not read the waveform audio.");
+    if (decoder->readFailed()) throw std::runtime_error(Tr("Could not read the waveform audio."));
     if (!n) break;
     for (size_t i = 0; i < n; ++i) {
       size_t const bin = std::min(envelope.peaks.size() - 1,

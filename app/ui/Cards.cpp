@@ -4,6 +4,7 @@
 
 #include "ui/DefaultArt.h"
 #include "ui/Icons.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 
@@ -86,8 +87,8 @@ TrackRow::TrackRow() : m_img(std::make_shared<ImageView>(8.0f)) {
         if (onContext) onContext(m_more->toWindow(Point{.x = 0, .y = 36}));
       },
       false, L"Segoe Fluent Icons");
-  m_more->a11y.name = L"More";
-  m_more->tooltip = L"More";
+  m_more->a11y.name = Tr(L"More");
+  m_more->tooltip = Tr(L"More");
   add(m_more);
   a11y.role = Role::ListItem;
   focusable = true;
@@ -306,7 +307,7 @@ void TrackRow::setData(const ItemData& d, bool fav) {
   m_dur->setTextNoLayout(d.duration);
   m_fav = fav;
   a11y.name = d.title + L", " + d.subtitle;
-  if (m_number->visible) a11y.name = L"Track " + m_number->text() + L", " + a11y.name;
+  if (m_number->visible) a11y.name = Fmt(L"Track {}, {}", m_number->text(), a11y.name);
   m_key = d.imageKey;
   uint64_t const token = ++m_token;
   m_img->setBitmap(nullptr);

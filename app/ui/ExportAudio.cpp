@@ -9,6 +9,7 @@
 #include "ui/ExportDialog.h"
 #include "ui/TempoModes.h"
 #include "util/Text.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <chrono>
@@ -44,7 +45,7 @@ bool Parse(const std::wstring& text, double& value) {
 ExportDialog::ExportDialog(vw::Track track, Widget* parent) : m_parentDialog(parent) {
   shareModalBackdrop = true;
   a11y.role = Role::Pane;
-  a11y.name = L"Transformer";
+  a11y.name = Tr(L"Transformer");
   m_options.source = std::move(track);
   m_options.end = m_options.source.durationSec;
   m_trimEnd = m_options.end;
@@ -158,7 +159,7 @@ void ExportDialog::range(double start, double end, bool updateFields) {
   double const duration = m_options.source.durationSec;
   if (!std::isfinite(start) || !std::isfinite(end) || start < 0 || end > duration + .001 ||
       end - start < .01) {
-    status(L"Choose a start before the end, within the track duration.");
+    status(Tr(L"Choose a start before the end, within the track duration."));
     return;
   }
   if (std::abs(start - m_options.start) > .0005 || std::abs(end - m_options.end) > .0005)
@@ -184,7 +185,7 @@ void ExportDialog::readRange(bool normalize) {
   if (!m_start || !m_end) return;
   double start = 0, end = 0;
   if (!Parse(m_start->text(), start) || !Parse(m_end->text(), end)) {
-    if (normalize) status(L"Enter trim times as m:ss.mmm, or as seconds.");
+    if (normalize) status(Tr(L"Enter trim times as m:ss.mmm, or as seconds."));
     return;
   }
   if (normalize || (start >= 0 && end <= m_options.source.durationSec && end - start >= .01))
@@ -195,7 +196,7 @@ bool ExportDialog::prepareRange() {
   double a = 0, b = 0;
   if (!Parse(m_start->text(), a) || !Parse(m_end->text(), b) || a < 0 ||
       b > m_options.source.durationSec + .001 || b - a < .01) {
-    status(L"Enter a valid trim range before exporting.");
+    status(Tr(L"Enter a valid trim range before exporting."));
     return false;
   }
   range(a, b);
@@ -212,7 +213,7 @@ void ExportDialog::save() {
   m_options.destination = destination;
   m_options.protection = Ctl().user.settings.protection();
   if (!BackgroundExports().start(m_options)) {
-    H()->showToast(L"An audio export is already running. Wait for it or cancel it first.");
+    H()->showToast(Tr(L"An audio export is already running. Wait for it or cancel it first."));
     return;
   }
   // The job owns its snapshot and progress independently of all modal lifetimes.
@@ -232,7 +233,7 @@ void ExportDialog::complete() {
   try {
     auto result = m_job.get();
     if (result.cancelled)
-      status(L"Export cancelled. The original is unchanged.");
+      status(Tr(L"Export cancelled. The original is unchanged."));
     else {
       m_saved = true;
       succeeded = true;
@@ -249,11 +250,11 @@ void ExportDialog::complete() {
       m_showPresence.animateTo(1, 180);
       m_copyReveal->setOpen(true);
       updateCopy();
-      status(result.clippedSamples ? L"Copy saved. Some processed peaks exceeded full scale "
-                                     L"and were clipped."
-             : result.correctedFraction > 0 ? L"New copy saved with local MP3 peak protection. "
-                                              L"Your original is unchanged."
-                                            : L"New copy saved. Your original is unchanged.");
+      status(result.clippedSamples ? Tr(L"Copy saved. Some processed peaks exceeded full scale "
+                                     L"and were clipped.")
+             : result.correctedFraction > 0 ? Tr(L"New copy saved with local MP3 peak protection. "
+                                              L"Your original is unchanged.")
+                                            : Tr(L"New copy saved. Your original is unchanged."));
     }
   } catch (const vw::Mp3ProtectionError& e) {
     status(vw::Widen(e.what()));
@@ -283,7 +284,7 @@ void ExportDialog::poll() {
   // Rewind using the transport event rather than waiting for the displayed hint.
   if (m_device && m_preview->consumeTrackEnded()) {
     if (m_preview->consumeLoadFailed())
-      status(L"Could not read the preview audio.");
+      status(Tr(L"Could not read the preview audio."));
     else {
       m_preview->seek(m_copyPlayback ? 0 : m_options.start);
       if (!m_copyPlayback && m_trim && m_loop) m_preview->play();
@@ -315,8 +316,8 @@ void ExportDialog::poll() {
 
   if (m_busy)
     status(m_progress->checkingPeaks.load()
-               ? L"Checking MP3 peaks..."
-               : std::format(L"Exporting... {:.0f}%", m_progress->fraction.load() * 100));
+               ? Tr(L"Checking MP3 peaks...")
+               : Fmt(L"Exporting... {:.0f}%", m_progress->fraction.load() * 100));
   bool const waveReady =
       m_waveJob.valid() && m_waveJob.wait_for(std::chrono::seconds(0)) == std::future_status::ready;
   bool const done =
@@ -335,7 +336,7 @@ void ExportDialog::poll() {
           if (!envelope.peaks.empty())
             s->m_wave->setEnvelope(std::move(envelope.peaks), std::move(envelope.energy));
         } catch (...) {
-          s->status(L"Waveform unavailable. Preview and trim controls still work.");
+          s->status(Tr(L"Waveform unavailable. Preview and trim controls still work."));
         }
       }
       if (done) s->complete();
@@ -350,7 +351,7 @@ void ExportDialog::poll() {
 void ShowExportAudio(const vw::Track& track, Widget* parent) {
   if (!vw::CanExportAudio(track)) return;
   if ((track.channels != 1 && track.channels != 2) || track.durationSec <= 0) {
-    H()->showToast(L"Export Audio supports mono and stereo tracks with a known duration.");
+    H()->showToast(Tr(L"Export Audio supports mono and stereo tracks with a known duration."));
     return;
   }
   auto dialog = std::make_shared<ExportDialog>(track, parent);

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/SettingsInternal.h"
+#include "util/I18n.h"
 
 namespace cr::settings_detail {
 
@@ -9,8 +10,8 @@ void SettingsPage::buildLibrary() {
   card->padding = Insets(22, 18, 22, 20);
   card->spacing = 14;
   card->cross = Align::Stretch;
-  card->add(SectionHead(L"\xE838", L"Library"));
-  card->add(DimLabel(L"Music Folders"));
+  card->add(SectionHead(L"\xE838", Tr(L"Library")));
+  card->add(DimLabel(Tr(L"Music Folders")));
   m_folderList = std::make_shared<Stack>(true);
   m_folderList->spacing = 6;
   m_folderList->cross = Align::Stretch;
@@ -19,30 +20,30 @@ void SettingsPage::buildLibrary() {
   actions->spacing = 8;
   actions->cross = Align::Center;
   actions->add(std::make_shared<Button>(
-      L"Add Folder",
+      Tr(L"Add Folder"),
       [] {
         auto dirs = PickPaths(H()->hwnd(), true, false);
         if (!dirs.empty()) Ctl().addLibraryFolder(vw::Narrow(dirs[0]));
       },
       true));
   actions->add(std::make_shared<Button>(
-      L"Rescan",
+      Tr(L"Rescan"),
       [] {
         Ctl().lib.setFolders(Ctl().user.settings.folders);
         Ctl().lib.rescan(false);
-        H()->showToast(L"Scanning your library...");
+        H()->showToast(Tr(L"Scanning your library..."));
       },
       false));
   actions->add(std::make_shared<Button>(
-      L"Rebuild from Scratch",
+      Tr(L"Rebuild from Scratch"),
       [] {
-        ShowDialog(L"Rebuild library?",
-                   L"Every file is read again. This can take a minute for big libraries.",
-                   {{.label = L"Cancel", .primary = false, .onClick = nullptr},
-                    {.label = L"Rebuild", .primary = true, .onClick = [] {
+        ShowDialog(Tr(L"Rebuild library?"),
+                   Tr(L"Every file is read again. This can take a minute for big libraries."),
+                   {{.label = Tr(L"Cancel"), .primary = false, .onClick = nullptr},
+                    {.label = Tr(L"Rebuild"), .primary = true, .onClick = [] {
                        Ctl().lib.setFolders(Ctl().user.settings.folders);
                        Ctl().lib.rescan(true);
-                       H()->showToast(L"Rebuilding the library...");
+                       H()->showToast(Tr(L"Rebuilding the library..."));
                      }}});
       },
       false));
@@ -56,7 +57,8 @@ void SettingsPage::refreshFolders() {
   m_lastFolders = Ctl().user.settings.folders;
   m_folderList->clearChildren();
   if (m_lastFolders.empty())
-    m_folderList->add(DimLabel(L"No folders yet. Add the folder that holds your music.", 14, 400));
+    m_folderList->add(
+        DimLabel(Tr(L"No folders yet. Add the folder that holds your music."), 14, 400));
   for (const std::string& f : m_lastFolders) {
     auto const row = std::make_shared<Panel>(false, Panel::High, 12.0f);
     row->padding = Insets(14, 4, 6, 4);
@@ -72,8 +74,8 @@ void SettingsPage::refreshFolders() {
     auto const rm = std::make_shared<IconButton>(
         L"\xE711", 12.0f, 34.0f, [path = path] { Ctl().removeLibraryFolder(path); }, false,
         L"Segoe Fluent Icons");
-    rm->a11y.name = L"Remove folder " + vw::Widen(f);
-    rm->tooltip = L"Remove folder";
+    rm->a11y.name = Fmt(L"Remove folder {}", vw::Widen(f));
+    rm->tooltip = Tr(L"Remove folder");
     row->add(rm);
     m_folderList->add(row);
   }
@@ -85,10 +87,10 @@ void SettingsPage::refreshFolders() {
 void SettingsPage::updateScanInfo() {
   std::string s;
   if (Ctl().lib.scanning())
-    s = "Scanning... " + std::to_string(Ctl().lib.scanDone()) + " / " +
-        std::to_string(Ctl().lib.scanTotal());
+    s = Fmt("Scanning... {} / {}", Ctl().lib.scanDone(), Ctl().lib.scanTotal());
   else
-    s = std::to_string(Ctl().snap ? Ctl().snap->tracks.size() : 0) + " songs in your library";
+    s = TrN(static_cast<long long>(Ctl().snap ? Ctl().snap->tracks.size() : 0),
+            "{} song in your library", "{} songs in your library");
   std::wstring const w = vw::Widen(s);
   if (w != m_lastScan) {
     m_lastScan = w;

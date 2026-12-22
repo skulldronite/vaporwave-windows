@@ -6,6 +6,7 @@
 #include "ui/SettingsInternal.h"
 #include "ui/ShortcutEditor.h"
 #include "ui/TileGrid.h"
+#include "util/I18n.h"
 
 namespace cr::settings_detail {
 
@@ -41,7 +42,7 @@ std::shared_ptr<Widget> ShortcutTile(size_t action, const std::vector<vw::Shortc
       caps->add(std::make_shared<KeyCap>(parts[part]));
     }
   }
-  if (keys.empty()) caps->add(DimLabel(L"Unassigned", 12.5f, 400));
+  if (keys.empty()) caps->add(DimLabel(Tr(L"Unassigned"), 12.5f, 400));
   auto const name = DimLabel(vw::ShortcutName(action), 13.5f, 500);
   name->flex = 1;
   tile->add(name);
@@ -72,11 +73,10 @@ void SettingsPage::buildShortcuts() {
     else
       ShowShortcutEditor();
   }, false, L"Segoe Fluent Icons");
-  card->add(SectionHead(L"\xE765", L"Shortcuts", m_controlsEdit));
-  m_controlsPills = std::make_shared<Pills>(std::vector<std::wstring>{L"Keyboard", L"Controller"},
-                                            [this](int pick) {
-                                              m_controlsChoice = pick;
-                                            });
+  card->add(SectionHead(L"\xE765", Tr(L"Shortcuts"), m_controlsEdit));
+  m_controlsPills =
+      std::make_shared<Pills>(std::vector<std::wstring>{Tr(L"Keyboard"), Tr(L"Controller")},
+                              [this](int pick) { m_controlsChoice = pick; });
   card->add(m_controlsPills);
   m_shortcutGrid = std::make_shared<TileGrid>();
   m_shortcutGrid->minColumnWidth = 280;
@@ -99,7 +99,7 @@ void SettingsPage::showControls(bool controller, bool animate) {
   m_keyboardReveal->setOpen(!controller, animate);
   m_padReveal->setOpen(controller, animate);
   m_controlsPills->select(m_controlsShown);
-  std::wstring const label = controller ? L"Customize Controller" : L"Customize Shortcuts";
+  std::wstring const label = controller ? Tr(L"Customize Controller") : Tr(L"Customize Shortcuts");
   m_controlsEdit->a11y.name = m_controlsEdit->tooltip = label;
 }
 

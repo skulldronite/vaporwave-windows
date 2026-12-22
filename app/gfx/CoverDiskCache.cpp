@@ -5,6 +5,7 @@
 #include "gfx/CoverOwnership.h"
 
 #include "util/Log.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <atomic>
@@ -86,7 +87,7 @@ std::string CoverSignature(const std::string& path, uint64_t offset, uint32_t si
 }
 
 fs::path CoverDiskDir() {
-  return vw::AppDataDir() / L"cover-cache";
+  return vw::AppDataDir() / Tr(L"cover-cache");
 }
 
 bool CoverDiskLoad(const fs::path& dir, const std::string& signature, DecodedImage& out) {

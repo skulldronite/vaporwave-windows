@@ -5,6 +5,7 @@
 #include "library/TagReader.h"
 #include "util/Log.h"
 #include "util/Text.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <random>
@@ -310,7 +311,7 @@ void Controller::tick(double dt) {
   }
   if (audio.consumeLoadFailed()) {
     ++m_failStreak;
-    toast("Couldn't play \"" + cur.title + "\"");
+    toast(Fmt("Couldn't play \"{}\"", cur.title));
     if (m_failStreak < std::max(2, queue.size()) && queue.next()) {
       ++queueSerial;
       loadCurrent(true);

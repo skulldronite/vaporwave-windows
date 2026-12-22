@@ -10,6 +10,7 @@
 #include "util/File.h"
 #include "util/Log.h"
 #include "util/Text.h"
+#include "util/I18n.h"
 
 #include <dwmapi.h>
 #include <shellapi.h>
@@ -63,8 +64,9 @@ void Window::showPopup(std::shared_ptr<Widget> w, Point at, bool modal) {
     CollectFocusable(w.get(), f);
     if (!f.empty()) {
       auto const safe = std::ranges::find_if(f, [](Widget* control) {
-        return control->a11y.name == L"Cancel" || control->a11y.name == L"Keep Editing" ||
-               control->a11y.name == L"Go Back" || control->a11y.name == L"Return to Editor";
+        return control->a11y.name == Tr(L"Cancel") || control->a11y.name == Tr(L"Keep Editing") ||
+               control->a11y.name == Tr(L"Go Back") ||
+               control->a11y.name == Tr(L"Return to Editor");
       });
       setFocus(safe == f.end() ? f.back() : *safe);
     }

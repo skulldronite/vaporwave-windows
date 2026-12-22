@@ -5,6 +5,7 @@
 #include "core/App.h"
 #include "core/TrackRecovery.h"
 #include "util/Text.h"
+#include "util/I18n.h"
 #include <chrono>
 #include <future>
 
@@ -13,20 +14,29 @@ namespace {
 class DeleteTrackCard : public art_detail::ModalCard {
  public:
   explicit DeleteTrackCard(vw::Track track)
-      : ModalCard(IsNetworkTrack(Wide(track.path)) ? L"Permanently delete track?" : L"Delete Track?", 460), m_track(std::move(track)) {
+      : ModalCard(IsNetworkTrack(Wide(track.path)) ? Tr(L"Permanently delete track?")
+                                                   : Tr(L"Delete Track?"),
+                  460),
+        m_track(std::move(track)) {
     m_network = IsNetworkTrack(Wide(m_track.path));
-    auto text = DimLabel(m_network
-        ? L"Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?"
-        : L"Move this audio file to the Recycle Bin and remove it from your library, queue and playlists?", 14, 400);
+    auto text =
+        DimLabel(m_network ? Tr(L"Permanently delete this audio file from the network drive and "
+                                L"remove it from your library, queue and playlists?")
+                           : Tr(L"Move this audio file to the Recycle Bin and remove it from your "
+                                L"library, queue and playlists?"),
+                 14, 400);
     text->style.trim = false; add(text);
     auto title = DimLabel(Wide(m_track.title), 14, 650); title->style.trim = false; add(title);
     auto path = DimLabel(Wide(m_track.path), 12, 400); path->style.trim = false; add(path);
-    m_status = DimLabel(m_network
-        ? L"This file will not go to the Recycle Bin. It cannot be restored through Vaporwave or the Windows Recycle Bin."
-        : L"The file can be restored from the Windows Recycle Bin.", 12, 400);
+    m_status = DimLabel(m_network ? Tr(L"This file will not go to the Recycle Bin. It cannot be "
+                                       L"restored through Vaporwave or the Windows Recycle Bin.")
+                                  : Tr(L"The file can be restored from the Windows Recycle Bin."),
+                        12, 400);
     m_status->style.trim = false; add(m_status);
-    m_cancel = std::make_shared<Button>(L"Cancel", [] { H()->closePopups(); }, false);
-    m_delete = std::make_shared<Button>(m_network ? L"Delete Permanently" : L"Move to Recycle Bin", [this] { begin(); }, true);
+    m_cancel = std::make_shared<Button>(Tr(L"Cancel"), [] { H()->closePopups(); }, false);
+    m_delete = std::make_shared<Button>(
+        m_network ? Tr(L"Delete Permanently") : Tr(L"Move to Recycle Bin"), [this] { begin(); },
+        true);
     add(art_detail::ButtonRow({m_cancel, m_delete}));
   }
   bool captureKey(const KeyEvent& event) override {
@@ -38,7 +48,8 @@ class DeleteTrackCard : public art_detail::ModalCard {
     ModalCard::paint(painter);
     if (!m_busy || m_queued) return;
     m_queued = true;
-    auto weak = std::weak_ptr<DeleteTrackCard>(std::static_pointer_cast<DeleteTrackCard>(shared_from_this()));
+    auto weak = std::weak_ptr<DeleteTrackCard>(
+        std::static_pointer_cast<DeleteTrackCard>(shared_from_this()));
     H()->defer([weak] { if (auto card = weak.lock()) { card->m_queued = false; card->poll(); } });
   }
  private:
@@ -49,9 +60,13 @@ class DeleteTrackCard : public art_detail::ModalCard {
     if (m_current) {
       m_resume = Ctl().audio.playing(); m_position = Ctl().audio.position(); Ctl().audio.clear();
     }
-    m_started = NowMs(); m_status->setText(m_network ? L"Permanently deleting the network file..." : L"Moving file to the Recycle Bin..."); invalidate();
+    m_started = NowMs();
+    m_status->setText(m_network ? Tr(L"Permanently deleting the network file...")
+                                : Tr(L"Moving file to the Recycle Bin..."));
+    invalidate();
   }
-  void fail(std::wstring message = L"Could not delete this file. Nothing was removed from your library.") {
+  void fail(std::wstring message =
+                Tr(L"Could not delete this file. Nothing was removed from your library.")) {
     if (m_current && Ctl().hasCur && Ctl().cur.id == m_track.id)
       Ctl().audio.load(m_track.path, m_track.durationSec, m_position, m_resume);
     m_busy = false; m_delete->setEnabled(true); m_cancel->setEnabled(true);
@@ -67,7 +82,9 @@ class DeleteTrackCard : public art_detail::ModalCard {
       bool const network = m_network;
       try { m_job = std::async(std::launch::async, [path, network] {
         if (network) return PermanentlyDeleteNetworkTrack(path);
-        return TrackFileResult{RecycleLocalTrack(path), L"Could not move this file to the Recycle Bin. The original was kept."};
+        return TrackFileResult{
+            RecycleLocalTrack(path),
+            Tr(L"Could not move this file to the Recycle Bin. The original was kept.")};
       }); }
       catch (...) { fail(); return; }
     }
@@ -76,9 +93,16 @@ class DeleteTrackCard : public art_detail::ModalCard {
     }
     TrackFileResult result;
     try { result = m_job.get(); } catch (...) {}
-    if (!result.ok) { fail(result.error.empty() ? L"Could not delete this track. Nothing was removed from your library." : result.error); return; }
+    if (!result.ok) {
+      fail(result.error.empty()
+               ? Tr(L"Could not delete this track. Nothing was removed from your library.")
+               : result.error);
+      return;
+    }
     Ctl().trackDeleted(m_track, m_resume); H()->images().clear();
-    H()->closePopups(); H()->showToast(m_network ? L"Track permanently deleted" : L"Track moved to the Recycle Bin");
+    H()->closePopups();
+    H()->showToast(m_network ? Tr(L"Track permanently deleted")
+                             : Tr(L"Track moved to the Recycle Bin"));
   }
   vw::Track m_track;
   std::shared_ptr<Button> m_cancel, m_delete;

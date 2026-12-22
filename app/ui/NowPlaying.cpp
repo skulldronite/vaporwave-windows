@@ -8,6 +8,7 @@
 #include "ui/NowPlayingInternal.h"
 #include "ui/TrackList.h"
 #include "util/Text.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <cmath>
@@ -40,7 +41,7 @@ NowPlayingView::NowPlayingView() : m(std::make_unique<Impl>(*this)) {
   CurrentAccent().t = &m->accT;
   CurrentAccent().roles = [this] { return m->accentRoles(); };
   a11y.role = Role::Pane;
-  a11y.name = L"Now playing";
+  a11y.name = Tr(L"Now playing");
   focusTrap = true;  // while it covers the page, controller focus stays inside it
   visible = false;
   m->build();
@@ -221,7 +222,7 @@ void NowPlayingView::paint(Painter& p) {
       b->setTint(Color{.r = -1, .g = 0, .b = 0, .a = 1});
   }
   im.lyricsBtn->setActive(im.panelOpen && im.tab == 1);
-  im.lyricsBtn->tooltip = im.panelOpen && im.tab == 1 ? L"Close Lyrics" : L"Lyrics";
+  im.lyricsBtn->tooltip = im.panelOpen && im.tab == 1 ? Tr(L"Close Lyrics") : Tr(L"Lyrics");
   if (im.headerLyrics.moving()) invalidate();
   float const lyricsShown = im.lyricsAnim.value();
   im.lyricsBtn->visible = lyricsShown > 0.002f;

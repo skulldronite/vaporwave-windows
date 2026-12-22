@@ -4,6 +4,7 @@
 
 #include "ui/Widget.h"
 #include "util/Text.h"
+#include "util/I18n.h"
 
 #include <shlobj.h>
 
@@ -26,6 +27,6 @@ void ShowTrackInExplorer(const std::string& path) {
     }
   }
   CoTaskMemFree(item);
-  if (FAILED(result)) H()->showToast(L"Could not show this file in File Explorer");
+  if (FAILED(result)) H()->showToast(Tr(L"Could not show this file in File Explorer"));
 }
 }  // namespace cr
