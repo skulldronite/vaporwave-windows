@@ -4,6 +4,7 @@
 
 #include "json/json.hpp"
 #include "library/VisualizerJson.h"
+#include "util/I18n.h"
 #include "util/Log.h"
 #include "util/Text.h"
 
@@ -78,6 +79,9 @@ void UserData::load() {
       st.artColors = s.value("artColors", st.artColors);
       st.barArtColors = s.value("barArtColors", st.barArtColors);
       st.skipSplash = s.value("skipSplash", st.skipSplash);
+      if (const std::string language = s.value("language", st.language);
+          LanguageIndex(language) >= 0)
+        st.language = language;  // an unknown code keeps English
       st.artworkCacheMiB = static_cast<uint64_t>(
           std::clamp(s.value("artworkCacheMiB", int64_t{0}), int64_t{0}, int64_t{1048576}));
       st.volume = s.value("volume", st.volume);
@@ -208,6 +212,7 @@ void UserData::save() {
   s["artColors"] = st.artColors;
   s["barArtColors"] = st.barArtColors;
   s["skipSplash"] = st.skipSplash;
+  s["language"] = st.language;
   s["artworkCacheMiB"] = st.artworkCacheMiB;
   s["volume"] = st.volume;
   s["speed"] = st.speed;

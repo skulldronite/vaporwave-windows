@@ -10,6 +10,7 @@
 #include "ui/Window.h"
 #include "util/CommandLine.h"
 #include "util/Env.h"
+#include "util/I18n.h"
 #include "util/Log.h"
 #include "util/Text.h"
 
@@ -132,6 +133,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
   vw::Controller ctl;
   ctl.init(!testRun);  // tests do not consume first-launch defaults
   SetController(&ctl);
+  vw::SetLanguage(ctl.user.settings.language);
 
   int rc = 0;
   {

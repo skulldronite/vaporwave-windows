@@ -41,7 +41,8 @@ add_executable(
   SpectrumDetailTests.cpp
   ArchivedNetworkSpectrum.cpp
   NetworkProfileTests.cpp
-  SpectrumResponseTests.cpp)
+  SpectrumResponseTests.cpp
+  I18nTests.cpp)
 vw_apply_project_options(VaporwaveTests)
 target_link_libraries(VaporwaveTests PRIVATE VaporwaveUi)
 
@@ -73,6 +74,7 @@ foreach(
         accent
         tempo
         export-audio
+        i18n
         spectrum-detail)
   add_test(NAME "core.${suite}" COMMAND VaporwaveTests "${suite}")
   set_tests_properties("core.${suite}" PROPERTIES TIMEOUT 30 LABELS core)

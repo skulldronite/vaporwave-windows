@@ -52,6 +52,7 @@ struct Settings {
   ShortcutMap shortcuts = DefaultShortcuts();
   PadBindings padBindings = DefaultPadBindings();  // controller button for each command
   bool skipSplash = false;
+  std::string language = "en";  // the interface language (a code from vw::Languages())
   uint64_t artworkCacheMiB = 0;  // 0 = unlimited disk artwork; RAM remains bounded
   float volume = 0.85f;
   float speed = 1.0f;

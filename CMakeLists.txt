@@ -71,7 +71,8 @@ target_link_libraries(VaporwaveUi PUBLIC VaporwaveCore user32 gdi32 dxguid comdl
 add_executable(
   Vaporwave WIN32 "${PROJECT_SOURCE_DIR}/app/main.cpp" "${PROJECT_SOURCE_DIR}/app/app.rc"
                   "${PROJECT_SOURCE_DIR}/app/app.manifest")
-# Recompile embedded resources whenever the icon or a license text changes.
+file(GLOB VW_LANGUAGE_FILES CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/assets/lang/*.json")
+# Recompile embedded resources whenever the icon or a license text or a language file changes.
 set_property(SOURCE "${PROJECT_SOURCE_DIR}/app/app.rc" APPEND PROPERTY
              OBJECT_DEPENDS "${PROJECT_SOURCE_DIR}/assets/vaporwave.ico"
                             "${PROJECT_SOURCE_DIR}/assets/vaporwave-light.ico"
@@ -87,7 +88,8 @@ set_property(SOURCE "${PROJECT_SOURCE_DIR}/app/app.rc" APPEND PROPERTY
                             "${PROJECT_SOURCE_DIR}/third_party/json/LICENSE.MIT"
                             "${PROJECT_SOURCE_DIR}/third_party/signalsmith-stretch/LICENSE.txt"
                             "${PROJECT_SOURCE_DIR}/third_party/signalsmith-linear/LICENSE.txt"
-                            "${PROJECT_SOURCE_DIR}/third_party/stb/LICENSE")
+                            "${PROJECT_SOURCE_DIR}/third_party/stb/LICENSE"
+                            ${VW_LANGUAGE_FILES})
 vw_apply_project_options(Vaporwave)
 target_include_directories(Vaporwave PRIVATE "${PROJECT_SOURCE_DIR}/app")
 target_link_libraries(Vaporwave PRIVATE VaporwaveUi)
