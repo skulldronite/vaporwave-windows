@@ -14,6 +14,12 @@ using window_detail::VisibleTarget;
 using window_detail::Within;
 using window_detail::WindowRect;
 
+Widget* Window::navRoot() const {
+  if (!m_popups.empty()) return m_popups.back()->w.get();
+  Widget* const trap = window_detail::FindFocusTrap(m_root.get());
+  return trap ? trap : m_root.get();
+}
+
 bool Window::inputKey(KeyEvent e) {
   auto focus = m_focus ? m_focus->shared_from_this() : nullptr;
   for (auto* owner = focus.get(); owner; owner = owner->parent())
@@ -25,7 +31,7 @@ bool Window::inputKey(KeyEvent e) {
 }
 
 void Window::focusDirection(int dx, int dy) {
-  Widget* root = m_popups.empty() ? m_root.get() : m_popups.back()->w.get();
+  Widget* root = navRoot();
   if (!root) return;
   std::vector<Widget*> all;
   window_detail::CollectFocusable(root, all);
@@ -34,6 +40,7 @@ void Window::focusDirection(int dx, int dy) {
   for (auto* w : all) if (VisibleTarget(w, false) && w != m_focus) {
     candidates.push_back(w); rects.push_back(WindowRect(w));
   }
+  // Lost focus (hidden, removed, or outside the allowed area) is recovered by any direction.
   if (!m_focus || !Within(m_focus, root) || !VisibleTarget(m_focus)) {
     if (!candidates.empty()) setFocus(candidates.front());
     return;

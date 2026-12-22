@@ -41,6 +41,7 @@ NowPlayingView::NowPlayingView() : m(std::make_unique<Impl>(*this)) {
   CurrentAccent().roles = [this] { return m->accentRoles(); };
   a11y.role = Role::Pane;
   a11y.name = L"Now playing";
+  focusTrap = true;  // while it covers the page, controller focus stays inside it
   visible = false;
   m->build();
 }

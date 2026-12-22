@@ -102,7 +102,7 @@ void Window::forget(Widget* w) {
 
 void Window::focusNext(bool back) {
   std::vector<Widget*> list;
-  CollectFocusable(m_popups.empty() ? m_root.get() : m_popups.back()->w.get(), list);
+  CollectFocusable(navRoot(), list);
   if (list.empty()) return;
   size_t i = 0;
   bool found = false;

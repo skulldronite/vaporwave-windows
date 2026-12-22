@@ -82,6 +82,16 @@ bool TextInput::key(const KeyEvent& event) {
   if (event.vk != VK_LEFT && event.vk != VK_RIGHT && event.vk != VK_HOME &&
       event.vk != VK_END && event.vk != VK_BACK) return false;
   ensureEdit();
+  if (event.vk == VK_LEFT || event.vk == VK_RIGHT) {
+    // At the edge of the text there is nowhere left for the caret to go: let focus move on, so a
+    // controller can never be trapped inside the field.
+    DWORD first = 0, last = 0;
+    SendMessageW(m_edit, EM_GETSEL, reinterpret_cast<WPARAM>(&first),
+                 reinterpret_cast<LPARAM>(&last));
+    auto const length = static_cast<DWORD>(GetWindowTextLengthW(m_edit));
+    if (event.vk == VK_LEFT && first == 0 && last == 0) return false;
+    if (event.vk == VK_RIGHT && first >= length && last >= length) return false;
+  }
   SendMessageW(m_edit, WM_KEYDOWN, event.vk, 0);
   if (event.vk == VK_BACK) character(L'\b');
   return true;
