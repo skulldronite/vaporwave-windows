@@ -255,6 +255,13 @@
     ["Your Library Is Empty", "உங்கள் நூலகம் காலியாக உள்ளது"],
     ["Your Playlists", "உங்கள் பிளேலிஸ்ட்கள்"],
     ["Your changes have not been saved to the audio file.", "உங்கள் மாற்றங்கள் ஆடியோ கோப்பில் சேமிக்கப்படவில்லை."],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      {"parts": [
+        "உங்கள் அமைப்புகள் கோப்பை வேறொரு நிரல் பயன்படுத்துகிறது, எனவே மாற்றங்கள் சேமிக்கப்படாது. மீண்டும் முயல ",
+        "Vaporwave-ஐ மறுதொடக்கம் செய்யவும்."
+      ]}
+    ],
     ["Z to A", "Z முதல் A வரை"],
     ["Zoom", "பெரிதாக்கு"],
     ["matching your search", "உங்கள் தேடலுடன் பொருந்தும்"],

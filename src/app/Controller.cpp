@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <random>
 #include <ranges>
+#include <utility>
 
 namespace vw {
 
@@ -58,7 +59,9 @@ void Controller::init(bool realLaunch) {
   m_audioMissing = !openAudio();
   applySettingsToEngine();
   restoreLastSession();
-  lib.rescan(false);
+  m_warnUnsaved = user.saveBlocked();
+  // without the settings the folder list is unknown: keep the cached library as it is
+  if (!user.saveBlocked()) lib.rescan(false);
 }
 
 void Controller::shutdown() {
@@ -304,6 +307,9 @@ void Controller::tick(double dt) {
     }
   }
   audio.setProtectionSettings(user.settings.protection());
+  if (std::exchange(m_warnUnsaved, false))  // here, once the window can show it
+    toast(Tr("Your settings file is in use by another program, so changes will not be saved. "
+             "Restart Vaporwave to try again."));
   creditPlayback();  // account for delivered audio before advancing an ended queue occurrence
   if (m_smtc != nullptr) {
     MediaCommand const c = m_smtc->poll();

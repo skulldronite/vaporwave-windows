@@ -246,6 +246,13 @@
     ["Your Library Is Empty", "Ваша медиатека пуста"],
     ["Your Playlists", "Ваши плейлисты"],
     ["Your changes have not been saved to the audio file.", "Ваши изменения не были сохранены в аудиофайл."],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      {"parts": [
+        "Файл настроек занят другой программой, поэтому изменения не будут сохранены. Перезапустите Vaporwave, ",
+        "чтобы повторить попытку."
+      ]}
+    ],
     ["Z to A", "От Я до А"],
     ["Zoom", "Масштаб"],
     ["matching your search", "по вашему запросу"],

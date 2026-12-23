@@ -234,6 +234,13 @@
     ["Your Library Is Empty", "Thư viện của bạn trống"],
     ["Your Playlists", "Danh sách phát của bạn"],
     ["Your changes have not been saved to the audio file.", "Các thay đổi của bạn chưa được lưu vào tệp âm thanh."],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      {"parts": [
+        "Tệp cài đặt của bạn đang được một chương trình khác sử dụng nên các thay đổi sẽ không được lưu. Khởi ",
+        "động lại Vaporwave để thử lại."
+      ]}
+    ],
     ["Z to A", "Z đến A"],
     ["Zoom", "Thu phóng"],
     ["matching your search", "khớp với tìm kiếm của bạn"],

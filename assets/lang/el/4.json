@@ -276,6 +276,13 @@
     ["Your Library Is Empty", "Η βιβλιοθήκη σας είναι κενή"],
     ["Your Playlists", "Οι λίστες αναπαραγωγής σας"],
     ["Your changes have not been saved to the audio file.", "Οι αλλαγές σας δεν έχουν αποθηκευτεί στο αρχείο ήχου."],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      {"parts": [
+        "Το αρχείο ρυθμίσεων χρησιμοποιείται από άλλο πρόγραμμα, οπότε οι αλλαγές δεν θα αποθηκευτούν. ",
+        "Επανεκκινήστε το Vaporwave για να δοκιμάσετε ξανά."
+      ]}
+    ],
     ["Z to A", "Ω έως Α"],
     ["Zoom", "Ζουμ"],
     ["matching your search", "που ταιριάζουν με την αναζήτησή σας"],

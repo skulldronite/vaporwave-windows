@@ -252,6 +252,13 @@
     ["Your Library Is Empty", "A könyvtárad üres"],
     ["Your Playlists", "A lejátszási listáid"],
     ["Your changes have not been saved to the audio file.", "A módosításaid nem lettek elmentve a hangfájlba."],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      {"parts": [
+        "A beállításfájlt egy másik program használja, ezért a módosítások nem lesznek mentve. Indítsd újra a ",
+        "Vaporwave-et az újrapróbáláshoz."
+      ]}
+    ],
     ["Z to A", "Z–A"],
     ["Zoom", "Nagyítás"],
     ["matching your search", "amelyek megfelelnek a keresésednek"],

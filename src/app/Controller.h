@@ -119,6 +119,7 @@ class Controller {
   int m_failStreak = 0;
   double m_lastSavedPos = 0;
   bool m_muted = false;
+  bool m_warnUnsaved = false;
   bool m_audioMissing = false;  // no sound device could be opened yet
   float m_preMuteVolume = 0.85f;
   bool m_wasPlaying = false;

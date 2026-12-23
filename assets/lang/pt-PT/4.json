@@ -261,6 +261,13 @@
       "Your changes have not been saved to the audio file.",
       "As suas alterações não foram guardadas no ficheiro de áudio."
     ],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      {"parts": [
+        "O ficheiro de definições está a ser usado por outro programa, por isso as alterações não serão ",
+        "guardadas. Reinicie o Vaporwave para tentar novamente."
+      ]}
+    ],
     ["Z to A", "Z a A"],
     ["Zoom", "Zoom"],
     ["matching your search", "que correspondem à sua pesquisa"],

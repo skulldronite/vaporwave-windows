@@ -237,6 +237,13 @@
     ["Your Library Is Empty", "Pustaka Anda kosong"],
     ["Your Playlists", "Daftar putar Anda"],
     ["Your changes have not been saved to the audio file.", "Perubahan Anda belum disimpan ke file audio."],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      {"parts": [
+        "File pengaturan Anda sedang dipakai program lain, jadi perubahan tidak akan disimpan. Mulai ulang ",
+        "Vaporwave untuk mencoba lagi."
+      ]}
+    ],
     ["Z to A", "Z sampai A"],
     ["Zoom", "Zoom"],
     ["matching your search", "yang cocok dengan pencarian Anda"],

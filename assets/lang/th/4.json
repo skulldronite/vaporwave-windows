@@ -219,6 +219,10 @@
     ["Your Library Is Empty", "คลังของคุณว่างเปล่า"],
     ["Your Playlists", "เพลย์ลิสต์ของคุณ"],
     ["Your changes have not been saved to the audio file.", "การเปลี่ยนแปลงของคุณยังไม่ได้บันทึกลงในไฟล์เสียง"],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      "โปรแกรมอื่นกำลังใช้ไฟล์การตั้งค่าของคุณอยู่ การเปลี่ยนแปลงจึงจะไม่ถูกบันทึก เปิด Vaporwave ใหม่เพื่อลองอีกครั้ง"
+    ],
     ["Z to A", "Z ถึง A"],
     ["Zoom", "ซูม"],
     ["matching your search", "ที่ตรงกับการค้นหาของคุณ"],

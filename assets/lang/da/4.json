@@ -234,6 +234,13 @@
     ["Your Library Is Empty", "Dit bibliotek er tomt"],
     ["Your Playlists", "Dine afspilningslister"],
     ["Your changes have not been saved to the audio file.", "Dine ændringer er ikke gemt i lydfilen."],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      {"parts": [
+        "Din indstillingsfil bruges af et andet program, så ændringer bliver ikke gemt. Genstart Vaporwave for ",
+        "at prøve igen."
+      ]}
+    ],
     ["Z to A", "Å til A"],
     ["Zoom", "Zoom"],
     ["matching your search", "der matcher din søgning"],

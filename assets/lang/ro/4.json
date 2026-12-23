@@ -252,6 +252,13 @@
     ["Your Library Is Empty", "Biblioteca ta este goală"],
     ["Your Playlists", "Listele tale de redare"],
     ["Your changes have not been saved to the audio file.", "Modificările tale nu au fost salvate în fișierul audio."],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      {"parts": [
+        "Fișierul de setări este folosit de alt program, așa că modificările nu vor fi salvate. Reporniți ",
+        "Vaporwave pentru a încerca din nou."
+      ]}
+    ],
     ["Z to A", "Z–A"],
     ["Zoom", "Zoom"],
     ["matching your search", "care se potrivesc căutării"],

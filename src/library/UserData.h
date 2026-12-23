@@ -95,6 +95,9 @@ class UserData {
   // Only a real app launch consumes onboarding; test launches may load/save without doing so.
   void initializeFirstLaunch();
   [[nodiscard]] bool playIntro() const { return m_firstLaunchIntro || !settings.skipSplash; }
+  // True when an existing settings file could not be opened: this session then writes nothing, so
+  // the file is still whole at the next launch.
+  [[nodiscard]] bool saveBlocked() const { return m_saveBlocked; }
   void markDirty() {
     m_dirty = true;
     m_dirtySince = nowMs();
@@ -127,6 +130,7 @@ class UserData {
  private:
   static int64_t nowMs();
   bool m_dirty = false;
+  bool m_saveBlocked = false;
   bool m_startupInitialized = false;
   bool m_firstLaunchIntro = false;
   int64_t m_dirtySince = 0;

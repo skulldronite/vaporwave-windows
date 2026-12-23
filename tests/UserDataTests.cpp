@@ -255,6 +255,39 @@ void SaveSurvivesInvalidText() {
   Check(loaded.recents.size() == 1, "one bad byte cannot stop the whole file being saved");
 }
 
+// Another program (antivirus, backup) holding the file at launch must not cost the user everything.
+void LockedSettingsFileIsNotReplaced() {
+  std::string const original = R"({"settings":{"volume":0.25}})";
+  ResetState(original);
+  UserData user;
+  {
+    HANDLE const lock = CreateFileW((TestPath("state.json")).c_str(), GENERIC_READ, 0,
+                                    nullptr, OPEN_EXISTING, 0, nullptr);
+    Check(lock != INVALID_HANDLE_VALUE, "settings file locked");
+    user.load();
+    CloseHandle(lock);
+  }
+  user.initializeFirstLaunch();
+  user.settings.volume = 0.9f;
+  user.save();
+  Check(user.saveBlocked() && !user.playIntro(), "a file that could not be read is left alone");
+  Check(ReadText(TestPath("state.json")) == original, "nothing was written over it");
+}
+
+void EveryDamagedFileIsKept() {
+  ResetState("first damage");
+  std::filesystem::remove(TestPath("state.json.broken"));
+  std::filesystem::remove(TestPath("state.json.broken.2"));
+  UserData first;
+  first.load();
+  WriteText(TestPath("state.json"), "second damage");
+  UserData second;
+  second.load();
+  Check(ReadText(TestPath("state.json.broken")) == "first damage" &&
+            ReadText(TestPath("state.json.broken.2")) == "second damage",
+        "a later damaged file does not overwrite an earlier copy");
+}
+
 void PlaylistEditsAndDuplicateOccurrences() {
   UserData user;
   const uint64_t id = user.createPlaylist("  Road trip  ");
@@ -368,6 +401,8 @@ std::span<const Case> UserDataCases() {
       {.name = "legacy-migration", .run = LegacySettingsMigration},
       {.name = "failed-save", .run = FailedSavePreservesPreviousFile},
       {.name = "invalid-text-save", .run = SaveSurvivesInvalidText},
+      {.name = "locked-file", .run = LockedSettingsFileIsNotReplaced},
+      {.name = "damaged-copies", .run = EveryDamagedFileIsKept},
       {.name = "playlist-edits", .run = PlaylistEditsAndDuplicateOccurrences},
       {.name = "artwork-lifecycle", .run = ArtworkLifecycle},
       {.name = "favourites-history-recents", .run = FavouritesHistoryAndRecents}};

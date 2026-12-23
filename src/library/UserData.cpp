@@ -17,6 +17,7 @@
 #include <cstddef>
 #include <fstream>
 #include <iterator>
+#include <thread>
 #include <utility>
 
 namespace vw {
@@ -35,11 +36,36 @@ fs::path StatePath() {
   return AppDataDir() / L"state.json";
 }
 
+// A name no earlier damaged file has: state.json.broken, then .broken.2, .broken.3 ...
+fs::path BrokenCopyPath() {
+  fs::path const first = AppDataDir() / L"state.json.broken";
+  fs::path path = first;
+  std::error_code ec;
+  for (int n = 2; fs::exists(path, ec); ++n) {
+    path = first;
+    path += L"." + std::to_wstring(n);
+  }
+  return path;
+}
+
 }  // namespace
 
 void UserData::load() {
   std::ifstream f(StatePath(), std::ios::binary);
-  if (!f) return;
+  std::error_code missing;
+  // an antivirus or backup program holding the file usually lets go within moments
+  for (int attempt = 0; !f && attempt < 10 && fs::exists(StatePath(), missing); ++attempt) {
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    f.open(StatePath(), std::ios::binary);
+  }
+  if (!f) {
+    m_saveBlocked = fs::exists(StatePath(), missing);
+    if (m_saveBlocked) {
+      Log("state.json is in use and cannot be read; nothing will be saved this session");
+      settings.skipSplash = true;  // let the warning be seen at once
+    }
+    return;
+  }
   try {
     json j = json::parse(f);
     // An existing pre-marker state belongs to an established user. Preserve their choices.
@@ -195,11 +221,12 @@ void UserData::load() {
     // Keep the broken file around for inspection instead of silently overwriting it.
     f.close();  // Windows cannot rename the file while this input stream holds it open.
     std::error_code ec;
-    fs::rename(StatePath(), AppDataDir() / L"state.json.broken", ec);
+    fs::rename(StatePath(), BrokenCopyPath(), ec);
   }
 }
 
 void UserData::save() {
+  if (m_saveBlocked) return;
   json j;
   j["startupInitialized"] = m_startupInitialized;
   json s;
@@ -299,7 +326,7 @@ void UserData::flushIfDue() {
 }
 
 void UserData::initializeFirstLaunch() {
-  if (m_startupInitialized) return;
+  if (m_startupInitialized || m_saveBlocked) return;
   m_startupInitialized = true;
   m_firstLaunchIntro = true;
   settings.skipSplash = true;

@@ -231,6 +231,13 @@
     ["Your Library Is Empty", "आपकी लाइब्रेरी खाली है"],
     ["Your Playlists", "आपकी प्लेलिस्ट"],
     ["Your changes have not been saved to the audio file.", "आपके बदलाव ऑडियो फ़ाइल में सहेजे नहीं गए हैं।"],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      {"parts": [
+        "आपकी सेटिंग्स फ़ाइल किसी दूसरे प्रोग्राम में इस्तेमाल हो रही है, इसलिए बदलाव सहेजे नहीं जाएँगे। फिर से ",
+        "कोशिश करने के लिए Vaporwave को दोबारा शुरू करें।"
+      ]}
+    ],
     ["Z to A", "Z से A"],
     ["Zoom", "ज़ूम"],
     ["matching your search", "आपकी खोज से मेल खाते"],

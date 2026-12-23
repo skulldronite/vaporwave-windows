@@ -189,6 +189,10 @@
     ["Your Library Is Empty", "ライブラリは空です"],
     ["Your Playlists", "あなたのプレイリスト"],
     ["Your changes have not been saved to the audio file.", "変更は音声ファイルに保存されていません。"],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      "設定ファイルが別のプログラムで使用中のため、変更は保存されません。もう一度試すには Vaporwave を再起動してください。"
+    ],
     ["Z to A", "Z～A"],
     ["Zoom", "ズーム"],
     ["matching your search", "検索に一致する"],

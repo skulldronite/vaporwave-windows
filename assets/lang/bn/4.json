@@ -228,6 +228,13 @@
     ["Your Library Is Empty", "আপনার লাইব্রেরি খালি"],
     ["Your Playlists", "আপনার প্লেলিস্ট"],
     ["Your changes have not been saved to the audio file.", "আপনার পরিবর্তন অডিও ফাইলে সংরক্ষিত হয়নি।"],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      {"parts": [
+        "আপনার সেটিংস ফাইল অন্য একটি প্রোগ্রাম ব্যবহার করছে, তাই পরিবর্তনগুলো সংরক্ষিত হবে না। আবার চেষ্টা করতে ",
+        "Vaporwave পুনরায় চালু করুন।"
+      ]}
+    ],
     ["Z to A", "Z থেকে A"],
     ["Zoom", "জুম"],
     ["matching your search", "আপনার অনুসন্ধানের সাথে মিলে যায়"],

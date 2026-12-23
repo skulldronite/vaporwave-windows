@@ -258,6 +258,13 @@
     ["Your Library Is Empty", "Tu biblioteca está vacía"],
     ["Your Playlists", "Tus listas"],
     ["Your changes have not been saved to the audio file.", "Tus cambios no se han guardado en el archivo de audio."],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      {"parts": [
+        "Otro programa está usando tu archivo de ajustes, así que los cambios no se guardarán. Reinicia ",
+        "Vaporwave para intentarlo de nuevo."
+      ]}
+    ],
     ["Z to A", "De la Z a la A"],
     ["Zoom", "Zoom"],
     ["matching your search", "que coinciden con tu búsqueda"],

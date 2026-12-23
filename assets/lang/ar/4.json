@@ -219,6 +219,10 @@
     ["Your Library Is Empty", "مكتبتك فارغة"],
     ["Your Playlists", "قوائم التشغيل الخاصة بك"],
     ["Your changes have not been saved to the audio file.", "لم تُحفظ تغييراتك في الملف الصوتي."],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      "ملف الإعدادات قيد الاستخدام من قِبل برنامج آخر، لذا لن تُحفظ التغييرات. أعد تشغيل Vaporwave للمحاولة مرة أخرى."
+    ],
     ["Z to A", "من Z إلى A"],
     ["Zoom", "التكبير"],
     ["matching your search", "تطابق بحثك"],

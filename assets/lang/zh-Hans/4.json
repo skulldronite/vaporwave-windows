@@ -168,6 +168,10 @@
     ["Your Library Is Empty", "你的资料库是空的"],
     ["Your Playlists", "你的播放列表"],
     ["Your changes have not been saved to the audio file.", "你的更改尚未保存到音频文件中。"],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      "设置文件正被其他程序使用，因此更改不会保存。请重新启动 Vaporwave 再试一次。"
+    ],
     ["Z to A", "Z 到 A"],
     ["Zoom", "缩放"],
     ["matching your search", "与你的搜索匹配"],

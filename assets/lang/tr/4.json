@@ -243,6 +243,13 @@
     ["Your Library Is Empty", "Kitaplığınız boş"],
     ["Your Playlists", "Çalma listeleriniz"],
     ["Your changes have not been saved to the audio file.", "Değişiklikleriniz ses dosyasına kaydedilmedi."],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      {"parts": [
+        "Ayar dosyanız başka bir program tarafından kullanılıyor, bu yüzden değişiklikler kaydedilmeyecek. ",
+        "Yeniden denemek için Vaporwave’i yeniden başlatın."
+      ]}
+    ],
     ["Z to A", "Z'den A'ya"],
     ["Zoom", "Yakınlaştırma"],
     ["matching your search", "aramanızla eşleşen"],

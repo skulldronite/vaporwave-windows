@@ -237,6 +237,13 @@
     ["Your Library Is Empty", "Kirjastosi on tyhjä"],
     ["Your Playlists", "Soittolistasi"],
     ["Your changes have not been saved to the audio file.", "Muutoksiasi ei ole tallennettu äänitiedostoon."],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      {"parts": [
+        "Toinen ohjelma käyttää asetustiedostoasi, joten muutoksia ei tallenneta. Yritä uudelleen käynnistämällä ",
+        "Vaporwave uudelleen."
+      ]}
+    ],
     ["Z to A", "Ö–A"],
     ["Zoom", "Zoomaus"],
     ["matching your search", "hakuasi vastaavat"],

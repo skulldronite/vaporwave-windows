@@ -234,6 +234,10 @@
     ["Your Library Is Empty", "Vaše knihovna je prázdná"],
     ["Your Playlists", "Vaše playlisty"],
     ["Your changes have not been saved to the audio file.", "Vaše změny nebyly uloženy do zvukového souboru."],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      "Soubor s nastavením používá jiný program, takže změny se neuloží. Zkuste to znovu po restartování Vaporwave."
+    ],
     ["Z to A", "Z až A"],
     ["Zoom", "Zoom"],
     ["matching your search", "odpovídající vašemu hledání"],
