@@ -3,6 +3,7 @@
 #include "library/Library.h"
 #include "library/TagReader.h"
 #include "util/Apartment.h"
+#include "util/File.h"
 #include "util/Log.h"
 #include "util/Text.h"
 
@@ -14,6 +15,7 @@
 #include <optional>
 #include <stdexcept>
 #include <unordered_set>
+#include <utility>
 
 namespace vw {
 namespace fs = std::filesystem;
@@ -30,6 +32,21 @@ int64_t CreationUnixSeconds(const fs::path& p) {
   return static_cast<int64_t>(u.QuadPart / 10000000ULL) - 11644473600LL;
 }
 
+// Songs of a folder that could not be read this time (a share that is offline, a drive that is
+// unplugged) stay as they were, so the library and its cache are not emptied. A song whose folder
+// is unknown (a cache from an older version) is kept too.
+std::vector<Track> TracksToKeep(const LibrarySnapshot* previous,
+                                const std::unordered_set<std::string>& unread,
+                                const std::unordered_set<std::string>& seen) {
+  std::vector<Track> kept;
+  if (previous == nullptr || unread.empty()) return kept;
+  for (const Track& t : previous->tracks) {
+    if (!t.folder.empty() && !unread.contains(t.folder)) continue;
+    if (!seen.contains(Lower(t.path))) kept.push_back(t);
+  }
+  return kept;
+}
+
 }  // namespace
 
 void Library::scanThread(bool full) {
@@ -43,7 +60,7 @@ void Library::scanThread(bool full) {
   {
     std::scoped_lock const lock(m_mutex);
     folders = m_folders;
-    if (!full) prior = m_snapshot;
+    prior = m_snapshot;  // a full rescan too: it falls back on this when a file cannot be read
   }
   auto const cached = [&prior](TrackId id) -> const Track* {
     return prior ? prior->find(id) : nullptr;
@@ -53,14 +70,19 @@ void Library::scanThread(bool full) {
     fs::path path;
     uint64_t size{};
     int64_t mtime{};
+    const std::string* folder{};
   };
   std::vector<Item> items;
   std::unordered_set<std::string> seen;
+  std::unordered_set<std::string> unread;  // folders that could not be listed completely
   std::error_code ec;
   for (const std::string& folder : folders) {
     if (m_cancel) break;
     fs::path const root = PathFromUtf8(folder);
-    if (!fs::exists(root, ec)) continue;
+    if (!fs::exists(root, ec)) {
+      unread.insert(folder);
+      continue;
+    }
     fs::recursive_directory_iterator it(root, fs::directory_options::skip_permission_denied, ec),
         end;
     for (; !ec && it != end; it.increment(ec)) {
@@ -70,7 +92,7 @@ void Library::scanThread(bool full) {
       std::wstring ext = it->path().extension().wstring();
       std::ranges::transform(ext, ext.begin(),
                              [](wchar_t ch) { return static_cast<wchar_t>(towlower(ch)); });
-      if (!IsScannableExtension(ext)) continue;
+      if (!IsScannableExtension(ext) || IsOwnWorkingCopy(it->path())) continue;
       Item item;
       item.path = fs::weakly_canonical(it->path(), e2);
       if (e2) continue;
@@ -79,10 +101,14 @@ void Library::scanThread(bool full) {
       if (e2) continue;
       item.mtime = static_cast<int64_t>(it->last_write_time(e2).time_since_epoch().count());
       if (e2) continue;
+      item.folder = &folder;
       items.push_back(std::move(item));
     }
+    // a connection that drops part way ends the listing early
+    if (ec || !fs::exists(root, ec)) unread.insert(folder);
     ec.clear();
   }
+  std::vector<Track> const kept = TracksToKeep(prior.get(), unread, seen);
   m_scanTotal = static_cast<int>(items.size());
 
   const bool progressive = !prior || prior->tracks.empty();
@@ -106,26 +132,29 @@ void Library::scanThread(bool full) {
         const Item& it = items[i];
         TrackId const id = Fnv1a64(Lower(PathToUtf8(it.path)));
         const Track* const c = cached(id);
-        if (c != nullptr && c->sizeBytes == it.size && c->mtime == it.mtime) {
+        if (!full && c != nullptr && c->sizeBytes == it.size && c->mtime == it.mtime) {
           results[i] = *c;
         } else {
           Track t;
           if (ReadTrackInfo(it.path, t, true)) {
             t.sizeBytes = it.size;
             t.mtime = it.mtime;
-            t.dateAdded = (c != nullptr && c->dateAdded) ? c->dateAdded
-                                                         : CreationUnixSeconds(it.path);
+            t.dateAdded =
+                (c != nullptr && c->dateAdded) ? c->dateAdded : CreationUnixSeconds(it.path);
             if (t.dateAdded == 0)
               t.dateAdded =
                   static_cast<int64_t>(std::chrono::duration_cast<std::chrono::seconds>(
                                            std::chrono::system_clock::now().time_since_epoch())
                                            .count());
             results[i] = std::move(t);
+          } else if (c != nullptr && !OpenFile(it.path, L"rb").file) {
+            results[i] = *c;  // cannot be opened just now: keep what is known
           } else {
             Log("skipped (unreadable/unsupported): {}", PathToUtf8(it.path).c_str());
           }
           ++parsed;
         }
+        if (results[i]) results[i]->folder = *it.folder;
         ready[i].store(1, std::memory_order_release);
         ++m_scanDone;
       }
@@ -158,10 +187,10 @@ void Library::scanThread(bool full) {
            waited += std::chrono::milliseconds(50))
         std::this_thread::sleep_for(std::chrono::milliseconds(50));
       int const done = m_scanDone.load();
-      if (done >= static_cast<int>(items.size())) break;  // the final snapshot follows
+      if (std::cmp_greater_equal(done, items.size())) break;  // the final snapshot follows
       if (done < 48 || done == published) continue;
       auto const begin = std::chrono::steady_clock::now();
-      std::vector<Track> partial;
+      std::vector<Track> partial = kept;
       for (size_t i = 0; i < items.size(); ++i)
         if (ready[i].load(std::memory_order_acquire) != 0) {
           const auto& result = results[i];
@@ -179,8 +208,8 @@ void Library::scanThread(bool full) {
   if (workerError) std::rethrow_exception(workerError);
 
   if (!m_cancel) {
-    std::vector<Track> tracks;
-    tracks.reserve(results.size());
+    std::vector<Track> tracks = kept;
+    tracks.reserve(results.size() + kept.size());
     for (auto& r : results)
       if (r) tracks.push_back(std::move(*r));
     auto const snap = BuildSnapshot(std::move(tracks), ++m_version);

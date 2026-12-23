@@ -26,12 +26,23 @@ inline bool LegacyEditHost() {
 }
 inline double Time() {
   return std::chrono::duration<double, std::milli>(
-             std::chrono::steady_clock::now().time_since_epoch()).count();
+             std::chrono::steady_clock::now().time_since_epoch())
+      .count();
 }
-inline thread_local double until = 0;
-inline bool Active() { return Enabled() && Time() < until; }
+// Tracing stays on until this time, set by the last interesting message.
+inline double& TraceUntil() {
+  static thread_local double value = 0;
+  return value;
+}
+inline bool Active() {
+  return Enabled() && Time() < TraceUntil();
+}
 class Step {
  public:
+  Step(const Step&) = delete;
+  Step& operator=(const Step&) = delete;
+  Step(Step&&) = delete;
+  Step& operator=(Step&&) = delete;
   explicit Step(const char* label) : name(label), start(Active() ? Time() : 0) {
     if (start != 0) vw::Log("window-trace {:.3f}: {} enter", start, name);
   }
@@ -39,27 +50,42 @@ class Step {
     if (start != 0)
       vw::Log("window-trace {:.3f}: {} exit ({:.3f} ms)", Time(), name, Time() - start);
   }
+
  private:
   const char* name;
   double start;
 };
 class Message {
  public:
+  Message(const Message&) = delete;
+  Message& operator=(const Message&) = delete;
+  Message(Message&&) = delete;
+  Message& operator=(Message&&) = delete;
   Message(HWND window, UINT id, WPARAM param) : hwnd(window), message(id) {
     if (!Enabled()) return;
-    if (message == WM_NCLBUTTONDOWN || message == WM_SYSCOMMAND) until = Time() + 1500;
+    if (message == WM_NCLBUTTONDOWN || message == WM_SYSCOMMAND) TraceUntil() = Time() + 1500;
     switch (message) {
-      case WM_NCLBUTTONDOWN: case WM_NCLBUTTONUP: case WM_SYSCOMMAND:
-      case WM_WINDOWPOSCHANGING: case WM_WINDOWPOSCHANGED: case WM_NCCALCSIZE:
-      case WM_SIZE: case WM_NCPAINT: case WM_NCACTIVATE: case WM_SHOWWINDOW:
-      case WM_ERASEBKGND: case WM_PAINT: case WM_ACTIVATE:
+      case WM_NCLBUTTONDOWN:
+      case WM_NCLBUTTONUP:
+      case WM_SYSCOMMAND:
+      case WM_WINDOWPOSCHANGING:
+      case WM_WINDOWPOSCHANGED:
+      case WM_NCCALCSIZE:
+      case WM_SIZE:
+      case WM_NCPAINT:
+      case WM_NCACTIVATE:
+      case WM_SHOWWINDOW:
+      case WM_ERASEBKGND:
+      case WM_PAINT:
+      case WM_ACTIVATE:
         if (Active()) {
           start = Time();
           vw::Log("window-trace {:.3f}: msg {:04X} param {:X} enter", start, message,
                   static_cast<unsigned long long>(param));
         }
         break;
-      default: break;
+      default:
+        break;
     }
   }
   ~Message() {
@@ -67,11 +93,13 @@ class Message {
     RECT r{}, c{};
     GetWindowRect(hwnd, &r);
     GetClientRect(hwnd, &c);
-    vw::Log("window-trace {:.3f}: msg {:04X} exit ({:.3f} ms) rect {},{},{},{} "
-            "client {}x{} visible {} iconic {} zoomed {}", Time(), message, Time() - start,
-            r.left, r.top, r.right, r.bottom, c.right, c.bottom,
-            IsWindowVisible(hwnd), IsIconic(hwnd), IsZoomed(hwnd));
+    vw::Log(
+        "window-trace {:.3f}: msg {:04X} exit ({:.3f} ms) rect {},{},{},{} "
+        "client {}x{} visible {} iconic {} zoomed {}",
+        Time(), message, Time() - start, r.left, r.top, r.right, r.bottom, c.right, c.bottom,
+        IsWindowVisible(hwnd), IsIconic(hwnd), IsZoomed(hwnd));
   }
+
  private:
   HWND hwnd;
   UINT message;

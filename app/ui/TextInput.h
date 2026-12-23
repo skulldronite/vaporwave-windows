@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
+#include <cstdint>
 // A text field. Typing, selection, copy / paste, undo, right-click menu and input methods
 // (Japanese, Chinese, emoji panel...) all come from the native Windows edit control, which sits
 // inside the field; the rest of the app only sees this widget (text, placeholder, change / submit
 // events), so the native control can be replaced by a custom one later without touching any screen.
 //
-// A child window with an empty region supplies native input, caret geometry, selection and IME. Its text
-// is painted into the main frame in every state, so font metrics and scrolling stay consistent.
+// A child window with an empty region supplies native input, caret geometry, selection and IME.
+// Its text is painted into the main frame in every state, so font metrics and scrolling stay
+// consistent.
 #include "ui/Widget.h"
 
 #include <functional>
@@ -35,12 +37,14 @@ class TextInput : public Widget {
   std::function<void(const std::wstring&)> onChange;  // every edit
   std::function<void(const std::wstring&)> onSubmit;  // Enter
   std::function<void()> onEscape;
-  enum class InputKind { Text, Number, Date };
+  enum class InputKind : uint8_t { Text, Number, Date };
   InputKind inputKind = InputKind::Text;
   bool centered = false;
   bool searchIcon = true;  // the magnifier on the left (the search box); off for plain name fields
   bool searchStyle = false;  // compact title-bar field with a traced focus outline
   bool controllerKeyboard = true;
+  // Controller A: replaces the on-screen keyboard (a time field opens its own number editor).
+  std::function<void(std::shared_ptr<Widget> parentPopup)> padActivate;
   std::weak_ptr<Widget> focusPeer;  // suggestions belong to the same editing session
 
   Size measure(Size avail) override;

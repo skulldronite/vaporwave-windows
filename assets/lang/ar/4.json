@@ -1,0 +1,286 @@
+{
+  "strings": [
+    ["Set Default", "تعيين كافتراضي"],
+    ["Set End", "تعيين النهاية"],
+    ["Set Start", "تعيين البداية"],
+    ["Settings", "الإعدادات"],
+    ["Shift", "Shift"],
+    ["Shortcuts", "الاختصارات"],
+    ["Shortcuts saved", "تم حفظ الاختصارات"],
+    ["Shortest First", "الأقصر أولاً"],
+    ["Show Saved Copy in Explorer", "إظهار النسخة المحفوظة في مستكشف الملفات"],
+    ["Show in Explorer", "إظهار في المستكشف"],
+    ["Show in File Explorer", "إظهار في مستكشف الملفات"],
+    ["Show or hide expanded tuning", "إظهار الضبط المتقدم أو إخفاؤه"],
+    ["Show or hide visualizer tuner", "إظهار ضبط المصوّر المرئي أو إخفاؤه"],
+    ["Show the Visualizer Tuner controls in FX Studio.", "يعرض عناصر ضبط المصوّر المرئي في FX Studio."],
+    ["Showing {} of {} songs", "عرض {} / {} أغنية"],
+    ["Shuffle", "خلط"],
+    ["Size", "الحجم"],
+    ["Skip Intro", "تخطي المقدمة"],
+    ["Slider", "منزلق"],
+    ["Slow modes", "الوضع البطيء"],
+    ["Slowed", "بطيء"],
+    ["Software and Fonts in Vaporwave", "برمجيات Vaporwave وخطوطه"],
+    ["Some cache files could not be cleared. Try again.", "تعذر مسح بعض ملفات الذاكرة المؤقتة. حاول مرة أخرى."],
+    [
+      "Some of the player's button shapes (shuffle, repeat, favourite and others).",
+      "أشكال بعض أزرار المشغّل (الخلط والتكرار والمفضلة وغيرها)."
+    ],
+    ["Songs", "الأغاني"],
+    ["Songs appear here as they are found.", "ستظهر الأغاني هنا عند العثور عليها."],
+    ["Sort by", "ترتيب حسب"],
+    ["Space", "فضاء"],
+    ["Spectrum of the playing song", "طيف الأغنية الجارية"],
+    ["Speed", "السرعة"],
+    ["Speed and pitch linked", "السرعة وطبقة الصوت مرتبطتان"],
+    ["Speed and pitch not linked", "السرعة وطبقة الصوت غير مرتبطتين"],
+    ["Speed preset {}", "الإعداد المسبق للسرعة {}"],
+    ["Spotlight", "تسليط الضوء"],
+    ["Start", "البداية"],
+    ["Stereo", "ستيريو"],
+    ["Switch", "تبديل"],
+    ["System", "النظام"],
+    ["Tempo & Pitch", "الإيقاع وطبقة الصوت"],
+    [
+      "Text fields, menus, sliders and hardware media keys keep their controls.",
+      "تحتفظ حقول النص والقوائم والمنزلقات ومفاتيح الوسائط في الجهاز بعناصر التحكم الخاصة بها."
+    ],
+    ["That did not work. Nothing was changed.", "لم تنجح العملية. لم يتغير شيء."],
+    [
+      "That file is not a Vaporwave backup, or it is damaged.",
+      "هذا الملف ليس نسخة احتياطية من Vaporwave، أو أنه تالف."
+    ],
+    ["That picture could not be opened", "تعذر فتح هذه الصورة"],
+    ["That picture could not be shown", "تعذر عرض هذه الصورة"],
+    ["That song is no longer in the library", "هذه الأغنية لم تعد في مكتبتك"],
+    ["That song is no longer in the playlist", "هذه الأغنية لم تعد في قائمة التشغيل"],
+    ["The artwork could not be prepared.", "تعذر تجهيز الغلاف."],
+    ["The artwork is empty or too large.", "الغلاف فارغ أو كبير جداً."],
+    ["The audio file is locked by another application.", "الملف الصوتي مقفل بواسطة تطبيق آخر."],
+    ["The audio file is locked or unavailable.", "الملف الصوتي مقفل أو غير متاح."],
+    ["The audio file is read-only.", "الملف الصوتي للقراءة فقط."],
+    ["The bar's buttons and sliders take the cover's colour too.", "تستخدم أزرار الشريط ومنزلقاته ألوان الغلاف أيضاً."],
+    [
+      "The fast Fourier transform used by Signalsmith Stretch.",
+      "تحويل فورييه السريع الذي يستخدمه Signalsmith Stretch."
+    ],
+    ["The file can be restored from the Windows Recycle Bin.", "يمكن استعادة الملف من سلة محذوفات Windows."],
+    [
+      "The file cannot represent one or more edited fields.",
+      "لا يستطيع الملف تمثيل حقل واحد أو أكثر من الحقول المحررة."
+    ],
+    [
+      "The file changed outside Vaporwave. Close and reopen the editor before saving.",
+      "تم تغيير الملف خارج Vaporwave. أغلق المحرر وأعد فتحه قبل الحفظ."
+    ],
+    [
+      "The file could not be read or is being changed by another application.",
+      "تعذر قراءة الملف، أو أن تطبيقاً آخر يغيّره."
+    ],
+    ["The file's metadata could not be read safely.", "تعذرت قراءة البيانات الوصفية للملف بأمان."],
+    ["The filename extension must match the selected format.", "يجب أن يطابق امتداد اسم الملف التنسيق المحدد."],
+    ["The filename is chosen separately in the next window.", "يتم اختيار اسم الملف بشكل منفصل في النافذة التالية."],
+    ["The handwritten font of the start-up animation.", "خط بخط اليد لرسوم البداية المتحركة."],
+    [
+      "The original changed while saving. Reopen the editor before trying again.",
+      "تغيّر الملف الأصلي أثناء الحفظ. أعد فتح المحرر قبل المحاولة مرة أخرى."
+    ],
+    [
+      "The original folder is unavailable. Reconnect the network drive and try again.",
+      "المجلد الأصلي غير متاح. أعد توصيل محرك الأقراص الشبكي وحاول مرة أخرى."
+    ],
+    ["The picture could not be saved", "تعذر حفظ هذه الصورة"],
+    [
+      "The recovery copy is unavailable. It may have been removed from the Recycle Bin.",
+      "نسخة الاسترداد غير متاحة. ربما تمت إزالتها من سلة المحذوفات."
+    ],
+    ["The saved metadata failed validation.", "فشلت البيانات الوصفية المحفوظة في التحقق."],
+    ["The selected region is too short.", "الجزء المحدد قصير جداً."],
+    ["The source audio ended unexpectedly or could not be read.", "انتهى الصوت المصدر بشكل غير متوقع أو تعذرت قراءته."],
+    ["The source changed during MP3 export.", "تغيّر المصدر أثناء تصدير MP3."],
+    ["The source changed during export. Please try again.", "تغيّر المصدر أثناء التصدير. حاول مرة أخرى."],
+    ["The source duration changed. Reopen Export Audio.", "تغيّر طول المصدر. أعد فتح تصدير الصوت."],
+    ["The text of this license is not available in this build.", "لا يتضمن هذا الإصدار النص الكامل لتلك الرخصة."],
+    ["The trim end is beyond the playable audio.", "نهاية القص تتجاوز الصوت القابل للتشغيل."],
+    ["The trim start is beyond the playable audio.", "بداية القص تتجاوز الصوت القابل للتشغيل."],
+    ["Theme", "المظهر"],
+    ["There are no changes to save.", "لا توجد تغييرات لحفظها."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "تغيّرت هذه هنا وفي النسخة الاحتياطية معًا. سيُدمج كل ما عدا ذلك."
+    ],
+    ["This MP3 export is too long.", "تصدير MP3 هذا طويل جداً."],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than our transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "يحتاج ملف MP3 هذا إلى تصحيح ذروات أكبر مما يسمح به حد التصدير الشفاف. احفظه بصيغة FLAC للاحتفاظ بالصوت ",
+        "المعالَج، أو ارجع إلى التحرير."
+      ]}
+    ],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than the transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "يحتاج ملف MP3 هذا إلى تصحيح ذروات أكبر مما يسمح به حد التصدير الشفاف. احفظه بصيغة FLAC للاحتفاظ بالصوت ",
+        "المعالَج، أو ارجع إلى التحرير."
+      ]}
+    ],
+    [
+      "This MP3 needs more peak correction. Save as FLAC to keep your edited audio.",
+      "يحتاج ملف MP3 هذا إلى مزيد من تصحيح الذروات. احفظه بصيغة FLAC للاحتفاظ بصوتك المحرّر."
+    ],
+    ["This Playlist Is Empty", "قائمة التشغيل هذه فارغة"],
+    ["This file cannot store the replacement artwork.", "لا يمكن تخزين غلاف بديل في هذا الملف."],
+    ["This file has no verifiable audio payload.", "لا يحتوي هذا الملف على بيانات صوتية يمكن التحقق منها."],
+    [
+      "This file will not go to the Recycle Bin. It cannot be restored through Vaporwave or the Windows Recycle Bin.",
+      "لن يتم نقل هذا الملف إلى سلة المحذوفات. لا يمكن استعادته من Vaporwave أو من سلة محذوفات Windows."
+    ],
+    ["This format cannot be exported.", "لا يمكن تصدير هذا التنسيق."],
+    ["This group is no longer in the library", "هذه المجموعة لم تعد في مكتبتك"],
+    ["This playlist no longer exists", "قائمة التشغيل هذه لم تعد موجودة"],
+    ["This recovery record is unavailable.", "سجل الاسترداد هذا غير متاح."],
+    ["Title", "العنوان"],
+    ["Title bar", "شريط العنوان"],
+    ["Toggle expanded tuning", "تبديل الضبط المتقدم"],
+    ["Toggle visualizer tuner", "تبديل ضبط المصوّر المرئي"],
+    ["Track Details", "تفاصيل المقطع"],
+    ["Track Editor", "محرر المقطع"],
+    ["Track Information", "معلومات المقطع"],
+    ["Track Number", "رقم المقطع"],
+    ["Track Order", "ترتيب المقاطع"],
+    ["Track Recovery", "استعادة المقطع"],
+    ["Track Title", "عنوان المقطع"],
+    [
+      "Track and disc numbers must be 1 to 9999, or blank to remove them.",
+      "يجب أن يكون رقم المقطع ورقم القرص بين 1 و9999، أو اتركهما فارغين للإزالة."
+    ],
+    ["Track controls", "عناصر التحكم في المقطع"],
+    ["Track moved to the Recycle Bin", "تم نقل المقطع إلى سلة المحذوفات"],
+    ["Track permanently deleted", "تم حذف المقطع نهائياً"],
+    ["Track restored to its original location.", "تمت استعادة المقطع إلى موقعه الأصلي."],
+    [
+      "Track restored. Its recovery record could not be marked complete.",
+      "تمت استعادة المقطع. تعذر وضع علامة الاكتمال على سجل الاسترداد."
+    ],
+    ["Track updated", "تم تحديث المقطع"],
+    ["Track {}", "المقطع {}"],
+    ["Track {}, {}", "المقطع {}، {}"],
+    ["Tracks", "المقاطع"],
+    ["Transformer", "Transformer"],
+    ["Treble Boost", "تعزيز الحدة"],
+    ["Trim Audio", "قص الصوت"],
+    ["Trim End", "نهاية القص"],
+    ["Trim Start", "بداية القص"],
+    ["Trim Waveform", "قص الموجة"],
+    ["Unassigned", "غير معيّن"],
+    ["Unlimited", "غير محدود"],
+    ["Unmute", "إلغاء كتم الصوت"],
+    ["Unsupported ID3 version.", "إصدار ID3 غير مدعوم."],
+    ["Unsupported MP4 movie layout.", "بنية فيلم MP4 غير مدعومة."],
+    ["Unsupported file format.", "تنسيق ملف غير مدعوم."],
+    ["Use \"Add to playlist\" on any song to fill it.", "استخدم \"إضافة إلى قائمة تشغيل\" على أي أغنية لملئها."],
+    ["Use Image", "استخدام الصورة"],
+    [
+      "Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.",
+      "استخدم YYYY أو YYYY-MM أو YYYY-MM-DD لتاريخ التسجيل."
+    ],
+    ["Use key and remove conflicting binding", "استخدام المفتاح وإزالة التعيينات المتعارضة"],
+    ["Use the backup's", "استخدام ما في النسخة"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "استخدم إعدادات النسخة وقوائمها بدلًا من الموجودة هنا."
+    ],
+    ["Use the preview playhead", "استخدام موضع المعاينة"],
+    ["Vaporwave Backup", "نسخة Vaporwave الاحتياطية"],
+    ["Vaporwave for Windows", "Vaporwave لنظام Windows"],
+    ["Variation", "التنوع"],
+    ["Version 1.0.0", "الإصدار 1.0.0"],
+    ["Version {}  -  {}", "الإصدار {}  -  {}"],
+    ["Visualizer Gradients", "تدرج ألوان المصوّر المرئي"],
+    ["Visualizer Tuner", "ضبط المصوّر المرئي"],
+    ["Vocal", "الغناء"],
+    ["Volume", "مستوى الصوت"],
+    ["Volume Down", "خفض مستوى الصوت"],
+    ["Volume Up", "رفع مستوى الصوت"],
+    ["WAV does not support these editing controls.", "لا يدعم WAV عناصر التحرير هذه."],
+    ["WAV exceeds 4 GiB. Choose FLAC.", "حجم WAV يتجاوز 4 GiB. اختر FLAC."],
+    [
+      "WAV: artwork, album artist and disc editing are unavailable.",
+      "WAV: تحرير الغلاف وفنان الألبوم والقرص غير متاح."
+    ],
+    [
+      "Waveform unavailable. Preview and trim controls still work.",
+      "الموجة غير متاحة. لا تزال عناصر المعاينة والقص تعمل."
+    ],
+    ["What Vaporwave is built from, and the terms that come with it", "مكونات Vaporwave والشروط المطبقة عليها"],
+    ["Windows could not replace the audio file.", "تعذر على Windows استبدال الملف الصوتي."],
+    [
+      "Windows graphics and image parts, used to draw the app and read cover art.",
+      "مكونات الرسوميات والصور في Windows المستخدمة لرسم التطبيق وقراءة الأغلفة."
+    ],
+    ["YYYY-MM-DD (year or year-month also accepted)", "YYYY-MM-DD (أو السنة فقط، أو السنة-الشهر)"],
+    ["Year", "السنة"],
+    [
+      "You have unsaved audio edits. Save a new copy or keep editing.",
+      "لديك تحريرات صوتية غير محفوظة. احفظ نسخة جديدة، أو تابع التحرير."
+    ],
+    ["You have unsaved playback preset changes.", "لديك تغييرات غير محفوظة في إعداد التشغيل المسبق."],
+    ["Your Library Is Empty", "مكتبتك فارغة"],
+    ["Your Playlists", "قوائم التشغيل الخاصة بك"],
+    ["Your changes have not been saved to the audio file.", "لم تُحفظ تغييراتك في الملف الصوتي."],
+    ["Your current setup is saved first.", "يُحفظ إعدادك الحالي أولًا."],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      "ملف الإعدادات قيد الاستخدام من قِبل برنامج آخر، لذا لن تُحفظ التغييرات. أعد تشغيل Vaporwave للمحاولة مرة أخرى."
+    ],
+    ["Z to A", "من Z إلى A"],
+    ["Zoom", "التكبير"],
+    ["matching your search", "تطابق بحثك"],
+    ["player", "المشغّل فقط"],
+    ["scanning {} / {}", "جارٍ الفحص {} / {}"],
+    ["{:.0f} ms", "{:.0f} ms"],
+    ["{:.2f}× · {} bars", "{:.2f}× · {} شريط"],
+    ["{}  -  {}", "{}  -  {}"],
+    ["{} (opens submenu)", "{} (فتح قائمة فرعية)"],
+    ["{} accent colour", "لون تمييز {}"],
+    ["{} albums and songs", "ألبومات وأغاني {}"],
+    ["{} album|{} albums", ["{} ألبوم", "ألبوم {}", "{} ألبومان", "{} ألبومات", "{} ألبوماً", "{} ألبوم"]],
+    ["{} cached artwork", "{} غلاف مخزّن مؤقتاً"],
+    ["{} cached artwork. Some data is unavailable.", "{} غلاف مخزّن مؤقتاً. بعض البيانات غير متاحة."],
+    ["{} channel|{} channels", ["{} قناة", "قناة {}", "{} قناتان", "{} قنوات", "{} قناة", "{} قناة"]],
+    ["{} displayed bars; {} measured frequency ranges", "عرض {} شريط، وتم قياس {} نطاق ترددي"],
+    ["{} hr {} min", "{} ساعة و{} دقيقة"],
+    [
+      "{} is assigned to {}. Replace it below, or choose another key.",
+      "تم تعيين {} إلى {}. استبدله أدناه، أو اختر مفتاحاً آخر."
+    ],
+    ["{} is now on {}.", "{} موجود الآن في {}."],
+    ["{} license text", "النص الكامل لرخصة {}"],
+    ["{} min", "{} دقيقة"],
+    [
+      "{} song in your library|{} songs in your library",
+      [
+        "{} أغنية في مكتبتك",
+        "أغنية {} في مكتبتك",
+        "{} أغنيتان في مكتبتك",
+        "{} أغانٍ في مكتبتك",
+        "{} أغنية في مكتبتك",
+        "{} أغنية في مكتبتك"
+      ]
+    ],
+    ["{} songs", "أغاني {}"],
+    ["{} song|{} songs", ["{} أغنية", "أغنية {}", "{} أغنيتان", "{} أغانٍ", "{} أغنية", "{} أغنية"]],
+    ["{} theme", "مظهر {}"],
+    ["{}: Click to slow, arrow for options.", "{}: انقر للإبطاء، والسهم للخيارات."],
+    ["{}: Click to speed up, arrow for options.", "{}: انقر للتسريع، والسهم للخيارات."],
+    ["{}: Click to switch off, arrow for options.", "{}: انقر للإيقاف، والسهم للخيارات."],
+    ["{}: {}", "{}: {}"]
+  ]
+}

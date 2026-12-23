@@ -1,0 +1,267 @@
+{
+  "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Windows-এ অন্তর্ভুক্ত কোডেক দিয়ে AAC ও M4A ফাইল ডিকোড করে।"
+    ],
+    ["Decodes Ogg Vorbis files.", "Ogg Vorbis ফাইল ডিকোড করে।"],
+    ["Default", "ডিফল্ট"],
+    ["Default ({})", "ডিফল্ট ({})"],
+    ["Default Player", "ডিফল্ট প্লেয়ার"],
+    ["Delete", "মুছুন"],
+    ["Delete \"{}\"", "\"{}\" মুছুন"],
+    ["Delete \"{}\"?", "\"{}\" মুছবেন?"],
+    ["Delete Permanently", "স্থায়ীভাবে মুছুন"],
+    ["Delete Playlist", "প্লেলিস্ট মুছুন"],
+    ["Delete Playlist?", "প্লেলিস্ট মুছবেন?"],
+    ["Delete Preset", "প্রিসেট মুছুন"],
+    ["Delete Track", "ট্র্যাক মুছুন"],
+    ["Delete Track?", "ট্র্যাক মুছবেন?"],
+    ["Disc Number", "ডিস্ক নম্বর"],
+    ["Disc {}", "ডিস্ক {}"],
+    ["Discard", "বাদ দিন"],
+    ["Discard Changes", "পরিবর্তন বাদ দিন"],
+    ["Discard Changes?", "পরিবর্তন বাদ দেবেন?"],
+    ["Discard changes?", "পরিবর্তন বাদ দেবেন?"],
+    ["Dismiss Export Status", "এক্সপোর্টের অবস্থা বন্ধ করুন"],
+    ["Done", "সম্পন্ন"],
+    [
+      "Drag the handles or enter trim times as m:ss.mmm.",
+      "হ্যান্ডেল টানুন, অথবা ট্রিমের সময় m:ss.mmm ফরম্যাটে লিখুন।"
+    ],
+    [
+      "Drag to move the picture, scroll or use the slider to zoom.",
+      "ছবি সরাতে টানুন, জুম করতে স্ক্রল করুন বা স্লাইডার ব্যবহার করুন।"
+    ],
+    ["Drag to reorder", "ক্রম বদলাতে টানুন"],
+    ["Drag to reorder, or activate to enter Move mode.", "ক্রম বদলাতে টানুন, অথবা মুভ মোডে যেতে সক্রিয় করুন।"],
+    ["Drag to reorder, or use Alt+Up and Alt+Down.", "ক্রম বদলাতে টানুন, অথবা Alt+উপর ও Alt+নিচ ব্যবহার করুন।"],
+    ["Edit Playback Presets", "প্লেব্যাক প্রিসেট সম্পাদনা করুন"],
+    ["Edit Track", "ট্র্যাক সম্পাদনা করুন"],
+    ["Edit {}", "{} সম্পাদনা করুন"],
+    ["Editing is available for MP3, FLAC, M4A and WAV files.", "MP3, FLAC, M4A ও WAV ফাইল সম্পাদনা করা যায়।"],
+    ["Editing this audio format is not supported.", "এই অডিও ফরম্যাটের সম্পাদনা সমর্থিত নয়।"],
+    ["Electronic", "ইলেকট্রনিক"],
+    ["Embedded", "এমবেডেড"],
+    ["Enable Visualizer Tuning", "ভিজ্যুয়ালাইজার টিউনিং চালু করুন"],
+    [
+      {"parts": [
+        "Encodes MP3 exports. The replaceable DLL, corresponding source and build instructions are included with ",
+        "the release."
+      ]},
+      {"parts": [
+        "MP3 এক্সপোর্ট এনকোড করে। বদলানো যায় এমন DLL, মিলে যাওয়া সোর্স কোড ও বিল্ডের নির্দেশনা রিলিজের সাথে ",
+        "দেওয়া আছে।"
+      ]}
+    ],
+    ["Encodes lossless FLAC exports.", "লসলেস FLAC এক্সপোর্ট এনকোড করে।"],
+    ["Encoding is read-only.", "এনকোডিং শুধু পড়ার জন্য।"],
+    ["End", "শেষ"],
+    ["Enter Text", "টেক্সট লিখুন"],
+    ["Enter a track title to continue.", "চালিয়ে যেতে ট্র্যাকের শিরোনাম লিখুন।"],
+    ["Enter a valid trim range before exporting.", "এক্সপোর্টের আগে একটি বৈধ ট্রিম রেঞ্জ লিখুন।"],
+    ["Enter trim times as m:ss.mmm, or as seconds.", "ট্রিমের সময় m:ss.mmm ফরম্যাটে অথবা সেকেন্ডে লিখুন।"],
+    ["Equaliser", "ইকুয়ালাইজার"],
+    ["Equaliser band {} Hz", "ইকুয়ালাইজার ব্যান্ড {} Hz"],
+    ["Equaliser on", "ইকুয়ালাইজার চালু"],
+    ["Equaliser preset: {}", "ইকুয়ালাইজার প্রিসেট: {}"],
+    [
+      "Every file is read again. This can take a minute for big libraries.",
+      "প্রতিটি ফাইল আবার পড়ে। বড় লাইব্রেরিতে প্রায় এক মিনিট লাগতে পারে।"
+    ],
+    ["Expand visualizer", "ভিজ্যুয়ালাইজার বড় করুন"],
+    ["Export Audio", "অডিও এক্সপোর্ট করুন"],
+    [
+      "Export Audio supports mono and stereo tracks with a known duration.",
+      "অডিও এক্সপোর্ট জানা দৈর্ঘ্যের মনো ও স্টেরিও ট্র্যাক সমর্থন করে।"
+    ],
+    ["Export cancelled", "এক্সপোর্ট বাতিল হয়েছে"],
+    ["Export cancelled. The original is unchanged.", "এক্সপোর্ট বাতিল হয়েছে। মূল ফাইল অপরিবর্তিত আছে।"],
+    ["Exporting Audio", "অডিও এক্সপোর্ট করা হচ্ছে"],
+    ["Exporting... {:.0f}%", "এক্সপোর্ট করা হচ্ছে... {:.0f}%"],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. Original-format ",
+        "encoding is not available for this source."
+      ]},
+      {"parts": [
+        "FLAC আপনার সম্পাদিত অডিও পূর্ণ মানে রাখে, তবে ফাইল বড় হতে পারে। এই সোর্সের জন্য মূল ফরম্যাটে এনকোডিং ",
+        "উপলব্ধ নয়।"
+      ]}
+    ],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. You can also keep the ",
+        "original MP3 format."
+      ]},
+      "FLAC আপনার সম্পাদিত অডিও পূর্ণ মানে রাখে, তবে ফাইল বড় হতে পারে। আপনি মূল MP3 ফরম্যাটও রাখতে পারেন।"
+    ],
+    ["FX Studio", "FX Studio"],
+    ["Fall", "ডিকে"],
+    ["Fast modes", "দ্রুত মোড"],
+    ["Favourite", "প্রিয়"],
+    [
+      "Favourite a song from the Now Playing screen or its menu and it will show up here.",
+      "Now Playing স্ক্রিন বা তার মেনু থেকে কোনো গানকে প্রিয় করুন, তাহলে সেটি এখানে দেখা যাবে।"
+    ],
+    ["Favourites", "প্রিয়"],
+    [
+      "Fields must be single-line text of at most 65,536 bytes.",
+      "ফিল্ড একটি এক লাইনের টেক্সট হতে হবে, সর্বোচ্চ ৬৫,৫৩৬ বাইট।"
+    ],
+    ["Flat", "ফ্ল্যাট"],
+    ["Flutter Reduction", "ফ্লাটার হ্রাস"],
+    [
+      "Fonts that come with Windows. Vaporwave draws with them but does not include them.",
+      "Windows-এর সাথে আসা ফন্ট। Vaporwave এগুলো দিয়ে আঁকে, কিন্তু সাথে দেয় না।"
+    ],
+    ["Format", "ফরম্যাট"],
+    ["Forward 5 seconds", "৫ সেকেন্ড এগিয়ে যান"],
+    ["Fragmented MP4 editing is not supported.", "খণ্ডিত MP4-এর সম্পাদনা সমর্থিত নয়।"],
+    ["Full Screen", "ফুল স্ক্রিন"],
+    ["Full Track", "পুরো ট্র্যাক"],
+    ["Fullness", "ঘনত্ব"],
+    ["GENRE", "ধরন"],
+    ["Genre", "ধরন"],
+    ["Genre Not Found", "ধরন পাওয়া যায়নি"],
+    ["Genres", "ধরনসমূহ"],
+    ["Go Back", "পিছনে যান"],
+    ["Go straight to your library when the app starts.", "অ্যাপ চালু হলে সরাসরি আপনার লাইব্রেরিতে যায়।"],
+    ["Go to Album", "অ্যালবামে যান"],
+    ["Go to Artist", "শিল্পীর কাছে যান"],
+    ["Go to artist: {}", "শিল্পীর কাছে যান: {}"],
+    ["Hearted songs show up here", "আপনি যে গানগুলো প্রিয় করবেন সেগুলো এখানে দেখা যাবে"],
+    ["Height", "উচ্চতা"],
+    ["Highest First", "সর্বোচ্চ আগে"],
+    ["Incomplete or nonstandard WAV file.", "অসম্পূর্ণ বা অ-মানসম্মত WAV ফাইল।"],
+    ["Intro animation. Click or press Escape to skip.", "শুরুর অ্যানিমেশন। এড়াতে ক্লিক করুন বা Escape চাপুন।"],
+    ["Invalid APE tag.", "অবৈধ APE ট্যাগ।"],
+    ["Invalid FLAC header.", "অবৈধ FLAC হেডার।"],
+    ["Invalid FLAC metadata block.", "অবৈধ FLAC মেটাডেটা ব্লক।"],
+    ["Invalid ID3 size.", "অবৈধ ID3 আকার।"],
+    ["Invalid MP3 audio extent.", "অবৈধ MP3 অডিও রেঞ্জ।"],
+    ["Invalid MP4 box.", "অবৈধ MP4 বক্স।"],
+    ["Invalid WAV chunk.", "অবৈধ WAV চাংক।"],
+    ["Invalid WAV padding.", "অবৈধ WAV প্যাডিং।"],
+    ["Invalid audio payload.", "অবৈধ অডিও পেলোড।"],
+    ["Invalid encoded audio sample.", "অবৈধ এনকোড করা অডিও স্যাম্পল।"],
+    ["Invalid processing block size.", "অবৈধ প্রসেসিং ব্লকের আকার।"],
+    ["Invalid recovery record.", "অবৈধ পুনরুদ্ধার রেকর্ড।"],
+    ["It may have been deleted.", "এটি হয়তো মুছে ফেলা হয়েছে।"],
+    ["It may have been removed from the library.", "এটি হয়তো লাইব্রেরি থেকে সরিয়ে ফেলা হয়েছে।"],
+    ["Jump To", "যান"],
+    ["Jump to Letter", "অক্ষরে যান"],
+    ["Jump to {}", "{}-এ যান"],
+    ["Keep Editing", "সম্পাদনা চালিয়ে যান"],
+    ["Keep Your Processed Audio", "প্রসেস করা অডিও রাখুন"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "দুটোই রাখুন। বদলানো সেটিংস ডিফল্টের চেয়ে অগ্রাধিকার পায়, আর তালিকাগুলো একত্র হয়।"
+    ],
+    ["Keep this PC's", "এই পিসিরটি রাখুন"],
+    ["Keep {}", "{} রাখুন"],
+    ["Key {}", "কী {}"],
+    ["Keyboard", "কীবোর্ড"],
+    ["Keyboard shortcut: {}", "কিবোর্ড শর্টকাট: {}"],
+    ["LIBRARY", "লাইব্রেরি"],
+    ["Language", "ভাষা"],
+    ["Last Copy", "সর্বশেষ কপি"],
+    ["Least First", "সবচেয়ে কম আগে"],
+    ["Least Tracks", "সবচেয়ে কম ট্র্যাক"],
+    [
+      "Left-click to seek. Hold right-click and drag to pan when zoomed in.",
+      "সিক করতে বাম ক্লিক করুন। জুম করা অবস্থায় ডান বোতাম চেপে টেনে প্যান করুন।"
+    ],
+    ["Length", "দৈর্ঘ্য"],
+    ["Library", "লাইব্রেরি"],
+    ["Licenses", "লাইসেন্স"],
+    ["Licenses page", "লাইসেন্স পাতা"],
+    ["Light", "হালকা"],
+    ["Link Speed and Pitch", "গতি ও পিচ যুক্ত করুন"],
+    [
+      "Linked: Moving one slider moves the other. Click to unlink.",
+      "যুক্ত: একটি সরালে অন্যটিও সরে। বিচ্ছিন্ন করতে ক্লিক করুন।"
+    ],
+    ["Links and directories cannot be edited.", "লিংক ও ডিরেক্টরি সম্পাদনা করা যায় না।"],
+    ["Load 200 more", "আরও ২০০টি লোড করুন"],
+    ["Load {} more", "আরও {}টি লোড করুন"],
+    ["Load {} more songs", "আরও {}টি গান লোড করুন"],
+    ["Local recovery storage unavailable", "স্থানীয় রিকভারি স্টোরেজ উপলব্ধ নয়"],
+    ["Longest First", "সবচেয়ে দীর্ঘ আগে"],
+    ["Loop Selection", "নির্বাচিত অংশ পুনরাবৃত্তি করুন"],
+    ["Lossless", "লসলেস"],
+    ["Lowest First", "সবচেয়ে নিচু আগে"],
+    ["Lyrics", "লিরিক্স"],
+    ["MP3 verification could not align encoder padding.", "MP3 যাচাই এনকোডারের প্যাডিং সমন্বয় করতে পারেনি।"],
+    ["Make Vaporwave look and sound the way you like", "Vaporwave-কে আপনার পছন্দমতো দেখান ও শুনুন"],
+    ["Malformed audio container.", "ভুল গঠনের অডিও কন্টেইনার।"],
+    ["Maximize", "বড় করুন"],
+    ["Measuring...", "মাপা হচ্ছে..."],
+    ["Mellow", "Mellow"],
+    ["Menu", "মেনু"],
+    ["Merge", "একত্র করুন"],
+    [
+      "Metadata preservation check failed. The original has not been changed.",
+      "মেটাডেটা সংরক্ষণ পরীক্ষা ব্যর্থ হয়েছে। মূল ফাইল অপরিবর্তিত আছে।"
+    ],
+    ["Minimize", "ছোট করুন"],
+    ["Mono", "মনো"],
+    ["More", "আরও"],
+    ["Most First", "সবচেয়ে বেশি আগে"],
+    ["Most Played", "সবচেয়ে বেশি চালানো"],
+    ["Most Tracks", "সবচেয়ে বেশি ট্র্যাক"],
+    [
+      "Move mode: Up or Down to reorder. Press again to finish.",
+      "মুভ মোড: ক্রম বদলাতে উপর বা নিচ চাপুন। বের হতে আবার চাপুন।"
+    ],
+    [
+      "Move this audio file to the Recycle Bin and remove it from your library, queue and playlists?",
+      "এই অডিও ফাইলটি রিসাইকেল বিনে সরিয়ে আপনার লাইব্রেরি, সারি ও প্লেলিস্ট থেকে সরাবেন?"
+    ],
+    ["Move to Recycle Bin", "রিসাইকেল বিনে সরান"],
+    ["Moving file to the Recycle Bin...", "ফাইলটি রিসাইকেল বিনে সরানো হচ্ছে..."],
+    ["Music Folders", "মিউজিক ফোল্ডার"],
+    ["Mute", "মিউট"],
+    ["Mute / Unmute", "মিউট / আনমিউট"],
+    ["Mute Preview", "প্রিভিউ মিউট করুন"],
+    ["My equaliser presets", "আমার ইকুয়ালাইজার প্রিসেট"],
+    ["My presets", "আমার প্রিসেট"],
+    ["My presets: {}", "আমার প্রিসেট: {}"],
+    ["Name", "নাম"],
+    ["Navigation", "নেভিগেশন"],
+    ["Neighbour Blend", "প্রতিবেশী মিশ্রণ"],
+    ["New Playlist", "নতুন প্লেলিস্ট"],
+    ["New Playlist...", "নতুন প্লেলিস্ট..."],
+    [
+      "New copy saved with local MP3 peak protection. Your original is unchanged.",
+      "স্থানীয় MP3 পিক সুরক্ষা সহ একটি নতুন কপি সংরক্ষিত হয়েছে। আপনার মূল ফাইল অপরিবর্তিত আছে।"
+    ],
+    ["New copy saved. Your original is unchanged.", "একটি নতুন কপি সংরক্ষিত হয়েছে। আপনার মূল ফাইল অপরিবর্তিত আছে।"],
+    ["Newest First", "সবচেয়ে নতুন আগে"],
+    ["Next", "পরবর্তী"],
+    ["Next Track", "পরবর্তী ট্র্যাক"],
+    ["Next song", "পরবর্তী গান"],
+    ["Nightcore", "Nightcore"],
+    ["No Favourites Yet", "এখনও কোনো প্রিয় নেই"],
+    ["No Lyrics for This Song", "এই গানের লিরিক্স নেই"],
+    ["No Playlists Yet", "এখনও কোনো প্লেলিস্ট নেই"],
+    ["No Songs Match", "কোনো মিলে যাওয়া গান নেই"],
+    [
+      "No button was pressed. Choose a command to try again.",
+      "কোনো বোতাম চাপা হয়নি। একটি কমান্ড বেছে আবার চেষ্টা করুন।"
+    ],
+    ["No changes yet.", "এখনও কোনো পরিবর্তন নেই।"],
+    [
+      "No edits have been made. You can still save a lossless copy as FLAC or WAV.",
+      "এখনও কোনো সম্পাদনা করা হয়নি। আপনি তবুও লসলেস কপি FLAC বা WAV হিসেবে সংরক্ষণ করতে পারেন।"
+    ],
+    [
+      "No folders yet. Add the folder that holds your music.",
+      "এখনও কোনো ফোল্ডার নেই। আপনার সংগীত আছে এমন একটি ফোল্ডার যোগ করুন।"
+    ],
+    ["No network tracks are waiting to be restored.", "পুনরুদ্ধারের অপেক্ষায় কোনো নেটওয়ার্ক ট্র্যাক নেই।"],
+    ["No playable audio files found", "চালানোর মতো কোনো অডিও ফাইল পাওয়া যায়নি"],
+    ["No playlists yet", "এখনও কোনো প্লেলিস্ট নেই"],
+    ["Normal", "স্বাভাবিক"]
+  ]
+}

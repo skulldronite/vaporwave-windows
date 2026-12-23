@@ -9,10 +9,10 @@ namespace cr {
 
 namespace {
 // Keep a real artwork hue rich and readable; a colourless cover uses the theme hue.
-constexpr float kVividSat = 0.5f;   // at least this rich
-constexpr float kVividMinV = 0.72f; // brightness range
+constexpr float kVividSat = 0.5f;    // at least this rich
+constexpr float kVividMinV = 0.72f;  // brightness range
 constexpr float kVividMaxV = 0.98f;
-constexpr float kInkContrast = 3.0f;      // a coloured icon / bar on its surface (graphics: 3:1)
+constexpr float kInkContrast = 3.0f;    // a coloured icon / bar on its surface (graphics: 3:1)
 constexpr float kFillVsSurface = 1.9f;  // fill must show against the surface
 Color Vivid(float h, float s, float v) {
   return FromHsv(h, std::max(s, kVividSat), std::clamp(v * 1.08f + 0.02f, kVividMinV, kVividMaxV));
@@ -51,7 +51,8 @@ AccentRoles ColouredRoles(float h, float s, float v, Color surface, bool dark) {
 }  // namespace
 
 AccentRoles MixAccentRoles(const AccentRoles& a, const AccentRoles& b, float t) {
-  return {.fill = Mix(a.fill, b.fill, t), .ink = Mix(a.ink, b.ink, t),
+  return {.fill = Mix(a.fill, b.fill, t),
+          .ink = Mix(a.ink, b.ink, t),
           .onFill = Mix(a.onFill, b.onFill, t)};
 }
 

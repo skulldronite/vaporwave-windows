@@ -4,6 +4,10 @@ add_executable(
   TestMain.cpp
   TestSupport.cpp
   QueueTests.cpp
+  BackupTests.cpp
+  UiTestSupport.cpp
+  FieldSearchTests.cpp
+  FieldPanelTests.cpp
   UserDataTests.cpp
   VisualizerPersistenceTests.cpp
   LibraryTests.cpp
@@ -35,21 +39,27 @@ add_executable(
   FxMotionTests.cpp
   ControlAnimationTests.cpp
   InputDeviceTests.cpp
+  PadInputTests.cpp
   VisualizerControlTests.cpp
   LyricMotionTests.cpp
   SpectrumDetailTests.cpp
   ArchivedNetworkSpectrum.cpp
   NetworkProfileTests.cpp
-  SpectrumResponseTests.cpp)
+  SpectrumResponseTests.cpp
+  I18nTests.cpp
+  LanguageUiTests.cpp)
 vw_apply_project_options(VaporwaveTests)
 target_link_libraries(VaporwaveTests PRIVATE VaporwaveUi)
 
-add_test(NAME build.release-optimization
-  COMMAND "${CMAKE_COMMAND}" "-DROOT=${PROJECT_SOURCE_DIR}"
-    "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/release-checks"
-    -P "${CMAKE_CURRENT_SOURCE_DIR}/ReleaseBuildChecks.cmake")
-target_compile_definitions(VaporwaveTests PRIVATE
-  VW_TAGLIB_FIXTURES=L"${PROJECT_SOURCE_DIR}/third_party/taglib-2.3.2/tests/data")
+add_test(
+  NAME build.release-optimization
+  COMMAND
+    "${CMAKE_COMMAND}" "-DROOT=${PROJECT_SOURCE_DIR}"
+    "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/release-checks" -P
+    "${CMAKE_CURRENT_SOURCE_DIR}/ReleaseBuildChecks.cmake")
+target_compile_definitions(
+  VaporwaveTests
+  PRIVATE VW_TAGLIB_FIXTURES=L"${PROJECT_SOURCE_DIR}/third_party/taglib-2.3.2/tests/data")
 set_target_properties(VaporwaveTests PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}")
 
 foreach(
@@ -72,13 +82,14 @@ foreach(
         accent
         tempo
         export-audio
+        i18n
         spectrum-detail)
   add_test(NAME "core.${suite}" COMMAND VaporwaveTests "${suite}")
   set_tests_properties("core.${suite}" PROPERTIES TIMEOUT 30 LABELS core)
 endforeach()
 
-# These suites exercise multiple sample rates and independent oversampled references.
-# Their workload is intentionally larger than a basic engine transport test.
+# These suites exercise multiple sample rates and independent oversampled references. Their workload
+# is intentionally larger than a basic engine transport test.
 set_tests_properties(core.audio-protection core.protection-advanced PROPERTIES TIMEOUT 90)
 
 add_test(NAME ui.regression COMMAND VaporwaveTests ui)
@@ -109,3 +120,6 @@ add_test(NAME ui.lyric-motion COMMAND VaporwaveTests lyric-motion)
 set_tests_properties(ui.lyric-motion PROPERTIES TIMEOUT 90 LABELS ui RUN_SERIAL TRUE)
 add_test(NAME ui.spectrum-response COMMAND VaporwaveTests spectrum-response)
 set_tests_properties(ui.spectrum-response PROPERTIES TIMEOUT 30 LABELS ui RUN_SERIAL TRUE)
+
+add_test(NAME ui.language COMMAND VaporwaveTests language-ui)
+set_tests_properties(ui.language PROPERTIES TIMEOUT 120 LABELS ui RUN_SERIAL TRUE)

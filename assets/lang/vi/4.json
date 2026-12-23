@@ -1,0 +1,294 @@
+{
+  "strings": [
+    ["Set Default", "Đặt làm mặc định"],
+    ["Set End", "Đặt điểm kết thúc"],
+    ["Set Start", "Đặt điểm bắt đầu"],
+    ["Settings", "Cài đặt"],
+    ["Shift", "Shift"],
+    ["Shortcuts", "Phím tắt"],
+    ["Shortcuts saved", "Đã lưu phím tắt"],
+    ["Shortest First", "Ngắn nhất trước"],
+    ["Show Saved Copy in Explorer", "Hiển thị bản sao đã lưu trong Explorer"],
+    ["Show in Explorer", "Hiển thị trong Explorer"],
+    ["Show in File Explorer", "Hiển thị trong File Explorer"],
+    ["Show or hide expanded tuning", "Hiện hoặc ẩn tinh chỉnh nâng cao"],
+    ["Show or hide visualizer tuner", "Hiện hoặc ẩn tinh chỉnh hình ảnh âm thanh"],
+    [
+      "Show the Visualizer Tuner controls in FX Studio.",
+      "Hiển thị các điều khiển tinh chỉnh hình ảnh âm thanh trong FX Studio."
+    ],
+    ["Showing {} of {} songs", "Hiển thị {} / {} bài hát"],
+    ["Shuffle", "Xáo trộn"],
+    ["Size", "Kích thước"],
+    ["Skip Intro", "Bỏ qua phần mở đầu"],
+    ["Slider", "Thanh trượt"],
+    ["Slow modes", "Chế độ chậm"],
+    ["Slowed", "Chậm"],
+    ["Software and Fonts in Vaporwave", "Phần mềm và phông chữ của Vaporwave"],
+    ["Some cache files could not be cleared. Try again.", "Không thể xóa một số tệp bộ nhớ đệm. Hãy thử lại."],
+    [
+      "Some of the player's button shapes (shuffle, repeat, favourite and others).",
+      "Hình dạng của một số nút trình phát (xáo trộn, lặp lại, yêu thích và các nút khác)."
+    ],
+    ["Songs", "Bài hát"],
+    ["Songs appear here as they are found.", "Bài hát sẽ xuất hiện ở đây khi được tìm thấy."],
+    ["Sort by", "Sắp xếp theo"],
+    ["Space", "Không gian"],
+    ["Spectrum of the playing song", "Phổ của bài hát đang phát"],
+    ["Speed", "Tốc độ"],
+    ["Speed and pitch linked", "Tốc độ và cao độ được liên kết"],
+    ["Speed and pitch not linked", "Tốc độ và cao độ không được liên kết"],
+    ["Speed preset {}", "Mẫu tốc độ {}"],
+    ["Spotlight", "Tiêu điểm"],
+    ["Start", "Bắt đầu"],
+    ["Stereo", "Stereo"],
+    ["Switch", "Bật tắt"],
+    ["System", "Hệ thống"],
+    ["Tempo & Pitch", "Nhịp độ và cao độ"],
+    [
+      "Text fields, menus, sliders and hardware media keys keep their controls.",
+      "Trường văn bản, menu, thanh trượt và phím đa phương tiện phần cứng giữ lại điều khiển của riêng chúng."
+    ],
+    ["That did not work. Nothing was changed.", "Không thành công. Không có gì thay đổi."],
+    [
+      "That file is not a Vaporwave backup, or it is damaged.",
+      "Tệp này không phải bản sao lưu Vaporwave hoặc đã hỏng."
+    ],
+    ["That picture could not be opened", "Không thể mở hình ảnh đó"],
+    ["That picture could not be shown", "Không thể hiển thị hình ảnh đó"],
+    ["That song is no longer in the library", "Bài hát đó không còn trong thư viện của bạn"],
+    ["That song is no longer in the playlist", "Bài hát đó không còn trong danh sách phát"],
+    ["The artwork could not be prepared.", "Không thể chuẩn bị bìa."],
+    ["The artwork is empty or too large.", "Bìa trống hoặc quá lớn."],
+    ["The audio file is locked by another application.", "Tệp âm thanh đang bị ứng dụng khác khóa."],
+    ["The audio file is locked or unavailable.", "Tệp âm thanh bị khóa hoặc không khả dụng."],
+    ["The audio file is read-only.", "Tệp âm thanh chỉ đọc."],
+    [
+      "The bar's buttons and sliders take the cover's colour too.",
+      "Các nút và thanh trượt trên thanh cũng dùng màu bìa."
+    ],
+    [
+      "The fast Fourier transform used by Signalsmith Stretch.",
+      "Biến đổi Fourier nhanh mà Signalsmith Stretch sử dụng."
+    ],
+    ["The file can be restored from the Windows Recycle Bin.", "Có thể khôi phục tệp từ Thùng rác của Windows."],
+    [
+      "The file cannot represent one or more edited fields.",
+      "Tệp không thể biểu diễn một hoặc nhiều trường đã chỉnh sửa."
+    ],
+    [
+      "The file changed outside Vaporwave. Close and reopen the editor before saving.",
+      "Tệp đã bị thay đổi bên ngoài Vaporwave. Hãy đóng rồi mở lại trình chỉnh sửa trước khi lưu."
+    ],
+    [
+      "The file could not be read or is being changed by another application.",
+      "Không đọc được tệp, hoặc một ứng dụng khác đang thay đổi nó."
+    ],
+    ["The file's metadata could not be read safely.", "Không thể đọc siêu dữ liệu của tệp một cách an toàn."],
+    [
+      "The filename extension must match the selected format.",
+      "Phần mở rộng của tên tệp phải khớp với định dạng đã chọn."
+    ],
+    ["The filename is chosen separately in the next window.", "Tên tệp được chọn riêng trong cửa sổ tiếp theo."],
+    ["The handwritten font of the start-up animation.", "Phông chữ viết tay cho hoạt ảnh mở đầu."],
+    [
+      "The original changed while saving. Reopen the editor before trying again.",
+      "Tệp gốc đã thay đổi trong khi lưu. Hãy mở lại trình chỉnh sửa trước khi thử lại."
+    ],
+    [
+      "The original folder is unavailable. Reconnect the network drive and try again.",
+      "Thư mục gốc không khả dụng. Hãy kết nối lại ổ đĩa mạng rồi thử lại."
+    ],
+    ["The picture could not be saved", "Không thể lưu hình ảnh đó"],
+    [
+      "The recovery copy is unavailable. It may have been removed from the Recycle Bin.",
+      "Bản sao phục hồi không khả dụng. Có thể nó đã bị xóa khỏi Thùng rác."
+    ],
+    ["The saved metadata failed validation.", "Siêu dữ liệu đã lưu không vượt qua bước xác minh."],
+    ["The selected region is too short.", "Phần đã chọn quá ngắn."],
+    [
+      "The source audio ended unexpectedly or could not be read.",
+      "Âm thanh nguồn kết thúc bất ngờ hoặc không thể đọc được."
+    ],
+    ["The source changed during MP3 export.", "Nguồn đã thay đổi trong khi xuất MP3."],
+    ["The source changed during export. Please try again.", "Nguồn đã thay đổi trong khi xuất. Hãy thử lại."],
+    ["The source duration changed. Reopen Export Audio.", "Độ dài của nguồn đã thay đổi. Hãy mở lại Xuất âm thanh."],
+    ["The text of this license is not available in this build.", "Bản dựng này không có toàn văn của giấy phép đó."],
+    ["The trim end is beyond the playable audio.", "Điểm kết thúc đoạn cắt vượt quá phạm vi âm thanh có thể phát."],
+    ["The trim start is beyond the playable audio.", "Điểm bắt đầu đoạn cắt vượt quá phạm vi âm thanh có thể phát."],
+    ["Theme", "Chủ đề"],
+    ["There are no changes to save.", "Không có thay đổi nào để lưu."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "Các mục này đã đổi cả ở đây lẫn trong bản sao lưu. Phần còn lại được gộp lại."
+    ],
+    ["This MP3 export is too long.", "Bản xuất MP3 này quá dài."],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than our transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "MP3 này cần hiệu chỉnh đỉnh nhiều hơn mức giới hạn xuất trong suốt cho phép. Hãy lưu dưới dạng FLAC để ",
+        "giữ âm thanh đã xử lý, hoặc quay lại chỉnh sửa."
+      ]}
+    ],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than the transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "MP3 này cần hiệu chỉnh đỉnh nhiều hơn mức giới hạn xuất trong suốt cho phép. Hãy lưu dưới dạng FLAC để ",
+        "giữ âm thanh đã xử lý, hoặc quay lại chỉnh sửa."
+      ]}
+    ],
+    [
+      "This MP3 needs more peak correction. Save as FLAC to keep your edited audio.",
+      "MP3 này cần hiệu chỉnh đỉnh nhiều hơn. Hãy lưu dưới dạng FLAC để giữ âm thanh đã chỉnh sửa của bạn."
+    ],
+    ["This Playlist Is Empty", "Danh sách phát này trống"],
+    ["This file cannot store the replacement artwork.", "Không thể lưu bìa thay thế trong tệp này."],
+    ["This file has no verifiable audio payload.", "Tệp này không có dữ liệu âm thanh có thể xác minh."],
+    [
+      "This file will not go to the Recycle Bin. It cannot be restored through Vaporwave or the Windows Recycle Bin.",
+      "Tệp này sẽ không được chuyển vào Thùng rác. Không thể khôi phục từ Vaporwave hoặc Thùng rác của Windows."
+    ],
+    ["This format cannot be exported.", "Không thể xuất định dạng này."],
+    ["This group is no longer in the library", "Nhóm này không còn trong thư viện của bạn"],
+    ["This playlist no longer exists", "Danh sách phát này không còn tồn tại"],
+    ["This recovery record is unavailable.", "Bản ghi phục hồi này không khả dụng."],
+    ["Title", "Tiêu đề"],
+    ["Title bar", "Thanh tiêu đề"],
+    ["Toggle expanded tuning", "Bật tắt tinh chỉnh nâng cao"],
+    ["Toggle visualizer tuner", "Bật tắt tinh chỉnh hình ảnh âm thanh"],
+    ["Track Details", "Chi tiết bản nhạc"],
+    ["Track Editor", "Trình chỉnh sửa bản nhạc"],
+    ["Track Information", "Thông tin bản nhạc"],
+    ["Track Number", "Số bản nhạc"],
+    ["Track Order", "Thứ tự bản nhạc"],
+    ["Track Recovery", "Khôi phục bản nhạc"],
+    ["Track Title", "Tiêu đề bản nhạc"],
+    [
+      "Track and disc numbers must be 1 to 9999, or blank to remove them.",
+      "Số bản nhạc và số đĩa phải từ 1 đến 9999, hoặc để trống để xóa."
+    ],
+    ["Track controls", "Điều khiển bản nhạc"],
+    ["Track moved to the Recycle Bin", "Đã chuyển bản nhạc vào Thùng rác"],
+    ["Track permanently deleted", "Đã xóa vĩnh viễn bản nhạc"],
+    ["Track restored to its original location.", "Đã khôi phục bản nhạc về vị trí gốc."],
+    [
+      "Track restored. Its recovery record could not be marked complete.",
+      "Đã khôi phục bản nhạc. Không thể đánh dấu bản ghi phục hồi là hoàn tất."
+    ],
+    ["Track updated", "Đã cập nhật bản nhạc"],
+    ["Track {}", "Bản nhạc {}"],
+    ["Track {}, {}", "Bản nhạc {}, {}"],
+    ["Tracks", "Bản nhạc"],
+    ["Transformer", "Transformer"],
+    ["Treble Boost", "Tăng âm bổng"],
+    ["Trim Audio", "Cắt âm thanh"],
+    ["Trim End", "Điểm kết thúc đoạn cắt"],
+    ["Trim Start", "Điểm bắt đầu đoạn cắt"],
+    ["Trim Waveform", "Cắt dạng sóng"],
+    ["Unassigned", "Chưa gán"],
+    ["Unlimited", "Không giới hạn"],
+    ["Unmute", "Bật tiếng"],
+    ["Unsupported ID3 version.", "Phiên bản ID3 không được hỗ trợ."],
+    ["Unsupported MP4 movie layout.", "Cấu trúc phim MP4 không được hỗ trợ."],
+    ["Unsupported file format.", "Định dạng tệp không được hỗ trợ."],
+    [
+      "Use \"Add to playlist\" on any song to fill it.",
+      "Dùng \"Thêm vào danh sách phát\" trên bất kỳ bài hát nào để lấp đầy danh sách này."
+    ],
+    ["Use Image", "Dùng hình ảnh"],
+    ["Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.", "Dùng YYYY, YYYY-MM hoặc YYYY-MM-DD cho ngày thu âm."],
+    ["Use key and remove conflicting binding", "Dùng phím và gỡ các phím gán xung đột"],
+    ["Use the backup's", "Dùng của bản sao lưu"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "Dùng cài đặt và danh sách trong bản sao lưu thay cho ở đây."
+    ],
+    ["Use the preview playhead", "Dùng vị trí nghe thử"],
+    ["Vaporwave Backup", "Bản sao lưu Vaporwave"],
+    ["Vaporwave for Windows", "Vaporwave cho Windows"],
+    ["Variation", "Biến thể"],
+    ["Version 1.0.0", "Phiên bản 1.0.0"],
+    ["Version {}  -  {}", "Phiên bản {}  -  {}"],
+    ["Visualizer Gradients", "Dải màu hình ảnh âm thanh"],
+    ["Visualizer Tuner", "Tinh chỉnh hình ảnh âm thanh"],
+    ["Vocal", "Giọng hát"],
+    ["Volume", "Âm lượng"],
+    ["Volume Down", "Giảm âm lượng"],
+    ["Volume Up", "Tăng âm lượng"],
+    ["WAV does not support these editing controls.", "WAV không hỗ trợ các điều khiển chỉnh sửa này."],
+    ["WAV exceeds 4 GiB. Choose FLAC.", "WAV vượt quá 4 GiB. Hãy chọn FLAC."],
+    [
+      "WAV: artwork, album artist and disc editing are unavailable.",
+      "WAV: không thể chỉnh sửa bìa, nghệ sĩ album và đĩa."
+    ],
+    [
+      "Waveform unavailable. Preview and trim controls still work.",
+      "Không có dạng sóng. Các điều khiển nghe thử và cắt vẫn dùng được."
+    ],
+    [
+      "What Vaporwave is built from, and the terms that come with it",
+      "Các thành phần của Vaporwave và điều khoản đi kèm"
+    ],
+    ["Windows could not replace the audio file.", "Windows không thể thay thế tệp âm thanh."],
+    [
+      "Windows graphics and image parts, used to draw the app and read cover art.",
+      "Các thành phần đồ họa và xử lý hình ảnh của Windows dùng để vẽ ứng dụng và đọc bìa."
+    ],
+    ["YYYY-MM-DD (year or year-month also accepted)", "YYYY-MM-DD (hoặc chỉ năm, hoặc năm-tháng)"],
+    ["Year", "Năm"],
+    [
+      "You have unsaved audio edits. Save a new copy or keep editing.",
+      "Bạn có các chỉnh sửa âm thanh chưa lưu. Hãy lưu một bản sao mới, hoặc tiếp tục chỉnh sửa."
+    ],
+    ["You have unsaved playback preset changes.", "Bạn có các thay đổi cấu hình phát chưa lưu."],
+    ["Your Library Is Empty", "Thư viện của bạn trống"],
+    ["Your Playlists", "Danh sách phát của bạn"],
+    ["Your changes have not been saved to the audio file.", "Các thay đổi của bạn chưa được lưu vào tệp âm thanh."],
+    ["Your current setup is saved first.", "Thiết lập hiện tại được lưu trước."],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      {"parts": [
+        "Tệp cài đặt của bạn đang được một chương trình khác sử dụng nên các thay đổi sẽ không được lưu. Khởi ",
+        "động lại Vaporwave để thử lại."
+      ]}
+    ],
+    ["Z to A", "Z đến A"],
+    ["Zoom", "Thu phóng"],
+    ["matching your search", "khớp với tìm kiếm của bạn"],
+    ["player", "Chỉ trình phát"],
+    ["scanning {} / {}", "đang quét {} / {}"],
+    ["{:.0f} ms", "{:.0f} ms"],
+    ["{:.2f}× · {} bars", "{:.2f}× · {} cột"],
+    ["{}  -  {}", "{}  -  {}"],
+    ["{} (opens submenu)", "{} (mở menu con)"],
+    ["{} accent colour", "Màu nhấn {}"],
+    ["{} albums and songs", "Album và bài hát của {}"],
+    ["{} album|{} albums", ["{} album"]],
+    ["{} cached artwork", "{} bìa đã lưu đệm"],
+    ["{} cached artwork. Some data is unavailable.", "{} bìa đã lưu đệm. Một số dữ liệu không khả dụng."],
+    ["{} channel|{} channels", ["{} kênh"]],
+    ["{} displayed bars; {} measured frequency ranges", "Hiển thị {} cột, đã đo {} dải tần"],
+    ["{} hr {} min", "{} giờ {} phút"],
+    [
+      "{} is assigned to {}. Replace it below, or choose another key.",
+      "{} đang được gán cho {}. Hãy thay thế bên dưới, hoặc chọn phím khác."
+    ],
+    ["{} is now on {}.", "{} hiện nằm ở {}."],
+    ["{} license text", "Toàn văn giấy phép {}"],
+    ["{} min", "{} phút"],
+    ["{} song in your library|{} songs in your library", ["{} bài hát trong thư viện của bạn"]],
+    ["{} songs", "Bài hát của {}"],
+    ["{} song|{} songs", ["{} bài hát"]],
+    ["{} theme", "Chủ đề {}"],
+    ["{}: Click to slow, arrow for options.", "{}: Nhấp để làm chậm, mũi tên để mở tùy chọn."],
+    ["{}: Click to speed up, arrow for options.", "{}: Nhấp để tăng tốc, mũi tên để mở tùy chọn."],
+    ["{}: Click to switch off, arrow for options.", "{}: Nhấp để tắt, mũi tên để mở tùy chọn."],
+    ["{}: {}", "{}: {}"]
+  ]
+}

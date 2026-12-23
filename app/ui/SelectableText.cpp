@@ -3,6 +3,7 @@
 #include "ui/SelectableText.h"
 
 #include "ui/Clipboard.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 
@@ -17,7 +18,7 @@ TextStyle MetadataStyle() {
 }  // namespace
 SelectableText::SelectableText(std::wstring text) : Label(std::move(text), MetadataStyle()) {
   focusable = true;
-  a11y.description = L"Selectable text. Drag to select, Ctrl+A to select all, Ctrl+C to copy.";
+  a11y.description = Tr(L"Selectable text. Drag to select, Ctrl+A to select all, Ctrl+C to copy.");
 }
 void SelectableText::setContent(std::wstring text) {
   if (m_selecting) H()->capture(nullptr);
@@ -86,7 +87,7 @@ bool SelectableText::key(const KeyEvent& e) {
   if (e.ctrl && e.vk == 'C') {
     UINT32 const first = std::min(m_anchor, m_end), length = std::max(m_anchor, m_end) - first;
     if (length > 0 && !CopyTextToClipboard(text().substr(first, length)))
-      H()->showToast(L"Could not copy text");
+      H()->showToast(Tr(L"Could not copy text"));
     return true;
   }
   if (!e.ctrl && !e.alt && !e.shift && (e.vk == VK_UP || e.vk == VK_DOWN)) return false;

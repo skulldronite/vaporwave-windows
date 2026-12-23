@@ -71,6 +71,10 @@ void SetLogFile(const fs::path& file) {
   if (!log.toStdout) log.file = OpenFile(file, L"wb").file;
 }
 
+void LogFailed() noexcept {
+  OutputDebugStringA("A log line could not be written.\n");
+}
+
 void WriteLog(std::string_view message) {
   const std::string msg{message};
   using std::chrono::duration_cast;

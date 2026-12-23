@@ -1,0 +1,264 @@
+{
+  "strings": [
+    ["Normal Speed", "Normál sebesség"],
+    [
+      "Not linked: Speed and pitch move separately. Click to link.",
+      "Nincs összekapcsolva: a sebesség és a hangmagasság külön mozog. Kattints az összekapcsoláshoz."
+    ],
+    ["Nothing Here Yet", "Itt még nincs semmi"],
+    ["Nothing Playing", "Semmi sem szól"],
+    ["Nothing Yet", "Még semmi"],
+    [
+      "Nothing found for \"{}\". Try fewer or different words.",
+      "Nincs találat erre: „{}”. Próbálj kevesebb vagy más szót."
+    ],
+    ["Now Playing", "Now Playing"],
+    ["Now Playing takes its accent from the song's cover.", "A Now Playing a kiemelőszínt a dal borítójából veszi."],
+    ["Now playing", "Most szól"],
+    ["Off", "Ki"],
+    ["Oldest First", "Legrégebbi elöl"],
+    ["Only individual audio files can be deleted.", "Csak különálló hangfájlok törölhetők."],
+    ["Only network files can be permanently deleted here.", "Itt csak hálózati fájlok törölhetők véglegesen."],
+    ["Only standard RIFF WAV files can be edited.", "Csak a szabványos RIFF WAV-fájlok szerkeszthetők."],
+    ["Open", "Megnyitás"],
+    ["Open Audio Files", "Hangfájlok megnyitása"],
+    ["Open Data Folder", "Adatmappa megnyitása"],
+    ["Open Files", "Fájlok megnyitása"],
+    ["Open Files...", "Fájlok megnyitása..."],
+    ["Open Now Playing", "A Now Playing megnyitása"],
+    ["Open the full-screen player", "A teljes képernyős lejátszó megnyitása"],
+    ["Opens submenu", "Almenüt nyit meg"],
+    ["Original", "Eredeti"],
+    ["PLAYLIST", "LEJÁTSZÁSI LISTA"],
+    ["Parts of Windows (used, Not Included)", "A Windows összetevői (használva, nem mellékelve)"],
+    ["Path", "Elérési út"],
+    ["Path Copied", "Elérési út másolva"],
+    ["Pause", "Szünet"],
+    ["Pause (Anywhere)", "Szünet (bárhol)"],
+    [
+      "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
+      {"parts": [
+        "Véglegesen törlöd ezt a hangfájlt a hálózati meghajtóról, és eltávolítod a könyvtárból, a sorból és a ",
+        "lejátszási listákból?"
+      ]}
+    ],
+    ["Permanently delete track?", "Véglegesen törlöd a számot?"],
+    ["Permanently deleting the network file...", "A hálózati fájl végleges törlése..."],
+    ["Pick a Song's Cover", "Válassz borítót egy dalhoz"],
+    ["Pick a song to start", "A kezdéshez válassz egy dalt"],
+    [
+      "Picture to crop. Drag to move, scroll to zoom.",
+      "Körbevágandó kép. Húzással mozgathatod, görgetéssel nagyíthatod."
+    ],
+    ["Pictures", "Képek"],
+    ["Pitch", "Hangmagasság"],
+    ["Play", "Lejátszás"],
+    ["Play / Pause", "Lejátszás / Szünet"],
+    ["Play Copy", "Másolat lejátszása"],
+    ["Play Last Saved Copy", "Legutóbb mentett másolat lejátszása"],
+    ["Play Next", "Lejátszás következőként"],
+    ["Play Preview", "Előnézet lejátszása"],
+    ["Play a random song and keep shuffling", "Egy véletlen dalt játszik le, és folytatja a keverést"],
+    ["Play all", "Összes lejátszása"],
+    ["Play files without adding a music folder.", "Fájlok lejátszása zenemappa hozzáadása nélkül."],
+    ["Play most played", "Legtöbbször lejátszottak lejátszása"],
+    ["Play some songs and they will show up here.", "Játssz le néhány dalt, és itt megjelennek."],
+    [
+      "Play the last saved copy; your current edits are not saved",
+      "A legutóbb mentett másolatot játssza le; a jelenlegi szerkesztéseid nem kerülnek mentésre"
+    ],
+    [
+      "Play the saved copy without applying effects again",
+      "A mentett másolatot játssza le a hatások újbóli alkalmazása nélkül"
+    ],
+    ["Play your whole library in a random order", "A teljes könyvtáradat véletlenszerű sorrendben játssza le"],
+    ["Play {}", "{} lejátszása"],
+    ["Playback", "Lejátszás"],
+    ["Playback Effects", "Lejátszási hatások"],
+    ["Playback Presets", "Lejátszási előbeállítások"],
+    ["Player", "Lejátszó"],
+    ["Player Only", "Csak lejátszó"],
+    ["Playing next", "Következőként szól"],
+    ["Playing next: {} song|Playing next: {} songs", ["Következőként szól: {} dal", "Következőként szól: {} dal"]],
+    ["Playing the saved copy. Your original is unchanged.", "A mentett másolat lejátszása. Az eredeti nem változott."],
+    ["Playing {}", "Lejátszás: {}"],
+    ["Playing {} files", "{} fájl lejátszása"],
+    ["Playlist Name", "Lejátszási lista neve"],
+    ["Playlist Not Found", "A lejátszási lista nem található"],
+    ["Playlist Order", "Lejátszási lista sorrendje"],
+    ["Playlist artwork updated", "A lejátszási lista borítója frissítve"],
+    ["Playlist deleted", "A lejátszási lista törölve"],
+    ["Playlist picture: {}", "Lejátszási lista képe: {}"],
+    ["Playlists", "Lejátszási listák"],
+    [
+      "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
+      "A hangot a hangeszközödön játssza le, és dekódolja az MP3, FLAC és WAV formátumot."
+    ],
+    ["Please Read", "Kérjük, olvasd el"],
+    ["Pop", "Pop"],
+    ["Position", "Pozíció"],
+    ["Preparing and verifying a safe replacement...", "Biztonságos csere előkészítése és ellenőrzése..."],
+    ["Preparing the saved copy for playback...", "A mentett másolat előkészítése lejátszásra..."],
+    ["Preset Name", "Az előbeállítás neve"],
+    ["Preset Pitch", "Az előbeállítás hangmagassága"],
+    ["Preset Speed", "Az előbeállítás sebessége"],
+    ["Preset colour", "Az előbeállítás színe"],
+    [
+      "Press a controller button for {}. Escape cancels.",
+      "Nyomj meg egy vezérlőgombot ehhez: {}. Az Escape megszakítja."
+    ],
+    ["Press a key for {}. Escape cancels.", "Nyomj meg egy billentyűt ehhez: {}. Az Escape megszakítja."],
+    ["Preview", "Előnézet"],
+    ["Preview Volume", "Előnézet hangereje"],
+    ["Preview your edits, then save a new copy.", "Hallgasd meg a szerkesztéseidet, majd mentsd el új másolatként."],
+    ["Previous", "Előző"],
+    ["Previous Track", "Előző szám"],
+    ["Previous song", "Előző dal"],
+    ["Processed", "Feldolgozott"],
+    [
+      "Put a .lrc file with the same name next to the song, or embed lyrics in its tags.",
+      "Tegyél a dal mellé egy azonos nevű .lrc fájlt, vagy ágyazd be a szöveget a címkéibe."
+    ],
+    ["Queue", "Sor"],
+    ["Queue and lyrics", "Sor és dalszövegek"],
+    ["Reading file metadata...", "A fájl metaadatainak olvasása..."],
+    ["Reading your songs. This can take a moment.", "Zeneszámok beolvasása. Ez eltarthat egy kicsit."],
+    [
+      "Reads and writes the app's settings, library cache and playlists.",
+      "Olvassa és írja az alkalmazás beállításait, a könyvtár gyorsítótárát és a lejátszási listákat."
+    ],
+    [
+      {"parts": [
+        "Reads and writes track metadata. Unmodified source and its bundled UTF8-CPP license are included in the ",
+        "licenses folder."
+      ]},
+      {"parts": [
+        "Olvassa és írja a számok metaadatait. A módosítatlan forráskód és a mellékelt UTF8-CPP licenc a ",
+        "licencmappában található."
+      ]}
+    ],
+    ["Rebuild", "Újraépítés"],
+    ["Rebuild from Scratch", "Újraépítés az alapoktól"],
+    ["Rebuild library?", "Újraépíted a könyvtárat?"],
+    ["Rebuilding the library...", "A könyvtár újraépítése..."],
+    ["Recent Searches", "Legutóbbi keresések"],
+    ["Recently Added", "Nemrég hozzáadott"],
+    ["Recently Played", "Nemrég lejátszott"],
+    ["Recording Date", "Felvétel dátuma"],
+    ["Recording Date (YYYY-MM-DD)", "Felvétel dátuma (ÉÉÉÉ-HH-NN)"],
+    ["Recovery copy: Windows Recycle Bin", "Helyreállítási másolat: Windows Lomtár"],
+    ["Recovery copy: local recovery folder", "Helyreállítási másolat: helyi helyreállítási mappa"],
+    ["Recovery copy: {}", "Helyreállítási másolat: {}"],
+    ["Recovery identifier failed", "A helyreállítási azonosító hibázott"],
+    ["Recovery storage must be on a local fixed drive", "A helyreállítási tárolónak helyi, fix meghajtón kell lennie"],
+    ["Remove", "Eltávolítás"],
+    ["Remove Artwork", "Borító eltávolítása"],
+    ["Remove folder", "Mappa eltávolítása"],
+    ["Remove folder {}", "A(z) {} mappa eltávolítása"],
+    ["Remove from Favourites", "Eltávolítás a kedvencek közül"],
+    ["Remove from This Playlist", "Eltávolítás ebből a lejátszási listából"],
+    ["Remove from queue", "Eltávolítás a sorból"],
+    ["Rename", "Átnevezés"],
+    ["Rename \"{}\"...", "A(z) „{}” átnevezése..."],
+    ["Rename Playlist", "Lejátszási lista átnevezése"],
+    ["Rename Preset", "Előbeállítás átnevezése"],
+    ["Reorder queue item", "Sorelem átrendezése"],
+    ["Repeat", "Ismétlés"],
+    ["Repeat all", "Összes ismétlése"],
+    ["Repeat off", "Ismétlés ki"],
+    ["Repeat one", "Egy ismétlése"],
+    ["Repeat the selected region during preview.", "Előnézet közben megismétli a kijelölt területet."],
+    ["Replace", "Csere"],
+    ["Rescan", "Újraolvasás"],
+    ["Reset", "Visszaállítás"],
+    [
+      "Reset all preview and full-screen settings for {} to factory defaults?",
+      "Visszaállítod a(z) {} összes előnézeti és teljes képernyős beállítását a gyári értékekre?"
+    ],
+    ["Reset to Factory", "Visszaállítás gyári értékekre"],
+    ["Reset visualizer profile?", "Visszaállítod a vizualizációs profilt?"],
+    ["Reset {}", "{} visszaállítása"],
+    ["Resonance", "Rezonancia"],
+    ["Restore", "Helyreállítás"],
+    ["Restore Backup", "Mentés visszaállítása"],
+    ["Restore Defaults", "Alapértékek visszaállítása"],
+    ["Restore FX Studio", "FX Studio visszaállítása"],
+    ["Restore Previous Session", "Előző munkamenet visszaállítása"],
+    [
+      "Restore could not finish. The recovery copy was kept.",
+      "A helyreállítást nem sikerült befejezni. A helyreállítási másolat megmaradt."
+    ],
+    [
+      "Restore existing network recovery copies from earlier versions.",
+      "Visszaállítja a korábbi verziók által hátrahagyott hálózati helyreállítási másolatokat."
+    ],
+    [
+      {"parts": [
+        "Restore recovery copies saved by earlier versions to their original location. New network deletions are ",
+        "permanent. Existing files are never overwritten."
+      ]},
+      {"parts": [
+        "A korábbi verziók által mentett helyreállítási másolatokat visszaállítja az eredeti helyükre. Az új ",
+        "hálózati törlések véglegesek. A meglévő fájlokat soha nem írja felül."
+      ]}
+    ],
+    [
+      "Restore this profile as it was when the app last closed",
+      "Visszaállítja ezt a profilt arra az állapotra, amilyen az alkalmazás utolsó bezárásakor volt"
+    ],
+    ["Restore to the original network location", "Visszaállítás az eredeti hálózati helyre"],
+    ["Restore...", "Visszaállítás..."],
+    ["Restoring and verifying the track...", "A szám visszaállítása és ellenőrzése..."],
+    ["Results for \"{}\"", "Találatok erre: „{}”"],
+    ["Return to Editor", "Vissza a szerkesztőhöz"],
+    ["Reverse Order", "Sorrend megfordítása"],
+    ["Rise", "Emelkedés"],
+    ["Rock", "Rock"],
+    ["Rotate 180 degrees", "Forgatás 180 fokkal"],
+    ["Rotate 90 degrees", "Forgatás 90 fokkal"],
+    ["Rush", "Rush"],
+    ["Save", "Mentés"],
+    ["Save New Audio Copy", "Új hangmásolat mentése"],
+    ["Save New Copy", "Új másolat mentése"],
+    ["Save Preset", "Előbeállítás mentése"],
+    ["Save Presets", "Előbeállítások mentése"],
+    ["Save This Copy as FLAC?", "Mented ezt a másolatot FLAC-ként?"],
+    ["Save This Copy as MP3?", "Mented ezt a másolatot MP3-ként?"],
+    ["Save Track", "Szám mentése"],
+    ["Save Your Changes?", "Mented a módosításokat?"],
+    ["Save a Lossless Copy", "Veszteségmentes másolat mentése"],
+    [
+      "Save a new copy with playback effects. Your original stays unchanged.",
+      "Új másolatot ment a lejátszási hatásokkal. Az eredeti változatlan marad."
+    ],
+    [
+      "Save a smaller copy as MP3, or keep {} for full-quality audio.",
+      "Mentsd el kisebb másolatként MP3-ban, vagy tartsd meg a(z) {} formátumot a teljes minőségű hanghoz."
+    ],
+    ["Save as FLAC", "Mentés FLAC-ként"],
+    ["Save as MP3", "Mentés MP3-ként"],
+    ["Save as WAV", "Mentés WAV-ként"],
+    ["Save current sound as...", "Az aktuális hang mentése másként..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "Mentsen minden beállítást, listát és kedvencet egy fájlba, amelyet másik gépre vihet."
+    ],
+    ["Saving...", "Mentés..."],
+    ["Scanning your library...", "A könyvtár beolvasása..."],
+    ["Scanning your music...", "A zenéid beolvasása..."],
+    ["Scanning {}...", "{} beolvasása..."],
+    ["Scanning... {} / {}", "Beolvasás... {} / {}"],
+    ["Search", "Keresés"],
+    ["Search results", "Keresési találatok"],
+    ["Search songs, artists or albums", "Dalok, előadók vagy albumok keresése"],
+    ["Seek", "Tekerés"],
+    ["Seek Back", "Visszatekerés"],
+    ["Seek Forward", "Előretekerés"],
+    ["Seek to this lyric", "Ugrás erre a dalszövegsorra"],
+    ["Select / Activate", "Kiválasztás / Aktiválás"],
+    [
+      "Selectable text. Drag to select, Ctrl+A to select all, Ctrl+C to copy.",
+      "Kijelölhető szöveg. Húzással jelölj ki, Ctrl+A mindent kijelöl, Ctrl+C másol."
+    ]
+  ]
+}

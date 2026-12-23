@@ -14,7 +14,6 @@
 #include <vector>
 
 namespace vw::tests {
-void VisualizerPersistenceChecks();
 namespace {
 
 void ResetState(std::string_view text = "{}") {
@@ -40,7 +39,7 @@ void SettingsRoundTrip() {
   s.speed = 0.85f;
   s.pitch = 1.25f;
   s.linkSpeedPitch = false;
-  s.tempoPresets[1] = {0.77f, 0.91f};
+  s.tempoPresets[1] = {.speed = 0.77f, .pitch = 0.91f};
   s.fxVisualizerExpanded = true;
   s.visualizerGradients = false;
   s.eqEnabled = true;
@@ -59,7 +58,7 @@ void SettingsRoundTrip() {
   UserData loaded;
   loaded.load();
   const Settings& actual = loaded.settings;
-  Check(!actual.protection().eqHeadroom, "limiter-only EQ is the permanent default");
+  Check(!vw::Settings::protection().eqHeadroom, "limiter-only EQ is the permanent default");
   Near(actual.tempoPresets[1].speed, 0.77, 1e-5);
   Near(actual.tempoPresets[1].pitch, 0.91, 1e-5);
   Check(actual.fxVisualizerExpanded, "expanded visualizer preference survives restart");
@@ -245,6 +244,49 @@ void FailedSavePreservesPreviousFile() {
   Near(loaded.settings.volume, 0.75, 0.000001);
 }
 
+void SaveSurvivesInvalidText() {
+  ResetState();
+  UserData user;
+  user.addRecent("C:\\song.mp3", "Caf\xe9", 1);
+  user.save();
+  UserData loaded;
+  loaded.load();
+  Check(loaded.recents.size() == 1, "one bad byte cannot stop the whole file being saved");
+}
+
+// Another program (antivirus, backup) holding the file at launch must not cost the user everything.
+void LockedSettingsFileIsNotReplaced() {
+  std::string const original = R"({"settings":{"volume":0.25}})";
+  ResetState(original);
+  UserData user;
+  {
+    auto* const lock = CreateFileW((TestPath("state.json")).c_str(), GENERIC_READ, 0, nullptr,
+                                   OPEN_EXISTING, 0, nullptr);
+    Check(lock != INVALID_HANDLE_VALUE, "settings file locked");
+    user.load();
+    CloseHandle(lock);
+  }
+  user.initializeFirstLaunch();
+  user.settings.volume = 0.9f;
+  user.save();
+  Check(user.saveBlocked() && !user.playIntro(), "a file that could not be read is left alone");
+  Check(ReadText(TestPath("state.json")) == original, "nothing was written over it");
+}
+
+void EveryDamagedFileIsKept() {
+  ResetState("first damage");
+  std::filesystem::remove(TestPath("state.json.broken"));
+  std::filesystem::remove(TestPath("state.json.broken.2"));
+  UserData first;
+  first.load();
+  WriteText(TestPath("state.json"), "second damage");
+  UserData second;
+  second.load();
+  Check(ReadText(TestPath("state.json.broken")) == "first damage" &&
+            ReadText(TestPath("state.json.broken.2")) == "second damage",
+        "a later damaged file does not overwrite an earlier copy");
+}
+
 void PlaylistEditsAndDuplicateOccurrences() {
   UserData user;
   const uint64_t id = user.createPlaylist("  Road trip  ");
@@ -357,6 +399,9 @@ std::span<const Case> UserDataCases() {
       {.name = "first-launch-defaults", .run = FirstLaunchDefaults},
       {.name = "legacy-migration", .run = LegacySettingsMigration},
       {.name = "failed-save", .run = FailedSavePreservesPreviousFile},
+      {.name = "invalid-text-save", .run = SaveSurvivesInvalidText},
+      {.name = "locked-file", .run = LockedSettingsFileIsNotReplaced},
+      {.name = "damaged-copies", .run = EveryDamagedFileIsKept},
       {.name = "playlist-edits", .run = PlaylistEditsAndDuplicateOccurrences},
       {.name = "artwork-lifecycle", .run = ArtworkLifecycle},
       {.name = "favourites-history-recents", .run = FavouritesHistoryAndRecents}};

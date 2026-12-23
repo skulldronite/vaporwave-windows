@@ -2,8 +2,8 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "TestSupport.h"
 #include "core/App.h"
-#include "gfx/BadCovers.h"
 #include "gfx/Accent.h"
+#include "gfx/BadCovers.h"
 #include "gfx/CoverDiskCache.h"
 #include "gfx/CoverMetrics.h"
 #include "gfx/ImageCache.h"
@@ -21,9 +21,11 @@
 #include <fstream>
 #include <functional>
 #include <mutex>
+#include <numeric>
 #include <set>
 #include <string>
 #include <thread>
+#include <utility>
 #include <vector>
 
 namespace vw::tests {
@@ -83,8 +85,8 @@ void DiskCacheRoundTrip() {
   ComputeAccent(other.bgra, expected, other.width);
   Check(got.bgra == other.bgra && ReadText(entry) == bytes,
         "legacy accent refresh preserves cached pixel files");
-  for (int i = 0; i < 3; ++i) Near(got.accent[i], expected[i], 1e-6);
-
+  for (int i = 0; i < 3; ++i)
+    Near(got.accent[i], expected[i], 1e-6);
 }
 
 void DiskCacheRejectsDamage() {
@@ -95,7 +97,7 @@ void DiskCacheRejectsDamage() {
   for (auto const& e : fs::directory_iterator(dir))
     if (e.path().extension() == L".vwc") entry = e.path();
   Check(!entry.empty(), "entry file exists");
-  std::string bytes = ReadText(entry);
+  std::string const bytes = ReadText(entry);
   DecodedImage got;
   WriteText(entry, bytes.substr(0, bytes.size() - 5));
   Check(!CoverDiskLoad(dir, sig, got), "a truncated entry is rejected");
@@ -105,31 +107,40 @@ void DiskCacheRejectsDamage() {
   bad[0] = 'X';
   WriteText(entry, bad);
   Check(!CoverDiskLoad(dir, sig, got), "wrong magic is rejected");
-  std::string huge = bytes;
+  std::string huge(bytes);
   uint32_t const side = 100000;
   std::memcpy(huge.data() + 4, &side, 4);
   WriteText(entry, huge);
   Check(!CoverDiskLoad(dir, sig, got), "an absurd size is rejected");
   WriteText(entry, "");
   Check(!CoverDiskLoad(dir, sig, got), "an empty entry is rejected");
-  DecodedImage empty;
+  DecodedImage const empty;
   CoverDiskStore(dir, CoverSignature("x", 0, 1, 1, 96), empty);
   Check(!CoverDiskLoad(dir, CoverSignature("x", 0, 1, 1, 96), got), "an empty picture is not kept");
 }
 
 void DiskCacheStaysBoundedWhileRunning() {
-  struct Restore { ~Restore() { CoverDiskSetLimit(0); } } restore;
-  CoverDiskSetLimit(uint64_t{128} << 20);
+  struct Restore {
+    Restore() = default;
+    Restore(const Restore&) = delete;
+    Restore& operator=(const Restore&) = delete;
+    Restore(Restore&&) = delete;
+    Restore& operator=(Restore&&) = delete;
+    ~Restore() { CoverDiskSetLimit(0); }
+  } const restore{};
+  CoverDiskSetLimit(uint64_t{128} << 20U);
   auto const dir = FreshDir("cover-cache-budget");
   auto const image = Sample(512);
   for (int i = 0; i < 130; ++i)
     CoverDiskStore(dir, "budget-" + std::to_string(i), image);
-  uintmax_t bytes = 0;
-  for (auto const& entry : fs::directory_iterator(dir)) bytes += entry.file_size();
-  Check(bytes <= (uintmax_t{128} << 20), "long-running writes stay within the disk cache budget");
+  uintmax_t const bytes =
+      std::accumulate(fs::directory_iterator(dir), fs::directory_iterator(), uintmax_t{0},
+                      [](uintmax_t sum, auto const& entry) { return sum + entry.file_size(); });
+  Check(bytes <= (uintmax_t{128} << 20U), "long-running writes stay within the disk cache budget");
   DecodedImage latest;
   Check(CoverDiskLoad(dir, "budget-129", latest), "trimming retains the newest cover");
-  Check(!CoverDiskLoad(dir, "budget-0", latest), "trimming ages out old covers during the same run");
+  Check(!CoverDiskLoad(dir, "budget-0", latest),
+        "trimming ages out old covers during the same run");
 }
 
 // A 800x800 JPEG: red grows left to right, green top to bottom, blue constant.
@@ -155,7 +166,8 @@ std::vector<uint8_t> MakeJpeg() {
   ComPtr<IWICBitmapFrameEncode> frame;
   Check(SUCCEEDED(factory->CreateEncoder(GUID_ContainerFormatJpeg, nullptr, &enc)) &&
             SUCCEEDED(enc->Initialize(stream.Get(), WICBitmapEncoderNoCache)) &&
-            SUCCEEDED(enc->CreateNewFrame(&frame, nullptr)) && SUCCEEDED(frame->Initialize(nullptr)),
+            SUCCEEDED(enc->CreateNewFrame(&frame, nullptr)) &&
+            SUCCEEDED(frame->Initialize(nullptr)),
         "JPEG encoder");
   WICPixelFormatGUID format = GUID_WICPixelFormat24bppBGR;
   Check(SUCCEEDED(frame->SetSize(kSide, kSide)) && SUCCEEDED(frame->SetPixelFormat(&format)) &&
@@ -167,7 +179,7 @@ std::vector<uint8_t> MakeJpeg() {
   STATSTG stat{};
   Check(SUCCEEDED(stream->Stat(&stat, STATFLAG_NONAME)), "JPEG size");
   std::vector<uint8_t> out(static_cast<size_t>(stat.cbSize.QuadPart));
-  LARGE_INTEGER zero{};
+  LARGE_INTEGER const zero{};
   Check(SUCCEEDED(stream->Seek(zero, STREAM_SEEK_SET, nullptr)), "rewind");
   ULONG read = 0;
   Check(SUCCEEDED(stream->Read(out.data(), static_cast<ULONG>(out.size()), &read)) &&
@@ -194,6 +206,60 @@ void JpegShrinksWhileDecoding() {
   Check(full.ok() && full.width == 800 && full.height == 800, "no target keeps the full size");
   DecodedImage const odd = DecodeImageMemory(jpeg.data(), jpeg.size(), 799);
   Check(odd.ok() && odd.width == 799, "a target just under the size is still met exactly");
+}
+
+// A black-and-white PNG: tiny on disk whatever its size in memory.
+std::vector<uint8_t> MakeBlankPng(UINT width, UINT height) {
+  ComPtr<IWICImagingFactory> factory;
+  ComPtr<IStream> stream;
+  stream.Attach(SHCreateMemStream(nullptr, 0));
+  ComPtr<IWICBitmapEncoder> enc;
+  ComPtr<IWICBitmapFrameEncode> frame;
+  Check(SUCCEEDED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER,
+                                   IID_PPV_ARGS(&factory))) &&
+            SUCCEEDED(factory->CreateEncoder(GUID_ContainerFormatPng, nullptr, &enc)) &&
+            SUCCEEDED(enc->Initialize(stream.Get(), WICBitmapEncoderNoCache)) &&
+            SUCCEEDED(enc->CreateNewFrame(&frame, nullptr)) &&
+            SUCCEEDED(frame->Initialize(nullptr)),
+        "PNG encoder");
+  WICPixelFormatGUID format = GUID_WICPixelFormatBlackWhite;
+  Check(SUCCEEDED(frame->SetSize(width, height)) && SUCCEEDED(frame->SetPixelFormat(&format)),
+        "PNG size");
+  UINT const stride = (width + 7) / 8;
+  std::vector<uint8_t> row(stride);
+  for (UINT y = 0; y < height; ++y)
+    Check(SUCCEEDED(frame->WritePixels(1, stride, stride, row.data())), "PNG row");
+  Check(SUCCEEDED(frame->Commit()) && SUCCEEDED(enc->Commit()), "finish PNG");
+  STATSTG stat{};
+  LARGE_INTEGER const zero{};
+  Check(SUCCEEDED(stream->Stat(&stat, STATFLAG_NONAME)) &&
+            SUCCEEDED(stream->Seek(zero, STREAM_SEEK_SET, nullptr)),
+        "PNG rewind");
+  std::vector<uint8_t> out(static_cast<size_t>(stat.cbSize.QuadPart));
+  ULONG read = 0;
+  Check(SUCCEEDED(stream->Read(out.data(), static_cast<ULONG>(out.size()), &read)), "read PNG");
+  return out;
+}
+
+void OversizedPictureIsRefused() {
+  const ComApartment apartment(COINIT_MULTITHREADED);
+  auto const png = MakeBlankPng(8192, 8193);  // just over 256 MiB once decoded
+  Check(!DecodeImageMemory(png.data(), png.size(), 0).ok(), "refused before the memory is taken");
+  Check(DecodeImageMemory(png.data(), png.size(), 96).ok(), "shrunk to a thumbnail it is fine");
+}
+
+void FailingLoaderDoesNotEndTheProgram() {
+  ImageCache cache;
+  cache.init(nullptr, nullptr, 0, 1);
+  bool answered = false;
+  cache.request(
+      "broken", []() -> DecodedImage { throw std::bad_alloc(); }, [&answered] { answered = true; });
+  auto const deadline = std::chrono::steady_clock::now() + std::chrono::seconds(2);
+  while (!answered && std::chrono::steady_clock::now() < deadline) {
+    cache.pump();
+    std::this_thread::sleep_for(std::chrono::milliseconds(5));
+  }
+  Check(answered, "a cover that cannot be loaded is answered with no picture");
 }
 
 // A cover that was read but is not a picture is not read again this session; one that could not be
@@ -247,14 +313,15 @@ void GroupSizesPersistAndInvalidate() {
   track.albumKey = "group-sizes";
   track.mtime = 2345;
   track.cover.size = static_cast<uint32_t>(jpeg.size());
-  for (int size : {256, 300, 320}) {
+  for (int const size : {256, 300, 320}) {
     ItemData data;
     FillCover(data, track, size);
     ResetCoverCounts();
-    auto first = data.imageLoader();
-    auto again = data.imageLoader();  // No memory cache: represents eviction or a new process.
+    auto const first = data.imageLoader();
+    auto const again =
+        data.imageLoader();  // No memory cache: represents eviction or a new process.
     auto const counts = ReadCoverCounts();
-    Check(first.ok() && again.bgra == first.bgra && first.width == static_cast<UINT>(size),
+    Check(first.ok() && again.bgra == first.bgra && std::cmp_equal(first.width, size),
           "group/detail cache retains the requested resolution");
     Check(counts.sourceReads == 1 && counts.decodes == 1 && counts.diskHits == 1,
           "cold group decode followed by persistent hit without source reread");
@@ -277,7 +344,7 @@ void ExternalAndPlaylistSharePipeline() {
   WriteBytes(path, jpeg);
   vw::Track track;
   track.cover.externalPath = PathToUtf8(path);
-  for (int size : {256, 320}) {
+  for (int const size : {256, 320}) {
     ItemData song, playlist;
     FillCover(song, track, size);
     FillFileCover(playlist, track.cover.externalPath, size);
@@ -285,7 +352,7 @@ void ExternalAndPlaylistSharePipeline() {
     ResetCoverCounts();
     auto const first = song.imageLoader();
     auto const next = playlist.imageLoader();
-    Check(first.ok() && first.width == static_cast<UINT>(size) && next.bgra == first.bgra,
+    Check(first.ok() && std::cmp_equal(first.width, size) && next.bgra == first.bgra,
           "external and custom artwork persist at full card/header resolution");
     auto const counts = ReadCoverCounts();
     Check(counts.sourceReads == 1 && counts.decodes == 1 && counts.diskHits == 1,
@@ -336,7 +403,7 @@ void ImageQueueKeepsNewest() {
     std::string const key = "k" + std::to_string(i);
     cache.request(
         key,
-        [&record, key] {
+        [&record, key = key] {
           record(key);
           return DecodedImage{};
         },
@@ -367,7 +434,7 @@ void ImageQueueAskedAgainGoesFirst() {
   std::vector<std::string> order;
   std::atomic<bool> started{false}, release{false};
   auto const loader = [&](const std::string& key) {
-    return [&, key] {
+    return [&, key = key] {
       if (key == "first") {
         started = true;
         WaitFor([&] { return release.load(); }, 5000);
@@ -405,6 +472,8 @@ std::span<const Case> CoverCacheCases() {
       {.name = "disk-cache-stays-bounded", .run = DiskCacheStaysBoundedWhileRunning},
       {.name = "jpeg-shrinks-while-decoding", .run = JpegShrinksWhileDecoding},
       {.name = "bad-covers-not-retried", .run = BadCoversAreNotRetried},
+      {.name = "oversized-picture", .run = OversizedPictureIsRefused},
+      {.name = "failing-loader", .run = FailingLoaderDoesNotEndTheProgram},
       {.name = "group-sizes-persist-and-invalidate", .run = GroupSizesPersistAndInvalidate},
       {.name = "external-and-playlist-share-pipeline", .run = ExternalAndPlaylistSharePipeline},
       {.name = "image-queue-keeps-newest", .run = ImageQueueKeepsNewest},

@@ -9,6 +9,8 @@
 #include "ui/TrackList.h"
 #include "ui/TrackSortControls.h"
 #include "ui/TrackToolbar.h"
+#include "util/Counts.h"
+#include "util/I18n.h"
 #include "util/Text.h"
 
 #include <algorithm>
@@ -111,7 +113,7 @@ class SearchBody final : public Widget {
 class SearchPage : public Page {
  public:
   SearchPage() {
-    a11y.name = L"Search";
+    a11y.name = Tr(L"Search");
     auto const head = std::make_shared<SearchHeader>();
     auto const titles = std::make_shared<Stack>(true);
     titles->cross = Align::Stretch;
@@ -121,7 +123,7 @@ class SearchPage : public Page {
     title.weight = 700;
     TextStyle subtitle;
     subtitle.size = 13.5f;
-    m_title = std::make_shared<SearchTitle>(L"Search", title);
+    m_title = std::make_shared<SearchTitle>(Tr(L"Search"), title);
     m_sub = std::make_shared<Label>(L"", subtitle, true);
     titles->add(m_title);
     titles->add(m_sub);
@@ -131,30 +133,30 @@ class SearchPage : public Page {
       if (!m_idx.empty()) Ctl().playIndices(m_idx, 0);
     });
     auto const shuffle = std::make_shared<Button>(
-        L"Shuffle",
+        Tr(L"Shuffle"),
         [this] {
           if (!m_idx.empty()) Ctl().shuffleIndices(m_idx);
         },
         true);
     shuffle->setCardShuffle(true);
-    shuffle->tooltip = L"Play a random song and keep shuffling";
+    shuffle->tooltip = Tr(L"Play a random song and keep shuffling");
     m_sort = std::make_shared<TrackSortButton>([this] { sortMenu(); }, false);
-    m_sort->tooltip = L"Sort by";
+    m_sort->tooltip = Tr(L"Sort by");
     m_direction = std::make_shared<TrackSortButton>(
         [this] {
           m_asc = !m_asc;
           recompute(true);
         },
         true);
-    m_direction->tooltip = L"Click to reverse the order";
+    m_direction->tooltip = Tr(L"Click to reverse the order");
     head->actions = {play, shuffle, m_sort, m_direction};
     for (auto const& action : head->actions)
       head->add(action);
     add(head);
     m_list = std::make_shared<TrackList>();
-    m_list->a11y.name = L"Search results";
+    m_list->a11y.name = Tr(L"Search results");
     m_list->animateFiltering = true;
-    m_empty = std::make_shared<EmptyState>(icon::Search, L"No Songs Match", L"");
+    m_empty = std::make_shared<EmptyState>(icon::Search, Tr(L"No Songs Match"), L"");
     m_body = std::make_shared<SearchBody>(m_list, m_empty);
     add(m_body);
   }
@@ -242,11 +244,11 @@ class SearchPage : public Page {
     m_list->setIndices(m_idx, animateScroll);
     if (animateScroll) m_list->scrollTo(0, true);
     m_empty->setContent(
-        icon::Search, L"No Songs Match",
-        L"Nothing found for \"" + Wide(m_query) + L"\". Try fewer or different words.");
+        icon::Search, Tr(L"No Songs Match"),
+        Fmt(L"Nothing found for \"{}\". Try fewer or different words.", Wide(m_query)));
     m_body->showEmpty(m_idx.empty());
-    m_title->setQuery(L"Results for \"" + Wide(m_query) + L"\"");
-    m_sub->setText(Wide(std::to_string(m_idx.size()) + (m_idx.size() == 1 ? " song" : " songs")));
+    m_title->setQuery(Fmt(L"Results for \"{}\"", Wide(m_query)));
+    m_sub->setText(Wide(SongCount(m_idx.size())));
     UpdateTrackSortButtons(*m_sort, *m_direction, m_key, m_asc);
     m_seenLib = c.libSerial;
     invalidateLayout();

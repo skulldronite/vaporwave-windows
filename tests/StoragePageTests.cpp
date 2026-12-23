@@ -5,6 +5,7 @@
 #include "gfx/CoverDiskCache.h"
 #include "gfx/StorageUsage.h"
 #include "ui/AlbumRows.h"
+#include "ui/FirstFound.h"
 #include "ui/SettingsInternal.h"
 #include "ui/Spotlights.h"
 #include "ui/TrackList.h"
@@ -15,8 +16,10 @@
 #include <algorithm>
 #include <atomic>
 #include <chrono>
+#include <cstddef>
 #include <format>
 #include <fstream>
+#include <numeric>
 #include <thread>
 
 namespace vw::tests {
@@ -26,6 +29,10 @@ namespace fs = std::filesystem;
 
 class Session {
  public:
+  Session(const Session&) = delete;
+  Session& operator=(const Session&) = delete;
+  Session(Session&&) = delete;
+  Session& operator=(Session&&) = delete;
   Session() : apartment(COINIT_APARTMENTTHREADED) {
     Check(apartment.ok(), "storage/page apartment");
     SetController(&controller);
@@ -35,7 +42,7 @@ class Session {
   }
   ~Session() {
     Animator::I().setFrameTime(frameTime);
-    if (IsWindow(window.hwnd())) DestroyWindow(window.hwnd());
+    if (IsWindow(window.hwnd()) != 0) DestroyWindow(window.hwnd());
     SetController(nullptr);
   }
   double frameTime = FrameTimeMs();
@@ -44,22 +51,19 @@ class Session {
   Window window;
 };
 
-template<class T> T* Kind(Widget& root) {
+template <class T>
+T* Kind(Widget& root) {
   if (auto* value = dynamic_cast<T*>(&root)) return value;
-  for (auto const& child : root.children())
-    if (auto* value = Kind<T>(*child)) return value;
-  return nullptr;
+  return cr::FirstFound(root.children(), [&](auto const& child) { return Kind<T>(*child); });
 }
 Widget* Named(Widget& root, std::wstring_view name) {
   if (root.a11y.name == name) return &root;
-  for (auto const& child : root.children())
-    if (auto* value = Named(*child, name)) return value;
-  return nullptr;
+  return cr::FirstFound(root.children(), [&](auto const& child) { return Named(*child, name); });
 }
-int Names(Widget& root, std::wstring_view name) {
-  int count = root.a11y.name == name ? 1 : 0;
-  for (auto const& child : root.children()) count += Names(*child, name);
-  return count;
+int Names(Widget const& root, std::wstring_view name) {
+  return std::accumulate(root.children().begin(), root.children().end(),
+                         root.a11y.name == name ? 1 : 0,
+                         [&](int count, auto const& child) { return count + Names(*child, name); });
 }
 void Layout(Widget& root, float width = 1100, float height = 520) {
   root.measure(Size{.w = width, .h = height});
@@ -94,7 +98,7 @@ void Library(Session& session) {
 DecodedImage Image() {
   DecodedImage image;
   image.width = image.height = 256;
-  image.bgra.resize(256 * 256 * 4, 127);
+  image.bgra.resize(static_cast<size_t>(256 * 256 * 4), 127);
   return image;
 }
 
@@ -108,16 +112,18 @@ void StoragePolicyAndClear() {
   WriteText(cache / L"keep.txt", "keep");
   CoverDiskSetLimit(0);
   auto const image = Image();
-  for (int i = 0; i < 8; ++i) CoverDiskStore(cache, "entry" + std::to_string(i), image);
+  for (int i = 0; i < 8; ++i)
+    CoverDiskStore(cache, "entry" + std::to_string(i), image);
   DecodedImage loaded;
   Check(CoverDiskLoad(cache, "entry0", loaded) && CoverDiskLoad(cache, "entry7", loaded),
         "unlimited disk caching does not evict older artwork");
   auto const usage = ReadStorageUsage(root);
-  Check(usage.complete && usage.bytes[0] > (uint64_t{2} << 20) && usage.bytes[1] == 7 &&
-            usage.bytes[2] == 14, "usage separates artwork, library and other data");
-  CoverDiskSetLimit(uint64_t{1} << 20);
+  Check(usage.complete && usage.bytes[0] > (uint64_t{2} << 20U) && usage.bytes[1] == 7 &&
+            usage.bytes[2] == 14,
+        "usage separates artwork, library and other data");
+  CoverDiskSetLimit(uint64_t{1} << 20U);
   CoverDiskTrim(cache);
-  Check(ReadStorageUsage(root).bytes[0] < (uint64_t{1} << 20),
+  Check(ReadStorageUsage(root).bytes[0] < (uint64_t{1} << 20U),
         "lowering a user limit immediately trims existing cache");
   auto const ticket = CoverDiskGeneration();
   Check(CoverDiskClear(cache), "clear cache succeeds");
@@ -125,7 +131,8 @@ void StoragePolicyAndClear() {
   Check(!CoverDiskLoad(cache, "stale", loaded), "pre-clear work cannot restore deleted cache");
   Check(fs::exists(cache / L"keep.txt") && ReadText(root / L"state.json") == "settings" &&
             ReadText(root / L"library_cache.json") == "library" &&
-            ReadText(root / L"custom.png") == "custom", "clear preserves all non-cache user data");
+            ReadText(root / L"custom.png") == "custom",
+        "clear preserves all non-cache user data");
   CoverDiskSetLimit(0);
   CoverDiskStore(cache, "fresh", image, CoverDiskGeneration());
   Check(CoverDiskLoad(cache, "fresh", loaded), "fresh post-clear artwork can be cached");
@@ -136,13 +143,16 @@ void MemoryClearFencesInFlight() {
   cache.init(nullptr, nullptr, 0, 1);
   std::atomic<bool> started{false}, release{false};
   int oldReady = 0, freshReady = 0;
-  cache.request("same-key", [&] {
-    started = true;
-    double const start = NowMs();
-    while (!release && NowMs() - start < 3000)
-      std::this_thread::sleep_for(std::chrono::milliseconds(1));
-    return DecodedImage{};
-  }, [&] { ++oldReady; });
+  cache.request(
+      "same-key",
+      [&] {
+        started = true;
+        double const start = NowMs();
+        while (!release && NowMs() - start < 3000)
+          std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        return DecodedImage{};
+      },
+      [&] { ++oldReady; });
   double const start = NowMs();
   while (!started && NowMs() - start < 3000)
     std::this_thread::sleep_for(std::chrono::milliseconds(1));
@@ -178,8 +188,7 @@ void CategoryClearPreservesShared() {
   CoverDiskStore(cache, "global", image);
   CoverDiskClaim(cache, "global", CoverUse::Albums);
   auto const before = ReadStorageUsage(root);
-  uint64_t sum = 0;
-  for (auto const size : before.artwork) sum += size;
+  uint64_t const sum = std::accumulate(before.artwork.begin(), before.artwork.end(), uint64_t{0});
   Check(sum == before.bytes[0], "chart counts each physical cached byte exactly once");
   for (int i = 1; i <= 4; ++i)
     Check(before.artwork[static_cast<size_t>(i)] > 0, "each group has measured artwork");
@@ -231,7 +240,8 @@ void CategoryClearPreservesShared() {
 
 Panel* Card(Widget& root, std::wstring_view title) {
   auto* label = Named(root, title);
-  while (label && !dynamic_cast<Panel*>(label)) label = label->parent();
+  while ((label != nullptr) && (dynamic_cast<Panel*>(label) == nullptr))
+    label = label->parent();
   return dynamic_cast<Panel*>(label);
 }
 void StorageLayoutAndClearButton() {
@@ -243,34 +253,35 @@ void StorageLayoutAndClearButton() {
   auto* storage = dynamic_cast<Panel*>(Named(*page, L"Artwork Cache"));
   Check(storage != nullptr && Named(*page, L"Cache: Unlimited") != nullptr,
         "Storage tile defaults to unlimited and exposes its controls");
-  for (auto name : {L"Clear album art cache", L"Clear artists cache", L"Clear genres cache",
-                     L"Clear playlists cache"})
+  for (const auto* name : {L"Clear album art cache", L"Clear artists cache", L"Clear genres cache",
+                           L"Clear playlists cache"})
     Check(Named(*page, name) == nullptr, "selective artwork clear controls are removed");
-  for (float width : {1400.0f, 800.0f}) {
+  for (float const width : {1400.0f, 800.0f}) {
     Layout(*page, width, 800);
-    for (auto name : {L"Library", L"Default Player", L"Vaporwave for Windows"}) {
+    for (const auto* name : {L"Library", L"Default Player", L"Vaporwave for Windows"}) {
       auto* card = Card(*page, name);
       Check(card != nullptr, "compact settings section exists");
       auto const natural = card->desired(Size{.w = card->bounds().w, .h = 1e6f});
       Near(card->bounds().h, natural.h, 0.1);
     }
-    auto* grid = Kind<FoldGrid>(*page);
+    auto const* grid = Kind<FoldGrid>(*page);
     Check(grid != nullptr, "settings fold grid exists");
     Render(session, *page);
     Check(Named(*page, L"Default album art preview") == nullptr, "obsolete artwork tile is absent");
     auto const natural = storage->desired({.w = storage->bounds().w, .h = 1e6f});
     Near(storage->bounds().h, natural.h, 0.1);
     Check(natural.h < 130, "one-row cache card reclaims the actions row");
-    auto* size = Named(*storage, L"Cached artwork size");
-    auto* clear = Named(*storage, L"Clear Cache");
-    auto* limit = Named(*storage, L"Cache: Unlimited");
-    Check(size && clear && limit, "cache row has its size and both actions");
+    auto const* size = Named(*storage, L"Cached artwork size");
+    auto const* clear = Named(*storage, L"Clear Cache");
+    auto const* limit = Named(*storage, L"Cache: Unlimited");
+    Check((size != nullptr) && (clear != nullptr) && (limit != nullptr),
+          "cache row has its size and both actions");
     Near(size->toWindow({.y = size->bounds().h / 2}).y,
          clear->toWindow({.y = clear->bounds().h / 2}).y, 0.1);
     Check(size->toWindow({.x = size->bounds().w}).x < limit->toWindow({}).x,
           "cache actions sit to the right of the number");
-    auto* open = Named(*page, L"Open Audio Files");
-    Check(open && open->invokable(), "settings exposes audio file opening");
+    auto const* open = Named(*page, L"Open Audio Files");
+    Check((open != nullptr) && open->invokable(), "settings exposes audio file opening");
   }
   auto const wait = [&] {
     double const start = NowMs();
@@ -284,11 +295,12 @@ void StorageLayoutAndClearButton() {
   };
   wait()->invoke();
   DecodedImage stillCached;
-  Check(CoverDiskLoad(cache, "clear-from-ui", stillCached), "opening confirmation keeps artwork intact");
+  Check(CoverDiskLoad(cache, "clear-from-ui", stillCached),
+        "opening confirmation keeps artwork intact");
   auto popups = session.window.uiaPopups();
   Check(!popups.empty(), "clear cache opens confirmation");
   auto* confirm = Named(*popups.back(), L"Clear Cache");
-  Check(confirm && confirm->invokable(), "confirmation exposes clear action");
+  Check((confirm != nullptr) && confirm->invokable(), "confirmation exposes clear action");
   confirm->invoke();
   wait();
   DecodedImage loaded;
@@ -298,17 +310,18 @@ void StorageLayoutAndClearButton() {
 void SpotlightPagination() {
   Session session;
   Library(session);
-  for (auto kind : {SpotlightKind::RecentlyAdded, SpotlightKind::MostPlayed,
-                     SpotlightKind::RecentlyPlayed}) {
+  for (auto const kind :
+       {SpotlightKind::RecentlyAdded, SpotlightKind::MostPlayed, SpotlightKind::RecentlyPlayed}) {
     auto const page = MakeSpotlightPage(kind, [] {});
     session.window.setRoot(page);
     Layout(*page);
     auto* list = Kind<TrackList>(*page);
-    Check(list && list->indices().size() == 200, "all spotlight pages initially show 200");
+    Check((list != nullptr) && list->indices().size() == 200,
+          "all spotlight pages initially show 200");
     list->scrollTo(1e6f, false);
     float const offset = list->offset();
     auto* more = Named(*page, L"Load 200 more songs");
-    Check(more && more->invokable(), "load more is available at the bottom");
+    Check((more != nullptr) && more->invokable(), "load more is available at the bottom");
     more->invoke();
     Layout(*page);
     Check(list->indices().size() == 400, "second batch adds 200");
@@ -332,7 +345,8 @@ void SpotlightPagination() {
     double const start = NowMs();
     Animator::I().setFrameTime(start + 30);
     Render(session, *page);
-    Check(list->offset() > 0 && list->offset() < before, "sorting scrolls through intermediate offsets");
+    Check(list->offset() > 0 && list->offset() < before,
+          "sorting scrolls through intermediate offsets");
     for (int frame = 1; frame <= 25; ++frame) {
       Animator::I().setFrameTime(start + 30 + frame * 40);
       Render(session, *page);
@@ -347,36 +361,38 @@ void StickyControlsAndAlbumOrder() {
   auto const& snap = *session.controller.snap;
   auto const playlist = session.controller.user.createPlaylist("Sorting test");
   auto* saved = session.controller.user.findPlaylist(playlist);
-  for (auto const& track : snap.tracks) saved->tracks.push_back(track.id);
+  for (auto const& track : snap.tracks)
+    saved->tracks.push_back(track.id);
   auto const original = saved->tracks;
   std::array<Detail, 7> const details = {
       Detail{.kind = Detail::Album, .key = snap.tracks[0].albumKey},
       Detail{.kind = Detail::Artist, .key = "Artist"},
       Detail{.kind = Detail::Genre, .key = "Vaporwave"},
-      Detail{.kind = Detail::Spotlight, .id = 0},
-      Detail{.kind = Detail::Spotlight, .id = 1},
-      Detail{.kind = Detail::Spotlight, .id = 2},
-      Detail{.kind = Detail::Playlist, .id = playlist}};
+      Detail{.kind = Detail::Spotlight, .key = {}, .id = 0},
+      Detail{.kind = Detail::Spotlight, .key = {}, .id = 1},
+      Detail{.kind = Detail::Spotlight, .key = {}, .id = 2},
+      Detail{.kind = Detail::Playlist, .key = {}, .id = playlist}};
   for (auto const& detail : details) {
     auto const page = MakeDetailPage(detail, [] {});
     session.window.setRoot(page);
     Layout(*page, 560, 520);
     auto* list = Kind<TrackList>(*page);
     auto* bar = Kind<TrackToolbar>(*page);
-    auto* back = Named(*page, L"Back");
-    Check(list && bar && back, "requested detail includes hero and toolbar");
+    auto const* back = Named(*page, L"Back");
+    Check((list != nullptr) && (bar != nullptr) && (back != nullptr),
+          "requested detail includes hero and toolbar");
     Check(Names(*page, L"Play all") == 1 && Names(*page, L"Shuffle") == 1,
           "header has no duplicate playback controls");
     float const heroY = back->toWindow({}).y;
     list->scrollTo(800, false);
     Near(back->toWindow({}).y, heroY - 800, 0.01);
     Near(bar->toWindow({}).y, 0, 0.01);
-    auto* shuffle = Named(*bar, L"Shuffle");
+    auto const* shuffle = Named(*bar, L"Shuffle");
     Point const center = shuffle->toWindow(Point{.x = 22, .y = 22});
     Check(page->hitTest(center) == shuffle, "sticky toolbar receives clicks above virtual rows");
     Check(bar->bounds().w <= 560, "toolbar fits narrow detail width");
-    auto* play = Named(*bar, L"Play all");
-    Check(play && play->bounds().w == 36 && play->bounds().h == 36,
+    auto const* play = Named(*bar, L"Play all");
+    Check((play != nullptr) && play->bounds().w == 36 && play->bounds().h == 36,
           "detail Play all button uses a compact36px target");
     Render(session, *page);
     bar->chooseSort(TrackSort::Title, false);
@@ -404,13 +420,13 @@ void StickyControlsAndAlbumOrder() {
   std::vector<size_t> duplicates;
   for (size_t i = 0; i < tracks.size(); ++i)
     if (tracks[i] == 0) duplicates.push_back(positions[i]);
-  Check(duplicates == std::vector<size_t>({3, 0}), "equal duplicates retain stable source positions");
-
+  Check(duplicates == std::vector<size_t>({3, 0}),
+        "equal duplicates retain stable source positions");
 }
 
 void CardShuffleInvokesOnce() {
   MSG pending{};
-  while (PeekMessageW(&pending, nullptr, WM_QUIT, WM_QUIT, PM_REMOVE)) {}
+  while (PeekMessageW(&pending, nullptr, WM_QUIT, WM_QUIT, PM_REMOVE) != 0) {}
   Session session;
   auto const root = std::make_shared<Stack>(true);
   int clicks = 0;
@@ -440,4 +456,3 @@ std::span<const Case> StoragePageCases() {
   return cases;
 }
 }  // namespace vw::tests
-

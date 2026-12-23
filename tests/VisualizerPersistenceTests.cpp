@@ -24,9 +24,9 @@ void VisualizerPersistenceChecks() {
   user.save();
   UserData live;
   live.load();
-  Check(live.settings.visualizer.profiles == p.profiles
-            && live.settings.visualizer.selected == p.selected
-            && live.settings.visualizer.enabled && !live.settings.visualizer.hasPrevious,
+  Check(live.settings.visualizer.profiles == p.profiles &&
+            live.settings.visualizer.selected == p.selected && live.settings.visualizer.enabled &&
+            !live.settings.visualizer.hasPrevious,
         "autosave preserves both profiles and views without creating a closure snapshot");
   CloseVisualizerSession(p);
   auto const snapshot = p.previous;
@@ -40,14 +40,15 @@ void VisualizerPersistenceChecks() {
   next.save();
   UserData again;
   again.load();
-  Check(again.settings.visualizer.previous == snapshot
-            && again.settings.visualizer.profiles == n.profiles,
+  Check(again.settings.visualizer.previous == snapshot &&
+            again.settings.visualizer.profiles == n.profiles,
         "live edits persist while last closed preferences remain frozen");
   CloseVisualizerSession(n);
   Check(n.previous == n.profiles, "next clean closure advances the snapshot");
   VisualizerPreferences malformed;
   LoadVisualizer(nlohmann::json::parse(R"({"previous":[null,null],
-      "profiles":[{"bars":9,"views":[{"rise":999,"width":99},{}]}]})"), malformed);
+      "profiles":[{"bars":9,"views":[{"rise":999,"width":99},{}]}]})"),
+                 malformed);
   Check(!malformed.hasPrevious, "invalid snapshot is unavailable");
   Near(malformed.profiles[0].bars, 4, 1e-5);
   Near(malformed.profiles[0].views[0].rise, 250, 1e-5);

@@ -1,0 +1,268 @@
+{
+  "strings": [
+    ["Normal Speed", "Normalna prędkość"],
+    [
+      "Not linked: Speed and pitch move separately. Click to link.",
+      "Niepołączone: prędkość i wysokość dźwięku zmieniają się osobno. Kliknij, aby połączyć."
+    ],
+    ["Nothing Here Yet", "Na razie nic tu nie ma"],
+    ["Nothing Playing", "Nic nie jest odtwarzane"],
+    ["Nothing Yet", "Na razie nic"],
+    [
+      "Nothing found for \"{}\". Try fewer or different words.",
+      "Nic nie znaleziono dla „{}\". Spróbuj użyć mniej lub innych słów."
+    ],
+    ["Now Playing", "Now Playing"],
+    ["Now Playing takes its accent from the song's cover.", "Now Playing bierze kolor akcentu z okładki utworu."],
+    ["Now playing", "Teraz gra"],
+    ["Off", "Wył."],
+    ["Oldest First", "Najstarsze najpierw"],
+    ["Only individual audio files can be deleted.", "Można usuwać tylko pojedyncze pliki audio."],
+    ["Only network files can be permanently deleted here.", "Tutaj można trwale usuwać tylko pliki sieciowe."],
+    ["Only standard RIFF WAV files can be edited.", "Można edytować tylko standardowe pliki WAV RIFF."],
+    ["Open", "Otwórz"],
+    ["Open Audio Files", "Otwórz pliki audio"],
+    ["Open Data Folder", "Otwórz folder danych"],
+    ["Open Files", "Otwórz pliki"],
+    ["Open Files...", "Otwórz pliki..."],
+    ["Open Now Playing", "Otwórz Now Playing"],
+    ["Open the full-screen player", "Otwórz odtwarzacz pełnoekranowy"],
+    ["Opens submenu", "Otwiera podmenu"],
+    ["Original", "Oryginał"],
+    ["PLAYLIST", "PLAYLISTA"],
+    ["Parts of Windows (used, Not Included)", "Elementy systemu Windows (używane, niedołączone)"],
+    ["Path", "Ścieżka"],
+    ["Path Copied", "Skopiowano ścieżkę"],
+    ["Pause", "Pauza"],
+    ["Pause (Anywhere)", "Pauza (wszędzie)"],
+    [
+      "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
+      "Trwale usunąć ten plik audio z dysku sieciowego i usunąć go z biblioteki, kolejki i playlist?"
+    ],
+    ["Permanently delete track?", "Trwale usunąć utwór?"],
+    ["Permanently deleting the network file...", "Trwałe usuwanie pliku sieciowego..."],
+    ["Pick a Song's Cover", "Wybierz okładkę utworu"],
+    ["Pick a song to start", "Wybierz utwór, aby zacząć"],
+    [
+      "Picture to crop. Drag to move, scroll to zoom.",
+      "Obraz do przycięcia. Przeciągnij, aby przesunąć, przewiń, aby powiększyć."
+    ],
+    ["Pictures", "Obrazy"],
+    ["Pitch", "Wysokość dźwięku"],
+    ["Play", "Odtwórz"],
+    ["Play / Pause", "Odtwórz / Pauza"],
+    ["Play Copy", "Odtwórz kopię"],
+    ["Play Last Saved Copy", "Odtwórz ostatnio zapisaną kopię"],
+    ["Play Next", "Odtwórz jako następny"],
+    ["Play Preview", "Odtwórz podgląd"],
+    ["Play a random song and keep shuffling", "Odtwarza losowy utwór i kontynuuje w trybie losowym"],
+    ["Play all", "Odtwórz wszystko"],
+    ["Play files without adding a music folder.", "Odtwarzaj pliki bez dodawania folderu z muzyką."],
+    ["Play most played", "Odtwórz najczęściej odtwarzane"],
+    ["Play some songs and they will show up here.", "Odtwórz kilka utworów, a pojawią się tutaj."],
+    [
+      "Play the last saved copy; your current edits are not saved",
+      "Odtwarza ostatnio zapisaną kopię; bieżące zmiany nie są zapisywane"
+    ],
+    ["Play the saved copy without applying effects again", "Odtwarza zapisaną kopię bez ponownego stosowania efektów"],
+    ["Play your whole library in a random order", "Odtwarza całą bibliotekę w kolejności losowej"],
+    ["Play {}", "Odtwórz: {}"],
+    ["Playback", "Odtwarzanie"],
+    ["Playback Effects", "Efekty odtwarzania"],
+    ["Playback Presets", "Presety odtwarzania"],
+    ["Player", "Odtwarzacz"],
+    ["Player Only", "Tylko odtwarzacz"],
+    ["Playing next", "Następne w kolejce"],
+    [
+      "Playing next: {} song|Playing next: {} songs",
+      [
+        "Następne: {} utwór",
+        "Następne: {} utwory",
+        "Następne: {} utworów"
+      ]
+    ],
+    [
+      "Playing the saved copy. Your original is unchanged.",
+      "Odtwarzanie zapisanej kopii. Oryginał pozostał bez zmian."
+    ],
+    ["Playing {}", "Odtwarzanie: {}"],
+    ["Playing {} files", "Odtwarzanie plików: {}"],
+    ["Playlist Name", "Nazwa playlisty"],
+    ["Playlist Not Found", "Nie znaleziono playlisty"],
+    ["Playlist Order", "Kolejność playlisty"],
+    ["Playlist artwork updated", "Zaktualizowano okładkę playlisty"],
+    ["Playlist deleted", "Usunięto playlistę"],
+    ["Playlist picture: {}", "Obraz playlisty: {}"],
+    ["Playlists", "Playlisty"],
+    [
+      "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
+      "Odtwarza dźwięk przez urządzenie audio i dekoduje MP3, FLAC i WAV."
+    ],
+    ["Please Read", "Przeczytaj, proszę"],
+    ["Pop", "Pop"],
+    ["Position", "Pozycja"],
+    ["Preparing and verifying a safe replacement...", "Przygotowywanie i weryfikowanie bezpiecznego zamiennika..."],
+    ["Preparing the saved copy for playback...", "Przygotowywanie zapisanej kopii do odtworzenia..."],
+    ["Preset Name", "Nazwa presetu"],
+    ["Preset Pitch", "Wysokość dźwięku presetu"],
+    ["Preset Speed", "Prędkość presetu"],
+    ["Preset colour", "Kolor presetu"],
+    ["Press a controller button for {}. Escape cancels.", "Naciśnij przycisk kontrolera dla: {}. Escape anuluje."],
+    ["Press a key for {}. Escape cancels.", "Naciśnij klawisz dla: {}. Escape anuluje."],
+    ["Preview", "Podgląd"],
+    ["Preview Volume", "Głośność podglądu"],
+    ["Preview your edits, then save a new copy.", "Obejrzyj podgląd zmian, a potem zapisz nową kopię."],
+    ["Previous", "Poprzedni"],
+    ["Previous Track", "Poprzedni utwór"],
+    ["Previous song", "Poprzedni utwór"],
+    ["Processed", "Przetworzone"],
+    [
+      "Put a .lrc file with the same name next to the song, or embed lyrics in its tags.",
+      "Umieść plik .lrc o tej samej nazwie obok utworu lub osadź tekst w jego znacznikach."
+    ],
+    ["Queue", "Kolejka"],
+    ["Queue and lyrics", "Kolejka i teksty"],
+    ["Reading file metadata...", "Odczytywanie metadanych pliku..."],
+    ["Reading your songs. This can take a moment.", "Odczytywanie utworów. To może chwilę potrwać."],
+    [
+      "Reads and writes the app's settings, library cache and playlists.",
+      "Odczytuje i zapisuje ustawienia aplikacji, pamięć podręczną biblioteki i playlisty."
+    ],
+    [
+      {"parts": [
+        "Reads and writes track metadata. Unmodified source and its bundled UTF8-CPP license are included in the ",
+        "licenses folder."
+      ]},
+      {"parts": [
+        "Odczytuje i zapisuje metadane utworów. Niezmodyfikowany kod źródłowy i dołączona licencja UTF8-CPP ",
+        "znajdują się w folderze licencji."
+      ]}
+    ],
+    ["Rebuild", "Odbuduj"],
+    ["Rebuild from Scratch", "Odbuduj od podstaw"],
+    ["Rebuild library?", "Odbudować bibliotekę?"],
+    ["Rebuilding the library...", "Odbudowywanie biblioteki..."],
+    ["Recent Searches", "Ostatnie wyszukiwania"],
+    ["Recently Added", "Ostatnio dodane"],
+    ["Recently Played", "Ostatnio odtwarzane"],
+    ["Recording Date", "Data nagrania"],
+    ["Recording Date (YYYY-MM-DD)", "Data nagrania (RRRR-MM-DD)"],
+    ["Recovery copy: Windows Recycle Bin", "Kopia odzyskiwania: Kosz systemu Windows"],
+    ["Recovery copy: local recovery folder", "Kopia odzyskiwania: lokalny folder odzyskiwania"],
+    ["Recovery copy: {}", "Kopia odzyskiwania: {}"],
+    ["Recovery identifier failed", "Identyfikator odzyskiwania nie powiódł się"],
+    [
+      "Recovery storage must be on a local fixed drive",
+      "Magazyn odzyskiwania musi znajdować się na lokalnym dysku stałym"
+    ],
+    ["Remove", "Usuń z listy"],
+    ["Remove Artwork", "Usuń okładkę"],
+    ["Remove folder", "Usuń folder"],
+    ["Remove folder {}", "Usuń folder {}"],
+    ["Remove from Favourites", "Usuń z ulubionych"],
+    ["Remove from This Playlist", "Usuń z tej playlisty"],
+    ["Remove from queue", "Usuń z kolejki"],
+    ["Rename", "Zmień nazwę"],
+    ["Rename \"{}\"...", "Zmień nazwę „{}\"..."],
+    ["Rename Playlist", "Zmień nazwę playlisty"],
+    ["Rename Preset", "Zmień nazwę presetu"],
+    ["Reorder queue item", "Zmień kolejność elementu kolejki"],
+    ["Repeat", "Powtarzanie"],
+    ["Repeat all", "Powtarzaj wszystko"],
+    ["Repeat off", "Powtarzanie wyłączone"],
+    ["Repeat one", "Powtarzaj jeden"],
+    ["Repeat the selected region during preview.", "Powtarza zaznaczony obszar podczas podglądu."],
+    ["Replace", "Zastąp"],
+    ["Rescan", "Przeskanuj ponownie"],
+    ["Reset", "Resetuj"],
+    [
+      "Reset all preview and full-screen settings for {} to factory defaults?",
+      "Zresetować wszystkie ustawienia podglądu i pełnego ekranu dla „{}\" do ustawień fabrycznych?"
+    ],
+    ["Reset to Factory", "Przywróć ustawienia fabryczne"],
+    ["Reset visualizer profile?", "Zresetować profil wizualizatora?"],
+    ["Reset {}", "Resetuj: {}"],
+    ["Resonance", "Rezonans"],
+    ["Restore", "Przywróć"],
+    ["Restore Backup", "Przywróć kopię"],
+    ["Restore Defaults", "Przywróć domyślne"],
+    ["Restore FX Studio", "Przywróć FX Studio"],
+    ["Restore Previous Session", "Przywróć poprzednią sesję"],
+    [
+      "Restore could not finish. The recovery copy was kept.",
+      "Nie udało się zakończyć przywracania. Kopia odzyskiwania została zachowana."
+    ],
+    [
+      "Restore existing network recovery copies from earlier versions.",
+      "Przywraca sieciowe kopie odzyskiwania z wcześniejszych wersji."
+    ],
+    [
+      {"parts": [
+        "Restore recovery copies saved by earlier versions to their original location. New network deletions are ",
+        "permanent. Existing files are never overwritten."
+      ]},
+      {"parts": [
+        "Przywraca do oryginalnej lokalizacji kopie odzyskiwania zapisane przez wcześniejsze wersje. Nowe ",
+        "usunięcia sieciowe są trwałe. Istniejące pliki nigdy nie są nadpisywane."
+      ]}
+    ],
+    [
+      "Restore this profile as it was when the app last closed",
+      "Przywraca ten profil do stanu z ostatniego zamknięcia aplikacji"
+    ],
+    ["Restore to the original network location", "Przywróć do oryginalnej lokalizacji sieciowej"],
+    ["Restore...", "Przywróć..."],
+    ["Restoring and verifying the track...", "Przywracanie i weryfikowanie utworu..."],
+    ["Results for \"{}\"", "Wyniki dla „{}\""],
+    ["Return to Editor", "Wróć do edytora"],
+    ["Reverse Order", "Odwróć kolejność"],
+    ["Rise", "Narastanie"],
+    ["Rock", "Rock"],
+    ["Rotate 180 degrees", "Obróć o 180 stopni"],
+    ["Rotate 90 degrees", "Obróć o 90 stopni"],
+    ["Rush", "Przyspieszony"],
+    ["Save", "Zapisz"],
+    ["Save New Audio Copy", "Zapisz nową kopię audio"],
+    ["Save New Copy", "Zapisz nową kopię"],
+    ["Save Preset", "Zapisz preset"],
+    ["Save Presets", "Zapisz presety"],
+    ["Save This Copy as FLAC?", "Zapisać tę kopię jako FLAC?"],
+    ["Save This Copy as MP3?", "Zapisać tę kopię jako MP3?"],
+    ["Save Track", "Zapisz utwór"],
+    ["Save Your Changes?", "Zapisać zmiany?"],
+    ["Save a Lossless Copy", "Zapisz kopię bezstratną"],
+    [
+      "Save a new copy with playback effects. Your original stays unchanged.",
+      "Zapisuje nową kopię z efektami odtwarzania. Oryginał pozostaje bez zmian."
+    ],
+    [
+      "Save a smaller copy as MP3, or keep {} for full-quality audio.",
+      "Zapisz mniejszą kopię jako MP3 lub zachowaj {}, aby uzyskać audio w pełnej jakości."
+    ],
+    ["Save as FLAC", "Zapisz jako FLAC"],
+    ["Save as MP3", "Zapisz jako MP3"],
+    ["Save as WAV", "Zapisz jako WAV"],
+    ["Save current sound as...", "Zapisz bieżące brzmienie jako..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "Zapisz ustawienia, playlisty i ulubione w pliku, który przeniesiesz na inny komputer."
+    ],
+    ["Saving...", "Zapisywanie..."],
+    ["Scanning your library...", "Skanowanie biblioteki..."],
+    ["Scanning your music...", "Skanowanie Twojej muzyki..."],
+    ["Scanning {}...", "Skanowanie: {}..."],
+    ["Scanning... {} / {}", "Skanowanie... {} / {}"],
+    ["Search", "Szukaj"],
+    ["Search results", "Wyniki wyszukiwania"],
+    ["Search songs, artists or albums", "Szukaj utworów, wykonawców lub albumów"],
+    ["Seek", "Przewijanie"],
+    ["Seek Back", "Przewiń do tyłu"],
+    ["Seek Forward", "Przewiń do przodu"],
+    ["Seek to this lyric", "Przejdź do tego wiersza tekstu"],
+    ["Select / Activate", "Wybierz / Aktywuj"],
+    [
+      "Selectable text. Drag to select, Ctrl+A to select all, Ctrl+C to copy.",
+      "Tekst do zaznaczania. Przeciągnij, aby zaznaczyć, Ctrl+A zaznacza wszystko, Ctrl+C kopiuje."
+    ]
+  ]
+}

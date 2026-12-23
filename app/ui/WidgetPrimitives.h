@@ -10,6 +10,7 @@
 #include "gfx/Gfx.h"
 #include "gfx/ImageCache.h"
 #include "gfx/Text.h"
+#include "library/PadBindings.h"
 #include "ui/Theme.h"
 
 #include <functional>
@@ -76,7 +77,7 @@ struct PointerEvent {
   enum class Type : std::uint8_t { Move, Down, Up, Wheel, Leave };
   using enum Type;
   Type type = Move;
-  Point pos;        // in the receiving widget's own coordinates
+  Point pos{};      // in the receiving widget's own coordinates
   int button = 0;   // 1 left, 2 right, 3 middle
   float wheel = 0;  // wheel notches (positive: away from the user)
   bool shift = false, ctrl = false;
@@ -133,9 +134,20 @@ struct Host {
   // lets the window route the native edit box's messages
   virtual void registerEdit(HWND edit, class TextInput* t) = 0;
   virtual void unregisterEdit(HWND edit) = 0;
+  // controller: whether a pad is connected, and which button runs each command
+  [[nodiscard]] virtual bool controllerConnected() const { return false; }
+  virtual void setPadBindings(const vw::PadBindings& bindings) { (void)bindings; }
+  // The next controller button press is reported to `capture` instead of running its command (the
+  // rebinding dialog). Pass an empty function to stop listening.
+  virtual void capturePadButton(const std::function<void(vw::PadButton)>& handler) {
+    (void)handler;
+  }
 };
 Host* H();
 void SetHost(Host* h);
+// The mouse pointer in window DIPs as the widgets see it (mirrored back in a right-to-left
+// language, where the window is drawn mirrored).
+Point CursorInWindow();
 
 // drawing
 // One colour stop of a linear gradient: `position` runs from 0 (start) to 1 (end).
@@ -146,20 +158,32 @@ struct GradientStop {
 
 class Painter {
  public:
+  // The device context outlives the frame, so a Painter always starts from a plain transform.
   Painter(ID2D1DeviceContext* dc, TextEngine* text) : m_dc(dc), m_text(text) {
+    dc->SetTransform(D2D1::Matrix3x2F::Identity());
     dc->CreateSolidColorBrush(D2D1::ColorF(0), &m_brush);
   }
   [[nodiscard]] ID2D1DeviceContext* dc() const { return m_dc; }
   TextEngine& text() { return *m_text; }
 
   void clear(Color c);
+  // Everything drawn from now on is mirrored left to right across a window `width` DIPs wide (a
+  // right-to-left language). Text and pictures are turned back, so only their place is mirrored.
+  // The flip replaces the transform (it is not stacked on it), so calling it twice changes nothing.
+  void mirrorAcross(float width);
+  [[nodiscard]] bool mirrored() const { return m_mirrored; }
+  // Between these two, `box` is drawn as in a left-to-right window: its place is still mirrored,
+  // its content is not (a text field that is handed finished left-to-right pixels).
+  void beginUnmirrored(Rect box);
+  void endUnmirrored();
   void fillRect(Rect r, Color c);
   // makes r fully transparent, so the layers behind the window's drawing show through
   void punch(Rect r);
   void fillRound(Rect r, float rad, Color c);
   void strokeRound(Rect r, float rad, float width, Color c, ID2D1StrokeStyle* style = nullptr);
   void fillEllipse(Point centre, float rx, float ry, Color c);
-  void drawText(IDWriteTextLayout* l, Point at, Color c);
+  // `followsWindow`: in a mirrored window the glyphs are mirrored too (an arrow), not turned back
+  void drawText(IDWriteTextLayout* l, Point at, Color c, bool followsWindow = false);
   // fills r (rounded) with a linear gradient; from / to are fractions of the rectangle (0..1)
   void gradient(Rect r, float radius, const std::vector<GradientStop>& stops, Point from, Point to);
   void bitmap(ID2D1Bitmap* b, Rect dst, float opacity = 1.0f);
@@ -190,6 +214,8 @@ class Painter {
   TextEngine* m_text;
   ComPtr<ID2D1SolidColorBrush> m_brush;
   std::vector<D2D1_MATRIX_3X2_F> m_stack;
+  bool m_mirrored = false;
+  std::vector<bool> m_mirrorStack;  // m_mirrored before each beginUnmirrored
 };
 
 }  // namespace cr

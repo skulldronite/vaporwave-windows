@@ -2,6 +2,8 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/SyncedLyrics.h"
 
+#include "util/I18n.h"
+
 #include <algorithm>
 #include <utility>
 
@@ -20,7 +22,7 @@ class LyricLine : public Widget {
   LyricLine() {
     focusable = true;
     a11y.role = Role::Button;
-    a11y.description = L"Seek to this lyric";
+    a11y.description = Tr(L"Seek to this lyric");
   }
   void bind(std::wstring text, bool active, std::function<void()> seek) {
     m_text = text.empty() ? L"♪" : std::move(text);

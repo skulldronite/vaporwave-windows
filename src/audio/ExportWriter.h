@@ -8,13 +8,15 @@
 namespace vw::export_detail {
 class Writer {
  public:
+  Writer(Writer&&) = delete;
+  Writer& operator=(Writer&&) = delete;
   Writer(const ExportOptions& options, const std::filesystem::path& temporary);
   ~Writer();
   Writer(const Writer&) = delete;
   Writer& operator=(const Writer&) = delete;
   void write(std::span<const float> stereo, float gain = 1);
   void finish();
-  uint64_t clipped() const;
+  [[nodiscard]] uint64_t clipped() const;
 
  private:
   struct Impl;

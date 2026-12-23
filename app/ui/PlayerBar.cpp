@@ -10,6 +10,7 @@
 #include "ui/PlaybackFxButton.h"
 #include "ui/PlaybackSeekSlider.h"
 #include "ui/TempoModes.h"
+#include "util/I18n.h"
 #include "util/Text.h"
 
 #include <algorithm>
@@ -19,7 +20,7 @@ namespace cr {
 
 PlayerBar::PlayerBar() : m_cover(std::make_shared<ImageView>(12.0f)) {
   a11y.role = Role::Pane;
-  a11y.name = L"Player";
+  a11y.name = Tr(L"Player");
   m_cover->placeholder = mat::MusicNote;
   TextStyle t;
   t.size = 14.5f;
@@ -29,8 +30,8 @@ PlayerBar::PlayerBar() : m_cover(std::make_shared<ImageView>(12.0f)) {
   TextStyle tm;
   tm.size = 12;
   tm.trim = false;
-  m_title = std::make_shared<Label>(L"Nothing Playing", t);
-  m_artist = std::make_shared<Label>(L"Pick a song to start", s, true);
+  m_title = std::make_shared<Label>(Tr(L"Nothing Playing"), t);
+  m_artist = std::make_shared<Label>(Tr(L"Pick a song to start"), s, true);
   m_pos = std::make_shared<Label>(L"0:00", tm, true);
   m_dur = std::make_shared<Label>(L"0:00", tm, true);
   TextStyle right = tm;
@@ -40,19 +41,19 @@ PlayerBar::PlayerBar() : m_cover(std::make_shared<ImageView>(12.0f)) {
   m_expand = std::make_shared<IconButton>(mat::OpenInFull, 13.0f, 26.0f, [this] {
     if (onExpand) onExpand();
   });
-  m_expand->a11y.name = L"Open the full-screen player";
-  m_expand->tooltip = L"Now Playing";
+  m_expand->a11y.name = Tr(L"Open the full-screen player");
+  m_expand->tooltip = Tr(L"Now Playing");
   m_slow = MakeTempoButton(false, 36);
   m_fast = MakeTempoButton(true, 36);
   m_shuffle = std::make_shared<IconButton>(mat::Shuffle, 22.0f, 40.0f,
                                            [] { Ctl().setShuffle(!Ctl().queue.shuffle()); });
   m_shuffle->setShuffleState(false, false);
-  m_shuffle->a11y.name = L"Shuffle";
-  m_shuffle->tooltip = L"Shuffle";
+  m_shuffle->a11y.name = Tr(L"Shuffle");
+  m_shuffle->tooltip = Tr(L"Shuffle");
   m_prev = std::make_shared<IconButton>(mat::SkipPrevious, 28.0f, 44.0f, [] { Ctl().prevTrack(); });
   m_prev->bumpOnClick();
-  m_prev->a11y.name = L"Previous";
-  m_prev->tooltip = L"Previous";
+  m_prev->a11y.name = Tr(L"Previous");
+  m_prev->tooltip = Tr(L"Previous");
   m_play = std::make_shared<IconButton>(
       mat::Play, 22.0f, 50.0f,
       [this] {
@@ -61,45 +62,45 @@ PlayerBar::PlayerBar() : m_cover(std::make_shared<ImageView>(12.0f)) {
       },
       true);
   m_play->enableMorph(false);
-  m_play->a11y.name = L"Play";
-  m_play->tooltip = L"Play / Pause";
+  m_play->a11y.name = Tr(L"Play");
+  m_play->tooltip = Tr(L"Play / Pause");
   m_next = std::make_shared<IconButton>(mat::SkipNext, 28.0f, 44.0f, [] { Ctl().nextTrack(); });
   m_next->bumpOnClick();
-  m_next->a11y.name = L"Next";
-  m_next->tooltip = L"Next";
+  m_next->a11y.name = Tr(L"Next");
+  m_next->tooltip = Tr(L"Next");
   m_repeat = std::make_shared<IconButton>(mat::Repeat, 22.0f, 40.0f, [] { Ctl().cycleRepeat(); });
   m_repeat->setRepeatState(0, false);
-  m_repeat->a11y.name = L"Repeat";
-  m_repeat->tooltip = L"Repeat";
+  m_repeat->a11y.name = Tr(L"Repeat");
+  m_repeat->tooltip = Tr(L"Repeat");
   m_fx = std::make_shared<PlaybackFxButton>([this] {
     if (onOpenEffects) onOpenEffects();
   });
-  m_fx->a11y.name = m_fx->tooltip = L"FX Studio";
+  m_fx->a11y.name = m_fx->tooltip = Tr(L"FX Studio");
   m_heart = std::make_shared<IconButton>(mat::FavoriteBorder, 22.0f, 40.0f, [] {
     if (Ctl().hasCur) Ctl().toggleFavourite(Ctl().cur.id);
   });
   m_heart->setHeartState(false, false);
-  m_heart->a11y.name = L"Favourite";
-  m_heart->tooltip = L"Favourite";
+  m_heart->a11y.name = Tr(L"Favourite");
+  m_heart->tooltip = Tr(L"Favourite");
   m_lyrics = std::make_shared<IconButton>(mat::Lyrics, 22.0f, 40.0f, [this] {
     if (onOpenPanel) onOpenPanel(1);
   });
-  m_lyrics->a11y.name = L"Lyrics";
-  m_lyrics->tooltip = L"Lyrics";
+  m_lyrics->a11y.name = Tr(L"Lyrics");
+  m_lyrics->tooltip = Tr(L"Lyrics");
   m_queue = std::make_shared<IconButton>(mat::QueueMusic, 22.0f, 40.0f, [this] {
     if (onOpenPanel) onOpenPanel(0);
   });
-  m_queue->a11y.name = L"Queue";
-  m_queue->tooltip = L"Queue";
+  m_queue->a11y.name = Tr(L"Queue");
+  m_queue->tooltip = Tr(L"Queue");
   m_mute = std::make_shared<VolumeButton>(20.0f, 40.0f, [] { Ctl().setMuted(!Ctl().muted()); });
-  m_mute->a11y.name = L"Mute";
-  m_mute->tooltip = L"Mute";
+  m_mute->a11y.name = Tr(L"Mute");
+  m_mute->tooltip = Tr(L"Mute");
   for (auto* button : {m_prev.get(), m_next.get(), m_lyrics.get(), m_fx.get(), m_queue.get(),
                        static_cast<IconButton*>(m_mute.get())})
     button->setNoShrink();
 
   m_seek = std::make_shared<PlaybackSeekSlider>();
-  m_seek->a11y.name = L"Seek";
+  m_seek->a11y.name = Tr(L"Seek");
   m_seek->onChange = [this](float v, bool final) {
     double const dur = Ctl().audio.duration();
     if (final)
@@ -109,7 +110,7 @@ PlayerBar::PlayerBar() : m_cover(std::make_shared<ImageView>(12.0f)) {
   };
   m_volume = std::make_shared<Slider>();
   m_volume->animateClicks = true;
-  m_volume->a11y.name = L"Volume";
+  m_volume->a11y.name = Tr(L"Volume");
   m_volume->setValue(0.85f);
   m_volume->onChange = [](float v, bool) { Ctl().setVolume(v); };
 
@@ -143,7 +144,7 @@ void PlayerBar::arrange(Rect r) {
   TextStyle s;
   s.size = 12.5f;
   float const aw = std::min(
-      tw - 28,
+      m_expand->visible ? tw - 28 : tw,  // the expand button sits after the text, when there is one
       std::ceil(H()->text().measure(m_artist->text(), s, tw).widthIncludingTrailingWhitespace));
   m_artist->arrange(Rect{.x = tx, .y = 48, .w = std::max(20.0f, aw), .h = 18});
   m_expand->arrange(Rect{.x = tx + std::max(20.0f, aw) + 4, .y = 44, .w = 26, .h = 26});
@@ -160,8 +161,10 @@ void PlayerBar::arrange(Rect r) {
   float const total = std::accumulate(std::begin(row), std::end(row), gap * 6,
                                       [](float sum, const B& button) { return sum + button.s; });
   float x = bx - total / 2;
+  bool const rtl = vw::CurrentLanguage().rtl;  // the window is mirrored, the transport row is not
   for (auto const& b : row) {
-    b.w->arrange(Rect{.x = x, .y = 6 + (56 - b.s) / 2, .w = b.s, .h = b.s});
+    float const left = rtl ? 2 * bx - x - b.s : x;
+    b.w->arrange(Rect{.x = left, .y = 6 + (56 - b.s) / 2, .w = b.s, .h = b.s});
     x += b.s + gap;
   }
   const float sw = std::min(cw, 640.0f), sx = bx - sw / 2;

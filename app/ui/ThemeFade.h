@@ -3,7 +3,8 @@
 #pragma once
 // Switching between the light and the dark theme fades instead of jumping: just before the palette
 // changes the window is painted once into a picture; that picture is drawn over the new look and
-// fades out. (The glow behind the Now Playing cover belongs to Windows' compositor and is not in it.)
+// fades out. (The glow behind the Now Playing cover belongs to Windows' compositor and is not in
+// it.)
 #include "core/Anim.h"
 #include "gfx/Gfx.h"
 #include "gfx/Text.h"
@@ -14,7 +15,7 @@ namespace cr {
 class ThemeFade {
  public:
   // paints `root` as it looks now; `size` is in DIPs
-  void capture(Gfx& gfx, TextEngine& text, Widget& root, Size size, float dpi);
+  void capture(const Gfx& gfx, TextEngine& text, Widget& root, Size size, float dpi);
   // draws the old picture over what was just painted; false once the fade is over
   bool paint(Painter& p, Size size);
   [[nodiscard]] bool active() const { return m_bitmap != nullptr; }

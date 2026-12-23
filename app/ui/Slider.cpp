@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/Controls.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <cmath>
@@ -12,7 +13,7 @@ Slider::Slider() {
   focusable = true;
   height = 24;
   a11y.role = Role::Slider;
-  a11y.name = L"Slider";
+  a11y.name = Tr(L"Slider");
 }
 void Slider::setEnabled(bool on) {
   if (a11y.enabled == on) return;
@@ -52,12 +53,6 @@ float Slider::displayedValue() const {
 }
 void Slider::cancelClickAnimation() {
   m_clickOffset.set(0);
-}
-bool Slider::movesVisibly(float v) const {
-  if (!std::isfinite(v) || v == m_value) return false;
-  if (v <= 0.0f || v >= 1.0f) return true;
-  float const pixel = 1.0f / std::max(1.0f, len() * H()->scale());
-  return std::fabs(v - m_value) >= pixel;
 }
 void Slider::updateThumb() {
   float target = 0;
@@ -116,7 +111,8 @@ void Slider::setFromX(float x, bool final) {
   if (animateSteps) {
     if (step > 0) v = std::clamp(std::round(v / step) * step, 0.0f, 1.0f);
     animateValue(v, 100);
-  } else setValue(v);
+  } else
+    setValue(v);
   if (onChange) onChange(v, final);
 }
 bool Slider::pointer(const PointerEvent& e) {

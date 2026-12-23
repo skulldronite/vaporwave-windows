@@ -1,0 +1,299 @@
+{
+  "strings": [
+    ["\"{}\" will be deleted. Your songs stay in the library.", "จะลบ \"{}\" เพลงของคุณจะยังอยู่ในคลัง"],
+    ["(missing file)", "(ไฟล์ที่หายไป)"],
+    ["+ Add key", "+ เพิ่มปุ่ม"],
+    ["A cleared field did not save correctly.", "ฟิลด์ที่ล้างไม่ได้ถูกบันทึกอย่างถูกต้อง"],
+    [
+      "A file already exists at the original location. Nothing was overwritten.",
+      "มีไฟล์อยู่ที่ตำแหน่งเดิมแล้ว ไม่มีการเขียนทับสิ่งใด"
+    ],
+    ["A music player for your own audio files", "เครื่องเล่นเพลงสำหรับไฟล์เสียงของคุณเอง"],
+    ["A playlist with that name already exists", "มีเพลย์ลิสต์ชื่อนี้อยู่แล้ว"],
+    ["A to Z", "A ถึง Z"],
+    ["ALBUM", "อัลบั้ม"],
+    ["ARTIST", "ศิลปิน"],
+    ["Accent Colour", "สีเน้น"],
+    ["Add Folder", "เพิ่มโฟลเดอร์"],
+    ["Add Music Folder", "เพิ่มโฟลเดอร์เพลง"],
+    ["Add a key for {}", "เพิ่มปุ่มสำหรับ {}"],
+    ["Add some music to your library first.", "เพิ่มเพลงลงในคลังของคุณก่อน"],
+    ["Add some songs first", "เพิ่มเพลงก่อน"],
+    [
+      "Add the folder that holds your music, or drop audio files onto the window.",
+      "เพิ่มโฟลเดอร์ที่มีเพลง หรือลากไฟล์เสียงมาวางบนหน้าต่าง"
+    ],
+    ["Add to Favourites", "เพิ่มในรายการโปรด"],
+    ["Add to Playlist", "เพิ่มในเพลย์ลิสต์"],
+    ["Add to Queue", "เพิ่มในคิว"],
+    [
+      "Add your music folder in Settings and your library will fill in.",
+      "เพิ่มโฟลเดอร์เพลงของคุณในการตั้งค่า แล้วคลังจะมีเพลงปรากฏขึ้น"
+    ],
+    ["Added to queue", "เพิ่มในคิวแล้ว"],
+    ["Added to queue: {} song|Added to queue: {} songs", ["เพิ่มในคิวแล้ว: {} เพลง"]],
+    ["Added to the queue", "เพิ่มในคิวแล้ว"],
+    ["Added to {}", "เพิ่มใน {} แล้ว"],
+    ["Album", "อัลบั้ม"],
+    ["Album Art Colours", "สีปก"],
+    ["Album Art Colours on the Player Bar", "ใช้สีปกในแถบเครื่องเล่น"],
+    ["Album Artist", "ศิลปินของอัลบั้ม"],
+    ["Album Not Found", "ไม่พบอัลบั้ม"],
+    ["Album Order", "ลำดับอัลบั้ม"],
+    ["Albums", "อัลบั้ม"],
+    ["All Songs", "เพลงทั้งหมด"],
+    ["All artwork cache cleared", "ล้างแคชปกจนหมดแล้ว"],
+    ["All files", "ไฟล์ทั้งหมด"],
+    ["Already in {}", "อยู่ใน {} แล้ว"],
+    ["Alternative", "ทางเลือก"],
+    [
+      "An audio export is already running. Wait for it or cancel it first.",
+      "กำลังส่งออกเสียงอยู่ รอให้เสร็จก่อน หรือยกเลิกก่อน"
+    ],
+    [
+      "An audio export is already running. You can cancel it below the search bar.",
+      "กำลังส่งออกเสียงอยู่ คุณสามารถยกเลิกได้ใต้ช่องค้นหา"
+    ],
+    ["Appearance", "รูปลักษณ์"],
+    ["Artist", "ศิลปิน"],
+    ["Artist Not Found", "ไม่พบศิลปิน"],
+    ["Artist album sections", "ส่วนอัลบั้มของศิลปิน"],
+    ["Artist albums", "อัลบั้มของศิลปิน"],
+    ["Artists", "ศิลปิน"],
+    ["Artwork Cache", "แคชปก"],
+    ["Artwork preservation check failed.", "การตรวจสอบการเก็บรักษาปกล้มเหลว"],
+    ["Artwork verification failed.", "การตรวจสอบปกล้มเหลว"],
+    ["Audio Copy", "สำเนาเสียง"],
+    ["Audio Export Progress", "ความคืบหน้าการส่งออกเสียง"],
+    ["Audio Files", "ไฟล์เสียง"],
+    ["Audio copy saved", "บันทึกสำเนาเสียงแล้ว"],
+    ["Audio file", "ไฟล์เสียง"],
+    [
+      "Audio preservation check failed. The original has not been changed.",
+      "การตรวจสอบการเก็บรักษาเสียงล้มเหลว ไฟล์ต้นฉบับไม่มีการเปลี่ยนแปลง"
+    ],
+    ["Audio processing produced an invalid sample.", "การประมวลผลเสียงสร้างตัวอย่างเสียงที่ไม่ถูกต้อง"],
+    ["Audio verification failed.", "การตรวจสอบเสียงล้มเหลว"],
+    ["Back", "ย้อนกลับ"],
+    ["Back / Cancel", "ย้อนกลับ / ยกเลิก"],
+    ["Back 5 seconds", "ย้อนกลับ 5 วินาที"],
+    ["Back Up...", "สำรองข้อมูล..."],
+    ["Back to Queue", "กลับไปที่คิว"],
+    ["Backing Up", "กำลังสำรองข้อมูล"],
+    ["Backspace", "Backspace"],
+    ["Backup", "สำรองข้อมูล"],
+    ["Backup restored.", "กู้คืนข้อมูลสำรองแล้ว"],
+    ["Backup restored. Songs not found on this PC: {}", "กู้คืนแล้ว เพลงที่ไม่พบในเครื่องนี้: {}"],
+    ["Backup saved.", "บันทึกข้อมูลสำรองแล้ว"],
+    ["Bars", "แท่ง"],
+    ["Bass Boost", "เพิ่มเสียงเบส"],
+    ["Blend Width", "ความกว้างการผสม"],
+    [
+      "Blend colours across the visualizer. Turn off to use shades of your accent colour.",
+      "ผสมสีทั่วทั้งภาพเสียง เมื่อปิดจะใช้เฉดสีของสีเน้นแทน"
+    ],
+    ["Cache: Unlimited", "แคช: ไม่จำกัด"],
+    ["Cache: {}", "แคช: {}"],
+    ["Cached artwork size", "ขนาดแคชปก"],
+    [
+      "Cached artwork will be rebuilt as you browse. Your music, library, playlists and settings are kept.",
+      "ปกที่แคชไว้จะถูกสร้างใหม่ขณะที่คุณเลื่อนดู เพลง คลัง เพลย์ลิสต์ และการตั้งค่าของคุณจะยังอยู่"
+    ],
+    ["Cancel", "ยกเลิก"],
+    ["Cancel Export", "ยกเลิกการส่งออก"],
+    ["Cancelling export...", "กำลังยกเลิกการส่งออก..."],
+    ["Change Artwork", "เปลี่ยนปก"],
+    ["Change Artwork...", "เปลี่ยนปก..."],
+    ["Change button for {}", "เปลี่ยนปุ่มสำหรับ {}"],
+    ["Changes are saved into the audio file.", "การเปลี่ยนแปลงจะถูกบันทึกลงในไฟล์เสียง"],
+    [
+      {"parts": [
+        "Changes take effect when you choose Save. Player-only bindings keep their context; text fields and ",
+        "control navigation remain protected."
+      ]},
+      {"parts": [
+        "การเปลี่ยนแปลงจะมีผลเมื่อคุณเลือกบันทึก การกำหนดปุ่มเฉพาะเครื่องเล่นจะคงขอบเขตเดิมไว้ ",
+        "ส่วนช่องข้อความและการนำทางด้วยคอนโทรลเลอร์ยังคงได้รับการปกป้อง"
+      ]}
+    ],
+    ["Changes tempo and pitch without changing the other.", "เปลี่ยนจังหวะหรือระดับเสียงโดยไม่กระทบอีกอย่าง"],
+    ["Channels", "ช่องสัญญาณ"],
+    [
+      "Check the trim range, channel count, speed and pitch.",
+      "ตรวจสอบช่วงที่ตัด จำนวนช่องสัญญาณ ความเร็ว และระดับเสียง"
+    ],
+    ["Checking MP3 Peaks", "กำลังตรวจสอบพีกของ MP3"],
+    ["Checking MP3 peaks...", "กำลังตรวจสอบพีกของ MP3..."],
+    ["Choose Mellow or Slowed", "เลือก Mellow หรือช้า"],
+    ["Choose Rush or Nightcore", "เลือก Rush หรือ Nightcore"],
+    ["Choose Vaporwave for audio files in Windows.", "เลือก Vaporwave สำหรับไฟล์เสียงใน Windows"],
+    ["Choose What to Keep", "เลือกสิ่งที่จะเก็บไว้"],
+    [
+      {"parts": [
+        "Choose a command, then press the button you want for it. If that button already has a job, the two ",
+        "commands trade places. The D-pad and left stick always move around."
+      ]},
+      {"parts": [
+        "เลือกคำสั่ง แล้วกดปุ่มที่ต้องการใช้ หากปุ่มนั้นมีหน้าที่อยู่แล้ว คำสั่งทั้งสองจะสลับกัน ",
+        "ปุ่มทิศทางและสติ๊กซ้ายใช้สำหรับการนำทางเสมอ"
+      ]}
+    ],
+    [
+      {"parts": [
+        "Choose a key to replace it, or add an alternative. Escape cancels key capture. Seek: 5 seconds per ",
+        "press, 2-second steps while held. Volume: 5% steps."
+      ]},
+      {"parts": [
+        "เลือกปุ่มที่จะแทนที่ หรือเพิ่มปุ่มสำรอง กด Escape เพื่อยกเลิกการจับปุ่ม การเลื่อนเวลา: กดครั้งเดียว 5 ",
+        "วินาที กดค้างครั้งละ 2 วินาที ระดับเสียง: ครั้งละ 5%"
+      ]}
+    ],
+    ["Choose a new filename. Existing files are never overwritten.", "เลือกชื่อไฟล์ใหม่ ไฟล์ที่มีอยู่จะไม่ถูกเขียนทับ"],
+    ["Choose a preset, then adjust its speed and pitch.", "เลือกพรีเซ็ต แล้วปรับความเร็วและระดับเสียง"],
+    [
+      "Choose a start before the end, within the track duration.",
+      "เลือกจุดเริ่มต้นที่อยู่ก่อนจุดสิ้นสุดภายในความยาวของแทร็ก"
+    ],
+    ["Choose a visualizer profile", "เลือกโปรไฟล์ภาพเสียง"],
+    ["Choose an image...", "เลือกรูปภาพ..."],
+    [
+      "Choose another key. Modifier-only and reserved system keys stay available.",
+      "เลือกปุ่มอื่น ปุ่มตัวปรับแต่งเพียงอย่างเดียวและปุ่มระบบที่สงวนไว้ยังใช้ได้"
+    ],
+    ["Choose audio files to play", "เลือกไฟล์เสียงที่จะเล่น"],
+    ["Choose from the songs in this playlist", "เลือกจากเพลงในเพลย์ลิสต์นี้"],
+    ["Choose the language Vaporwave uses.", "เลือกภาษาที่ Vaporwave ใช้"],
+    ["Choose the maximum artwork cache stored on disk", "เลือกขนาดสูงสุดของแคชปกที่เก็บไว้ในดิสก์"],
+    ["Choose the part to keep.", "เลือกส่วนที่จะเก็บไว้"],
+    ["Classical", "คลาสสิก"],
+    ["Clear", "ล้าง"],
+    ["Clear Cache", "ล้างแคช"],
+    ["Clear Upcoming", "ล้างรายการเล่นถัดไป"],
+    ["Clear artwork cache?", "ล้างแคชปกหรือไม่"],
+    [
+      "Clear cached artwork; keep your music, playlists and settings",
+      "ล้างปกที่แคชไว้ เพลง เพลย์ลิสต์ และการตั้งค่าของคุณจะยังอยู่"
+    ],
+    ["Clear search", "ล้างการค้นหา"],
+    ["Click to change this key", "คลิกเพื่อเปลี่ยนปุ่มนี้"],
+    ["Click to reverse the order", "คลิกเพื่อกลับลำดับ"],
+    ["Close", "ปิด"],
+    ["Close Lyrics", "ปิดเนื้อเพลง"],
+    ["Close Now Playing", "ปิด Now Playing"],
+    ["Close Transformer", "ปิด Transformer"],
+    ["Close panel", "ปิดแผง"],
+    ["Close the full-screen player", "ปิดเครื่องเล่นแบบเต็มหน้าจอ"],
+    ["Close track editor", "ปิดตัวแก้ไขแทร็ก"],
+    ["Close track information", "ปิดข้อมูลแทร็ก"],
+    ["Colour", "สี"],
+    ["Colour as hex", "สีเลขฐานสิบหก"],
+    ["Content", "เนื้อหา"],
+    ["Context Menu", "เมนูตามบริบท"],
+    ["Controller", "คอนโทรลเลอร์"],
+    ["Controller button: {}", "ปุ่มคอนโทรลเลอร์: {}"],
+    ["Controller buttons saved", "บันทึกปุ่มคอนโทรลเลอร์แล้ว"],
+    ["Copy Path", "คัดลอกพาธ"],
+    [
+      "Copy saved. Some processed peaks exceeded full scale and were clipped.",
+      "บันทึกสำเนาแล้ว พีกบางส่วนหลังประมวลผลเกินระดับสูงสุดและถูกตัดทอน"
+    ],
+    [
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Use, modify and redistribute Vaporwave's original ",
+        "source code, including in closed-source products, under the conditions below. Third-party components ",
+        "retain their own licenses."
+      ]},
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). คุณสามารถใช้ แก้ไข และแจกจ่ายซอร์สโค้ดต้นฉบับของ ",
+        "Vaporwave ซ้ำได้ รวมถึงในผลิตภัณฑ์แบบปิด ภายใต้เงื่อนไขด้านล่าง ",
+        "ส่วนประกอบของบุคคลที่สามเป็นไปตามใบอนุญาตของตนเอง"
+      ]}
+    ],
+    ["Could not copy path", "คัดลอกพาธไม่ได้"],
+    ["Could not copy text", "คัดลอกข้อความไม่ได้"],
+    ["Could not create a file in the destination folder.", "สร้างไฟล์ในโฟลเดอร์ปลายทางไม่ได้"],
+    ["Could not create a temporary file identity.", "สร้างตัวระบุไฟล์ชั่วคราวไม่ได้"],
+    [
+      "Could not create a working copy beside the audio file. Check free space and folder permissions.",
+      "สร้างสำเนาทำงานไว้ข้างไฟล์เสียงไม่ได้ ตรวจสอบพื้นที่ว่างและสิทธิ์ของโฟลเดอร์"
+    ],
+    ["Could not create an export identity.", "สร้างตัวระบุการส่งออกไม่ได้"],
+    [
+      "Could not delete this file. Nothing was removed from your library.",
+      "ลบไฟล์นี้ไม่ได้ ไม่มีสิ่งใดถูกลบออกจากคลังของคุณ"
+    ],
+    [
+      "Could not delete this track. Nothing was removed from your library.",
+      "ลบแทร็กนี้ไม่ได้ ไม่มีสิ่งใดถูกลบออกจากคลังของคุณ"
+    ],
+    ["Could not encode or write the exported audio.", "เข้ารหัสหรือเขียนเสียงที่ส่งออกไม่ได้"],
+    [
+      "Could not finish saving. Check the folder and choose a new filename.",
+      "บันทึกไม่สำเร็จ ตรวจสอบโฟลเดอร์และเลือกชื่อไฟล์ใหม่"
+    ],
+    ["Could not flush the replacement file to disk.", "เขียนไฟล์ที่ใช้แทนลงดิสก์ไม่ได้"],
+    ["Could not format a temporary file identity.", "จัดรูปแบบตัวระบุไฟล์ชั่วคราวไม่ได้"],
+    ["Could not initialise audio verification.", "เริ่มต้นการตรวจสอบเสียงไม่ได้"],
+    ["Could not inspect the audio file.", "ตรวจสอบไฟล์เสียงไม่ได้"],
+    ["Could not inspect the network file.", "ตรวจสอบไฟล์บนเครือข่ายไม่ได้"],
+    [
+      "Could not move this file to the Recycle Bin. The original was kept.",
+      "ย้ายไฟล์นี้ไปยังถังขยะไม่ได้ ไฟล์ต้นฉบับยังอยู่ครบ"
+    ],
+    ["Could not name the export.", "ตั้งชื่อการส่งออกไม่ได้"],
+    ["Could not open the network file for deletion.", "เปิดไฟล์บนเครือข่ายเพื่อลบไม่ได้"],
+    ["Could not open the new copy for metadata.", "เปิดสำเนาใหม่เพื่อเขียนเมทาดาทาไม่ได้"],
+    [
+      "Could not open the preview audio output. Main playback is unchanged.",
+      "เปิดเอาต์พุตเสียงสำหรับตัวอย่างไม่ได้ การเล่นหลักไม่มีการเปลี่ยนแปลง"
+    ],
+    ["Could not open the source audio.", "เปิดเสียงต้นฉบับไม่ได้"],
+    ["Could not open the working copy.", "เปิดสำเนาทำงานไม่ได้"],
+    ["Could not permanently delete the network file.", "ลบไฟล์บนเครือข่ายอย่างถาวรไม่ได้"],
+    ["Could not read audio for verification.", "อ่านเสียงเพื่อตรวจสอบไม่ได้"],
+    [
+      "Could not read preview audio. Main playback is unchanged.",
+      "อ่านเสียงตัวอย่างไม่ได้ การเล่นหลักไม่มีการเปลี่ยนแปลง"
+    ],
+    ["Could not read the complete audio container.", "อ่านคอนเทนเนอร์เสียงทั้งหมดไม่ได้"],
+    ["Could not read the preview audio.", "อ่านเสียงตัวอย่างไม่ได้"],
+    ["Could not read the source audio.", "อ่านเสียงต้นฉบับไม่ได้"],
+    ["Could not read the waveform audio.", "อ่านเสียงสำหรับรูปคลื่นไม่ได้"],
+    ["Could not reopen the source audio.", "เปิดเสียงต้นฉบับอีกครั้งไม่ได้"],
+    [
+      "Could not restore to the original location. Nothing was overwritten.",
+      "คืนค่าไปยังตำแหน่งเดิมไม่ได้ ไม่มีการเขียนทับสิ่งใด"
+    ],
+    ["Could not save metadata to the new copy.", "บันทึกเมทาดาทาลงในสำเนาใหม่ไม่ได้"],
+    ["Could not save the backup there.", "บันทึกข้อมูลสำรองไว้ที่นั่นไม่ได้"],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "บันทึกการตั้งค่าปัจจุบันก่อนไม่ได้ ไม่มีอะไรเปลี่ยนแปลง"
+    ],
+    ["Could not save the working copy.", "บันทึกสำเนาทำงานไม่ได้"],
+    ["Could not seek to the source start.", "ข้ามไปที่จุดเริ่มต้นของเสียงต้นฉบับไม่ได้"],
+    ["Could not seek to the trim start.", "ข้ามไปที่จุดเริ่มต้นของช่วงตัดไม่ได้"],
+    ["Could not show this file in File Explorer", "แสดงไฟล์นี้ใน File Explorer ไม่ได้"],
+    ["Could not start restoring this track.", "เริ่มการกู้คืนแทร็กนี้ไม่ได้"],
+    ["Could not verify the encoded MP3 copy.", "ตรวจสอบสำเนา MP3 ที่เข้ารหัสแล้วไม่ได้"],
+    [
+      "Could not verify the restored copy. The recovery copy was kept.",
+      "ตรวจสอบสำเนาที่กู้คืนไม่ได้ สำเนากู้คืนยังอยู่ครบ"
+    ],
+    ["Couldn't open that file", "เปิดไฟล์นั้นไม่ได้"],
+    ["Couldn't play \"{}\"", "เล่น \"{}\" ไม่ได้"],
+    ["Create", "สร้าง"],
+    ["Create an empty playlist", "สร้างเพลย์ลิสต์ว่าง"],
+    [
+      "Create one here, or use \"Add to playlist\" on any song.",
+      "สร้างที่นี่ หรือใช้ \"เพิ่มในเพลย์ลิสต์\" กับเพลงใดก็ได้"
+    ],
+    ["Created \"{}\"", "สร้าง \"{}\" แล้ว"],
+    ["Crop Artwork", "ครอบตัดปก"],
+    ["Custom", "กำหนดเอง"],
+    ["Customize Controller", "กำหนดคอนโทรลเลอร์เอง"],
+    ["Customize Shortcuts", "กำหนดทางลัดเอง"],
+    ["Dark", "มืด"],
+    ["Date Added", "วันที่เพิ่ม"]
+  ]
+}

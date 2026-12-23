@@ -1,0 +1,300 @@
+{
+  "strings": [
+    ["Set Default", "Varsayılan yap"],
+    ["Set End", "Bitişi ayarla"],
+    ["Set Start", "Başlangıcı ayarla"],
+    ["Settings", "Ayarlar"],
+    ["Shift", "Shift"],
+    ["Shortcuts", "Kısayollar"],
+    ["Shortcuts saved", "Kısayollar kaydedildi"],
+    ["Shortest First", "En kısa önce"],
+    ["Show Saved Copy in Explorer", "Kaydedilen kopyayı Gezgin'de göster"],
+    ["Show in Explorer", "Gezgin'de göster"],
+    ["Show in File Explorer", "Dosya Gezgini'nde göster"],
+    ["Show or hide expanded tuning", "Genişletilmiş ayarı göster veya gizle"],
+    ["Show or hide visualizer tuner", "Görselleştirici ayarlayıcısını göster veya gizle"],
+    [
+      "Show the Visualizer Tuner controls in FX Studio.",
+      "FX Studio'da Görselleştirici Ayarlayıcısı denetimlerini gösterir."
+    ],
+    ["Showing {} of {} songs", "{} / {} şarkı gösteriliyor"],
+    ["Shuffle", "Karıştır"],
+    ["Size", "Boyut"],
+    ["Skip Intro", "Girişi atla"],
+    ["Slider", "Kaydırıcı"],
+    ["Slow modes", "Yavaş modlar"],
+    ["Slowed", "Yavaşlatılmış"],
+    ["Software and Fonts in Vaporwave", "Vaporwave'deki yazılımlar ve yazı tipleri"],
+    ["Some cache files could not be cleared. Try again.", "Bazı önbellek dosyaları temizlenemedi. Yeniden deneyin."],
+    [
+      "Some of the player's button shapes (shuffle, repeat, favourite and others).",
+      "Çaların bazı düğme şekilleri (karıştır, tekrarla, favori ve diğerleri)."
+    ],
+    ["Songs", "Şarkılar"],
+    ["Songs appear here as they are found.", "Şarkılar bulundukça burada görünür."],
+    ["Sort by", "Sırala"],
+    ["Space", "Boşluk"],
+    ["Spectrum of the playing song", "Çalan şarkının spektrumu"],
+    ["Speed", "Hız"],
+    ["Speed and pitch linked", "Hız ve perde bağlı"],
+    ["Speed and pitch not linked", "Hız ve perde bağlı değil"],
+    ["Speed preset {}", "Hız ön ayarı {}"],
+    ["Spotlight", "Öne çıkanlar"],
+    ["Start", "Başlangıç"],
+    ["Stereo", "Stereo"],
+    ["Switch", "Geçiş yap"],
+    ["System", "Sistem"],
+    ["Tempo & Pitch", "Tempo ve perde"],
+    [
+      "Text fields, menus, sliders and hardware media keys keep their controls.",
+      "Metin alanları, menüler, kaydırıcılar ve donanım medya tuşları kendi denetimlerini korur."
+    ],
+    ["That did not work. Nothing was changed.", "Olmadı. Hiçbir şey değiştirilmedi."],
+    ["That file is not a Vaporwave backup, or it is damaged.", "Bu dosya bir Vaporwave yedeği değil ya da bozuk."],
+    ["That picture could not be opened", "Bu resim açılamadı"],
+    ["That picture could not be shown", "Bu resim gösterilemedi"],
+    ["That song is no longer in the library", "Bu şarkı artık kitaplıkta değil"],
+    ["That song is no longer in the playlist", "Bu şarkı artık çalma listesinde değil"],
+    ["The artwork could not be prepared.", "Kapak hazırlanamadı."],
+    ["The artwork is empty or too large.", "Kapak boş veya çok büyük."],
+    ["The audio file is locked by another application.", "Ses dosyası başka bir uygulama tarafından kilitlenmiş."],
+    ["The audio file is locked or unavailable.", "Ses dosyası kilitli veya kullanılamıyor."],
+    ["The audio file is read-only.", "Ses dosyası salt okunur."],
+    [
+      "The bar's buttons and sliders take the cover's colour too.",
+      "Çubuğun düğmeleri ve kaydırıcıları da kapağın rengini alır."
+    ],
+    [
+      "The fast Fourier transform used by Signalsmith Stretch.",
+      "Signalsmith Stretch'in kullandığı hızlı Fourier dönüşümü."
+    ],
+    [
+      "The file can be restored from the Windows Recycle Bin.",
+      "Dosya Windows Geri Dönüşüm Kutusu'ndan geri yüklenebilir."
+    ],
+    [
+      "The file cannot represent one or more edited fields.",
+      "Dosya, düzenlenen bir veya daha fazla alanı temsil edemiyor."
+    ],
+    [
+      "The file changed outside Vaporwave. Close and reopen the editor before saving.",
+      "Dosya Vaporwave dışında değişti. Kaydetmeden önce düzenleyiciyi kapatıp yeniden açın."
+    ],
+    [
+      "The file could not be read or is being changed by another application.",
+      "Dosya okunamadı veya başka bir uygulama tarafından değiştiriliyor."
+    ],
+    ["The file's metadata could not be read safely.", "Dosyanın meta verileri güvenli biçimde okunamadı."],
+    ["The filename extension must match the selected format.", "Dosya adı uzantısı seçilen biçimle eşleşmelidir."],
+    ["The filename is chosen separately in the next window.", "Dosya adı bir sonraki pencerede ayrıca seçilir."],
+    ["The handwritten font of the start-up animation.", "Açılış animasyonunun el yazısı yazı tipi."],
+    [
+      "The original changed while saving. Reopen the editor before trying again.",
+      "Özgün dosya kaydedilirken değişti. Yeniden denemeden önce düzenleyiciyi tekrar açın."
+    ],
+    [
+      "The original folder is unavailable. Reconnect the network drive and try again.",
+      "Özgün klasör kullanılamıyor. Ağ sürücüsünü yeniden bağlayıp tekrar deneyin."
+    ],
+    ["The picture could not be saved", "Resim kaydedilemedi"],
+    [
+      "The recovery copy is unavailable. It may have been removed from the Recycle Bin.",
+      "Kurtarma kopyası kullanılamıyor. Geri Dönüşüm Kutusu'ndan kaldırılmış olabilir."
+    ],
+    ["The saved metadata failed validation.", "Kaydedilen meta veriler doğrulamayı geçemedi."],
+    ["The selected region is too short.", "Seçilen bölge çok kısa."],
+    [
+      "The source audio ended unexpectedly or could not be read.",
+      "Kaynak ses beklenmedik biçimde sona erdi veya okunamadı."
+    ],
+    ["The source changed during MP3 export.", "Kaynak, MP3 dışa aktarımı sırasında değişti."],
+    [
+      "The source changed during export. Please try again.",
+      "Kaynak, dışa aktarma sırasında değişti. Lütfen yeniden deneyin."
+    ],
+    ["The source duration changed. Reopen Export Audio.", "Kaynak süresi değişti. Sesi Dışa Aktar'ı yeniden açın."],
+    ["The text of this license is not available in this build.", "Bu lisansın metni bu derlemede bulunmuyor."],
+    ["The trim end is beyond the playable audio.", "Kırpma bitişi çalınabilir sesin ötesinde."],
+    ["The trim start is beyond the playable audio.", "Kırpma başlangıcı çalınabilir sesin ötesinde."],
+    ["Theme", "Tema"],
+    ["There are no changes to save.", "Kaydedilecek değişiklik yok."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "Bunlar hem burada hem yedekte değiştirilmiş. Geri kalan her şey birleştirilir."
+    ],
+    ["This MP3 export is too long.", "Bu MP3 dışa aktarımı çok uzun."],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than our transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "Bu MP3, şeffaf dışa aktarma sınırımızın izin verdiğinden daha fazla tepe düzeltmesi gerektiriyor. ",
+        "İşlenmiş sesinizi korumak için FLAC olarak kaydedin veya düzenlemeye dönün."
+      ]}
+    ],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than the transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "Bu MP3, şeffaf dışa aktarma sınırının izin verdiğinden daha fazla tepe düzeltmesi gerektiriyor. ",
+        "İşlenmiş sesinizi korumak için FLAC olarak kaydedin veya düzenlemeye dönün."
+      ]}
+    ],
+    [
+      "This MP3 needs more peak correction. Save as FLAC to keep your edited audio.",
+      "Bu MP3 daha fazla tepe düzeltmesi gerektiriyor. Düzenlenmiş sesinizi korumak için FLAC olarak kaydedin."
+    ],
+    ["This Playlist Is Empty", "Bu çalma listesi boş"],
+    ["This file cannot store the replacement artwork.", "Bu dosya yedek kapağı saklayamıyor."],
+    ["This file has no verifiable audio payload.", "Bu dosyada doğrulanabilir ses verisi yok."],
+    [
+      "This file will not go to the Recycle Bin. It cannot be restored through Vaporwave or the Windows Recycle Bin.",
+      {"parts": [
+        "Bu dosya Geri Dönüşüm Kutusu'na gitmeyecek. Vaporwave veya Windows Geri Dönüşüm Kutusu üzerinden geri ",
+        "yüklenemez."
+      ]}
+    ],
+    ["This format cannot be exported.", "Bu biçim dışa aktarılamaz."],
+    ["This group is no longer in the library", "Bu grup artık kitaplıkta değil"],
+    ["This playlist no longer exists", "Bu çalma listesi artık yok"],
+    ["This recovery record is unavailable.", "Bu kurtarma kaydı kullanılamıyor."],
+    ["Title", "Başlık"],
+    ["Title bar", "Başlık çubuğu"],
+    ["Toggle expanded tuning", "Genişletilmiş ayarı aç/kapat"],
+    ["Toggle visualizer tuner", "Görselleştirici ayarlayıcısını aç/kapat"],
+    ["Track Details", "Parça ayrıntıları"],
+    ["Track Editor", "Parça düzenleyici"],
+    ["Track Information", "Parça bilgisi"],
+    ["Track Number", "Parça numarası"],
+    ["Track Order", "Parça sırası"],
+    ["Track Recovery", "Parça kurtarma"],
+    ["Track Title", "Parça başlığı"],
+    [
+      "Track and disc numbers must be 1 to 9999, or blank to remove them.",
+      "Parça ve disk numaraları 1 ile 9999 arasında olmalı veya kaldırmak için boş bırakılmalıdır."
+    ],
+    ["Track controls", "Parça denetimleri"],
+    ["Track moved to the Recycle Bin", "Parça Geri Dönüşüm Kutusu'na taşındı"],
+    ["Track permanently deleted", "Parça kalıcı olarak silindi"],
+    ["Track restored to its original location.", "Parça özgün konumuna geri yüklendi."],
+    [
+      "Track restored. Its recovery record could not be marked complete.",
+      "Parça geri yüklendi. Kurtarma kaydı tamamlandı olarak işaretlenemedi."
+    ],
+    ["Track updated", "Parça güncellendi"],
+    ["Track {}", "Parça {}"],
+    ["Track {}, {}", "Parça {}, {}"],
+    ["Tracks", "Parçalar"],
+    ["Transformer", "Transformer"],
+    ["Treble Boost", "Tiz güçlendirme"],
+    ["Trim Audio", "Sesi kırp"],
+    ["Trim End", "Kırpma bitişi"],
+    ["Trim Start", "Kırpma başlangıcı"],
+    ["Trim Waveform", "Dalga biçimini kırp"],
+    ["Unassigned", "Atanmamış"],
+    ["Unlimited", "Sınırsız"],
+    ["Unmute", "Sesi aç"],
+    ["Unsupported ID3 version.", "Desteklenmeyen ID3 sürümü."],
+    ["Unsupported MP4 movie layout.", "Desteklenmeyen MP4 film düzeni."],
+    ["Unsupported file format.", "Desteklenmeyen dosya biçimi."],
+    [
+      "Use \"Add to playlist\" on any song to fill it.",
+      "Doldurmak için herhangi bir şarkıda \"Çalma listesine ekle\"yi kullanın."
+    ],
+    ["Use Image", "Görseli kullan"],
+    [
+      "Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.",
+      "Kayıt tarihi için YYYY, YYYY-AA veya YYYY-AA-GG kullanın."
+    ],
+    ["Use key and remove conflicting binding", "Tuşu kullan ve çakışan atamayı kaldır"],
+    ["Use the backup's", "Yedektekini kullan"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "Buradakilerin yerine yedeğin ayarlarını ve listelerini kullan."
+    ],
+    ["Use the preview playhead", "Önizleme oynatma kafasını kullan"],
+    ["Vaporwave Backup", "Vaporwave yedeği"],
+    ["Vaporwave for Windows", "Windows için Vaporwave"],
+    ["Variation", "Varyasyon"],
+    ["Version 1.0.0", "Sürüm 1.0.0"],
+    ["Version {}  -  {}", "Sürüm {}  -  {}"],
+    ["Visualizer Gradients", "Görselleştirici renk geçişleri"],
+    ["Visualizer Tuner", "Görselleştirici ayarlayıcısı"],
+    ["Vocal", "Vokal"],
+    ["Volume", "Ses düzeyi"],
+    ["Volume Down", "Sesi kıs"],
+    ["Volume Up", "Sesi yükselt"],
+    ["WAV does not support these editing controls.", "WAV bu düzenleme denetimlerini desteklemiyor."],
+    ["WAV exceeds 4 GiB. Choose FLAC.", "WAV 4 GiB'ı aşıyor. FLAC seçin."],
+    [
+      "WAV: artwork, album artist and disc editing are unavailable.",
+      "WAV: kapak, albüm sanatçısı ve disk düzenleme kullanılamıyor."
+    ],
+    [
+      "Waveform unavailable. Preview and trim controls still work.",
+      "Dalga biçimi kullanılamıyor. Önizleme ve kırpma denetimleri yine de çalışır."
+    ],
+    [
+      "What Vaporwave is built from, and the terms that come with it",
+      "Vaporwave'in neyden yapıldığı ve beraberindeki koşullar"
+    ],
+    ["Windows could not replace the audio file.", "Windows ses dosyasını değiştiremedi."],
+    [
+      "Windows graphics and image parts, used to draw the app and read cover art.",
+      "Uygulamayı çizmek ve kapakları okumak için kullanılan Windows grafik ve görüntü parçaları."
+    ],
+    ["YYYY-MM-DD (year or year-month also accepted)", "YYYY-AA-GG (yıl veya yıl-ay da kabul edilir)"],
+    ["Year", "Yıl"],
+    [
+      "You have unsaved audio edits. Save a new copy or keep editing.",
+      "Kaydedilmemiş ses düzenlemeleriniz var. Yeni bir kopya kaydedin veya düzenlemeye devam edin."
+    ],
+    ["You have unsaved playback preset changes.", "Kaydedilmemiş oynatma hazır ayarı değişiklikleriniz var."],
+    ["Your Library Is Empty", "Kitaplığınız boş"],
+    ["Your Playlists", "Çalma listeleriniz"],
+    ["Your changes have not been saved to the audio file.", "Değişiklikleriniz ses dosyasına kaydedilmedi."],
+    ["Your current setup is saved first.", "Önce mevcut düzeniniz kaydedilir."],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      {"parts": [
+        "Ayar dosyanız başka bir program tarafından kullanılıyor, bu yüzden değişiklikler kaydedilmeyecek. ",
+        "Yeniden denemek için Vaporwave’i yeniden başlatın."
+      ]}
+    ],
+    ["Z to A", "Z'den A'ya"],
+    ["Zoom", "Yakınlaştırma"],
+    ["matching your search", "aramanızla eşleşen"],
+    ["player", "yalnızca çalar"],
+    ["scanning {} / {}", "taranıyor {} / {}"],
+    ["{:.0f} ms", "{:.0f} ms"],
+    ["{:.2f}× · {} bars", "{:.2f}× · {} çubuk"],
+    ["{}  -  {}", "{}  -  {}"],
+    ["{} (opens submenu)", "{} (alt menü açar)"],
+    ["{} accent colour", "{} vurgu rengi"],
+    ["{} albums and songs", "{} albümleri ve şarkıları"],
+    ["{} album|{} albums", ["{} albüm", "{} albüm"]],
+    ["{} cached artwork", "{} önbellekte kapak"],
+    ["{} cached artwork. Some data is unavailable.", "{} önbellekte kapak. Bazı veriler kullanılamıyor."],
+    ["{} channel|{} channels", ["{} kanal", "{} kanal"]],
+    ["{} displayed bars; {} measured frequency ranges", "{} çubuk gösteriliyor; {} frekans aralığı ölçüldü"],
+    ["{} hr {} min", "{} sa {} dk"],
+    [
+      "{} is assigned to {}. Replace it below, or choose another key.",
+      "{}, {} öğesine atanmış. Aşağıdan değiştirin veya başka bir tuş seçin."
+    ],
+    ["{} is now on {}.", "{} artık {} içinde."],
+    ["{} license text", "{} lisans metni"],
+    ["{} min", "{} dk"],
+    ["{} song in your library|{} songs in your library", ["Kitaplığınızda {} şarkı", "Kitaplığınızda {} şarkı"]],
+    ["{} songs", "{} şarkıları"],
+    ["{} song|{} songs", ["{} şarkı", "{} şarkı"]],
+    ["{} theme", "{} teması"],
+    ["{}: Click to slow, arrow for options.", "{}: yavaşlatmak için tıklayın, ok seçenekleri açar."],
+    ["{}: Click to speed up, arrow for options.", "{}: hızlandırmak için tıklayın, ok seçenekleri açar."],
+    ["{}: Click to switch off, arrow for options.", "{}: kapatmak için tıklayın, ok seçenekleri açar."],
+    ["{}: {}", "{}: {}"]
+  ]
+}

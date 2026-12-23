@@ -13,6 +13,9 @@ namespace vw {
 bool IsScannableExtension(const std::wstring& e);
 // Extensions the app will try to play when the user opens them directly.
 bool IsPlayableExtension(const std::wstring& e);
+// A temporary copy the app itself made beside a song (editing, exporting, restoring). Folder walks
+// leave these out; they are never deleted, since a leftover backup may be the only good copy.
+bool IsOwnWorkingCopy(const std::filesystem::path& path);
 
 // Reads tags + technical info (exact duration, sample rate, bit depth, bitrate) and the location of
 // embedded cover art. Pure byte-level parsing: no audio is decoded. Returns false when the file

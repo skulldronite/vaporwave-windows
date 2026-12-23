@@ -10,6 +10,7 @@
 #include "ui/TextInput.h"
 #include "ui/WindowInternal.h"
 #include "util/File.h"
+#include "util/I18n.h"
 #include "util/Log.h"
 #include "util/Text.h"
 
@@ -59,9 +60,9 @@ int Window::run() {
       HANDLE h = m_gfx.frameWaitable();
       auto const waitStart = std::chrono::steady_clock::now();
       DWORD const r = MsgWaitForMultipleObjectsEx(1, &h, 1000, QS_ALLINPUT, MWMO_INPUTAVAILABLE);
-      auto const waitedMs = std::chrono::duration<double, std::milli>(
-                                std::chrono::steady_clock::now() - waitStart)
-                                .count();
+      auto const waitedMs =
+          std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - waitStart)
+              .count();
       if (waitedMs > 60)
         lag::Note("waited {:.0f} ms for a frame slot or a message (result {})", waitedMs, r);
       {
@@ -164,7 +165,7 @@ void Window::render() {
   }
   m_dirty = false;
   // Touch momentum follows display frames, rather than the 33 ms housekeeping timer.
-  if (auto scroll = std::dynamic_pointer_cast<ScrollView>(m_inertiaScroll.lock())) {
+  if (auto const scroll = std::dynamic_pointer_cast<ScrollView>(m_inertiaScroll.lock())) {
     float const dt = static_cast<float>(std::clamp(now - m_inertiaTime, 0.0, 50.0));
     float const previous = scroll->offset();
     scroll->scrollTo(previous + m_touchVelocity * dt, false);
@@ -176,6 +177,7 @@ void Window::render() {
   {
     Painter p(m_gfx.dc(), &m_text);
     p.clear(Pal().bg);
+    if (vw::CurrentLanguage().rtl) p.mirrorAcross(clientSize().w);
     {
       lag::Span const span("paint", 25);
       m_root->paint(p);
@@ -194,7 +196,7 @@ void Window::render() {
     }
     std::ranges::sort(shown, {}, &Popup::order);
     bool hasModalBackdrop = false;
-    Widget* previousPopup = nullptr;
+    Widget const* previousPopup = nullptr;
     for (auto const& pp : shown) {
       float const backdrop = pp->appear.value();
       float const a = backdrop * pp->presence.value();
@@ -202,9 +204,8 @@ void Window::render() {
         p.fillRect(Rect{.x = 0, .y = 0, .w = winW, .h = winH},
                    WithAlpha(Pal().scrim, Pal().scrim.a * backdrop));
       hasModalBackdrop = hasModalBackdrop || pp->modal;
-      if (pp->w->dimPreviousPopup && previousPopup)
-        p.fillRound(previousPopup->bounds(), 22,
-                    WithAlpha(Pal().scrim, Pal().scrim.a * a));
+      if (pp->w->dimPreviousPopup && (previousPopup != nullptr))
+        p.fillRound(previousPopup->bounds(), 22, WithAlpha(Pal().scrim, Pal().scrim.a * a));
       previousPopup = pp->w.get();
       Rect const b = pp->w->bounds();
       for (int layer = 3; layer >= 1;
@@ -265,12 +266,14 @@ void Window::render() {
   }
   if (m_gfx.generation() != m_gfxGen) m_dirty = true;
   // Align transparent native input targets with the final scrolling frame.
-  for (auto& edit : m_edits) edit.second->place(true);
+  for (auto& edit : m_edits)
+    edit.second->place(true);
   // An opaque native edit cannot participate in the popup's fade or slide. Reveal it only
   // after presenting the final composited frame, and hide it before the closing transition.
   bool revealEdits = false;
   for (auto const& popup : m_popups) {
-    if (!popup->w->nativeContentVisible && popup->appear.value() >= 1.0f && popup->presence.value() >= 1.0f) {
+    if (!popup->w->nativeContentVisible && popup->appear.value() >= 1.0f &&
+        popup->presence.value() >= 1.0f) {
       popup->w->nativeContentVisible = true;
       revealEdits = true;
     }
@@ -285,10 +288,10 @@ void Window::render() {
       hideTip();
       setHover(under);
     }
-    if (under) {
+    if (under != nullptr) {
       PointerEvent event;
       event.type = PointerEvent::Move;
-      for (Widget* w = under; w; w = w->parent()) {
+      for (Widget* w = under; w != nullptr; w = w->parent()) {
         event.pos = w->toLocal(m_lastPointer);
         if (auto* row = dynamic_cast<TrackRow*>(w)) {
           row->pointer(event);

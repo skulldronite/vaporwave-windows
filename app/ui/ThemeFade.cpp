@@ -3,13 +3,14 @@
 #include "ui/ThemeFade.h"
 
 #include "gfx/LagLog.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <cmath>
 
 namespace cr {
 
-void ThemeFade::capture(Gfx& gfx, TextEngine& text, Widget& root, Size size, float dpi) {
+void ThemeFade::capture(const Gfx& gfx, TextEngine& text, Widget& root, Size size, float dpi) {
   m_bitmap.Reset();
   ID2D1DeviceContext* dc = gfx.dc();
   if (dc == nullptr || size.w < 1 || size.h < 1) return;
@@ -31,8 +32,10 @@ void ThemeFade::capture(Gfx& gfx, TextEngine& text, Widget& root, Size size, flo
   {
     Painter p(dc, &text);
     p.clear(Pal().bg);
+    if (vw::CurrentLanguage().rtl) p.mirrorAcross(size.w);  // as the window itself is drawn
     root.paint(p);
   }
+  dc->SetTransform(D2D1::Matrix3x2F::Identity());  // the capture's flip must not outlive it
   HRESULT const hr = dc->EndDraw();
   dc->SetTarget(nullptr);  // the next frame sets its own target again
   if (FAILED(hr)) return;

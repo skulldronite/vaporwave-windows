@@ -33,8 +33,8 @@ namespace cr {
 using namespace window_detail;
 
 void window_detail::CollectFocusable(Widget* w, std::vector<Widget*>& out) {
-  if (!w || !w->visible || !w->a11y.exposed || !w->a11y.enabled || w->occluded) return;
-  if (w->focusable && w->a11y.enabled) out.push_back(w);
+  if ((w == nullptr) || !w->visible || !w->a11y.exposed || !w->a11y.enabled || w->occluded) return;
+  if (w->focusable) out.push_back(w);
   for (const auto& k : w->children())
     CollectFocusable(k.get(), out);
 }
@@ -81,14 +81,16 @@ void Window::capture(Widget* w) {
     ReleaseCapture();
 }
 void Window::forget(Widget* w) {
-  if (auto target = m_touch.target.lock())
-    for (auto* owner = target.get(); owner; owner = owner->parent())
+  if (auto const target = m_touch.target.lock())
+    for (auto const* owner = target.get(); owner != nullptr; owner = owner->parent())
       if (owner == w) {
         // Virtual lists retire the row under a moving finger. Keep the scroll gesture
         // attached to its viewport instead of ending it or turning its release into a tap.
-        auto scroll = m_touch.scroll.lock();
-        if (m_touch.scrolling && scroll && scroll.get() != w) m_touch.target = scroll;
-        else m_touch = {};
+        auto const scroll = m_touch.scroll.lock();
+        if (m_touch.scrolling && scroll && scroll.get() != w)
+          m_touch.target = scroll;
+        else
+          m_touch = {};
         break;
       }
   if (m_hover == w) m_hover = nullptr;
@@ -102,7 +104,7 @@ void Window::forget(Widget* w) {
 
 void Window::focusNext(bool back) {
   std::vector<Widget*> list;
-  CollectFocusable(m_popups.empty() ? m_root.get() : m_popups.back()->w.get(), list);
+  CollectFocusable(navRoot(), list);
   if (list.empty()) return;
   size_t i = 0;
   bool found = false;
@@ -173,10 +175,10 @@ void Window::pointerEvent(PointerEvent::Type t, Point px, int button, float whee
   if (t == PointerEvent::Down || t == PointerEvent::Wheel || t == PointerEvent::Leave) hideTip();
   Widget* target = (m_capture != nullptr) ? m_capture : under(dip);
   if (t == PointerEvent::Down && dynamic_cast<TextInput*>(m_focus) != nullptr) {
-    auto* input = static_cast<TextInput*>(m_focus);
+    auto const* input = dynamic_cast<TextInput*>(m_focus);
     auto const peer = input->focusPeer.lock();
     bool inside = false;
-    for (Widget* owner = target; owner != nullptr; owner = owner->parent())
+    for (Widget const* owner = target; owner != nullptr; owner = owner->parent())
       inside = inside || owner == input || owner == peer.get();
     if (!inside) setFocus(nullptr);
   }

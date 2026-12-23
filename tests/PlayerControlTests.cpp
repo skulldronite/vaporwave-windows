@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "TestSupport.h"
 #include "core/App.h"
+#include "ui/FirstFound.h"
 #include "ui/NowPlayingInternal.h"
 #include "ui/ShellInternal.h"
 #include "ui/TempoModes.h"
@@ -11,24 +12,19 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstddef>
 #include <utility>
 #include <vector>
 
 namespace vw::tests {
-void AccentRoleMotionChecks();
-void SortPillMotionChecks();
-void CardPressChecks();
-void TrackCurrentMotionChecks();
-void SearchTitleMotionChecks();
-void QueueEntryMotionChecks();
-void HeartMotionChecks();
-void SearchHistoryMotionChecks();
-void LiveQueueColourChecks();
-void VisualizerColourChecks();
 namespace {
 using namespace cr;
 class Session {
  public:
+  Session(const Session&) = delete;
+  Session& operator=(const Session&) = delete;
+  Session(Session&&) = delete;
+  Session& operator=(Session&&) = delete;
   Session() : apartment(COINIT_APARTMENTTHREADED) {
     Check(apartment.ok(), "player test apartment");
     SetController(&controller);
@@ -38,7 +34,7 @@ class Session {
   }
   ~Session() {
     Animator::I().setFrameTime(time);
-    if (IsWindow(window.hwnd())) DestroyWindow(window.hwnd());
+    if (IsWindow(window.hwnd()) != 0) DestroyWindow(window.hwnd());
     SetController(nullptr);
   }
   double const time = FrameTimeMs();
@@ -59,15 +55,16 @@ std::vector<unsigned char> ReadPixels(ID2D1DeviceContext* dc, ID2D1Bitmap1* sour
   Check(SUCCEEDED(read->Map(D2D1_MAP_OPTIONS_READ, &map)), "map rendered pixels");
   std::vector<unsigned char> pixels;
   for (UINT y = 0; y < size.height; ++y)
-    pixels.insert(pixels.end(), map.bits + y * map.pitch,
-                  map.bits + y * map.pitch + size.width * 4);
+    pixels.insert(
+        pixels.end(), map.bits + static_cast<size_t>(y * map.pitch),
+        map.bits + static_cast<size_t>(y * map.pitch) + static_cast<size_t>(size.width * 4));
   Check(SUCCEEDED(read->Unmap()), "unmap rendered pixels");
   return pixels;
 }
 
 void GlowIndependentOfDpi() {
   Session session;
-  auto& gfx = session.window.gfx();
+  auto const& gfx = session.window.gfx();
   auto* dc = gfx.dc();
   using Masks = now_playing_detail::GlowMasks;
   for (auto const [blur, side] : {std::pair{Masks::kWideBlur, Masks::kWideSize},
@@ -78,7 +75,7 @@ void GlowIndependentOfDpi() {
     Check(reference != nullptr, "reference glow mask");
     auto const pixels = ReadPixels(dc, reference.Get());
     UINT const size = reference->GetPixelSize().width;
-    auto alpha = [&](UINT x, UINT y) {
+    auto const alpha = [&](UINT x, UINT y) {
       return pixels[(static_cast<size_t>(y) * size + x) * 4 + 3];
     };
     Check(alpha(size / 2, size / 2) > 200, "glow has a solid centre");
@@ -87,7 +84,7 @@ void GlowIndependentOfDpi() {
             "all four glow edges fade to transparent");
       Near(alpha(i, size / 2), alpha(size - 1 - i, size / 2), 2);
     }
-    for (float dpi : {96.0f, 120.0f, 144.0f, 192.0f}) {
+    for (float const dpi : {96.0f, 120.0f, 144.0f, 192.0f}) {
       dc->SetDpi(dpi, dpi);
       auto const transform =
           D2D1::Matrix3x2F::Scale(1.2f, 0.9f) * D2D1::Matrix3x2F::Translation(17, 29);
@@ -112,9 +109,9 @@ void GlowIndependentOfDpi() {
 
 void TempoChoicesSynchronize() {
   Session session;
-  auto root = std::make_shared<Widget>();
-  auto slow = MakeTempoButton(false, 36), fullSlow = MakeTempoButton(false, 40);
-  auto fast = MakeTempoButton(true, 36), fullFast = MakeTempoButton(true, 40);
+  auto const root = std::make_shared<Widget>();
+  auto const slow = MakeTempoButton(false, 36), fullSlow = MakeTempoButton(false, 40);
+  auto const fast = MakeTempoButton(true, 36), fullFast = MakeTempoButton(true, 40);
   for (auto const& button : {slow, fullSlow, fast, fullFast})
     root->add(button);
   session.window.setRoot(root);
@@ -171,17 +168,17 @@ std::vector<unsigned char> Render(Session& session, Widget& button, UINT width =
 
 void TempoMenuLayoutAndChevron() {
   Session session;
-  auto root = std::make_shared<Widget>();
-  auto slow = MakeTempoButton(false, 36), fast = MakeTempoButton(true, 36);
+  auto const root = std::make_shared<Widget>();
+  auto const slow = MakeTempoButton(false, 36), fast = MakeTempoButton(true, 36);
   root->add(slow);
   root->add(fast);
   session.window.setRoot(root);
-  auto collect = [](auto&& self, Widget& widget, std::vector<Widget*>& rows) -> void {
+  auto const collect = [](auto&& self, Widget& widget, std::vector<Widget*>& rows) -> void {
     if (widget.a11y.role == Role::MenuItem) rows.push_back(&widget);
     for (auto const& child : widget.children())
       self(self, *child, rows);
   };
-  for (bool high : {false, true}) {
+  for (bool const high : {false, true}) {
     auto const button = high ? fast : slow;
     button->arrange(Rect{.x = 300, .y = 300, .w = 44, .h = 36});
     auto const closed = Render(session, *button);
@@ -202,7 +199,7 @@ void TempoMenuLayoutAndChevron() {
     Check(rows[1]->a11y.name == (high ? L"Rush" : L"Mellow") &&
               rows[2]->a11y.name == (high ? L"Nightcore" : L"Slowed"),
           "gentle then stronger mode");
-    for (auto* row : rows)
+    for (auto const* row : rows)
       Check(row->a11y.description.empty(), "no menu descriptions");
     Animator::I().setFrameTime(NowMs() + 300);
     Check(Render(session, *button) != closed, "chevron rotates on opening");
@@ -214,8 +211,8 @@ void TempoMenuLayoutAndChevron() {
 
 void TempoIconsReturnToNormal() {
   Session session;
-  for (bool fast : {false, true}) {
-    auto button = MakeTempoButton(fast, 36);
+  for (bool const fast : {false, true}) {
+    auto const button = MakeTempoButton(fast, 36);
     session.window.setRoot(button);
     button->arrange(Rect{.w = 44, .h = 36});
     auto& audio = session.controller.audio;
@@ -246,22 +243,20 @@ void PageEntranceMatchesReference() {
   Session session;
   session.controller.snap = BuildSnapshot({}, 1);
   Shell shell(session.window);
-  auto root = shell.root();
+  auto const root = shell.root();
   session.window.setRoot(root);
   root->measure(Size{.w = 1280, .h = 800});
   root->arrange(Rect{.w = 1280, .h = 800});
-  auto find = [](auto&& self, Widget& widget) -> PageHost* {
+  auto const find = [](auto&& self, Widget& widget) -> PageHost* {
     if (auto* host = dynamic_cast<PageHost*>(&widget)) return host;
-    for (auto const& child : widget.children())
-      if (auto* host = self(self, *child)) return host;
-    return nullptr;
+    return cr::FirstFound(widget.children(), [&](auto const& child) { return self(self, *child); });
   };
   auto* host = find(find, *root);
   Check(host != nullptr, "shared navigation host exists");
   UINT const width = static_cast<UINT>(host->bounds().w);
   UINT const height = static_cast<UINT>(host->bounds().h);
-  for (auto dest : {Dest::Albums, Dest::Artists, Dest::Genres, Dest::Playlists, Dest::Favourites,
-                    Dest::Tracks, Dest::Effects, Dest::Settings}) {
+  for (auto const dest : {Dest::Albums, Dest::Artists, Dest::Genres, Dest::Playlists,
+                          Dest::Favourites, Dest::Tracks, Dest::Effects, Dest::Settings}) {
     Animator::I().setFrameTime(NowMs() + 500);
     shell.tick(0);
     shell.navigate(dest);
@@ -286,14 +281,14 @@ void PageEntranceMatchesReference() {
 
 void InlineHeartCursorAppliesImmediately() {
   Session session;
-  auto root = std::make_shared<Widget>();
-  auto row = std::make_shared<TrackRow>();
+  auto const root = std::make_shared<Widget>();
+  auto const row = std::make_shared<TrackRow>();
   root->add(row);
   session.window.setRoot(root);
   root->arrange({.w = 300, .h = 100});
   row->arrange({.w = 300, .h = 56});
   row->setHeart(true, true, 0);
-  auto move = [&](int x, int y, LPCWSTR expected) {
+  auto const move = [&](int x, int y, LPCWSTR expected) {
     LPARAM const at = MAKELPARAM(static_cast<int>(x * session.window.scale()),
                                  static_cast<int>(y * session.window.scale()));
     SendMessageW(session.window.hwnd(), WM_MOUSEMOVE, 0, at);
@@ -314,18 +309,18 @@ void InlineHeartCursorAppliesImmediately() {
 
 void TempoHoverCursorSurvivesChildExit() {
   Session session;
-  auto root = std::make_shared<Widget>();
+  auto const root = std::make_shared<Widget>();
   session.window.setRoot(root);
-  auto move = [&](int x, int y, LPCWSTR expected) {
+  auto const move = [&](int x, int y, LPCWSTR expected) {
     auto const scale = session.window.scale();
     LPARAM const at = MAKELPARAM(static_cast<int>(x * scale), static_cast<int>(y * scale));
     SendMessageW(session.window.hwnd(), WM_MOUSEMOVE, 0, at);
     SendMessageW(session.window.hwnd(), WM_SETCURSOR, 0, MAKELPARAM(HTCLIENT, WM_MOUSEMOVE));
     Check(GetCursor() == LoadCursorW(nullptr, expected), "tempo hover cursor matches target");
   };
-  for (float height : {36.0f, 40.0f}) {
-    for (bool fast : {false, true}) {
-      auto button = MakeTempoButton(fast, height);
+  for (float const height : {36.0f, 40.0f}) {
+    for (bool const fast : {false, true}) {
+      auto const button = MakeTempoButton(fast, height);
       root->add(button);
       root->arrange(Rect{.w = 160, .h = 100});
       button->arrange(Rect{.x = 10, .y = 10, .w = 44, .h = height});
@@ -347,12 +342,12 @@ void TempoHoverCursorSurvivesChildExit() {
 void TransportPathsAnimate() {
   Session session;
   int clicks = 0;
-  auto shuffle = std::make_shared<IconButton>(L"", 24.0f, 44.0f, [&] { ++clicks; });
+  auto const shuffle = std::make_shared<IconButton>(L"", 24.0f, 44.0f, [&] { ++clicks; });
   session.window.setRoot(shuffle);
   shuffle->arrange(Rect{.w = 44, .h = 44});
   shuffle->setShuffleState(false, false);
   auto const rest = Render(session, *shuffle);
-  for (bool enabled : {true, false}) {
+  for (bool const enabled : {true, false}) {
     shuffle->invoke();
     shuffle->setShuffleState(enabled, true);
     double const start = NowMs();
@@ -366,11 +361,11 @@ void TransportPathsAnimate() {
           "shuffle highlight finishes on either toggle");
   }
   Check(clicks == 2, "transport animation never invokes an extra action");
-  auto repeat = std::make_shared<IconButton>(L"", 24.0f, 44.0f, [] {});
+  auto const repeat = std::make_shared<IconButton>(L"", 24.0f, 44.0f, [] {});
   session.window.setRoot(repeat);
   repeat->arrange(Rect{.w = 44, .h = 44});
   repeat->setRepeatState(0, false);
-  for (int mode : {1, 2, 0}) {
+  for (int const mode : {1, 2, 0}) {
     repeat->setRepeatState(mode, true);
     double const start = NowMs();
     Animator::I().setFrameTime(start + 220);
@@ -378,10 +373,9 @@ void TransportPathsAnimate() {
     Animator::I().setFrameTime(start + 750);
     Animator::I().tick();
     Check(mid != Render(session, *repeat), "repeat arrows travel around loop");
-    Check(repeat->a11y.name == (mode == 0   ? L"Repeat off"
-                                : mode == 1 ? L"Repeat all"
-                                            : L"Repeat one"),
-          "repeat exposes its current state");
+    const auto* expected = mode == 1 ? L"Repeat all" : L"Repeat one";
+    if (mode == 0) expected = L"Repeat off";
+    Check(repeat->a11y.name == expected, "repeat exposes its current state");
   }
 }
 }  // namespace

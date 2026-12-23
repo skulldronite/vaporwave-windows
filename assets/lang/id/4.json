@@ -1,0 +1,294 @@
+{
+  "strings": [
+    ["Set Default", "Jadikan default"],
+    ["Set End", "Atur akhir"],
+    ["Set Start", "Atur awal"],
+    ["Settings", "Pengaturan"],
+    ["Shift", "Shift"],
+    ["Shortcuts", "Pintasan"],
+    ["Shortcuts saved", "Pintasan disimpan"],
+    ["Shortest First", "Terpendek dulu"],
+    ["Show Saved Copy in Explorer", "Tampilkan salinan yang disimpan di Explorer"],
+    ["Show in Explorer", "Tampilkan di Explorer"],
+    ["Show in File Explorer", "Tampilkan di File Explorer"],
+    ["Show or hide expanded tuning", "Tampilkan atau sembunyikan penyetelan lanjutan"],
+    ["Show or hide visualizer tuner", "Tampilkan atau sembunyikan penyetel visualisasi"],
+    ["Show the Visualizer Tuner controls in FX Studio.", "Menampilkan kontrol penyetel visualisasi di FX Studio."],
+    ["Showing {} of {} songs", "Menampilkan {} dari {} lagu"],
+    ["Shuffle", "Acak"],
+    ["Size", "Ukuran"],
+    ["Skip Intro", "Lewati intro"],
+    ["Slider", "Penggeser"],
+    ["Slow modes", "Mode lambat"],
+    ["Slowed", "Diperlambat"],
+    ["Software and Fonts in Vaporwave", "Perangkat lunak dan font di Vaporwave"],
+    ["Some cache files could not be cleared. Try again.", "Beberapa file cache tidak dapat dibersihkan. Coba lagi."],
+    [
+      "Some of the player's button shapes (shuffle, repeat, favourite and others).",
+      "Beberapa bentuk tombol pemutar (acak, ulangi, favorit, dan lainnya)."
+    ],
+    ["Songs", "Lagu"],
+    ["Songs appear here as they are found.", "Lagu muncul di sini saat ditemukan."],
+    ["Sort by", "Urutkan menurut"],
+    ["Space", "Spasi"],
+    ["Spectrum of the playing song", "Spektrum lagu yang sedang diputar"],
+    ["Speed", "Kecepatan"],
+    ["Speed and pitch linked", "Kecepatan dan nada tertaut"],
+    ["Speed and pitch not linked", "Kecepatan dan nada tidak tertaut"],
+    ["Speed preset {}", "Preset kecepatan {}"],
+    ["Spotlight", "Sorotan"],
+    ["Start", "Awal"],
+    ["Stereo", "Stereo"],
+    ["Switch", "Alihkan"],
+    ["System", "Sistem"],
+    ["Tempo & Pitch", "Tempo dan nada"],
+    [
+      "Text fields, menus, sliders and hardware media keys keep their controls.",
+      "Kolom teks, menu, penggeser, dan tombol media perangkat keras mempertahankan kontrolnya sendiri."
+    ],
+    ["That did not work. Nothing was changed.", "Gagal. Tidak ada yang diubah."],
+    ["That file is not a Vaporwave backup, or it is damaged.", "Berkas itu bukan cadangan Vaporwave, atau rusak."],
+    ["That picture could not be opened", "Gambar itu tidak dapat dibuka"],
+    ["That picture could not be shown", "Gambar itu tidak dapat ditampilkan"],
+    ["That song is no longer in the library", "Lagu itu tidak lagi ada di pustaka"],
+    ["That song is no longer in the playlist", "Lagu itu tidak lagi ada di daftar putar"],
+    ["The artwork could not be prepared.", "Sampul tidak dapat disiapkan."],
+    ["The artwork is empty or too large.", "Sampul kosong atau terlalu besar."],
+    ["The audio file is locked by another application.", "File audio terkunci oleh aplikasi lain."],
+    ["The audio file is locked or unavailable.", "File audio terkunci atau tidak tersedia."],
+    ["The audio file is read-only.", "File audio hanya-baca."],
+    [
+      "The bar's buttons and sliders take the cover's colour too.",
+      "Tombol dan penggeser pada bilah juga mengambil warna sampul."
+    ],
+    [
+      "The fast Fourier transform used by Signalsmith Stretch.",
+      "Fast Fourier transform yang digunakan Signalsmith Stretch."
+    ],
+    ["The file can be restored from the Windows Recycle Bin.", "File dapat dipulihkan dari Recycle Bin Windows."],
+    [
+      "The file cannot represent one or more edited fields.",
+      "File tidak dapat merepresentasikan satu atau beberapa kolom yang diedit."
+    ],
+    [
+      "The file changed outside Vaporwave. Close and reopen the editor before saving.",
+      "File berubah di luar Vaporwave. Tutup dan buka kembali editor sebelum menyimpan."
+    ],
+    [
+      "The file could not be read or is being changed by another application.",
+      "File tidak dapat dibaca atau sedang diubah oleh aplikasi lain."
+    ],
+    ["The file's metadata could not be read safely.", "Metadata file tidak dapat dibaca dengan aman."],
+    [
+      "The filename extension must match the selected format.",
+      "Ekstensi nama file harus sesuai dengan format yang dipilih."
+    ],
+    ["The filename is chosen separately in the next window.", "Nama file dipilih terpisah di jendela berikutnya."],
+    ["The handwritten font of the start-up animation.", "Font tulisan tangan untuk animasi pembuka."],
+    [
+      "The original changed while saving. Reopen the editor before trying again.",
+      "File asli berubah saat penyimpanan. Buka kembali editor sebelum mencoba lagi."
+    ],
+    [
+      "The original folder is unavailable. Reconnect the network drive and try again.",
+      "Folder asli tidak tersedia. Sambungkan kembali drive jaringan dan coba lagi."
+    ],
+    ["The picture could not be saved", "Gambar tidak dapat disimpan"],
+    [
+      "The recovery copy is unavailable. It may have been removed from the Recycle Bin.",
+      "Salinan pemulihan tidak tersedia. Mungkin telah dihapus dari Recycle Bin."
+    ],
+    ["The saved metadata failed validation.", "Metadata yang disimpan gagal validasi."],
+    ["The selected region is too short.", "Area yang dipilih terlalu pendek."],
+    [
+      "The source audio ended unexpectedly or could not be read.",
+      "Audio sumber berakhir tiba-tiba atau tidak dapat dibaca."
+    ],
+    ["The source changed during MP3 export.", "Sumber berubah selama ekspor MP3."],
+    ["The source changed during export. Please try again.", "Sumber berubah selama ekspor. Silakan coba lagi."],
+    ["The source duration changed. Reopen Export Audio.", "Durasi sumber berubah. Buka kembali Ekspor audio."],
+    ["The text of this license is not available in this build.", "Teks lisensi ini tidak tersedia di build ini."],
+    ["The trim end is beyond the playable audio.", "Akhir potongan berada di luar audio yang dapat diputar."],
+    ["The trim start is beyond the playable audio.", "Awal potongan berada di luar audio yang dapat diputar."],
+    ["Theme", "Tema"],
+    ["There are no changes to save.", "Tidak ada perubahan untuk disimpan."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "Ini diubah di sini dan juga di cadangan. Selebihnya digabungkan."
+    ],
+    ["This MP3 export is too long.", "Ekspor MP3 ini terlalu panjang."],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than our transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "MP3 ini membutuhkan koreksi puncak lebih besar daripada yang diizinkan batas ekspor transparan kami. ",
+        "Simpan sebagai FLAC untuk mempertahankan audio yang diproses atau kembali ke pengeditan."
+      ]}
+    ],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than the transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "MP3 ini membutuhkan koreksi puncak lebih besar daripada yang diizinkan batas ekspor transparan. Simpan ",
+        "sebagai FLAC untuk mempertahankan audio yang diproses atau kembali ke pengeditan."
+      ]}
+    ],
+    [
+      "This MP3 needs more peak correction. Save as FLAC to keep your edited audio.",
+      "MP3 ini membutuhkan koreksi puncak lebih besar. Simpan sebagai FLAC untuk mempertahankan audio yang diedit."
+    ],
+    ["This Playlist Is Empty", "Daftar putar ini kosong"],
+    ["This file cannot store the replacement artwork.", "File ini tidak dapat menyimpan sampul pengganti."],
+    ["This file has no verifiable audio payload.", "File ini tidak memiliki data audio yang dapat diverifikasi."],
+    [
+      "This file will not go to the Recycle Bin. It cannot be restored through Vaporwave or the Windows Recycle Bin.",
+      {"parts": [
+        "File ini tidak akan masuk ke Recycle Bin. File tidak dapat dipulihkan melalui Vaporwave atau Recycle ",
+        "Bin Windows."
+      ]}
+    ],
+    ["This format cannot be exported.", "Format ini tidak dapat diekspor."],
+    ["This group is no longer in the library", "Grup ini tidak lagi ada di pustaka"],
+    ["This playlist no longer exists", "Daftar putar ini tidak lagi ada"],
+    ["This recovery record is unavailable.", "Catatan pemulihan ini tidak tersedia."],
+    ["Title", "Judul"],
+    ["Title bar", "Bilah judul"],
+    ["Toggle expanded tuning", "Alihkan penyetelan lanjutan"],
+    ["Toggle visualizer tuner", "Alihkan penyetel visualisasi"],
+    ["Track Details", "Detail trek"],
+    ["Track Editor", "Editor trek"],
+    ["Track Information", "Info trek"],
+    ["Track Number", "Nomor trek"],
+    ["Track Order", "Urutan trek"],
+    ["Track Recovery", "Pemulihan trek"],
+    ["Track Title", "Judul trek"],
+    [
+      "Track and disc numbers must be 1 to 9999, or blank to remove them.",
+      "Nomor trek dan disk harus 1 sampai 9999, atau kosong untuk menghapusnya."
+    ],
+    ["Track controls", "Kontrol trek"],
+    ["Track moved to the Recycle Bin", "Trek dipindahkan ke Recycle Bin"],
+    ["Track permanently deleted", "Trek dihapus permanen"],
+    ["Track restored to its original location.", "Trek dipulihkan ke lokasi aslinya."],
+    [
+      "Track restored. Its recovery record could not be marked complete.",
+      "Trek dipulihkan. Catatan pemulihannya tidak dapat ditandai selesai."
+    ],
+    ["Track updated", "Trek diperbarui"],
+    ["Track {}", "Trek {}"],
+    ["Track {}, {}", "Trek {}, {}"],
+    ["Tracks", "Trek"],
+    ["Transformer", "Transformer"],
+    ["Treble Boost", "Penguatan treble"],
+    ["Trim Audio", "Pangkas audio"],
+    ["Trim End", "Akhir potongan"],
+    ["Trim Start", "Awal potongan"],
+    ["Trim Waveform", "Pangkas bentuk gelombang"],
+    ["Unassigned", "Belum ditetapkan"],
+    ["Unlimited", "Tanpa batas"],
+    ["Unmute", "Bunyikan"],
+    ["Unsupported ID3 version.", "Versi ID3 tidak didukung."],
+    ["Unsupported MP4 movie layout.", "Tata letak film MP4 tidak didukung."],
+    ["Unsupported file format.", "Format file tidak didukung."],
+    [
+      "Use \"Add to playlist\" on any song to fill it.",
+      "Gunakan \"Tambah ke daftar putar\" pada lagu mana pun untuk mengisinya."
+    ],
+    ["Use Image", "Gunakan gambar"],
+    [
+      "Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.",
+      "Gunakan YYYY, YYYY-MM, atau YYYY-MM-DD untuk tanggal rekaman."
+    ],
+    ["Use key and remove conflicting binding", "Gunakan tombol dan hapus pengaturan yang bentrok"],
+    ["Use the backup's", "Pakai milik cadangan"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "Pakai pengaturan dan daftar dari cadangan, bukan yang ada di sini."
+    ],
+    ["Use the preview playhead", "Gunakan posisi putar pratinjau"],
+    ["Vaporwave Backup", "Cadangan Vaporwave"],
+    ["Vaporwave for Windows", "Vaporwave untuk Windows"],
+    ["Variation", "Variasi"],
+    ["Version 1.0.0", "Versi 1.0.0"],
+    ["Version {}  -  {}", "Versi {}  -  {}"],
+    ["Visualizer Gradients", "Gradasi warna visualisasi"],
+    ["Visualizer Tuner", "Penyetel visualisasi"],
+    ["Vocal", "Vokal"],
+    ["Volume", "Volume"],
+    ["Volume Down", "Kurangi volume"],
+    ["Volume Up", "Tambah volume"],
+    ["WAV does not support these editing controls.", "WAV tidak mendukung kontrol pengeditan ini."],
+    ["WAV exceeds 4 GiB. Choose FLAC.", "WAV melebihi 4 GiB. Pilih FLAC."],
+    [
+      "WAV: artwork, album artist and disc editing are unavailable.",
+      "WAV: pengeditan sampul, artis album, dan disk tidak tersedia."
+    ],
+    [
+      "Waveform unavailable. Preview and trim controls still work.",
+      "Bentuk gelombang tidak tersedia. Pratinjau dan kontrol potong tetap berfungsi."
+    ],
+    [
+      "What Vaporwave is built from, and the terms that come with it",
+      "Dari apa Vaporwave dibuat dan ketentuan yang menyertainya"
+    ],
+    ["Windows could not replace the audio file.", "Windows tidak dapat mengganti file audio."],
+    [
+      "Windows graphics and image parts, used to draw the app and read cover art.",
+      "Komponen grafis dan gambar Windows yang digunakan untuk menggambar aplikasi dan membaca sampul."
+    ],
+    ["YYYY-MM-DD (year or year-month also accepted)", "YYYY-MM-DD (tahun atau tahun-bulan juga diterima)"],
+    ["Year", "Tahun"],
+    [
+      "You have unsaved audio edits. Save a new copy or keep editing.",
+      "Anda memiliki pengeditan audio yang belum disimpan. Simpan salinan baru atau lanjutkan mengedit."
+    ],
+    ["You have unsaved playback preset changes.", "Anda memiliki perubahan preset pemutaran yang belum disimpan."],
+    ["Your Library Is Empty", "Pustaka Anda kosong"],
+    ["Your Playlists", "Daftar putar Anda"],
+    ["Your changes have not been saved to the audio file.", "Perubahan Anda belum disimpan ke file audio."],
+    ["Your current setup is saved first.", "Pengaturan Anda saat ini disimpan lebih dulu."],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      {"parts": [
+        "File pengaturan Anda sedang dipakai program lain, jadi perubahan tidak akan disimpan. Mulai ulang ",
+        "Vaporwave untuk mencoba lagi."
+      ]}
+    ],
+    ["Z to A", "Z sampai A"],
+    ["Zoom", "Zoom"],
+    ["matching your search", "yang cocok dengan pencarian Anda"],
+    ["player", "pemutar saja"],
+    ["scanning {} / {}", "memindai {} / {}"],
+    ["{:.0f} ms", "{:.0f} md"],
+    ["{:.2f}× · {} bars", "{:.2f}× · {} bilah"],
+    ["{}  -  {}", "{}  -  {}"],
+    ["{} (opens submenu)", "{} (membuka submenu)"],
+    ["{} accent colour", "Warna aksen {}"],
+    ["{} albums and songs", "Album dan lagu oleh {}"],
+    ["{} album|{} albums", ["{} album"]],
+    ["{} cached artwork", "{} sampul di-cache"],
+    ["{} cached artwork. Some data is unavailable.", "{} sampul di-cache. Sebagian data tidak tersedia."],
+    ["{} channel|{} channels", ["{} kanal"]],
+    ["{} displayed bars; {} measured frequency ranges", "{} bilah ditampilkan; {} rentang frekuensi terukur"],
+    ["{} hr {} min", "{} j {} mnt"],
+    [
+      "{} is assigned to {}. Replace it below, or choose another key.",
+      "{} ditetapkan ke {}. Ganti di bawah atau pilih tombol lain."
+    ],
+    ["{} is now on {}.", "{} sekarang ada di {}."],
+    ["{} license text", "Teks lisensi {}"],
+    ["{} min", "{} mnt"],
+    ["{} song in your library|{} songs in your library", ["{} lagu di pustaka Anda"]],
+    ["{} songs", "Lagu oleh {}"],
+    ["{} song|{} songs", ["{} lagu"]],
+    ["{} theme", "Tema {}"],
+    ["{}: Click to slow, arrow for options.", "{}: klik untuk memperlambat, panah membuka opsi."],
+    ["{}: Click to speed up, arrow for options.", "{}: klik untuk mempercepat, panah membuka opsi."],
+    ["{}: Click to switch off, arrow for options.", "{}: klik untuk mematikan, panah membuka opsi."],
+    ["{}: {}", "{}: {}"]
+  ]
+}

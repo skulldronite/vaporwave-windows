@@ -6,6 +6,7 @@
 #include "ui/MatIcons.h"
 #include "ui/NowPlaying.h"
 #include "ui/QueueRowControls.h"
+#include "util/I18n.h"
 
 namespace cr::now_playing_detail {
 
@@ -29,8 +30,8 @@ class QueueRow : public Widget {
           if (onRemove) onRemove(m_pos);
         },
         false, L"Segoe Fluent Icons");
-    m_remove->a11y.name = L"Remove from queue";
-    m_remove->tooltip = L"Remove from queue";
+    m_remove->a11y.name = Tr(L"Remove from queue");
+    m_remove->tooltip = Tr(L"Remove from queue");
     m_grip = std::make_shared<QueueGrip>();
     m_grip->onPointer = [this](const PointerEvent& event) {
       PointerEvent forwarded = event;
@@ -40,8 +41,10 @@ class QueueRow : public Widget {
     };
     m_grip->onStep = [this](int step) {
       auto const callback = controllerStep;
-      if (callback) callback(m_pos, step);
-      else if (dragEnd) dragEnd(m_pos, static_cast<float>(step) * 58);
+      if (callback)
+        callback(m_pos, step);
+      else if (dragEnd)
+        dragEnd(m_pos, static_cast<float>(step) * 58);
     };
     for (auto const& child :
          std::initializer_list<std::shared_ptr<Widget>>{m_img, m_title, m_sub, m_remove, m_grip})
@@ -97,7 +100,12 @@ class QueueRow : public Widget {
   bool pointer(const PointerEvent& event) override {
     if (event.type == PointerEvent::Leave) {
       m_pressed = false;
-      if (m_dragging) { m_dragging = false; m_dy = 0; H()->capture(nullptr); invalidate(); }
+      if (m_dragging) {
+        m_dragging = false;
+        m_dy = 0;
+        H()->capture(nullptr);
+        invalidate();
+      }
       return true;
     }
     if (m_dragging) {
@@ -163,9 +171,9 @@ class QueueRow : public Widget {
       FillCover(data, *track, 96);
       a11y.name = Wide(track->title) + L", " + Wide(track->artist);
     } else {
-      m_title->setTextNoLayout(L"(missing file)");
+      m_title->setTextNoLayout(Tr(L"(missing file)"));
       m_sub->setTextNoLayout(L"");
-      a11y.name = L"(missing file)";
+      a11y.name = Tr(L"(missing file)");
     }
     m_img->noArt = data.imageKey.empty();
     m_img->setBitmap(nullptr);

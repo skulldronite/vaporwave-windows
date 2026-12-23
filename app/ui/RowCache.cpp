@@ -75,10 +75,10 @@ void RowCache::paint(Painter& p, Size size, bool settled, const Live& live) {
     m_seen = Key{};
   }
   if (drawn) {
-    dc->DrawBitmap(m_bmp.Get(),
-                   D2D1::RectF(0, 0, static_cast<float>(key.w) / scale,
-                               static_cast<float>(key.h) / scale),
-                   1.0f, D2D1_INTERPOLATION_MODE_LINEAR);
+    dc->DrawBitmap(
+        m_bmp.Get(),
+        D2D1::RectF(0, 0, static_cast<float>(key.w) / scale, static_cast<float>(key.h) / scale),
+        1.0f, D2D1_INTERPOLATION_MODE_LINEAR);
   } else {
     live(p);
   }

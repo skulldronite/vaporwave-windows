@@ -3,6 +3,7 @@
 #include "core/FileAssoc.h"
 
 #include "util/CommandLine.h"
+#include "util/I18n.h"
 #include "util/Log.h"
 #include "util/Text.h"
 
@@ -143,7 +144,7 @@ void RegisterFileAssociations() {
     return;
 
   HKEY u = HKEY_CURRENT_USER;
-  SetValue(u, classes + kProgId, nullptr, L"Audio file");
+  SetValue(u, classes + kProgId, nullptr, Tr(L"Audio file"));
   SetValue(u, classes + kProgId + L"\\DefaultIcon", nullptr, L"\"" + exe + L"\",0");
   SetValue(u, classes + kProgId + L"\\shell\\open", L"FriendlyAppName", L"Vaporwave");
   SetValue(u, classes + kProgId + L"\\shell\\open\\command", nullptr, cmd);
@@ -155,7 +156,7 @@ void RegisterFileAssociations() {
 
   std::wstring const caps = L"Software\\Vaporwave\\Capabilities";
   SetValue(u, caps, L"ApplicationName", L"Vaporwave");
-  SetValue(u, caps, L"ApplicationDescription", L"A music player for your own audio files");
+  SetValue(u, caps, L"ApplicationDescription", Tr(L"A music player for your own audio files"));
   for (const wchar_t* e : kExts) {
     SetEmptyValue(u, app + L"\\SupportedTypes", e);
     SetValue(u, caps + L"\\FileAssociations", e, kProgId);

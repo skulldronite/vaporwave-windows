@@ -1,0 +1,311 @@
+{
+  "strings": [
+    [
+      "\"{}\" will be deleted. Your songs stay in the library.",
+      "\"{}\" সরিয়ে ফেলা হবে। আপনার গানগুলো লাইব্রেরিতে থেকে যাবে।"
+    ],
+    ["(missing file)", "(অনুপস্থিত ফাইল)"],
+    ["+ Add key", "+ কী যোগ করুন"],
+    ["A cleared field did not save correctly.", "খালি করা ফিল্ডটি সঠিকভাবে সংরক্ষিত হয়নি।"],
+    [
+      "A file already exists at the original location. Nothing was overwritten.",
+      "মূল স্থানে ইতিমধ্যে একটি ফাইল আছে। কিছুই ওভাররাইট করা হয়নি।"
+    ],
+    ["A music player for your own audio files", "আপনার নিজের অডিও ফাইলের জন্য একটি মিউজিক প্লেয়ার"],
+    ["A playlist with that name already exists", "এই নামে একটি প্লেলিস্ট ইতিমধ্যে আছে"],
+    ["A to Z", "A থেকে Z"],
+    ["ALBUM", "অ্যালবাম"],
+    ["ARTIST", "শিল্পী"],
+    ["Accent Colour", "অ্যাকসেন্ট রং"],
+    ["Add Folder", "ফোল্ডার যোগ করুন"],
+    ["Add Music Folder", "মিউজিক ফোল্ডার যোগ করুন"],
+    ["Add a key for {}", "{}-এর জন্য কী যোগ করুন"],
+    ["Add some music to your library first.", "আগে আপনার লাইব্রেরিতে সংগীত যোগ করুন।"],
+    ["Add some songs first", "আগে কিছু গান যোগ করুন"],
+    [
+      "Add the folder that holds your music, or drop audio files onto the window.",
+      "সংগীত আছে এমন একটি ফোল্ডার যোগ করুন, অথবা অডিও ফাইল উইন্ডোতে ছেড়ে দিন।"
+    ],
+    ["Add to Favourites", "প্রিয়তে যোগ করুন"],
+    ["Add to Playlist", "প্লেলিস্টে যোগ করুন"],
+    ["Add to Queue", "সারিতে যোগ করুন"],
+    [
+      "Add your music folder in Settings and your library will fill in.",
+      "সেটিংসে আপনার মিউজিক ফোল্ডার যোগ করুন, তাহলে লাইব্রেরি ভরে উঠবে।"
+    ],
+    ["Added to queue", "সারিতে যোগ করা হয়েছে"],
+    [
+      "Added to queue: {} song|Added to queue: {} songs",
+      [
+        "সারিতে যোগ করা হয়েছে: {}টি গান",
+        "সারিতে যোগ করা হয়েছে: {}টি গান"
+      ]
+    ],
+    ["Added to the queue", "সারিতে যোগ করা হয়েছে"],
+    ["Added to {}", "{}-এ যোগ করা হয়েছে"],
+    ["Album", "অ্যালবাম"],
+    ["Album Art Colours", "কভারের রং"],
+    ["Album Art Colours on the Player Bar", "প্লেয়ার বারে কভারের রং ব্যবহার করুন"],
+    ["Album Artist", "অ্যালবাম শিল্পী"],
+    ["Album Not Found", "অ্যালবাম পাওয়া যায়নি"],
+    ["Album Order", "অ্যালবামের ক্রম"],
+    ["Albums", "অ্যালবাম"],
+    ["All Songs", "সব গান"],
+    ["All artwork cache cleared", "কভার ক্যাশ পুরোপুরি মুছে ফেলা হয়েছে"],
+    ["All files", "সব ফাইল"],
+    ["Already in {}", "ইতিমধ্যে {}-এ আছে"],
+    ["Alternative", "বিকল্প"],
+    [
+      "An audio export is already running. Wait for it or cancel it first.",
+      "অডিও এক্সপোর্ট চলছে। এটি শেষ হওয়া পর্যন্ত অপেক্ষা করুন, অথবা আগে বাতিল করুন।"
+    ],
+    [
+      "An audio export is already running. You can cancel it below the search bar.",
+      "অডিও এক্সপোর্ট চলছে। আপনি সার্চ বক্সের নিচে এটি বাতিল করতে পারেন।"
+    ],
+    ["Appearance", "চেহারা"],
+    ["Artist", "শিল্পী"],
+    ["Artist Not Found", "শিল্পী পাওয়া যায়নি"],
+    ["Artist album sections", "শিল্পীর অ্যালবাম বিভাগ"],
+    ["Artist albums", "শিল্পীর অ্যালবাম"],
+    ["Artists", "শিল্পী"],
+    ["Artwork Cache", "কভার ক্যাশ"],
+    ["Artwork preservation check failed.", "কভার সংরক্ষণ পরীক্ষা ব্যর্থ হয়েছে।"],
+    ["Artwork verification failed.", "কভার যাচাই ব্যর্থ হয়েছে।"],
+    ["Audio Copy", "অডিও কপি"],
+    ["Audio Export Progress", "অডিও এক্সপোর্টের অগ্রগতি"],
+    ["Audio Files", "অডিও ফাইল"],
+    ["Audio copy saved", "অডিও কপি সংরক্ষিত হয়েছে"],
+    ["Audio file", "অডিও ফাইল"],
+    [
+      "Audio preservation check failed. The original has not been changed.",
+      "অডিও সংরক্ষণ পরীক্ষা ব্যর্থ হয়েছে। মূল ফাইল অপরিবর্তিত আছে।"
+    ],
+    ["Audio processing produced an invalid sample.", "অডিও প্রসেসিং অবৈধ স্যাম্পল তৈরি করেছে।"],
+    ["Audio verification failed.", "অডিও যাচাই ব্যর্থ হয়েছে।"],
+    ["Back", "পিছনে"],
+    ["Back / Cancel", "পিছনে / বাতিল"],
+    ["Back 5 seconds", "৫ সেকেন্ড পিছনে যান"],
+    ["Back Up...", "ব্যাকআপ নিন..."],
+    ["Back to Queue", "সারিতে ফিরে যান"],
+    ["Backing Up", "ব্যাকআপ নেওয়া হচ্ছে"],
+    ["Backspace", "Backspace"],
+    ["Backup", "ব্যাকআপ"],
+    ["Backup restored.", "ব্যাকআপ পুনরুদ্ধার হয়েছে।"],
+    [
+      "Backup restored. Songs not found on this PC: {}",
+      "ব্যাকআপ পুনরুদ্ধার হয়েছে। এই পিসিতে পাওয়া যায়নি এমন গান: {}"
+    ],
+    ["Backup saved.", "ব্যাকআপ সংরক্ষিত হয়েছে।"],
+    ["Bars", "বার"],
+    ["Bass Boost", "বেস বুস্ট"],
+    ["Blend Width", "মিশ্রণের প্রস্থ"],
+    [
+      "Blend colours across the visualizer. Turn off to use shades of your accent colour.",
+      "ভিজ্যুয়ালাইজারজুড়ে রং মিশিয়ে দেয়। বন্ধ থাকলে অ্যাকসেন্ট রঙের বিভিন্ন ছায়া ব্যবহার করা হয়।"
+    ],
+    ["Cache: Unlimited", "ক্যাশ: সীমাহীন"],
+    ["Cache: {}", "ক্যাশ: {}"],
+    ["Cached artwork size", "কভার ক্যাশের আকার"],
+    [
+      "Cached artwork will be rebuilt as you browse. Your music, library, playlists and settings are kept.",
+      "ক্যাশ করা কভার আপনি ব্রাউজ করার সময় আবার তৈরি হবে। আপনার সংগীত, লাইব্রেরি, প্লেলিস্ট ও সেটিংস অক্ষত থাকে।"
+    ],
+    ["Cancel", "বাতিল করুন"],
+    ["Cancel Export", "এক্সপোর্ট বাতিল করুন"],
+    ["Cancelling export...", "এক্সপোর্ট বাতিল করা হচ্ছে..."],
+    ["Change Artwork", "কভার পরিবর্তন করুন"],
+    ["Change Artwork...", "কভার পরিবর্তন করুন..."],
+    ["Change button for {}", "{}-এর বোতাম পরিবর্তন করুন"],
+    ["Changes are saved into the audio file.", "পরিবর্তনগুলো অডিও ফাইলে সংরক্ষিত হয়।"],
+    [
+      {"parts": [
+        "Changes take effect when you choose Save. Player-only bindings keep their context; text fields and ",
+        "control navigation remain protected."
+      ]},
+      {"parts": [
+        "সংরক্ষণ করুন বেছে নিলে পরিবর্তন কার্যকর হয়। শুধু প্লেয়ারের কী বরাদ্দ তার মূল সীমায় থাকে, আর টেক্সট ",
+        "ফিল্ড ও কন্ট্রোলার নেভিগেশন সুরক্ষিত থাকে।"
+      ]}
+    ],
+    ["Changes tempo and pitch without changing the other.", "একটিকে না বদলে টেম্পো বা পিচ পরিবর্তন করুন।"],
+    ["Channels", "চ্যানেল"],
+    ["Check the trim range, channel count, speed and pitch.", "ট্রিম রেঞ্জ, চ্যানেলের সংখ্যা, গতি ও পিচ পরীক্ষা করুন।"],
+    ["Checking MP3 Peaks", "MP3 পিক পরীক্ষা করা হচ্ছে"],
+    ["Checking MP3 peaks...", "MP3 পিক পরীক্ষা করা হচ্ছে..."],
+    ["Choose Mellow or Slowed", "Mellow বা ধীর বেছে নিন"],
+    ["Choose Rush or Nightcore", "Rush বা Nightcore বেছে নিন"],
+    ["Choose Vaporwave for audio files in Windows.", "Windows-এ অডিও ফাইলের জন্য Vaporwave বেছে নিন।"],
+    ["Choose What to Keep", "কী রাখবেন বেছে নিন"],
+    [
+      {"parts": [
+        "Choose a command, then press the button you want for it. If that button already has a job, the two ",
+        "commands trade places. The D-pad and left stick always move around."
+      ]},
+      {"parts": [
+        "একটি কমান্ড বেছে নিন, তারপর যে বোতামটি ব্যবহার করতে চান সেটি চাপুন। সেই বোতামের আগে থেকে কাজ থাকলে দুটি ",
+        "কমান্ড অদলবদল হবে। ডি-প্যাড ও বাম স্টিক সবসময় নেভিগেশনের জন্য থাকে।"
+      ]}
+    ],
+    [
+      {"parts": [
+        "Choose a key to replace it, or add an alternative. Escape cancels key capture. Seek: 5 seconds per ",
+        "press, 2-second steps while held. Volume: 5% steps."
+      ]},
+      {"parts": [
+        "প্রতিস্থাপনের জন্য একটি কী বেছে নিন, অথবা একটি বিকল্প কী যোগ করুন। কী ধরা বাতিল করতে Escape চাপুন। সিক: ",
+        "একবার চাপলে ৫ সেকেন্ড, চেপে ধরলে প্রতি ধাপে ২ সেকেন্ড। ভলিউম: প্রতি ধাপে ৫%।"
+      ]}
+    ],
+    [
+      "Choose a new filename. Existing files are never overwritten.",
+      "একটি নতুন ফাইলের নাম বেছে নিন। বিদ্যমান ফাইল কখনও ওভাররাইট করা হয় না।"
+    ],
+    ["Choose a preset, then adjust its speed and pitch.", "একটি প্রিসেট বেছে নিন, তারপর তার গতি ও পিচ সমন্বয় করুন।"],
+    [
+      "Choose a start before the end, within the track duration.",
+      "ট্র্যাকের দৈর্ঘ্যের মধ্যে শেষ বিন্দুর আগের একটি শুরুর বিন্দু বেছে নিন।"
+    ],
+    ["Choose a visualizer profile", "ভিজ্যুয়ালাইজার প্রোফাইল বেছে নিন"],
+    ["Choose an image...", "ছবি বেছে নিন..."],
+    [
+      "Choose another key. Modifier-only and reserved system keys stay available.",
+      "অন্য একটি কী বেছে নিন। একা মডিফায়ার কী এবং সংরক্ষিত সিস্টেম কী এখনও ব্যবহার করা যায়।"
+    ],
+    ["Choose audio files to play", "চালানোর জন্য অডিও ফাইল বেছে নিন"],
+    ["Choose from the songs in this playlist", "এই প্লেলিস্টের গান থেকে বেছে নিন"],
+    ["Choose the language Vaporwave uses.", "Vaporwave যে ভাষা ব্যবহার করবে তা বেছে নিন।"],
+    ["Choose the maximum artwork cache stored on disk", "ডিস্কে রাখা কভার ক্যাশের সর্বোচ্চ আকার বেছে নিন"],
+    ["Choose the part to keep.", "যে অংশটি রাখতে চান তা বেছে নিন।"],
+    ["Classical", "ক্লাসিক"],
+    ["Clear", "মুছুন"],
+    ["Clear Cache", "ক্যাশ মুছুন"],
+    ["Clear Upcoming", "পরবর্তী চালানো তালিকা মুছুন"],
+    ["Clear artwork cache?", "কভার ক্যাশ মুছবেন?"],
+    [
+      "Clear cached artwork; keep your music, playlists and settings",
+      "ক্যাশ করা কভার মুছে ফেলে; আপনার সংগীত, প্লেলিস্ট ও সেটিংস অক্ষত থাকে"
+    ],
+    ["Clear search", "সার্চ মুছুন"],
+    ["Click to change this key", "এই কী পরিবর্তন করতে ক্লিক করুন"],
+    ["Click to reverse the order", "ক্রম উল্টাতে ক্লিক করুন"],
+    ["Close", "বন্ধ করুন"],
+    ["Close Lyrics", "লিরিক্স বন্ধ করুন"],
+    ["Close Now Playing", "Now Playing বন্ধ করুন"],
+    ["Close Transformer", "Transformer বন্ধ করুন"],
+    ["Close panel", "প্যানেল বন্ধ করুন"],
+    ["Close the full-screen player", "ফুল স্ক্রিন প্লেয়ার বন্ধ করুন"],
+    ["Close track editor", "ট্র্যাক এডিটর বন্ধ করুন"],
+    ["Close track information", "ট্র্যাকের তথ্য বন্ধ করুন"],
+    ["Colour", "রং"],
+    ["Colour as hex", "হেক্স রং"],
+    ["Content", "বিষয়বস্তু"],
+    ["Context Menu", "প্রসঙ্গ মেনু"],
+    ["Controller", "কন্ট্রোলার"],
+    ["Controller button: {}", "কন্ট্রোলার বোতাম: {}"],
+    ["Controller buttons saved", "কন্ট্রোলারের বোতাম সংরক্ষিত হয়েছে"],
+    ["Copy Path", "পাথ কপি করুন"],
+    [
+      "Copy saved. Some processed peaks exceeded full scale and were clipped.",
+      "কপি সংরক্ষিত হয়েছে। প্রসেসিংয়ের পর কিছু পিক ফুল স্কেল ছাড়িয়ে গিয়ে ছাঁটা পড়েছে।"
+    ],
+    [
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Use, modify and redistribute Vaporwave's original ",
+        "source code, including in closed-source products, under the conditions below. Third-party components ",
+        "retain their own licenses."
+      ]},
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). নিচের শর্তে আপনি Vaporwave-এর মূল সোর্স কোড ",
+        "ব্যবহার, পরিবর্তন ও পুনর্বিতরণ করতে পারেন, ক্লোজড সোর্স পণ্যেও। তৃতীয় পক্ষের উপাদান নিজ নিজ লাইসেন্স ",
+        "মেনে চলে।"
+      ]}
+    ],
+    ["Could not copy path", "পাথ কপি করা যায়নি"],
+    ["Could not copy text", "টেক্সট কপি করা যায়নি"],
+    ["Could not create a file in the destination folder.", "গন্তব্য ফোল্ডারে ফাইল তৈরি করা যায়নি।"],
+    ["Could not create a temporary file identity.", "অস্থায়ী ফাইল আইডি তৈরি করা যায়নি।"],
+    [
+      "Could not create a working copy beside the audio file. Check free space and folder permissions.",
+      "অডিও ফাইলের পাশে ওয়ার্কিং কপি তৈরি করা যায়নি। ফাঁকা জায়গা ও ফোল্ডারের অনুমতি পরীক্ষা করুন।"
+    ],
+    ["Could not create an export identity.", "এক্সপোর্ট আইডি তৈরি করা যায়নি।"],
+    [
+      "Could not delete this file. Nothing was removed from your library.",
+      "এই ফাইলটি মোছা যায়নি। আপনার লাইব্রেরি থেকে কিছুই সরানো হয়নি।"
+    ],
+    [
+      "Could not delete this track. Nothing was removed from your library.",
+      "এই ট্র্যাকটি মোছা যায়নি। আপনার লাইব্রেরি থেকে কিছুই সরানো হয়নি।"
+    ],
+    ["Could not encode or write the exported audio.", "এক্সপোর্ট করা অডিও এনকোড বা লেখা যায়নি।"],
+    [
+      "Could not finish saving. Check the folder and choose a new filename.",
+      "সংরক্ষণ শেষ করা যায়নি। ফোল্ডারটি পরীক্ষা করুন এবং একটি নতুন ফাইলের নাম বেছে নিন।"
+    ],
+    ["Could not flush the replacement file to disk.", "প্রতিস্থাপন ফাইলটি ডিস্কে লেখা যায়নি।"],
+    ["Could not format a temporary file identity.", "অস্থায়ী ফাইল আইডি ফরম্যাট করা যায়নি।"],
+    ["Could not initialise audio verification.", "অডিও যাচাই শুরু করা যায়নি।"],
+    ["Could not inspect the audio file.", "অডিও ফাইল পরীক্ষা করা যায়নি।"],
+    ["Could not inspect the network file.", "নেটওয়ার্ক ফাইল পরীক্ষা করা যায়নি।"],
+    [
+      "Could not move this file to the Recycle Bin. The original was kept.",
+      "এই ফাইলটি রিসাইকেল বিনে সরানো যায়নি। মূল ফাইল অক্ষত আছে।"
+    ],
+    ["Could not name the export.", "এক্সপোর্টের নাম দেওয়া যায়নি।"],
+    ["Could not open the network file for deletion.", "মোছার জন্য নেটওয়ার্ক ফাইল খোলা যায়নি।"],
+    ["Could not open the new copy for metadata.", "মেটাডেটার জন্য নতুন কপি খোলা যায়নি।"],
+    [
+      "Could not open the preview audio output. Main playback is unchanged.",
+      "প্রিভিউয়ের অডিও আউটপুট খোলা যায়নি। মূল প্লেব্যাক অপরিবর্তিত আছে।"
+    ],
+    ["Could not open the source audio.", "সোর্স অডিও খোলা যায়নি।"],
+    ["Could not open the working copy.", "ওয়ার্কিং কপি খোলা যায়নি।"],
+    ["Could not permanently delete the network file.", "নেটওয়ার্ক ফাইল স্থায়ীভাবে মোছা যায়নি।"],
+    ["Could not read audio for verification.", "যাচাইয়ের জন্য অডিও পড়া যায়নি।"],
+    [
+      "Could not read preview audio. Main playback is unchanged.",
+      "প্রিভিউয়ের অডিও পড়া যায়নি। মূল প্লেব্যাক অপরিবর্তিত আছে।"
+    ],
+    ["Could not read the complete audio container.", "পুরো অডিও কন্টেইনার পড়া যায়নি।"],
+    ["Could not read the preview audio.", "প্রিভিউয়ের অডিও পড়া যায়নি।"],
+    ["Could not read the source audio.", "সোর্স অডিও পড়া যায়নি।"],
+    ["Could not read the waveform audio.", "ওয়েভফর্মের জন্য অডিও পড়া যায়নি।"],
+    ["Could not reopen the source audio.", "সোর্স অডিও আবার খোলা যায়নি।"],
+    [
+      "Could not restore to the original location. Nothing was overwritten.",
+      "মূল স্থানে পুনরুদ্ধার করা যায়নি। কিছুই ওভাররাইট করা হয়নি।"
+    ],
+    ["Could not save metadata to the new copy.", "নতুন কপিতে মেটাডেটা সংরক্ষণ করা যায়নি।"],
+    ["Could not save the backup there.", "ওখানে ব্যাকআপ সংরক্ষণ করা যায়নি।"],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "আগে বর্তমান সেটআপ সংরক্ষণ করা যায়নি। কিছুই বদলায়নি।"
+    ],
+    ["Could not save the working copy.", "ওয়ার্কিং কপি সংরক্ষণ করা যায়নি।"],
+    ["Could not seek to the source start.", "সোর্স অডিওর শুরুতে যাওয়া যায়নি।"],
+    ["Could not seek to the trim start.", "ট্রিমের শুরুতে যাওয়া যায়নি।"],
+    ["Could not show this file in File Explorer", "ফাইল এক্সপ্লোরারে এই ফাইলটি দেখানো যায়নি"],
+    ["Could not start restoring this track.", "এই ট্র্যাকের পুনরুদ্ধার শুরু করা যায়নি।"],
+    ["Could not verify the encoded MP3 copy.", "এনকোড করা MP3 কপি যাচাই করা যায়নি।"],
+    [
+      "Could not verify the restored copy. The recovery copy was kept.",
+      "পুনরুদ্ধার করা কপি যাচাই করা যায়নি। রিকভারি কপি অক্ষত আছে।"
+    ],
+    ["Couldn't open that file", "সেই ফাইলটি খোলা যায়নি"],
+    ["Couldn't play \"{}\"", "\"{}\" চালানো যায়নি"],
+    ["Create", "তৈরি করুন"],
+    ["Create an empty playlist", "খালি প্লেলিস্ট তৈরি করুন"],
+    [
+      "Create one here, or use \"Add to playlist\" on any song.",
+      "এখানে একটি তৈরি করুন, অথবা যেকোনো গানে \"প্লেলিস্টে যোগ করুন\" ব্যবহার করুন।"
+    ],
+    ["Created \"{}\"", "\"{}\" তৈরি হয়েছে"],
+    ["Crop Artwork", "কভার ক্রপ করুন"],
+    ["Custom", "কাস্টম"],
+    ["Customize Controller", "কন্ট্রোলার কাস্টমাইজ করুন"],
+    ["Customize Shortcuts", "শর্টকাট কাস্টমাইজ করুন"],
+    ["Dark", "গাঢ়"],
+    ["Date Added", "যোগ করার তারিখ"]
+  ]
+}

@@ -11,6 +11,7 @@
 #include "ui/StorageCard.h"
 #include "ui/TextInput.h"
 #include "ui/TileGrid.h"
+#include "util/I18n.h"
 #include "util/Log.h"
 #include "util/Text.h"
 
@@ -23,16 +24,19 @@
 namespace cr::settings_detail {
 class SettingsPage : public ColumnPage {
  public:
-  SettingsPage() : ColumnPage(L"Settings", L"Make Vaporwave look and sound the way you like", 820) {
+  SettingsPage()
+      : ColumnPage(Tr(L"Settings"), Tr(L"Make Vaporwave look and sound the way you like"), 820) {
     column->maxWidth = 1700;
     fold->singleMax = 820;
     fold->minTwoColumn = 1060;
     fold->balanceColumns = false;
     buildAppearance();
+    buildLanguage();
     buildLibrary();
     m_storage = MakeStorageCard();
     fold->addSection(m_storage, false, 1);
     buildDefaultPlayer();
+    buildBackup();
     buildAbout();
     buildShortcuts();
     refreshFolders();
@@ -59,6 +63,15 @@ class SettingsPage : public ColumnPage {
       m_followReveal = false;
     }
     refreshShortcuts();
+    refreshPadTiles();
+    {
+      int wanted = m_controlsChoice;
+      if (wanted < 0) wanted = H()->controllerConnected() ? 1 : 0;
+      if (wanted != m_controlsShown) showControls(wanted == 1, true);
+      bool const moving = (static_cast<unsigned>(m_keyboardReveal->update()) |
+                           static_cast<unsigned>(m_padReveal->update())) != 0;
+      if (moving) invalidateLayout();
+    }
     TickStorageCard(*m_storage);
     const auto& f = Ctl().user.settings.folders;
     if (f != m_lastFolders)
@@ -69,6 +82,7 @@ class SettingsPage : public ColumnPage {
 
  private:
   void buildAppearance();
+  void buildLanguage();
 
   void loadEditedColour();
 
@@ -92,7 +106,11 @@ class SettingsPage : public ColumnPage {
 
   void buildShortcuts();
   void refreshShortcuts();
+  void refreshPadTiles();
+  // which layout the Shortcuts card shows: the keyboard's or the controller's
+  void showControls(bool controller, bool animate);
 
+  void buildBackup();
   void buildAbout();
 
   std::array<std::shared_ptr<ThemeTile>, 3> m_themeTiles;
@@ -102,7 +120,14 @@ class SettingsPage : public ColumnPage {
   std::shared_ptr<Panel> m_storage;
   std::shared_ptr<Reveal> m_customReveal;
   bool m_customShown = false, m_followReveal = false;
-  std::shared_ptr<TileGrid> m_shortcutGrid;
+  std::shared_ptr<TileGrid> m_shortcutGrid, m_padGrid;
+  std::shared_ptr<Reveal> m_keyboardReveal, m_padReveal;
+  std::shared_ptr<Pills> m_controlsPills;
+  std::shared_ptr<IconButton> m_controlsEdit;
+  vw::PadBindings m_lastPad{};
+  int m_controlsChoice = -1;  // -1 follows the controller, 0 keyboard, 1 controller
+  int m_controlsShown = -1;   // the layout on screen: 0 keyboard, 1 controller
+  bool m_padTilesBuilt = false;
   std::shared_ptr<ColorPicker> m_picker;
   std::shared_ptr<ColorDot> m_swatch;
   std::shared_ptr<TextInput> m_hex;

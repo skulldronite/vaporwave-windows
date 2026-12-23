@@ -9,9 +9,9 @@ namespace cr {
 
 namespace {
 constexpr float kHeight = 30.0f;
-constexpr float kLip = 2.5f;      // the edge showing under the cap
+constexpr float kLip = 2.5f;  // the edge showing under the cap
 constexpr float kRadius = 8.0f;
-constexpr float kBadge = 8.0f;    // radius of the remove badge; half of it sticks out of the cap
+constexpr float kBadge = 8.0f;  // radius of the remove badge; half of it sticks out of the cap
 constexpr float kPadding = 11.0f;
 
 TextStyle CapStyle() {
@@ -65,18 +65,17 @@ void KeyCap::paint(Painter& p) {
   float const hot = m_hover.value();
   Color const white{.r = 1, .g = 1, .b = 1, .a = 1}, black{.r = 0, .g = 0, .b = 0, .a = 1};
   if (dashed) {
-    if (!m_dash) {
+    if (m_dash == nullptr) {
       ComPtr<ID2D1Factory> factory;
       p.dc()->GetFactory(&factory);
       ComPtr<ID2D1Factory1> factory1;
       factory.As(&factory1);
-      if (factory1)
-        factory1->CreateStrokeStyle(D2D1::StrokeStyleProperties(D2D1_CAP_STYLE_FLAT,
-                                                                D2D1_CAP_STYLE_FLAT,
-                                                                D2D1_CAP_STYLE_FLAT,
-                                                                D2D1_LINE_JOIN_ROUND, 10.0f,
-                                                                D2D1_DASH_STYLE_DASH, 0.0f),
-                                    nullptr, 0, &m_dash);
+      if (factory1 != nullptr)
+        factory1->CreateStrokeStyle(
+            D2D1::StrokeStyleProperties(D2D1_CAP_STYLE_FLAT, D2D1_CAP_STYLE_FLAT,
+                                        D2D1_CAP_STYLE_FLAT, D2D1_LINE_JOIN_ROUND, 10.0f,
+                                        D2D1_DASH_STYLE_DASH, 0.0f),
+            nullptr, 0, &m_dash);
     }
     p.fillRound(cap, kRadius, WithAlpha(pal.dark ? white : black, 0.03f + 0.06f * hot));
     p.strokeRound(cap, kRadius, 1.5f, WithAlpha(pal.textDim, 0.55f + 0.35f * hot), m_dash.Get());

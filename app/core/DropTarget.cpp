@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "core/DropTarget.h"
 
+#include "util/I18n.h"
 #include "util/Log.h"
 
 #include <shellapi.h>
@@ -41,7 +42,7 @@ void DescribeDrop(IDataObject* data, bool play) {
     return;
   }
   description->type = play ? DROPIMAGE_COPY : DROPIMAGE_INVALID;
-  if (play) wcscpy_s(description->szMessage, L"Play");
+  if (play) wcscpy_s(description->szMessage, Tr(L"Play").c_str());
   GlobalUnlock(memory);
   FORMATETC format{
       .cfFormat = static_cast<CLIPFORMAT>(RegisterClipboardFormatW(CFSTR_DROPDESCRIPTION)),

@@ -1,0 +1,302 @@
+{
+  "strings": [
+    ["\"{}\" will be deleted. Your songs stay in the library.", "\"{}\" akan dihapus. Lagu Anda tetap ada di pustaka."],
+    ["(missing file)", "(file hilang)"],
+    ["+ Add key", "+ Tambah tombol"],
+    ["A cleared field did not save correctly.", "Kolom yang dikosongkan tidak tersimpan dengan benar."],
+    [
+      "A file already exists at the original location. Nothing was overwritten.",
+      "Sudah ada file di lokasi asli. Tidak ada yang ditimpa."
+    ],
+    ["A music player for your own audio files", "Pemutar musik untuk file audio Anda sendiri"],
+    ["A playlist with that name already exists", "Daftar putar dengan nama itu sudah ada"],
+    ["A to Z", "A sampai Z"],
+    ["ALBUM", "ALBUM"],
+    ["ARTIST", "ARTIS"],
+    ["Accent Colour", "Warna aksen"],
+    ["Add Folder", "Tambah folder"],
+    ["Add Music Folder", "Tambah folder musik"],
+    ["Add a key for {}", "Tambah tombol untuk {}"],
+    ["Add some music to your library first.", "Tambahkan musik ke pustaka Anda terlebih dahulu."],
+    ["Add some songs first", "Tambahkan beberapa lagu terlebih dahulu"],
+    [
+      "Add the folder that holds your music, or drop audio files onto the window.",
+      "Tambahkan folder berisi musik Anda atau jatuhkan file audio ke jendela."
+    ],
+    ["Add to Favourites", "Tambah ke favorit"],
+    ["Add to Playlist", "Tambah ke daftar putar"],
+    ["Add to Queue", "Tambah ke antrean"],
+    [
+      "Add your music folder in Settings and your library will fill in.",
+      "Tambahkan folder musik Anda di Pengaturan dan pustaka Anda akan terisi."
+    ],
+    ["Added to queue", "Ditambahkan ke antrean"],
+    ["Added to queue: {} song|Added to queue: {} songs", ["Ditambahkan ke antrean: {} lagu"]],
+    ["Added to the queue", "Ditambahkan ke antrean"],
+    ["Added to {}", "Ditambahkan ke {}"],
+    ["Album", "Album"],
+    ["Album Art Colours", "Warna sampul"],
+    ["Album Art Colours on the Player Bar", "Warna sampul di bilah pemutar"],
+    ["Album Artist", "Artis album"],
+    ["Album Not Found", "Album tidak ditemukan"],
+    ["Album Order", "Urutan album"],
+    ["Albums", "Album"],
+    ["All Songs", "Semua lagu"],
+    ["All artwork cache cleared", "Cache sampul telah dikosongkan sepenuhnya"],
+    ["All files", "Semua file"],
+    ["Already in {}", "Sudah ada di {}"],
+    ["Alternative", "Alternatif"],
+    [
+      "An audio export is already running. Wait for it or cancel it first.",
+      "Ekspor audio sedang berjalan. Tunggu hingga selesai atau batalkan terlebih dahulu."
+    ],
+    [
+      "An audio export is already running. You can cancel it below the search bar.",
+      "Ekspor audio sedang berjalan. Anda dapat membatalkannya di bawah kotak pencarian."
+    ],
+    ["Appearance", "Tampilan"],
+    ["Artist", "Artis"],
+    ["Artist Not Found", "Artis tidak ditemukan"],
+    ["Artist album sections", "Bagian album artis"],
+    ["Artist albums", "Album artis"],
+    ["Artists", "Artis"],
+    ["Artwork Cache", "Cache sampul"],
+    ["Artwork preservation check failed.", "Pemeriksaan penyimpanan sampul gagal."],
+    ["Artwork verification failed.", "Verifikasi sampul gagal."],
+    ["Audio Copy", "Salinan audio"],
+    ["Audio Export Progress", "Progres ekspor audio"],
+    ["Audio Files", "File audio"],
+    ["Audio copy saved", "Salinan audio disimpan"],
+    ["Audio file", "File audio"],
+    [
+      "Audio preservation check failed. The original has not been changed.",
+      "Pemeriksaan penyimpanan audio gagal. File asli tidak diubah."
+    ],
+    ["Audio processing produced an invalid sample.", "Pemrosesan audio menghasilkan sampel yang tidak valid."],
+    ["Audio verification failed.", "Verifikasi audio gagal."],
+    ["Back", "Kembali"],
+    ["Back / Cancel", "Kembali / Batal"],
+    ["Back 5 seconds", "Mundur 5 detik"],
+    ["Back Up...", "Cadangkan..."],
+    ["Back to Queue", "Kembali ke antrean"],
+    ["Backing Up", "Mencadangkan"],
+    ["Backspace", "Backspace"],
+    ["Backup", "Cadangan"],
+    ["Backup restored.", "Cadangan dipulihkan."],
+    ["Backup restored. Songs not found on this PC: {}", "Cadangan dipulihkan. Lagu yang tidak ditemukan di PC ini: {}"],
+    ["Backup saved.", "Cadangan disimpan."],
+    ["Bars", "Bilah"],
+    ["Bass Boost", "Penguatan bass"],
+    ["Blend Width", "Lebar campuran"],
+    [
+      "Blend colours across the visualizer. Turn off to use shades of your accent colour.",
+      "Mencampur warna di seluruh visualisasi. Matikan untuk memakai nuansa warna aksen Anda."
+    ],
+    ["Cache: Unlimited", "Cache: tanpa batas"],
+    ["Cache: {}", "Cache: {}"],
+    ["Cached artwork size", "Ukuran cache sampul"],
+    [
+      "Cached artwork will be rebuilt as you browse. Your music, library, playlists and settings are kept.",
+      {"parts": [
+        "Sampul yang di-cache dibuat ulang saat Anda menjelajah. Musik, pustaka, daftar putar, dan pengaturan ",
+        "Anda tetap tersimpan."
+      ]}
+    ],
+    ["Cancel", "Batal"],
+    ["Cancel Export", "Batalkan ekspor"],
+    ["Cancelling export...", "Membatalkan ekspor..."],
+    ["Change Artwork", "Ganti sampul"],
+    ["Change Artwork...", "Ganti sampul..."],
+    ["Change button for {}", "Ganti tombol untuk {}"],
+    ["Changes are saved into the audio file.", "Perubahan disimpan ke file audio."],
+    [
+      {"parts": [
+        "Changes take effect when you choose Save. Player-only bindings keep their context; text fields and ",
+        "control navigation remain protected."
+      ]},
+      {"parts": [
+        "Perubahan berlaku saat Anda memilih Simpan. Pengaturan tombol khusus pemutar mempertahankan konteksnya; ",
+        "kolom teks dan navigasi pengontrol tetap terlindungi."
+      ]}
+    ],
+    ["Changes tempo and pitch without changing the other.", "Mengubah tempo dan nada tanpa mengubah yang lain."],
+    ["Channels", "Kanal"],
+    [
+      "Check the trim range, channel count, speed and pitch.",
+      "Periksa rentang potong, jumlah kanal, kecepatan, dan nada."
+    ],
+    ["Checking MP3 Peaks", "Memeriksa puncak MP3"],
+    ["Checking MP3 peaks...", "Memeriksa puncak MP3..."],
+    ["Choose Mellow or Slowed", "Pilih Mellow atau Diperlambat"],
+    ["Choose Rush or Nightcore", "Pilih Rush atau Nightcore"],
+    ["Choose Vaporwave for audio files in Windows.", "Pilih Vaporwave untuk file audio di Windows."],
+    ["Choose What to Keep", "Pilih yang disimpan"],
+    [
+      {"parts": [
+        "Choose a command, then press the button you want for it. If that button already has a job, the two ",
+        "commands trade places. The D-pad and left stick always move around."
+      ]},
+      {"parts": [
+        "Pilih perintah, lalu tekan tombol yang Anda inginkan untuknya. Jika tombol sudah punya fungsi, kedua ",
+        "perintah akan bertukar tempat. D-pad dan stik kiri selalu dipakai untuk navigasi."
+      ]}
+    ],
+    [
+      {"parts": [
+        "Choose a key to replace it, or add an alternative. Escape cancels key capture. Seek: 5 seconds per ",
+        "press, 2-second steps while held. Volume: 5% steps."
+      ]},
+      {"parts": [
+        "Pilih tombol untuk diganti atau tambahkan alternatif. Escape membatalkan perekaman tombol. Putar ",
+        "maju/mundur: 5 detik per tekan, langkah 2 detik saat ditahan. Volume: langkah 5%."
+      ]}
+    ],
+    [
+      "Choose a new filename. Existing files are never overwritten.",
+      "Pilih nama file baru. File yang sudah ada tidak pernah ditimpa."
+    ],
+    ["Choose a preset, then adjust its speed and pitch.", "Pilih preset, lalu atur kecepatan dan nadanya."],
+    ["Choose a start before the end, within the track duration.", "Pilih awal sebelum akhir, dalam durasi trek."],
+    ["Choose a visualizer profile", "Pilih profil visualisasi"],
+    ["Choose an image...", "Pilih gambar..."],
+    [
+      "Choose another key. Modifier-only and reserved system keys stay available.",
+      "Pilih tombol lain. Tombol pengubah murni dan tombol sistem yang dicadangkan tetap tersedia."
+    ],
+    ["Choose audio files to play", "Pilih file audio untuk diputar"],
+    ["Choose from the songs in this playlist", "Pilih dari lagu-lagu dalam daftar putar ini"],
+    ["Choose the language Vaporwave uses.", "Pilih bahasa yang digunakan Vaporwave."],
+    ["Choose the maximum artwork cache stored on disk", "Pilih ukuran maksimum cache sampul yang disimpan di disk"],
+    ["Choose the part to keep.", "Pilih bagian yang dipertahankan."],
+    ["Classical", "Klasik"],
+    ["Clear", "Bersihkan"],
+    ["Clear Cache", "Bersihkan cache"],
+    ["Clear Upcoming", "Bersihkan berikutnya"],
+    ["Clear artwork cache?", "Bersihkan cache sampul?"],
+    [
+      "Clear cached artwork; keep your music, playlists and settings",
+      "Membersihkan sampul yang di-cache; musik, daftar putar, dan pengaturan Anda tetap tersimpan"
+    ],
+    ["Clear search", "Hapus pencarian"],
+    ["Click to change this key", "Klik untuk mengubah tombol ini"],
+    ["Click to reverse the order", "Klik untuk membalik urutan"],
+    ["Close", "Tutup"],
+    ["Close Lyrics", "Tutup lirik"],
+    ["Close Now Playing", "Tutup Now Playing"],
+    ["Close Transformer", "Tutup Transformer"],
+    ["Close panel", "Tutup panel"],
+    ["Close the full-screen player", "Tutup pemutar layar penuh"],
+    ["Close track editor", "Tutup editor trek"],
+    ["Close track information", "Tutup info trek"],
+    ["Colour", "Warna"],
+    ["Colour as hex", "Warna dalam heksadesimal"],
+    ["Content", "Konten"],
+    ["Context Menu", "Menu konteks"],
+    ["Controller", "Pengontrol"],
+    ["Controller button: {}", "Tombol kontroler: {}"],
+    ["Controller buttons saved", "Tombol pengontrol disimpan"],
+    ["Copy Path", "Salin jalur"],
+    [
+      "Copy saved. Some processed peaks exceeded full scale and were clipped.",
+      "Salinan disimpan. Beberapa puncak yang diproses melebihi skala penuh dan dipotong."
+    ],
+    [
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Use, modify and redistribute Vaporwave's original ",
+        "source code, including in closed-source products, under the conditions below. Third-party components ",
+        "retain their own licenses."
+      ]},
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Gunakan, ubah, dan distribusikan ulang kode ",
+        "sumber asli Vaporwave, termasuk dalam produk tertutup, dengan ketentuan di bawah. Komponen pihak ketiga ",
+        "mempertahankan lisensinya masing-masing."
+      ]}
+    ],
+    ["Could not copy path", "Tidak dapat menyalin jalur"],
+    ["Could not copy text", "Tidak dapat menyalin teks"],
+    ["Could not create a file in the destination folder.", "Tidak dapat membuat file di folder tujuan."],
+    ["Could not create a temporary file identity.", "Tidak dapat membuat identitas file sementara."],
+    [
+      "Could not create a working copy beside the audio file. Check free space and folder permissions.",
+      "Tidak dapat membuat salinan kerja di samping file audio. Periksa ruang kosong dan izin folder."
+    ],
+    ["Could not create an export identity.", "Tidak dapat membuat identitas ekspor."],
+    [
+      "Could not delete this file. Nothing was removed from your library.",
+      "Tidak dapat menghapus file ini. Tidak ada yang dihapus dari pustaka Anda."
+    ],
+    [
+      "Could not delete this track. Nothing was removed from your library.",
+      "Tidak dapat menghapus trek ini. Tidak ada yang dihapus dari pustaka Anda."
+    ],
+    ["Could not encode or write the exported audio.", "Tidak dapat mengenkode atau menulis audio yang diekspor."],
+    [
+      "Could not finish saving. Check the folder and choose a new filename.",
+      "Tidak dapat menyelesaikan penyimpanan. Periksa folder dan pilih nama file baru."
+    ],
+    ["Could not flush the replacement file to disk.", "Tidak dapat menulis file pengganti ke disk."],
+    ["Could not format a temporary file identity.", "Tidak dapat memformat identitas file sementara."],
+    ["Could not initialise audio verification.", "Tidak dapat memulai verifikasi audio."],
+    ["Could not inspect the audio file.", "Tidak dapat memeriksa file audio."],
+    ["Could not inspect the network file.", "Tidak dapat memeriksa file jaringan."],
+    [
+      "Could not move this file to the Recycle Bin. The original was kept.",
+      "Tidak dapat memindahkan file ini ke Recycle Bin. File asli dipertahankan."
+    ],
+    ["Could not name the export.", "Tidak dapat memberi nama pada ekspor."],
+    ["Could not open the network file for deletion.", "Tidak dapat membuka file jaringan untuk dihapus."],
+    ["Could not open the new copy for metadata.", "Tidak dapat membuka salinan baru untuk metadata."],
+    [
+      "Could not open the preview audio output. Main playback is unchanged.",
+      "Tidak dapat membuka keluaran audio pratinjau. Pemutaran utama tidak berubah."
+    ],
+    ["Could not open the source audio.", "Tidak dapat membuka audio sumber."],
+    ["Could not open the working copy.", "Tidak dapat membuka salinan kerja."],
+    ["Could not permanently delete the network file.", "Tidak dapat menghapus file jaringan secara permanen."],
+    ["Could not read audio for verification.", "Tidak dapat membaca audio untuk verifikasi."],
+    [
+      "Could not read preview audio. Main playback is unchanged.",
+      "Tidak dapat membaca audio pratinjau. Pemutaran utama tidak berubah."
+    ],
+    ["Could not read the complete audio container.", "Tidak dapat membaca seluruh kontainer audio."],
+    ["Could not read the preview audio.", "Tidak dapat membaca audio pratinjau."],
+    ["Could not read the source audio.", "Tidak dapat membaca audio sumber."],
+    ["Could not read the waveform audio.", "Tidak dapat membaca audio untuk bentuk gelombang."],
+    ["Could not reopen the source audio.", "Tidak dapat membuka kembali audio sumber."],
+    [
+      "Could not restore to the original location. Nothing was overwritten.",
+      "Tidak dapat memulihkan ke lokasi asli. Tidak ada yang ditimpa."
+    ],
+    ["Could not save metadata to the new copy.", "Tidak dapat menyimpan metadata ke salinan baru."],
+    ["Could not save the backup there.", "Tidak bisa menyimpan cadangan di sana."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "Pengaturan saat ini gagal disimpan lebih dulu. Tidak ada yang diubah."
+    ],
+    ["Could not save the working copy.", "Tidak dapat menyimpan salinan kerja."],
+    ["Could not seek to the source start.", "Tidak dapat mencari awal sumber."],
+    ["Could not seek to the trim start.", "Tidak dapat mencari awal potongan."],
+    ["Could not show this file in File Explorer", "Tidak dapat menampilkan file ini di File Explorer"],
+    ["Could not start restoring this track.", "Tidak dapat memulai pemulihan trek ini."],
+    ["Could not verify the encoded MP3 copy.", "Tidak dapat memverifikasi salinan MP3 yang dienkode."],
+    [
+      "Could not verify the restored copy. The recovery copy was kept.",
+      "Tidak dapat memverifikasi salinan yang dipulihkan. Salinan pemulihan dipertahankan."
+    ],
+    ["Couldn't open that file", "Tidak dapat membuka file itu"],
+    ["Couldn't play \"{}\"", "Tidak dapat memutar \"{}\""],
+    ["Create", "Buat"],
+    ["Create an empty playlist", "Buat daftar putar kosong"],
+    [
+      "Create one here, or use \"Add to playlist\" on any song.",
+      "Buat satu di sini atau gunakan \"Tambah ke daftar putar\" pada lagu mana pun."
+    ],
+    ["Created \"{}\"", "\"{}\" dibuat"],
+    ["Crop Artwork", "Pangkas sampul"],
+    ["Custom", "Kustom"],
+    ["Customize Controller", "Sesuaikan pengontrol"],
+    ["Customize Shortcuts", "Sesuaikan pintasan"],
+    ["Dark", "Gelap"],
+    ["Date Added", "Tanggal ditambahkan"]
+  ]
+}

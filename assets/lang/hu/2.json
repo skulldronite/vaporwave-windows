@@ -1,0 +1,285 @@
+{
+  "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "A Windowsban található kodekekkel dekódolja az AAC- és M4A-fájlokat."
+    ],
+    ["Decodes Ogg Vorbis files.", "Az Ogg Vorbis fájlokat dekódolja."],
+    ["Default", "Alapértelmezett"],
+    ["Default ({})", "Alapértelmezett ({})"],
+    ["Default Player", "Alapértelmezett lejátszó"],
+    ["Delete", "Törlés"],
+    ["Delete \"{}\"", "„{}” törlése"],
+    ["Delete \"{}\"?", "Törlöd a(z) „{}” elemet?"],
+    ["Delete Permanently", "Végleges törlés"],
+    ["Delete Playlist", "Lejátszási lista törlése"],
+    ["Delete Playlist?", "Törlöd a lejátszási listát?"],
+    ["Delete Preset", "Előbeállítás törlése"],
+    ["Delete Track", "Szám törlése"],
+    ["Delete Track?", "Törlöd a számot?"],
+    ["Disc Number", "Lemez száma"],
+    ["Disc {}", "{}. lemez"],
+    ["Discard", "Elvetés"],
+    ["Discard Changes", "Módosítások elvetése"],
+    ["Discard Changes?", "Elveted a módosításokat?"],
+    ["Discard changes?", "Elveted a módosításokat?"],
+    ["Dismiss Export Status", "Exportálási állapot bezárása"],
+    ["Done", "Kész"],
+    [
+      "Drag the handles or enter trim times as m:ss.mmm.",
+      "Húzd a fogantyúkat, vagy add meg a vágási időket p:mm.eee formában."
+    ],
+    [
+      "Drag to move the picture, scroll or use the slider to zoom.",
+      "Húzd a kép mozgatásához, görgess vagy használd a csúszkát a nagyításhoz."
+    ],
+    ["Drag to reorder", "Húzd az átrendezéshez"],
+    ["Drag to reorder, or activate to enter Move mode.", "Húzd az átrendezéshez, vagy aktiváld az áthelyezési módhoz."],
+    [
+      "Drag to reorder, or use Alt+Up and Alt+Down.",
+      "Húzd az átrendezéshez, vagy használd az Alt+Fel és Alt+Le billentyűket."
+    ],
+    ["Edit Playback Presets", "Lejátszási előbeállítások szerkesztése"],
+    ["Edit Track", "Szám szerkesztése"],
+    ["Edit {}", "{} szerkesztése"],
+    [
+      "Editing is available for MP3, FLAC, M4A and WAV files.",
+      "A szerkesztés MP3-, FLAC-, M4A- és WAV-fájlokhoz érhető el."
+    ],
+    ["Editing this audio format is not supported.", "Ennek a hangformátumnak a szerkesztése nem támogatott."],
+    ["Electronic", "Elektronikus"],
+    ["Embedded", "Beágyazott"],
+    ["Enable Visualizer Tuning", "Vizualizáció-finomhangolás engedélyezése"],
+    [
+      {"parts": [
+        "Encodes MP3 exports. The replaceable DLL, corresponding source and build instructions are included with ",
+        "the release."
+      ]},
+      {"parts": [
+        "Az MP3-exportokat kódolja. A cserélhető DLL, a hozzá tartozó forráskód és az összeállítási útmutató a ",
+        "kiadással együtt érkezik."
+      ]}
+    ],
+    ["Encodes lossless FLAC exports.", "A veszteségmentes FLAC-exportokat kódolja."],
+    ["Encoding is read-only.", "A kódolás csak olvasható."],
+    ["End", "Vége"],
+    ["Enter Text", "Add meg a szöveget"],
+    ["Enter a track title to continue.", "A folytatáshoz add meg a szám címét."],
+    ["Enter a valid trim range before exporting.", "Exportálás előtt adj meg érvényes vágási tartományt."],
+    ["Enter trim times as m:ss.mmm, or as seconds.", "Add meg a vágási időket p:mm.eee formában vagy másodpercben."],
+    ["Equaliser", "Hangszínszabályzó"],
+    ["Equaliser band {} Hz", "Hangszínszabályzó sáv, {} Hz"],
+    ["Equaliser on", "Hangszínszabályzó bekapcsolva"],
+    ["Equaliser preset: {}", "Hangszínszabályzó-beállítás: {}"],
+    [
+      "Every file is read again. This can take a minute for big libraries.",
+      "Minden fájl újra beolvasásra kerül. Nagy könyvtáraknál ez egy percig is eltarthat."
+    ],
+    ["Expand visualizer", "Vizualizáció kibontása"],
+    ["Export Audio", "Hang exportálása"],
+    [
+      "Export Audio supports mono and stereo tracks with a known duration.",
+      "A hangexportálás a mono és sztereó, ismert hosszúságú számokat támogatja."
+    ],
+    ["Export cancelled", "Az exportálás megszakítva"],
+    ["Export cancelled. The original is unchanged.", "Az exportálás megszakítva. Az eredeti nem változott."],
+    ["Exporting Audio", "Hang exportálása"],
+    ["Exporting... {:.0f}%", "Exportálás... {:.0f}%"],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. Original-format ",
+        "encoding is not available for this source."
+      ]},
+      {"parts": [
+        "A FLAC teljes minőségben megőrzi a szerkesztett hangot, de nagyobb fájlt eredményezhet. Az eredeti ",
+        "formátumban való kódolás ennél a forrásnál nem érhető el."
+      ]}
+    ],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. You can also keep the ",
+        "original MP3 format."
+      ]},
+      {"parts": [
+        "A FLAC teljes minőségben megőrzi a szerkesztett hangot, de nagyobb fájlt eredményezhet. Az eredeti ",
+        "MP3-formátumot is megtarthatod."
+      ]}
+    ],
+    ["FX Studio", "FX Studio"],
+    ["Fall", "Esés"],
+    ["Fast modes", "Gyors módok"],
+    ["Favourite", "Kedvenc"],
+    [
+      "Favourite a song from the Now Playing screen or its menu and it will show up here.",
+      "Jelölj meg egy dalt kedvencként a Now Playing képernyőn vagy a menüjében, és itt megjelenik."
+    ],
+    ["Favourites", "Kedvencek"],
+    [
+      "Fields must be single-line text of at most 65,536 bytes.",
+      "A mezőknek egysoros szövegnek kell lenniük, legfeljebb 65 536 bájt hosszan."
+    ],
+    ["Flat", "Lapos"],
+    ["Flutter Reduction", "Flutter-csökkentés"],
+    [
+      "Fonts that come with Windows. Vaporwave draws with them but does not include them.",
+      "A Windowszal érkező betűtípusok. A Vaporwave ezekkel rajzol, de nem tartalmazza őket."
+    ],
+    ["Format", "Formátum"],
+    ["Forward 5 seconds", "Előre 5 másodpercet"],
+    ["Fragmented MP4 editing is not supported.", "A töredezett MP4 szerkesztése nem támogatott."],
+    ["Full Screen", "Teljes képernyő"],
+    ["Full Track", "Teljes szám"],
+    ["Fullness", "Teltség"],
+    ["GENRE", "MŰFAJ"],
+    ["Genre", "Műfaj"],
+    ["Genre Not Found", "A műfaj nem található"],
+    ["Genres", "Műfajok"],
+    ["Go Back", "Vissza"],
+    ["Go straight to your library when the app starts.", "Az alkalmazás indításakor közvetlenül a könyvtárra ugrik."],
+    ["Go to Album", "Ugrás az albumra"],
+    ["Go to Artist", "Ugrás az előadóra"],
+    ["Go to artist: {}", "Ugrás az előadóra: {}"],
+    ["Hearted songs show up here", "A kedvencként megjelölt dalok itt jelennek meg"],
+    ["Height", "Magasság"],
+    ["Highest First", "Legmagasabb elöl"],
+    ["Incomplete or nonstandard WAV file.", "Hiányos vagy nem szabványos WAV-fájl."],
+    [
+      "Intro animation. Click or press Escape to skip.",
+      "Bevezető animáció. Kattints, vagy nyomd meg az Escape-et a kihagyáshoz."
+    ],
+    ["Invalid APE tag.", "Érvénytelen APE-címke."],
+    ["Invalid FLAC header.", "Érvénytelen FLAC-fejléc."],
+    ["Invalid FLAC metadata block.", "Érvénytelen FLAC-metaadatblokk."],
+    ["Invalid ID3 size.", "Érvénytelen ID3-méret."],
+    ["Invalid MP3 audio extent.", "Érvénytelen MP3-hangtartomány."],
+    ["Invalid MP4 box.", "Érvénytelen MP4-doboz."],
+    ["Invalid WAV chunk.", "Érvénytelen WAV-adatblokk."],
+    ["Invalid WAV padding.", "Érvénytelen WAV-kitöltés."],
+    ["Invalid audio payload.", "Érvénytelen hangadat."],
+    ["Invalid encoded audio sample.", "Érvénytelen kódolt hangminta."],
+    ["Invalid processing block size.", "Érvénytelen feldolgozási blokkméret."],
+    ["Invalid recovery record.", "Érvénytelen visszaállítási bejegyzés."],
+    ["It may have been deleted.", "Lehet, hogy törölték."],
+    ["It may have been removed from the library.", "Lehet, hogy eltávolították a könyvtárból."],
+    ["Jump To", "Ugrás ide"],
+    ["Jump to Letter", "Ugrás a betűre"],
+    ["Jump to {}", "Ugrás ide: {}"],
+    ["Keep Editing", "Szerkesztés folytatása"],
+    ["Keep Your Processed Audio", "A feldolgozott hang megtartása"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "Mindkettő megmarad. A módosított beállítás erősebb az alapértéknél, a listák egyesülnek."
+    ],
+    ["Keep this PC's", "Ezen a gépen lévő marad"],
+    ["Keep {}", "{} megtartása"],
+    ["Key {}", "{} billentyű"],
+    ["Keyboard", "Billentyűzet"],
+    ["Keyboard shortcut: {}", "Billentyűparancs: {}"],
+    ["LIBRARY", "KÖNYVTÁR"],
+    ["Language", "Nyelv"],
+    ["Last Copy", "Legutóbbi másolat"],
+    ["Least First", "Legkevesebb elöl"],
+    ["Least Tracks", "Legkevesebb szám"],
+    [
+      "Left-click to seek. Hold right-click and drag to pan when zoomed in.",
+      "Bal kattintással keress. Nagyítva tartsd lenyomva a jobb gombot, és húzással pásztázz."
+    ],
+    ["Length", "Hossz"],
+    ["Library", "Könyvtár"],
+    ["Licenses", "Licencek"],
+    ["Licenses page", "Licencoldal"],
+    ["Light", "Világos"],
+    ["Link Speed and Pitch", "Sebesség és hangmagasság összekapcsolása"],
+    [
+      "Linked: Moving one slider moves the other. Click to unlink.",
+      "Összekapcsolva: ha az egyiket mozgatod, a másik is mozog. Kattints a szétválasztáshoz."
+    ],
+    ["Links and directories cannot be edited.", "A hivatkozások és könyvtárak nem szerkeszthetők."],
+    ["Load 200 more", "200 további betöltése"],
+    ["Load {} more", "{} további betöltése"],
+    ["Load {} more songs", "{} további dal betöltése"],
+    ["Local recovery storage unavailable", "A helyi helyreállítási tároló nem érhető el"],
+    ["Longest First", "Leghosszabb elöl"],
+    ["Loop Selection", "Kijelölés ismétlése"],
+    ["Lossless", "Veszteségmentes"],
+    ["Lowest First", "Legalacsonyabb elöl"],
+    ["Lyrics", "Dalszövegek"],
+    [
+      "MP3 verification could not align encoder padding.",
+      "Az MP3-ellenőrzés nem tudta beállítani a kódoló kitöltését."
+    ],
+    [
+      "Make Vaporwave look and sound the way you like",
+      "Alakítsd a Vaporwave-et úgy, ahogy szeretnéd, hogy kinézzen és hangozzon"
+    ],
+    ["Malformed audio container.", "Hibásan formázott hangtároló."],
+    ["Maximize", "Teljes méret"],
+    ["Measuring...", "Mérés..."],
+    ["Mellow", "Mellow"],
+    ["Menu", "Menü"],
+    ["Merge", "Egyesítés"],
+    [
+      "Metadata preservation check failed. The original has not been changed.",
+      "A metaadatok megőrzésének ellenőrzése nem sikerült. Az eredeti nem változott."
+    ],
+    ["Minimize", "Kis méret"],
+    ["Mono", "Mono"],
+    ["More", "Továbbiak"],
+    ["Most First", "Legtöbb elöl"],
+    ["Most Played", "Legtöbbször lejátszott"],
+    ["Most Tracks", "Legtöbb szám"],
+    [
+      "Move mode: Up or Down to reorder. Press again to finish.",
+      "Áthelyezési mód: a Fel vagy a Le billentyűvel rendezheted át. Nyomd meg újra a kilépéshez."
+    ],
+    [
+      "Move this audio file to the Recycle Bin and remove it from your library, queue and playlists?",
+      "Áthelyezed ezt a hangfájlt a Lomtárba, és eltávolítod a könyvtárból, a sorból és a lejátszási listákból?"
+    ],
+    ["Move to Recycle Bin", "Áthelyezés a Lomtárba"],
+    ["Moving file to the Recycle Bin...", "A fájl áthelyezése a Lomtárba..."],
+    ["Music Folders", "Zenemappák"],
+    ["Mute", "Némítás"],
+    ["Mute / Unmute", "Némítás / Némítás feloldása"],
+    ["Mute Preview", "Előnézet némítása"],
+    ["My equaliser presets", "Saját hangszínszabályzó-előbeállításaim"],
+    ["My presets", "Saját előbeállításaim"],
+    ["My presets: {}", "Saját előbeállításaim: {}"],
+    ["Name", "Név"],
+    ["Navigation", "Navigáció"],
+    ["Neighbour Blend", "Szomszédos keverés"],
+    ["New Playlist", "Új lejátszási lista"],
+    ["New Playlist...", "Új lejátszási lista..."],
+    [
+      "New copy saved with local MP3 peak protection. Your original is unchanged.",
+      "Az új másolat helyi MP3-csúcsvédelemmel mentve. Az eredeti nem változott."
+    ],
+    ["New copy saved. Your original is unchanged.", "Az új másolat mentve. Az eredeti nem változott."],
+    ["Newest First", "Legújabb elöl"],
+    ["Next", "Következő"],
+    ["Next Track", "Következő szám"],
+    ["Next song", "Következő dal"],
+    ["Nightcore", "Nightcore"],
+    ["No Favourites Yet", "Még nincsenek kedvencek"],
+    ["No Lyrics for This Song", "Ehhez a dalhoz nincs dalszöveg"],
+    ["No Playlists Yet", "Még nincsenek lejátszási listák"],
+    ["No Songs Match", "Egy dal sem egyezik"],
+    [
+      "No button was pressed. Choose a command to try again.",
+      "Nem lett megnyomva gomb. Válassz egy parancsot az újrapróbáláshoz."
+    ],
+    ["No changes yet.", "Még nincsenek módosítások."],
+    [
+      "No edits have been made. You can still save a lossless copy as FLAC or WAV.",
+      "Nem történt szerkesztés. Veszteségmentes másolatot így is menthetsz FLAC- vagy WAV-formátumban."
+    ],
+    [
+      "No folders yet. Add the folder that holds your music.",
+      "Még nincsenek mappák. Add hozzá a zenéidet tartalmazó mappát."
+    ],
+    ["No network tracks are waiting to be restored.", "Nincs helyreállításra váró hálózati szám."],
+    ["No playable audio files found", "Nem található lejátszható hangfájl"],
+    ["No playlists yet", "Még nincsenek lejátszási listák"],
+    ["Normal", "Normál"]
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "strings": [
+    [
+      "\"{}\" will be deleted. Your songs stay in the library.",
+      "\"{}\" நீக்கப்படும். உங்கள் பாடல்கள் நூலகத்தில் இருக்கும்."
+    ],
+    ["(missing file)", "(காணாமல் போன கோப்பு)"],
+    ["+ Add key", "+ விசையைச் சேர்"],
+    ["A cleared field did not save correctly.", "காலி செய்த புலம் சரியாகச் சேமிக்கப்படவில்லை."],
+    [
+      "A file already exists at the original location. Nothing was overwritten.",
+      "அசல் இடத்தில் ஏற்கனவே ஒரு கோப்பு உள்ளது. எதுவும் மேலெழுதப்படவில்லை."
+    ],
+    ["A music player for your own audio files", "உங்கள் சொந்த ஆடியோ கோப்புகளுக்கான இசை இயக்கி"],
+    ["A playlist with that name already exists", "இந்தப் பெயரில் ஒரு பிளேலிஸ்ட் ஏற்கனவே உள்ளது"],
+    ["A to Z", "A முதல் Z வரை"],
+    ["ALBUM", "ஆல்பம்"],
+    ["ARTIST", "கலைஞர்"],
+    ["Accent Colour", "முதன்மை நிறம்"],
+    ["Add Folder", "கோப்புறையைச் சேர்"],
+    ["Add Music Folder", "இசைக் கோப்புறையைச் சேர்"],
+    ["Add a key for {}", "{}-க்கான விசையைச் சேர்"],
+    ["Add some music to your library first.", "முதலில் உங்கள் நூலகத்தில் இசையைச் சேருங்கள்."],
+    ["Add some songs first", "முதலில் சில பாடல்களைச் சேருங்கள்"],
+    [
+      "Add the folder that holds your music, or drop audio files onto the window.",
+      "இசை உள்ள கோப்புறையைச் சேருங்கள், அல்லது ஆடியோ கோப்புகளை சாளரத்தில் இழுத்து விடுங்கள்."
+    ],
+    ["Add to Favourites", "பிடித்தவையில் சேர்"],
+    ["Add to Playlist", "பிளேலிஸ்டில் சேர்"],
+    ["Add to Queue", "வரிசையில் சேர்"],
+    [
+      "Add your music folder in Settings and your library will fill in.",
+      "அமைப்புகளில் உங்கள் இசைக் கோப்புறைகளைச் சேருங்கள்; நூலகம் நிரம்பும்."
+    ],
+    ["Added to queue", "வரிசையில் சேர்க்கப்பட்டது"],
+    [
+      "Added to queue: {} song|Added to queue: {} songs",
+      [
+        "வரிசையில் சேர்க்கப்பட்டது: {} பாடல்",
+        "வரிசையில் சேர்க்கப்பட்டன: {} பாடல்கள்"
+      ]
+    ],
+    ["Added to the queue", "வரிசையில் சேர்க்கப்பட்டது"],
+    ["Added to {}", "{}-இல் சேர்க்கப்பட்டது"],
+    ["Album", "ஆல்பம்"],
+    ["Album Art Colours", "அட்டை நிறங்கள்"],
+    ["Album Art Colours on the Player Bar", "இயக்கிப் பட்டையில் அட்டை நிறங்களைப் பயன்படுத்து"],
+    ["Album Artist", "ஆல்பம் கலைஞர்"],
+    ["Album Not Found", "ஆல்பம் கிடைக்கவில்லை"],
+    ["Album Order", "ஆல்பம் வரிசை"],
+    ["Albums", "ஆல்பங்கள்"],
+    ["All Songs", "எல்லாப் பாடல்களும்"],
+    ["All artwork cache cleared", "அட்டை தற்காலிக சேமிப்பு முழுவதும் அழிக்கப்பட்டது"],
+    ["All files", "எல்லாக் கோப்புகளும்"],
+    ["Already in {}", "ஏற்கனவே {}-இல் உள்ளது"],
+    ["Alternative", "மாற்று"],
+    [
+      "An audio export is already running. Wait for it or cancel it first.",
+      "ஆடியோ ஏற்றுமதி நடைபெறுகிறது. அது முடியும் வரை காத்திருங்கள், அல்லது முதலில் ரத்து செய்யுங்கள்."
+    ],
+    [
+      "An audio export is already running. You can cancel it below the search bar.",
+      "ஆடியோ ஏற்றுமதி நடைபெறுகிறது. தேடல் பெட்டிக்குக் கீழே அதை ரத்து செய்யலாம்."
+    ],
+    ["Appearance", "தோற்றம்"],
+    ["Artist", "கலைஞர்"],
+    ["Artist Not Found", "கலைஞர் கிடைக்கவில்லை"],
+    ["Artist album sections", "கலைஞரின் ஆல்பங்கள் பிரிவு"],
+    ["Artist albums", "கலைஞரின் ஆல்பங்கள்"],
+    ["Artists", "கலைஞர்கள்"],
+    ["Artwork Cache", "அட்டை தற்காலிக சேமிப்பு"],
+    ["Artwork preservation check failed.", "அட்டை பாதுகாப்புச் சோதனை தோல்வியடைந்தது."],
+    ["Artwork verification failed.", "அட்டை சரிபார்ப்பு தோல்வியடைந்தது."],
+    ["Audio Copy", "ஆடியோ நகல்"],
+    ["Audio Export Progress", "ஆடியோ ஏற்றுமதி முன்னேற்றம்"],
+    ["Audio Files", "ஆடியோ கோப்பு"],
+    ["Audio copy saved", "ஆடியோ நகல் சேமிக்கப்பட்டது"],
+    ["Audio file", "ஆடியோ கோப்புகள்"],
+    [
+      "Audio preservation check failed. The original has not been changed.",
+      "ஆடியோ பாதுகாப்புச் சோதனை தோல்வியடைந்தது. அசல் கோப்பு மாறவில்லை."
+    ],
+    ["Audio processing produced an invalid sample.", "ஆடியோ செயலாக்கம் தவறான மாதிரிகளை உருவாக்கியது."],
+    ["Audio verification failed.", "ஆடியோ சரிபார்ப்பு தோல்வியடைந்தது."],
+    ["Back", "பின்செல்"],
+    ["Back / Cancel", "பின்செல் / ரத்துசெய்"],
+    ["Back 5 seconds", "5 வினாடிகள் பின்னோக்கிச் செல்"],
+    ["Back Up...", "காப்புப்பிரதி எடு..."],
+    ["Back to Queue", "வரிசைக்குத் திரும்பு"],
+    ["Backing Up", "காப்புப்பிரதி எடுக்கப்படுகிறது"],
+    ["Backspace", "Backspace"],
+    ["Backup", "காப்புப்பிரதி"],
+    ["Backup restored.", "காப்புப்பிரதி மீட்டமைக்கப்பட்டது."],
+    [
+      "Backup restored. Songs not found on this PC: {}",
+      "காப்புப்பிரதி மீட்டமைக்கப்பட்டது. இந்த PC-யில் கிடைக்காத பாடல்கள்: {}"
+    ],
+    ["Backup saved.", "காப்புப்பிரதி சேமிக்கப்பட்டது."],
+    ["Bars", "பட்டைகள்"],
+    ["Bass Boost", "பேஸ் பூஸ்ட்"],
+    ["Blend Width", "கலவை அகலம்"],
+    [
+      "Blend colours across the visualizer. Turn off to use shades of your accent colour.",
+      "விஷுவலைசர் முழுவதும் நிறங்களைக் கலக்கிறது. அணைத்தால் முதன்மை நிறத்தின் சாயல்கள் பயன்படுத்தப்படும்."
+    ],
+    ["Cache: Unlimited", "தற்காலிக சேமிப்பு: வரம்பற்றது"],
+    ["Cache: {}", "தற்காலிக சேமிப்பு: {}"],
+    ["Cached artwork size", "அட்டை தற்காலிக சேமிப்பின் அளவு"],
+    [
+      "Cached artwork will be rebuilt as you browse. Your music, library, playlists and settings are kept.",
+      {"parts": [
+        "சேமிக்கப்பட்ட அட்டைகள் நீங்கள் உலாவும்போது மீண்டும் உருவாக்கப்படும். உங்கள் இசை, நூலகம், பிளேலிஸ்ட்கள், ",
+        "அமைப்புகள் அப்படியே இருக்கும்."
+      ]}
+    ],
+    ["Cancel", "ரத்துசெய்"],
+    ["Cancel Export", "ஏற்றுமதியை ரத்துசெய்"],
+    ["Cancelling export...", "ஏற்றுமதி ரத்து செய்யப்படுகிறது..."],
+    ["Change Artwork", "அட்டையை மாற்று"],
+    ["Change Artwork...", "அட்டையை மாற்று..."],
+    ["Change button for {}", "{}-க்கான பொத்தானை மாற்று"],
+    ["Changes are saved into the audio file.", "மாற்றங்கள் ஆடியோ கோப்பில் சேமிக்கப்படும்."],
+    [
+      {"parts": [
+        "Changes take effect when you choose Save. Player-only bindings keep their context; text fields and ",
+        "control navigation remain protected."
+      ]},
+      {"parts": [
+        "சேமி என்பதைத் தேர்ந்தெடுத்தால் மாற்றங்கள் செயலுக்கு வரும். இயக்கிக்கு மட்டுமான விசை ஒதுக்கீடுகள் தங்கள் ",
+        "அசல் வரம்பிலேயே இருக்கும்; உரைப் புலங்களும் கட்டுப்படுத்தி வழிசெலுத்தலும் தொடர்ந்து பாதுகாக்கப்படும்."
+      ]}
+    ],
+    ["Changes tempo and pitch without changing the other.", "ஒன்றை மாற்றாமல் டெம்போ அல்லது சுருதியை மாற்று."],
+    ["Channels", "சேனல்கள்"],
+    [
+      "Check the trim range, channel count, speed and pitch.",
+      "வெட்டு வரம்பு, சேனல் எண்ணிக்கை, வேகம், சுருதி ஆகியவற்றைச் சரிபார்."
+    ],
+    ["Checking MP3 Peaks", "MP3 உச்சங்கள் சரிபார்க்கப்படுகின்றன"],
+    ["Checking MP3 peaks...", "MP3 உச்சங்கள் சரிபார்க்கப்படுகின்றன..."],
+    ["Choose Mellow or Slowed", "Mellow அல்லது மெதுவானதைத் தேர்ந்தெடு"],
+    ["Choose Rush or Nightcore", "Rush அல்லது Nightcore-ஐத் தேர்ந்தெடு"],
+    ["Choose Vaporwave for audio files in Windows.", "Windows-இல் ஆடியோ கோப்புகளுக்கு Vaporwave-ஐத் தேர்ந்தெடுங்கள்."],
+    ["Choose What to Keep", "எதை வைத்திருப்பது எனத் தேர்வுசெய்க"],
+    [
+      {"parts": [
+        "Choose a command, then press the button you want for it. If that button already has a job, the two ",
+        "commands trade places. The D-pad and left stick always move around."
+      ]},
+      {"parts": [
+        "ஒரு கட்டளையைத் தேர்ந்தெடுத்து, அதற்குப் பயன்படுத்த விரும்பும் பொத்தானை அழுத்துங்கள். அந்தப் ",
+        "பொத்தானுக்கு ஏற்கனவே ஒரு பணி இருந்தால் இரு கட்டளைகளும் இடம் மாறும். திசைப் பட்டையும் இடது குச்சியும் ",
+        "எப்போதும் வழிசெலுத்தலுக்கே."
+      ]}
+    ],
+    [
+      {"parts": [
+        "Choose a key to replace it, or add an alternative. Escape cancels key capture. Seek: 5 seconds per ",
+        "press, 2-second steps while held. Volume: 5% steps."
+      ]},
+      {"parts": [
+        "மாற்ற ஒரு விசையைத் தேர்ந்தெடுங்கள், அல்லது மாற்று விசையைச் சேருங்கள். விசையைப் பிடிப்பதை ரத்து செய்ய ",
+        "Escape அழுத்துங்கள். தேடுதல்: ஒரு முறை அழுத்தினால் 5 வினாடி, அழுத்திப் பிடித்தால் ஒவ்வொரு படியும் 2 ",
+        "வினாடி. ஒலியளவு: ஒவ்வொரு படியும் 5%."
+      ]}
+    ],
+    [
+      "Choose a new filename. Existing files are never overwritten.",
+      "புதிய கோப்புப் பெயரைத் தேர்ந்தெடுங்கள். இருக்கும் கோப்புகள் ஒருபோதும் மேலெழுதப்படாது."
+    ],
+    [
+      "Choose a preset, then adjust its speed and pitch.",
+      "ஒரு முன்னமைவைத் தேர்ந்தெடுத்து, அதன் வேகத்தையும் சுருதியையும் சரிசெய்யுங்கள்."
+    ],
+    [
+      "Choose a start before the end, within the track duration.",
+      "பாடலின் நீளத்துக்குள், முடிவுக்கு முந்தைய ஒரு தொடக்கத்தைத் தேர்ந்தெடுங்கள்."
+    ],
+    ["Choose a visualizer profile", "விஷுவலைசர் சுயவிவரத்தைத் தேர்ந்தெடு"],
+    ["Choose an image...", "படத்தைத் தேர்ந்தெடு..."],
+    [
+      "Choose another key. Modifier-only and reserved system keys stay available.",
+      "வேறு ஒரு விசையைத் தேர்ந்தெடுங்கள். தனியான மாற்றி விசைகளும் ஒதுக்கப்பட்ட கணினி விசைகளும் இன்னும் பயன்படுத்தலாம்."
+    ],
+    ["Choose audio files to play", "இயக்க வேண்டிய ஆடியோ கோப்புகளைத் தேர்ந்தெடு"],
+    ["Choose from the songs in this playlist", "இந்தப் பிளேலிஸ்டின் பாடல்களிலிருந்து தேர்ந்தெடு"],
+    ["Choose the language Vaporwave uses.", "Vaporwave பயன்படுத்தும் மொழியைத் தேர்ந்தெடுங்கள்."],
+    [
+      "Choose the maximum artwork cache stored on disk",
+      "வட்டில் வைக்கப்படும் அட்டை தற்காலிக சேமிப்பின் அதிகபட்ச அளவைத் தேர்ந்தெடுங்கள்"
+    ],
+    ["Choose the part to keep.", "வைத்திருக்க வேண்டிய பகுதியைத் தேர்ந்தெடுங்கள்."],
+    ["Classical", "கிளாசிக்"],
+    ["Clear", "அழி"],
+    ["Clear Cache", "தற்காலிக சேமிப்பை அழி"],
+    ["Clear Upcoming", "அடுத்து இயங்குவதை அழி"],
+    ["Clear artwork cache?", "அட்டை தற்காலிக சேமிப்பை அழிக்கவா?"],
+    [
+      "Clear cached artwork; keep your music, playlists and settings",
+      "சேமிக்கப்பட்ட அட்டைகளை அழிக்கிறது; உங்கள் இசை, பிளேலிஸ்ட்கள், அமைப்புகள் அப்படியே இருக்கும்"
+    ],
+    ["Clear search", "தேடலை அழி"],
+    ["Click to change this key", "இந்த விசையை மாற்ற கிளிக் செய்யுங்கள்"],
+    ["Click to reverse the order", "வரிசையைத் தலைகீழாக்க கிளிக் செய்யுங்கள்"],
+    ["Close", "மூடு"],
+    ["Close Lyrics", "பாடல் வரிகளை மூடு"],
+    ["Close Now Playing", "Now Playing-ஐ மூடு"],
+    ["Close Transformer", "Transformer-ஐ மூடு"],
+    ["Close panel", "பலகத்தை மூடு"],
+    ["Close the full-screen player", "முழுத்திரை இயக்கியை மூடு"],
+    ["Close track editor", "பாடல் தொகுப்பானை மூடு"],
+    ["Close track information", "பாடல் தகவலை மூடு"],
+    ["Colour", "நிறம்"],
+    ["Colour as hex", "ஹெக்ஸ் நிறம்"],
+    ["Content", "உள்ளடக்கம்"],
+    ["Context Menu", "சூழல் பட்டியல்"],
+    ["Controller", "கட்டுப்படுத்தி"],
+    ["Controller button: {}", "கட்டுப்படுத்தி பொத்தான்: {}"],
+    ["Controller buttons saved", "கட்டுப்படுத்தி பொத்தான்கள் சேமிக்கப்பட்டன"],
+    ["Copy Path", "பாதையை நகலெடு"],
+    [
+      "Copy saved. Some processed peaks exceeded full scale and were clipped.",
+      "நகல் சேமிக்கப்பட்டது. செயலாக்கத்துக்குப் பின் சில உச்சங்கள் முழு அளவைத் தாண்டி வெட்டப்பட்டன."
+    ],
+    [
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Use, modify and redistribute Vaporwave's original ",
+        "source code, including in closed-source products, under the conditions below. Third-party components ",
+        "retain their own licenses."
+      ]},
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). கீழுள்ள நிபந்தனைகளின் கீழ் Vaporwave-இன் அசல் ",
+        "மூலக் குறியீட்டை, மூடிய மூலப் பொருட்களிலும் கூட, பயன்படுத்தலாம், மாற்றலாம், மறுவிநியோகம் செய்யலாம். ",
+        "மூன்றாம் தரப்பு கூறுகள் அவற்றின் சொந்த உரிமங்களைக் கொண்டிருக்கும்."
+      ]}
+    ],
+    ["Could not copy path", "பாதையை நகலெடுக்க முடியவில்லை"],
+    ["Could not copy text", "உரையை நகலெடுக்க முடியவில்லை"],
+    ["Could not create a file in the destination folder.", "இலக்குக் கோப்புறையில் கோப்பை உருவாக்க முடியவில்லை."],
+    ["Could not create a temporary file identity.", "தற்காலிகக் கோப்பு அடையாளத்தை உருவாக்க முடியவில்லை."],
+    [
+      "Could not create a working copy beside the audio file. Check free space and folder permissions.",
+      "ஆடியோ கோப்புக்கு அருகில் வேலை நகலை உருவாக்க முடியவில்லை. காலி இடத்தையும் கோப்புறை அனுமதிகளையும் சரிபாருங்கள்."
+    ],
+    ["Could not create an export identity.", "ஏற்றுமதி அடையாளத்தை உருவாக்க முடியவில்லை."],
+    [
+      "Could not delete this file. Nothing was removed from your library.",
+      "இந்தக் கோப்பை நீக்க முடியவில்லை. உங்கள் நூலகத்திலிருந்து எதுவும் அகற்றப்படவில்லை."
+    ],
+    [
+      "Could not delete this track. Nothing was removed from your library.",
+      "இந்தப் பாடலை நீக்க முடியவில்லை. உங்கள் நூலகத்திலிருந்து எதுவும் அகற்றப்படவில்லை."
+    ],
+    ["Could not encode or write the exported audio.", "ஏற்றுமதி செய்த ஆடியோவை குறியாக்கவோ எழுதவோ முடியவில்லை."],
+    [
+      "Could not finish saving. Check the folder and choose a new filename.",
+      "சேமிப்பை முடிக்க முடியவில்லை. கோப்புறையைச் சரிபார்த்து புதிய கோப்புப் பெயரைத் தேர்ந்தெடுங்கள்."
+    ],
+    ["Could not flush the replacement file to disk.", "மாற்றுக் கோப்பை வட்டில் எழுத முடியவில்லை."],
+    ["Could not format a temporary file identity.", "தற்காலிகக் கோப்பு அடையாளத்தை வடிவமைக்க முடியவில்லை."],
+    ["Could not initialise audio verification.", "ஆடியோ சரிபார்ப்பைத் தொடங்க முடியவில்லை."],
+    ["Could not inspect the audio file.", "ஆடியோ கோப்பைப் பரிசோதிக்க முடியவில்லை."],
+    ["Could not inspect the network file.", "பிணையக் கோப்பைப் பரிசோதிக்க முடியவில்லை."],
+    [
+      "Could not move this file to the Recycle Bin. The original was kept.",
+      "இந்தக் கோப்பை மறுசுழற்சித் தொட்டிக்கு நகர்த்த முடியவில்லை. அசல் கோப்பு பத்திரமாக உள்ளது."
+    ],
+    ["Could not name the export.", "ஏற்றுமதிக்குப் பெயரிட முடியவில்லை."],
+    ["Could not open the network file for deletion.", "நீக்குவதற்காக பிணையக் கோப்பைத் திறக்க முடியவில்லை."],
+    ["Could not open the new copy for metadata.", "மெட்டாடேட்டாவுக்காக புதிய நகலைத் திறக்க முடியவில்லை."],
+    [
+      "Could not open the preview audio output. Main playback is unchanged.",
+      "முன்னோட்டத்தின் ஆடியோ வெளியீட்டைத் திறக்க முடியவில்லை. முதன்மை இயக்கம் மாறவில்லை."
+    ],
+    ["Could not open the source audio.", "மூல ஆடியோவைத் திறக்க முடியவில்லை."],
+    ["Could not open the working copy.", "வேலை நகலைத் திறக்க முடியவில்லை."],
+    ["Could not permanently delete the network file.", "பிணையக் கோப்பை நிரந்தரமாக நீக்க முடியவில்லை."],
+    ["Could not read audio for verification.", "சரிபார்ப்புக்காக ஆடியோவைப் படிக்க முடியவில்லை."],
+    [
+      "Could not read preview audio. Main playback is unchanged.",
+      "முன்னோட்ட ஆடியோவைப் படிக்க முடியவில்லை. முதன்மை இயக்கம் மாறவில்லை."
+    ],
+    ["Could not read the complete audio container.", "முழு ஆடியோ கொள்கலனையும் படிக்க முடியவில்லை."],
+    ["Could not read the preview audio.", "முன்னோட்ட ஆடியோவைப் படிக்க முடியவில்லை."],
+    ["Could not read the source audio.", "மூல ஆடியோவைப் படிக்க முடியவில்லை."],
+    ["Could not read the waveform audio.", "அலைவடிவத்துக்கான ஆடியோவைப் படிக்க முடியவில்லை."],
+    ["Could not reopen the source audio.", "மூல ஆடியோவை மீண்டும் திறக்க முடியவில்லை."],
+    [
+      "Could not restore to the original location. Nothing was overwritten.",
+      "அசல் இடத்துக்கு மீட்டெடுக்க முடியவில்லை. எதுவும் மேலெழுதப்படவில்லை."
+    ],
+    ["Could not save metadata to the new copy.", "புதிய நகலில் மெட்டாடேட்டாவைச் சேமிக்க முடியவில்லை."],
+    ["Could not save the backup there.", "அங்கு காப்புப்பிரதியைச் சேமிக்க முடியவில்லை."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "தற்போதைய அமைப்பை முதலில் சேமிக்க முடியவில்லை. எதுவும் மாறவில்லை."
+    ],
+    ["Could not save the working copy.", "வேலை நகலைச் சேமிக்க முடியவில்லை."],
+    ["Could not seek to the source start.", "மூல ஆடியோவின் தொடக்கத்துக்குச் செல்ல முடியவில்லை."],
+    ["Could not seek to the trim start.", "வெட்டின் தொடக்கத்துக்குச் செல்ல முடியவில்லை."],
+    ["Could not show this file in File Explorer", "இந்தக் கோப்பை File Explorer-இல் காட்ட முடியவில்லை"],
+    ["Could not start restoring this track.", "இந்தப் பாடலை மீட்டெடுக்கத் தொடங்க முடியவில்லை."],
+    ["Could not verify the encoded MP3 copy.", "குறியாக்கிய MP3 நகலைச் சரிபார்க்க முடியவில்லை."],
+    [
+      "Could not verify the restored copy. The recovery copy was kept.",
+      "மீட்டெடுத்த நகலைச் சரிபார்க்க முடியவில்லை. மீட்பு நகல் பத்திரமாக உள்ளது."
+    ],
+    ["Couldn't open that file", "அந்தக் கோப்பைத் திறக்க முடியவில்லை"],
+    ["Couldn't play \"{}\"", "\"{}\" ஐ இயக்க முடியவில்லை"],
+    ["Create", "உருவாக்கு"],
+    ["Create an empty playlist", "வெற்றுப் பிளேலிஸ்ட்டை உருவாக்கு"],
+    [
+      "Create one here, or use \"Add to playlist\" on any song.",
+      "இங்கே ஒன்றை உருவாக்குங்கள், அல்லது எந்தப் பாடலிலும் \"பிளேலிஸ்டில் சேர்\" பயன்படுத்துங்கள்."
+    ],
+    ["Created \"{}\"", "\"{}\" உருவாக்கப்பட்டது"],
+    ["Crop Artwork", "அட்டையை வெட்டு"],
+    ["Custom", "தனிப்பயன்"],
+    ["Customize Controller", "கட்டுப்படுத்தியைத் தனிப்பயனாக்கு"],
+    ["Customize Shortcuts", "குறுக்குவழிகளைத் தனிப்பயனாக்கு"],
+    ["Dark", "இருள்"],
+    ["Date Added", "சேர்த்த தேதி"]
+  ]
+}

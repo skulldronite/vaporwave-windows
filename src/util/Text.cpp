@@ -2,6 +2,8 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "util/Text.h"
 
+#include "util/I18n.h"
+
 #include <windows.h>
 
 #include <algorithm>
@@ -110,6 +112,10 @@ std::string Latin1ToUtf8(const char* d, size_t len) {
   return Narrow(w);
 }
 
+std::string TagTextToUtf8(const char* d, size_t len) {
+  return IsValidUtf8(d, len) ? std::string(d, len) : Latin1ToUtf8(d, len);
+}
+
 std::string Utf16ToUtf8(const char* d, size_t len, bool be) {
   const size_t n = len / 2;
   std::wstring w(n, L'\0');
@@ -183,8 +189,8 @@ std::string FormatTotalDuration(double seconds) {
   const auto t = RoundedSeconds(seconds);
   const auto h = t / 3600;
   const auto m = (t % 3600) / 60;
-  if (h > 0) return std::format("{} hr {} min", h, m);
-  return std::format("{} min", m);
+  if (h > 0) return Fmt("{} hr {} min", h, m);
+  return Fmt("{} min", m);
 }
 
 std::string FormatFileSize(uint64_t bytes) {

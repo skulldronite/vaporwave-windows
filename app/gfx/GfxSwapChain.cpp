@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "gfx/Gfx.h"
-
 #include "gfx/WindowTrace.h"
 #include "util/Log.h"
 
@@ -31,13 +30,16 @@ bool Gfx::createSwapChain(bool attach) {
   ComPtr<IDXGISurface> surface;
   if (FAILED(chain->GetBuffer(0, IID_PPV_ARGS(&surface)))) return false;
   ComPtr<ID2D1Bitmap1> target;
-  if (FAILED(m_dc->CreateBitmapFromDxgiSurface(surface.Get(),
-      D2D1::BitmapProperties1(D2D1_BITMAP_OPTIONS_TARGET | D2D1_BITMAP_OPTIONS_CANNOT_DRAW,
-          D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED)),
-      &target))) return false;
+  if (FAILED(m_dc->CreateBitmapFromDxgiSurface(
+          surface.Get(),
+          D2D1::BitmapProperties1(
+              D2D1_BITMAP_OPTIONS_TARGET | D2D1_BITMAP_OPTIONS_CANNOT_DRAW,
+              D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED)),
+          &target)))
+    return false;
   ComPtr<IDXGISwapChain2> paced;
   if (FAILED(chain.As(&paced)) || FAILED(paced->SetMaximumFrameLatency(1))) return false;
-  HANDLE const waitable = paced->GetFrameLatencyWaitableObject();
+  auto* const waitable = paced->GetFrameLatencyWaitableObject();
   if (attach && !m_comp.init(dxgi.Get(), m_hwnd, chain.Get())) {
     if (waitable != nullptr) CloseHandle(waitable);
     return false;

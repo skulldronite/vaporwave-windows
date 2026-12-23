@@ -1,0 +1,273 @@
+{
+  "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "پرونده‌های AAC و M4A را با کدک‌های همراه Windows رمزگشایی می‌کند."
+    ],
+    ["Decodes Ogg Vorbis files.", "پرونده‌های Ogg Vorbis را رمزگشایی می‌کند."],
+    ["Default", "پیش‌فرض"],
+    ["Default ({})", "پیش‌فرض ({})"],
+    ["Default Player", "پخش‌کننده پیش‌فرض"],
+    ["Delete", "حذف"],
+    ["Delete \"{}\"", "حذف «{}»"],
+    ["Delete \"{}\"?", "«{}» حذف شود؟"],
+    ["Delete Permanently", "حذف دائمی"],
+    ["Delete Playlist", "حذف فهرست پخش"],
+    ["Delete Playlist?", "فهرست پخش حذف شود؟"],
+    ["Delete Preset", "حذف پیش‌تنظیم"],
+    ["Delete Track", "حذف قطعه"],
+    ["Delete Track?", "قطعه حذف شود؟"],
+    ["Disc Number", "شماره دیسک"],
+    ["Disc {}", "دیسک {}"],
+    ["Discard", "رد کردن"],
+    ["Discard Changes", "رد کردن تغییرات"],
+    ["Discard Changes?", "تغییرات رد شوند؟"],
+    ["Discard changes?", "تغییرات رد شوند؟"],
+    ["Dismiss Export Status", "بستن حالت خروجی"],
+    ["Done", "انجام شد"],
+    [
+      "Drag the handles or enter trim times as m:ss.mmm.",
+      "دستگیره‌ها را بکشید، یا زمان‌های برش را با قالب m:ss.mmm تایپ کنید."
+    ],
+    [
+      "Drag to move the picture, scroll or use the slider to zoom.",
+      "برای جابه‌جایی تصویر بکشید، و برای بزرگ‌نمایی با چرخ ماوس یا لغزنده تنظیم کنید."
+    ],
+    ["Drag to reorder", "برای مرتب‌سازی دوباره بکشید"],
+    [
+      "Drag to reorder, or activate to enter Move mode.",
+      "برای مرتب‌سازی دوباره بکشید، یا برای ورود به حالت جابه‌جایی فعال کنید."
+    ],
+    [
+      "Drag to reorder, or use Alt+Up and Alt+Down.",
+      "برای مرتب‌سازی دوباره بکشید، یا از Alt+بالا و Alt+پایین استفاده کنید."
+    ],
+    ["Edit Playback Presets", "ویرایش پیش‌تنظیم پخش"],
+    ["Edit Track", "ویرایش قطعه"],
+    ["Edit {}", "ویرایش {}"],
+    ["Editing is available for MP3, FLAC, M4A and WAV files.", "پرونده‌های MP3، FLAC، M4A و WAV قابل ویرایش‌اند."],
+    ["Editing this audio format is not supported.", "ویرایش این قالب صوتی پشتیبانی نمی‌شود."],
+    ["Electronic", "الکترونیک"],
+    ["Embedded", "جاسازی‌شده"],
+    ["Enable Visualizer Tuning", "فعال‌سازی تنظیم ویژوالایزر"],
+    [
+      {"parts": [
+        "Encodes MP3 exports. The replaceable DLL, corresponding source and build instructions are included with ",
+        "the release."
+      ]},
+      {"parts": [
+        "خروجی MP3 را رمزگذاری می‌کند. یک DLL قابل جایگزینی، کد منبع متناظر و دستورالعمل‌های ساخت همراه نسخه ",
+        "منتشرشده هستند."
+      ]}
+    ],
+    ["Encodes lossless FLAC exports.", "خروجی FLAC بدون اتلاف را رمزگذاری می‌کند."],
+    ["Encoding is read-only.", "رمزگذاری فقط‌خواندنی است."],
+    ["End", "پایان"],
+    ["Enter Text", "متنی وارد کنید"],
+    ["Enter a track title to continue.", "برای ادامه عنوان قطعه را وارد کنید."],
+    ["Enter a valid trim range before exporting.", "پیش از خروجی، بازه برش معتبری وارد کنید."],
+    ["Enter trim times as m:ss.mmm, or as seconds.", "زمان‌های برش را با قالب m:ss.mmm یا به ثانیه وارد کنید."],
+    ["Equaliser", "اکولایزر"],
+    ["Equaliser band {} Hz", "باند اکولایزر {} Hz"],
+    ["Equaliser on", "اکولایزر روشن است"],
+    ["Equaliser preset: {}", "پیش‌تنظیم اکولایزر: {}"],
+    [
+      "Every file is read again. This can take a minute for big libraries.",
+      "هر پرونده را دوباره می‌خواند. کتابخانه‌های بزرگ ممکن است حدود یک دقیقه طول بکشند."
+    ],
+    ["Expand visualizer", "گسترش ویژوالایزر"],
+    ["Export Audio", "خروجی صدا"],
+    [
+      "Export Audio supports mono and stereo tracks with a known duration.",
+      "خروجی صدا از قطعه‌های مونو و استریو با طول مشخص پشتیبانی می‌کند."
+    ],
+    ["Export cancelled", "خروجی لغو شد"],
+    ["Export cancelled. The original is unchanged.", "خروجی لغو شد. پرونده اصلی تغییر نکرده است."],
+    ["Exporting Audio", "در حال خروجی گرفتن از صدا"],
+    ["Exporting... {:.0f}%", "در حال خروجی... {:.0f}٪"],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. Original-format ",
+        "encoding is not available for this source."
+      ]},
+      {"parts": [
+        "FLAC صدای ویرایش‌شده شما را با کیفیت کامل نگه می‌دارد، اما پرونده‌ها ممکن است بزرگ‌تر باشند. رمزگذاری ",
+        "با قالب اصلی برای این مبدأ موجود نیست."
+      ]}
+    ],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. You can also keep the ",
+        "original MP3 format."
+      ]},
+      {"parts": [
+        "FLAC صدای ویرایش‌شده شما را با کیفیت کامل نگه می‌دارد، اما پرونده‌ها ممکن است بزرگ‌تر باشند. می‌توانید ",
+        "قالب MP3 اصلی را هم نگه دارید."
+      ]}
+    ],
+    ["FX Studio", "FX Studio"],
+    ["Fall", "محو شدن"],
+    ["Fast modes", "حالت سریع"],
+    ["Favourite", "علاقه‌مندی‌ها"],
+    [
+      "Favourite a song from the Now Playing screen or its menu and it will show up here.",
+      "آهنگی را از صفحه Now Playing یا منوی آن علاقه‌مند کنید تا اینجا نمایش داده شود."
+    ],
+    ["Favourites", "علاقه‌مندی‌ها"],
+    ["Fields must be single-line text of at most 65,536 bytes.", "فیلد باید متن تک‌خطی و حداکثر ۶۵٬۵۳۶ بایت باشد."],
+    ["Flat", "تخت"],
+    ["Flutter Reduction", "کاهش لرزش"],
+    [
+      "Fonts that come with Windows. Vaporwave draws with them but does not include them.",
+      "قلم‌هایی که همراه Windows هستند. Vaporwave با آن‌ها نقاشی می‌کند اما آن‌ها را همراه خود ندارد."
+    ],
+    ["Format", "قالب"],
+    ["Forward 5 seconds", "۵ ثانیه به جلو"],
+    ["Fragmented MP4 editing is not supported.", "ویرایش MP4 تکه‌تکه پشتیبانی نمی‌شود."],
+    ["Full Screen", "تمام‌صفحه"],
+    ["Full Track", "کل قطعه"],
+    ["Fullness", "ضخامت"],
+    ["GENRE", "سبک"],
+    ["Genre", "سبک"],
+    ["Genre Not Found", "سبک پیدا نشد"],
+    ["Genres", "سبک‌ها"],
+    ["Go Back", "رفتن به عقب"],
+    ["Go straight to your library when the app starts.", "وقتی برنامه باز می‌شود مستقیم به کتابخانه شما می‌رود."],
+    ["Go to Album", "رفتن به آلبوم"],
+    ["Go to Artist", "رفتن به هنرمند"],
+    ["Go to artist: {}", "رفتن به هنرمند: {}"],
+    ["Hearted songs show up here", "آهنگ‌هایی که علاقه‌مند کنید اینجا نمایش داده می‌شوند"],
+    ["Height", "زیر و بمی بالا"],
+    ["Highest First", "بیشترین زیر و بمی اول"],
+    ["Incomplete or nonstandard WAV file.", "پرونده WAV ناقص یا غیراستاندارد."],
+    ["Intro animation. Click or press Escape to skip.", "پویانمایی آغازین. برای رد شدن کلیک کنید یا Escape را بزنید."],
+    ["Invalid APE tag.", "برچسب APE نامعتبر."],
+    ["Invalid FLAC header.", "سرآیند FLAC نامعتبر."],
+    ["Invalid FLAC metadata block.", "بلوک فراداده FLAC نامعتبر."],
+    ["Invalid ID3 size.", "اندازه ID3 نامعتبر."],
+    ["Invalid MP3 audio extent.", "بازه صوتی MP3 نامعتبر."],
+    ["Invalid MP4 box.", "جعبه MP4 نامعتبر."],
+    ["Invalid WAV chunk.", "قطعه WAV نامعتبر."],
+    ["Invalid WAV padding.", "فاصله‌گذاری WAV نامعتبر."],
+    ["Invalid audio payload.", "محتوای صوتی نامعتبر."],
+    ["Invalid encoded audio sample.", "نمونه صوتی رمزگذاری‌شده نامعتبر."],
+    ["Invalid processing block size.", "اندازه بلوک پردازش نامعتبر."],
+    ["Invalid recovery record.", "رکورد بازیابی نامعتبر."],
+    ["It may have been deleted.", "ممکن است حذف شده باشد."],
+    ["It may have been removed from the library.", "ممکن است از کتابخانه برداشته شده باشد."],
+    ["Jump To", "پرش به"],
+    ["Jump to Letter", "پرش به حرف"],
+    ["Jump to {}", "پرش به {}"],
+    ["Keep Editing", "ادامه ویرایش"],
+    ["Keep Your Processed Audio", "نگه داشتن صدای پردازش‌شده"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "هر دو بمانند. تنظیمات تغییریافته بر پیش‌فرض‌ها مقدم‌اند و فهرست‌ها ترکیب می‌شوند."
+    ],
+    ["Keep this PC's", "نگه داشتن این رایانه"],
+    ["Keep {}", "نگه داشتن {}"],
+    ["Key {}", "کلید {}"],
+    ["Keyboard", "صفحه‌کلید"],
+    ["Keyboard shortcut: {}", "میان‌بر صفحه‌کلید: {}"],
+    ["LIBRARY", "کتابخانه"],
+    ["Language", "زبان"],
+    ["Last Copy", "آخرین نسخه"],
+    ["Least First", "کمترین اول"],
+    ["Least Tracks", "کمترین قطعه"],
+    [
+      "Left-click to seek. Hold right-click and drag to pan when zoomed in.",
+      "برای رد کردن کلیک چپ کنید. هنگام بزرگ‌نمایی، دکمه راست را نگه دارید و بکشید تا جابه‌جا شود."
+    ],
+    ["Length", "طول"],
+    ["Library", "کتابخانه"],
+    ["Licenses", "مجوزها"],
+    ["Licenses page", "صفحه مجوزها"],
+    ["Light", "روشن"],
+    ["Link Speed and Pitch", "پیوند دادن سرعت و گام"],
+    [
+      "Linked: Moving one slider moves the other. Click to unlink.",
+      "پیوندشده: حرکت یکی دیگری را هم حرکت می‌دهد. برای جدا کردن کلیک کنید."
+    ],
+    ["Links and directories cannot be edited.", "پیوندها و کتابخانه‌ها قابل ویرایش نیستند."],
+    ["Load 200 more", "بارگیری ۲۰۰ مورد دیگر"],
+    ["Load {} more", "بارگیری {} مورد دیگر"],
+    ["Load {} more songs", "بارگیری {} آهنگ دیگر"],
+    ["Local recovery storage unavailable", "ذخیره‌ساز بازیابی محلی در دسترس نیست"],
+    ["Longest First", "طولانی‌ترین اول"],
+    ["Loop Selection", "تکرار بخش انتخاب‌شده"],
+    ["Lossless", "بدون اتلاف"],
+    ["Lowest First", "کم‌ترین زیر و بمی اول"],
+    ["Lyrics", "متن آهنگ"],
+    ["MP3 verification could not align encoder padding.", "تأیید MP3 نتوانست فاصله‌گذاری رمزگذار را تطبیق دهد."],
+    ["Make Vaporwave look and sound the way you like", "ظاهر و صدای Vaporwave را به سلیقه خود تنظیم کنید"],
+    ["Malformed audio container.", "محفظه صوتی ناقص."],
+    ["Maximize", "بزرگ کردن"],
+    ["Measuring...", "در حال اندازه‌گیری..."],
+    ["Mellow", "Mellow"],
+    ["Menu", "منو"],
+    ["Merge", "ادغام"],
+    [
+      "Metadata preservation check failed. The original has not been changed.",
+      "بررسی حفظ فراداده ناموفق بود. پرونده اصلی تغییر نکرده است."
+    ],
+    ["Minimize", "کوچک کردن"],
+    ["Mono", "مونو"],
+    ["More", "بیشتر"],
+    ["Most First", "بیشترین اول"],
+    ["Most Played", "بیشترین پخش"],
+    ["Most Tracks", "بیشترین قطعه"],
+    [
+      "Move mode: Up or Down to reorder. Press again to finish.",
+      "حالت جابه‌جایی: برای مرتب‌سازی دوباره بالا یا پایین را بزنید. برای خروج دوباره فعال کنید."
+    ],
+    [
+      "Move this audio file to the Recycle Bin and remove it from your library, queue and playlists?",
+      "این پرونده صوتی به سطل بازیافت منتقل شود و از کتابخانه، صف و فهرست‌های پخش شما برداشته شود؟"
+    ],
+    ["Move to Recycle Bin", "انتقال به سطل بازیافت"],
+    ["Moving file to the Recycle Bin...", "در حال انتقال پرونده به سطل بازیافت..."],
+    ["Music Folders", "پوشه‌های موسیقی"],
+    ["Mute", "بی‌صدا"],
+    ["Mute / Unmute", "بی‌صدا / صدادار"],
+    ["Mute Preview", "بی‌صدا کردن پیش‌نمایش"],
+    ["My equaliser presets", "پیش‌تنظیم‌های اکولایزر من"],
+    ["My presets", "پیش‌تنظیم‌های من"],
+    ["My presets: {}", "پیش‌تنظیم‌های من: {}"],
+    ["Name", "نام"],
+    ["Navigation", "پیمایش"],
+    ["Neighbour Blend", "ترکیب همسایه‌ها"],
+    ["New Playlist", "فهرست پخش جدید"],
+    ["New Playlist...", "فهرست پخش جدید..."],
+    [
+      "New copy saved with local MP3 peak protection. Your original is unchanged.",
+      "نسخه جدید با محافظت از قله‌های محلی MP3 ذخیره شد. پرونده اصلی شما تغییر نکرده است."
+    ],
+    ["New copy saved. Your original is unchanged.", "نسخه جدید ذخیره شد. پرونده اصلی شما تغییر نکرده است."],
+    ["Newest First", "جدیدترین اول"],
+    ["Next", "بعدی"],
+    ["Next Track", "قطعه بعدی"],
+    ["Next song", "آهنگ بعدی"],
+    ["Nightcore", "Nightcore"],
+    ["No Favourites Yet", "هنوز علاقه‌مندی‌ای نیست"],
+    ["No Lyrics for This Song", "متنی برای این آهنگ نیست"],
+    ["No Playlists Yet", "هنوز فهرست پخشی نیست"],
+    ["No Songs Match", "آهنگ مطابقی نیست"],
+    [
+      "No button was pressed. Choose a command to try again.",
+      "دکمه‌ای فشرده نشد. فرمانی انتخاب کنید و دوباره تلاش کنید."
+    ],
+    ["No changes yet.", "هنوز تغییری نیست."],
+    [
+      "No edits have been made. You can still save a lossless copy as FLAC or WAV.",
+      "هنوز ویرایشی انجام نشده است. همچنان می‌توانید نسخه بدون اتلاف را با قالب FLAC یا WAV ذخیره کنید."
+    ],
+    [
+      "No folders yet. Add the folder that holds your music.",
+      "هنوز پوشه‌ای نیست. پوشه‌ای را که موسیقی شما در آن است اضافه کنید."
+    ],
+    ["No network tracks are waiting to be restored.", "هیچ قطعه شبکه‌ای در انتظار بازیابی نیست."],
+    ["No playable audio files found", "پرونده صوتی قابل پخشی پیدا نشد"],
+    ["No playlists yet", "هنوز فهرست پخشی نیست"],
+    ["Normal", "عادی"]
+  ]
+}

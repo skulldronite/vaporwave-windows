@@ -1,0 +1,333 @@
+{
+  "strings": [
+    [
+      "\"{}\" will be deleted. Your songs stay in the library.",
+      "„{}\" wird gelöscht. Deine Songs bleiben in der Bibliothek."
+    ],
+    ["(missing file)", "(Datei fehlt)"],
+    ["+ Add key", "+ Taste hinzufügen"],
+    ["A cleared field did not save correctly.", "Ein geleertes Feld wurde nicht korrekt gespeichert."],
+    [
+      "A file already exists at the original location. Nothing was overwritten.",
+      "Am ursprünglichen Ort existiert bereits eine Datei. Es wurde nichts überschrieben."
+    ],
+    ["A music player for your own audio files", "Ein Musikplayer für deine eigenen Audiodateien"],
+    ["A playlist with that name already exists", "Eine Playlist mit diesem Namen existiert bereits"],
+    ["A to Z", "A bis Z"],
+    ["ALBUM", "ALBUM"],
+    ["ARTIST", "KÜNSTLER"],
+    ["Accent Colour", "Akzentfarbe"],
+    ["Add Folder", "Ordner hinzufügen"],
+    ["Add Music Folder", "Musikordner hinzufügen"],
+    ["Add a key for {}", "Taste für {} hinzufügen"],
+    ["Add some music to your library first.", "Füge zuerst Musik zu deiner Bibliothek hinzu."],
+    ["Add some songs first", "Füge zuerst ein paar Songs hinzu"],
+    [
+      "Add the folder that holds your music, or drop audio files onto the window.",
+      "Füge den Ordner mit deiner Musik hinzu oder ziehe Audiodateien in das Fenster."
+    ],
+    ["Add to Favourites", "Zu Favoriten hinzufügen"],
+    ["Add to Playlist", "Zu Playlist hinzufügen"],
+    ["Add to Queue", "Zur Warteschlange hinzufügen"],
+    [
+      "Add your music folder in Settings and your library will fill in.",
+      "Füge deinen Musikordner in den Einstellungen hinzu, dann füllt sich deine Bibliothek."
+    ],
+    ["Added to queue", "Zur Warteschlange hinzugefügt"],
+    [
+      "Added to queue: {} song|Added to queue: {} songs",
+      [
+        "Zur Warteschlange hinzugefügt: {} Song",
+        "Zur Warteschlange hinzugefügt: {} Songs"
+      ]
+    ],
+    ["Added to the queue", "Zur Warteschlange hinzugefügt"],
+    ["Added to {}", "Zu {} hinzugefügt"],
+    ["Album", "Album"],
+    ["Album Art Colours", "Cover-Farben"],
+    ["Album Art Colours on the Player Bar", "Cover-Farben in der Player-Leiste"],
+    ["Album Artist", "Albumkünstler"],
+    ["Album Not Found", "Album nicht gefunden"],
+    ["Album Order", "Albumreihenfolge"],
+    ["Albums", "Alben"],
+    ["All Songs", "Alle Songs"],
+    ["All artwork cache cleared", "Cover-Cache vollständig geleert"],
+    ["All files", "Alle Dateien"],
+    ["Already in {}", "Bereits in {}"],
+    ["Alternative", "Alternative"],
+    [
+      "An audio export is already running. Wait for it or cancel it first.",
+      "Es läuft bereits ein Audioexport. Warte, bis er fertig ist, oder brich ihn zuerst ab."
+    ],
+    [
+      "An audio export is already running. You can cancel it below the search bar.",
+      "Es läuft bereits ein Audioexport. Du kannst ihn unter der Suchleiste abbrechen."
+    ],
+    ["Appearance", "Darstellung"],
+    ["Artist", "Künstler"],
+    ["Artist Not Found", "Künstler nicht gefunden"],
+    ["Artist album sections", "Albumabschnitte des Künstlers"],
+    ["Artist albums", "Alben des Künstlers"],
+    ["Artists", "Künstler"],
+    ["Artwork Cache", "Cover-Cache"],
+    ["Artwork preservation check failed.", "Die Prüfung zur Cover-Erhaltung ist fehlgeschlagen."],
+    ["Artwork verification failed.", "Die Cover-Überprüfung ist fehlgeschlagen."],
+    ["Audio Copy", "Audiokopie"],
+    ["Audio Export Progress", "Fortschritt des Audioexports"],
+    ["Audio Files", "Audiodateien"],
+    ["Audio copy saved", "Audiokopie gespeichert"],
+    ["Audio file", "Audiodatei"],
+    [
+      "Audio preservation check failed. The original has not been changed.",
+      "Die Prüfung zur Audio-Erhaltung ist fehlgeschlagen. Das Original wurde nicht verändert."
+    ],
+    ["Audio processing produced an invalid sample.", "Die Audioverarbeitung hat einen ungültigen Abtastwert erzeugt."],
+    ["Audio verification failed.", "Die Audio-Überprüfung ist fehlgeschlagen."],
+    ["Back", "Zurück"],
+    ["Back / Cancel", "Zurück / Abbrechen"],
+    ["Back 5 seconds", "5 Sekunden zurück"],
+    ["Back Up...", "Sichern..."],
+    ["Back to Queue", "Zurück zur Warteschlange"],
+    ["Backing Up", "Sicherung läuft"],
+    ["Backspace", "Rücktaste"],
+    ["Backup", "Sicherung"],
+    ["Backup restored.", "Sicherung wiederhergestellt."],
+    [
+      "Backup restored. Songs not found on this PC: {}",
+      "Sicherung wiederhergestellt. Auf diesem PC nicht gefundene Titel: {}"
+    ],
+    ["Backup saved.", "Sicherung gespeichert."],
+    ["Bars", "Balken"],
+    ["Bass Boost", "Bassverstärkung"],
+    ["Blend Width", "Mischbreite"],
+    [
+      "Blend colours across the visualizer. Turn off to use shades of your accent colour.",
+      "Mischt die Farben über den Visualizer. Ausschalten, um Schattierungen deiner Akzentfarbe zu verwenden."
+    ],
+    ["Cache: Unlimited", "Cache: unbegrenzt"],
+    ["Cache: {}", "Cache: {}"],
+    ["Cached artwork size", "Größe des Cover-Caches"],
+    [
+      "Cached artwork will be rebuilt as you browse. Your music, library, playlists and settings are kept.",
+      {"parts": [
+        "Zwischengespeicherte Cover werden beim Stöbern neu aufgebaut. Deine Musik, Bibliothek, Playlists und ",
+        "Einstellungen bleiben erhalten."
+      ]}
+    ],
+    ["Cancel", "Abbrechen"],
+    ["Cancel Export", "Export abbrechen"],
+    ["Cancelling export...", "Export wird abgebrochen ..."],
+    ["Change Artwork", "Cover ändern"],
+    ["Change Artwork...", "Cover ändern ..."],
+    ["Change button for {}", "Taste für {} ändern"],
+    ["Changes are saved into the audio file.", "Änderungen werden in der Audiodatei gespeichert."],
+    [
+      {"parts": [
+        "Changes take effect when you choose Save. Player-only bindings keep their context; text fields and ",
+        "control navigation remain protected."
+      ]},
+      {"parts": [
+        "Änderungen werden wirksam, wenn du auf Speichern klickst. Nur-Player-Belegungen behalten ihren Kontext; ",
+        "Textfelder und die Steuerung per Controller bleiben geschützt."
+      ]}
+    ],
+    [
+      "Changes tempo and pitch without changing the other.",
+      "Ändert Tempo und Tonhöhe, ohne die jeweils andere zu verändern."
+    ],
+    ["Channels", "Kanäle"],
+    [
+      "Check the trim range, channel count, speed and pitch.",
+      "Prüfe Schnittbereich, Kanalanzahl, Geschwindigkeit und Tonhöhe."
+    ],
+    ["Checking MP3 Peaks", "MP3-Spitzen werden geprüft"],
+    ["Checking MP3 peaks...", "MP3-Spitzen werden geprüft ..."],
+    ["Choose Mellow or Slowed", "Wähle Mellow oder Verlangsamt"],
+    ["Choose Rush or Nightcore", "Wähle Rush oder Nightcore"],
+    ["Choose Vaporwave for audio files in Windows.", "Wähle Vaporwave für Audiodateien in Windows."],
+    ["Choose What to Keep", "Auswählen, was bleibt"],
+    [
+      {"parts": [
+        "Choose a command, then press the button you want for it. If that button already has a job, the two ",
+        "commands trade places. The D-pad and left stick always move around."
+      ]},
+      {"parts": [
+        "Wähle einen Befehl und drücke dann die gewünschte Taste dafür. Hat diese Taste bereits eine Funktion, ",
+        "tauschen die beiden Befehle die Plätze. Steuerkreuz und linker Stick dienen immer zur Navigation."
+      ]}
+    ],
+    [
+      {"parts": [
+        "Choose a key to replace it, or add an alternative. Escape cancels key capture. Seek: 5 seconds per ",
+        "press, 2-second steps while held. Volume: 5% steps."
+      ]},
+      {"parts": [
+        "Wähle eine Taste, um sie zu ersetzen, oder füge eine Alternative hinzu. Escape bricht die ",
+        "Tastenerfassung ab. Vorspulen: 5 Sekunden pro Druck, 2-Sekunden-Schritte bei gedrückter Taste. ",
+        "Lautstärke: 5-%-Schritte."
+      ]}
+    ],
+    [
+      "Choose a new filename. Existing files are never overwritten.",
+      "Wähle einen neuen Dateinamen. Vorhandene Dateien werden nie überschrieben."
+    ],
+    [
+      "Choose a preset, then adjust its speed and pitch.",
+      "Wähle eine Voreinstellung und passe dann Geschwindigkeit und Tonhöhe an."
+    ],
+    [
+      "Choose a start before the end, within the track duration.",
+      "Wähle einen Start vor dem Ende, innerhalb der Titeldauer."
+    ],
+    ["Choose a visualizer profile", "Visualizer-Profil wählen"],
+    ["Choose an image...", "Bild auswählen ..."],
+    [
+      "Choose another key. Modifier-only and reserved system keys stay available.",
+      "Wähle eine andere Taste. Reine Modifikatortasten und reservierte Systemtasten bleiben verfügbar."
+    ],
+    ["Choose audio files to play", "Audiodateien zum Abspielen auswählen"],
+    ["Choose from the songs in this playlist", "Aus den Songs dieser Playlist wählen"],
+    ["Choose the language Vaporwave uses.", "Wähle die Sprache, die Vaporwave verwendet."],
+    ["Choose the maximum artwork cache stored on disk", "Maximale Größe des Cover-Caches auf der Festplatte wählen"],
+    ["Choose the part to keep.", "Wähle den Teil, der erhalten bleiben soll."],
+    ["Classical", "Klassik"],
+    ["Clear", "Leeren"],
+    ["Clear Cache", "Cache leeren"],
+    ["Clear Upcoming", "Nächste leeren"],
+    ["Clear artwork cache?", "Cover-Cache leeren?"],
+    [
+      "Clear cached artwork; keep your music, playlists and settings",
+      "Leert zwischengespeicherte Cover; Musik, Playlists und Einstellungen bleiben erhalten"
+    ],
+    ["Clear search", "Suche löschen"],
+    ["Click to change this key", "Klicken, um diese Taste zu ändern"],
+    ["Click to reverse the order", "Klicken, um die Reihenfolge umzukehren"],
+    ["Close", "Schließen"],
+    ["Close Lyrics", "Songtext schließen"],
+    ["Close Now Playing", "Now Playing schließen"],
+    ["Close Transformer", "Transformer schließen"],
+    ["Close panel", "Bereich schließen"],
+    ["Close the full-screen player", "Vollbild-Player schließen"],
+    ["Close track editor", "Titel-Editor schließen"],
+    ["Close track information", "Titelinformationen schließen"],
+    ["Colour", "Farbe"],
+    ["Colour as hex", "Farbe als Hex"],
+    ["Content", "Inhalt"],
+    ["Context Menu", "Kontextmenü"],
+    ["Controller", "Controller"],
+    ["Controller button: {}", "Controller-Taste: {}"],
+    ["Controller buttons saved", "Controller-Tasten gespeichert"],
+    ["Copy Path", "Pfad kopieren"],
+    [
+      "Copy saved. Some processed peaks exceeded full scale and were clipped.",
+      "Kopie gespeichert. Einige verarbeitete Spitzen überschritten den Vollaussteuerungspegel und wurden begrenzt."
+    ],
+    [
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Use, modify and redistribute Vaporwave's original ",
+        "source code, including in closed-source products, under the conditions below. Third-party components ",
+        "retain their own licenses."
+      ]},
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Der ursprüngliche Quellcode von Vaporwave darf ",
+        "unter den folgenden Bedingungen verwendet, verändert und weitergegeben werden, auch in ",
+        "Closed-Source-Produkten. Komponenten von Drittanbietern behalten ihre eigenen Lizenzen."
+      ]}
+    ],
+    ["Could not copy path", "Pfad konnte nicht kopiert werden"],
+    ["Could not copy text", "Text konnte nicht kopiert werden"],
+    ["Could not create a file in the destination folder.", "Im Zielordner konnte keine Datei erstellt werden."],
+    ["Could not create a temporary file identity.", "Eine temporäre Dateikennung konnte nicht erstellt werden."],
+    [
+      "Could not create a working copy beside the audio file. Check free space and folder permissions.",
+      {"parts": [
+        "Neben der Audiodatei konnte keine Arbeitskopie erstellt werden. Prüfe den freien Speicherplatz und die ",
+        "Ordnerberechtigungen."
+      ]}
+    ],
+    ["Could not create an export identity.", "Eine Exportkennung konnte nicht erstellt werden."],
+    [
+      "Could not delete this file. Nothing was removed from your library.",
+      "Diese Datei konnte nicht gelöscht werden. Aus deiner Bibliothek wurde nichts entfernt."
+    ],
+    [
+      "Could not delete this track. Nothing was removed from your library.",
+      "Dieser Titel konnte nicht gelöscht werden. Aus deiner Bibliothek wurde nichts entfernt."
+    ],
+    [
+      "Could not encode or write the exported audio.",
+      "Das exportierte Audio konnte nicht kodiert oder geschrieben werden."
+    ],
+    [
+      "Could not finish saving. Check the folder and choose a new filename.",
+      "Das Speichern konnte nicht abgeschlossen werden. Prüfe den Ordner und wähle einen neuen Dateinamen."
+    ],
+    [
+      "Could not flush the replacement file to disk.",
+      "Die Ersatzdatei konnte nicht auf den Datenträger geschrieben werden."
+    ],
+    ["Could not format a temporary file identity.", "Eine temporäre Dateikennung konnte nicht formatiert werden."],
+    ["Could not initialise audio verification.", "Die Audio-Überprüfung konnte nicht initialisiert werden."],
+    ["Could not inspect the audio file.", "Die Audiodatei konnte nicht untersucht werden."],
+    ["Could not inspect the network file.", "Die Netzwerkdatei konnte nicht untersucht werden."],
+    [
+      "Could not move this file to the Recycle Bin. The original was kept.",
+      "Diese Datei konnte nicht in den Papierkorb verschoben werden. Das Original blieb erhalten."
+    ],
+    ["Could not name the export.", "Der Export konnte nicht benannt werden."],
+    ["Could not open the network file for deletion.", "Die Netzwerkdatei konnte nicht zum Löschen geöffnet werden."],
+    ["Could not open the new copy for metadata.", "Die neue Kopie konnte für die Metadaten nicht geöffnet werden."],
+    [
+      "Could not open the preview audio output. Main playback is unchanged.",
+      "Der Audioausgang der Vorschau konnte nicht geöffnet werden. Die Hauptwiedergabe bleibt unverändert."
+    ],
+    ["Could not open the source audio.", "Das Quellaudio konnte nicht geöffnet werden."],
+    ["Could not open the working copy.", "Die Arbeitskopie konnte nicht geöffnet werden."],
+    ["Could not permanently delete the network file.", "Die Netzwerkdatei konnte nicht endgültig gelöscht werden."],
+    ["Could not read audio for verification.", "Das Audio für die Überprüfung konnte nicht gelesen werden."],
+    [
+      "Could not read preview audio. Main playback is unchanged.",
+      "Das Vorschau-Audio konnte nicht gelesen werden. Die Hauptwiedergabe bleibt unverändert."
+    ],
+    ["Could not read the complete audio container.", "Der vollständige Audiocontainer konnte nicht gelesen werden."],
+    ["Could not read the preview audio.", "Das Vorschau-Audio konnte nicht gelesen werden."],
+    ["Could not read the source audio.", "Das Quellaudio konnte nicht gelesen werden."],
+    ["Could not read the waveform audio.", "Das Wellenform-Audio konnte nicht gelesen werden."],
+    ["Could not reopen the source audio.", "Das Quellaudio konnte nicht erneut geöffnet werden."],
+    [
+      "Could not restore to the original location. Nothing was overwritten.",
+      "Die Wiederherstellung am ursprünglichen Ort ist fehlgeschlagen. Es wurde nichts überschrieben."
+    ],
+    ["Could not save metadata to the new copy.", "Die Metadaten konnten nicht in der neuen Kopie gespeichert werden."],
+    ["Could not save the backup there.", "Die Sicherung konnte dort nicht gespeichert werden."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "Die aktuelle Einrichtung konnte nicht zuerst gespeichert werden. Nichts wurde geändert."
+    ],
+    ["Could not save the working copy.", "Die Arbeitskopie konnte nicht gespeichert werden."],
+    ["Could not seek to the source start.", "Der Anfang der Quelle konnte nicht angesprungen werden."],
+    ["Could not seek to the trim start.", "Der Schnittanfang konnte nicht angesprungen werden."],
+    ["Could not show this file in File Explorer", "Diese Datei konnte nicht im Datei-Explorer angezeigt werden"],
+    ["Could not start restoring this track.", "Die Wiederherstellung dieses Titels konnte nicht gestartet werden."],
+    ["Could not verify the encoded MP3 copy.", "Die kodierte MP3-Kopie konnte nicht überprüft werden."],
+    [
+      "Could not verify the restored copy. The recovery copy was kept.",
+      "Die wiederhergestellte Kopie konnte nicht überprüft werden. Die Wiederherstellungskopie blieb erhalten."
+    ],
+    ["Couldn't open that file", "Diese Datei konnte nicht geöffnet werden"],
+    ["Couldn't play \"{}\"", "„{}\" konnte nicht abgespielt werden"],
+    ["Create", "Erstellen"],
+    ["Create an empty playlist", "Leere Playlist erstellen"],
+    [
+      "Create one here, or use \"Add to playlist\" on any song.",
+      "Erstelle hier eine oder nutze „Zu Playlist hinzufügen\" bei einem beliebigen Song."
+    ],
+    ["Created \"{}\"", "„{}\" erstellt"],
+    ["Crop Artwork", "Cover zuschneiden"],
+    ["Custom", "Benutzerdefiniert"],
+    ["Customize Controller", "Controller anpassen"],
+    ["Customize Shortcuts", "Tastenkürzel anpassen"],
+    ["Dark", "Dunkel"],
+    ["Date Added", "Hinzugefügt am"]
+  ]
+}

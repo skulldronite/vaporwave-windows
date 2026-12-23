@@ -37,7 +37,7 @@ struct TextKey {
   }
 };
 
-inline const TextKeyView& ViewOf(const TextKeyView& v) {
+inline TextKeyView ViewOf(const TextKeyView& v) {
   return v;
 }
 inline TextKeyView ViewOf(const TextKey& k) {
@@ -51,7 +51,7 @@ struct TextKeyHash {
     TextKeyView const v = ViewOf(key);
     std::size_t h = std::hash<std::wstring_view>{}(v.text);
     auto const mix = [&h](std::uint64_t x) {
-      h ^= static_cast<std::size_t>(x) + 0x9e3779b97f4a7c15ull + (h << 6) + (h >> 2);
+      h ^= static_cast<std::size_t>(x) + 0x9e3779b97f4a7c15ull + (h << 6U) + (h >> 2U);
     };
     mix(std::hash<std::wstring_view>{}(v.family));
     mix(static_cast<std::uint32_t>(v.size));
@@ -60,7 +60,7 @@ struct TextKeyHash {
     mix(static_cast<std::uint32_t>(v.maxWidth));
     mix(static_cast<std::uint32_t>(v.maxHeight));
     mix(static_cast<std::uint32_t>(v.weight));
-    mix((std::uint64_t{v.maxLines} << 16) | (std::uint64_t{v.align} << 8) | (v.trim ? 1u : 0u));
+    mix((std::uint64_t{v.maxLines} << 16U) | (std::uint64_t{v.align} << 8U) | (v.trim ? 1u : 0u));
     return h;
   }
 };
@@ -72,8 +72,8 @@ struct TextKeyEqual {
     TextKeyView const x = ViewOf(a), y = ViewOf(b);
     return x.size == y.size && x.lineHeight == y.lineHeight && x.tracking == y.tracking &&
            x.maxWidth == y.maxWidth && x.maxHeight == y.maxHeight && x.weight == y.weight &&
-           x.maxLines == y.maxLines && x.align == y.align && x.trim == y.trim &&
-           x.text == y.text && x.family == y.family;
+           x.maxLines == y.maxLines && x.align == y.align && x.trim == y.trim && x.text == y.text &&
+           x.family == y.family;
   }
 };
 

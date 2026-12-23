@@ -17,7 +17,9 @@ class PresetButton : public Widget {
   void setActive(bool active);
   void setLabel(std::wstring label) {
     if (m_label == label) return;
-    m_label = std::move(label); a11y.name = m_label; invalidateLayout();
+    m_label = std::move(label);
+    a11y.name = m_label;
+    invalidateLayout();
   }
   void setCompact(bool compact);  // a lower tile with smaller text
   void setDot(Color c);           // a colour dot in front of the label

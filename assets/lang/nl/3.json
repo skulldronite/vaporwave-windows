@@ -1,0 +1,273 @@
+{
+  "strings": [
+    ["Normal Speed", "Normale snelheid"],
+    [
+      "Not linked: Speed and pitch move separately. Click to link.",
+      "Niet gekoppeld: snelheid en toonhoogte bewegen apart. Klik om te koppelen."
+    ],
+    ["Nothing Here Yet", "Hier is nog niets"],
+    ["Nothing Playing", "Er wordt niets afgespeeld"],
+    ["Nothing Yet", "Nog niets"],
+    [
+      "Nothing found for \"{}\". Try fewer or different words.",
+      "Niets gevonden voor \"{}\". Probeer minder of andere woorden."
+    ],
+    ["Now Playing", "Now Playing"],
+    [
+      "Now Playing takes its accent from the song's cover.",
+      "Now Playing neemt zijn accent over van de hoes van het nummer."
+    ],
+    ["Now playing", "Nu aan het afspelen"],
+    ["Off", "Uit"],
+    ["Oldest First", "Oudste eerst"],
+    ["Only individual audio files can be deleted.", "Alleen losse audiobestanden kunnen worden verwijderd."],
+    [
+      "Only network files can be permanently deleted here.",
+      "Alleen netwerkbestanden kunnen hier permanent worden verwijderd."
+    ],
+    ["Only standard RIFF WAV files can be edited.", "Alleen standaard RIFF WAV-bestanden kunnen worden bewerkt."],
+    ["Open", "Openen"],
+    ["Open Audio Files", "Audiobestanden openen"],
+    ["Open Data Folder", "Gegevensmap openen"],
+    ["Open Files", "Bestanden openen"],
+    ["Open Files...", "Bestanden openen..."],
+    ["Open Now Playing", "Now Playing openen"],
+    ["Open the full-screen player", "Volledigschermspeler openen"],
+    ["Opens submenu", "Opent een submenu"],
+    ["Original", "Origineel"],
+    ["PLAYLIST", "AFSPEELLIJST"],
+    ["Parts of Windows (used, Not Included)", "Onderdelen van Windows (gebruikt, niet meegeleverd)"],
+    ["Path", "Pad"],
+    ["Path Copied", "Pad gekopieerd"],
+    ["Pause", "Pauze"],
+    ["Pause (Anywhere)", "Pauze (overal)"],
+    [
+      "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
+      {"parts": [
+        "Dit audiobestand permanent van de netwerkschijf verwijderen en uit je bibliotheek, wachtrij en ",
+        "afspeellijsten halen?"
+      ]}
+    ],
+    ["Permanently delete track?", "Nummer permanent verwijderen?"],
+    ["Permanently deleting the network file...", "Netwerkbestand wordt permanent verwijderd..."],
+    ["Pick a Song's Cover", "Kies de hoes van een nummer"],
+    ["Pick a song to start", "Kies een nummer om te beginnen"],
+    [
+      "Picture to crop. Drag to move, scroll to zoom.",
+      "Afbeelding om bij te snijden. Sleep om te verplaatsen, scroll om te zoomen."
+    ],
+    ["Pictures", "Afbeeldingen"],
+    ["Pitch", "Toonhoogte"],
+    ["Play", "Afspelen"],
+    ["Play / Pause", "Afspelen / Pauze"],
+    ["Play Copy", "Kopie afspelen"],
+    ["Play Last Saved Copy", "Laatst opgeslagen kopie afspelen"],
+    ["Play Next", "Hierna afspelen"],
+    ["Play Preview", "Voorbeeld afspelen"],
+    ["Play a random song and keep shuffling", "Speelt een willekeurig nummer af en blijft shuffelen"],
+    ["Play all", "Alles afspelen"],
+    ["Play files without adding a music folder.", "Speel bestanden af zonder een muziekmap toe te voegen."],
+    ["Play most played", "Meest afgespeelde afspelen"],
+    ["Play some songs and they will show up here.", "Speel een paar nummers af en ze verschijnen hier."],
+    [
+      "Play the last saved copy; your current edits are not saved",
+      "Speelt de laatst opgeslagen kopie af; je huidige bewerkingen worden niet opgeslagen"
+    ],
+    [
+      "Play the saved copy without applying effects again",
+      "Speelt de opgeslagen kopie af zonder de effecten opnieuw toe te passen"
+    ],
+    ["Play your whole library in a random order", "Speelt je hele bibliotheek in willekeurige volgorde af"],
+    ["Play {}", "{} afspelen"],
+    ["Playback", "Afspelen"],
+    ["Playback Effects", "Afspeeleffecten"],
+    ["Playback Presets", "Afspeelpresets"],
+    ["Player", "Speler"],
+    ["Player Only", "Alleen speler"],
+    ["Playing next", "Hierna"],
+    ["Playing next: {} song|Playing next: {} songs", ["Hierna: {} nummer", "Hierna: {} nummers"]],
+    [
+      "Playing the saved copy. Your original is unchanged.",
+      "De opgeslagen kopie wordt afgespeeld. Je origineel is ongewijzigd."
+    ],
+    ["Playing {}", "{} wordt afgespeeld"],
+    ["Playing {} files", "{} bestanden worden afgespeeld"],
+    ["Playlist Name", "Naam van afspeellijst"],
+    ["Playlist Not Found", "Afspeellijst niet gevonden"],
+    ["Playlist Order", "Volgorde van afspeellijst"],
+    ["Playlist artwork updated", "Hoes van afspeellijst bijgewerkt"],
+    ["Playlist deleted", "Afspeellijst verwijderd"],
+    ["Playlist picture: {}", "Afspeellijstafbeelding: {}"],
+    ["Playlists", "Afspeellijsten"],
+    [
+      "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
+      "Speelt geluid af via je audioapparaat en decodeert MP3, FLAC en WAV."
+    ],
+    ["Please Read", "Lees dit even"],
+    ["Pop", "Pop"],
+    ["Position", "Positie"],
+    ["Preparing and verifying a safe replacement...", "Een veilige vervanging wordt voorbereid en geverifieerd..."],
+    ["Preparing the saved copy for playback...", "De opgeslagen kopie wordt voorbereid voor afspelen..."],
+    ["Preset Name", "Presetnaam"],
+    ["Preset Pitch", "Toonhoogte van preset"],
+    ["Preset Speed", "Snelheid van preset"],
+    ["Preset colour", "Kleur van preset"],
+    ["Press a controller button for {}. Escape cancels.", "Druk op een controllerknop voor {}. Escape annuleert."],
+    ["Press a key for {}. Escape cancels.", "Druk op een toets voor {}. Escape annuleert."],
+    ["Preview", "Voorbeeld"],
+    ["Preview Volume", "Volume van voorbeeld"],
+    [
+      "Preview your edits, then save a new copy.",
+      "Bekijk een voorbeeld van je bewerkingen en sla dan een nieuwe kopie op."
+    ],
+    ["Previous", "Vorige"],
+    ["Previous Track", "Vorig nummer"],
+    ["Previous song", "Vorig nummer"],
+    ["Processed", "Verwerkt"],
+    [
+      "Put a .lrc file with the same name next to the song, or embed lyrics in its tags.",
+      "Zet een .lrc-bestand met dezelfde naam naast het nummer of sluit de songtekst in de tags in."
+    ],
+    ["Queue", "Wachtrij"],
+    ["Queue and lyrics", "Wachtrij en songteksten"],
+    ["Reading file metadata...", "Bestandsmetagegevens worden gelezen..."],
+    ["Reading your songs. This can take a moment.", "Je nummers worden gelezen. Dit kan even duren."],
+    [
+      "Reads and writes the app's settings, library cache and playlists.",
+      "Leest en schrijft de instellingen, de bibliotheekcache en de afspeellijsten van de app."
+    ],
+    [
+      {"parts": [
+        "Reads and writes track metadata. Unmodified source and its bundled UTF8-CPP license are included in the ",
+        "licenses folder."
+      ]},
+      {"parts": [
+        "Leest en schrijft nummermetagegevens. De ongewijzigde bron en de meegeleverde UTF8-CPP-licentie staan ",
+        "in de licentiemap."
+      ]}
+    ],
+    ["Rebuild", "Opnieuw opbouwen"],
+    ["Rebuild from Scratch", "Helemaal opnieuw opbouwen"],
+    ["Rebuild library?", "Bibliotheek opnieuw opbouwen?"],
+    ["Rebuilding the library...", "Bibliotheek wordt opnieuw opgebouwd..."],
+    ["Recent Searches", "Recente zoekopdrachten"],
+    ["Recently Added", "Onlangs toegevoegd"],
+    ["Recently Played", "Onlangs afgespeeld"],
+    ["Recording Date", "Opnamedatum"],
+    ["Recording Date (YYYY-MM-DD)", "Opnamedatum (JJJJ-MM-DD)"],
+    ["Recovery copy: Windows Recycle Bin", "Herstelkopie: Prullenbak van Windows"],
+    ["Recovery copy: local recovery folder", "Herstelkopie: lokale herstelmap"],
+    ["Recovery copy: {}", "Herstelkopie: {}"],
+    ["Recovery identifier failed", "Herstel-ID mislukt"],
+    ["Recovery storage must be on a local fixed drive", "De herstelopslag moet op een lokale vaste schijf staan"],
+    ["Remove", "Verwijderen"],
+    ["Remove Artwork", "Hoes verwijderen"],
+    ["Remove folder", "Map verwijderen"],
+    ["Remove folder {}", "Map {} verwijderen"],
+    ["Remove from Favourites", "Verwijderen uit favorieten"],
+    ["Remove from This Playlist", "Verwijderen uit deze afspeellijst"],
+    ["Remove from queue", "Verwijderen uit wachtrij"],
+    ["Rename", "Hernoemen"],
+    ["Rename \"{}\"...", "\"{}\" hernoemen..."],
+    ["Rename Playlist", "Afspeellijst hernoemen"],
+    ["Rename Preset", "Preset hernoemen"],
+    ["Reorder queue item", "Wachtrij-item herordenen"],
+    ["Repeat", "Herhalen"],
+    ["Repeat all", "Alles herhalen"],
+    ["Repeat off", "Herhalen uit"],
+    ["Repeat one", "Eén herhalen"],
+    ["Repeat the selected region during preview.", "Herhaalt het geselecteerde gebied tijdens het voorbeeld."],
+    ["Replace", "Vervangen"],
+    ["Rescan", "Opnieuw scannen"],
+    ["Reset", "Resetten"],
+    [
+      "Reset all preview and full-screen settings for {} to factory defaults?",
+      "Alle voorbeeld- en volledigscherminstellingen voor {} terugzetten naar de fabrieksinstellingen?"
+    ],
+    ["Reset to Factory", "Terugzetten naar fabrieksinstellingen"],
+    ["Reset visualizer profile?", "Visualizerprofiel resetten?"],
+    ["Reset {}", "{} resetten"],
+    ["Resonance", "Resonantie"],
+    ["Restore", "Herstellen"],
+    ["Restore Backup", "Back-up terugzetten"],
+    ["Restore Defaults", "Standaardwaarden herstellen"],
+    ["Restore FX Studio", "FX Studio herstellen"],
+    ["Restore Previous Session", "Vorige sessie herstellen"],
+    [
+      "Restore could not finish. The recovery copy was kept.",
+      "Herstellen kon niet worden voltooid. De herstelkopie is behouden."
+    ],
+    [
+      "Restore existing network recovery copies from earlier versions.",
+      "Herstelt bestaande netwerkherstelkopieën van eerdere versies."
+    ],
+    [
+      {"parts": [
+        "Restore recovery copies saved by earlier versions to their original location. New network deletions are ",
+        "permanent. Existing files are never overwritten."
+      ]},
+      {"parts": [
+        "Herstelt herstelkopieën die door eerdere versies zijn opgeslagen naar hun oorspronkelijke locatie. ",
+        "Nieuwe netwerkverwijderingen zijn permanent. Bestaande bestanden worden nooit overschreven."
+      ]}
+    ],
+    [
+      "Restore this profile as it was when the app last closed",
+      "Herstelt dit profiel zoals het was toen de app voor het laatst werd gesloten"
+    ],
+    ["Restore to the original network location", "Herstellen naar de oorspronkelijke netwerklocatie"],
+    ["Restore...", "Terugzetten..."],
+    ["Restoring and verifying the track...", "Nummer wordt hersteld en geverifieerd..."],
+    ["Results for \"{}\"", "Resultaten voor \"{}\""],
+    ["Return to Editor", "Terug naar editor"],
+    ["Reverse Order", "Volgorde omkeren"],
+    ["Rise", "Stijging"],
+    ["Rock", "Rock"],
+    ["Rotate 180 degrees", "180 graden draaien"],
+    ["Rotate 90 degrees", "90 graden draaien"],
+    ["Rush", "Rush"],
+    ["Save", "Opslaan"],
+    ["Save New Audio Copy", "Nieuwe audiokopie opslaan"],
+    ["Save New Copy", "Nieuwe kopie opslaan"],
+    ["Save Preset", "Preset opslaan"],
+    ["Save Presets", "Presets opslaan"],
+    ["Save This Copy as FLAC?", "Deze kopie opslaan als FLAC?"],
+    ["Save This Copy as MP3?", "Deze kopie opslaan als MP3?"],
+    ["Save Track", "Nummer opslaan"],
+    ["Save Your Changes?", "Wijzigingen opslaan?"],
+    ["Save a Lossless Copy", "Een verliesvrije kopie opslaan"],
+    [
+      "Save a new copy with playback effects. Your original stays unchanged.",
+      "Slaat een nieuwe kopie op met afspeeleffecten. Je origineel blijft ongewijzigd."
+    ],
+    [
+      "Save a smaller copy as MP3, or keep {} for full-quality audio.",
+      "Sla een kleinere kopie op als MP3 of behoud {} voor audio in volle kwaliteit."
+    ],
+    ["Save as FLAC", "Opslaan als FLAC"],
+    ["Save as MP3", "Opslaan als MP3"],
+    ["Save as WAV", "Opslaan als WAV"],
+    ["Save current sound as...", "Huidig geluid opslaan als..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "Bewaar alle instellingen, afspeellijsten en favorieten in een bestand voor een andere pc."
+    ],
+    ["Saving...", "Opslaan..."],
+    ["Scanning your library...", "Je bibliotheek wordt gescand..."],
+    ["Scanning your music...", "Je muziek wordt gescand..."],
+    ["Scanning {}...", "{} wordt gescand..."],
+    ["Scanning... {} / {}", "Scannen... {} / {}"],
+    ["Search", "Zoeken"],
+    ["Search results", "Zoekresultaten"],
+    ["Search songs, artists or albums", "Zoek nummers, artiesten of albums"],
+    ["Seek", "Zoeken in nummer"],
+    ["Seek Back", "Terugspoelen"],
+    ["Seek Forward", "Vooruitspoelen"],
+    ["Seek to this lyric", "Ga naar deze regel van de songtekst"],
+    ["Select / Activate", "Selecteren / Activeren"],
+    [
+      "Selectable text. Drag to select, Ctrl+A to select all, Ctrl+C to copy.",
+      "Selecteerbare tekst. Sleep om te selecteren, Ctrl+A om alles te selecteren, Ctrl+C om te kopiëren."
+    ]
+  ]
+}

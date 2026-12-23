@@ -20,7 +20,7 @@ class Intro : public Widget {
 
  private:
   bool build();
-  void paintLettering(Painter& painter, float seconds);
+  void paintLettering(const Painter& painter, float seconds);
   RowCache m_letterCache;
   std::shared_ptr<Widget> m_content;
   intro_detail::Lettering m_word;

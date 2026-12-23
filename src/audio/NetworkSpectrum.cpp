@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "audio/NetworkSpectrum.h"
+
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -27,7 +28,7 @@ uint64_t NetworkSpectrum::read(float* out, int count) const {
   if (out == nullptr || count <= 0) return 0;
   for (int attempt = 0; attempt < 3; ++attempt) {
     auto const before = m_revision.load(std::memory_order_acquire);
-    if ((before & 1) != 0) continue;
+    if ((before & 1U) != 0) continue;
     for (int i = 0; i < count; ++i)
       out[i] = i < 256 ? m_published[static_cast<size_t>(i)].load(std::memory_order_relaxed) : 0;
     std::atomic_thread_fence(std::memory_order_acquire);

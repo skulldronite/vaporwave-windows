@@ -2,25 +2,28 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 #include "ui/NowPlaying.h"
+#include "util/Counts.h"
+#include "util/I18n.h"
 namespace cr::now_playing_detail {
 class QueueGrip : public Widget {
  public:
   bool directTouch() const override { return true; }
   void beginMove() {
     m_move = true;
-    a11y.description = L"Move mode: Up or Down to reorder. Press again to finish.";
+    a11y.description = Tr(L"Move mode: Up or Down to reorder. Press again to finish.");
     invalidate();
   }
   QueueGrip() {
     focusable = true;
     a11y.role = Role::Button;
-    a11y.name = L"Reorder queue item";
-    a11y.description = L"Drag to reorder, or use Alt+Up and Alt+Down.";
-    tooltip = L"Drag to reorder";
+    a11y.name = Tr(L"Reorder queue item");
+    a11y.description = Tr(L"Drag to reorder, or use Alt+Up and Alt+Down.");
+    tooltip = Tr(L"Drag to reorder");
   }
   void paint(Painter& painter) override {
     float const hoverAmount = m_hover.value();
-    Color const ink = m_move ? Pal().primary : WithAlpha(Pal().textDim, 0.25f + 0.65f * hoverAmount);
+    Color const ink =
+        m_move ? Pal().primary : WithAlpha(Pal().textDim, 0.25f + 0.65f * hoverAmount);
     for (int line = 0; line < 3; ++line)
       painter.fillRound(Rect{.x = (m_bounds.w - 16) / 2,
                              .y = m_bounds.h / 2 - 5 + static_cast<float>(line) * 5,
@@ -37,12 +40,16 @@ class QueueGrip : public Widget {
   bool key(const KeyEvent& event) override {
     if (event.vk == VK_RETURN || event.vk == VK_SPACE) {
       m_move = !m_move;
-      a11y.description = m_move ? L"Move mode: Up or Down to reorder. Press again to finish."
-                               : L"Drag to reorder, or activate to enter Move mode.";
+      a11y.description = m_move ? Tr(L"Move mode: Up or Down to reorder. Press again to finish.")
+                                : Tr(L"Drag to reorder, or activate to enter Move mode.");
       invalidate();
       return true;
     }
-    if (event.vk == VK_ESCAPE && m_move) { m_move = false; invalidate(); return true; }
+    if (event.vk == VK_ESCAPE && m_move) {
+      m_move = false;
+      invalidate();
+      return true;
+    }
     if ((event.alt || m_move) && (event.vk == VK_UP || event.vk == VK_DOWN)) {
       if (onStep) onStep(event.vk == VK_UP ? -1 : 1);
       return true;
@@ -68,7 +75,7 @@ class QueueGrip : public Widget {
 
 class QueueCountLabel : public Label {
  public:
-  explicit QueueCountLabel(TextStyle style) : Label(L"", style) {}
+  explicit QueueCountLabel(const TextStyle& style) : Label(L"", style) {}
   void setCount(int count, bool animate) {
     if (count == m_count) return;
     m_count = count;
@@ -94,7 +101,7 @@ class QueueCountLabel : public Label {
  private:
   void updateText() {
     int const number = static_cast<int>(std::round(m_number.value()));
-    setText(std::to_wstring(number) + (number == 1 ? L" song" : L" songs"));
+    setText(SongCountW(static_cast<size_t>(std::max(0, number))));
   }
   float m_presence = 1;
   AnimatedFloat m_number{0};
@@ -105,7 +112,7 @@ class QueueClearButton : public IconButton {
  public:
   explicit QueueClearButton(std::function<void()> click)
       : IconButton(L"\xE74D", 16, 34, std::move(click), false, L"Segoe Fluent Icons") {
-    a11y.name = tooltip = L"Clear Upcoming";
+    a11y.name = tooltip = Tr(L"Clear Upcoming");
   }
 };
 

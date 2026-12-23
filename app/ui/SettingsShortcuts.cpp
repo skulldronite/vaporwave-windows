@@ -2,9 +2,11 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 // Settings: the Shortcuts card, every action with its keys drawn as keycaps.
 #include "ui/KeyCap.h"
+#include "ui/PadEditor.h"
 #include "ui/SettingsInternal.h"
 #include "ui/ShortcutEditor.h"
 #include "ui/TileGrid.h"
+#include "util/I18n.h"
 
 namespace cr::settings_detail {
 
@@ -40,11 +42,22 @@ std::shared_ptr<Widget> ShortcutTile(size_t action, const std::vector<vw::Shortc
       caps->add(std::make_shared<KeyCap>(parts[part]));
     }
   }
-  if (keys.empty()) caps->add(DimLabel(L"Unassigned", 12.5f, 400));
+  if (keys.empty()) caps->add(DimLabel(Tr(L"Unassigned"), 12.5f, 400));
   auto const name = DimLabel(vw::ShortcutName(action), 13.5f, 500);
   name->flex = 1;
   tile->add(name);
   tile->add(caps);
+  return tile;
+}
+
+std::shared_ptr<Widget> PadTile(size_t command, size_t button) {
+  auto const tile = std::make_shared<Stack>(false);
+  tile->spacing = 12;
+  tile->cross = Align::Center;
+  auto const name = DimLabel(vw::PadCommandName(command), 13.5f, 500);
+  name->flex = 1;
+  tile->add(name);
+  tile->add(std::make_shared<KeyCap>(vw::PadButtonName(button)));
   return tile;
 }
 }  // namespace
@@ -54,16 +67,54 @@ void SettingsPage::buildShortcuts() {
   card->padding = Insets(22, 18, 22, 20);
   card->spacing = 14;
   card->cross = Align::Stretch;
-  auto const edit = std::make_shared<IconButton>(L"\xE70F", 16.0f, 30.0f,
-      [] { ShowShortcutEditor(); }, false, L"Segoe Fluent Icons");
-  edit->a11y.name = edit->tooltip = L"Customize Shortcuts";
-  card->add(SectionHead(L"\xE765", L"Shortcuts", edit));
+  m_controlsEdit = std::make_shared<IconButton>(
+      L"\xE70F", 16.0f, 30.0f,
+      [this] {
+        if (m_controlsShown == 1)
+          ShowPadEditor();
+        else
+          ShowShortcutEditor();
+      },
+      false, L"Segoe Fluent Icons");
+  card->add(SectionHead(L"\xE765", Tr(L"Shortcuts"), m_controlsEdit));
+  m_controlsPills =
+      std::make_shared<Pills>(std::vector<std::wstring>{Tr(L"Keyboard"), Tr(L"Controller")},
+                              [this](int pick) { m_controlsChoice = pick; });
+  card->add(m_controlsPills);
   m_shortcutGrid = std::make_shared<TileGrid>();
   m_shortcutGrid->minColumnWidth = 280;
   m_shortcutGrid->maxColumns = 2;
-  card->add(m_shortcutGrid);
+  m_padGrid = std::make_shared<TileGrid>();
+  m_padGrid->minColumnWidth = 280;
+  m_padGrid->maxColumns = 2;
+  m_keyboardReveal = std::make_shared<Reveal>(m_shortcutGrid);
+  m_padReveal = std::make_shared<Reveal>(m_padGrid);
+  card->add(m_keyboardReveal);  // the two layouts trade places with a sliding animation
+  card->add(m_padReveal);
   fold->addSection(card, true);
   refreshShortcuts();
+  refreshPadTiles();
+  showControls(H()->controllerConnected(), false);
+}
+
+void SettingsPage::showControls(bool controller, bool animate) {
+  m_controlsShown = controller ? 1 : 0;
+  m_keyboardReveal->setOpen(!controller, animate);
+  m_padReveal->setOpen(controller, animate);
+  m_controlsPills->select(m_controlsShown);
+  std::wstring const label = controller ? Tr(L"Customize Controller") : Tr(L"Customize Shortcuts");
+  m_controlsEdit->a11y.name = m_controlsEdit->tooltip = label;
+}
+
+void SettingsPage::refreshPadTiles() {
+  auto const& bindings = Ctl().user.settings.padBindings;
+  if (m_padTilesBuilt && bindings == m_lastPad) return;
+  m_padTilesBuilt = true;
+  m_lastPad = bindings;
+  m_padGrid->clearChildren();
+  for (size_t command = 0; command < bindings.size(); ++command)
+    m_padGrid->add(PadTile(command, bindings[command]));
+  invalidateLayout();
 }
 
 void SettingsPage::refreshShortcuts() {

@@ -1,0 +1,288 @@
+{
+  "strings": [
+    ["Set Default", "ڈیفالٹ کے طور پر سیٹ کریں"],
+    ["Set End", "اختتام سیٹ کریں"],
+    ["Set Start", "آغاز سیٹ کریں"],
+    ["Settings", "سیٹنگز"],
+    ["Shift", "Shift"],
+    ["Shortcuts", "شارٹ کٹس"],
+    ["Shortcuts saved", "شارٹ کٹس محفوظ ہو گئے"],
+    ["Shortest First", "سب سے مختصر پہلے"],
+    ["Show Saved Copy in Explorer", "محفوظ شدہ کاپی کو Explorer میں دکھائیں"],
+    ["Show in Explorer", "Explorer میں دکھائیں"],
+    ["Show in File Explorer", "File Explorer میں دکھائیں"],
+    ["Show or hide expanded tuning", "اعلیٰ ٹیوننگ دکھائیں یا چھپائیں"],
+    ["Show or hide visualizer tuner", "ویژولائزر ٹیوننگ دکھائیں یا چھپائیں"],
+    ["Show the Visualizer Tuner controls in FX Studio.", "FX Studio میں ویژولائزر ٹیوننگ کنٹرولز دکھاتا ہے۔"],
+    ["Showing {} of {} songs", "{} میں سے {} گانے دکھائے جا رہے ہیں"],
+    ["Shuffle", "شفل"],
+    ["Size", "سائز"],
+    ["Skip Intro", "تعارف چھوڑیں"],
+    ["Slider", "سلائیڈر"],
+    ["Slow modes", "سست موڈ"],
+    ["Slowed", "سست"],
+    ["Software and Fonts in Vaporwave", "Vaporwave کا سافٹ ویئر اور فونٹس"],
+    ["Some cache files could not be cleared. Try again.", "کچھ کیش فائلیں صاف نہیں ہو سکیں۔ دوبارہ کوشش کریں۔"],
+    [
+      "Some of the player's button shapes (shuffle, repeat, favourite and others).",
+      "پلیئر کے کچھ بٹنوں (شفل، دہرائیں، پسندیدہ وغیرہ) کی شکلیں۔"
+    ],
+    ["Songs", "گانے"],
+    ["Songs appear here as they are found.", "گانے ملنے پر یہاں نظر آئیں گے۔"],
+    ["Sort by", "ترتیب بلحاظ"],
+    ["Space", "خلا"],
+    ["Spectrum of the playing song", "چلتے ہوئے گانے کا اسپیکٹرم"],
+    ["Speed", "رفتار"],
+    ["Speed and pitch linked", "رفتار اور پچ جڑی ہوئی ہیں"],
+    ["Speed and pitch not linked", "رفتار اور پچ جڑی ہوئی نہیں ہیں"],
+    ["Speed preset {}", "رفتار پری سیٹ {}"],
+    ["Spotlight", "اسپاٹ لائٹ"],
+    ["Start", "آغاز"],
+    ["Stereo", "اسٹیریو"],
+    ["Switch", "ٹوگل کریں"],
+    ["System", "سسٹم"],
+    ["Tempo & Pitch", "ٹیمپو اور پچ"],
+    [
+      "Text fields, menus, sliders and hardware media keys keep their controls.",
+      "ٹیکسٹ فیلڈز، مینیوز، سلائیڈرز اور ہارڈویئر میڈیا کیز اپنے کنٹرولز برقرار رکھتی ہیں۔"
+    ],
+    ["That did not work. Nothing was changed.", "ایسا نہ ہو سکا۔ کچھ نہیں بدلا۔"],
+    ["That file is not a Vaporwave backup, or it is damaged.", "یہ فائل Vaporwave بیک اپ نہیں ہے، یا خراب ہے۔"],
+    ["That picture could not be opened", "یہ تصویر نہیں کھل سکی"],
+    ["That picture could not be shown", "یہ تصویر دکھائی نہیں جا سکی"],
+    ["That song is no longer in the library", "یہ گانا اب آپ کی لائبریری میں نہیں ہے"],
+    ["That song is no longer in the playlist", "یہ گانا اب پلے لسٹ میں نہیں ہے"],
+    ["The artwork could not be prepared.", "کور تیار نہیں ہو سکا۔"],
+    ["The artwork is empty or too large.", "کور خالی ہے یا بہت بڑا ہے۔"],
+    ["The audio file is locked by another application.", "آڈیو فائل کو کسی اور ایپ نے مقفل کر رکھا ہے۔"],
+    ["The audio file is locked or unavailable.", "آڈیو فائل مقفل ہے یا دستیاب نہیں۔"],
+    ["The audio file is read-only.", "آڈیو فائل صرف پڑھنے کے لیے ہے۔"],
+    [
+      "The bar's buttons and sliders take the cover's colour too.",
+      "بار کے بٹن اور سلائیڈرز بھی کور کے رنگ استعمال کرتے ہیں۔"
+    ],
+    [
+      "The fast Fourier transform used by Signalsmith Stretch.",
+      "فاسٹ فورئیر ٹرانسفارم جسے Signalsmith Stretch استعمال کرتا ہے۔"
+    ],
+    ["The file can be restored from the Windows Recycle Bin.", "فائل کو Windows ری سائیکل بن سے بحال کیا جا سکتا ہے۔"],
+    [
+      "The file cannot represent one or more edited fields.",
+      "فائل ایک یا زیادہ ترمیم شدہ فیلڈز کی نمائندگی نہیں کر سکتی۔"
+    ],
+    [
+      "The file changed outside Vaporwave. Close and reopen the editor before saving.",
+      "فائل Vaporwave کے باہر تبدیل ہوئی ہے۔ محفوظ کرنے سے پہلے ایڈیٹر بند کر کے دوبارہ کھولیں۔"
+    ],
+    [
+      "The file could not be read or is being changed by another application.",
+      "فائل پڑھی نہیں جا سکی، یا کوئی اور ایپ اسے تبدیل کر رہی ہے۔"
+    ],
+    ["The file's metadata could not be read safely.", "فائل کا میٹا ڈیٹا محفوظ طریقے سے نہیں پڑھا جا سکا۔"],
+    [
+      "The filename extension must match the selected format.",
+      "فائل کے نام کی توسیع منتخب فارمیٹ سے مطابقت رکھنی چاہیے۔"
+    ],
+    ["The filename is chosen separately in the next window.", "فائل کا نام اگلی ونڈو میں الگ سے منتخب ہوتا ہے۔"],
+    ["The handwritten font of the start-up animation.", "آغاز کی اینیمیشن کے لیے ہاتھ سے لکھا فونٹ۔"],
+    [
+      "The original changed while saving. Reopen the editor before trying again.",
+      "محفوظ کرتے وقت اصل فائل تبدیل ہو گئی۔ دوبارہ کوشش سے پہلے ایڈیٹر دوبارہ کھولیں۔"
+    ],
+    [
+      "The original folder is unavailable. Reconnect the network drive and try again.",
+      "اصل فولڈر دستیاب نہیں ہے۔ نیٹ ورک ڈرائیو دوبارہ جوڑیں اور دوبارہ کوشش کریں۔"
+    ],
+    ["The picture could not be saved", "یہ تصویر محفوظ نہیں ہو سکی"],
+    [
+      "The recovery copy is unavailable. It may have been removed from the Recycle Bin.",
+      "بحالی کی کاپی دستیاب نہیں ہے۔ ہو سکتا ہے اسے ری سائیکل بن سے ہٹا دیا گیا ہو۔"
+    ],
+    ["The saved metadata failed validation.", "محفوظ شدہ میٹا ڈیٹا کی توثیق ناکام ہو گئی۔"],
+    ["The selected region is too short.", "منتخب حصہ بہت چھوٹا ہے۔"],
+    [
+      "The source audio ended unexpectedly or could not be read.",
+      "ماخذ آڈیو غیر متوقع طور پر ختم ہو گئی یا پڑھی نہیں جا سکی۔"
+    ],
+    ["The source changed during MP3 export.", "MP3 ایکسپورٹ کے دوران ماخذ تبدیل ہو گیا۔"],
+    ["The source changed during export. Please try again.", "ایکسپورٹ کے دوران ماخذ تبدیل ہو گیا۔ دوبارہ کوشش کریں۔"],
+    ["The source duration changed. Reopen Export Audio.", "ماخذ کی لمبائی تبدیل ہو گئی۔ آڈیو ایکسپورٹ دوبارہ کھولیں۔"],
+    ["The text of this license is not available in this build.", "اس ریلیز میں اس لائسنس کا مکمل متن شامل نہیں ہے۔"],
+    ["The trim end is beyond the playable audio.", "ٹرم کا اختتام قابل پلے آڈیو سے آگے ہے۔"],
+    ["The trim start is beyond the playable audio.", "ٹرم کا آغاز قابل پلے آڈیو سے آگے ہے۔"],
+    ["Theme", "تھیم"],
+    ["There are no changes to save.", "محفوظ کرنے کے لیے کوئی تبدیلی نہیں۔"],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "یہ یہاں اور بیک اپ دونوں میں بدلے گئے ہیں۔ باقی سب ملا دیا جائے گا۔"
+    ],
+    ["This MP3 export is too long.", "یہ MP3 ایکسپورٹ بہت طویل ہے۔"],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than our transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "اس MP3 کو شفاف ایکسپورٹ کی حد سے زیادہ چوٹی کی اصلاح درکار ہے۔ پروسیس شدہ آڈیو رکھنے کے لیے FLAC کے طور ",
+        "پر محفوظ کریں، یا ترمیم پر واپس جائیں۔"
+      ]}
+    ],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than the transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "اس MP3 کو شفاف ایکسپورٹ کی حد سے زیادہ چوٹی کی اصلاح درکار ہے۔ پروسیس شدہ آڈیو رکھنے کے لیے FLAC کے طور ",
+        "پر محفوظ کریں، یا ترمیم پر واپس جائیں۔"
+      ]}
+    ],
+    [
+      "This MP3 needs more peak correction. Save as FLAC to keep your edited audio.",
+      "اس MP3 کو مزید چوٹی کی اصلاح درکار ہے۔ اپنی ترمیم شدہ آڈیو رکھنے کے لیے FLAC کے طور پر محفوظ کریں۔"
+    ],
+    ["This Playlist Is Empty", "یہ پلے لسٹ خالی ہے"],
+    ["This file cannot store the replacement artwork.", "اس فائل میں متبادل کور محفوظ نہیں ہو سکتا۔"],
+    ["This file has no verifiable audio payload.", "اس فائل میں کوئی قابل توثیق آڈیو ڈیٹا نہیں ہے۔"],
+    [
+      "This file will not go to the Recycle Bin. It cannot be restored through Vaporwave or the Windows Recycle Bin.",
+      "یہ فائل ری سائیکل بن میں نہیں جائے گی۔ اسے Vaporwave یا Windows ری سائیکل بن سے بحال نہیں کیا جا سکتا۔"
+    ],
+    ["This format cannot be exported.", "یہ فارمیٹ ایکسپورٹ نہیں ہو سکتا۔"],
+    ["This group is no longer in the library", "یہ گروپ اب آپ کی لائبریری میں نہیں ہے"],
+    ["This playlist no longer exists", "یہ پلے لسٹ اب موجود نہیں ہے"],
+    ["This recovery record is unavailable.", "یہ بحالی کا ریکارڈ دستیاب نہیں ہے۔"],
+    ["Title", "عنوان"],
+    ["Title bar", "ٹائٹل بار"],
+    ["Toggle expanded tuning", "اعلیٰ ٹیوننگ ٹوگل کریں"],
+    ["Toggle visualizer tuner", "ویژولائزر ٹیوننگ ٹوگل کریں"],
+    ["Track Details", "ٹریک کی تفصیلات"],
+    ["Track Editor", "ٹریک ایڈیٹر"],
+    ["Track Information", "ٹریک کی معلومات"],
+    ["Track Number", "ٹریک نمبر"],
+    ["Track Order", "ٹریکس کی ترتیب"],
+    ["Track Recovery", "ٹریک کی بحالی"],
+    ["Track Title", "ٹریک کا عنوان"],
+    [
+      "Track and disc numbers must be 1 to 9999, or blank to remove them.",
+      "ٹریک نمبر اور ڈسک نمبر 1 سے 9999 کے درمیان ہونے چاہییں، یا ہٹانے کے لیے خالی چھوڑیں۔"
+    ],
+    ["Track controls", "ٹریک کنٹرولز"],
+    ["Track moved to the Recycle Bin", "ٹریک ری سائیکل بن میں بھیج دیا گیا"],
+    ["Track permanently deleted", "ٹریک مستقل طور پر حذف ہو گیا"],
+    ["Track restored to its original location.", "ٹریک اپنے اصل مقام پر بحال ہو گیا۔"],
+    [
+      "Track restored. Its recovery record could not be marked complete.",
+      "ٹریک بحال ہو گیا۔ بحالی کے ریکارڈ پر مکمل کا نشان نہیں لگ سکا۔"
+    ],
+    ["Track updated", "ٹریک اپ ڈیٹ ہو گیا"],
+    ["Track {}", "ٹریک {}"],
+    ["Track {}, {}", "ٹریک {}، {}"],
+    ["Tracks", "ٹریکس"],
+    ["Transformer", "Transformer"],
+    ["Treble Boost", "ٹریبل بوسٹ"],
+    ["Trim Audio", "آڈیو ٹرم کریں"],
+    ["Trim End", "ٹرم کا اختتام"],
+    ["Trim Start", "ٹرم کا آغاز"],
+    ["Trim Waveform", "ویو فارم ٹرم کریں"],
+    ["Unassigned", "غیر مقرر"],
+    ["Unlimited", "لامحدود"],
+    ["Unmute", "آواز بحال کریں"],
+    ["Unsupported ID3 version.", "غیر معاون ID3 ورژن۔"],
+    ["Unsupported MP4 movie layout.", "غیر معاون MP4 مووی ڈھانچہ۔"],
+    ["Unsupported file format.", "غیر معاون فائل فارمیٹ۔"],
+    [
+      "Use \"Add to playlist\" on any song to fill it.",
+      "اسے بھرنے کے لیے کسی بھی گانے پر \"پلے لسٹ میں شامل کریں\" استعمال کریں۔"
+    ],
+    ["Use Image", "تصویر استعمال کریں"],
+    [
+      "Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.",
+      "ریکارڈنگ کی تاریخ کے لیے YYYY، YYYY-MM یا YYYY-MM-DD استعمال کریں۔"
+    ],
+    ["Use key and remove conflicting binding", "کلید استعمال کریں اور متصادم تفویضات ہٹائیں"],
+    ["Use the backup's", "بیک اپ والا لیں"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "یہاں والی کی جگہ بیک اپ کی سیٹنگز اور فہرستیں استعمال کریں۔"
+    ],
+    ["Use the preview playhead", "پیش نظارہ کی پوزیشن استعمال کریں"],
+    ["Vaporwave Backup", "Vaporwave بیک اپ"],
+    ["Vaporwave for Windows", "Windows کے لیے Vaporwave"],
+    ["Variation", "تنوع"],
+    ["Version 1.0.0", "ورژن 1.0.0"],
+    ["Version {}  -  {}", "ورژن {}  -  {}"],
+    ["Visualizer Gradients", "ویژولائزر رنگ گریڈینٹ"],
+    ["Visualizer Tuner", "ویژولائزر ٹیوننگ"],
+    ["Vocal", "آواز (گلوکاری)"],
+    ["Volume", "والیوم"],
+    ["Volume Down", "والیوم کم کریں"],
+    ["Volume Up", "والیوم بڑھائیں"],
+    ["WAV does not support these editing controls.", "WAV ان ترمیمی کنٹرولز کو سپورٹ نہیں کرتا۔"],
+    ["WAV exceeds 4 GiB. Choose FLAC.", "WAV کا سائز 4 GiB سے زیادہ ہے۔ FLAC منتخب کریں۔"],
+    [
+      "WAV: artwork, album artist and disc editing are unavailable.",
+      "WAV: کور، البم فنکار اور ڈسک کی ترمیم دستیاب نہیں ہے۔"
+    ],
+    [
+      "Waveform unavailable. Preview and trim controls still work.",
+      "ویو فارم دستیاب نہیں ہے۔ پیش نظارہ اور ٹرم کنٹرولز اب بھی کام کرتے ہیں۔"
+    ],
+    ["What Vaporwave is built from, and the terms that come with it", "Vaporwave کے اجزاء اور ان پر لاگو شرائط"],
+    ["Windows could not replace the audio file.", "Windows آڈیو فائل کو تبدیل نہیں کر سکا۔"],
+    [
+      "Windows graphics and image parts, used to draw the app and read cover art.",
+      "Windows کے گرافکس اور امیجنگ اجزاء جو ایپ کی ڈرائنگ اور کورز پڑھنے کے لیے استعمال ہوتے ہیں۔"
+    ],
+    ["YYYY-MM-DD (year or year-month also accepted)", "YYYY-MM-DD (یا صرف سال، یا سال-مہینہ)"],
+    ["Year", "سال"],
+    [
+      "You have unsaved audio edits. Save a new copy or keep editing.",
+      "آپ کی آڈیو ترامیم محفوظ نہیں ہیں۔ نئی کاپی محفوظ کریں، یا ترمیم جاری رکھیں۔"
+    ],
+    ["You have unsaved playback preset changes.", "پلے بیک پری سیٹ میں آپ کی تبدیلیاں محفوظ نہیں ہیں۔"],
+    ["Your Library Is Empty", "آپ کی لائبریری خالی ہے"],
+    ["Your Playlists", "آپ کی پلے لسٹس"],
+    ["Your changes have not been saved to the audio file.", "آپ کی تبدیلیاں آڈیو فائل میں محفوظ نہیں ہوئیں۔"],
+    ["Your current setup is saved first.", "آپ کا موجودہ سیٹ اپ پہلے محفوظ ہوتا ہے۔"],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      {"parts": [
+        "آپ کی ترتیبات کی فائل کوئی دوسرا پروگرام استعمال کر رہا ہے، اس لیے تبدیلیاں محفوظ نہیں ہوں گی۔ دوبارہ ",
+        "کوشش کے لیے Vaporwave کو دوبارہ شروع کریں۔"
+      ]}
+    ],
+    ["Z to A", "Z تا A"],
+    ["Zoom", "زوم"],
+    ["matching your search", "آپ کی تلاش سے مماثل"],
+    ["player", "صرف پلیئر"],
+    ["scanning {} / {}", "{} / {} اسکین ہو رہا ہے"],
+    ["{:.0f} ms", "{:.0f} ms"],
+    ["{:.2f}× · {} bars", "{:.2f}× · {} بارز"],
+    ["{}  -  {}", "{}  -  {}"],
+    ["{} (opens submenu)", "{} (ذیلی مینو کھولیں)"],
+    ["{} accent colour", "{} کا ایکسنٹ رنگ"],
+    ["{} albums and songs", "{} کے البمز اور گانے"],
+    ["{} album|{} albums", ["{} البم", "{} البمز"]],
+    ["{} cached artwork", "{} کیش شدہ کور"],
+    ["{} cached artwork. Some data is unavailable.", "{} کیش شدہ کور۔ کچھ ڈیٹا دستیاب نہیں ہے۔"],
+    ["{} channel|{} channels", ["{} چینل", "{} چینلز"]],
+    ["{} displayed bars; {} measured frequency ranges", "{} بارز دکھائے جا رہے ہیں، {} فریکوئنسی بینڈز ناپے گئے"],
+    ["{} hr {} min", "{} گھنٹے {} منٹ"],
+    [
+      "{} is assigned to {}. Replace it below, or choose another key.",
+      "{} کو {} تفویض ہے۔ نیچے اسے بدلیں، یا کوئی اور کلید منتخب کریں۔"
+    ],
+    ["{} is now on {}.", "{} اب {} میں ہے۔"],
+    ["{} license text", "{} لائسنس کا مکمل متن"],
+    ["{} min", "{} منٹ"],
+    ["{} song in your library|{} songs in your library", ["آپ کی لائبریری میں {} گانا", "آپ کی لائبریری میں {} گانے"]],
+    ["{} songs", "{} کے گانے"],
+    ["{} song|{} songs", ["{} گانا", "{} گانے"]],
+    ["{} theme", "{} تھیم"],
+    ["{}: Click to slow, arrow for options.", "{}: سست کرنے کے لیے کلک کریں، اختیارات کے لیے تیر۔"],
+    ["{}: Click to speed up, arrow for options.", "{}: تیز کرنے کے لیے کلک کریں، اختیارات کے لیے تیر۔"],
+    ["{}: Click to switch off, arrow for options.", "{}: بند کرنے کے لیے کلک کریں، اختیارات کے لیے تیر۔"],
+    ["{}: {}", "{}: {}"]
+  ]
+}

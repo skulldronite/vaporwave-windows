@@ -3,6 +3,7 @@
 #include "app/Controller.h"
 #include "core/App.h"
 #include "core/FileAssoc.h"
+#include "core/Language.h"
 #include "platform/Smtc.h"
 #include "platform/TaskbarButtons.h"
 #include "ui/Intro.h"
@@ -10,6 +11,7 @@
 #include "ui/Window.h"
 #include "util/CommandLine.h"
 #include "util/Env.h"
+#include "util/I18n.h"
 #include "util/Log.h"
 #include "util/Text.h"
 
@@ -29,6 +31,7 @@ namespace {
 struct StartupOptions {
   WindowOptions window;
   std::wstring destination;
+  std::string language;  // tests: show this language without saving it
   bool testRun = false;
 };
 
@@ -64,7 +67,16 @@ StartupOptions ParseArgs() {
       o.warp = true;
     else if (a == L"--dest")
       startup.destination = next();
-    else if (a == L"--page") {
+    else if (a == L"--lang")
+      startup.language = vw::Narrow(next());
+    else if (a == L"--size") {  // WIDTHxHEIGHT in DIPs
+      std::wstring const v = next();
+      auto const x = v.find(L'x');
+      if (x != std::wstring::npos) {
+        o.width = std::clamp(_wtoi(v.substr(0, x).c_str()), 400, 4000);
+        o.height = std::clamp(_wtoi(v.substr(x + 1).c_str()), 300, 3000);
+      }
+    } else if (a == L"--page") {
       std::wstring const v = next();
       if (v == L"grid")
         o.page = 1;
@@ -132,6 +144,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
   vw::Controller ctl;
   ctl.init(!testRun);  // tests do not consume first-launch defaults
   SetController(&ctl);
+  vw::SetLanguage(startup.language.empty() ? ctl.user.settings.language : startup.language);
 
   int rc = 0;
   {
@@ -159,8 +172,18 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
         for (const auto& n : names)
           if (startup.destination == n.first) shell->navigate(n.second);
       }
+      cr::SetInterfaceRebuilder([&] {  // a new language: every widget is made again
+        auto fresh = std::make_unique<Shell>(w);
+        w.setRoot(fresh->root());
+        fresh->navigate(Dest::Settings);
+        shell.swap(fresh);
+      });
       w.onTick = [&](double dt) { shell->tick(dt); };
       w.onPadCommand = [&](PadAction action) { shell->controllerCommand(action); };
+      w.onPadVolume = [&](float delta) {
+        ctl.setVolume(std::clamp(ctl.audio.volume() + delta, 0.0f, 1.0f));
+      };
+      w.setPadBindings(ctl.user.settings.padBindings);
       w.onKey = [&](const KeyEvent& e) {
         return intro && intro->active() ? intro->key(e) : shell->key(e);
       };
@@ -169,6 +192,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
       };
     }
     vw::TaskbarButtons taskbar;
+    cr::OnLanguageChanged([&taskbar] { taskbar.retranslate(); });
     const UINT taskbarMsg = RegisterWindowMessageW(L"TaskbarButtonCreated");
     ChangeWindowMessageFilterEx(w.hwnd(), taskbarMsg, MSGFLT_ALLOW, nullptr);
     ChangeWindowMessageFilterEx(w.hwnd(), WM_COPYDATA, MSGFLT_ALLOW, nullptr);

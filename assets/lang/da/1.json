@@ -1,0 +1,315 @@
+{
+  "strings": [
+    [
+      "\"{}\" will be deleted. Your songs stay in the library.",
+      "\"{}\" bliver slettet. Dine sange bliver i biblioteket."
+    ],
+    ["(missing file)", "(manglende fil)"],
+    ["+ Add key", "+ Tilføj tast"],
+    ["A cleared field did not save correctly.", "Et ryddet felt blev ikke gemt korrekt."],
+    [
+      "A file already exists at the original location. Nothing was overwritten.",
+      "Der findes allerede en fil på den oprindelige placering. Intet blev overskrevet."
+    ],
+    ["A music player for your own audio files", "En musikafspiller til dine egne lydfiler"],
+    ["A playlist with that name already exists", "Der findes allerede en afspilningsliste med det navn"],
+    ["A to Z", "A til Å"],
+    ["ALBUM", "ALBUM"],
+    ["ARTIST", "KUNSTNER"],
+    ["Accent Colour", "Accentfarve"],
+    ["Add Folder", "Tilføj mappe"],
+    ["Add Music Folder", "Tilføj musikmappe"],
+    ["Add a key for {}", "Tilføj en tast til {}"],
+    ["Add some music to your library first.", "Tilføj først musik til dit bibliotek."],
+    ["Add some songs first", "Tilføj først nogle sange"],
+    [
+      "Add the folder that holds your music, or drop audio files onto the window.",
+      "Tilføj den mappe, der indeholder din musik, eller slip lydfiler på vinduet."
+    ],
+    ["Add to Favourites", "Føj til favoritter"],
+    ["Add to Playlist", "Føj til afspilningsliste"],
+    ["Add to Queue", "Føj til kø"],
+    [
+      "Add your music folder in Settings and your library will fill in.",
+      "Tilføj din musikmappe i Indstillinger, så fyldes dit bibliotek."
+    ],
+    ["Added to queue", "Føjet til køen"],
+    ["Added to queue: {} song|Added to queue: {} songs", ["Føjet til køen: {} sang", "Føjet til køen: {} sange"]],
+    ["Added to the queue", "Føjet til køen"],
+    ["Added to {}", "Føjet til {}"],
+    ["Album", "Album"],
+    ["Album Art Colours", "Coverfarver"],
+    ["Album Art Colours on the Player Bar", "Coverfarver på afspillerlinjen"],
+    ["Album Artist", "Albumkunstner"],
+    ["Album Not Found", "Album ikke fundet"],
+    ["Album Order", "Albumrækkefølge"],
+    ["Albums", "Album"],
+    ["All Songs", "Alle sange"],
+    ["All artwork cache cleared", "Covercachen er helt ryddet"],
+    ["All files", "Alle filer"],
+    ["Already in {}", "Allerede i {}"],
+    ["Alternative", "Alternativ"],
+    [
+      "An audio export is already running. Wait for it or cancel it first.",
+      "Der kører allerede en lydeksport. Vent til den er færdig, eller annuller den først."
+    ],
+    [
+      "An audio export is already running. You can cancel it below the search bar.",
+      "Der kører allerede en lydeksport. Du kan annullere den under søgelinjen."
+    ],
+    ["Appearance", "Udseende"],
+    ["Artist", "Kunstner"],
+    ["Artist Not Found", "Kunstner ikke fundet"],
+    ["Artist album sections", "Kunstnerens albumsektioner"],
+    ["Artist albums", "Kunstnerens album"],
+    ["Artists", "Kunstnere"],
+    ["Artwork Cache", "Covercache"],
+    ["Artwork preservation check failed.", "Kontrollen af coverbevarelse mislykkedes."],
+    ["Artwork verification failed.", "Verificeringen af coveret mislykkedes."],
+    ["Audio Copy", "Lydkopi"],
+    ["Audio Export Progress", "Lydeksportens fremdrift"],
+    ["Audio Files", "Lydfiler"],
+    ["Audio copy saved", "Lydkopi gemt"],
+    ["Audio file", "Lydfil"],
+    [
+      "Audio preservation check failed. The original has not been changed.",
+      "Kontrollen af lydbevarelse mislykkedes. Originalen er ikke ændret."
+    ],
+    ["Audio processing produced an invalid sample.", "Lydbehandlingen frembragte en ugyldig sample."],
+    ["Audio verification failed.", "Verificeringen af lyden mislykkedes."],
+    ["Back", "Tilbage"],
+    ["Back / Cancel", "Tilbage / Annuller"],
+    ["Back 5 seconds", "5 sekunder tilbage"],
+    ["Back Up...", "Sikkerhedskopiér..."],
+    ["Back to Queue", "Tilbage til køen"],
+    ["Backing Up", "Sikkerhedskopierer"],
+    ["Backspace", "Backspace"],
+    ["Backup", "Sikkerhedskopi"],
+    ["Backup restored.", "Sikkerhedskopien er gendannet."],
+    [
+      "Backup restored. Songs not found on this PC: {}",
+      "Sikkerhedskopien er gendannet. Sange ikke fundet på denne pc: {}"
+    ],
+    ["Backup saved.", "Sikkerhedskopien er gemt."],
+    ["Bars", "Søjler"],
+    ["Bass Boost", "Basforstærkning"],
+    ["Blend Width", "Blandingsbredde"],
+    [
+      "Blend colours across the visualizer. Turn off to use shades of your accent colour.",
+      "Blander farver hen over visualizeren. Slå fra for at bruge nuancer af din accentfarve."
+    ],
+    ["Cache: Unlimited", "Cache: ubegrænset"],
+    ["Cache: {}", "Cache: {}"],
+    ["Cached artwork size", "Størrelse på covercache"],
+    [
+      "Cached artwork will be rebuilt as you browse. Your music, library, playlists and settings are kept.",
+      {"parts": [
+        "Cachede covers genopbygges, mens du browser. Din musik, dit bibliotek, dine afspilningslister og ",
+        "indstillinger bevares."
+      ]}
+    ],
+    ["Cancel", "Annuller"],
+    ["Cancel Export", "Annuller eksport"],
+    ["Cancelling export...", "Annullerer eksporten..."],
+    ["Change Artwork", "Skift cover"],
+    ["Change Artwork...", "Skift cover..."],
+    ["Change button for {}", "Skift knap til {}"],
+    ["Changes are saved into the audio file.", "Ændringer gemmes i lydfilen."],
+    [
+      {"parts": [
+        "Changes take effect when you choose Save. Player-only bindings keep their context; text fields and ",
+        "control navigation remain protected."
+      ]},
+      {"parts": [
+        "Ændringer træder i kraft, når du vælger Gem. Bindinger kun til afspilleren bevarer deres kontekst; ",
+        "tekstfelter og controllernavigation forbliver beskyttet."
+      ]}
+    ],
+    ["Changes tempo and pitch without changing the other.", "Ændrer tempo og tonehøjde uden at ændre den anden."],
+    ["Channels", "Kanaler"],
+    [
+      "Check the trim range, channel count, speed and pitch.",
+      "Tjek beskæringsområdet, antallet af kanaler, hastigheden og tonehøjden."
+    ],
+    ["Checking MP3 Peaks", "Tjekker MP3-toppe"],
+    ["Checking MP3 peaks...", "Tjekker MP3-toppe..."],
+    ["Choose Mellow or Slowed", "Vælg Mellow eller Sænket"],
+    ["Choose Rush or Nightcore", "Vælg Rush eller Nightcore"],
+    ["Choose Vaporwave for audio files in Windows.", "Vælg Vaporwave til lydfiler i Windows."],
+    ["Choose What to Keep", "Vælg, hvad du vil beholde"],
+    [
+      {"parts": [
+        "Choose a command, then press the button you want for it. If that button already has a job, the two ",
+        "commands trade places. The D-pad and left stick always move around."
+      ]},
+      {"parts": [
+        "Vælg en kommando, og tryk derefter på den knap, du vil bruge til den. Hvis knappen allerede har en ",
+        "funktion, bytter de to kommandoer plads. Retningsknapperne og venstre stick bruges altid til at ",
+        "navigere."
+      ]}
+    ],
+    [
+      {"parts": [
+        "Choose a key to replace it, or add an alternative. Escape cancels key capture. Seek: 5 seconds per ",
+        "press, 2-second steps while held. Volume: 5% steps."
+      ]},
+      {"parts": [
+        "Vælg en tast, der skal erstattes, eller tilføj en alternativ. Escape annullerer tastregistrering. ",
+        "Spoling: 5 sekunder pr. tryk, 2 sekunders trin ved nedholdt tast. Lydstyrke: trin på 5 %."
+      ]}
+    ],
+    [
+      "Choose a new filename. Existing files are never overwritten.",
+      "Vælg et nyt filnavn. Eksisterende filer overskrives aldrig."
+    ],
+    [
+      "Choose a preset, then adjust its speed and pitch.",
+      "Vælg en forudindstilling, og juster derefter dens hastighed og tonehøjde."
+    ],
+    [
+      "Choose a start before the end, within the track duration.",
+      "Vælg en start før slutningen inden for nummerets varighed."
+    ],
+    ["Choose a visualizer profile", "Vælg en visualizerprofil"],
+    ["Choose an image...", "Vælg et billede..."],
+    [
+      "Choose another key. Modifier-only and reserved system keys stay available.",
+      "Vælg en anden tast. Rene modifikatortaster og reserverede systemtaster er stadig tilgængelige."
+    ],
+    ["Choose audio files to play", "Vælg lydfiler, der skal afspilles"],
+    ["Choose from the songs in this playlist", "Vælg blandt sangene på denne afspilningsliste"],
+    ["Choose the language Vaporwave uses.", "Vælg det sprog, Vaporwave bruger."],
+    ["Choose the maximum artwork cache stored on disk", "Vælg den maksimale størrelse på covercachen på disken"],
+    ["Choose the part to keep.", "Vælg den del, der skal beholdes."],
+    ["Classical", "Klassisk"],
+    ["Clear", "Ryd"],
+    ["Clear Cache", "Ryd cache"],
+    ["Clear Upcoming", "Ryd kommende"],
+    ["Clear artwork cache?", "Ryd covercachen?"],
+    [
+      "Clear cached artwork; keep your music, playlists and settings",
+      "Rydder cachede covers; beholder din musik, dine afspilningslister og indstillinger"
+    ],
+    ["Clear search", "Ryd søgning"],
+    ["Click to change this key", "Klik for at ændre denne tast"],
+    ["Click to reverse the order", "Klik for at vende rækkefølgen"],
+    ["Close", "Luk"],
+    ["Close Lyrics", "Luk sangtekster"],
+    ["Close Now Playing", "Luk Now Playing"],
+    ["Close Transformer", "Luk Transformer"],
+    ["Close panel", "Luk panelet"],
+    ["Close the full-screen player", "Luk fuldskærmsafspilleren"],
+    ["Close track editor", "Luk nummereditoren"],
+    ["Close track information", "Luk nummeroplysninger"],
+    ["Colour", "Farve"],
+    ["Colour as hex", "Farve som hex"],
+    ["Content", "Indhold"],
+    ["Context Menu", "Genvejsmenu"],
+    ["Controller", "Controller"],
+    ["Controller button: {}", "Controllerknap: {}"],
+    ["Controller buttons saved", "Controllerknapper gemt"],
+    ["Copy Path", "Kopiér sti"],
+    [
+      "Copy saved. Some processed peaks exceeded full scale and were clipped.",
+      "Kopi gemt. Nogle behandlede toppe oversteg fuld skala og blev klippet."
+    ],
+    [
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Use, modify and redistribute Vaporwave's original ",
+        "source code, including in closed-source products, under the conditions below. Third-party components ",
+        "retain their own licenses."
+      ]},
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Brug, ændr og videredistribuer Vaporwaves ",
+        "oprindelige kildekode, også i lukkede produkter, på nedenstående vilkår. Tredjepartskomponenter ",
+        "beholder deres egne licenser."
+      ]}
+    ],
+    ["Could not copy path", "Kunne ikke kopiere stien"],
+    ["Could not copy text", "Kunne ikke kopiere teksten"],
+    ["Could not create a file in the destination folder.", "Kunne ikke oprette en fil i målmappen."],
+    ["Could not create a temporary file identity.", "Kunne ikke oprette en midlertidig filidentitet."],
+    [
+      "Could not create a working copy beside the audio file. Check free space and folder permissions.",
+      "Kunne ikke oprette en arbejdskopi ved siden af lydfilen. Tjek ledig plads og mappetilladelser."
+    ],
+    ["Could not create an export identity.", "Kunne ikke oprette en eksportidentitet."],
+    [
+      "Could not delete this file. Nothing was removed from your library.",
+      "Kunne ikke slette denne fil. Intet blev fjernet fra dit bibliotek."
+    ],
+    [
+      "Could not delete this track. Nothing was removed from your library.",
+      "Kunne ikke slette dette nummer. Intet blev fjernet fra dit bibliotek."
+    ],
+    ["Could not encode or write the exported audio.", "Kunne ikke kode eller skrive den eksporterede lyd."],
+    [
+      "Could not finish saving. Check the folder and choose a new filename.",
+      "Kunne ikke gøre lagringen færdig. Tjek mappen, og vælg et nyt filnavn."
+    ],
+    ["Could not flush the replacement file to disk.", "Kunne ikke skrive erstatningsfilen til disken."],
+    ["Could not format a temporary file identity.", "Kunne ikke formatere en midlertidig filidentitet."],
+    ["Could not initialise audio verification.", "Kunne ikke initialisere lydverificeringen."],
+    ["Could not inspect the audio file.", "Kunne ikke inspicere lydfilen."],
+    ["Could not inspect the network file.", "Kunne ikke inspicere netværksfilen."],
+    [
+      "Could not move this file to the Recycle Bin. The original was kept.",
+      "Kunne ikke flytte denne fil til Papirkurven. Originalen blev beholdt."
+    ],
+    ["Could not name the export.", "Kunne ikke navngive eksporten."],
+    ["Could not open the network file for deletion.", "Kunne ikke åbne netværksfilen til sletning."],
+    ["Could not open the new copy for metadata.", "Kunne ikke åbne den nye kopi til metadata."],
+    [
+      "Could not open the preview audio output. Main playback is unchanged.",
+      "Kunne ikke åbne eksempelvisningens lydudgang. Hovedafspilningen er uændret."
+    ],
+    ["Could not open the source audio.", "Kunne ikke åbne kildelyden."],
+    ["Could not open the working copy.", "Kunne ikke åbne arbejdskopien."],
+    ["Could not permanently delete the network file.", "Kunne ikke slette netværksfilen permanent."],
+    ["Could not read audio for verification.", "Kunne ikke læse lyden til verificering."],
+    [
+      "Could not read preview audio. Main playback is unchanged.",
+      "Kunne ikke læse eksempelvisningens lyd. Hovedafspilningen er uændret."
+    ],
+    ["Could not read the complete audio container.", "Kunne ikke læse hele lydbeholderen."],
+    ["Could not read the preview audio.", "Kunne ikke læse eksempelvisningens lyd."],
+    ["Could not read the source audio.", "Kunne ikke læse kildelyden."],
+    ["Could not read the waveform audio.", "Kunne ikke læse lyden til bølgeformen."],
+    ["Could not reopen the source audio.", "Kunne ikke åbne kildelyden igen."],
+    [
+      "Could not restore to the original location. Nothing was overwritten.",
+      "Kunne ikke gendanne til den oprindelige placering. Intet blev overskrevet."
+    ],
+    ["Could not save metadata to the new copy.", "Kunne ikke gemme metadata i den nye kopi."],
+    ["Could not save the backup there.", "Sikkerhedskopien kunne ikke gemmes der."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "Den nuværende opsætning kunne ikke gemmes først. Intet blev ændret."
+    ],
+    ["Could not save the working copy.", "Kunne ikke gemme arbejdskopien."],
+    ["Could not seek to the source start.", "Kunne ikke søge til kildens start."],
+    ["Could not seek to the trim start.", "Kunne ikke søge til beskæringens start."],
+    ["Could not show this file in File Explorer", "Kunne ikke vise denne fil i Stifinder"],
+    ["Could not start restoring this track.", "Kunne ikke starte gendannelsen af dette nummer."],
+    ["Could not verify the encoded MP3 copy.", "Kunne ikke verificere den kodede MP3-kopi."],
+    [
+      "Could not verify the restored copy. The recovery copy was kept.",
+      "Kunne ikke verificere den gendannede kopi. Gendannelseskopien blev beholdt."
+    ],
+    ["Couldn't open that file", "Kunne ikke åbne den fil"],
+    ["Couldn't play \"{}\"", "Kunne ikke afspille \"{}\""],
+    ["Create", "Opret"],
+    ["Create an empty playlist", "Opret en tom afspilningsliste"],
+    [
+      "Create one here, or use \"Add to playlist\" on any song.",
+      "Opret en her, eller brug \"Føj til afspilningsliste\" på en vilkårlig sang."
+    ],
+    ["Created \"{}\"", "Oprettede \"{}\""],
+    ["Crop Artwork", "Beskær cover"],
+    ["Custom", "Brugerdefineret"],
+    ["Customize Controller", "Tilpas controller"],
+    ["Customize Shortcuts", "Tilpas genveje"],
+    ["Dark", "Mørk"],
+    ["Date Added", "Dato tilføjet"]
+  ]
+}

@@ -6,8 +6,8 @@
 // audio engine, library, user data and queue, plus the small helpers every screen uses (sorting,
 // "is this the playing track", cover pictures).
 #include "app/Controller.h"
-#include "gfx/Image.h"
 #include "gfx/CoverDiskCache.h"
+#include "gfx/Image.h"
 #include "ui/Cards.h"
 
 #include <string>
@@ -34,7 +34,6 @@ std::wstring Wide(const std::string& s);
 // on a worker thread
 void FillCover(ItemData& d, const vw::Track& t, int px, CoverUse use = CoverUse::Global);
 // External song covers and custom playlist art share the same memory/disk pipeline.
-void FillFileCover(ItemData& d, const std::string& path, int px,
-                   CoverUse use = CoverUse::Global);
+void FillFileCover(ItemData& d, const std::string& path, int px, CoverUse use = CoverUse::Global);
 
 }  // namespace cr

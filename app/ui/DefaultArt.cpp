@@ -62,7 +62,9 @@ ID2D1StrokeStyle* RoundStroke() {
   return style.Get();
 }
 
-D2D1_COLOR_F Of(Color c) { return D2D1::ColorF(c.r, c.g, c.b, c.a); }
+D2D1_COLOR_F Of(Color c) {
+  return D2D1::ColorF(c.r, c.g, c.b, c.a);
+}
 
 Color ArtAccent() {
   return Pal().primary;
@@ -100,7 +102,9 @@ void DrawNoArt(Painter& p, Rect r, float radius, Color accent) {
   Color const centre = Mix(accent, white, pal.dark ? 0.82f : 0.55f);
   Color const middle = Mix(accent, white, pal.dark ? 0.35f : 0.18f);
   Color const edge = pal.dark ? accent : FromHsv(h, s, v * 0.92f);
-  D2D1_GRADIENT_STOP const stops[] = {{0.0f, Of(centre)}, {0.55f, Of(middle)}, {1.0f, Of(edge)}};
+  D2D1_GRADIENT_STOP const stops[] = {{.position = 0.0f, .color = Of(centre)},
+                                      {.position = 0.55f, .color = Of(middle)},
+                                      {.position = 1.0f, .color = Of(edge)}};
   ComPtr<ID2D1GradientStopCollection> collection;
   ComPtr<ID2D1RadialGradientBrush> brush;
   ID2D1DeviceContext* dc = p.dc();

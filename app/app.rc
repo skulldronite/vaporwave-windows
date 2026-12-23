@@ -14,6 +14,7 @@ VW_ICON_LIGHT ICON "..\\assets\\vaporwave-light.ico"
 20 RCDATA "..\\assets\\licenses\\taglib-NOTICE.txt"
 21 RCDATA "..\\assets\\licenses\\lame-NOTICE.txt"
 22 RCDATA "..\\assets\\licenses\\flac-NOTICE.txt"
+#include "lang.rc"
 
 VS_VERSION_INFO VERSIONINFO
  FILEVERSION 1,0,0,0

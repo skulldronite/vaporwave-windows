@@ -3,6 +3,7 @@
 #include "library/Track.h"
 
 #include "library/Genres.h"
+#include "util/I18n.h"
 #include "util/Text.h"
 
 #include <format>
@@ -59,7 +60,7 @@ std::string TechnicalDetails(const Track& t) {
   if (t.bitrateKbps > 0 && t.format != "FLAC" && t.format != "WAV") {
     s += std::format(" \xC2\xB7 {} kbps", t.bitrateKbps);
   } else if (t.format == "FLAC" || t.format == "WAV") {
-    s += " \xC2\xB7 Lossless";
+    s += " \xC2\xB7 " + Tr("Lossless");
   }
   return s;
 }

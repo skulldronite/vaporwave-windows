@@ -1,0 +1,311 @@
+{
+  "strings": [
+    [
+      "\"{}\" will be deleted. Your songs stay in the library.",
+      "\"{}\" tas bort. Dina låtar finns kvar i biblioteket."
+    ],
+    ["(missing file)", "(saknad fil)"],
+    ["+ Add key", "+ Lägg till tangent"],
+    ["A cleared field did not save correctly.", "Ett rensat fält sparades inte korrekt."],
+    [
+      "A file already exists at the original location. Nothing was overwritten.",
+      "Det finns redan en fil på den ursprungliga platsen. Inget skrevs över."
+    ],
+    ["A music player for your own audio files", "En musikspelare för dina egna ljudfiler"],
+    ["A playlist with that name already exists", "En spellista med det namnet finns redan"],
+    ["A to Z", "A till Ö"],
+    ["ALBUM", "ALBUM"],
+    ["ARTIST", "ARTIST"],
+    ["Accent Colour", "Dekorfärg"],
+    ["Add Folder", "Lägg till mapp"],
+    ["Add Music Folder", "Lägg till musikmapp"],
+    ["Add a key for {}", "Lägg till en tangent för {}"],
+    ["Add some music to your library first.", "Lägg först till musik i biblioteket."],
+    ["Add some songs first", "Lägg först till några låtar"],
+    [
+      "Add the folder that holds your music, or drop audio files onto the window.",
+      "Lägg till mappen med din musik eller släpp ljudfiler på fönstret."
+    ],
+    ["Add to Favourites", "Lägg till i favoriter"],
+    ["Add to Playlist", "Lägg till i spellista"],
+    ["Add to Queue", "Lägg till i kön"],
+    [
+      "Add your music folder in Settings and your library will fill in.",
+      "Lägg till din musikmapp i Inställningar så fylls biblioteket."
+    ],
+    ["Added to queue", "Tillagd i kön"],
+    ["Added to queue: {} song|Added to queue: {} songs", ["Tillagd i kön: {} låt", "Tillagda i kön: {} låtar"]],
+    ["Added to the queue", "Tillagd i kön"],
+    ["Added to {}", "Tillagd i {}"],
+    ["Album", "Album"],
+    ["Album Art Colours", "Omslagsfärger"],
+    ["Album Art Colours on the Player Bar", "Omslagsfärger i spelarfältet"],
+    ["Album Artist", "Albumartist"],
+    ["Album Not Found", "Albumet hittades inte"],
+    ["Album Order", "Albumordning"],
+    ["Albums", "Album"],
+    ["All Songs", "Alla låtar"],
+    ["All artwork cache cleared", "Omslagscachen har rensats helt"],
+    ["All files", "Alla filer"],
+    ["Already in {}", "Finns redan i {}"],
+    ["Alternative", "Alternativ"],
+    [
+      "An audio export is already running. Wait for it or cancel it first.",
+      "En ljudexport pågår redan. Vänta tills den är klar eller avbryt den först."
+    ],
+    [
+      "An audio export is already running. You can cancel it below the search bar.",
+      "En ljudexport pågår redan. Du kan avbryta den under sökfältet."
+    ],
+    ["Appearance", "Utseende"],
+    ["Artist", "Artist"],
+    ["Artist Not Found", "Artisten hittades inte"],
+    ["Artist album sections", "Artistens albumavsnitt"],
+    ["Artist albums", "Artistens album"],
+    ["Artists", "Artister"],
+    ["Artwork Cache", "Omslagscache"],
+    ["Artwork preservation check failed.", "Kontrollen av omslagsbevarande misslyckades."],
+    ["Artwork verification failed.", "Verifieringen av omslaget misslyckades."],
+    ["Audio Copy", "Ljudkopia"],
+    ["Audio Export Progress", "Ljudexportens förlopp"],
+    ["Audio Files", "Ljudfiler"],
+    ["Audio copy saved", "Ljudkopian sparades"],
+    ["Audio file", "Ljudfil"],
+    [
+      "Audio preservation check failed. The original has not been changed.",
+      "Kontrollen av ljudbevarande misslyckades. Originalet har inte ändrats."
+    ],
+    ["Audio processing produced an invalid sample.", "Ljudbearbetningen gav en ogiltig sampling."],
+    ["Audio verification failed.", "Verifieringen av ljudet misslyckades."],
+    ["Back", "Tillbaka"],
+    ["Back / Cancel", "Tillbaka / Avbryt"],
+    ["Back 5 seconds", "Bakåt 5 sekunder"],
+    ["Back Up...", "Säkerhetskopiera..."],
+    ["Back to Queue", "Tillbaka till kön"],
+    ["Backing Up", "Säkerhetskopierar"],
+    ["Backspace", "Backsteg"],
+    ["Backup", "Säkerhetskopia"],
+    ["Backup restored.", "Säkerhetskopian har återställts."],
+    [
+      "Backup restored. Songs not found on this PC: {}",
+      "Säkerhetskopian har återställts. Låtar som inte hittades på datorn: {}"
+    ],
+    ["Backup saved.", "Säkerhetskopian har sparats."],
+    ["Bars", "Staplar"],
+    ["Bass Boost", "Basförstärkning"],
+    ["Blend Width", "Blandningsbredd"],
+    [
+      "Blend colours across the visualizer. Turn off to use shades of your accent colour.",
+      "Blandar färger över visualiseraren. Stäng av för att använda nyanser av din dekorfärg."
+    ],
+    ["Cache: Unlimited", "Cache: obegränsad"],
+    ["Cache: {}", "Cache: {}"],
+    ["Cached artwork size", "Storlek på omslagscache"],
+    [
+      "Cached artwork will be rebuilt as you browse. Your music, library, playlists and settings are kept.",
+      {"parts": [
+        "Cachade omslag byggs upp igen medan du bläddrar. Din musik, ditt bibliotek, dina spellistor och ",
+        "inställningar behålls."
+      ]}
+    ],
+    ["Cancel", "Avbryt"],
+    ["Cancel Export", "Avbryt exporten"],
+    ["Cancelling export...", "Avbryter exporten..."],
+    ["Change Artwork", "Byt omslag"],
+    ["Change Artwork...", "Byt omslag..."],
+    ["Change button for {}", "Byt knapp för {}"],
+    ["Changes are saved into the audio file.", "Ändringar sparas i ljudfilen."],
+    [
+      {"parts": [
+        "Changes take effect when you choose Save. Player-only bindings keep their context; text fields and ",
+        "control navigation remain protected."
+      ]},
+      {"parts": [
+        "Ändringar träder i kraft när du väljer Spara. Bindningar som bara gäller spelaren behåller sitt ",
+        "sammanhang; textfält och handkontrollsnavigering förblir skyddade."
+      ]}
+    ],
+    ["Changes tempo and pitch without changing the other.", "Ändrar tempo och tonhöjd utan att ändra den andra."],
+    ["Channels", "Kanaler"],
+    [
+      "Check the trim range, channel count, speed and pitch.",
+      "Kontrollera klippintervallet, antalet kanaler, hastigheten och tonhöjden."
+    ],
+    ["Checking MP3 Peaks", "Kontrollerar MP3-toppar"],
+    ["Checking MP3 peaks...", "Kontrollerar MP3-toppar..."],
+    ["Choose Mellow or Slowed", "Välj Mellow eller Saktad"],
+    ["Choose Rush or Nightcore", "Välj Rush eller Nightcore"],
+    ["Choose Vaporwave for audio files in Windows.", "Välj Vaporwave för ljudfiler i Windows."],
+    ["Choose What to Keep", "Välj vad du vill behålla"],
+    [
+      {"parts": [
+        "Choose a command, then press the button you want for it. If that button already has a job, the two ",
+        "commands trade places. The D-pad and left stick always move around."
+      ]},
+      {"parts": [
+        "Välj ett kommando och tryck sedan på knappen du vill ha för det. Om knappen redan har en uppgift byter ",
+        "de två kommandona plats. Styrkorset och vänster spak används alltid för att navigera."
+      ]}
+    ],
+    [
+      {"parts": [
+        "Choose a key to replace it, or add an alternative. Escape cancels key capture. Seek: 5 seconds per ",
+        "press, 2-second steps while held. Volume: 5% steps."
+      ]},
+      {"parts": [
+        "Välj en tangent att ersätta eller lägg till en alternativ. Escape avbryter tangentregistreringen. ",
+        "Spola: 5 sekunder per tryck, 2-sekundersteg när den hålls nedtryckt. Volym: steg på 5 %."
+      ]}
+    ],
+    [
+      "Choose a new filename. Existing files are never overwritten.",
+      "Välj ett nytt filnamn. Befintliga filer skrivs aldrig över."
+    ],
+    [
+      "Choose a preset, then adjust its speed and pitch.",
+      "Välj en förinställning och justera sedan dess hastighet och tonhöjd."
+    ],
+    ["Choose a start before the end, within the track duration.", "Välj en start före slutet, inom spårets längd."],
+    ["Choose a visualizer profile", "Välj en visualiseringsprofil"],
+    ["Choose an image...", "Välj en bild..."],
+    [
+      "Choose another key. Modifier-only and reserved system keys stay available.",
+      "Välj en annan tangent. Rena modifierartangenter och reserverade systemtangenter finns kvar."
+    ],
+    ["Choose audio files to play", "Välj ljudfiler att spela upp"],
+    ["Choose from the songs in this playlist", "Välj bland låtarna i den här spellistan"],
+    ["Choose the language Vaporwave uses.", "Välj språket som Vaporwave använder."],
+    ["Choose the maximum artwork cache stored on disk", "Välj den största omslagscachen som lagras på disken"],
+    ["Choose the part to keep.", "Välj den del som ska behållas."],
+    ["Classical", "Klassiskt"],
+    ["Clear", "Rensa"],
+    ["Clear Cache", "Rensa cache"],
+    ["Clear Upcoming", "Rensa kommande"],
+    ["Clear artwork cache?", "Rensa omslagscachen?"],
+    [
+      "Clear cached artwork; keep your music, playlists and settings",
+      "Rensar cachade omslag; behåller din musik, dina spellistor och inställningar"
+    ],
+    ["Clear search", "Rensa sökning"],
+    ["Click to change this key", "Klicka för att ändra den här tangenten"],
+    ["Click to reverse the order", "Klicka för att vända ordningen"],
+    ["Close", "Stäng"],
+    ["Close Lyrics", "Stäng låttexter"],
+    ["Close Now Playing", "Stäng Now Playing"],
+    ["Close Transformer", "Stäng Transformer"],
+    ["Close panel", "Stäng panelen"],
+    ["Close the full-screen player", "Stäng helskärmsspelaren"],
+    ["Close track editor", "Stäng spårredigeraren"],
+    ["Close track information", "Stäng spårinformationen"],
+    ["Colour", "Färg"],
+    ["Colour as hex", "Färg som hex"],
+    ["Content", "Innehåll"],
+    ["Context Menu", "Snabbmeny"],
+    ["Controller", "Handkontroll"],
+    ["Controller button: {}", "Handkontrollsknapp: {}"],
+    ["Controller buttons saved", "Handkontrollens knappar sparades"],
+    ["Copy Path", "Kopiera sökväg"],
+    [
+      "Copy saved. Some processed peaks exceeded full scale and were clipped.",
+      "Kopian sparades. Vissa bearbetade toppar översteg full skala och klipptes."
+    ],
+    [
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Use, modify and redistribute Vaporwave's original ",
+        "source code, including in closed-source products, under the conditions below. Third-party components ",
+        "retain their own licenses."
+      ]},
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Använd, ändra och vidaredistribuera Vaporwaves ",
+        "ursprungliga källkod, även i slutna produkter, på villkoren nedan. Tredjepartskomponenter behåller sina ",
+        "egna licenser."
+      ]}
+    ],
+    ["Could not copy path", "Det gick inte att kopiera sökvägen"],
+    ["Could not copy text", "Det gick inte att kopiera texten"],
+    ["Could not create a file in the destination folder.", "Det gick inte att skapa en fil i målmappen."],
+    ["Could not create a temporary file identity.", "Det gick inte att skapa en tillfällig filidentitet."],
+    [
+      "Could not create a working copy beside the audio file. Check free space and folder permissions.",
+      "Det gick inte att skapa en arbetskopia bredvid ljudfilen. Kontrollera ledigt utrymme och mappbehörigheter."
+    ],
+    ["Could not create an export identity.", "Det gick inte att skapa en exportidentitet."],
+    [
+      "Could not delete this file. Nothing was removed from your library.",
+      "Det gick inte att ta bort filen. Inget togs bort från ditt bibliotek."
+    ],
+    [
+      "Could not delete this track. Nothing was removed from your library.",
+      "Det gick inte att ta bort spåret. Inget togs bort från ditt bibliotek."
+    ],
+    ["Could not encode or write the exported audio.", "Det gick inte att koda eller skriva det exporterade ljudet."],
+    [
+      "Could not finish saving. Check the folder and choose a new filename.",
+      "Det gick inte att slutföra sparandet. Kontrollera mappen och välj ett nytt filnamn."
+    ],
+    ["Could not flush the replacement file to disk.", "Det gick inte att skriva ersättningsfilen till disk."],
+    ["Could not format a temporary file identity.", "Det gick inte att formatera en tillfällig filidentitet."],
+    ["Could not initialise audio verification.", "Det gick inte att initiera ljudverifieringen."],
+    ["Could not inspect the audio file.", "Det gick inte att inspektera ljudfilen."],
+    ["Could not inspect the network file.", "Det gick inte att inspektera nätverksfilen."],
+    [
+      "Could not move this file to the Recycle Bin. The original was kept.",
+      "Det gick inte att flytta filen till Papperskorgen. Originalet behölls."
+    ],
+    ["Could not name the export.", "Det gick inte att namnge exporten."],
+    ["Could not open the network file for deletion.", "Det gick inte att öppna nätverksfilen för borttagning."],
+    ["Could not open the new copy for metadata.", "Det gick inte att öppna den nya kopian för metadata."],
+    [
+      "Could not open the preview audio output. Main playback is unchanged.",
+      "Det gick inte att öppna förhandsvisningens ljudutgång. Huvuduppspelningen är oförändrad."
+    ],
+    ["Could not open the source audio.", "Det gick inte att öppna källljudet."],
+    ["Could not open the working copy.", "Det gick inte att öppna arbetskopian."],
+    ["Could not permanently delete the network file.", "Det gick inte att ta bort nätverksfilen permanent."],
+    ["Could not read audio for verification.", "Det gick inte att läsa ljudet för verifiering."],
+    [
+      "Could not read preview audio. Main playback is unchanged.",
+      "Det gick inte att läsa förhandsvisningens ljud. Huvuduppspelningen är oförändrad."
+    ],
+    ["Could not read the complete audio container.", "Det gick inte att läsa hela ljudbehållaren."],
+    ["Could not read the preview audio.", "Det gick inte att läsa förhandsvisningens ljud."],
+    ["Could not read the source audio.", "Det gick inte att läsa källljudet."],
+    ["Could not read the waveform audio.", "Det gick inte att läsa vågformens ljud."],
+    ["Could not reopen the source audio.", "Det gick inte att öppna källljudet igen."],
+    [
+      "Could not restore to the original location. Nothing was overwritten.",
+      "Det gick inte att återställa till den ursprungliga platsen. Inget skrevs över."
+    ],
+    ["Could not save metadata to the new copy.", "Det gick inte att spara metadata i den nya kopian."],
+    ["Could not save the backup there.", "Det gick inte att spara säkerhetskopian där."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "Det gick inte att spara nuvarande inställningar först. Inget ändrades."
+    ],
+    ["Could not save the working copy.", "Det gick inte att spara arbetskopian."],
+    ["Could not seek to the source start.", "Det gick inte att söka till källans början."],
+    ["Could not seek to the trim start.", "Det gick inte att söka till klippets början."],
+    ["Could not show this file in File Explorer", "Det gick inte att visa filen i Filutforskaren"],
+    ["Could not start restoring this track.", "Det gick inte att starta återställningen av spåret."],
+    ["Could not verify the encoded MP3 copy.", "Det gick inte att verifiera den kodade MP3-kopian."],
+    [
+      "Could not verify the restored copy. The recovery copy was kept.",
+      "Det gick inte att verifiera den återställda kopian. Återställningskopian behölls."
+    ],
+    ["Couldn't open that file", "Det gick inte att öppna filen"],
+    ["Couldn't play \"{}\"", "Det gick inte att spela upp \"{}\""],
+    ["Create", "Skapa"],
+    ["Create an empty playlist", "Skapa en tom spellista"],
+    [
+      "Create one here, or use \"Add to playlist\" on any song.",
+      "Skapa en här eller använd \"Lägg till i spellista\" på valfri låt."
+    ],
+    ["Created \"{}\"", "Skapade \"{}\""],
+    ["Crop Artwork", "Beskär omslag"],
+    ["Custom", "Anpassad"],
+    ["Customize Controller", "Anpassa handkontroll"],
+    ["Customize Shortcuts", "Anpassa kortkommandon"],
+    ["Dark", "Mörkt"],
+    ["Date Added", "Datum tillagd"]
+  ]
+}

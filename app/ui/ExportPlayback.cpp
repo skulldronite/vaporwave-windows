@@ -2,8 +2,9 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "core/App.h"
 #include "ui/ExportDialog.h"
-#include "util/Text.h"
 #include "util/Apartment.h"
+#include "util/I18n.h"
+#include "util/Text.h"
 
 #include <algorithm>
 #include <chrono>
@@ -28,7 +29,8 @@ void ExportDialog::takePlayback() {
 void ExportDialog::returnPlayback() {
   if (!m_controlsMain || !m_device || !m_preview->hasTrack() || !Ctl().hasCur ||
       Ctl().cur.path != m_options.source.path || Ctl().audio.playing() ||
-      Ctl().audio.seekRevision() != m_returnRevision) return;
+      Ctl().audio.seekRevision() != m_returnRevision)
+    return;
   double at = m_preview->position();
   if (m_copyPlayback) at = m_savedStart + at * m_savedSpeed;
   bool const playing = m_preview->playing();
@@ -50,11 +52,15 @@ void ExportDialog::startPreviewDevice() {
 void ExportDialog::preparePreview() {
   if (m_deviceJob.valid() &&
       m_deviceJob.wait_for(std::chrono::seconds(0)) == std::future_status::ready) {
-    try { m_device = m_deviceJob.get(); } catch (...) { m_device = false; }
+    try {
+      m_device = m_deviceJob.get();
+    } catch (...) {
+      m_device = false;
+    }
     if (!m_device) {
       m_playWhenReady = m_handoff = false;
       m_pendingCopy = false;
-      status(L"Could not open the preview audio output. Main playback is unchanged.");
+      status(Tr(L"Could not open the preview audio output. Main playback is unchanged."));
     }
   }
   if (m_device && m_pendingCopy) {
@@ -62,23 +68,24 @@ void ExportDialog::preparePreview() {
     playCopy();
   }
   if (!m_device || !m_playWhenReady) return;
-  if (m_handoff && (!Ctl().hasCur || Ctl().cur.path != m_options.source.path ||
-                     !Ctl().audio.playing())) {
+  if (m_handoff &&
+      (!Ctl().hasCur || Ctl().cur.path != m_options.source.path || !Ctl().audio.playing())) {
     m_handoff = m_playWhenReady = m_pendingStart = false;
     return;
   }
   if (!m_pendingStart) {
     m_preview->setSpeed(m_original ? 1 : m_options.speed);
     m_preview->setPitch(m_original ? 1 : m_options.pitch);
-    m_handoffTarget = m_handoff
-        ? std::min(m_options.end, Ctl().audio.position() + m_handoffLead * Ctl().audio.speed())
-        : std::clamp(m_wave->position, m_options.start, m_options.end);
+    m_handoffTarget =
+        m_handoff
+            ? std::min(m_options.end, Ctl().audio.position() + m_handoffLead * Ctl().audio.speed())
+            : std::clamp(m_wave->position, m_options.start, m_options.end);
     m_preview->load(m_options.source.path, m_options.source.durationSec, m_handoffTarget, false);
     m_pendingStart = true;
   }
   if (m_preview->consumeLoadFailed()) {
     m_handoff = m_playWhenReady = m_pendingStart = false;
-    status(L"Could not read preview audio. Main playback is unchanged.");
+    status(Tr(L"Could not read preview audio. Main playback is unchanged."));
     return;
   }
   if (!m_preview->readyToPlay()) return;
@@ -114,7 +121,7 @@ void ExportDialog::leaveCopy() {
   bool const playing = m_preview->playing();
   m_preview->pause();
   m_copyPlayback = false;
-  m_preview->setProtectionSettings(Ctl().user.settings.protection());
+  m_preview->setProtectionSettings(vw::Settings::protection());
   m_compare->select(m_original ? 0 : 1);
   m_playCopy->setActive(false);
   m_preview->setSpeed(m_original ? 1 : m_options.speed);
@@ -165,7 +172,7 @@ void ExportDialog::playCopy() {
   if (!m_device) {
     startPreviewDevice();
     m_pendingCopy = true;
-    status(L"Preparing the saved copy for playback...");
+    status(Tr(L"Preparing the saved copy for playback..."));
     H()->requestFrame();
     return;
   }
@@ -187,16 +194,16 @@ void ExportDialog::playCopy() {
   m_playCopy->setActive(true);
   double const at = std::clamp((sourceTime - m_savedStart) / m_savedSpeed, 0.0, m_savedDuration);
   m_preview->load(vw::PathToUtf8(m_savedPath), m_savedDuration, at >= m_savedDuration ? 0 : at,
-                 true);
-  status(L"Playing the saved copy. Your original is unchanged.");
+                  true);
+  status(Tr(L"Playing the saved copy. Your original is unchanged."));
   H()->requestFrame();
 }
 void ExportDialog::updateCopy() {
   if (!m_playCopy || !m_saved) return;
-  m_playCopy->setLabel(dirty() ? L"Last Copy" : L"Play Copy");
-  m_playCopy->tooltip = dirty() ? L"Play the last saved copy; your current edits are not saved"
-                                : L"Play the saved copy without applying effects again";
-  m_playCopy->a11y.name = dirty() ? L"Play Last Saved Copy" : L"Play Copy";
+  m_playCopy->setLabel(dirty() ? Tr(L"Last Copy") : Tr(L"Play Copy"));
+  m_playCopy->tooltip = dirty() ? Tr(L"Play the last saved copy; your current edits are not saved")
+                                : Tr(L"Play the saved copy without applying effects again");
+  m_playCopy->a11y.name = dirty() ? Tr(L"Play Last Saved Copy") : Tr(L"Play Copy");
 }
 void ExportDialog::setTrim(bool on) {
   if (m_trim == on) return;
@@ -209,7 +216,7 @@ void ExportDialog::setTrim(bool on) {
   m_trimReveal->setOpen(on);
   m_loopReveal->setOpen(on);
   range(on ? m_trimStart : 0, on ? m_trimEnd : m_options.source.durationSec);
-  status(L"Preview your edits, then save a new copy.");
+  status(Tr(L"Preview your edits, then save a new copy."));
   invalidateLayout();
 }
 }  // namespace cr

@@ -3,10 +3,12 @@
 #include "ui/EqUserPresets.h"
 
 #include "core/App.h"
+#include "util/I18n.h"
 #include "util/Text.h"
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 namespace cr {
 
@@ -15,7 +17,9 @@ namespace {
 constexpr size_t kMaxPresets = 24;
 constexpr size_t kMaxNameLength = 40;
 
-std::vector<vw::EqUserPreset>& Saved() { return Ctl().user.settings.eqPresets; }
+std::vector<vw::EqUserPreset>& Saved() {
+  return Ctl().user.settings.eqPresets;
+}
 
 bool Same(const EqGains& a, const EqGains& b) {
   for (size_t i = 0; i < a.size(); ++i)
@@ -43,9 +47,9 @@ std::string Clean(const std::wstring& typed) {
 }
 
 vw::EqUserPreset* Named(const std::string& name) {
-  for (auto& preset : Saved())
-    if (preset.name == name) return &preset;
-  return nullptr;
+  auto& saved = Saved();
+  auto const at = std::ranges::find(saved, name, &vw::EqUserPreset::name);
+  return at == saved.end() ? nullptr : &*at;
 }
 
 void Save(const std::wstring& typed, const EqGains& gains) {
@@ -79,41 +83,46 @@ std::wstring EqPresetName(const EqGains& gains) {
   return matching < 0 ? L"" : Wide(Saved()[static_cast<size_t>(matching)].name);
 }
 
-void ShowEqPresetMenu(Point at, const EqGains& current, std::function<void(const EqGains&)> apply) {
+void ShowEqPresetMenu(Point at, const EqGains& current,
+                      const std::function<void(const EqGains&)>& apply) {
   std::vector<MenuItem> items;
   int const matching = Matching(current);
   for (size_t i = 0; i < Saved().size(); ++i) {
     MenuItem item;
     item.label = Wide(Saved()[i].name);
-    item.checked = static_cast<int>(i) == matching;
+    item.checked = std::cmp_equal(i, matching);
     item.onClick = [apply, gains = Saved()[i].gains] { apply(gains); };
     items.push_back(std::move(item));
   }
-  if (!items.empty()) items.push_back(MenuItem{.separator = true});
+  if (!items.empty()) {
+    MenuItem line;
+    line.separator = true;
+    items.push_back(std::move(line));
+  }
   MenuItem save;
-  save.label = L"Save current sound as...";
+  save.label = Tr(L"Save current sound as...");
   save.enabled = Saved().size() < kMaxPresets;
   save.onClick = [current] {
-    ShowTextDialog(L"Save Preset", L"Preset Name", L"", L"Save",
+    ShowTextDialog(Tr(L"Save Preset"), Tr(L"Preset Name"), L"", Tr(L"Save"),
                    [current](const std::wstring& typed) { Save(typed, current); });
   };
   items.push_back(std::move(save));
   if (matching >= 0) {
     std::string const name = Saved()[static_cast<size_t>(matching)].name;
     MenuItem rename;
-    rename.label = L"Rename \"" + Wide(name) + L"\"...";
-    rename.onClick = [name] {
-      ShowTextDialog(L"Rename Preset", L"Preset Name", Wide(name), L"Rename",
-                     [name](const std::wstring& typed) { Rename(name, typed); });
+    rename.label = Fmt(L"Rename \"{}\"...", Wide(name));
+    rename.onClick = [name = name] {
+      ShowTextDialog(Tr(L"Rename Preset"), Tr(L"Preset Name"), Wide(name), Tr(L"Rename"),
+                     [name = name](const std::wstring& typed) { Rename(name, typed); });
     };
     items.push_back(std::move(rename));
     MenuItem remove;
-    remove.label = L"Delete \"" + Wide(name) + L"\"";
-    remove.onClick = [name] {
-      DialogButton const yes{.label = L"Delete", .primary = true,
-                             .onClick = [name] { Delete(name); }};
-      ShowDialog(L"Delete Preset", L"Delete \"" + Wide(name) + L"\"?",
-                 {DialogButton{.label = L"Cancel"}, yes});
+    remove.label = Fmt(L"Delete \"{}\"", Wide(name));
+    remove.onClick = [name = name] {
+      DialogButton const yes{
+          .label = Tr(L"Delete"), .primary = true, .onClick = [name = name] { Delete(name); }};
+      ShowDialog(Tr(L"Delete Preset"), Fmt(L"Delete \"{}\"?", Wide(name)),
+                 {DialogButton{.label = Tr(L"Cancel"), .primary = false, .onClick = nullptr}, yes});
     };
     items.push_back(std::move(remove));
   }

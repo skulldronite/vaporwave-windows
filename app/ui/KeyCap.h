@@ -3,7 +3,8 @@
 #pragma once
 // A keyboard key drawn as a key: a rounded cap with a lip underneath. In Settings it only shows a
 // shortcut; in the shortcut editor it is a button (click to change the key) with a small round
-// badge in its corner, shown while the pointer or the keyboard focus is on it, that removes the key.
+// badge in its corner, shown while the pointer or the keyboard focus is on it, that removes the
+// key.
 #include "core/Anim.h"
 #include "ui/Widget.h"
 
@@ -22,7 +23,7 @@ class KeyCap : public Widget {
   // sits level with caps that have the corner badge, though it has none itself
   bool reserveBadge = false;
 
-  Size measure(Size avail) override;
+  Size measure(Size) override;
   void paint(Painter& p) override;
   bool pointer(const PointerEvent& e) override;
   void hover(bool on) override;

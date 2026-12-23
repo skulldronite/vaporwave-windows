@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "platform/TaskbarButtons.h"
 
+#include "util/I18n.h"
 #include "util/Log.h"
 
 #include <shobjidl.h>
@@ -9,6 +10,7 @@
 #include <algorithm>
 #include <cmath>
 #include <functional>
+#include <string>
 #include <vector>
 
 namespace vw {
@@ -122,9 +124,9 @@ void TaskbarButtons::init(HWND hwnd) {
                        .hIcon = m_next,
                        .szTip = {},
                        .dwFlags = THBF_ENABLED}};
-  wcscpy_s(b[0].szTip, L"Previous");
-  wcscpy_s(b[1].szTip, L"Play / Pause");
-  wcscpy_s(b[2].szTip, L"Next");
+  wcscpy_s(b[0].szTip, Tr(L"Previous").c_str());
+  wcscpy_s(b[1].szTip, Tr(L"Play / Pause").c_str());
+  wcscpy_s(b[2].szTip, Tr(L"Next").c_str());
   if (SUCCEEDED(m_list->ThumbBarAddButtons(hwnd, 3, b))) {
     m_added = true;
     Log("taskbar thumbnail buttons added");
@@ -141,8 +143,31 @@ void TaskbarButtons::setPlaying(bool playing) {
                 .hIcon = playing ? m_pause : m_play,
                 .szTip = {},
                 .dwFlags = THBF_ENABLED};
-  wcscpy_s(b.szTip, playing ? L"Pause" : L"Play");
+  wcscpy_s(b.szTip, Tr(playing ? L"Pause" : L"Play").c_str());
   m_list->ThumbBarUpdateButtons(m_hwnd, 1, &b);
+}
+
+namespace {
+// An update that changes only a button's tooltip. Every member is named, because dwMask has no
+// zero value to start from.
+THUMBBUTTON TooltipButton(UINT id, const std::wstring& tip) {
+  THUMBBUTTON button{.dwMask = THB_TOOLTIP,
+                     .iId = id,
+                     .iBitmap = 0,
+                     .hIcon = nullptr,
+                     .szTip = {},
+                     .dwFlags = THBF_ENABLED};
+  wcscpy_s(button.szTip, tip.c_str());
+  return button;
+}
+}  // namespace
+
+void TaskbarButtons::retranslate() {
+  if (!m_added || (m_list == nullptr)) return;
+  THUMBBUTTON b[3]{TooltipButton(kIdPrev, Tr(L"Previous")),
+                   TooltipButton(kIdPlay, Tr(m_playing ? L"Pause" : L"Play")),
+                   TooltipButton(kIdNext, Tr(L"Next"))};
+  m_list->ThumbBarUpdateButtons(m_hwnd, 3, b);
 }
 
 MediaCommand TaskbarButtons::fromCommand(WPARAM wParam) {

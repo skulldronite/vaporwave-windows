@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
-#include "ui/TextInput.h"
-
 #include "gfx/WindowTrace.h"
+#include "ui/EditSelection.h"
+#include "ui/TextInput.h"
+#include "ui/TouchKeyboard.h"
+#include "util/I18n.h"
 #include "util/Log.h"
 
 #include <commctrl.h>
+
 #include <algorithm>
 #include <string_view>
 
@@ -35,48 +38,50 @@ LRESULT CALLBACK EditProc(HWND h, UINT m, WPARAM w, LPARAM l, UINT_PTR /*id*/,
   if (t->inputKind != TextInput::InputKind::Text) {
     auto allowed = [t](std::wstring_view value) {
       if (t->inputKind == TextInput::InputKind::Number)
-        return value.size() <= 4 && std::ranges::all_of(value, [](wchar_t c) {
-          return c >= L'0' && c <= L'9';
-        });
+        return value.size() <= 4 &&
+               std::ranges::all_of(value, [](wchar_t c) { return c >= L'0' && c <= L'9'; });
       if (value.size() > 10) return false;
       for (size_t i = 0; i < value.size(); ++i) {
-        if (i == 4 || i == 7) { if (value[i] != L'-') return false; }
-        else if (value[i] < L'0' || value[i] > L'9') return false;
+        if (i == 4 || i == 7) {
+          if (value[i] != L'-') return false;
+        } else if (value[i] < L'0' || value[i] > L'9')
+          return false;
       }
       return true;
     };
-    auto accepts = [&](std::wstring_view inserted) {
-      DWORD first = 0, last = 0;
-      SendMessageW(h, EM_GETSEL, reinterpret_cast<WPARAM>(&first),
-                   reinterpret_cast<LPARAM>(&last));
+    auto const accepts = [&](std::wstring_view inserted) {
+      auto const [first, last] = cr::EditSelection(h);
       auto value = t->text();
       value.replace(first, last - first, inserted);
       return allowed(value);
     };
     if (m == WM_CHAR && w >= 32 && w != 127) {
-      auto value = t->text();
-      DWORD first = 0, last = 0;
-      SendMessageW(h, EM_GETSEL, reinterpret_cast<WPARAM>(&first),
-                   reinterpret_cast<LPARAM>(&last));
-      if (t->inputKind == TextInput::InputKind::Date && first == last &&
-          first == value.size() && (first == 4 || first == 7) && w >= '0' && w <= '9') {
+      auto const value = t->text();
+      auto const [first, last] = cr::EditSelection(h);
+      if (t->inputKind == TextInput::InputKind::Date && first == last && first == value.size() &&
+          (first == 4 || first == 7) && w >= '0' && w <= '9') {
         wchar_t addition[] = {L'-', static_cast<wchar_t>(w), 0};
-        if (accepts(addition)) SendMessageW(h, EM_REPLACESEL, TRUE,
-                                          reinterpret_cast<LPARAM>(addition));
+        if (accepts(addition))
+          SendMessageW(h, EM_REPLACESEL, TRUE, reinterpret_cast<LPARAM>(addition));
         return 0;
       }
-      wchar_t const addition = static_cast<wchar_t>(w);
+      auto const addition = static_cast<wchar_t>(w);
       if (!accepts(std::wstring_view(&addition, 1))) return 0;
     }
-    if (m == EM_REPLACESEL && l && !t->m_changing &&
-        !accepts(reinterpret_cast<const wchar_t*>(l))) return 0;
+    if (m == EM_REPLACESEL && (l != 0) && !t->m_changing &&
+        !accepts(reinterpret_cast<const wchar_t*>(l)))
+      return 0;
     if (m == WM_PASTE) {
-      if (!OpenClipboard(h)) return 0;
-      HANDLE const data = GetClipboardData(CF_UNICODETEXT);
-      auto const* text = data ? static_cast<const wchar_t*>(GlobalLock(data)) : nullptr;
-      if (!text) { CloseClipboard(); return 0; }
-      std::wstring pasted = text;
-      if (text) GlobalUnlock(data);
+      if (OpenClipboard(h) == 0) return 0;
+      auto* const data = GetClipboardData(CF_UNICODETEXT);
+      auto const* text =
+          (data != nullptr) ? static_cast<const wchar_t*>(GlobalLock(data)) : nullptr;
+      if (text == nullptr) {
+        CloseClipboard();
+        return 0;
+      }
+      std::wstring const pasted = text;
+      if (text != nullptr) GlobalUnlock(data);
       CloseClipboard();
       if (!accepts(pasted)) return 0;
       SendMessageW(h, EM_REPLACESEL, TRUE, reinterpret_cast<LPARAM>(pasted.c_str()));
@@ -86,11 +91,14 @@ LRESULT CALLBACK EditProc(HWND h, UINT m, WPARAM w, LPARAM l, UINT_PTR /*id*/,
   if (m == WM_KEYDOWN || m == WM_CHAR || m == WM_LBUTTONDOWN || m == WM_LBUTTONUP)
     t->m_caretActivity = NowMs();
   if ((m == WM_LBUTTONDOWN || m == WM_LBUTTONDBLCLK) && t->onActivate) t->onActivate();
+  if (m == WM_POINTERDOWN) {  // a finger on the edit box itself: bring up the touch keyboard
+    POINTER_INPUT_TYPE type = PT_POINTER;
+    if ((GetPointerType(GET_POINTERID_WPARAM(w), &type) != 0) && type == PT_TOUCH)
+      RequestTouchKeyboard(GetAncestor(h, GA_ROOT));
+  }
   if (m == WM_KEYDOWN) {
     if (w == VK_BACK && GetKeyState(VK_CONTROL) < 0 && GetKeyState(VK_MENU) >= 0) {
-      DWORD start = 0, end = 0;
-      SendMessageW(h, EM_GETSEL, reinterpret_cast<WPARAM>(&start),
-                   reinterpret_cast<LPARAM>(&end));
+      auto const [start, end] = cr::EditSelection(h);
       if (start == end && start > 0) {
         // Let EDIT's own Ctrl+Left choose the word boundary, including Unicode and
         // punctuation. Delete that range as one undoable native edit.
@@ -122,10 +130,10 @@ LRESULT CALLBACK EditProc(HWND h, UINT m, WPARAM w, LPARAM l, UINT_PTR /*id*/,
       return 0;
     }
   }
-  constexpr WPARAM kCtrlA = 1;  // the character Ctrl+A would type
+  constexpr WPARAM kCtrlA = 1;             // the character Ctrl+A would type
   constexpr WPARAM kCtrlBackspace = 0x7F;  // EDIT otherwise inserts a DEL character
-  if (m == WM_CHAR && (w == VK_RETURN || w == VK_ESCAPE || w == VK_TAB || w == kCtrlA ||
-                       w == kCtrlBackspace))
+  if (m == WM_CHAR &&
+      (w == VK_RETURN || w == VK_ESCAPE || w == VK_TAB || w == kCtrlA || w == kCtrlBackspace))
     return 0;  // no beep
   if (m == WM_IME_STARTCOMPOSITION) {
     t->m_composing = true;
@@ -135,12 +143,8 @@ LRESULT CALLBACK EditProc(HWND h, UINT m, WPARAM w, LPARAM l, UINT_PTR /*id*/,
   // EDIT may hide the mouse pointer while typing. Our composited field restores it
   // immediately, rather than waiting for the next rendered frame to do so.
   if (m == WM_CHAR) {
-    POINT cursor{};
-    GetCursorPos(&cursor);
-    ScreenToClient(H()->hwnd(), &cursor);
-    Point const point{static_cast<float>(cursor.x) / H()->scale(),
-                      static_cast<float>(cursor.y) / H()->scale()};
-    for (auto* under = H()->topWidgetAt(point); under; under = under->parent()) {
+    Point const point = CursorInWindow();
+    for (auto const* under = H()->topWidgetAt(point); under != nullptr; under = under->parent()) {
       if (under == t) {
         H()->setCursor(IDC_IBEAM);
         SetCursor(LoadCursorW(nullptr, IDC_IBEAM));
@@ -210,9 +214,8 @@ void TextInput::ensureEdit() {
   // WM_PRINTCLIENT still supplies the glyphs, selection and native editing behaviour.
   bool const legacy = window_trace::LegacyEditHost();
   DWORD const extended = legacy ? WS_EX_LAYERED | WS_EX_TOOLWINDOW : 0;
-  m_host = CreateWindowExW(extended, L"VaporwaveEditHost", L"", legacy ? WS_POPUP : WS_CHILD,
-                           0, 0, 10, 10,
-                           H()->hwnd(), nullptr, GetModuleHandleW(nullptr), nullptr);
+  m_host = CreateWindowExW(extended, L"VaporwaveEditHost", L"", legacy ? WS_POPUP : WS_CHILD, 0, 0,
+                           10, 10, H()->hwnd(), nullptr, GetModuleHandleW(nullptr), nullptr);
   if (m_host == nullptr) {
     vw::Log("text input: cannot create the edit host window (error {})", GetLastError());
     return;
@@ -228,13 +231,15 @@ void TextInput::ensureEdit() {
   if (legacy) {
     SetLayeredWindowAttributes(m_host, 0, 0, LWA_ALPHA);
   } else {
-    HRGN const region = CreateRectRgn(0, 0, 0, 0);
+    auto* const region = CreateRectRgn(0, 0, 0, 0);
     if (SetWindowRgn(m_host, region, FALSE) == 0) DeleteObject(region);
   }
-  m_edit = CreateWindowExW(
-      0, L"EDIT", L"", DWORD{WS_CHILD} | DWORD{WS_VISIBLE} | DWORD{ES_AUTOHSCROLL} |
-                          (centered ? DWORD{ES_CENTER} : DWORD{ES_LEFT}),
-      0, 0, 10, 10, m_host, nullptr, GetModuleHandleW(nullptr), nullptr);
+  bool const rightToLeft = vw::CurrentLanguage().rtl && !centered;  // text starts at the right
+  DWORD alignment = rightToLeft ? DWORD{ES_RIGHT} : DWORD{ES_LEFT};
+  if (centered) alignment = DWORD{ES_CENTER};
+  m_edit = CreateWindowExW(rightToLeft ? DWORD{WS_EX_RTLREADING} : DWORD{0}, L"EDIT", L"",
+                           DWORD{WS_CHILD} | DWORD{WS_VISIBLE} | DWORD{ES_AUTOHSCROLL} | alignment,
+                           0, 0, 10, 10, m_host, nullptr, GetModuleHandleW(nullptr), nullptr);
   if (m_edit == nullptr) {
     vw::Log("text input: cannot create the edit box (error {})", GetLastError());
     return;

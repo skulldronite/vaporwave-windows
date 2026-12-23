@@ -10,12 +10,12 @@ namespace cr {
 
 namespace {
 
-constexpr int kBins = 36;           // hue buckets of 10 degrees
-constexpr size_t kPixelStep = 7;    // every 7th pixel is plenty for a colour
-constexpr float kMinValue = 0.28f;  // darker pixels are shadow, not colour
-constexpr float kMinSat = 0.22f;    // greyer pixels are not colour either
-constexpr float kMinShare = 0.015f; // fast-pass share needed before looking for smaller details
-constexpr float kWantedSat = 0.55f; // the result is at least this rich
+constexpr int kBins = 36;            // hue buckets of 10 degrees
+constexpr size_t kPixelStep = 7;     // every 7th pixel is plenty for a colour
+constexpr float kMinValue = 0.28f;   // darker pixels are shadow, not colour
+constexpr float kMinSat = 0.22f;     // greyer pixels are not colour either
+constexpr float kMinShare = 0.015f;  // fast-pass share needed before looking for smaller details
+constexpr float kWantedSat = 0.55f;  // the result is at least this rich
 
 struct Sum {
   double r = 0, g = 0, b = 0, w = 0;
@@ -54,12 +54,30 @@ void Enrich(float& r, float& g, float& b) {
   float const m = v - c;
   float pr = 0, pg = 0, pb = 0;
   switch (static_cast<int>(h / 60.0f) % 6) {
-    case 0: pr = c; pg = x; break;
-    case 1: pr = x; pg = c; break;
-    case 2: pg = c; pb = x; break;
-    case 3: pg = x; pb = c; break;
-    case 4: pr = x; pb = c; break;
-    default: pr = c; pb = x; break;
+    case 0:
+      pr = c;
+      pg = x;
+      break;
+    case 1:
+      pr = x;
+      pg = c;
+      break;
+    case 2:
+      pg = c;
+      pb = x;
+      break;
+    case 3:
+      pg = x;
+      pb = c;
+      break;
+    case 4:
+      pr = x;
+      pb = c;
+      break;
+    default:
+      pr = c;
+      pb = x;
+      break;
   }
   r = pr + m;
   g = pg + m;
@@ -89,7 +107,10 @@ bool Pick(const std::array<Sum, kBins>& bins, size_t minimum, float rgb[3]) {
   return true;
 }
 
-struct Pixel { float r = 0, g = 0, b = 0, hue = 0, chroma = 0; bool usable = false; };
+struct Pixel {
+  float r = 0, g = 0, b = 0, hue = 0, chroma = 0;
+  bool usable = false;
+};
 Pixel Candidate(const std::vector<uint8_t>& bgra, size_t at, bool weak) {
   size_t const i = at * 4;
   float const a = static_cast<float>(bgra[i + 3]) / 255;
@@ -100,8 +121,7 @@ Pixel Candidate(const std::vector<uint8_t>& bgra, size_t at, bool weak) {
   p.b = std::min(1.0f, static_cast<float>(bgra[i]) / 255 / a);
   float const v = std::max({p.r, p.g, p.b});
   p.chroma = v - std::min({p.r, p.g, p.b});
-  p.usable = v >= (weak ? 0.12f : kMinValue) &&
-             p.chroma >= (weak ? 0.035f : 0.06f) &&
+  p.usable = v >= (weak ? 0.12f : kMinValue) && p.chroma >= (weak ? 0.035f : 0.06f) &&
              p.chroma / v >= (weak ? 0.06f : kMinSat);
   if (p.usable) p.hue = HueOf(p.r, p.g, p.b, v, p.chroma);
   return p;
@@ -122,8 +142,9 @@ bool DetailAccent(const std::vector<uint8_t>& bgra, size_t width, bool weak, flo
       return other.usable && std::min(distance, 360 - distance) <= 20;
     };
     bool const supported = (i % width > 0 && similar(i - 1)) ||
-        (i % width + 1 < width && i + 1 < pixels && similar(i + 1)) ||
-        (i >= width && similar(i - width)) || (i + width < pixels && similar(i + width));
+                           (i % width + 1 < width && i + 1 < pixels && similar(i + 1)) ||
+                           (i >= width && similar(i - width)) ||
+                           (i + width < pixels && similar(i + width));
     if (!supported) continue;
     auto const bin = static_cast<size_t>(p.hue / 10) % kBins;
     bins[bin].add(p.r, p.g, p.b, p.chroma);
@@ -139,7 +160,7 @@ void ComputeAccent(const std::vector<uint8_t>& bgra, float rgb[3], size_t width)
   Sum everything;
   size_t samples = 0, vivid = 0;
   for (size_t i = 0; i + 3 < bgra.size(); i += size_t{4} * kPixelStep) {
-    float a = static_cast<float>(bgra[i + 3]) / 255.0f;
+    float const a = static_cast<float>(bgra[i + 3]) / 255.0f;
     if (a < 0.5f) continue;
     float const b = std::min(1.0f, static_cast<float>(bgra[i]) / 255.0f / a);
     float const g = std::min(1.0f, static_cast<float>(bgra[i + 1]) / 255.0f / a);
@@ -155,7 +176,8 @@ void ComputeAccent(const std::vector<uint8_t>& bgra, float rgb[3], size_t width)
   }
   if (samples == 0) return;
   if (vivid >= 8 && static_cast<float>(vivid) >= kMinShare * static_cast<float>(samples) &&
-      Pick(bins, 0, rgb)) return;
+      Pick(bins, 0, rgb))
+    return;
   if (DetailAccent(bgra, width, false, rgb) || DetailAccent(bgra, width, true, rgb)) return;
   // Retain neutral image data; the UI resolves a colourless result to the current theme.
   rgb[0] = static_cast<float>(everything.r / everything.w);

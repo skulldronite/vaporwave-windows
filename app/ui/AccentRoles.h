@@ -29,7 +29,7 @@ struct AccentRoles {
 
 // The same, for an explicit surface the colours are drawn on (tests, other palettes).
 [[nodiscard]] AccentRoles DeriveAccentRoles(Color cover, Color surface, bool darkTheme,
-                                           Color themeAccent);
+                                            Color themeAccent);
 
 // Interpolate already protected endpoint colours, avoiding discrete contrast corrections in flight.
 [[nodiscard]] AccentRoles MixAccentRoles(const AccentRoles& a, const AccentRoles& b, float t);

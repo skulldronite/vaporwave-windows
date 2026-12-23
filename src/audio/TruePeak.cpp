@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "audio/TruePeak.h"
+
 #include <algorithm>
 #include <cmath>
 #include <numbers>
@@ -12,16 +13,22 @@ TruePeakMeter::TruePeakMeter() {
     double sum = 0;
     for (uint32_t i = 0; i < taps; ++i) {
       double const x = static_cast<double>(i) - delay + static_cast<double>(phase + 1) / 8.0;
-      double const window = std::abs(x) >= delay ? 0 :
-          .42 + .5 * std::cos(pi * x / delay) + .08 * std::cos(2 * pi * x / delay);
+      double const window = std::abs(x) >= delay ? 0
+                                                 : .42 + .5 * std::cos(pi * x / delay) +
+                                                       .08 * std::cos(2 * pi * x / delay);
       double const coefficient = std::abs(x) < 1e-12 ? 1 : std::sin(pi * x) / (pi * x);
       m_coefficients[phase][taps - 1 - i] = coefficient * window;
       sum += coefficient * window;
     }
-    for (auto& coefficient : m_coefficients[phase]) coefficient /= sum;
+    std::ranges::transform(m_coefficients[phase], m_coefficients[phase].begin(),
+                           [sum](auto coefficient) { return coefficient / sum; });
   }
 }
-void TruePeakMeter::reset() { m_left = {}; m_right = {}; m_at = 0; }
+void TruePeakMeter::reset() {
+  m_left = {};
+  m_right = {};
+  m_at = 0;
+}
 float TruePeakMeter::process(float left, float right, bool measure) {
   m_left[m_at] = m_left[m_at + taps] = left;
   m_right[m_at] = m_right[m_at + taps] = right;

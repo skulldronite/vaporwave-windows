@@ -103,7 +103,7 @@ void EmptyState::paint(Painter& painter) {
     auto const ink = Pal().textDim;
     ComPtr<ID2D1SolidColorBrush> brush;
     painter.dc()->CreateSolidColorBrush(D2D1::ColorF(ink.r, ink.g, ink.b, ink.a), &brush);
-    if (brush) {
+    if (brush != nullptr) {
       float const arc = std::min(1.0f, m_searchReveal / 0.8f);
       if (arc >= 1)
         painter.dc()->DrawEllipse(D2D1::Ellipse(D2D1::Point2F(x, y), 15, 15), brush.Get(), 2.5f);
@@ -111,15 +111,17 @@ void EmptyState::paint(Painter& painter) {
         float const begin = static_cast<float>(i) / 48;
         if (begin >= arc) break;
         float const end = std::min(arc, static_cast<float>(i + 1) / 48);
-        auto point = [&](float t) { return D2D1::Point2F(x + 15 * std::cos(t * 6.2831853f),
-                                                       y + 15 * std::sin(t * 6.2831853f)); };
+        auto const point = [&](float t) {
+          return D2D1::Point2F(x + 15 * std::cos(t * 6.2831853f),
+                               y + 15 * std::sin(t * 6.2831853f));
+        };
         painter.dc()->DrawLine(point(begin), point(end), brush.Get(), 2.5f);
       }
       float const handle = std::clamp((m_searchReveal - 0.8f) / 0.2f, 0.0f, 1.0f);
       if (handle > 0)
         painter.dc()->DrawLine(D2D1::Point2F(x + 11, y + 11),
-                              D2D1::Point2F(x + 11 + 12 * handle, y + 11 + 12 * handle),
-                              brush.Get(), 2.5f);
+                               D2D1::Point2F(x + 11 + 12 * handle, y + 11 + 12 * handle),
+                               brush.Get(), 2.5f);
     }
   }
   if (fade) painter.popOpacity();

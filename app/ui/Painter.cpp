@@ -66,16 +66,54 @@ void Painter::fillEllipse(Point centre, float rx, float ry, Color c) {
   brush(c);
   m_dc->FillEllipse(D2D1::Ellipse(D2D1::Point2F(centre.x, centre.y), rx, ry), m_brush.Get());
 }
-void Painter::drawText(IDWriteTextLayout* l, Point at, Color c) {
+void Painter::mirrorAcross(float width) {
+  m_dc->SetTransform(D2D1::Matrix3x2F(-1, 0, 0, 1, width, 0));
+  m_mirrored = true;
+}
+void Painter::beginUnmirrored(Rect box) {
+  save();
+  m_mirrorStack.push_back(m_mirrored);
+  if (m_mirrored) scale(-1, 1, box.x + box.w / 2, 0);
+  m_mirrored = false;
+}
+void Painter::endUnmirrored() {
+  if (m_mirrorStack.empty()) return;
+  m_mirrored = m_mirrorStack.back();
+  m_mirrorStack.pop_back();
+  restore();
+}
+void Painter::drawText(IDWriteTextLayout* l, Point at, Color c, bool followsWindow) {
   if (l == nullptr) return;
   brush(c);
+  if (m_mirrored && !followsWindow) {
+    // The glyphs are turned back about the text: a paragraph about its box, a line about the
+    // text itself (its box can be much wider than it).
+    DWRITE_TEXT_METRICS tm{};
+    l->GetMetrics(&tm);
+    float const centre = at.x + (tm.lineCount > 1 ? l->GetMaxWidth() / 2 : tm.left + tm.width / 2);
+    D2D1_MATRIX_3X2_F old;
+    m_dc->GetTransform(&old);
+    m_dc->SetTransform(D2D1::Matrix3x2F::Scale(-1, 1, D2D1::Point2F(centre, 0)) * old);
+    m_dc->DrawTextLayout(D2D1::Point2F(at.x, at.y), l, m_brush.Get(),
+                         D2D1_DRAW_TEXT_OPTIONS_NO_SNAP);
+    m_dc->SetTransform(old);
+    return;
+  }
   // Keep glyph baselines attached to fractional page/scroll transforms instead of hopping
   // independently to the next physical pixel during an animation.
-  m_dc->DrawTextLayout(D2D1::Point2F(at.x, at.y), l, m_brush.Get(),
-                       D2D1_DRAW_TEXT_OPTIONS_NO_SNAP);
+  m_dc->DrawTextLayout(D2D1::Point2F(at.x, at.y), l, m_brush.Get(), D2D1_DRAW_TEXT_OPTIONS_NO_SNAP);
 }
 void Painter::bitmap(ID2D1Bitmap* b, Rect dst, float opacity) {
   if (b == nullptr) return;
+  if (m_mirrored) {  // a picture keeps its direction: only its place is mirrored
+    D2D1_MATRIX_3X2_F old;
+    m_dc->GetTransform(&old);
+    m_dc->SetTransform(D2D1::Matrix3x2F::Scale(-1, 1, D2D1::Point2F(dst.x + dst.w / 2, 0)) * old);
+    m_dc->DrawBitmap(b, D2D1::RectF(dst.x, dst.y, dst.x + dst.w, dst.y + dst.h), opacity,
+                     D2D1_INTERPOLATION_MODE_LINEAR);
+    m_dc->SetTransform(old);
+    return;
+  }
   m_dc->DrawBitmap(b, D2D1::RectF(dst.x, dst.y, dst.x + dst.w, dst.y + dst.h), opacity,
                    D2D1_INTERPOLATION_MODE_LINEAR);
 }
@@ -119,11 +157,10 @@ void Painter::restore() {
   }
 }
 void Painter::pushOpacity(float a, Rect bounds) {
-  m_dc->PushLayer(
-      D2D1::LayerParameters1(
-          D2D1::RectF(bounds.x, bounds.y, bounds.x + bounds.w, bounds.y + bounds.h), nullptr,
-          D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1::IdentityMatrix(), a),
-      nullptr);
+  m_dc->PushLayer(D2D1::LayerParameters1(
+                      D2D1::RectF(bounds.x, bounds.y, bounds.x + bounds.w, bounds.y + bounds.h),
+                      nullptr, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1::IdentityMatrix(), a),
+                  nullptr);
 }
 void Painter::popOpacity() {
   m_dc->PopLayer();

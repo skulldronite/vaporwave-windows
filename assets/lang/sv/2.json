@@ -1,0 +1,264 @@
+{
+  "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Avkodar AAC- och M4A-filer med de kodekar som ingår i Windows."
+    ],
+    ["Decodes Ogg Vorbis files.", "Avkodar Ogg Vorbis-filer."],
+    ["Default", "Standard"],
+    ["Default ({})", "Standard ({})"],
+    ["Default Player", "Standardspelare"],
+    ["Delete", "Ta bort"],
+    ["Delete \"{}\"", "Ta bort \"{}\""],
+    ["Delete \"{}\"?", "Ta bort \"{}\"?"],
+    ["Delete Permanently", "Ta bort permanent"],
+    ["Delete Playlist", "Ta bort spellista"],
+    ["Delete Playlist?", "Ta bort spellistan?"],
+    ["Delete Preset", "Ta bort förinställning"],
+    ["Delete Track", "Ta bort spår"],
+    ["Delete Track?", "Ta bort spåret?"],
+    ["Disc Number", "Skivnummer"],
+    ["Disc {}", "Skiva {}"],
+    ["Discard", "Ignorera"],
+    ["Discard Changes", "Ignorera ändringar"],
+    ["Discard Changes?", "Ignorera ändringarna?"],
+    ["Discard changes?", "Ignorera ändringarna?"],
+    ["Dismiss Export Status", "Stäng exportstatus"],
+    ["Done", "Klart"],
+    ["Drag the handles or enter trim times as m:ss.mmm.", "Dra i handtagen eller ange klipptider som m:ss.mmm."],
+    [
+      "Drag to move the picture, scroll or use the slider to zoom.",
+      "Dra för att flytta bilden, scrolla eller använd reglaget för att zooma."
+    ],
+    ["Drag to reorder", "Dra för att ändra ordning"],
+    [
+      "Drag to reorder, or activate to enter Move mode.",
+      "Dra för att ändra ordning eller aktivera för att gå in i flyttläget."
+    ],
+    ["Drag to reorder, or use Alt+Up and Alt+Down.", "Dra för att ändra ordning eller använd Alt+Upp och Alt+Ned."],
+    ["Edit Playback Presets", "Redigera uppspelningsförinställningar"],
+    ["Edit Track", "Redigera spår"],
+    ["Edit {}", "Redigera {}"],
+    ["Editing is available for MP3, FLAC, M4A and WAV files.", "Redigering finns för MP3-, FLAC-, M4A- och WAV-filer."],
+    ["Editing this audio format is not supported.", "Redigering av det här ljudformatet stöds inte."],
+    ["Electronic", "Elektroniskt"],
+    ["Embedded", "Inbäddat"],
+    ["Enable Visualizer Tuning", "Aktivera visualiseringsjustering"],
+    [
+      {"parts": [
+        "Encodes MP3 exports. The replaceable DLL, corresponding source and build instructions are included with ",
+        "the release."
+      ]},
+      "Kodar MP3-exporter. Den utbytbara DLL-filen, motsvarande källkod och bygginstruktioner medföljer utgåvan."
+    ],
+    ["Encodes lossless FLAC exports.", "Kodar förlustfria FLAC-exporter."],
+    ["Encoding is read-only.", "Kodning är skrivskyddad."],
+    ["End", "Slut"],
+    ["Enter Text", "Ange text"],
+    ["Enter a track title to continue.", "Ange en spårtitel för att fortsätta."],
+    ["Enter a valid trim range before exporting.", "Ange ett giltigt klippintervall innan du exporterar."],
+    ["Enter trim times as m:ss.mmm, or as seconds.", "Ange klipptider som m:ss.mmm eller i sekunder."],
+    ["Equaliser", "Equalizer"],
+    ["Equaliser band {} Hz", "Equalizerband {} Hz"],
+    ["Equaliser on", "Equalizer på"],
+    ["Equaliser preset: {}", "Equalizerförval: {}"],
+    [
+      "Every file is read again. This can take a minute for big libraries.",
+      "Varje fil läses om. Det kan ta en minut för stora bibliotek."
+    ],
+    ["Expand visualizer", "Expandera visualiserare"],
+    ["Export Audio", "Exportera ljud"],
+    [
+      "Export Audio supports mono and stereo tracks with a known duration.",
+      "Exportera ljud stöder mono- och stereospår med känd längd."
+    ],
+    ["Export cancelled", "Exporten avbröts"],
+    ["Export cancelled. The original is unchanged.", "Exporten avbröts. Originalet är oförändrat."],
+    ["Exporting Audio", "Exporterar ljud"],
+    ["Exporting... {:.0f}%", "Exporterar... {:.0f} %"],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. Original-format ",
+        "encoding is not available for this source."
+      ]},
+      {"parts": [
+        "FLAC bevarar ditt redigerade ljud i full kvalitet men kan ge en större fil. Kodning i originalformatet ",
+        "finns inte för den här källan."
+      ]}
+    ],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. You can also keep the ",
+        "original MP3 format."
+      ]},
+      {"parts": [
+        "FLAC bevarar ditt redigerade ljud i full kvalitet men kan ge en större fil. Du kan också behålla det ",
+        "ursprungliga MP3-formatet."
+      ]}
+    ],
+    ["FX Studio", "FX Studio"],
+    ["Fall", "Fall"],
+    ["Fast modes", "Snabba lägen"],
+    ["Favourite", "Favorit"],
+    [
+      "Favourite a song from the Now Playing screen or its menu and it will show up here.",
+      "Markera en låt som favorit från Now Playing-skärmen eller dess meny så dyker den upp här."
+    ],
+    ["Favourites", "Favoriter"],
+    ["Fields must be single-line text of at most 65,536 bytes.", "Fält måste vara enradig text på högst 65 536 byte."],
+    ["Flat", "Platt"],
+    ["Flutter Reduction", "Flutterreducering"],
+    [
+      "Fonts that come with Windows. Vaporwave draws with them but does not include them.",
+      "Typsnitt som följer med Windows. Vaporwave ritar med dem men innehåller dem inte."
+    ],
+    ["Format", "Format"],
+    ["Forward 5 seconds", "Framåt 5 sekunder"],
+    ["Fragmented MP4 editing is not supported.", "Redigering av fragmenterad MP4 stöds inte."],
+    ["Full Screen", "Helskärm"],
+    ["Full Track", "Hela spåret"],
+    ["Fullness", "Fyllighet"],
+    ["GENRE", "GENRE"],
+    ["Genre", "Genre"],
+    ["Genre Not Found", "Genren hittades inte"],
+    ["Genres", "Genrer"],
+    ["Go Back", "Gå tillbaka"],
+    ["Go straight to your library when the app starts.", "Gå direkt till biblioteket när appen startar."],
+    ["Go to Album", "Gå till album"],
+    ["Go to Artist", "Gå till artist"],
+    ["Go to artist: {}", "Gå till artist: {}"],
+    ["Hearted songs show up here", "Favoritmarkerade låtar visas här"],
+    ["Height", "Höjd"],
+    ["Highest First", "Högst först"],
+    ["Incomplete or nonstandard WAV file.", "Ofullständig eller icke-standardiserad WAV-fil."],
+    [
+      "Intro animation. Click or press Escape to skip.",
+      "Introanimation. Klicka eller tryck på Escape för att hoppa över."
+    ],
+    ["Invalid APE tag.", "Ogiltig APE-tagg."],
+    ["Invalid FLAC header.", "Ogiltigt FLAC-huvud."],
+    ["Invalid FLAC metadata block.", "Ogiltigt FLAC-metadatablock."],
+    ["Invalid ID3 size.", "Ogiltig ID3-storlek."],
+    ["Invalid MP3 audio extent.", "Ogiltigt MP3-ljudområde."],
+    ["Invalid MP4 box.", "Ogiltig MP4-box."],
+    ["Invalid WAV chunk.", "Ogiltig WAV-chunk."],
+    ["Invalid WAV padding.", "Ogiltig WAV-utfyllnad."],
+    ["Invalid audio payload.", "Ogiltig ljudnyttolast."],
+    ["Invalid encoded audio sample.", "Ogiltig kodad ljudsampling."],
+    ["Invalid processing block size.", "Ogiltig bearbetningsblockstorlek."],
+    ["Invalid recovery record.", "Ogiltig återställningspost."],
+    ["It may have been deleted.", "Den kan ha tagits bort."],
+    ["It may have been removed from the library.", "Den kan ha tagits bort från biblioteket."],
+    ["Jump To", "Hoppa till"],
+    ["Jump to Letter", "Hoppa till bokstav"],
+    ["Jump to {}", "Hoppa till {}"],
+    ["Keep Editing", "Fortsätt redigera"],
+    ["Keep Your Processed Audio", "Behåll ditt bearbetade ljud"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "Behåll båda. Ändrade inställningar går före standardvärden och listor slås ihop."
+    ],
+    ["Keep this PC's", "Behåll den här datorns"],
+    ["Keep {}", "Behåll {}"],
+    ["Key {}", "Tangent {}"],
+    ["Keyboard", "Tangentbord"],
+    ["Keyboard shortcut: {}", "Kortkommando: {}"],
+    ["LIBRARY", "BIBLIOTEK"],
+    ["Language", "Språk"],
+    ["Last Copy", "Senaste kopia"],
+    ["Least First", "Minst först"],
+    ["Least Tracks", "Minst antal spår"],
+    [
+      "Left-click to seek. Hold right-click and drag to pan when zoomed in.",
+      "Vänsterklicka för att söka. Håll ned högerklick och dra för att panorera vid inzoomning."
+    ],
+    ["Length", "Längd"],
+    ["Library", "Bibliotek"],
+    ["Licenses", "Licenser"],
+    ["Licenses page", "Licenssida"],
+    ["Light", "Ljust"],
+    ["Link Speed and Pitch", "Länka hastighet och tonhöjd"],
+    [
+      "Linked: Moving one slider moves the other. Click to unlink.",
+      "Länkade: när du flyttar den ena flyttas den andra. Klicka för att avlänka."
+    ],
+    ["Links and directories cannot be edited.", "Länkar och kataloger kan inte redigeras."],
+    ["Load 200 more", "Läs in 200 till"],
+    ["Load {} more", "Läs in {} till"],
+    ["Load {} more songs", "Läs in {} låtar till"],
+    ["Local recovery storage unavailable", "Lokal återställningslagring är inte tillgänglig"],
+    ["Longest First", "Längst först"],
+    ["Loop Selection", "Upprepa markering"],
+    ["Lossless", "Förlustfri"],
+    ["Lowest First", "Lägst först"],
+    ["Lyrics", "Låttexter"],
+    ["MP3 verification could not align encoder padding.", "MP3-verifieringen kunde inte justera kodarens utfyllnad."],
+    ["Make Vaporwave look and sound the way you like", "Gör så att Vaporwave ser ut och låter som du vill"],
+    ["Malformed audio container.", "Felaktigt formaterad ljudbehållare."],
+    ["Maximize", "Maximera"],
+    ["Measuring...", "Mäter..."],
+    ["Mellow", "Mellow"],
+    ["Menu", "Meny"],
+    ["Merge", "Slå ihop"],
+    [
+      "Metadata preservation check failed. The original has not been changed.",
+      "Kontrollen av metadatabevarande misslyckades. Originalet har inte ändrats."
+    ],
+    ["Minimize", "Minimera"],
+    ["Mono", "Mono"],
+    ["More", "Mer"],
+    ["Most First", "Flest först"],
+    ["Most Played", "Mest spelade"],
+    ["Most Tracks", "Flest spår"],
+    [
+      "Move mode: Up or Down to reorder. Press again to finish.",
+      "Flyttläge: Upp eller Ned för att ändra ordning. Tryck igen för att avsluta."
+    ],
+    [
+      "Move this audio file to the Recycle Bin and remove it from your library, queue and playlists?",
+      "Flytta den här ljudfilen till Papperskorgen och ta bort den från ditt bibliotek, din kö och dina spellistor?"
+    ],
+    ["Move to Recycle Bin", "Flytta till Papperskorgen"],
+    ["Moving file to the Recycle Bin...", "Flyttar filen till Papperskorgen..."],
+    ["Music Folders", "Musikmappar"],
+    ["Mute", "Ljud av"],
+    ["Mute / Unmute", "Ljud av / på"],
+    ["Mute Preview", "Stäng av ljudet för förhandsvisning"],
+    ["My equaliser presets", "Mina equalizerförinställningar"],
+    ["My presets", "Mina förinställningar"],
+    ["My presets: {}", "Mina förinställningar: {}"],
+    ["Name", "Namn"],
+    ["Navigation", "Navigering"],
+    ["Neighbour Blend", "Grannblandning"],
+    ["New Playlist", "Ny spellista"],
+    ["New Playlist...", "Ny spellista..."],
+    [
+      "New copy saved with local MP3 peak protection. Your original is unchanged.",
+      "Ny kopia sparades med lokalt MP3-topskydd. Ditt original är oförändrat."
+    ],
+    ["New copy saved. Your original is unchanged.", "Ny kopia sparades. Ditt original är oförändrat."],
+    ["Newest First", "Nyast först"],
+    ["Next", "Nästa"],
+    ["Next Track", "Nästa spår"],
+    ["Next song", "Nästa låt"],
+    ["Nightcore", "Nightcore"],
+    ["No Favourites Yet", "Inga favoriter ännu"],
+    ["No Lyrics for This Song", "Ingen låttext för den här låten"],
+    ["No Playlists Yet", "Inga spellistor ännu"],
+    ["No Songs Match", "Inga låtar matchar"],
+    [
+      "No button was pressed. Choose a command to try again.",
+      "Ingen knapp trycktes. Välj ett kommando för att försöka igen."
+    ],
+    ["No changes yet.", "Inga ändringar ännu."],
+    [
+      "No edits have been made. You can still save a lossless copy as FLAC or WAV.",
+      "Inga redigeringar har gjorts. Du kan ändå spara en förlustfri kopia som FLAC eller WAV."
+    ],
+    ["No folders yet. Add the folder that holds your music.", "Inga mappar ännu. Lägg till mappen med din musik."],
+    ["No network tracks are waiting to be restored.", "Inga nätverksspår väntar på att återställas."],
+    ["No playable audio files found", "Inga spelbara ljudfiler hittades"],
+    ["No playlists yet", "Inga spellistor ännu"],
+    ["Normal", "Normal"]
+  ]
+}

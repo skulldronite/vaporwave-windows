@@ -4,6 +4,7 @@
 
 #include "ui/DefaultArt.h"
 #include "ui/Icons.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 
@@ -50,8 +51,11 @@ void ImageView::paint(Painter& p) {
   float const s = std::max(r.w / sz.width, r.h / sz.height);  // cover fit
   const float ox = (r.w - sz.width * s) / 2, oy = (r.h - sz.height * s) / 2;
   m_brush->SetTransform(D2D1::Matrix3x2F::Scale(s, s) * D2D1::Matrix3x2F::Translation(ox, oy));
+  p.save();
+  if (p.mirrored()) p.scale(-1, 1, r.w / 2, 0);  // a picture keeps its direction
   p.dc()->FillRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(0, 0, r.w, r.h), rad, rad),
                                m_brush.Get());
+  p.restore();
 }
 
 // TrackRow
@@ -86,8 +90,8 @@ TrackRow::TrackRow() : m_img(std::make_shared<ImageView>(8.0f)) {
         if (onContext) onContext(m_more->toWindow(Point{.x = 0, .y = 36}));
       },
       false, L"Segoe Fluent Icons");
-  m_more->a11y.name = L"More";
-  m_more->tooltip = L"More";
+  m_more->a11y.name = Tr(L"More");
+  m_more->tooltip = Tr(L"More");
   add(m_more);
   a11y.role = Role::ListItem;
   focusable = true;
@@ -286,7 +290,7 @@ void TrackRow::setNumber(const std::wstring& number) {
 }
 void TrackRow::setData(const ItemData& d, bool fav) {
   if (d.identity != m_identity ||
-      (!d.identity && (d.title != m_title->text() || d.subtitle != m_sub->text()))) {
+      ((d.identity == 0u) && (d.title != m_title->text() || d.subtitle != m_sub->text()))) {
     m_identity = d.identity;
     m_ringStart = m_ringDrawStart = 0;
     m_ringPresence.set(0);
@@ -306,7 +310,7 @@ void TrackRow::setData(const ItemData& d, bool fav) {
   m_dur->setTextNoLayout(d.duration);
   m_fav = fav;
   a11y.name = d.title + L", " + d.subtitle;
-  if (m_number->visible) a11y.name = L"Track " + m_number->text() + L", " + a11y.name;
+  if (m_number->visible) a11y.name = Fmt(L"Track {}, {}", m_number->text(), a11y.name);
   m_key = d.imageKey;
   uint64_t const token = ++m_token;
   m_img->setBitmap(nullptr);

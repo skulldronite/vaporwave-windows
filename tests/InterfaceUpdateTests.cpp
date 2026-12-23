@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "TestSupport.h"
+#include "UiTestSupport.h"
 #include "core/App.h"
+#include "ui/FirstFound.h"
 #include "ui/NowPlayingRows.h"
 #include "ui/PanelDestination.h"
 #include "ui/Panels.h"
@@ -15,67 +17,18 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
 
 namespace vw::tests {
 namespace {
 using namespace cr;
-class Session {
- public:
-  Session() : apartment(COINIT_APARTMENTTHREADED) {
-    Check(apartment.ok(), "interface test apartment");
-    SetController(&controller);
-    WindowOptions options;
-    options.hidden = options.warp = true;
-    Check(window.create(GetModuleHandleW(nullptr), options), "interface test window");
-  }
-  ~Session() {
-    Animator::I().setFrameTime(time);
-    if (IsWindow(window.hwnd())) DestroyWindow(window.hwnd());
-    SetController(nullptr);
-  }
-  double const time = FrameTimeMs();
-  ComApartment apartment;
-  Controller controller;
-  Window window;
-};
+using Session = UiSession;
 
-std::vector<unsigned char> Render(Session& session, Widget& widget, UINT w, UINT h) {
-  auto* dc = session.window.gfx().dc();
-  ComPtr<ID2D1Bitmap1> bitmap, read;
-  auto const format = D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED);
-  Check(SUCCEEDED(dc->CreateBitmap(
-            D2D1::SizeU(w, h), nullptr, 0,
-            D2D1::BitmapProperties1(D2D1_BITMAP_OPTIONS_TARGET, format, 96, 96), &bitmap)),
-        "create interface bitmap");
-  dc->SetTarget(bitmap.Get());
-  dc->SetDpi(96, 96);
-  dc->SetTransform(D2D1::Matrix3x2F::Identity());
-  dc->BeginDraw();
-  dc->Clear(D2D1::ColorF(0, 0, 0, 0));
-  Painter painter(dc, &session.window.text());
-  widget.paint(painter);
-  Check(SUCCEEDED(dc->EndDraw()), "render interface bitmap");
-  dc->SetTarget(nullptr);
-  Check(SUCCEEDED(dc->CreateBitmap(
-            D2D1::SizeU(w, h), nullptr, 0,
-            D2D1::BitmapProperties1(D2D1_BITMAP_OPTIONS_CPU_READ | D2D1_BITMAP_OPTIONS_CANNOT_DRAW,
-                                    format, 96, 96),
-            &read)),
-        "create interface readback");
-  Check(SUCCEEDED(read->CopyFromBitmap(nullptr, bitmap.Get(), nullptr)), "copy interface bitmap");
-  D2D1_MAPPED_RECT map{};
-  Check(SUCCEEDED(read->Map(D2D1_MAP_OPTIONS_READ, &map)), "map interface bitmap");
-  std::vector<unsigned char> pixels;
-  for (UINT y = 0; y < h; ++y)
-    pixels.insert(pixels.end(), map.bits + y * map.pitch, map.bits + y * map.pitch + w * 4);
-  Check(SUCCEEDED(read->Unmap()), "unmap interface bitmap");
-  return pixels;
-}
 }  // namespace
 
 void SearchHistoryMotionChecks() {
   Session session;
-  auto history = std::make_shared<SearchHistory>();
+  auto const history = std::make_shared<SearchHistory>();
   session.window.setRoot(history);
   history->refresh({"One", "Two", "Three", "Four"});
   Check(history->children().size() == 4, "heading and only three recent searches");
@@ -90,7 +43,7 @@ void SearchHistoryMotionChecks() {
   auto const middle = Render(session, *history, 400, height);
   Animator::I().setFrameTime(opening + 300);
   auto const complete = Render(session, *history, 400, height);
-  auto bottom = [height](auto const& pixels) {
+  auto const bottom = [height](auto const& pixels) {
     int last = -1;
     for (UINT y = 0; y < height; ++y)
       if (pixels[(static_cast<size_t>(y) * 400 + 200) * 4 + 3]) last = static_cast<int>(y);
@@ -100,9 +53,9 @@ void SearchHistoryMotionChecks() {
         "history unfolds spatially over several frames");
   Check(first[(10 * 400 + 200) * 4 + 3] == complete[(10 * 400 + 200) * 4 + 3],
         "revealed history surface stays opaque rather than fading");
-  Check(history->hitTest({20, 45}) != nullptr, "open history accepts input");
+  Check(history->hitTest({.x = 20, .y = 45}) != nullptr, "open history accepts input");
   history->setOpen(false);
-  Check(history->hitTest({20, 45}) == nullptr, "closing history cannot intercept clicks");
+  Check(history->hitTest({.x = 20, .y = 45}) == nullptr, "closing history cannot intercept clicks");
   Animator::I().setFrameTime(NowMs() + 100);
   Check(Render(session, *history, 400, height) != complete, "closing retracts progressively");
   history->setOpen(true);
@@ -117,8 +70,8 @@ void SearchHistoryMotionChecks() {
 
 void HeartMotionChecks() {
   Session session;
-  for (float size : {22.0f, 28.0f}) {
-    auto heart = std::make_shared<IconButton>(L"", size, 46.0f, [] {});
+  for (float const size : {22.0f, 28.0f}) {
+    auto const heart = std::make_shared<IconButton>(L"", size, 46.0f, [] {});
     session.window.setRoot(heart);
     heart->arrange({.w = 46, .h = 46});
     heart->setHeartState(false, false);
@@ -151,7 +104,7 @@ void HeartMotionChecks() {
 
 void LiveQueueColourChecks() {
   Session session;
-  auto row = std::make_shared<now_playing_detail::QueueRow>();
+  auto const row = std::make_shared<now_playing_detail::QueueRow>();
   session.window.setRoot(row);
   session.controller.hasCur = true;
   session.controller.queue.setQueue({1, 2}, 0);
@@ -176,11 +129,11 @@ void LiveQueueColourChecks() {
 void VisualizerColourChecks() {
   Session session;
   Check(session.controller.user.settings.visualizerGradients, "gradient defaults on");
-  for (bool dark : {false, true}) {
+  for (bool const dark : {false, true}) {
     SetPalette(BuildPalette(dark, ColorKind::Default, Rgb(0x4C7DD9)));
-    for (auto mode : {VisualizerMode::Resonance, VisualizerMode::Alternative}) {
+    for (auto const mode : {VisualizerMode::Resonance, VisualizerMode::Alternative}) {
       LiveVisualizerMode() = mode;
-      auto spectrum = std::make_shared<Spectrum>();
+      auto const spectrum = std::make_shared<Spectrum>();
       session.window.setRoot(spectrum);
       SetVisualizerPreviewWidth(640);
       spectrum->arrange({.w = 640, .h = 200});
@@ -199,7 +152,7 @@ void VisualizerColourChecks() {
 void SortPillMotionChecks() {
   Session session;
   SetPalette(BuildPalette(true, ColorKind::Default, {}));
-  auto pill = std::make_shared<TrackSortButton>([] {}, true);
+  auto const pill = std::make_shared<TrackSortButton>([] {}, true);
   session.window.setRoot(pill);
   pill->setOrder(L"A to Z", true);
   float const narrow = pill->measure({.w = 500, .h = 40}).w;
@@ -221,7 +174,7 @@ void SortPillMotionChecks() {
   Animator::I().setFrameTime(NowMs() + 80);
   float const shrinking = pill->measure({.w = 500, .h = 40}).w;
   Check(shrinking < wide && shrinking > narrow, "direction pill shrinks progressively");
-  auto selector = std::make_shared<TrackSortButton>([] {}, false);
+  auto const selector = std::make_shared<TrackSortButton>([] {}, false);
   session.window.setRoot(selector);
   selector->setOrder(L"Name", true);
   float const nameWidth = selector->measure({.w = 500, .h = 40}).w;
@@ -248,7 +201,7 @@ void SortPillMotionChecks() {
     UINT left = width, right = 0, top = 40, bottom = 0;
     for (UINT y = 2; y < 38; ++y)
       for (UINT x = 8; x + 8 < width; ++x) {
-        size_t const offset = (y * width + x) * 4;
+        size_t const offset = static_cast<size_t>(y * width + x) * 4;
         if (pixels[offset] > 130 && pixels[offset + 1] > 130 && pixels[offset + 2] > 130) {
           left = std::min(left, x);
           right = std::max(right, x);
@@ -269,42 +222,42 @@ void CardPressChecks() {
     int invoked = 0;
     std::shared_ptr<Widget> card;
     if (kind == 0) {
-      auto panel = std::make_shared<ClickPanel>();
+      auto const panel = std::make_shared<ClickPanel>();
       panel->onClick = [&] { ++invoked; };
       card = panel;
     } else if (kind == 1) {
-      auto cover = std::make_shared<CoverCard>();
+      auto const cover = std::make_shared<CoverCard>();
       cover->onClick = [&] { ++invoked; };
       card = cover;
     } else {
-      auto row = std::make_shared<TrackRow>();
+      auto const row = std::make_shared<TrackRow>();
       row->onClick = [&] { ++invoked; };
       card = row;
     }
     session.window.setRoot(card);
     card->arrange({.w = 300, .h = 200});
     auto const rest = Render(session, *card, 300, 200);
-    card->pointer({.type = PointerEvent::Down, .pos = {20, 20}, .button = 1});
+    card->pointer({.type = PointerEvent::Down, .pos = {.x = 20, .y = 20}, .button = 1});
     Animator::I().setFrameTime(NowMs() + 100);
     auto const pressed = Render(session, *card, 300, 200);
     Check(rest == pressed, "holding a card adds no pressed highlight");
     Animator::I().setFrameTime(NowMs() + 160);
     Check(pressed == Render(session, *card, 300, 200), "holding remains visually stable");
-    card->pointer({.type = PointerEvent::Up, .pos = {350, 20}, .button = 1});
+    card->pointer({.type = PointerEvent::Up, .pos = {.x = 350, .y = 20}, .button = 1});
     Check(invoked == 0, "release outside cancels the action");
     Animator::I().setFrameTime(NowMs() + 100);
     Animator::I().tick();
     Check(rest == Render(session, *card, 300, 200),
           "press releases within 100ms without lingering brightness");
-    card->pointer({.type = PointerEvent::Down, .pos = {20, 20}, .button = 1});
-    card->pointer({.type = PointerEvent::Up, .pos = {20, 20}, .button = 1});
+    card->pointer({.type = PointerEvent::Down, .pos = {.x = 20, .y = 20}, .button = 1});
+    card->pointer({.type = PointerEvent::Up, .pos = {.x = 20, .y = 20}, .button = 1});
     Check(invoked == 1, "a completed press invokes once");
   }
 }
 
 void TrackCurrentMotionChecks() {
   Session session;
-  auto row = std::make_shared<TrackRow>();
+  auto const row = std::make_shared<TrackRow>();
   session.window.setRoot(row);
   ItemData data;
   data.identity = 101;
@@ -325,7 +278,7 @@ void TrackCurrentMotionChecks() {
   Animator::I().tick();
   auto const active = Render(session, *row, 700, 56);
   Check(rest != entering && entering != active, "playing row passes through intermediate colours");
-  auto changed = [&](size_t x, size_t y) {
+  auto const changed = [&](size_t x, size_t y) {
     size_t const pixel = (y * 700 + x) * 4;
     return rest[pixel + 3] != entering[pixel + 3] && entering[pixel + 3] != active[pixel + 3];
   };
@@ -357,7 +310,7 @@ void SearchTitleMotionChecks() {
   Session session;
   TextStyle style;
   style.size = 28;
-  auto title = std::make_shared<SearchTitle>(L"Results for \"2\"", style);
+  auto const title = std::make_shared<SearchTitle>(L"Results for \"2\"", style);
   session.window.setRoot(title);
   title->arrange({.w = 700, .h = 45});
   title->setQuery(L"Results for \"22\"");
@@ -392,13 +345,12 @@ void SearchTitleMotionChecks() {
 
 void QueueEntryMotionChecks() {
   Session session;
-  auto view = std::make_shared<NowPlayingView>();
+  auto const view = std::make_shared<NowPlayingView>();
   session.window.setRoot(view);
-  auto findName = [](auto&& self, Widget& root, std::wstring_view name) -> Widget* {
+  auto const findName = [](auto&& self, Widget& root, std::wstring_view name) -> Widget* {
     if (root.a11y.name == name) return &root;
-    for (auto const& child : root.children())
-      if (auto* found = self(self, *child, name)) return found;
-    return nullptr;
+    return cr::FirstFound(root.children(),
+                          [&](auto const& child) { return self(self, *child, name); });
   };
   std::vector<TrackId> ids;
   for (TrackId id = 1; id <= 60; ++id)
@@ -416,29 +368,28 @@ void QueueEntryMotionChecks() {
   Animator::I().setFrameTime(NowMs() + 50);
   view->tick();
   Check(view->openness() > 0.001f, "opened player processes live lyric updates");
-  auto find = [](auto&& self, Widget& widget) -> ScrollView* {
+  auto const find = [](auto&& self, Widget& widget) -> ScrollView* {
     if (auto* scroll = dynamic_cast<ScrollView*>(&widget))
-      for (auto const& child : scroll->children())
-        if (dynamic_cast<VirtualItems*>(child.get())) return scroll;
-    for (auto const& child : widget.children())
-      if (auto* result = self(self, *child)) return result;
-    return nullptr;
+      if (std::ranges::any_of(scroll->children(), [](auto const& child) {
+            return dynamic_cast<VirtualItems*>(child.get()) != nullptr;
+          }))
+        return scroll;
+    return cr::FirstFound(widget.children(), [&](auto const& child) { return self(self, *child); });
   };
   Check(findName(findName, *view, L"Back to Queue") == nullptr, "queue has no redundant queue tab");
   auto* lyricsLink = findName(findName, *view, L"Lyrics");
   Check(lyricsLink != nullptr, "lyrics destination is discoverable");
   // The contextual destination is hidden when no lyrics exist.
   auto* destination = dynamic_cast<PanelDestination*>(lyricsLink);
-  if (!destination) {
-    auto findDestination = [](auto&& self, Widget& root) -> PanelDestination* {
+  if (destination == nullptr) {
+    auto const findDestination = [](auto&& self, Widget& root) -> PanelDestination* {
       if (auto* result = dynamic_cast<PanelDestination*>(&root)) return result;
-      for (auto const& child : root.children())
-        if (auto* result = self(self, *child)) return result;
-      return nullptr;
+      return cr::FirstFound(root.children(), [&](auto const& child) { return self(self, *child); });
     };
     destination = findDestination(findDestination, *view);
   }
-  Check(destination && !destination->a11y.exposed, "no-lyrics queue omits the contextual link");
+  Check((destination != nullptr) && !destination->a11y.exposed,
+        "no-lyrics queue omits the contextual link");
   controller.lyrics.has = true;
   controller.lyrics.synced = false;
   controller.lyrics.plain = "Fixture lyric";
@@ -472,7 +423,7 @@ void QueueEntryMotionChecks() {
 
 void AccentRoleMotionChecks() {
   Session session;
-  auto button = std::make_shared<IconButton>(L"", 24.0f, 44.0f, [] {}, true);
+  auto const button = std::make_shared<IconButton>(L"", 24.0f, 44.0f, [] {}, true);
   button->enableMorph(false);
   button->arrange({.w = 44, .h = 44});
   session.window.setRoot(button);

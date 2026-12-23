@@ -2,13 +2,15 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/Controls.h"
 
+#include "util/I18n.h"
+
 namespace cr {
 
 // Switch
 Switch::Switch(bool on) : m_on(on), m_t(on ? 1.0f : 0.0f) {
   focusable = true;
   a11y.role = Role::CheckBox;
-  a11y.name = L"Switch";
+  a11y.name = Tr(L"Switch");
 }
 void Switch::set(bool on, bool animate) {
   m_on = on;

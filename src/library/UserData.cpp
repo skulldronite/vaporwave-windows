@@ -4,6 +4,7 @@
 
 #include "json/json.hpp"
 #include "library/VisualizerJson.h"
+#include "util/I18n.h"
 #include "util/Log.h"
 #include "util/Text.h"
 
@@ -16,6 +17,8 @@
 #include <cstddef>
 #include <fstream>
 #include <iterator>
+#include <ranges>
+#include <thread>
 #include <utility>
 
 namespace vw {
@@ -34,11 +37,36 @@ fs::path StatePath() {
   return AppDataDir() / L"state.json";
 }
 
+// A name no earlier damaged file has: state.json.broken, then .broken.2, .broken.3 ...
+fs::path BrokenCopyPath() {
+  fs::path const first = AppDataDir() / L"state.json.broken";
+  fs::path path = first;
+  std::error_code ec;
+  for (int n = 2; fs::exists(path, ec); ++n) {
+    path = first;
+    path += L"." + std::to_wstring(n);
+  }
+  return path;
+}
+
 }  // namespace
 
 void UserData::load() {
   std::ifstream f(StatePath(), std::ios::binary);
-  if (!f) return;
+  std::error_code missing;
+  // an antivirus or backup program holding the file usually lets go within moments
+  for (int attempt = 0; !f && attempt < 10 && fs::exists(StatePath(), missing); ++attempt) {
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    f.open(StatePath(), std::ios::binary);
+  }
+  if (!f) {
+    m_saveBlocked = fs::exists(StatePath(), missing);
+    if (m_saveBlocked) {
+      Log("state.json is in use and cannot be read; nothing will be saved this session");
+      settings.skipSplash = true;  // let the warning be seen at once
+    }
+    return;
+  }
   try {
     json j = json::parse(f);
     // An existing pre-marker state belongs to an established user. Preserve their choices.
@@ -78,6 +106,9 @@ void UserData::load() {
       st.artColors = s.value("artColors", st.artColors);
       st.barArtColors = s.value("barArtColors", st.barArtColors);
       st.skipSplash = s.value("skipSplash", st.skipSplash);
+      if (const std::string language = s.value("language", st.language);
+          LanguageIndex(language) >= 0)
+        st.language = language;  // an unknown code keeps English
       st.artworkCacheMiB = static_cast<uint64_t>(
           std::clamp(s.value("artworkCacheMiB", int64_t{0}), int64_t{0}, int64_t{1048576}));
       st.volume = s.value("volume", st.volume);
@@ -91,13 +122,13 @@ void UserData::load() {
         auto const& saved = s["tempoPresets"];
         for (size_t i = 0; i < st.tempoPresets.size() && i < saved.size(); ++i) {
           if (!saved[i].is_object()) continue;
-          auto load = [&](const char* key, float fallback, float maximum) {
+          auto const read = [&](const char* key, float fallback, float maximum) {
             if (!saved[i].contains(key) || !saved[i][key].is_number()) return fallback;
             float const value = saved[i][key].get<float>();
             return std::isfinite(value) ? std::clamp(value, 0.5f, maximum) : fallback;
           };
-          st.tempoPresets[i].speed = load("speed", st.tempoPresets[i].speed, 2.0f);
-          st.tempoPresets[i].pitch = load("pitch", st.tempoPresets[i].pitch, 1.5f);
+          st.tempoPresets[i].speed = read("speed", st.tempoPresets[i].speed, 2.0f);
+          st.tempoPresets[i].pitch = read("pitch", st.tempoPresets[i].pitch, 1.5f);
         }
       }
       st.eqEnabled = s.value("eqEnabled", st.eqEnabled);
@@ -125,15 +156,26 @@ void UserData::load() {
           std::vector<ShortcutBinding> bindings;
           for (const auto& entry : *found) {
             if (!entry.is_object()) continue;
-            ShortcutBinding binding{.key = entry.value("key", uint32_t{0}),
-                                    .ctrl = entry.value("ctrl", false),
-                                    .shift = entry.value("shift", false),
-                                    .alt = entry.value("alt", false),
-                                    .playerOnly = entry.value("playerOnly", false)};
+            ShortcutBinding const binding{.key = entry.value("key", uint32_t{0}),
+                                          .ctrl = entry.value("ctrl", false),
+                                          .shift = entry.value("shift", false),
+                                          .alt = entry.value("alt", false),
+                                          .playerOnly = entry.value("playerOnly", false)};
             if (AllowedShortcut(binding) && bindings.size() < 3) bindings.push_back(binding);
           }
           st.shortcuts[action] = std::move(bindings);
         }
+      }
+      if (s.contains("padBindings") && s["padBindings"].is_object()) {
+        PadBindings loaded = st.padBindings;
+        for (size_t command = 0; command < kPadCommands; ++command) {
+          const auto found = s["padBindings"].find(PadCommandId(command));
+          if (found == s["padBindings"].end() || !found->is_string()) continue;
+          const std::string name = found->get<std::string>();
+          for (size_t button = 0; button < kPadButtons; ++button)
+            if (name == PadButtonId(button)) loaded[command] = static_cast<uint8_t>(button);
+        }
+        if (PadBindingsValid(loaded)) st.padBindings = loaded;  // a damaged map keeps the defaults
       }
       if (s.contains("folders")) st.folders = s["folders"].get<std::vector<std::string>>();
       st.lastTrackId = s.value("lastTrackId", static_cast<uint64_t>(0));
@@ -172,19 +214,20 @@ void UserData::load() {
     if (j.contains("searchHistory")) {
       auto const history = j["searchHistory"].get<std::vector<std::string>>();
       // Insert oldest first so trimming and case-insensitive deduplication retain recency.
-      for (auto it = history.rbegin(); it != history.rend(); ++it)
-        addSearchHistory(*it);
+      for (const auto& it : std::views::reverse(history))
+        addSearchHistory(it);
     }
   } catch (const std::exception& e) {
     Log("state.json unreadable ({}); starting with defaults", e.what());
     // Keep the broken file around for inspection instead of silently overwriting it.
     f.close();  // Windows cannot rename the file while this input stream holds it open.
     std::error_code ec;
-    fs::rename(StatePath(), AppDataDir() / L"state.json.broken", ec);
+    fs::rename(StatePath(), BrokenCopyPath(), ec);
   }
 }
 
 void UserData::save() {
+  if (m_saveBlocked) return;
   json j;
   j["startupInitialized"] = m_startupInitialized;
   json s;
@@ -197,6 +240,7 @@ void UserData::save() {
   s["artColors"] = st.artColors;
   s["barArtColors"] = st.barArtColors;
   s["skipSplash"] = st.skipSplash;
+  s["language"] = st.language;
   s["artworkCacheMiB"] = st.artworkCacheMiB;
   s["volume"] = st.volume;
   s["speed"] = st.speed;
@@ -226,6 +270,9 @@ void UserData::save() {
                           {"alt", b.alt},
                           {"playerOnly", b.playerOnly}});
   }
+  s["padBindings"] = json::object();
+  for (size_t command = 0; command < kPadCommands; ++command)
+    s["padBindings"][PadCommandId(command)] = PadButtonId(st.padBindings[command]);
   s["folders"] = st.folders;
   s["lastTrackId"] = st.lastTrackId;
   s["lastPositionSec"] = st.lastPositionSec;
@@ -260,7 +307,8 @@ void UserData::save() {
       Log("cannot write state");
       return;
     }
-    f << j.dump(1);
+    // a stray bad byte is replaced; it must never stop the save (or end the program)
+    f << j.dump(1, ' ', false, json::error_handler_t::replace);
     f.flush();
     if (!f) {
       Log("cannot finish writing state.json");
@@ -279,7 +327,7 @@ void UserData::flushIfDue() {
 }
 
 void UserData::initializeFirstLaunch() {
-  if (m_startupInitialized) return;
+  if (m_startupInitialized || m_saveBlocked) return;
   m_startupInitialized = true;
   m_firstLaunchIntro = true;
   settings.skipSplash = true;

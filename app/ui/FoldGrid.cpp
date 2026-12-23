@@ -12,7 +12,7 @@ namespace {
 struct Placed {
   Widget* kid;
   Rect rect;
-  int column;  // 0 or 1; -1 for a full-width section
+  int column = 0;  // 0 or 1; -1 for a full-width section
 };
 }  // namespace
 
@@ -22,7 +22,7 @@ float FoldGrid::layoutFor(float w, bool place) {
   float equalHeight = 0;
   if (two && equalColumnHeights)
     for (size_t i = 0; i < m_kids.size(); ++i)
-      if (m_kids[i]->visible && !(i < m_span.size() && m_span[i]))
+      if (m_kids[i]->visible && (i >= m_span.size() || !m_span[i]))
         equalHeight = std::max(equalHeight, m_kids[i]->desired(Size{.w = colW, .h = 1e6f}).h);
   float const ox = (w - (two ? w : colW)) / 2;  // the block sits in the middle while narrow
   std::vector<Placed> placed;
@@ -47,7 +47,8 @@ float FoldGrid::layoutFor(float w, bool place) {
     for (size_t i = segment; i < placed.size(); ++i) {
       if (placed[i].column != shorter) continue;
       placed[i].rect.y += shift;
-      float const grow = targeted ? (placed[i].kid == balanceTarget ? missing : 0) : share;
+      float grow = share;
+      if (targeted) grow = placed[i].kid == balanceTarget ? missing : 0;
       placed[i].rect.h += grow;
       shift += grow;
     }
@@ -64,8 +65,8 @@ float FoldGrid::layoutFor(float w, bool place) {
     if (full) {
       balance();
       float const top = std::max(y[0], y[1]);
-      placed.push_back(Placed{.kid = k, .rect = Rect{.x = ox, .y = top, .w = w, .h = h},
-                              .column = -1});
+      placed.push_back(
+          Placed{.kid = k, .rect = Rect{.x = ox, .y = top, .w = w, .h = h}, .column = -1});
       y[0] = y[1] = top + h + gap;
       segment = placed.size();
       continue;
@@ -76,15 +77,16 @@ float FoldGrid::layoutFor(float w, bool place) {
       int const preferred = i < m_columns.size() ? m_columns[i] : -1;
       if (preferred >= 0) c = std::clamp(preferred, 0, 1);
     }
-    placed.push_back(Placed{
-        .kid = k,
-        .rect = Rect{.x = ox + (c == 0 ? 0.0f : colW + gap), .y = y[c], .w = colW, .h = h},
-        .column = c});
+    placed.push_back(
+        Placed{.kid = k,
+               .rect = Rect{.x = ox + (c == 0 ? 0.0f : colW + gap), .y = y[c], .w = colW, .h = h},
+               .column = c});
     y[c] += h + gap;
   }
   balance();
   if (place)
-    for (auto const& p : placed) p.kid->arrange(p.rect);
+    for (auto const& p : placed)
+      p.kid->arrange(p.rect);
   return std::max(0.0f, std::max(y[0], y[1]) - gap);
 }
 

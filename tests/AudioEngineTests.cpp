@@ -92,7 +92,7 @@ void PausedPreviewReadiness() {
   audio.setVolume(1);
   audio.load(PathToUtf8(path), 3, .5, false);
   std::array<float, 960> block{};
-  auto wait = [&] {
+  auto const wait = [&] {
     auto const until = std::chrono::steady_clock::now() + std::chrono::seconds(5);
     while (!audio.readyToPlay() && std::chrono::steady_clock::now() < until) {
       audio.render(block.data(), 480);
@@ -212,14 +212,14 @@ void SeeksDuringRenderingSelectTheCorrectAudio() {
   WaitLoaded(audio);
   std::atomic<uint64_t> commandVersion{0}, correctBlocks{0};
   std::atomic<bool> wrongAudio{false};
-  std::jthread callback([&](std::stop_token stop) {
+  std::jthread callback([&](const std::stop_token& stop) {
     std::array<float, 960> block{};
     while (!stop.stop_requested()) {
       uint64_t const before = commandVersion.load();
       audio.render(block.data(), 480);
       // Only inspect blocks with no overlapping UI command. Pending commands may
       // produce silence, but never audio belonging to the superseded segment.
-      if (before > 0 && !(before & 1) && commandVersion.load() == before) {
+      if (before > 0 && !(before & 1U) && commandVersion.load() == before) {
         if (std::ranges::any_of(block, [](float v) { return v > 0.001f; })) wrongAudio = true;
         if (std::ranges::any_of(block, [](float v) { return v < -0.1f; })) ++correctBlocks;
       }
@@ -247,8 +247,8 @@ void SeeksDuringRenderingSelectTheCorrectAudio() {
   callback.join();
   Check(!wrongAudio.load() && correctBlocks.load() > beforeSettling,
         "concurrent callback outputs the correct segment without superseded audio: wrong=" +
-            std::to_string(wrongAudio.load()) + ", during=" + std::to_string(beforeSettling) +
-            ", after=" + std::to_string(correctBlocks.load()));
+            std::to_string(static_cast<int>(wrongAudio.load())) + ", during=" +
+            std::to_string(beforeSettling) + ", after=" + std::to_string(correctBlocks.load()));
 }
 
 void EpochPublicationIsCoherent() {
@@ -256,7 +256,12 @@ void EpochPublicationIsCoherent() {
   std::atomic<bool> done{false};
   std::jthread producer([&] {
     for (uint64_t id = 1; id <= 100000; ++id)
-      mailbox.publish({id, id * 2, id * 3, id * 4, id * 5, static_cast<double>(id)});
+      mailbox.publish({.generation = id,
+                       .start = id * 2,
+                       .seekId = id * 3,
+                       .serial = id * 4,
+                       .eof = id * 5,
+                       .base = static_cast<double>(id)});
     done = true;
   });
   while (!done.load()) {
@@ -364,9 +369,8 @@ void PassiveSpectrumCoexistsWithVisualizer() {
   audio.playbackSpectrum(icon.data(), 5);
   auto const measured = audio.networkSpectrum(network.data(), 256);
   Check(measured > initial, "passive icon does not cancel the active network analyser");
-  Check(*std::max_element(icon.begin(), icon.end()) > 0.1f,
-        "five icon bands contain actual audio energy");
-  Check(*std::max_element(network.begin(), network.end()) > 0.1f,
+  Check(*std::ranges::max_element(icon) > 0.1f, "five icon bands contain actual audio energy");
+  Check(*std::ranges::max_element(network) > 0.1f,
         "network bands remain live alongside icon reads");
   std::this_thread::sleep_for(std::chrono::milliseconds(550));
   // Keep only the passive subscriber alive. Network analysis should expire once.

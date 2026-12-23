@@ -1,0 +1,282 @@
+{
+  "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "AAC ve M4A dosyalarını Windows'un parçası olan kodeklerle çözer."
+    ],
+    ["Decodes Ogg Vorbis files.", "Ogg Vorbis dosyalarını çözer."],
+    ["Default", "Varsayılan"],
+    ["Default ({})", "Varsayılan ({})"],
+    ["Default Player", "Varsayılan çalar"],
+    ["Delete", "Sil"],
+    ["Delete \"{}\"", "\"{}\" öğesini sil"],
+    ["Delete \"{}\"?", "\"{}\" silinsin mi?"],
+    ["Delete Permanently", "Kalıcı olarak sil"],
+    ["Delete Playlist", "Çalma listesini sil"],
+    ["Delete Playlist?", "Çalma listesi silinsin mi?"],
+    ["Delete Preset", "Hazır ayarı sil"],
+    ["Delete Track", "Parçayı sil"],
+    ["Delete Track?", "Parça silinsin mi?"],
+    ["Disc Number", "Disk numarası"],
+    ["Disc {}", "Disk {}"],
+    ["Discard", "Vazgeç"],
+    ["Discard Changes", "Değişikliklerden vazgeç"],
+    ["Discard Changes?", "Değişikliklerden vazgeçilsin mi?"],
+    ["Discard changes?", "Değişikliklerden vazgeçilsin mi?"],
+    ["Dismiss Export Status", "Dışa aktarma durumunu kapat"],
+    ["Done", "Bitti"],
+    [
+      "Drag the handles or enter trim times as m:ss.mmm.",
+      "Tutamaçları sürükleyin veya kırpma sürelerini d:ss.mmm olarak girin."
+    ],
+    [
+      "Drag to move the picture, scroll or use the slider to zoom.",
+      "Resmi taşımak için sürükleyin; yakınlaştırmak için kaydırın veya kaydırıcıyı kullanın."
+    ],
+    ["Drag to reorder", "Yeniden sıralamak için sürükleyin"],
+    [
+      "Drag to reorder, or activate to enter Move mode.",
+      "Yeniden sıralamak için sürükleyin veya Taşıma moduna girmek için etkinleştirin."
+    ],
+    [
+      "Drag to reorder, or use Alt+Up and Alt+Down.",
+      "Yeniden sıralamak için sürükleyin veya Alt+Yukarı ve Alt+Aşağı kullanın."
+    ],
+    ["Edit Playback Presets", "Oynatma hazır ayarlarını düzenle"],
+    ["Edit Track", "Parçayı düzenle"],
+    ["Edit {}", "{} öğesini düzenle"],
+    [
+      "Editing is available for MP3, FLAC, M4A and WAV files.",
+      "Düzenleme MP3, FLAC, M4A ve WAV dosyaları için kullanılabilir."
+    ],
+    ["Editing this audio format is not supported.", "Bu ses biçimini düzenlemek desteklenmiyor."],
+    ["Electronic", "Elektronik"],
+    ["Embedded", "Gömülü"],
+    ["Enable Visualizer Tuning", "Görselleştirici ayarını etkinleştir"],
+    [
+      {"parts": [
+        "Encodes MP3 exports. The replaceable DLL, corresponding source and build instructions are included with ",
+        "the release."
+      ]},
+      {"parts": [
+        "MP3 dışa aktarımlarını kodlar. Değiştirilebilir DLL, ilgili kaynak kodu ve derleme yönergeleri sürümle ",
+        "birlikte gelir."
+      ]}
+    ],
+    ["Encodes lossless FLAC exports.", "Kayıpsız FLAC dışa aktarımlarını kodlar."],
+    ["Encoding is read-only.", "Kodlama salt okunurdur."],
+    ["End", "Bitiş"],
+    ["Enter Text", "Metin girin"],
+    ["Enter a track title to continue.", "Devam etmek için bir parça başlığı girin."],
+    ["Enter a valid trim range before exporting.", "Dışa aktarmadan önce geçerli bir kırpma aralığı girin."],
+    ["Enter trim times as m:ss.mmm, or as seconds.", "Kırpma sürelerini d:ss.mmm olarak veya saniye cinsinden girin."],
+    ["Equaliser", "Ekolayzır"],
+    ["Equaliser band {} Hz", "Ekolayzır bandı {} Hz"],
+    ["Equaliser on", "Ekolayzır açık"],
+    ["Equaliser preset: {}", "Ekolayzer ön ayarı: {}"],
+    [
+      "Every file is read again. This can take a minute for big libraries.",
+      "Her dosya yeniden okunur. Büyük kitaplıklarda bir dakika sürebilir."
+    ],
+    ["Expand visualizer", "Görselleştiriciyi genişlet"],
+    ["Export Audio", "Sesi dışa aktar"],
+    [
+      "Export Audio supports mono and stereo tracks with a known duration.",
+      "Sesi dışa aktarma, süresi bilinen mono ve stereo parçaları destekler."
+    ],
+    ["Export cancelled", "Dışa aktarma iptal edildi"],
+    ["Export cancelled. The original is unchanged.", "Dışa aktarma iptal edildi. Özgün dosya değişmedi."],
+    ["Exporting Audio", "Ses dışa aktarılıyor"],
+    ["Exporting... {:.0f}%", "Dışa aktarılıyor... %{:.0f}"],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. Original-format ",
+        "encoding is not available for this source."
+      ]},
+      {"parts": [
+        "FLAC, düzenlenmiş sesinizi tam kalitede korur ancak daha büyük bir dosya oluşturabilir. Bu kaynak için ",
+        "özgün biçimde kodlama kullanılamıyor."
+      ]}
+    ],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. You can also keep the ",
+        "original MP3 format."
+      ]},
+      {"parts": [
+        "FLAC, düzenlenmiş sesinizi tam kalitede korur ancak daha büyük bir dosya oluşturabilir. Özgün MP3 ",
+        "biçimini de koruyabilirsiniz."
+      ]}
+    ],
+    ["FX Studio", "FX Studio"],
+    ["Fall", "Düşüş"],
+    ["Fast modes", "Hızlı modlar"],
+    ["Favourite", "Favori"],
+    [
+      "Favourite a song from the Now Playing screen or its menu and it will show up here.",
+      "Bir şarkıyı Now Playing ekranından veya menüsünden favorilere ekleyin, burada görünecek."
+    ],
+    ["Favourites", "Favoriler"],
+    [
+      "Fields must be single-line text of at most 65,536 bytes.",
+      "Alanlar en çok 65.536 bayt uzunluğunda tek satırlık metin olmalıdır."
+    ],
+    ["Flat", "Düz"],
+    ["Flutter Reduction", "Flutter azaltma"],
+    [
+      "Fonts that come with Windows. Vaporwave draws with them but does not include them.",
+      "Windows ile gelen yazı tipleri. Vaporwave bunlarla çizim yapar ama onları içermez."
+    ],
+    ["Format", "Biçim"],
+    ["Forward 5 seconds", "5 saniye ileri"],
+    ["Fragmented MP4 editing is not supported.", "Parçalı MP4 düzenleme desteklenmiyor."],
+    ["Full Screen", "Tam ekran"],
+    ["Full Track", "Tüm parça"],
+    ["Fullness", "Doluluk"],
+    ["GENRE", "TÜR"],
+    ["Genre", "Tür"],
+    ["Genre Not Found", "Tür bulunamadı"],
+    ["Genres", "Türler"],
+    ["Go Back", "Geri git"],
+    ["Go straight to your library when the app starts.", "Uygulama başlarken doğrudan kitaplığınıza git."],
+    ["Go to Album", "Albüme git"],
+    ["Go to Artist", "Sanatçıya git"],
+    ["Go to artist: {}", "Sanatçıya git: {}"],
+    ["Hearted songs show up here", "Favorilere eklenen şarkılar burada görünür"],
+    ["Height", "Yükseklik"],
+    ["Highest First", "En yüksek önce"],
+    ["Incomplete or nonstandard WAV file.", "Eksik veya standart dışı WAV dosyası."],
+    ["Intro animation. Click or press Escape to skip.", "Giriş animasyonu. Atlamak için tıklayın veya Escape'e basın."],
+    ["Invalid APE tag.", "Geçersiz APE etiketi."],
+    ["Invalid FLAC header.", "Geçersiz FLAC üst bilgisi."],
+    ["Invalid FLAC metadata block.", "Geçersiz FLAC meta veri bloğu."],
+    ["Invalid ID3 size.", "Geçersiz ID3 boyutu."],
+    ["Invalid MP3 audio extent.", "Geçersiz MP3 ses aralığı."],
+    ["Invalid MP4 box.", "Geçersiz MP4 kutusu."],
+    ["Invalid WAV chunk.", "Geçersiz WAV öbeği."],
+    ["Invalid WAV padding.", "Geçersiz WAV dolgusu."],
+    ["Invalid audio payload.", "Geçersiz ses yükü."],
+    ["Invalid encoded audio sample.", "Geçersiz kodlanmış ses örneği."],
+    ["Invalid processing block size.", "Geçersiz işleme bloğu boyutu."],
+    ["Invalid recovery record.", "Geçersiz kurtarma kaydı."],
+    ["It may have been deleted.", "Silinmiş olabilir."],
+    ["It may have been removed from the library.", "Kitaplıktan kaldırılmış olabilir."],
+    ["Jump To", "Şuraya atla"],
+    ["Jump to Letter", "Harfe atla"],
+    ["Jump to {}", "{} öğesine atla"],
+    ["Keep Editing", "Düzenlemeye devam et"],
+    ["Keep Your Processed Audio", "İşlenmiş sesinizi koruyun"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "İkisini de tut. Değiştirilen ayarlar varsayılanlara üstün gelir, listeler birleştirilir."
+    ],
+    ["Keep this PC's", "Bu bilgisayardakini tut"],
+    ["Keep {}", "{} biçimini koru"],
+    ["Key {}", "{} tuşu"],
+    ["Keyboard", "Klavye"],
+    ["Keyboard shortcut: {}", "Klavye kısayolu: {}"],
+    ["LIBRARY", "KİTAPLIK"],
+    ["Language", "Dil"],
+    ["Last Copy", "Son kopya"],
+    ["Least First", "En az önce"],
+    ["Least Tracks", "En az parça"],
+    [
+      "Left-click to seek. Hold right-click and drag to pan when zoomed in.",
+      "Aramak için sol tıklayın. Yakınlaştırılmışken kaydırmak için sağ tuşu basılı tutup sürükleyin."
+    ],
+    ["Length", "Uzunluk"],
+    ["Library", "Kitaplık"],
+    ["Licenses", "Lisanslar"],
+    ["Licenses page", "Lisanslar sayfası"],
+    ["Light", "Açık"],
+    ["Link Speed and Pitch", "Hız ve perdeyi bağla"],
+    [
+      "Linked: Moving one slider moves the other. Click to unlink.",
+      "Bağlı: Birini hareket ettirmek diğerini de hareket ettirir. Bağı kaldırmak için tıklayın."
+    ],
+    ["Links and directories cannot be edited.", "Bağlantılar ve dizinler düzenlenemez."],
+    ["Load 200 more", "200 tane daha yükle"],
+    ["Load {} more", "{} tane daha yükle"],
+    ["Load {} more songs", "{} şarkı daha yükle"],
+    ["Local recovery storage unavailable", "Yerel kurtarma depolaması kullanılamıyor"],
+    ["Longest First", "En uzun önce"],
+    ["Loop Selection", "Seçimi döngüye al"],
+    ["Lossless", "Kayıpsız"],
+    ["Lowest First", "En düşük önce"],
+    ["Lyrics", "Sözler"],
+    ["MP3 verification could not align encoder padding.", "MP3 doğrulaması kodlayıcı dolgusunu hizalayamadı."],
+    ["Make Vaporwave look and sound the way you like", "Vaporwave'i istediğiniz gibi görünür ve duyulur yapın"],
+    ["Malformed audio container.", "Hatalı biçimlendirilmiş ses kapsayıcısı."],
+    ["Maximize", "Ekranı kapla"],
+    ["Measuring...", "Ölçülüyor..."],
+    ["Mellow", "Mellow"],
+    ["Menu", "Menü"],
+    ["Merge", "Birleştir"],
+    [
+      "Metadata preservation check failed. The original has not been changed.",
+      "Meta verilerin korunması denetimi başarısız oldu. Özgün dosya değiştirilmedi."
+    ],
+    ["Minimize", "Simge durumuna küçült"],
+    ["Mono", "Mono"],
+    ["More", "Daha fazla"],
+    ["Most First", "En çok önce"],
+    ["Most Played", "En çok çalınanlar"],
+    ["Most Tracks", "En çok parça"],
+    [
+      "Move mode: Up or Down to reorder. Press again to finish.",
+      "Taşıma modu: Yeniden sıralamak için Yukarı veya Aşağı. Bitirmek için tekrar basın."
+    ],
+    [
+      "Move this audio file to the Recycle Bin and remove it from your library, queue and playlists?",
+      {"parts": [
+        "Bu ses dosyası Geri Dönüşüm Kutusu'na taşınıp kitaplığınızdan, kuyruğunuzdan ve çalma listelerinizden ",
+        "kaldırılsın mı?"
+      ]}
+    ],
+    ["Move to Recycle Bin", "Geri Dönüşüm Kutusu'na taşı"],
+    ["Moving file to the Recycle Bin...", "Dosya Geri Dönüşüm Kutusu'na taşınıyor..."],
+    ["Music Folders", "Müzik klasörleri"],
+    ["Mute", "Sesi kapat"],
+    ["Mute / Unmute", "Sesi kapat / aç"],
+    ["Mute Preview", "Önizlemeyi sessize al"],
+    ["My equaliser presets", "Ekolayzır hazır ayarlarım"],
+    ["My presets", "Hazır ayarlarım"],
+    ["My presets: {}", "Hazır ayarlarım: {}"],
+    ["Name", "Ad"],
+    ["Navigation", "Gezinme"],
+    ["Neighbour Blend", "Komşu karışımı"],
+    ["New Playlist", "Yeni çalma listesi"],
+    ["New Playlist...", "Yeni çalma listesi..."],
+    [
+      "New copy saved with local MP3 peak protection. Your original is unchanged.",
+      "Yeni kopya, yerel MP3 tepe koruması ile kaydedildi. Özgün dosyanız değişmedi."
+    ],
+    ["New copy saved. Your original is unchanged.", "Yeni kopya kaydedildi. Özgün dosyanız değişmedi."],
+    ["Newest First", "En yeni önce"],
+    ["Next", "Sonraki"],
+    ["Next Track", "Sonraki parça"],
+    ["Next song", "Sonraki şarkı"],
+    ["Nightcore", "Nightcore"],
+    ["No Favourites Yet", "Henüz favori yok"],
+    ["No Lyrics for This Song", "Bu şarkı için söz yok"],
+    ["No Playlists Yet", "Henüz çalma listesi yok"],
+    ["No Songs Match", "Eşleşen şarkı yok"],
+    [
+      "No button was pressed. Choose a command to try again.",
+      "Hiçbir düğmeye basılmadı. Tekrar denemek için bir komut seçin."
+    ],
+    ["No changes yet.", "Henüz değişiklik yok."],
+    [
+      "No edits have been made. You can still save a lossless copy as FLAC or WAV.",
+      "Hiçbir düzenleme yapılmadı. Yine de kayıpsız bir kopyayı FLAC veya WAV olarak kaydedebilirsiniz."
+    ],
+    [
+      "No folders yet. Add the folder that holds your music.",
+      "Henüz klasör yok. Müziğinizin bulunduğu klasörü ekleyin."
+    ],
+    ["No network tracks are waiting to be restored.", "Geri yüklenmeyi bekleyen ağ parçası yok."],
+    ["No playable audio files found", "Çalınabilir ses dosyası bulunamadı"],
+    ["No playlists yet", "Henüz çalma listesi yok"],
+    ["Normal", "Normal"]
+  ]
+}

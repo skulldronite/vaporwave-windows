@@ -1,0 +1,288 @@
+{
+  "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Windows-உடன் வரும் கோடெக்குகளைக் கொண்டு AAC மற்றும் M4A கோப்புகளை டிகோட் செய்கிறது."
+    ],
+    ["Decodes Ogg Vorbis files.", "Ogg Vorbis கோப்புகளை டிகோட் செய்கிறது."],
+    ["Default", "இயல்புநிலை"],
+    ["Default ({})", "இயல்புநிலை ({})"],
+    ["Default Player", "இயல்புநிலை இயக்கி"],
+    ["Delete", "நீக்கு"],
+    ["Delete \"{}\"", "\"{}\" ஐ நீக்கு"],
+    ["Delete \"{}\"?", "\"{}\" ஐ நீக்கவா?"],
+    ["Delete Permanently", "நிரந்தரமாக நீக்கு"],
+    ["Delete Playlist", "பிளேலிஸ்ட்டை நீக்கு"],
+    ["Delete Playlist?", "பிளேலிஸ்ட்டை நீக்கவா?"],
+    ["Delete Preset", "முன்னமைவை நீக்கு"],
+    ["Delete Track", "பாடலை நீக்கு"],
+    ["Delete Track?", "பாடலை நீக்கவா?"],
+    ["Disc Number", "வட்டு எண்"],
+    ["Disc {}", "வட்டு {}"],
+    ["Discard", "நிராகரி"],
+    ["Discard Changes", "மாற்றங்களை நிராகரி"],
+    ["Discard Changes?", "மாற்றங்களை நிராகரிக்கவா?"],
+    ["Discard changes?", "மாற்றங்களை நிராகரிக்கவா?"],
+    ["Dismiss Export Status", "ஏற்றுமதி நிலையை மூடு"],
+    ["Done", "முடிந்தது"],
+    [
+      "Drag the handles or enter trim times as m:ss.mmm.",
+      "கைப்பிடிகளை இழுக்கவும், அல்லது வெட்டு நேரத்தை m:ss.mmm வடிவில் உள்ளிடவும்."
+    ],
+    [
+      "Drag to move the picture, scroll or use the slider to zoom.",
+      "படத்தை நகர்த்த இழுக்கவும்; பெரிதாக்க உருட்டவும் அல்லது ஸ்லைடரைப் பயன்படுத்தவும்."
+    ],
+    ["Drag to reorder", "வரிசையை மாற்ற இழுக்கவும்"],
+    [
+      "Drag to reorder, or activate to enter Move mode.",
+      "வரிசையை மாற்ற இழுக்கவும், அல்லது நகர்த்தும் முறைக்குச் செல்ல செயல்படுத்தவும்."
+    ],
+    [
+      "Drag to reorder, or use Alt+Up and Alt+Down.",
+      "வரிசையை மாற்ற இழுக்கவும், அல்லது Alt+மேல் மற்றும் Alt+கீழ் பயன்படுத்தவும்."
+    ],
+    ["Edit Playback Presets", "இயக்க முன்னமைவைத் தொகு"],
+    ["Edit Track", "பாடலைத் தொகு"],
+    ["Edit {}", "{} ஐத் தொகு"],
+    ["Editing is available for MP3, FLAC, M4A and WAV files.", "MP3, FLAC, M4A, WAV கோப்புகளைத் தொகுக்கலாம்."],
+    ["Editing this audio format is not supported.", "இந்த ஆடியோ வடிவத்தைத் தொகுப்பது ஆதரிக்கப்படவில்லை."],
+    ["Electronic", "எலக்ட்ரானிக்"],
+    ["Embedded", "உட்பொதிக்கப்பட்டது"],
+    ["Enable Visualizer Tuning", "விஷுவலைசர் சரிசெய்தலை இயக்கு"],
+    [
+      {"parts": [
+        "Encodes MP3 exports. The replaceable DLL, corresponding source and build instructions are included with ",
+        "the release."
+      ]},
+      {"parts": [
+        "MP3 ஏற்றுமதியைக் குறியாக்குகிறது. மாற்றக்கூடிய DLL, பொருந்தும் மூலக் குறியீடு, கட்டமைப்பு வழிமுறைகள் ",
+        "வெளியீட்டுடன் சேர்க்கப்பட்டுள்ளன."
+      ]}
+    ],
+    ["Encodes lossless FLAC exports.", "இழப்பற்ற FLAC ஏற்றுமதியைக் குறியாக்குகிறது."],
+    ["Encoding is read-only.", "குறியாக்கம் படிக்க-மட்டும் முறையில் உள்ளது."],
+    ["End", "முடிவு"],
+    ["Enter Text", "உரையை உள்ளிடவும்"],
+    ["Enter a track title to continue.", "தொடர்வதற்குப் பாடலின் தலைப்பை உள்ளிடவும்."],
+    ["Enter a valid trim range before exporting.", "ஏற்றுமதிக்கு முன் சரியான வெட்டு வரம்பை உள்ளிடவும்."],
+    ["Enter trim times as m:ss.mmm, or as seconds.", "வெட்டு நேரத்தை m:ss.mmm வடிவிலோ வினாடிகளிலோ உள்ளிடவும்."],
+    ["Equaliser", "சமநிலைப்படுத்தி"],
+    ["Equaliser band {} Hz", "சமநிலைப்படுத்தி பட்டை {} Hz"],
+    ["Equaliser on", "சமநிலைப்படுத்தி இயக்கத்தில்"],
+    ["Equaliser preset: {}", "ஈக்வலைசர் முன்னமைவு: {}"],
+    [
+      "Every file is read again. This can take a minute for big libraries.",
+      "ஒவ்வொரு கோப்பையும் மீண்டும் படிக்கிறது. பெரிய நூலகங்களுக்கு ஒரு நிமிடம் ஆகலாம்."
+    ],
+    ["Expand visualizer", "விஷுவலைசரை விரி"],
+    ["Export Audio", "ஆடியோவை ஏற்றுமதி செய்"],
+    [
+      "Export Audio supports mono and stereo tracks with a known duration.",
+      "ஆடியோ ஏற்றுமதி நீளம் தெரிந்த மோனோ மற்றும் ஸ்டீரியோ பாடல்களை ஆதரிக்கிறது."
+    ],
+    ["Export cancelled", "ஏற்றுமதி ரத்து செய்யப்பட்டது"],
+    ["Export cancelled. The original is unchanged.", "ஏற்றுமதி ரத்து செய்யப்பட்டது. அசல் கோப்பு மாறவில்லை."],
+    ["Exporting Audio", "ஆடியோ ஏற்றுமதி செய்யப்படுகிறது"],
+    ["Exporting... {:.0f}%", "ஏற்றுமதி செய்யப்படுகிறது... {:.0f}%"],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. Original-format ",
+        "encoding is not available for this source."
+      ]},
+      {"parts": [
+        "FLAC உங்கள் தொகுத்த ஆடியோவை முழுத் தரத்தில் வைத்திருக்கும், ஆனால் கோப்புகள் பெரிதாக இருக்கலாம். இந்த ",
+        "மூலத்துக்கு அசல் வடிவில் குறியாக்கம் கிடைக்கவில்லை."
+      ]}
+    ],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. You can also keep the ",
+        "original MP3 format."
+      ]},
+      {"parts": [
+        "FLAC உங்கள் தொகுத்த ஆடியோவை முழுத் தரத்தில் வைத்திருக்கும், ஆனால் கோப்புகள் பெரிதாக இருக்கலாம். அசல் ",
+        "MP3 வடிவத்தையும் வைத்துக்கொள்ளலாம்."
+      ]}
+    ],
+    ["FX Studio", "FX Studio"],
+    ["Fall", "தேய்வு"],
+    ["Fast modes", "வேகப் பயன்முறை"],
+    ["Favourite", "பிடித்தவை"],
+    [
+      "Favourite a song from the Now Playing screen or its menu and it will show up here.",
+      "Now Playing திரையிலோ அதன் பட்டியலிலோ ஒரு பாடலைப் பிடித்தவையாகக் குறியுங்கள்; அது இங்கே தோன்றும்."
+    ],
+    ["Favourites", "பிடித்தவை"],
+    [
+      "Fields must be single-line text of at most 65,536 bytes.",
+      "புலம் 65,536 பைட்டுகளுக்கு மிகாத ஒரு வரி உரையாக இருக்க வேண்டும்."
+    ],
+    ["Flat", "சமதளம்"],
+    ["Flutter Reduction", "நடுக்கக் குறைப்பு"],
+    [
+      "Fonts that come with Windows. Vaporwave draws with them but does not include them.",
+      "Windows-உடன் வரும் எழுத்துருக்கள். Vaporwave இவற்றைக் கொண்டு வரைகிறது, ஆனால் இவற்றைச் சேர்த்து வழங்குவதில்லை."
+    ],
+    ["Format", "வடிவம்"],
+    ["Forward 5 seconds", "5 வினாடிகள் முன்னோக்கிச் செல்"],
+    ["Fragmented MP4 editing is not supported.", "துண்டாக்கப்பட்ட MP4-ஐத் தொகுப்பது ஆதரிக்கப்படவில்லை."],
+    ["Full Screen", "முழுத்திரை"],
+    ["Full Track", "முழுப் பாடல்"],
+    ["Fullness", "அடர்த்தி"],
+    ["GENRE", "வகை"],
+    ["Genre", "வகை"],
+    ["Genre Not Found", "வகை கிடைக்கவில்லை"],
+    ["Genres", "வகைகள்"],
+    ["Go Back", "பின்னால் செல்"],
+    [
+      "Go straight to your library when the app starts.",
+      "பயன்பாடு தொடங்கும்போது நேரடியாக உங்கள் நூலகத்துக்குச் செல்கிறது."
+    ],
+    ["Go to Album", "ஆல்பத்துக்குச் செல்"],
+    ["Go to Artist", "கலைஞரிடம் செல்"],
+    ["Go to artist: {}", "கலைஞரிடம் செல்: {}"],
+    ["Hearted songs show up here", "நீங்கள் பிடித்தவையாகக் குறிக்கும் பாடல்கள் இங்கே தோன்றும்"],
+    ["Height", "உயரம்"],
+    ["Highest First", "அதிகமானது முதலில்"],
+    ["Incomplete or nonstandard WAV file.", "முழுமையற்ற அல்லது தரமற்ற WAV கோப்பு."],
+    [
+      "Intro animation. Click or press Escape to skip.",
+      "தொடக்க அனிமேஷன். தவிர்க்க கிளிக் செய்யுங்கள் அல்லது Escape அழுத்துங்கள்."
+    ],
+    ["Invalid APE tag.", "தவறான APE குறிச்சொல்."],
+    ["Invalid FLAC header.", "தவறான FLAC தலைப்பு."],
+    ["Invalid FLAC metadata block.", "தவறான FLAC மெட்டாடேட்டா தொகுதி."],
+    ["Invalid ID3 size.", "தவறான ID3 அளவு."],
+    ["Invalid MP3 audio extent.", "தவறான MP3 ஆடியோ வரம்பு."],
+    ["Invalid MP4 box.", "தவறான MP4 பெட்டி."],
+    ["Invalid WAV chunk.", "தவறான WAV துண்டு."],
+    ["Invalid WAV padding.", "தவறான WAV நிரப்பல்."],
+    ["Invalid audio payload.", "தவறான ஆடியோ தரவு."],
+    ["Invalid encoded audio sample.", "தவறான குறியாக்கிய ஆடியோ மாதிரி."],
+    ["Invalid processing block size.", "தவறான செயலாக்கத் தொகுதி அளவு."],
+    ["Invalid recovery record.", "தவறான மீட்டெடுப்புப் பதிவு."],
+    ["It may have been deleted.", "இது நீக்கப்பட்டிருக்கலாம்."],
+    ["It may have been removed from the library.", "இது நூலகத்திலிருந்து அகற்றப்பட்டிருக்கலாம்."],
+    ["Jump To", "இங்கே செல்"],
+    ["Jump to Letter", "எழுத்துக்குச் செல்"],
+    ["Jump to {}", "{}-க்குச் செல்"],
+    ["Keep Editing", "தொகுப்பதைத் தொடர்"],
+    ["Keep Your Processed Audio", "செயலாக்கிய ஆடியோவை வைத்திரு"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "இரண்டையும் வை. மாற்றிய அமைப்புகள் இயல்புநிலையை மேவும்; பட்டியல்கள் இணையும்."
+    ],
+    ["Keep this PC's", "இந்த PC-யினதை வை"],
+    ["Keep {}", "{} ஐ வைத்திரு"],
+    ["Key {}", "விசை {}"],
+    ["Keyboard", "விசைப்பலகை"],
+    ["Keyboard shortcut: {}", "விசைப்பலகை குறுக்குவழி: {}"],
+    ["LIBRARY", "நூலகம்"],
+    ["Language", "மொழி"],
+    ["Last Copy", "சமீபத்திய நகல்"],
+    ["Least First", "குறைவானது முதலில்"],
+    ["Least Tracks", "குறைந்த பாடல்கள்"],
+    [
+      "Left-click to seek. Hold right-click and drag to pan when zoomed in.",
+      "தேட இடது கிளிக் செய்யுங்கள். பெரிதாக்கிய நிலையில், வலது பொத்தானை அழுத்திக்கொண்டு இழுத்து நகர்த்தலாம்."
+    ],
+    ["Length", "நீளம்"],
+    ["Library", "நூலகம்"],
+    ["Licenses", "உரிமங்கள்"],
+    ["Licenses page", "உரிமப் பக்கம்"],
+    ["Light", "ஒளி"],
+    ["Link Speed and Pitch", "வேகத்தையும் சுருதியையும் இணை"],
+    [
+      "Linked: Moving one slider moves the other. Click to unlink.",
+      "இணைக்கப்பட்டுள்ளது: ஒன்றை நகர்த்தினால் மற்றொன்றும் நகரும். இணைப்பை நீக்க கிளிக் செய்யுங்கள்."
+    ],
+    ["Links and directories cannot be edited.", "இணைப்புகளையும் அடைவுகளையும் தொகுக்க முடியாது."],
+    ["Load 200 more", "மேலும் 200 ஏற்று"],
+    ["Load {} more", "மேலும் {} ஏற்று"],
+    ["Load {} more songs", "மேலும் {} பாடல்களை ஏற்று"],
+    ["Local recovery storage unavailable", "உள்ளூர் மீட்புச் சேமிப்பகம் கிடைக்கவில்லை"],
+    ["Longest First", "நீளமானது முதலில்"],
+    ["Loop Selection", "தேர்ந்தெடுத்த பகுதியை மீண்டும் இயக்கு"],
+    ["Lossless", "இழப்பற்றது"],
+    ["Lowest First", "குறைவானது முதலில்"],
+    ["Lyrics", "பாடல் வரிகள்"],
+    [
+      "MP3 verification could not align encoder padding.",
+      "MP3 சரிபார்ப்பால் குறியாக்கியின் நிரப்பலைச் சரிசெய்ய முடியவில்லை."
+    ],
+    [
+      "Make Vaporwave look and sound the way you like",
+      "Vaporwave உங்களுக்குப் பிடித்தவாறு தோன்றவும் ஒலிக்கவும் செய்யுங்கள்"
+    ],
+    ["Malformed audio container.", "தவறாக வடிவமைக்கப்பட்ட ஆடியோ கொள்கலன்."],
+    ["Maximize", "பெரிதாக்கு"],
+    ["Measuring...", "அளக்கப்படுகிறது..."],
+    ["Mellow", "Mellow"],
+    ["Menu", "பட்டி"],
+    ["Merge", "ஒன்றிணை"],
+    [
+      "Metadata preservation check failed. The original has not been changed.",
+      "மெட்டாடேட்டா பாதுகாப்புச் சோதனை தோல்வியடைந்தது. அசல் கோப்பு மாறவில்லை."
+    ],
+    ["Minimize", "சிறிதாக்கு"],
+    ["Mono", "மோனோ"],
+    ["More", "மேலும்"],
+    ["Most First", "அதிகமானது முதலில்"],
+    ["Most Played", "அதிகம் இயக்கப்பட்டவை"],
+    ["Most Tracks", "அதிக பாடல்கள்"],
+    [
+      "Move mode: Up or Down to reorder. Press again to finish.",
+      "நகர்த்தும் முறை: வரிசையை மாற்ற மேல் அல்லது கீழ் அழுத்துங்கள். வெளியேற மீண்டும் அழுத்துங்கள்."
+    ],
+    [
+      "Move this audio file to the Recycle Bin and remove it from your library, queue and playlists?",
+      "இந்த ஆடியோ கோப்பை மறுசுழற்சித் தொட்டிக்கு நகர்த்தி, உங்கள் நூலகம், வரிசை, பிளேலிஸ்ட்களிலிருந்து அகற்றவா?"
+    ],
+    ["Move to Recycle Bin", "மறுசுழற்சித் தொட்டிக்கு நகர்த்து"],
+    ["Moving file to the Recycle Bin...", "கோப்பு மறுசுழற்சித் தொட்டிக்கு நகர்த்தப்படுகிறது..."],
+    ["Music Folders", "இசைக் கோப்புறைகள்"],
+    ["Mute", "ஒலியடக்கு"],
+    ["Mute / Unmute", "ஒலியடக்கு / ஒலியைத் திற"],
+    ["Mute Preview", "முன்னோட்டத்தை ஒலியடக்கு"],
+    ["My equaliser presets", "என் சமநிலைப்படுத்தி முன்னமைவுகள்"],
+    ["My presets", "என் முன்னமைவுகள்"],
+    ["My presets: {}", "என் முன்னமைவுகள்: {}"],
+    ["Name", "பெயர்"],
+    ["Navigation", "வழிசெலுத்தல்"],
+    ["Neighbour Blend", "அண்டை கலவை"],
+    ["New Playlist", "புதிய பிளேலிஸ்ட்"],
+    ["New Playlist...", "புதிய பிளேலிஸ்ட்..."],
+    [
+      "New copy saved with local MP3 peak protection. Your original is unchanged.",
+      "உள்ளூர் MP3 உச்சப் பாதுகாப்புடன் புதிய நகல் சேமிக்கப்பட்டது. உங்கள் அசல் கோப்பு மாறவில்லை."
+    ],
+    ["New copy saved. Your original is unchanged.", "புதிய நகல் சேமிக்கப்பட்டது. உங்கள் அசல் கோப்பு மாறவில்லை."],
+    ["Newest First", "புதியது முதலில்"],
+    ["Next", "அடுத்தது"],
+    ["Next Track", "அடுத்த பாடல்"],
+    ["Next song", "அடுத்த பாடல்"],
+    ["Nightcore", "Nightcore"],
+    ["No Favourites Yet", "இன்னும் பிடித்தவை எதுவும் இல்லை"],
+    ["No Lyrics for This Song", "இந்தப் பாடலுக்கு வரிகள் இல்லை"],
+    ["No Playlists Yet", "இன்னும் பிளேலிஸ்ட்கள் எதுவும் இல்லை"],
+    ["No Songs Match", "பொருந்தும் பாடல்கள் இல்லை"],
+    [
+      "No button was pressed. Choose a command to try again.",
+      "எந்தப் பொத்தானும் அழுத்தப்படவில்லை. ஒரு கட்டளையைத் தேர்ந்தெடுத்து மீண்டும் முயலுங்கள்."
+    ],
+    ["No changes yet.", "இன்னும் மாற்றங்கள் இல்லை."],
+    [
+      "No edits have been made. You can still save a lossless copy as FLAC or WAV.",
+      "இன்னும் தொகுப்புகள் எதுவும் இல்லை. இழப்பற்ற நகலை FLAC அல்லது WAV ஆகச் சேமிக்கலாம்."
+    ],
+    [
+      "No folders yet. Add the folder that holds your music.",
+      "இன்னும் கோப்புறைகள் இல்லை. உங்கள் இசை உள்ள கோப்புறையைச் சேருங்கள்."
+    ],
+    ["No network tracks are waiting to be restored.", "மீட்டெடுப்புக்காகக் காத்திருக்கும் பிணையப் பாடல்கள் இல்லை."],
+    ["No playable audio files found", "இயக்கக்கூடிய ஆடியோ கோப்புகள் கிடைக்கவில்லை"],
+    ["No playlists yet", "இன்னும் பிளேலிஸ்ட்கள் இல்லை"],
+    ["Normal", "இயல்பு"]
+  ]
+}

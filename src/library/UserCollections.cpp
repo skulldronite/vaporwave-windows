@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "library/UserData.h"
+#include "util/I18n.h"
 #include "util/Text.h"
 
 #include <algorithm>
@@ -27,7 +28,7 @@ uint64_t UserData::createPlaylist(const std::string& name) {
                                    .count());
   for (const Playlist& e : playlists)
     if (e.id == p.id) ++p.id;
-  p.name = Trim(name).empty() ? "New Playlist" : Trim(name);
+  p.name = Trim(name).empty() ? Tr("New Playlist") : Trim(name);
   playlists.push_back(p);
   markDirty();
   return p.id;

@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
-#include "ui/Panels.h"
 #include "ui/AnimatedNumber.h"
+#include "ui/Panels.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <cmath>
@@ -39,8 +40,8 @@ SliderRow::SliderRow(const wchar_t* glyph, const std::wstring& label, double lo,
         if (m_onChange) m_onChange(m_def);
       },
       false, L"Segoe Fluent Icons");
-  m_reset->a11y.name = L"Reset " + label;
-  m_reset->tooltip = L"Reset";
+  m_reset->a11y.name = Fmt(L"Reset {}", label);
+  m_reset->tooltip = Tr(L"Reset");
   head->add(m_reset);
   TextStyle v;
   v.size = 14;
@@ -76,8 +77,10 @@ void SliderRow::changed(double x, bool fromUser, bool animate) {
     m_resetPresence.set(off ? 1.0f : 0.0f);
   bool const smooth = animate && m_initialized;
   if (!m_animatePointerClicks) {
-    if (smooth) m_display.animateTo(static_cast<float>(x), 300);
-    else m_display.set(static_cast<float>(x));
+    if (smooth)
+      m_display.animateTo(static_cast<float>(x), 300);
+    else
+      m_display.set(static_cast<float>(x));
   }
   m_initialized = true;
   m_reset->setEnabled(off || m_resetPresence.value() > 0.001f);
@@ -85,9 +88,11 @@ void SliderRow::changed(double x, bool fromUser, bool animate) {
   m_reset->a11y.exposed = off;
   if (m_animatePointerClicks) {
     m_value->setNumberText(m_fmt(x));
-    float const target = static_cast<float>((x - m_lo) / (m_hi - m_lo));
-    if (smooth) m_slider->animateValue(target, fromUser ? 100.f : 220.f);
-    else m_slider->setValue(target);
+    auto const target = static_cast<float>((x - m_lo) / (m_hi - m_lo));
+    if (smooth)
+      m_slider->animateValue(target, fromUser ? 100.f : 220.f);
+    else
+      m_slider->setValue(target);
   } else {
     m_value->setTextNoLayout(m_fmt(m_display.value()));
     m_slider->setValue(static_cast<float>((m_display.value() - m_lo) / (m_hi - m_lo)));
@@ -97,9 +102,9 @@ void SliderRow::changed(double x, bool fromUser, bool animate) {
 void SliderRow::set(double x, bool animate) {
   changed(std::clamp(x, m_lo, m_hi), false, animate);
 }
-void SliderRow::setDefault(double value) {
-  if (m_def == value) return;
-  m_def = value;
+void SliderRow::setDefault(double def) {
+  if (m_def == def) return;
+  m_def = def;
   bool const off = std::abs(m_x - m_def) > m_step * 0.4;
   m_resetPresence.animateTo(off ? 1.0f : 0.0f, 220);
   m_reset->a11y.exposed = off;
@@ -107,7 +112,8 @@ void SliderRow::setDefault(double value) {
 }
 void SliderRow::paint(Painter& p) {
   m_value->plain = !m_animatePointerClicks;
-  if (m_animatePointerClicks) m_value->setNumberText(m_fmt(m_x));
+  if (m_animatePointerClicks)
+    m_value->setNumberText(m_fmt(m_x));
   else {
     m_value->setTextNoLayout(m_fmt(m_display.value()));
     m_slider->setValue(static_cast<float>((m_display.value() - m_lo) / (m_hi - m_lo)));

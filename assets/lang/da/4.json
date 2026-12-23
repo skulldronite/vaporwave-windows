@@ -1,0 +1,294 @@
+{
+  "strings": [
+    ["Set Default", "Indstil som standard"],
+    ["Set End", "Angiv slut"],
+    ["Set Start", "Angiv start"],
+    ["Settings", "Indstillinger"],
+    ["Shift", "Shift"],
+    ["Shortcuts", "Genveje"],
+    ["Shortcuts saved", "Genveje gemt"],
+    ["Shortest First", "Korteste først"],
+    ["Show Saved Copy in Explorer", "Vis den gemte kopi i Stifinder"],
+    ["Show in Explorer", "Vis i Stifinder"],
+    ["Show in File Explorer", "Vis i Stifinder"],
+    ["Show or hide expanded tuning", "Vis eller skjul udvidet justering"],
+    ["Show or hide visualizer tuner", "Vis eller skjul visualizerjusteringen"],
+    ["Show the Visualizer Tuner controls in FX Studio.", "Viser visualizerjusteringens kontroller i FX Studio."],
+    ["Showing {} of {} songs", "Viser {} af {} sange"],
+    ["Shuffle", "Bland"],
+    ["Size", "Størrelse"],
+    ["Skip Intro", "Spring intro over"],
+    ["Slider", "Skyder"],
+    ["Slow modes", "Langsomme tilstande"],
+    ["Slowed", "Sænket"],
+    ["Software and Fonts in Vaporwave", "Software og skrifttyper i Vaporwave"],
+    ["Some cache files could not be cleared. Try again.", "Nogle cachefiler kunne ikke ryddes. Prøv igen."],
+    [
+      "Some of the player's button shapes (shuffle, repeat, favourite and others).",
+      "Nogle af afspillerens knapformer (bland, gentag, favorit og andre)."
+    ],
+    ["Songs", "Sange"],
+    ["Songs appear here as they are found.", "Sange vises her, efterhånden som de findes."],
+    ["Sort by", "Sortér efter"],
+    ["Space", "Mellemrum"],
+    ["Spectrum of the playing song", "Spektrum for den afspillede sang"],
+    ["Speed", "Hastighed"],
+    ["Speed and pitch linked", "Hastighed og tonehøjde sammenkædet"],
+    ["Speed and pitch not linked", "Hastighed og tonehøjde ikke sammenkædet"],
+    ["Speed preset {}", "Hastighedsforvalg {}"],
+    ["Spotlight", "Fremhævet"],
+    ["Start", "Start"],
+    ["Stereo", "Stereo"],
+    ["Switch", "Skift"],
+    ["System", "System"],
+    ["Tempo & Pitch", "Tempo og tonehøjde"],
+    [
+      "Text fields, menus, sliders and hardware media keys keep their controls.",
+      "Tekstfelter, menuer, skydere og hardwarens medietaster beholder deres kontroller."
+    ],
+    ["That did not work. Nothing was changed.", "Det virkede ikke. Intet blev ændret."],
+    [
+      "That file is not a Vaporwave backup, or it is damaged.",
+      "Filen er ikke en Vaporwave-sikkerhedskopi, eller den er beskadiget."
+    ],
+    ["That picture could not be opened", "Det billede kunne ikke åbnes"],
+    ["That picture could not be shown", "Det billede kunne ikke vises"],
+    ["That song is no longer in the library", "Den sang er ikke længere i biblioteket"],
+    ["That song is no longer in the playlist", "Den sang er ikke længere på afspilningslisten"],
+    ["The artwork could not be prepared.", "Coveret kunne ikke forberedes."],
+    ["The artwork is empty or too large.", "Coveret er tomt eller for stort."],
+    ["The audio file is locked by another application.", "Lydfilen er låst af et andet program."],
+    ["The audio file is locked or unavailable.", "Lydfilen er låst eller utilgængelig."],
+    ["The audio file is read-only.", "Lydfilen er skrivebeskyttet."],
+    [
+      "The bar's buttons and sliders take the cover's colour too.",
+      "Linjens knapper og skydere får også coverets farve."
+    ],
+    [
+      "The fast Fourier transform used by Signalsmith Stretch.",
+      "Den hurtige Fouriertransformation, som Signalsmith Stretch bruger."
+    ],
+    ["The file can be restored from the Windows Recycle Bin.", "Filen kan gendannes fra Windows Papirkurv."],
+    [
+      "The file cannot represent one or more edited fields.",
+      "Filen kan ikke repræsentere et eller flere redigerede felter."
+    ],
+    [
+      "The file changed outside Vaporwave. Close and reopen the editor before saving.",
+      "Filen blev ændret uden for Vaporwave. Luk og åbn editoren igen, før du gemmer."
+    ],
+    [
+      "The file could not be read or is being changed by another application.",
+      "Filen kunne ikke læses, eller den ændres af et andet program."
+    ],
+    ["The file's metadata could not be read safely.", "Filens metadata kunne ikke læses sikkert."],
+    ["The filename extension must match the selected format.", "Filnavnsendelsen skal passe til det valgte format."],
+    ["The filename is chosen separately in the next window.", "Filnavnet vælges separat i det næste vindue."],
+    ["The handwritten font of the start-up animation.", "Den håndskrevne skrifttype i startanimationen."],
+    [
+      "The original changed while saving. Reopen the editor before trying again.",
+      "Originalen ændrede sig under lagringen. Åbn editoren igen, før du prøver igen."
+    ],
+    [
+      "The original folder is unavailable. Reconnect the network drive and try again.",
+      "Den oprindelige mappe er ikke tilgængelig. Tilslut netværksdrevet igen, og prøv igen."
+    ],
+    ["The picture could not be saved", "Billedet kunne ikke gemmes"],
+    [
+      "The recovery copy is unavailable. It may have been removed from the Recycle Bin.",
+      "Gendannelseskopien er ikke tilgængelig. Den kan være blevet fjernet fra Papirkurven."
+    ],
+    ["The saved metadata failed validation.", "De gemte metadata bestod ikke valideringen."],
+    ["The selected region is too short.", "Det valgte område er for kort."],
+    [
+      "The source audio ended unexpectedly or could not be read.",
+      "Kildelyden sluttede uventet eller kunne ikke læses."
+    ],
+    ["The source changed during MP3 export.", "Kilden ændrede sig under MP3-eksporten."],
+    ["The source changed during export. Please try again.", "Kilden ændrede sig under eksporten. Prøv igen."],
+    ["The source duration changed. Reopen Export Audio.", "Kildens varighed ændrede sig. Åbn Eksportér lyd igen."],
+    [
+      "The text of this license is not available in this build.",
+      "Teksten til denne licens er ikke tilgængelig i denne version."
+    ],
+    ["The trim end is beyond the playable audio.", "Beskæringens slutning ligger efter den afspilbare lyd."],
+    ["The trim start is beyond the playable audio.", "Beskæringens start ligger efter den afspilbare lyd."],
+    ["Theme", "Tema"],
+    ["There are no changes to save.", "Der er ingen ændringer at gemme."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "Disse er ændret både her og i sikkerhedskopien. Alt andet kombineres."
+    ],
+    ["This MP3 export is too long.", "Denne MP3-eksport er for lang."],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than our transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "Denne MP3 kræver mere topkorrektion, end vores grænse for transparent eksport tillader. Gem som FLAC ",
+        "for at beholde din behandlede lyd, eller gå tilbage til redigering."
+      ]}
+    ],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than the transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "Denne MP3 kræver mere topkorrektion, end grænsen for transparent eksport tillader. Gem som FLAC for at ",
+        "beholde din behandlede lyd, eller gå tilbage til redigering."
+      ]}
+    ],
+    [
+      "This MP3 needs more peak correction. Save as FLAC to keep your edited audio.",
+      "Denne MP3 kræver mere topkorrektion. Gem som FLAC for at beholde din redigerede lyd."
+    ],
+    ["This Playlist Is Empty", "Denne afspilningsliste er tom"],
+    ["This file cannot store the replacement artwork.", "Denne fil kan ikke gemme erstatningscoveret."],
+    ["This file has no verifiable audio payload.", "Denne fil har ingen verificerbare lyddata."],
+    [
+      "This file will not go to the Recycle Bin. It cannot be restored through Vaporwave or the Windows Recycle Bin.",
+      "Denne fil kommer ikke i Papirkurven. Den kan ikke gendannes via Vaporwave eller Windows Papirkurv."
+    ],
+    ["This format cannot be exported.", "Dette format kan ikke eksporteres."],
+    ["This group is no longer in the library", "Denne gruppe er ikke længere i biblioteket"],
+    ["This playlist no longer exists", "Denne afspilningsliste findes ikke længere"],
+    ["This recovery record is unavailable.", "Denne gendannelsespost er ikke tilgængelig."],
+    ["Title", "Titel"],
+    ["Title bar", "Titellinje"],
+    ["Toggle expanded tuning", "Skift udvidet justering"],
+    ["Toggle visualizer tuner", "Skift visualizerjustering"],
+    ["Track Details", "Nummerdetaljer"],
+    ["Track Editor", "Nummereditor"],
+    ["Track Information", "Nummeroplysninger"],
+    ["Track Number", "Nummerets nummer"],
+    ["Track Order", "Nummerrækkefølge"],
+    ["Track Recovery", "Nummergendannelse"],
+    ["Track Title", "Nummertitel"],
+    [
+      "Track and disc numbers must be 1 to 9999, or blank to remove them.",
+      "Nummer- og disknumre skal være fra 1 til 9999 eller tomme for at fjerne dem."
+    ],
+    ["Track controls", "Nummerkontroller"],
+    ["Track moved to the Recycle Bin", "Nummeret blev flyttet til Papirkurven"],
+    ["Track permanently deleted", "Nummeret blev slettet permanent"],
+    ["Track restored to its original location.", "Nummeret blev gendannet til sin oprindelige placering."],
+    [
+      "Track restored. Its recovery record could not be marked complete.",
+      "Nummeret blev gendannet. Dets gendannelsespost kunne ikke markeres som færdig."
+    ],
+    ["Track updated", "Nummeret er opdateret"],
+    ["Track {}", "Nummer {}"],
+    ["Track {}, {}", "Nummer {}, {}"],
+    ["Tracks", "Numre"],
+    ["Transformer", "Transformer"],
+    ["Treble Boost", "Diskantforstærkning"],
+    ["Trim Audio", "Beskær lyd"],
+    ["Trim End", "Beskæringens slut"],
+    ["Trim Start", "Beskæringens start"],
+    ["Trim Waveform", "Beskær bølgeform"],
+    ["Unassigned", "Ikke tildelt"],
+    ["Unlimited", "Ubegrænset"],
+    ["Unmute", "Slå lyden til"],
+    ["Unsupported ID3 version.", "ID3-versionen understøttes ikke."],
+    ["Unsupported MP4 movie layout.", "MP4-filmlayoutet understøttes ikke."],
+    ["Unsupported file format.", "Filformatet understøttes ikke."],
+    [
+      "Use \"Add to playlist\" on any song to fill it.",
+      "Brug \"Føj til afspilningsliste\" på en vilkårlig sang for at fylde den."
+    ],
+    ["Use Image", "Brug billede"],
+    [
+      "Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.",
+      "Brug ÅÅÅÅ, ÅÅÅÅ-MM eller ÅÅÅÅ-MM-DD til optagelsesdatoen."
+    ],
+    ["Use key and remove conflicting binding", "Brug tasten, og fjern den modstridende binding"],
+    ["Use the backup's", "Brug sikkerhedskopiens"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "Brug sikkerhedskopiens indstillinger og lister i stedet for dem her."
+    ],
+    ["Use the preview playhead", "Brug eksempelvisningens afspilningsposition"],
+    ["Vaporwave Backup", "Vaporwave-sikkerhedskopi"],
+    ["Vaporwave for Windows", "Vaporwave til Windows"],
+    ["Variation", "Variation"],
+    ["Version 1.0.0", "Version 1.0.0"],
+    ["Version {}  -  {}", "Version {}  -  {}"],
+    ["Visualizer Gradients", "Visualizerens farveforløb"],
+    ["Visualizer Tuner", "Visualizerjustering"],
+    ["Vocal", "Vokal"],
+    ["Volume", "Lydstyrke"],
+    ["Volume Down", "Lavere lydstyrke"],
+    ["Volume Up", "Højere lydstyrke"],
+    ["WAV does not support these editing controls.", "WAV understøtter ikke disse redigeringskontroller."],
+    ["WAV exceeds 4 GiB. Choose FLAC.", "WAV overstiger 4 GiB. Vælg FLAC."],
+    [
+      "WAV: artwork, album artist and disc editing are unavailable.",
+      "WAV: redigering af cover, albumkunstner og disk er ikke tilgængelig."
+    ],
+    [
+      "Waveform unavailable. Preview and trim controls still work.",
+      "Bølgeform ikke tilgængelig. Eksempelvisning og beskæringskontroller virker stadig."
+    ],
+    [
+      "What Vaporwave is built from, and the terms that come with it",
+      "Hvad Vaporwave er bygget af, og de vilkår der følger med"
+    ],
+    ["Windows could not replace the audio file.", "Windows kunne ikke erstatte lydfilen."],
+    [
+      "Windows graphics and image parts, used to draw the app and read cover art.",
+      "Grafik- og billeddele i Windows, der bruges til at tegne appen og læse covers."
+    ],
+    ["YYYY-MM-DD (year or year-month also accepted)", "ÅÅÅÅ-MM-DD (år eller år-måned accepteres også)"],
+    ["Year", "År"],
+    [
+      "You have unsaved audio edits. Save a new copy or keep editing.",
+      "Du har ugemte lydredigeringer. Gem en ny kopi, eller fortsæt med at redigere."
+    ],
+    ["You have unsaved playback preset changes.", "Du har ugemte ændringer af afspilningsforudindstillinger."],
+    ["Your Library Is Empty", "Dit bibliotek er tomt"],
+    ["Your Playlists", "Dine afspilningslister"],
+    ["Your changes have not been saved to the audio file.", "Dine ændringer er ikke gemt i lydfilen."],
+    ["Your current setup is saved first.", "Din nuværende opsætning gemmes først."],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      {"parts": [
+        "Din indstillingsfil bruges af et andet program, så ændringer bliver ikke gemt. Genstart Vaporwave for ",
+        "at prøve igen."
+      ]}
+    ],
+    ["Z to A", "Å til A"],
+    ["Zoom", "Zoom"],
+    ["matching your search", "der matcher din søgning"],
+    ["player", "kun afspiller"],
+    ["scanning {} / {}", "scanner {} / {}"],
+    ["{:.0f} ms", "{:.0f} ms"],
+    ["{:.2f}× · {} bars", "{:.2f}× · {} søjler"],
+    ["{}  -  {}", "{}  -  {}"],
+    ["{} (opens submenu)", "{} (åbner en undermenu)"],
+    ["{} accent colour", "Accentfarve {}"],
+    ["{} albums and songs", "Album og sange af {}"],
+    ["{} album|{} albums", ["{} album", "{} album"]],
+    ["{} cached artwork", "{} cachede covers"],
+    ["{} cached artwork. Some data is unavailable.", "{} cachede covers. Nogle data er ikke tilgængelige."],
+    ["{} channel|{} channels", ["{} kanal", "{} kanaler"]],
+    ["{} displayed bars; {} measured frequency ranges", "{} viste søjler; {} målte frekvensområder"],
+    ["{} hr {} min", "{} t {} min"],
+    [
+      "{} is assigned to {}. Replace it below, or choose another key.",
+      "{} er tildelt {}. Erstat den nedenfor, eller vælg en anden tast."
+    ],
+    ["{} is now on {}.", "{} er nu i {}."],
+    ["{} license text", "Licenstekst for {}"],
+    ["{} min", "{} min"],
+    ["{} song in your library|{} songs in your library", ["{} sang i dit bibliotek", "{} sange i dit bibliotek"]],
+    ["{} songs", "Sange af {}"],
+    ["{} song|{} songs", ["{} sang", "{} sange"]],
+    ["{} theme", "Temaet {}"],
+    ["{}: Click to slow, arrow for options.", "{}: klik for at sætte farten ned, pilen åbner indstillinger."],
+    ["{}: Click to speed up, arrow for options.", "{}: klik for at sætte farten op, pilen åbner indstillinger."],
+    ["{}: Click to switch off, arrow for options.", "{}: klik for at slå fra, pilen åbner indstillinger."],
+    ["{}: {}", "{}: {}"]
+  ]
+}

@@ -3,13 +3,13 @@
 #pragma once
 #include "audio/AudioEngine.h"
 #include "audio/ExportAudio.h"
+#include "ui/ExportChoices.h"
 #include "ui/ExportWaveform.h"
 #include "ui/Panels.h"
 #include "ui/PresetButton.h"
-#include "ui/TextInput.h"
 #include "ui/Reveal.h"
+#include "ui/TextInput.h"
 #include "ui/VolumeButton.h"
-#include "ui/ExportChoices.h"
 
 #include <future>
 #include <mutex>
@@ -17,6 +17,10 @@
 namespace cr {
 class ExportDialog : public Widget {
  public:
+  ExportDialog(const ExportDialog&) = delete;
+  ExportDialog& operator=(const ExportDialog&) = delete;
+  ExportDialog(ExportDialog&&) = delete;
+  ExportDialog& operator=(ExportDialog&&) = delete;
   ExportDialog(vw::Track track, Widget* parent);
   ~ExportDialog() override;
   Size measure(Size avail) override;
@@ -52,7 +56,7 @@ class ExportDialog : public Widget {
   void updateCopy();
   bool prepareRange();
   void setTrim(bool on);
-  void seek(double sourceTime);
+  void seek(double at);
   void save();
   void close();
   void poll();

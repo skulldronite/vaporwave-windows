@@ -72,6 +72,45 @@ void FailedDecoderAdvancesAndRepeatIsBounded() {
         "single unplayable repeat stops retrying");
 }
 
+void UnplayableRunStopsAfterThree() {
+  Controller controller;
+  Check(controller.audio.init(true), "headless unplayable run");
+  std::vector<TrackId> ids;
+  for (int i = 0; i < 5; ++i) {
+    auto const path = TestPath("unplayable-" + std::to_string(i) + ".mp3");
+    WriteText(path, "not MPEG audio");
+    Track track;
+    Check(controller.lib.openExternal(PathToUtf8(path), track), "open unplayable file");
+    ids.push_back(track.id);
+  }
+  controller.queue.setRepeat(RepeatMode::All);
+  controller.playIds(ids, 0, false);
+  auto const deadline = std::chrono::steady_clock::now() + std::chrono::seconds(2);
+  while (std::chrono::steady_clock::now() < deadline) {
+    controller.tick(0.01);
+    std::this_thread::sleep_for(std::chrono::milliseconds(2));
+  }
+  Check(controller.queue.current() == 2, "gives up on the third failure in a row");
+}
+
+void MissingSoundDeviceIsOpenedOnPlay() {
+  WriteText(TestPath("state.json"), "{}");
+  Controller controller;
+  int attempts = 0;  // no device at start-up, nor at the first try to play
+  controller.openAudio = [&] { return ++attempts > 2 && controller.audio.init(true); };
+  controller.init();
+  Track const track = AddTrack(controller, "waiting-for-device.wav");
+  controller.playIds({track.id}, 0, false);
+  Check(controller.hasCur && !controller.audio.playing() && attempts == 2,
+        "without a device the song is selected but not shown as playing");
+  controller.togglePlay();
+  Check(attempts == 3 && controller.audio.playing(), "pressing play opens the device and plays");
+  controller.togglePlay();
+  controller.togglePlay();
+  Check(attempts == 3, "an open device is not opened again");
+  controller.lib.waitForScan();
+}
+
 void QueueOccurrenceAndMutePersistence() {
   Controller controller;
   Track const first = AddTrack(controller, "first-occurrence.wav");
@@ -122,11 +161,11 @@ void ListeningClockIgnoresUiGaps() {
 void DeletedTrackReferences() {
   Controller controller;
   Check(controller.audio.init(true), "headless deletion state");
-  auto first = AddTrack(controller, "deleted-reference.wav");
-  auto second = AddTrack(controller, "retained-reference.wav");
+  auto const first = AddTrack(controller, "deleted-reference.wav");
+  auto const second = AddTrack(controller, "retained-reference.wav");
   controller.playIds({first.id, second.id, first.id}, 1, false);
   controller.user.favourites.insert(first.id);
-  auto playlistId = controller.user.createPlaylist("Deletion test");
+  auto const playlistId = controller.user.createPlaylist("Deletion test");
   controller.user.addToPlaylist(playlistId, first.id);
   controller.user.addToPlaylist(playlistId, second.id);
   controller.user.findPlaylist(playlistId)->coverTrack = first.id;
@@ -134,12 +173,14 @@ void DeletedTrackReferences() {
   Check(controller.queue.size() == 1 && controller.cur.id == second.id,
         "all deleted occurrences disappear without changing unrelated playback");
   Check(!controller.user.isFavourite(first.id) &&
-        controller.user.findPlaylist(playlistId)->tracks == std::vector<TrackId>{second.id} &&
-        controller.user.findPlaylist(playlistId)->coverTrack == 0,
+            controller.user.findPlaylist(playlistId)->tracks == std::vector<TrackId>{second.id} &&
+            controller.user.findPlaylist(playlistId)->coverTrack == 0,
         "deleted references and cover choice are removed");
-  Track absent; Check(!controller.resolve(first.id, absent), "deleted external track is no longer resolved");
+  Track absent;
+  Check(!controller.resolve(first.id, absent), "deleted external track is no longer resolved");
   controller.trackDeleted(second, false);
-  Check(!controller.hasCur && controller.queue.empty(), "deleting final current track clears playback");
+  Check(!controller.hasCur && controller.queue.empty(),
+        "deleting final current track clears playback");
   controller.lib.waitForScan();
 }
 
@@ -150,6 +191,8 @@ std::span<const Case> ControllerCases() {
       {.name = "deleted-track-references", .run = DeletedTrackReferences},
       {.name = "long-missing-prefix-empty-recovery", .run = LongMissingPrefixAndEmptyRecovery},
       {.name = "failed-decoder-bounded-repeat", .run = FailedDecoderAdvancesAndRepeatIsBounded},
+      {.name = "unplayable-run-stops", .run = UnplayableRunStopsAfterThree},
+      {.name = "missing-sound-device", .run = MissingSoundDeviceIsOpenedOnPlay},
       {.name = "occurrence-mute", .run = QueueOccurrenceAndMutePersistence},
       {.name = "listening-clock-ui-gaps", .run = ListeningClockIgnoresUiGaps}};
   return cases;

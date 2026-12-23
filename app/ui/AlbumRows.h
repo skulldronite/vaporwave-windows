@@ -12,8 +12,7 @@ struct AlbumRowEntry {
   std::wstring label;
 };
 std::vector<AlbumRowEntry> BuildAlbumRows(const vw::LibrarySnapshot& snap,
-                                          const std::vector<int>& indices,
-                                          bool groupDiscs = true);
+                                          const std::vector<int>& indices, bool groupDiscs = true);
 
 class AlbumListRow : public Widget {
  public:

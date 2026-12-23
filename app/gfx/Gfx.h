@@ -72,8 +72,8 @@ class Gfx {
   // Waits (at most maxMs) until the GPU has caught up; for places that must draw right now.
   void waitForGpu(int maxMs);
   static constexpr size_t kMaxFramesInFlight = 2;
- private:
 
+ private:
   HWND m_hwnd = nullptr;
   ComPtr<ID3D11Device> m_dev;
   ComPtr<ID3D11DeviceContext> m_ctx;
@@ -96,7 +96,7 @@ class Gfx {
     std::chrono::steady_clock::time_point issued;
   };
   std::deque<GpuFrame> m_gpuFrames;
-  std::chrono::steady_clock::time_point m_gpuLogged{};
+  std::chrono::steady_clock::time_point m_gpuLogged;
 };
 
 }  // namespace cr

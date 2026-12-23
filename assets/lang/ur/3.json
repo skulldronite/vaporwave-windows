@@ -1,0 +1,258 @@
+{
+  "strings": [
+    ["Normal Speed", "عام رفتار"],
+    [
+      "Not linked: Speed and pitch move separately. Click to link.",
+      "غیر جڑے ہوئے: رفتار اور پچ الگ الگ حرکت کرتی ہیں۔ جوڑنے کے لیے کلک کریں۔"
+    ],
+    ["Nothing Here Yet", "یہاں ابھی کچھ نہیں"],
+    ["Nothing Playing", "کچھ نہیں چل رہا"],
+    ["Nothing Yet", "ابھی کچھ نہیں"],
+    [
+      "Nothing found for \"{}\". Try fewer or different words.",
+      "\"{}\" کے لیے کوئی نتیجہ نہیں۔ کم الفاظ یا مختلف لفظ آزمائیں۔"
+    ],
+    ["Now Playing", "Now Playing"],
+    ["Now Playing takes its accent from the song's cover.", "Now Playing گانے کے کور سے ایکسنٹ رنگ لیتا ہے۔"],
+    ["Now playing", "ابھی چل رہا ہے"],
+    ["Off", "بند"],
+    ["Oldest First", "سب سے پرانے پہلے"],
+    ["Only individual audio files can be deleted.", "صرف انفرادی آڈیو فائلیں حذف ہو سکتی ہیں۔"],
+    ["Only network files can be permanently deleted here.", "یہاں صرف نیٹ ورک فائلیں مستقل طور پر حذف ہو سکتی ہیں۔"],
+    ["Only standard RIFF WAV files can be edited.", "صرف معیاری RIFF WAV فائلوں میں ترمیم ہو سکتی ہے۔"],
+    ["Open", "کھولیں"],
+    ["Open Audio Files", "آڈیو فائل کھولیں"],
+    ["Open Data Folder", "ڈیٹا فولڈر کھولیں"],
+    ["Open Files", "فائل کھولیں"],
+    ["Open Files...", "فائل کھولیں..."],
+    ["Open Now Playing", "Now Playing کھولیں"],
+    ["Open the full-screen player", "فل اسکرین پلیئر کھولیں"],
+    ["Opens submenu", "ذیلی مینو کھولتا ہے"],
+    ["Original", "اصل"],
+    ["PLAYLIST", "پلے لسٹ"],
+    ["Parts of Windows (used, Not Included)", "Windows اجزاء (استعمال شدہ، ساتھ نہیں آتے)"],
+    ["Path", "راستہ"],
+    ["Path Copied", "راستہ کاپی ہو گیا"],
+    ["Pause", "توقف"],
+    ["Pause (Anywhere)", "توقف (کہیں سے بھی)"],
+    [
+      "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
+      "اس آڈیو فائل کو نیٹ ورک ڈرائیو سے مستقل طور پر حذف کریں اور اپنی لائبریری، قطار اور پلے لسٹس سے ہٹا دیں؟"
+    ],
+    ["Permanently delete track?", "ٹریک مستقل طور پر حذف کریں؟"],
+    ["Permanently deleting the network file...", "نیٹ ورک فائل مستقل طور پر حذف ہو رہی ہے..."],
+    ["Pick a Song's Cover", "گانے کا کور منتخب کریں"],
+    ["Pick a song to start", "شروع کرنے کے لیے کوئی گانا منتخب کریں"],
+    [
+      "Picture to crop. Drag to move, scroll to zoom.",
+      "کاٹی جانے والی تصویر۔ ہلانے کے لیے گھسیٹیں، زوم کرنے کے لیے اسکرول کریں۔"
+    ],
+    ["Pictures", "تصویر"],
+    ["Pitch", "پچ"],
+    ["Play", "چلائیں"],
+    ["Play / Pause", "چلائیں / توقف"],
+    ["Play Copy", "کاپی چلائیں"],
+    ["Play Last Saved Copy", "آخری محفوظ شدہ کاپی چلائیں"],
+    ["Play Next", "اگلا چلائیں"],
+    ["Play Preview", "پیش نظارہ چلائیں"],
+    ["Play a random song and keep shuffling", "ایک بے ترتیب گانا چلائیں اور شفل جاری رکھیں"],
+    ["Play all", "سب چلائیں"],
+    ["Play files without adding a music folder.", "میوزک فولڈر شامل کیے بغیر فائلیں چلائیں۔"],
+    ["Play most played", "سب سے زیادہ چلائے گئے گانے چلائیں"],
+    ["Play some songs and they will show up here.", "کچھ گانے چلائیں اور وہ یہاں نظر آئیں گے۔"],
+    [
+      "Play the last saved copy; your current edits are not saved",
+      "آخری محفوظ شدہ کاپی چلاتا ہے۔ موجودہ ترامیم محفوظ نہیں ہوتیں"
+    ],
+    ["Play the saved copy without applying effects again", "محفوظ شدہ کاپی بغیر اثرات دوبارہ لگائے چلاتا ہے"],
+    ["Play your whole library in a random order", "پوری لائبریری شفل کر کے چلاتا ہے"],
+    ["Play {}", "{} چلائیں"],
+    ["Playback", "چلائیں"],
+    ["Playback Effects", "پلے بیک اثرات"],
+    ["Playback Presets", "پلے بیک پری سیٹس"],
+    ["Player", "پلیئر"],
+    ["Player Only", "صرف پلیئر"],
+    ["Playing next", "اگلا چلائیں"],
+    ["Playing next: {} song|Playing next: {} songs", ["اگلا چلے گا: {} گانا", "اگلے چلیں گے: {} گانے"]],
+    [
+      "Playing the saved copy. Your original is unchanged.",
+      "محفوظ شدہ کاپی چل رہی ہے۔ آپ کی اصل فائل میں کوئی تبدیلی نہیں ہوئی۔"
+    ],
+    ["Playing {}", "{} چل رہا ہے"],
+    ["Playing {} files", "{} فائلیں چل رہی ہیں"],
+    ["Playlist Name", "پلے لسٹ کا نام"],
+    ["Playlist Not Found", "پلے لسٹ نہیں ملی"],
+    ["Playlist Order", "پلے لسٹس کی ترتیب"],
+    ["Playlist artwork updated", "پلے لسٹ کا کور اپ ڈیٹ ہو گیا"],
+    ["Playlist deleted", "پلے لسٹ حذف ہو گئی"],
+    ["Playlist picture: {}", "پلے لسٹ تصویر: {}"],
+    ["Playlists", "پلے لسٹس"],
+    [
+      "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
+      "آپ کے آڈیو ڈیوائس کے ذریعے آواز چلاتا ہے اور MP3، FLAC اور WAV ڈی کوڈ کرتا ہے۔"
+    ],
+    ["Please Read", "براہ کرم پڑھیں"],
+    ["Pop", "پاپ"],
+    ["Position", "پوزیشن"],
+    ["Preparing and verifying a safe replacement...", "محفوظ تبدیلی تیار اور تصدیق کی جا رہی ہے..."],
+    ["Preparing the saved copy for playback...", "محفوظ شدہ کاپی چلانے کے لیے تیار کی جا رہی ہے..."],
+    ["Preset Name", "پری سیٹ کا نام"],
+    ["Preset Pitch", "پری سیٹ کی پچ"],
+    ["Preset Speed", "پری سیٹ کی رفتار"],
+    ["Preset colour", "پری سیٹ کا رنگ"],
+    [
+      "Press a controller button for {}. Escape cancels.",
+      "وہ کنٹرولر بٹن دبائیں جو آپ {} کے لیے استعمال کرنا چاہتے ہیں۔ منسوخ کرنے کے لیے Escape دبائیں۔"
+    ],
+    [
+      "Press a key for {}. Escape cancels.",
+      "وہ کلید دبائیں جو آپ {} کے لیے استعمال کرنا چاہتے ہیں۔ منسوخ کرنے کے لیے Escape دبائیں۔"
+    ],
+    ["Preview", "پیش نظارہ"],
+    ["Preview Volume", "پیش نظارہ کی آواز"],
+    ["Preview your edits, then save a new copy.", "اپنی ترامیم کا پیش نظارہ کریں، پھر نئی کاپی محفوظ کریں۔"],
+    ["Previous", "پچھلا"],
+    ["Previous Track", "پچھلا ٹریک"],
+    ["Previous song", "پچھلا گانا"],
+    ["Processed", "پروسیس شدہ"],
+    [
+      "Put a .lrc file with the same name next to the song, or embed lyrics in its tags.",
+      "گانے کے ساتھ اسی نام کی .lrc فائل رکھیں، یا بول ٹیگ میں شامل کریں۔"
+    ],
+    ["Queue", "قطار"],
+    ["Queue and lyrics", "قطار اور بول"],
+    ["Reading file metadata...", "فائل کا میٹا ڈیٹا پڑھا جا رہا ہے..."],
+    ["Reading your songs. This can take a moment.", "آپ کے گانے پڑھے جا رہے ہیں۔ کچھ وقت لگ سکتا ہے۔"],
+    [
+      "Reads and writes the app's settings, library cache and playlists.",
+      "ایپ کی سیٹنگز، لائبریری کیش اور پلے لسٹس پڑھتا اور لکھتا ہے۔"
+    ],
+    [
+      {"parts": [
+        "Reads and writes track metadata. Unmodified source and its bundled UTF8-CPP license are included in the ",
+        "licenses folder."
+      ]},
+      "ٹریک کا میٹا ڈیٹا پڑھتا اور لکھتا ہے۔ غیر ترمیم شدہ سورس کوڈ اور شامل UTF8-CPP لائسنس لائسنسز فولڈر میں ہیں۔"
+    ],
+    ["Rebuild", "دوبارہ بنائیں"],
+    ["Rebuild from Scratch", "شروع سے دوبارہ بنائیں"],
+    ["Rebuild library?", "لائبریری دوبارہ بنائیں؟"],
+    ["Rebuilding the library...", "لائبریری دوبارہ بنائی جا رہی ہے..."],
+    ["Recent Searches", "حالیہ تلاشیں"],
+    ["Recently Added", "حال ہی میں شامل کیے گئے"],
+    ["Recently Played", "حال ہی میں چلائے گئے"],
+    ["Recording Date", "ریکارڈنگ کی تاریخ"],
+    ["Recording Date (YYYY-MM-DD)", "ریکارڈنگ کی تاریخ (YYYY-MM-DD)"],
+    ["Recovery copy: Windows Recycle Bin", "بحالی کی کاپی: Windows ری سائیکل بن"],
+    ["Recovery copy: local recovery folder", "بحالی کی کاپی: مقامی بحالی فولڈر"],
+    ["Recovery copy: {}", "بحالی کی کاپی: {}"],
+    ["Recovery identifier failed", "بحالی کی شناخت کا انتظام ناکام ہو گیا"],
+    ["Recovery storage must be on a local fixed drive", "بحالی کا اسٹوریج مقامی مستقل ڈرائیو پر ہونا چاہیے"],
+    ["Remove", "ہٹائیں"],
+    ["Remove Artwork", "کور ہٹائیں"],
+    ["Remove folder", "فولڈر ہٹائیں"],
+    ["Remove folder {}", "فولڈر {} ہٹائیں"],
+    ["Remove from Favourites", "پسندیدہ سے ہٹائیں"],
+    ["Remove from This Playlist", "اس پلے لسٹ سے ہٹائیں"],
+    ["Remove from queue", "قطار سے ہٹائیں"],
+    ["Rename", "نام تبدیل کریں"],
+    ["Rename \"{}\"...", "\"{}\" کا نام تبدیل کریں..."],
+    ["Rename Playlist", "پلے لسٹ کا نام تبدیل کریں"],
+    ["Rename Preset", "پری سیٹ کا نام تبدیل کریں"],
+    ["Reorder queue item", "قطار کی اشیاء دوبارہ ترتیب دیں"],
+    ["Repeat", "دہرائیں"],
+    ["Repeat all", "سب دہرائیں"],
+    ["Repeat off", "دہرانا بند"],
+    ["Repeat one", "ایک گانا دہرائیں"],
+    ["Repeat the selected region during preview.", "پیش نظارہ کے دوران منتخب حصے کو دہراتا ہے۔"],
+    ["Replace", "تبدیل کریں"],
+    ["Rescan", "دوبارہ اسکین کریں"],
+    ["Reset", "ری سیٹ کریں"],
+    [
+      "Reset all preview and full-screen settings for {} to factory defaults?",
+      "{} کی تمام پیش نظارہ اور فل اسکرین سیٹنگز فیکٹری ڈیفالٹ پر ری سیٹ کریں؟"
+    ],
+    ["Reset to Factory", "فیکٹری ڈیفالٹ پر ری سیٹ کریں"],
+    ["Reset visualizer profile?", "ویژولائزر پروفائل ری سیٹ کریں؟"],
+    ["Reset {}", "{} ری سیٹ کریں"],
+    ["Resonance", "ریزوننس"],
+    ["Restore", "بحال کریں"],
+    ["Restore Backup", "بیک اپ بحال کریں"],
+    ["Restore Defaults", "ڈیفالٹس بحال کریں"],
+    ["Restore FX Studio", "FX Studio بحال کریں"],
+    ["Restore Previous Session", "پچھلا سیشن بحال کریں"],
+    ["Restore could not finish. The recovery copy was kept.", "بحالی مکمل نہیں ہو سکی۔ بحالی کی کاپی محفوظ رہی۔"],
+    [
+      "Restore existing network recovery copies from earlier versions.",
+      "پچھلے ورژنز سے بچی ہوئی نیٹ ورک بحالی کاپیاں بحال کرتا ہے۔"
+    ],
+    [
+      {"parts": [
+        "Restore recovery copies saved by earlier versions to their original location. New network deletions are ",
+        "permanent. Existing files are never overwritten."
+      ]},
+      {"parts": [
+        "پچھلے ورژن کی محفوظ کی ہوئی بحالی کاپیاں ان کے اصل مقامات پر بحال کرتا ہے۔ آئندہ نیٹ ورک حذف مستقل ہوں ",
+        "گے۔ موجودہ فائلیں کبھی اوور رائٹ نہیں ہوتیں۔"
+      ]}
+    ],
+    [
+      "Restore this profile as it was when the app last closed",
+      "اس پروفائل کو اس حالت میں لوٹاتا ہے جس میں ایپ آخری بار بند ہوئی تھی"
+    ],
+    ["Restore to the original network location", "اصل نیٹ ورک مقام پر بحال کریں"],
+    ["Restore...", "بحال کریں..."],
+    ["Restoring and verifying the track...", "ٹریک بحال اور تصدیق کیا جا رہا ہے..."],
+    ["Results for \"{}\"", "\"{}\" کے تلاش کے نتائج"],
+    ["Return to Editor", "ایڈیٹر پر واپس"],
+    ["Reverse Order", "ترتیب الٹیں"],
+    ["Rise", "اٹیک"],
+    ["Rock", "راک"],
+    ["Rotate 180 degrees", "180 ڈگری گھمائیں"],
+    ["Rotate 90 degrees", "90 ڈگری گھمائیں"],
+    ["Rush", "Rush"],
+    ["Save", "محفوظ کریں"],
+    ["Save New Audio Copy", "نئی آڈیو کاپی محفوظ کریں"],
+    ["Save New Copy", "نئی کاپی محفوظ کریں"],
+    ["Save Preset", "پری سیٹ محفوظ کریں"],
+    ["Save Presets", "پری سیٹ محفوظ کریں"],
+    ["Save This Copy as FLAC?", "یہ کاپی FLAC کے طور پر محفوظ کریں؟"],
+    ["Save This Copy as MP3?", "یہ کاپی MP3 کے طور پر محفوظ کریں؟"],
+    ["Save Track", "ٹریک محفوظ کریں"],
+    ["Save Your Changes?", "تبدیلیاں محفوظ کریں؟"],
+    ["Save a Lossless Copy", "بغیر نقصان کاپی محفوظ کریں"],
+    [
+      "Save a new copy with playback effects. Your original stays unchanged.",
+      "پلے بیک اثرات کے ساتھ نئی کاپی محفوظ کرتا ہے۔ آپ کی اصل فائل تبدیل نہیں ہوگی۔"
+    ],
+    [
+      "Save a smaller copy as MP3, or keep {} for full-quality audio.",
+      "MP3 کے طور پر چھوٹی کاپی محفوظ کریں، یا مکمل معیار کی آواز کے لیے {} رکھیں۔"
+    ],
+    ["Save as FLAC", "FLAC کے طور پر محفوظ کریں"],
+    ["Save as MP3", "MP3 کے طور پر محفوظ کریں"],
+    ["Save as WAV", "WAV کے طور پر محفوظ کریں"],
+    ["Save current sound as...", "موجودہ آڈیو بطور محفوظ کریں..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "تمام سیٹنگز، پلے لسٹس اور پسندیدہ ایک فائل میں محفوظ کریں جسے دوسرے PC پر لے جا سکیں۔"
+    ],
+    ["Saving...", "محفوظ ہو رہا ہے..."],
+    ["Scanning your library...", "آپ کی لائبریری اسکین ہو رہی ہے..."],
+    ["Scanning your music...", "آپ کی موسیقی اسکین ہو رہی ہے..."],
+    ["Scanning {}...", "{} اسکین ہو رہا ہے..."],
+    ["Scanning... {} / {}", "اسکین ہو رہا ہے... {} / {}"],
+    ["Search", "تلاش"],
+    ["Search results", "تلاش کے نتائج"],
+    ["Search songs, artists or albums", "گانے، فنکار اور البمز تلاش کریں"],
+    ["Seek", "سیک"],
+    ["Seek Back", "ریوائنڈ"],
+    ["Seek Forward", "فاسٹ فارورڈ"],
+    ["Seek to this lyric", "اس بول کی لائن پر جائیں"],
+    ["Select / Activate", "منتخب / فعال کریں"],
+    [
+      "Selectable text. Drag to select, Ctrl+A to select all, Ctrl+C to copy.",
+      "منتخب ہونے والا متن۔ منتخب کرنے کے لیے گھسیٹیں، سب منتخب کرنے کے لیے Ctrl+A، کاپی کرنے کے لیے Ctrl+C۔"
+    ]
+  ]
+}

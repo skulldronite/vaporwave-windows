@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
-#include "ui/ShellInternal.h"
 #include "ui/ExportProgressStrip.h"
+#include "ui/ShellInternal.h"
 #include "util/Log.h"
 
 namespace cr {
@@ -44,10 +44,10 @@ Page* Shell::page(Dest d) {
   return p.get();
 }
 
-void Shell::beginTransition(Page* next) {
-  if (m_transition.value() * (m_outgoing ? 350 : 260) >= 90) m_transitionFrom.reset();
+void Shell::beginTransition(const Page* next) {
+  if (m_transition.value() * (m_outgoing ? 350.0f : 260.0f) >= 90.0f) m_transitionFrom.reset();
   // Retain an outgoing detail even if navigation has already removed its parent.
-  if (!m_transitionFrom && m_current && m_current != next)
+  if (!m_transitionFrom && (m_current != nullptr) && m_current != next)
     m_transitionFrom = std::static_pointer_cast<Page>(m_current->shared_from_this());
   m_outgoing = m_transitionFrom != nullptr;
   m_transition.set(0);
@@ -68,15 +68,15 @@ void Shell::show(Page* next) {
   UiaStructureChanged();
 }
 
-void Shell::pushPage(const std::shared_ptr<Page>& page) {
+void Shell::pushPage(const std::shared_ptr<Page>& next) {
   if (m_searching) clearSearch();
   m_historyWanted = false;
   updateHistory();
   m_np->close();
-  page->flex = 1;
-  m_stack.push_back(page);
-  m_pageHost->add(page);
-  show(page.get());
+  next->flex = 1;
+  m_stack.push_back(next);
+  m_pageHost->add(next);
+  show(next.get());
 }
 
 void Shell::openDetail(const Detail& d) {

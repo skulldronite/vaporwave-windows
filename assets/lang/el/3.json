@@ -1,0 +1,285 @@
+{
+  "strings": [
+    ["Normal Speed", "Κανονική ταχύτητα"],
+    [
+      "Not linked: Speed and pitch move separately. Click to link.",
+      "Μη συνδεδεμένα: η ταχύτητα και ο τόνος κινούνται ξεχωριστά. Κάντε κλικ για σύνδεση."
+    ],
+    ["Nothing Here Yet", "Δεν υπάρχει τίποτα εδώ ακόμη"],
+    ["Nothing Playing", "Δεν παίζει τίποτα"],
+    ["Nothing Yet", "Τίποτα ακόμη"],
+    [
+      "Nothing found for \"{}\". Try fewer or different words.",
+      "Δεν βρέθηκε τίποτα για «{}». Δοκιμάστε λιγότερες ή διαφορετικές λέξεις."
+    ],
+    ["Now Playing", "Now Playing"],
+    [
+      "Now Playing takes its accent from the song's cover.",
+      "Το Now Playing παίρνει το χρώμα έμφασης από το εξώφυλλο του τραγουδιού."
+    ],
+    ["Now playing", "Παίζει τώρα"],
+    ["Off", "Ανενεργό"],
+    ["Oldest First", "Παλαιότερα πρώτα"],
+    ["Only individual audio files can be deleted.", "Μπορούν να διαγραφούν μόνο μεμονωμένα αρχεία ήχου."],
+    ["Only network files can be permanently deleted here.", "Εδώ μπορούν να διαγραφούν οριστικά μόνο αρχεία δικτύου."],
+    ["Only standard RIFF WAV files can be edited.", "Μπορούν να επεξεργαστούν μόνο τυπικά αρχεία RIFF WAV."],
+    ["Open", "Άνοιγμα"],
+    ["Open Audio Files", "Άνοιγμα αρχείων ήχου"],
+    ["Open Data Folder", "Άνοιγμα φακέλου δεδομένων"],
+    ["Open Files", "Άνοιγμα αρχείων"],
+    ["Open Files...", "Άνοιγμα αρχείων..."],
+    ["Open Now Playing", "Άνοιγμα του Now Playing"],
+    ["Open the full-screen player", "Άνοιγμα του προγράμματος αναπαραγωγής πλήρους οθόνης"],
+    ["Opens submenu", "Ανοίγει ένα υπομενού"],
+    ["Original", "Πρωτότυπο"],
+    ["PLAYLIST", "ΛΙΣΤΑ ΑΝΑΠΑΡΑΓΩΓΗΣ"],
+    ["Parts of Windows (used, Not Included)", "Στοιχεία των Windows (χρησιμοποιούνται, δεν περιλαμβάνονται)"],
+    ["Path", "Διαδρομή"],
+    ["Path Copied", "Η διαδρομή αντιγράφηκε"],
+    ["Pause", "Παύση"],
+    ["Pause (Anywhere)", "Παύση (παντού)"],
+    [
+      "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
+      {"parts": [
+        "Οριστική διαγραφή αυτού του αρχείου ήχου από τη μονάδα δικτύου και αφαίρεσή του από τη βιβλιοθήκη, την ",
+        "ουρά και τις λίστες αναπαραγωγής σας;"
+      ]}
+    ],
+    ["Permanently delete track?", "Οριστική διαγραφή του κομματιού;"],
+    ["Permanently deleting the network file...", "Οριστική διαγραφή του αρχείου δικτύου..."],
+    ["Pick a Song's Cover", "Επιλέξτε το εξώφυλλο ενός τραγουδιού"],
+    ["Pick a song to start", "Επιλέξτε ένα τραγούδι για να ξεκινήσετε"],
+    [
+      "Picture to crop. Drag to move, scroll to zoom.",
+      "Εικόνα προς περικοπή. Σύρετε για μετακίνηση, κυλήστε για ζουμ."
+    ],
+    ["Pictures", "Εικόνες"],
+    ["Pitch", "Τόνος"],
+    ["Play", "Αναπαραγωγή"],
+    ["Play / Pause", "Αναπαραγωγή / Παύση"],
+    ["Play Copy", "Αναπαραγωγή αντιγράφου"],
+    ["Play Last Saved Copy", "Αναπαραγωγή του τελευταίου αποθηκευμένου αντιγράφου"],
+    ["Play Next", "Αναπαραγωγή ως επόμενου"],
+    ["Play Preview", "Αναπαραγωγή προεπισκόπησης"],
+    ["Play a random song and keep shuffling", "Παίζει ένα τυχαίο τραγούδι και συνεχίζει την ανάμειξη"],
+    ["Play all", "Αναπαραγωγή όλων"],
+    ["Play files without adding a music folder.", "Αναπαραγωγή αρχείων χωρίς προσθήκη φακέλου μουσικής."],
+    ["Play most played", "Αναπαραγωγή των πιο πολυπαιγμένων"],
+    ["Play some songs and they will show up here.", "Παίξτε μερικά τραγούδια και θα εμφανιστούν εδώ."],
+    [
+      "Play the last saved copy; your current edits are not saved",
+      "Παίζει το τελευταίο αποθηκευμένο αντίγραφο· οι τρέχουσες επεξεργασίες σας δεν αποθηκεύονται"
+    ],
+    [
+      "Play the saved copy without applying effects again",
+      "Παίζει το αποθηκευμένο αντίγραφο χωρίς να εφαρμόσει ξανά τα εφέ"
+    ],
+    ["Play your whole library in a random order", "Παίζει ολόκληρη τη βιβλιοθήκη σας με τυχαία σειρά"],
+    ["Play {}", "Αναπαραγωγή {}"],
+    ["Playback", "Αναπαραγωγή"],
+    ["Playback Effects", "Εφέ αναπαραγωγής"],
+    ["Playback Presets", "Προεπιλογές αναπαραγωγής"],
+    ["Player", "Πρόγραμμα αναπαραγωγής"],
+    ["Player Only", "Μόνο πρόγραμμα αναπαραγωγής"],
+    ["Playing next", "Παίζει στη συνέχεια"],
+    [
+      "Playing next: {} song|Playing next: {} songs",
+      [
+        "Παίζει στη συνέχεια: {} τραγούδι",
+        "Παίζουν στη συνέχεια: {} τραγούδια"
+      ]
+    ],
+    [
+      "Playing the saved copy. Your original is unchanged.",
+      "Παίζει το αποθηκευμένο αντίγραφο. Το πρωτότυπό σας παραμένει αμετάβλητο."
+    ],
+    ["Playing {}", "Αναπαραγωγή: {}"],
+    ["Playing {} files", "Αναπαραγωγή {} αρχείων"],
+    ["Playlist Name", "Όνομα λίστας αναπαραγωγής"],
+    ["Playlist Not Found", "Η λίστα αναπαραγωγής δεν βρέθηκε"],
+    ["Playlist Order", "Σειρά λίστας αναπαραγωγής"],
+    ["Playlist artwork updated", "Το εξώφυλλο της λίστας αναπαραγωγής ενημερώθηκε"],
+    ["Playlist deleted", "Η λίστα αναπαραγωγής διαγράφηκε"],
+    ["Playlist picture: {}", "Εικόνα λίστας: {}"],
+    ["Playlists", "Λίστες αναπαραγωγής"],
+    [
+      "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
+      "Αναπαράγει ήχο μέσω της συσκευής ήχου σας και αποκωδικοποιεί MP3, FLAC και WAV."
+    ],
+    ["Please Read", "Παρακαλούμε διαβάστε"],
+    ["Pop", "Pop"],
+    ["Position", "Θέση"],
+    ["Preparing and verifying a safe replacement...", "Προετοιμασία και επαλήθευση ασφαλούς αντικατάστασης..."],
+    ["Preparing the saved copy for playback...", "Προετοιμασία του αποθηκευμένου αντιγράφου για αναπαραγωγή..."],
+    ["Preset Name", "Όνομα προεπιλογής"],
+    ["Preset Pitch", "Τόνος προεπιλογής"],
+    ["Preset Speed", "Ταχύτητα προεπιλογής"],
+    ["Preset colour", "Χρώμα προεπιλογής"],
+    [
+      "Press a controller button for {}. Escape cancels.",
+      "Πατήστε ένα κουμπί του χειριστηρίου για {}. Το Escape ακυρώνει."
+    ],
+    ["Press a key for {}. Escape cancels.", "Πατήστε ένα πλήκτρο για {}. Το Escape ακυρώνει."],
+    ["Preview", "Προεπισκόπηση"],
+    ["Preview Volume", "Ένταση προεπισκόπησης"],
+    [
+      "Preview your edits, then save a new copy.",
+      "Κάντε προεπισκόπηση των επεξεργασιών σας και μετά αποθηκεύστε νέο αντίγραφο."
+    ],
+    ["Previous", "Προηγούμενο"],
+    ["Previous Track", "Προηγούμενο κομμάτι"],
+    ["Previous song", "Προηγούμενο τραγούδι"],
+    ["Processed", "Επεξεργασμένο"],
+    [
+      "Put a .lrc file with the same name next to the song, or embed lyrics in its tags.",
+      "Τοποθετήστε ένα αρχείο .lrc με το ίδιο όνομα δίπλα στο τραγούδι ή ενσωματώστε τους στίχους στις ετικέτες του."
+    ],
+    ["Queue", "Ουρά"],
+    ["Queue and lyrics", "Ουρά και στίχοι"],
+    ["Reading file metadata...", "Ανάγνωση μεταδεδομένων αρχείου..."],
+    ["Reading your songs. This can take a moment.", "Ανάγνωση των τραγουδιών σας. Ίσως χρειαστεί λίγο."],
+    [
+      "Reads and writes the app's settings, library cache and playlists.",
+      {"parts": [
+        "Διαβάζει και γράφει τις ρυθμίσεις της εφαρμογής, την προσωρινή μνήμη της βιβλιοθήκης και τις λίστες ",
+        "αναπαραγωγής."
+      ]}
+    ],
+    [
+      {"parts": [
+        "Reads and writes track metadata. Unmodified source and its bundled UTF8-CPP license are included in the ",
+        "licenses folder."
+      ]},
+      {"parts": [
+        "Διαβάζει και γράφει μεταδεδομένα κομματιών. Ο αμετάβλητος πηγαίος κώδικας και η συνοδευτική άδεια ",
+        "UTF8-CPP βρίσκονται στον φάκελο αδειών."
+      ]}
+    ],
+    ["Rebuild", "Αναδημιουργία"],
+    ["Rebuild from Scratch", "Αναδημιουργία από την αρχή"],
+    ["Rebuild library?", "Αναδημιουργία της βιβλιοθήκης;"],
+    ["Rebuilding the library...", "Αναδημιουργία της βιβλιοθήκης..."],
+    ["Recent Searches", "Πρόσφατες αναζητήσεις"],
+    ["Recently Added", "Προστέθηκαν πρόσφατα"],
+    ["Recently Played", "Παίχτηκαν πρόσφατα"],
+    ["Recording Date", "Ημερομηνία ηχογράφησης"],
+    ["Recording Date (YYYY-MM-DD)", "Ημερομηνία ηχογράφησης (ΕΕΕΕ-ΜΜ-ΗΗ)"],
+    ["Recovery copy: Windows Recycle Bin", "Αντίγραφο ανάκτησης: Κάδος Ανακύκλωσης των Windows"],
+    ["Recovery copy: local recovery folder", "Αντίγραφο ανάκτησης: τοπικός φάκελος ανάκτησης"],
+    ["Recovery copy: {}", "Αντίγραφο ανάκτησης: {}"],
+    ["Recovery identifier failed", "Ο αναγνωριστικός κωδικός ανάκτησης απέτυχε"],
+    [
+      "Recovery storage must be on a local fixed drive",
+      "Ο χώρος αποθήκευσης ανάκτησης πρέπει να βρίσκεται σε τοπική σταθερή μονάδα"
+    ],
+    ["Remove", "Αφαίρεση"],
+    ["Remove Artwork", "Αφαίρεση εξωφύλλου"],
+    ["Remove folder", "Αφαίρεση φακέλου"],
+    ["Remove folder {}", "Αφαίρεση του φακέλου {}"],
+    ["Remove from Favourites", "Αφαίρεση από τα αγαπημένα"],
+    ["Remove from This Playlist", "Αφαίρεση από αυτή τη λίστα αναπαραγωγής"],
+    ["Remove from queue", "Αφαίρεση από την ουρά"],
+    ["Rename", "Μετονομασία"],
+    ["Rename \"{}\"...", "Μετονομασία του «{}»..."],
+    ["Rename Playlist", "Μετονομασία λίστας αναπαραγωγής"],
+    ["Rename Preset", "Μετονομασία προεπιλογής"],
+    ["Reorder queue item", "Αναδιάταξη στοιχείου ουράς"],
+    ["Repeat", "Επανάληψη"],
+    ["Repeat all", "Επανάληψη όλων"],
+    ["Repeat off", "Επανάληψη ανενεργή"],
+    ["Repeat one", "Επανάληψη ενός"],
+    ["Repeat the selected region during preview.", "Επαναλαμβάνει την επιλεγμένη περιοχή κατά την προεπισκόπηση."],
+    ["Replace", "Αντικατάσταση"],
+    ["Rescan", "Νέα σάρωση"],
+    ["Reset", "Επαναφορά"],
+    [
+      "Reset all preview and full-screen settings for {} to factory defaults?",
+      "Επαναφορά όλων των ρυθμίσεων προεπισκόπησης και πλήρους οθόνης για {} στις εργοστασιακές τιμές;"
+    ],
+    ["Reset to Factory", "Επαναφορά εργοστασιακών ρυθμίσεων"],
+    ["Reset visualizer profile?", "Επαναφορά του προφίλ οπτικοποίησης;"],
+    ["Reset {}", "Επαναφορά {}"],
+    ["Resonance", "Συντονισμός"],
+    ["Restore", "Επαναφορά"],
+    ["Restore Backup", "Επαναφορά αντιγράφου"],
+    ["Restore Defaults", "Επαναφορά προεπιλογών"],
+    ["Restore FX Studio", "Επαναφορά του FX Studio"],
+    ["Restore Previous Session", "Επαναφορά προηγούμενης συνεδρίας"],
+    [
+      "Restore could not finish. The recovery copy was kept.",
+      "Η επαναφορά δεν ολοκληρώθηκε. Το αντίγραφο ανάκτησης διατηρήθηκε."
+    ],
+    [
+      "Restore existing network recovery copies from earlier versions.",
+      "Επαναφέρει τα υπάρχοντα αντίγραφα ανάκτησης δικτύου από προηγούμενες εκδόσεις."
+    ],
+    [
+      {"parts": [
+        "Restore recovery copies saved by earlier versions to their original location. New network deletions are ",
+        "permanent. Existing files are never overwritten."
+      ]},
+      {"parts": [
+        "Επαναφέρει στις αρχικές τους θέσεις τα αντίγραφα ανάκτησης που αποθήκευσαν προηγούμενες εκδόσεις. Οι ",
+        "νέες διαγραφές δικτύου είναι οριστικές. Τα υπάρχοντα αρχεία δεν αντικαθίστανται ποτέ."
+      ]}
+    ],
+    [
+      "Restore this profile as it was when the app last closed",
+      "Επαναφέρει αυτό το προφίλ όπως ήταν όταν έκλεισε τελευταία φορά η εφαρμογή"
+    ],
+    ["Restore to the original network location", "Επαναφορά στην αρχική θέση δικτύου"],
+    ["Restore...", "Επαναφορά..."],
+    ["Restoring and verifying the track...", "Επαναφορά και επαλήθευση του κομματιού..."],
+    ["Results for \"{}\"", "Αποτελέσματα για «{}»"],
+    ["Return to Editor", "Επιστροφή στον επεξεργαστή"],
+    ["Reverse Order", "Αντιστροφή σειράς"],
+    ["Rise", "Άνοδος"],
+    ["Rock", "Rock"],
+    ["Rotate 180 degrees", "Περιστροφή κατά 180 μοίρες"],
+    ["Rotate 90 degrees", "Περιστροφή κατά 90 μοίρες"],
+    ["Rush", "Rush"],
+    ["Save", "Αποθήκευση"],
+    ["Save New Audio Copy", "Αποθήκευση νέου αντιγράφου ήχου"],
+    ["Save New Copy", "Αποθήκευση νέου αντιγράφου"],
+    ["Save Preset", "Αποθήκευση προεπιλογής"],
+    ["Save Presets", "Αποθήκευση προεπιλογών"],
+    ["Save This Copy as FLAC?", "Αποθήκευση αυτού του αντιγράφου ως FLAC;"],
+    ["Save This Copy as MP3?", "Αποθήκευση αυτού του αντιγράφου ως MP3;"],
+    ["Save Track", "Αποθήκευση κομματιού"],
+    ["Save Your Changes?", "Αποθήκευση των αλλαγών;"],
+    ["Save a Lossless Copy", "Αποθήκευση αντιγράφου χωρίς απώλειες"],
+    [
+      "Save a new copy with playback effects. Your original stays unchanged.",
+      "Αποθηκεύει νέο αντίγραφο με τα εφέ αναπαραγωγής. Το πρωτότυπό σας παραμένει αμετάβλητο."
+    ],
+    [
+      "Save a smaller copy as MP3, or keep {} for full-quality audio.",
+      "Αποθηκεύστε μικρότερο αντίγραφο ως MP3 ή κρατήστε το {} για ήχο πλήρους ποιότητας."
+    ],
+    ["Save as FLAC", "Αποθήκευση ως FLAC"],
+    ["Save as MP3", "Αποθήκευση ως MP3"],
+    ["Save as WAV", "Αποθήκευση ως WAV"],
+    ["Save current sound as...", "Αποθήκευση τρέχοντος ήχου ως..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "Αποθηκεύστε ρυθμίσεις, λίστες και αγαπημένα σε αρχείο που μεταφέρεται σε άλλο PC."
+    ],
+    ["Saving...", "Αποθήκευση..."],
+    ["Scanning your library...", "Σάρωση της βιβλιοθήκης σας..."],
+    ["Scanning your music...", "Σάρωση της μουσικής σας..."],
+    ["Scanning {}...", "Σάρωση του {}..."],
+    ["Scanning... {} / {}", "Σάρωση... {} / {}"],
+    ["Search", "Αναζήτηση"],
+    ["Search results", "Αποτελέσματα αναζήτησης"],
+    ["Search songs, artists or albums", "Αναζήτηση τραγουδιών, καλλιτεχνών ή άλμπουμ"],
+    ["Seek", "Μετακίνηση στο κομμάτι"],
+    ["Seek Back", "Γρήγορη προς τα πίσω"],
+    ["Seek Forward", "Γρήγορη προς τα εμπρός"],
+    ["Seek to this lyric", "Μετάβαση σε αυτή τη γραμμή στίχων"],
+    ["Select / Activate", "Επιλογή / Ενεργοποίηση"],
+    [
+      "Selectable text. Drag to select, Ctrl+A to select all, Ctrl+C to copy.",
+      "Επιλέξιμο κείμενο. Σύρετε για επιλογή, Ctrl+A για επιλογή όλων, Ctrl+C για αντιγραφή."
+    ]
+  ]
+}

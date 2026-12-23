@@ -1,17 +1,20 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
-#include "ui/TempoModes.h"
-
 #include "core/App.h"
 #include "ui/Controls.h"
 #include "ui/MatIcons.h"
+#include "ui/TempoModes.h"
+#include "util/I18n.h"
 
 #include <array>
 
 namespace cr {
 namespace {
 // Shared by both players for this app session, including while Normal is selected.
-std::array<int, 2> choices{0, 3};
+std::array<int, 2>& Choices() {
+  static std::array<int, 2> value{0, 3};
+  return value;
+}
 
 bool Matches(int index) {
   auto const mode = TempoPresetAt(index);
@@ -53,8 +56,8 @@ class TempoButton final : public IconButton {
     width = 44;
     m_menu = std::make_shared<TempoChevron>([this] { menu(); });
     m_menu->setNoShrink();
-    m_menu->a11y.name = fast ? L"Fast modes" : L"Slow modes";
-    m_menu->tooltip = fast ? L"Choose Rush or Nightcore" : L"Choose Mellow or Slowed";
+    m_menu->a11y.name = fast ? Tr(L"Fast modes") : Tr(L"Slow modes");
+    m_menu->tooltip = fast ? Tr(L"Choose Rush or Nightcore") : Tr(L"Choose Mellow or Slowed");
     add(m_menu);
     sync();
   }
@@ -75,8 +78,8 @@ class TempoButton final : public IconButton {
     size_t const family = m_fast ? 1 : 0;
     int const first = m_fast ? 2 : 0;
     for (int i = first; i < first + 2; ++i)
-      if (Matches(i)) choices[family] = i;
-    int const selected = choices[family];
+      if (Matches(i)) Choices()[family] = i;
+    int const selected = Choices()[family];
     bool const active = Matches(selected);
     bool const initial = m_selected < 0;
     m_selected = selected;
@@ -90,11 +93,12 @@ class TempoButton final : public IconButton {
       if (m_stage.target() != stage) m_stage.animateTo(stage, 320);
     }
     setActive(active);
-    std::wstring const name = kTempoNames[selected];
+    std::wstring const name = TrP(kTempoNames[selected]);
     a11y.name = name;
-    tooltip = name + (active ? L": Click to switch off, arrow for options."
-        : m_fast ? L": Click to speed up, arrow for options."
-                 : L": Click to slow, arrow for options.");
+    auto hint = m_fast ? Fmt(L"{}: Click to speed up, arrow for options.", name)
+                       : Fmt(L"{}: Click to slow, arrow for options.", name);
+    if (active) hint = Fmt(L"{}: Click to switch off, arrow for options.", name);
+    tooltip = hint;
   }
 
  protected:
@@ -108,17 +112,22 @@ class TempoButton final : public IconButton {
     if (!m_fast) {
       ComPtr<ID2D1EllipseGeometry> outer, cutout;
       float const offset = 5.0f - 2.0f * stage;
-      if (FAILED(factory->CreateEllipseGeometry(
-              D2D1::Ellipse(D2D1::Point2F(12, 12), 8, 8), &outer)) ||
+      if (FAILED(
+              factory->CreateEllipseGeometry(D2D1::Ellipse(D2D1::Point2F(12, 12), 8, 8), &outer)) ||
           FAILED(factory->CreateEllipseGeometry(
               D2D1::Ellipse(D2D1::Point2F(12 + offset, 12 - offset), 8, 8), &cutout)))
         return;
-      if (FAILED(outer->CombineWithGeometry(cutout.Get(), D2D1_COMBINE_MODE_EXCLUDE,
-                                             nullptr, sink.Get()))) return;
+      if (FAILED(outer->CombineWithGeometry(cutout.Get(), D2D1_COMBINE_MODE_EXCLUDE, nullptr,
+                                            sink.Get())))
+        return;
     } else {
       // One crisp bolt expands into a shooting-star accent for Nightcore.
-      std::array<D2D1_POINT_2F, 6> const points{{{14, 2}, {5, 13}, {11, 13},
-                                              {9, 22}, {19, 10}, {13, 10}}};
+      std::array<D2D1_POINT_2F, 6> const points{{{.x = 14, .y = 2},
+                                                 {.x = 5, .y = 13},
+                                                 {.x = 11, .y = 13},
+                                                 {.x = 9, .y = 22},
+                                                 {.x = 19, .y = 10},
+                                                 {.x = 13, .y = 10}}};
       sink->BeginFigure(points[0], D2D1_FIGURE_BEGIN_FILLED);
       sink->AddLines(points.data() + 1, 5);
       sink->EndFigure(D2D1_FIGURE_END_CLOSED);
@@ -132,9 +141,15 @@ class TempoButton final : public IconButton {
     if (m_fast && stage > 0) {
       p.save();
       p.scale(stage, stage, 20, 5);
-      p.fillPolygon({{20, 0}, {21.3f, 3.7f}, {25, 5}, {21.3f, 6.3f},
-                      {20, 10}, {18.7f, 6.3f}, {15, 5}, {18.7f, 3.7f}},
-                       WithAlpha(ink, ink.a * stage));
+      p.fillPolygon({{.x = 20, .y = 0},
+                     {.x = 21.3f, .y = 3.7f},
+                     {.x = 25, .y = 5},
+                     {.x = 21.3f, .y = 6.3f},
+                     {.x = 20, .y = 10},
+                     {.x = 18.7f, .y = 6.3f},
+                     {.x = 15, .y = 5},
+                     {.x = 18.7f, .y = 3.7f}},
+                    WithAlpha(ink, ink.a * stage));
       p.restore();
     }
     p.restore();
@@ -142,22 +157,25 @@ class TempoButton final : public IconButton {
 
  private:
   void toggle() {
-    int const selected = choices[m_fast ? 1 : 0];
+    int const selected = Choices()[m_fast ? 1 : 0];
     ApplyTempoPreset(Matches(selected) ? -1 : selected);
     sync();
   }
   void menu() {
     std::vector<MenuItem> items;
-    items.push_back(MenuItem{.label = L"Normal", .onClick = [] { ApplyTempoPreset(-1); },
-                             .checked = IsTempo(Ctl().audio.speed(), Ctl().audio.pitch(), 1, 1)});
+    MenuItem normal;
+    normal.label = Tr(L"Normal");
+    normal.onClick = [] { ApplyTempoPreset(-1); };
+    normal.checked = IsTempo(Ctl().audio.speed(), Ctl().audio.pitch(), 1, 1);
+    items.push_back(std::move(normal));
     std::array<int, 2> const order = m_fast ? std::array{2, 3} : std::array{1, 0};
-    for (int i : order) {
+    for (int const i : order) {
       MenuItem item;
-      item.label = kTempoNames[i];
+      item.label = TrP(kTempoNames[i]);
       item.checked = Matches(i);
       bool const fast = m_fast;
       item.onClick = [fast, i] {
-        choices[fast ? 1 : 0] = i;
+        Choices()[fast ? 1 : 0] = i;
         ApplyTempoPreset(i);
       };
       items.push_back(std::move(item));
@@ -169,7 +187,7 @@ class TempoButton final : public IconButton {
     options.mirrored = !m_fast;
     options.alignRight = !m_fast;
     options.onClose = [weak] {
-      if (auto arrow = weak.lock()) arrow->setOpen(false);
+      if (auto const arrow = weak.lock()) arrow->setOpen(false);
     };
     ShowMenu(items, toWindow(Point{.x = m_fast ? 0.0f : 30.0f, .y = -124}), std::move(options));
   }
@@ -180,8 +198,8 @@ class TempoButton final : public IconButton {
 };
 }  // namespace
 
-std::shared_ptr<IconButton> MakeTempoButton(bool fast, float buttonHeight) {
-  return std::make_shared<TempoButton>(fast, buttonHeight);
+std::shared_ptr<IconButton> MakeTempoButton(bool fast, float height) {
+  return std::make_shared<TempoButton>(fast, height);
 }
 void SyncTempoButton(IconButton& button) {
   if (auto* tempo = dynamic_cast<TempoButton*>(&button)) tempo->sync();

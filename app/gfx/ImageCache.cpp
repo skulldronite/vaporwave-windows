@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "gfx/ImageCache.h"
+
 #include "gfx/CoverMetrics.h"
+#include "util/Log.h"
 
 #include <objbase.h>
 
@@ -73,12 +75,17 @@ void ImageCache::workerMain() {
       job = std::move(m_jobs.front());
       m_jobs.pop_front();
     }
-    DecodedImage img = job.load();
+    DecodedImage img;
+    try {
+      img = job.load();
+    } catch (const std::exception& error) {  // e.g. out of memory: no picture, not the end
+      vw::Log("cover could not be loaded: {}", error.what());
+    }
     {
       std::scoped_lock const lock(m_mtx);
       if (job.generation != m_generation) continue;
-      m_done.push_back(Done{.key = std::move(job.key), .img = std::move(img),
-                            .generation = job.generation});
+      m_done.push_back(
+          Done{.key = std::move(job.key), .img = std::move(img), .generation = job.generation});
     }
     if (m_notify != nullptr) PostMessageW(m_notify, m_wake, 0, 0);
   }
@@ -118,8 +125,8 @@ void ImageCache::request(const std::string& key, std::function<DecodedImage()> l
     std::scoped_lock const lock(m_mtx);
     if (!first) {  // already queued or being decoded: asked for again, so it is wanted now
       CountCover(CoverEvent::Joined, key);
-      auto const queued = std::find_if(m_jobs.begin(), m_jobs.end(),
-                                       [&key](const Job& j) { return j.key == key; });
+      auto const queued =
+          std::ranges::find_if(m_jobs, [&key](const Job& j) { return j.key == key; });
       if (queued != m_jobs.end() && queued != m_jobs.begin()) {
         Job moved = std::move(*queued);
         m_jobs.erase(queued);
@@ -127,8 +134,7 @@ void ImageCache::request(const std::string& key, std::function<DecodedImage()> l
       }
       return;
     }
-    m_jobs.push_front(
-        Job{.key = key, .load = std::move(load), .generation = m_generation});
+    m_jobs.push_front(Job{.key = key, .load = std::move(load), .generation = m_generation});
     // A fast scroll asks for far more pictures than can be decoded in time, and most of those rows
     // are gone before their turn. Only the newest requests are kept; a dropped one is simply asked
     // for again if its row shows up again.

@@ -7,8 +7,8 @@ namespace vw::tests {
 namespace {
 using namespace cr;
 
-// The Slowed and Nightcore quick buttons light up only for their own preset: Mellow and Rush share a
-// speed with them but not the pitch.
+// The Slowed and Nightcore quick buttons light up only for their own preset: Mellow and Rush share
+// a speed with them but not the pitch.
 void QuickButtonsNeedSpeedAndPitch() {
   Check(IsSlowed(0.85f, 0.85f), "Slowed is 0.85 / 0.85");
   Check(IsNightcore(1.25f, 1.25f), "Nightcore is 1.25 / 1.25");

@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "gfx/CoverDiskCache.h"
+
 #include "gfx/Accent.h"
 #include "gfx/CoverOwnership.h"
-
+#include "util/I18n.h"
 #include "util/Log.h"
 
 #include <algorithm>
@@ -11,6 +12,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
+#include <format>
 #include <fstream>
 #include <mutex>
 #include <system_error>
@@ -25,8 +27,18 @@ namespace {
 constexpr char kMagic[4] = {'V', 'W', 'C', '4'};
 constexpr size_t kHeader = 4 + 4 + 4 + 12;  // magic, width, height, accent (3 floats)
 constexpr UINT kMaxSide = 512;              // anything larger is not ours
-std::atomic<uint64_t> byteLimit{0}, generation{0};
-std::mutex storeMutex;
+std::atomic<uint64_t>& ByteLimit() {
+  static std::atomic<uint64_t> value{0};
+  return value;
+}
+std::atomic<uint64_t>& Generation() {
+  static std::atomic<uint64_t> value{0};
+  return value;
+}
+std::mutex& StoreMutex() {
+  static std::mutex value;
+  return value;
+}
 
 uint64_t Fnv1a(const std::string& s) {
   uint64_t h = 1469598103934665603ULL;
@@ -38,19 +50,16 @@ uint64_t Fnv1a(const std::string& s) {
 }
 
 fs::path EntryPath(const fs::path& dir, const std::string& signature) {
-  char name[32];
-  std::snprintf(name, sizeof name, "%016llx.vwc",
-                static_cast<unsigned long long>(Fnv1a(signature)));
-  return dir / name;
+  return dir / std::format("{:016x}.vwc", Fnv1a(signature));
 }
 
 // Deletes the oldest entries until the folder is back under its limit.
 void Trim(const fs::path& dir) {
-  uint64_t const limit = byteLimit.load();
+  uint64_t const limit = ByteLimit().load();
   if (limit == 0) return;
   struct Item {
     fs::path path;
-    uintmax_t size;
+    uintmax_t size = 0;
     fs::file_time_type when;
   };
   std::vector<Item> items;
@@ -62,7 +71,7 @@ void Trim(const fs::path& dir) {
     uintmax_t const size = it->file_size(e1);
     auto const when = it->last_write_time(e2);
     if (e1 || e2) continue;
-    items.push_back({it->path(), size, when});
+    items.push_back({.path = it->path(), .size = size, .when = when});
     total += size;
   }
   if (total <= limit) return;
@@ -125,22 +134,22 @@ void CoverDiskStore(const fs::path& dir, const std::string& signature, const Dec
   static fs::path trimmedDir;
   static uintmax_t writtenSinceTrim = 0;
   static uint64_t lastLimit = UINT64_MAX;
-  std::scoped_lock const lock(storeMutex);
-  if (ticket != UINT64_MAX && ticket != generation.load()) return;
+  std::scoped_lock const lock(StoreMutex());
+  if (ticket != UINT64_MAX && ticket != Generation().load()) return;
   std::error_code ec;
   fs::create_directories(dir, ec);
-  if (trimmedDir != dir || lastLimit != byteLimit.load()) {
+  if (trimmedDir != dir || lastLimit != ByteLimit().load()) {
     Trim(dir);
     trimmedDir = dir;
     writtenSinceTrim = 0;
-    lastLimit = byteLimit.load();
+    lastLimit = ByteLimit().load();
   }
   fs::path const target = EntryPath(dir, signature);
   bool const fresh = !fs::exists(target, ec);
   fs::path tmp = target;
   tmp += L"." + std::to_wstring(GetCurrentThreadId()) + L".tmp";
   {
-    std::ofstream out(tmp, std::ios::binary | std::ios::trunc);
+    std::ofstream out(tmp, std::ios::binary);
     if (!out) return;
     uint8_t head[kHeader];
     std::memcpy(head, kMagic, 4);
@@ -163,35 +172,39 @@ void CoverDiskStore(const fs::path& dir, const std::string& signature, const Dec
   }
   cover_detail::Stamp(target, fresh);
   writtenSinceTrim += kHeader + img.bgra.size();
-  if (writtenSinceTrim >= uintmax_t{1} << 20) {
+  if (writtenSinceTrim >= uintmax_t{1} << 20U) {
     Trim(dir);
     writtenSinceTrim = 0;
   }
 }
 
-void CoverDiskSetLimit(uint64_t bytes) { byteLimit = bytes; }
-uint64_t CoverDiskGeneration() { return generation.load(); }
+void CoverDiskSetLimit(uint64_t bytes) {
+  ByteLimit() = bytes;
+}
+uint64_t CoverDiskGeneration() {
+  return Generation().load();
+}
 void CoverDiskClaim(const fs::path& dir, const std::string& signature, CoverUse use,
                     const std::string& memoryKey) {
   cover_detail::Claim(EntryPath(dir, signature), use, memoryKey);
 }
 void CoverDiskFlushClaims(const fs::path& dir) {
-  std::scoped_lock const lock(storeMutex);
+  std::scoped_lock const lock(StoreMutex());
   cover_detail::Flush(dir);
 }
 bool CoverDiskClearCategory(const fs::path& dir, CoverUse use) {
   if (use == CoverUse::Global) return false;
-  std::scoped_lock const lock(storeMutex);
-  ++generation;
+  std::scoped_lock const lock(StoreMutex());
+  ++Generation();
   return cover_detail::ClearCategory(dir, use);
 }
 void CoverDiskTrim(const fs::path& dir) {
-  std::scoped_lock const lock(storeMutex);
+  std::scoped_lock const lock(StoreMutex());
   Trim(dir);
 }
 bool CoverDiskClear(const fs::path& dir) {
-  std::scoped_lock const lock(storeMutex);
-  ++generation;
+  std::scoped_lock const lock(StoreMutex());
+  ++Generation();
   cover_detail::Forget(dir);
   std::error_code ec;
   if (!fs::exists(dir, ec)) return !ec;

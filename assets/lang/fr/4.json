@@ -1,0 +1,330 @@
+{
+  "strings": [
+    ["Set Default", "Définir par défaut"],
+    ["Set End", "Définir la fin"],
+    ["Set Start", "Définir le début"],
+    ["Settings", "Paramètres"],
+    ["Shift", "Maj"],
+    ["Shortcuts", "Raccourcis"],
+    ["Shortcuts saved", "Raccourcis enregistrés"],
+    ["Shortest First", "Le plus court d'abord"],
+    ["Show Saved Copy in Explorer", "Afficher la copie enregistrée dans l'Explorateur"],
+    ["Show in Explorer", "Afficher dans l'Explorateur"],
+    ["Show in File Explorer", "Afficher dans l'Explorateur de fichiers"],
+    ["Show or hide expanded tuning", "Afficher ou masquer le réglage étendu"],
+    ["Show or hide visualizer tuner", "Afficher ou masquer le réglage du visualiseur"],
+    [
+      "Show the Visualizer Tuner controls in FX Studio.",
+      "Affiche les commandes du réglage du visualiseur dans FX Studio."
+    ],
+    ["Showing {} of {} songs", "Affichage de {} morceaux sur {}"],
+    ["Shuffle", "Aléatoire"],
+    ["Size", "Taille"],
+    ["Skip Intro", "Passer l'introduction"],
+    ["Slider", "Curseur"],
+    ["Slow modes", "Modes lents"],
+    ["Slowed", "Ralenti"],
+    ["Software and Fonts in Vaporwave", "Logiciels et polices de Vaporwave"],
+    [
+      "Some cache files could not be cleared. Try again.",
+      "Certains fichiers du cache n'ont pas pu être supprimés. Réessayez."
+    ],
+    [
+      "Some of the player's button shapes (shuffle, repeat, favourite and others).",
+      "Certaines formes de boutons du lecteur (aléatoire, répétition, favori et autres)."
+    ],
+    ["Songs", "Morceaux"],
+    ["Songs appear here as they are found.", "Les morceaux apparaissent ici au fur et à mesure qu'ils sont trouvés."],
+    ["Sort by", "Trier par"],
+    ["Space", "Espace"],
+    ["Spectrum of the playing song", "Spectre du morceau en cours de lecture"],
+    ["Speed", "Vitesse"],
+    ["Speed and pitch linked", "Vitesse et hauteur liées"],
+    ["Speed and pitch not linked", "Vitesse et hauteur non liées"],
+    ["Speed preset {}", "Préréglage de vitesse {}"],
+    ["Spotlight", "À l'honneur"],
+    ["Start", "Début"],
+    ["Stereo", "Stéréo"],
+    ["Switch", "Basculer"],
+    ["System", "Système"],
+    ["Tempo & Pitch", "Tempo et hauteur"],
+    [
+      "Text fields, menus, sliders and hardware media keys keep their controls.",
+      "Les champs de texte, les menus, les curseurs et les touches multimédia du matériel gardent leurs commandes."
+    ],
+    ["That did not work. Nothing was changed.", "Échec. Rien n’a été modifié."],
+    [
+      "That file is not a Vaporwave backup, or it is damaged.",
+      "Ce fichier n’est pas une sauvegarde Vaporwave, ou il est endommagé."
+    ],
+    ["That picture could not be opened", "Impossible d'ouvrir cette image"],
+    ["That picture could not be shown", "Impossible d'afficher cette image"],
+    ["That song is no longer in the library", "Ce morceau n'est plus dans la bibliothèque"],
+    ["That song is no longer in the playlist", "Ce morceau n'est plus dans la playlist"],
+    ["The artwork could not be prepared.", "Impossible de préparer la pochette."],
+    ["The artwork is empty or too large.", "La pochette est vide ou trop grande."],
+    ["The audio file is locked by another application.", "Le fichier audio est verrouillé par une autre application."],
+    ["The audio file is locked or unavailable.", "Le fichier audio est verrouillé ou indisponible."],
+    ["The audio file is read-only.", "Le fichier audio est en lecture seule."],
+    [
+      "The bar's buttons and sliders take the cover's colour too.",
+      "Les boutons et curseurs de la barre prennent aussi la couleur de la pochette."
+    ],
+    [
+      "The fast Fourier transform used by Signalsmith Stretch.",
+      "La transformée de Fourier rapide utilisée par Signalsmith Stretch."
+    ],
+    [
+      "The file can be restored from the Windows Recycle Bin.",
+      "Le fichier peut être restauré depuis la Corbeille Windows."
+    ],
+    [
+      "The file cannot represent one or more edited fields.",
+      "Le fichier ne peut pas représenter un ou plusieurs champs modifiés."
+    ],
+    [
+      "The file changed outside Vaporwave. Close and reopen the editor before saving.",
+      "Le fichier a changé en dehors de Vaporwave. Fermez puis rouvrez l'éditeur avant d'enregistrer."
+    ],
+    [
+      "The file could not be read or is being changed by another application.",
+      "Le fichier n'a pas pu être lu ou est en cours de modification par une autre application."
+    ],
+    [
+      "The file's metadata could not be read safely.",
+      "Les métadonnées du fichier n'ont pas pu être lues en toute sécurité."
+    ],
+    [
+      "The filename extension must match the selected format.",
+      "L'extension du nom de fichier doit correspondre au format choisi."
+    ],
+    [
+      "The filename is chosen separately in the next window.",
+      "Le nom du fichier est choisi séparément dans la fenêtre suivante."
+    ],
+    ["The handwritten font of the start-up animation.", "La police manuscrite de l'animation de démarrage."],
+    [
+      "The original changed while saving. Reopen the editor before trying again.",
+      "L'original a changé pendant l'enregistrement. Rouvrez l'éditeur avant de réessayer."
+    ],
+    [
+      "The original folder is unavailable. Reconnect the network drive and try again.",
+      "Le dossier d'origine est indisponible. Reconnectez le lecteur réseau et réessayez."
+    ],
+    ["The picture could not be saved", "L'image n'a pas pu être enregistrée"],
+    [
+      "The recovery copy is unavailable. It may have been removed from the Recycle Bin.",
+      "La copie de récupération est indisponible. Elle a peut-être été retirée de la Corbeille."
+    ],
+    ["The saved metadata failed validation.", "Les métadonnées enregistrées n'ont pas passé la validation."],
+    ["The selected region is too short.", "La région sélectionnée est trop courte."],
+    [
+      "The source audio ended unexpectedly or could not be read.",
+      "L'audio source s'est terminé de façon inattendue ou n'a pas pu être lu."
+    ],
+    ["The source changed during MP3 export.", "La source a changé pendant l'exportation MP3."],
+    [
+      "The source changed during export. Please try again.",
+      "La source a changé pendant l'exportation. Veuillez réessayer."
+    ],
+    ["The source duration changed. Reopen Export Audio.", "La durée de la source a changé. Rouvrez Exporter l'audio."],
+    [
+      "The text of this license is not available in this build.",
+      "Le texte de cette licence n'est pas disponible dans cette version."
+    ],
+    ["The trim end is beyond the playable audio.", "La fin de la découpe dépasse l'audio lisible."],
+    ["The trim start is beyond the playable audio.", "Le début de la découpe dépasse l'audio lisible."],
+    ["Theme", "Thème"],
+    ["There are no changes to save.", "Aucune modification à enregistrer."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "Ces éléments ont changé ici et dans la sauvegarde. Tout le reste est combiné."
+    ],
+    ["This MP3 export is too long.", "Cette exportation MP3 est trop longue."],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than our transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "Ce MP3 nécessite plus de correction des pics que ne le permet notre limite d'exportation transparente. ",
+        "Enregistrez en FLAC pour conserver votre audio traité, ou retournez à la modification."
+      ]}
+    ],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than the transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "Ce MP3 nécessite plus de correction des pics que ne le permet la limite d'exportation transparente. ",
+        "Enregistrez en FLAC pour conserver votre audio traité, ou retournez à la modification."
+      ]}
+    ],
+    [
+      "This MP3 needs more peak correction. Save as FLAC to keep your edited audio.",
+      "Ce MP3 nécessite plus de correction des pics. Enregistrez en FLAC pour conserver votre audio modifié."
+    ],
+    ["This Playlist Is Empty", "Cette playlist est vide"],
+    ["This file cannot store the replacement artwork.", "Ce fichier ne peut pas stocker la pochette de remplacement."],
+    ["This file has no verifiable audio payload.", "Ce fichier ne contient aucune donnée audio vérifiable."],
+    [
+      "This file will not go to the Recycle Bin. It cannot be restored through Vaporwave or the Windows Recycle Bin.",
+      {"parts": [
+        "Ce fichier n'ira pas dans la Corbeille. Il ne pourra être restauré ni via Vaporwave ni via la Corbeille ",
+        "Windows."
+      ]}
+    ],
+    ["This format cannot be exported.", "Ce format ne peut pas être exporté."],
+    ["This group is no longer in the library", "Ce groupe n'est plus dans la bibliothèque"],
+    ["This playlist no longer exists", "Cette playlist n'existe plus"],
+    ["This recovery record is unavailable.", "Cet enregistrement de récupération est indisponible."],
+    ["Title", "Titre"],
+    ["Title bar", "Barre de titre"],
+    ["Toggle expanded tuning", "Basculer le réglage étendu"],
+    ["Toggle visualizer tuner", "Basculer le réglage du visualiseur"],
+    ["Track Details", "Détails du morceau"],
+    ["Track Editor", "Éditeur de morceau"],
+    ["Track Information", "Informations sur le morceau"],
+    ["Track Number", "Numéro de piste"],
+    ["Track Order", "Ordre des morceaux"],
+    ["Track Recovery", "Récupération de morceaux"],
+    ["Track Title", "Titre du morceau"],
+    [
+      "Track and disc numbers must be 1 to 9999, or blank to remove them.",
+      "Les numéros de piste et de disque doivent être compris entre 1 et 9999, ou laissés vides pour les retirer."
+    ],
+    ["Track controls", "Commandes du morceau"],
+    ["Track moved to the Recycle Bin", "Morceau déplacé vers la Corbeille"],
+    ["Track permanently deleted", "Morceau supprimé définitivement"],
+    ["Track restored to its original location.", "Morceau restauré à son emplacement d'origine."],
+    [
+      "Track restored. Its recovery record could not be marked complete.",
+      "Morceau restauré. Son enregistrement de récupération n'a pas pu être marqué comme terminé."
+    ],
+    ["Track updated", "Morceau mis à jour"],
+    ["Track {}", "Morceau {}"],
+    ["Track {}, {}", "Morceau {}, {}"],
+    ["Tracks", "Morceaux"],
+    ["Transformer", "Transformer"],
+    ["Treble Boost", "Renfort des aigus"],
+    ["Trim Audio", "Découper l'audio"],
+    ["Trim End", "Fin de la découpe"],
+    ["Trim Start", "Début de la découpe"],
+    ["Trim Waveform", "Découper la forme d'onde"],
+    ["Unassigned", "Non attribué"],
+    ["Unlimited", "Illimité"],
+    ["Unmute", "Rétablir le son"],
+    ["Unsupported ID3 version.", "Version ID3 non prise en charge."],
+    ["Unsupported MP4 movie layout.", "Structure de film MP4 non prise en charge."],
+    ["Unsupported file format.", "Format de fichier non pris en charge."],
+    [
+      "Use \"Add to playlist\" on any song to fill it.",
+      "Utilisez « Ajouter à une playlist » sur n'importe quel morceau pour la remplir."
+    ],
+    ["Use Image", "Utiliser l'image"],
+    [
+      "Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.",
+      "Utilisez AAAA, AAAA-MM ou AAAA-MM-JJ pour la date d'enregistrement."
+    ],
+    ["Use key and remove conflicting binding", "Utiliser la touche et supprimer l'affectation en conflit"],
+    ["Use the backup's", "Prendre la sauvegarde"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "Utiliser les réglages et listes de la sauvegarde à la place de ceux d’ici."
+    ],
+    ["Use the preview playhead", "Utiliser la tête de lecture de l'aperçu"],
+    ["Vaporwave Backup", "Sauvegarde Vaporwave"],
+    ["Vaporwave for Windows", "Vaporwave pour Windows"],
+    ["Variation", "Variation"],
+    ["Version 1.0.0", "Version 1.0.0"],
+    ["Version {}  -  {}", "Version {}  -  {}"],
+    ["Visualizer Gradients", "Dégradés du visualiseur"],
+    ["Visualizer Tuner", "Réglage du visualiseur"],
+    ["Vocal", "Voix"],
+    ["Volume", "Volume"],
+    ["Volume Down", "Baisser le volume"],
+    ["Volume Up", "Augmenter le volume"],
+    ["WAV does not support these editing controls.", "Le WAV ne prend pas en charge ces commandes de modification."],
+    ["WAV exceeds 4 GiB. Choose FLAC.", "Le WAV dépasse 4 Gio. Choisissez FLAC."],
+    [
+      "WAV: artwork, album artist and disc editing are unavailable.",
+      "WAV : la modification de la pochette, de l'artiste de l'album et du disque n'est pas disponible."
+    ],
+    [
+      "Waveform unavailable. Preview and trim controls still work.",
+      "Forme d'onde indisponible. L'aperçu et les commandes de découpe fonctionnent toujours."
+    ],
+    [
+      "What Vaporwave is built from, and the terms that come with it",
+      "Ce dont Vaporwave est fait, et les conditions qui l'accompagnent"
+    ],
+    ["Windows could not replace the audio file.", "Windows n'a pas pu remplacer le fichier audio."],
+    [
+      "Windows graphics and image parts, used to draw the app and read cover art.",
+      "Éléments graphiques et d'image de Windows, utilisés pour dessiner l'application et lire les pochettes."
+    ],
+    ["YYYY-MM-DD (year or year-month also accepted)", "AAAA-MM-JJ (année ou année-mois également acceptés)"],
+    ["Year", "Année"],
+    [
+      "You have unsaved audio edits. Save a new copy or keep editing.",
+      "Vous avez des modifications audio non enregistrées. Enregistrez une nouvelle copie ou continuez à modifier."
+    ],
+    [
+      "You have unsaved playback preset changes.",
+      "Vous avez des modifications non enregistrées des préréglages de lecture."
+    ],
+    ["Your Library Is Empty", "Votre bibliothèque est vide"],
+    ["Your Playlists", "Vos playlists"],
+    [
+      "Your changes have not been saved to the audio file.",
+      "Vos modifications n'ont pas été enregistrées dans le fichier audio."
+    ],
+    ["Your current setup is saved first.", "Votre configuration actuelle est d’abord enregistrée."],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      {"parts": [
+        "Votre fichier de réglages est utilisé par un autre programme : les modifications ne seront pas ",
+        "enregistrées. Redémarrez Vaporwave pour réessayer."
+      ]}
+    ],
+    ["Z to A", "Z à A"],
+    ["Zoom", "Zoom"],
+    ["matching your search", "correspondant à votre recherche"],
+    ["player", "lecteur uniquement"],
+    ["scanning {} / {}", "analyse {} / {}"],
+    ["{:.0f} ms", "{:.0f} ms"],
+    ["{:.2f}× · {} bars", "{:.2f}× · {} barres"],
+    ["{}  -  {}", "{}  -  {}"],
+    ["{} (opens submenu)", "{} (ouvre un sous-menu)"],
+    ["{} accent colour", "Couleur d'accentuation {}"],
+    ["{} albums and songs", "Albums et morceaux de {}"],
+    ["{} album|{} albums", ["{} album", "{} albums"]],
+    ["{} cached artwork", "{} de pochettes en cache"],
+    ["{} cached artwork. Some data is unavailable.", "{} de pochettes en cache. Certaines données sont indisponibles."],
+    ["{} channel|{} channels", ["{} canal", "{} canaux"]],
+    ["{} displayed bars; {} measured frequency ranges", "{} barres affichées ; {} plages de fréquences mesurées"],
+    ["{} hr {} min", "{} h {} min"],
+    [
+      "{} is assigned to {}. Replace it below, or choose another key.",
+      "{} est affectée à {}. Remplacez-la ci-dessous, ou choisissez une autre touche."
+    ],
+    ["{} is now on {}.", "{} est maintenant dans {}."],
+    ["{} license text", "Texte de la licence de {}"],
+    ["{} min", "{} min"],
+    [
+      "{} song in your library|{} songs in your library",
+      [
+        "{} morceau dans votre bibliothèque",
+        "{} morceaux dans votre bibliothèque"
+      ]
+    ],
+    ["{} songs", "Morceaux de {}"],
+    ["{} song|{} songs", ["{} morceau", "{} morceaux"]],
+    ["{} theme", "Thème {}"],
+    ["{}: Click to slow, arrow for options.", "{} : cliquez pour ralentir, la flèche ouvre les options."],
+    ["{}: Click to speed up, arrow for options.", "{} : cliquez pour accélérer, la flèche ouvre les options."],
+    ["{}: Click to switch off, arrow for options.", "{} : cliquez pour désactiver, la flèche ouvre les options."],
+    ["{}: {}", "{}: {}"]
+  ]
+}

@@ -60,8 +60,8 @@ void VolumeButton::buildShapes(Rect rect, float muted) {
         cross = point(0.62f + 0.20f * t, 0.40f + 0.20f * t);
       else if (bar == 2)
         cross = point(0.82f - 0.20f * t, 0.40f + 0.20f * t);
-      wave[static_cast<size_t>(sample)] = Point{.x = arc.x + (cross.x - arc.x) * muted,
-                                                .y = arc.y + (cross.y - arc.y) * muted};
+      wave[static_cast<size_t>(sample)] =
+          Point{.x = arc.x + (cross.x - arc.x) * muted, .y = arc.y + (cross.y - arc.y) * muted};
     }
     m_waves[bar] = MakePolyPath(wave, false);
   }

@@ -43,10 +43,10 @@ class StickySections : public Widget, public ViewportAware {
   std::shared_ptr<Widget> m_hero, m_toolbar, m_body;
   float m_headH = 0, m_barH = 0, m_bodyH = 0, m_top = 0, m_viewH = 0;
 };
-}
+}  // namespace
 std::shared_ptr<Widget> MakeStickyTrackSections(std::shared_ptr<Widget> hero,
-    std::shared_ptr<Widget> toolbar, std::shared_ptr<Widget> body) {
+                                                std::shared_ptr<Widget> toolbar,
+                                                std::shared_ptr<Widget> body) {
   return std::make_shared<StickySections>(std::move(hero), std::move(toolbar), std::move(body));
 }
 }  // namespace cr
-

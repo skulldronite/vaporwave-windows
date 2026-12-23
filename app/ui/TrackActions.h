@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
-#include <string>
 #include "library/Track.h"
+
+#include <string>
 
 namespace cr {
 bool MoveTrackFileToRecycleBin(const std::wstring& path);

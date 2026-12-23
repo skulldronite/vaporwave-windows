@@ -4,12 +4,13 @@
 #include "TestSupport.h"
 #include "core/ExportJobs.h"
 #include "library/TagReader.h"
+
 #include <chrono>
 #include <thread>
 
 namespace vw::tests {
 void BackgroundExportChecks() {
-  auto source = TestPath("background-source.wav");
+  auto const source = TestPath("background-source.wav");
   auto bytes = MakeWave(2);
   WriteBytes(source, bytes);
   Track track;
@@ -21,7 +22,7 @@ void BackgroundExportChecks() {
   options.title = "Background Copy";
   options.destination = TestPath("background-copy.flac");
   cr::ExportJobs jobs;
-  auto wait = [&] {
+  auto const wait = [&] {
     auto const until = std::chrono::steady_clock::now() + std::chrono::seconds(10);
     while (jobs.busy() && std::chrono::steady_clock::now() < until) {
       jobs.poll();

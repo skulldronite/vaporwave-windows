@@ -5,6 +5,7 @@
 #include "ui/AccentRoles.h"
 #include "ui/MatIcons.h"
 #include "ui/NowPlaying.h"
+#include "util/I18n.h"
 
 namespace cr {
 class PanelDestination : public Button {
@@ -16,12 +17,12 @@ class PanelDestination : public Button {
   void setBack(bool back) {
     if (m_ready && m_back == back) return;
     m_back = back;
-    a11y.name = tooltip = back ? L"Back to Queue" : L"Lyrics";
+    a11y.name = tooltip = back ? Tr(L"Back to Queue") : Tr(L"Lyrics");
     TextStyle label;
     label.size = 13;
     label.weight = 600;
     label.trim = false;
-    auto text = H()->text().layout(a11y.name, label, 300);
+    auto const text = H()->text().layout(a11y.name, label, 300);
     DWRITE_TEXT_METRICS metrics{};
     text->GetMetrics(&metrics);
     float const target = metrics.widthIncludingTrailingWhitespace + 48;
@@ -35,12 +36,12 @@ class PanelDestination : public Button {
     m_ready = true;
     invalidateLayout();
   }
-  float lyricsWidth() const {
+  static float lyricsWidth() {
     TextStyle label;
     label.size = 13;
     label.weight = 600;
     label.trim = false;
-    return H()->text().measure(L"Lyrics", label).widthIncludingTrailingWhitespace + 48;
+    return H()->text().measure(Tr(L"Lyrics"), label).widthIncludingTrailingWhitespace + 48;
   }
   Size measure(Size) override { return {.w = m_width.value(), .h = 34}; }
   void setShown(bool shown, bool animate = true) {
@@ -69,27 +70,28 @@ class PanelDestination : public Button {
     if (Ctl().user.settings.artColors && !Pal().highContrast && PlayerArtRoles(roles, moving))
       ink = roles.ink;
     float const blend = m_backBlend.value();
-    auto draw = [&](bool back, float alpha) {
+    auto const draw = [&](bool back, float alpha) {
       if (alpha <= 0) return;
       Color const color = WithAlpha(ink, ink.a * alpha);
       TextStyle label;
       label.size = 13;
       label.weight = 600;
       label.trim = false;
-      auto text = p.text().layout(back ? L"Back to Queue" : L"Lyrics", label, 300);
+      auto const text = p.text().layout(back ? Tr(L"Back to Queue") : Tr(L"Lyrics"), label, 300);
       DWRITE_TEXT_METRICS metrics{};
       text->GetMetrics(&metrics);
       float const x = 12;
       float const cy = m_bounds.h / 2;
       if (back) {
         p.fillRound({.x = x + 1, .y = cy - 0.8f, .w = 14, .h = 1.6f}, 0.8f, color);
-        p.fillPolygon({{x, cy}, {x + 6, cy - 5}, {x + 6, cy + 5}}, color);
+        p.fillPolygon({{.x = x, .y = cy}, {.x = x + 6, .y = cy - 5}, {.x = x + 6, .y = cy + 5}},
+                      color);
       } else {
         TextStyle icon;
         icon.family = L"Vaporwave Icons";
         icon.size = 18;
         icon.trim = false;
-        auto glyph = p.text().layout(mat::Lyrics, icon, 20);
+        auto const glyph = p.text().layout(mat::Lyrics, icon, 20);
         DWRITE_TEXT_METRICS gm{};
         glyph->GetMetrics(&gm);
         p.drawText(glyph.Get(), {.x = x, .y = (m_bounds.h - gm.height) / 2}, color);

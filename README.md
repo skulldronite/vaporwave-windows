@@ -35,7 +35,7 @@ destination files are never overwritten. Export runs in the background and can
 be cancelled. AAC, ALAC and M4A inputs are excluded from this feature; metadata
 editing remains available for supported files.
 
-MP3 uses stable LAME 3.100 as a replaceable `mp3lame.dll`; FLAC encoding uses
+MP3 uses stable LAME 4.1 as a replaceable `mp3lame.dll`; FLAC encoding uses
 stable libFLAC 1.5.0. Keep the DLL and `licenses` directory with the application.
 That directory includes LAME's LGPL text, corresponding source archive and
 standalone rebuild instructions, plus libFLAC's BSD notices and source archive.

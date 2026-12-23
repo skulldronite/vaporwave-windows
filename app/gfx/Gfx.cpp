@@ -65,17 +65,18 @@ bool Gfx::createDevice(bool warp) {
   // antialiasing gives fractional baselines coverage on both axes during scroll/transitions.
   ComPtr<IDWriteRenderingParams> defaults, smooth;
   if (SUCCEEDED(m_dw->CreateRenderingParams(&defaults)) &&
-      SUCCEEDED(static_cast<IDWriteFactory*>(m_dw.Get())->CreateCustomRenderingParams(
-          defaults->GetGamma(), defaults->GetEnhancedContrast(), defaults->GetClearTypeLevel(),
-          defaults->GetPixelGeometry(), DWRITE_RENDERING_MODE_NATURAL_SYMMETRIC, &smooth)))
+      SUCCEEDED(static_cast<IDWriteFactory*>(m_dw.Get())
+                    ->CreateCustomRenderingParams(
+                        defaults->GetGamma(), defaults->GetEnhancedContrast(),
+                        defaults->GetClearTypeLevel(), defaults->GetPixelGeometry(),
+                        DWRITE_RENDERING_MODE_NATURAL_SYMMETRIC, &smooth)))
     m_dc->SetTextRenderingParams(smooth.Get());
   return true;
 }
 
 ID2D1DeviceContext* Gfx::aux() {
   if ((m_aux == nullptr) && (m_d2dDev != nullptr) &&
-      SUCCEEDED(m_d2dDev->CreateDeviceContext(D2D1_DEVICE_CONTEXT_OPTIONS_NONE, &m_aux)))
-  {
+      SUCCEEDED(m_d2dDev->CreateDeviceContext(D2D1_DEVICE_CONTEXT_OPTIONS_NONE, &m_aux))) {
     m_aux->SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);
     ComPtr<IDWriteRenderingParams> params;
     m_dc->GetTextRenderingParams(&params);
@@ -113,16 +114,16 @@ bool Gfx::end() {
   }
   // Only attach a replacement after it contains a successfully presented complete frame.
   m_comp.resize(m_w, m_h);
-  if (!m_comp.apply(m_dc.Get(), m_displayedChain.Get() != m_sc.Get() ? m_sc.Get() : nullptr)) return false;
+  if (!m_comp.apply(m_dc.Get(), m_displayedChain.Get() != m_sc.Get() ? m_sc.Get() : nullptr))
+    return false;
   m_displayedChain = m_sc;
   return true;
 }
 
 void Gfx::pollGpu() {
   if (m_ctx == nullptr) return;
-  while (!m_gpuFrames.empty() &&
-         m_ctx->GetData(m_gpuFrames.front().done.Get(), nullptr, 0,
-                        D3D11_ASYNC_GETDATA_DONOTFLUSH) == S_OK)
+  while (!m_gpuFrames.empty() && m_ctx->GetData(m_gpuFrames.front().done.Get(), nullptr, 0,
+                                                D3D11_ASYNC_GETDATA_DONOTFLUSH) == S_OK)
     m_gpuFrames.pop_front();  // finished
 }
 
@@ -142,9 +143,9 @@ void Gfx::trackGpu() {
   auto const now = std::chrono::steady_clock::now();
   pollGpu();
   if (lag::Enabled() && !m_gpuFrames.empty()) {
-    auto const age = std::chrono::duration_cast<std::chrono::milliseconds>(
-                         now - m_gpuFrames.front().issued)
-                         .count();
+    auto const age =
+        std::chrono::duration_cast<std::chrono::milliseconds>(now - m_gpuFrames.front().issued)
+            .count();
     if (age > 120 && now - m_gpuLogged > std::chrono::milliseconds(500)) {
       m_gpuLogged = now;
       lag::Note("GPU is behind: the oldest unfinished frame was sent {} ms ago, {} frames waiting",

@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "audio/Mp3Correction.h"
+
+#include "util/I18n.h"
+
 #include <algorithm>
 #include <cmath>
 #include <numbers>
@@ -10,12 +13,12 @@ namespace vw::export_detail {
 void Mp3Correction::prepare(uint64_t frames, uint32_t rate) {
   m_rate = rate;
   // Bound the map even for corrupt duration metadata or unusually long recordings.
-  if (frames / stride > 16'000'000) throw std::runtime_error("This MP3 export is too long.");
+  if (frames / stride > 16'000'000) throw std::runtime_error(Tr("This MP3 export is too long."));
   m_gain.assign(static_cast<size_t>(frames / stride + 2), 1);
 }
 float Mp3Correction::gain(uint64_t frame) const {
   if (m_gain.empty()) return 1;
-  size_t const at = static_cast<size_t>(frame / stride);
+  auto const at = static_cast<size_t>(frame / stride);
   if (at + 1 >= m_gain.size()) return m_gain.back();
   float const t = static_cast<float>(frame % stride) / stride;
   float const smooth = .5f - .5f * std::cos(std::numbers::pi_v<float> * t);
@@ -33,10 +36,11 @@ bool Mp3Correction::add(const std::vector<float>& peaks) {
     for (int d = -hold - ramp; d <= hold + ramp; ++d) {
       auto const at = static_cast<int64_t>(i) + d;
       if (at < 0 || static_cast<uint64_t>(at) >= next.size()) continue;
-      float const t = static_cast<float>(std::max(0, std::abs(d) - hold)) / ramp;
+      float const t =
+          static_cast<float>(std::max(0, std::abs(d) - hold)) / static_cast<float>(ramp);
       float const weight = .5f + .5f * std::cos(std::numbers::pi_v<float> * t);
-      next[static_cast<size_t>(at)] = std::min(next[static_cast<size_t>(at)],
-                                             1 - (1 - target) * weight);
+      next[static_cast<size_t>(at)] =
+          std::min(next[static_cast<size_t>(at)], 1 - (1 - target) * weight);
     }
   }
   m_gain.swap(next);
@@ -48,6 +52,6 @@ float Mp3Correction::affectedFraction() const {
   return static_cast<float>(count) / static_cast<float>(m_gain.size());
 }
 float Mp3Correction::minimumGain() const {
-  return m_gain.empty() ? 1 : *std::min_element(m_gain.begin(), m_gain.end());
+  return m_gain.empty() ? 1 : *std::ranges::min_element(m_gain);
 }
 }  // namespace vw::export_detail

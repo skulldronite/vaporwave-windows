@@ -14,9 +14,7 @@ struct StorageUsage {
   std::array<uint64_t, 5> artwork{};
   uint64_t capacity = 0;
   bool complete = true;
-  uint64_t total() const { return bytes[0] + bytes[1] + bytes[2]; }
 };
 StorageUsage ReadStorageUsage(const std::filesystem::path& root);
 std::wstring StorageSize(uint64_t bytes);
 }  // namespace cr
-

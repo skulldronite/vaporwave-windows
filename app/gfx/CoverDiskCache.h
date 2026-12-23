@@ -35,7 +35,7 @@ bool CoverDiskClearCategory(const std::filesystem::path& dir, CoverUse use);
 // Writes (replaces) the entry atomically; failures are ignored (the cache is only a speed-up).
 // Optional user limit: checked after each MiB written, trimmed to 75%; zero is unlimited.
 void CoverDiskStore(const std::filesystem::path& dir, const std::string& signature,
-                    const DecodedImage& img, uint64_t generation = UINT64_MAX);
+                    const DecodedImage& img, uint64_t ticket = UINT64_MAX);
 
 // Shared disk policy. Zero bytes means unlimited; generation fences in-flight pre-clear writes.
 void CoverDiskSetLimit(uint64_t bytes);

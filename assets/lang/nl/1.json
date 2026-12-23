@@ -1,0 +1,317 @@
+{
+  "strings": [
+    [
+      "\"{}\" will be deleted. Your songs stay in the library.",
+      "\"{}\" wordt verwijderd. Je nummers blijven in de bibliotheek."
+    ],
+    ["(missing file)", "(ontbrekend bestand)"],
+    ["+ Add key", "+ Toets toevoegen"],
+    ["A cleared field did not save correctly.", "Een leeggemaakt veld is niet goed opgeslagen."],
+    [
+      "A file already exists at the original location. Nothing was overwritten.",
+      "Op de oorspronkelijke locatie bestaat al een bestand. Er is niets overschreven."
+    ],
+    ["A music player for your own audio files", "Een muziekspeler voor je eigen audiobestanden"],
+    ["A playlist with that name already exists", "Er bestaat al een afspeellijst met die naam"],
+    ["A to Z", "A tot Z"],
+    ["ALBUM", "ALBUM"],
+    ["ARTIST", "ARTIEST"],
+    ["Accent Colour", "Accentkleur"],
+    ["Add Folder", "Map toevoegen"],
+    ["Add Music Folder", "Muziekmap toevoegen"],
+    ["Add a key for {}", "Een toets toevoegen voor {}"],
+    ["Add some music to your library first.", "Voeg eerst muziek toe aan je bibliotheek."],
+    ["Add some songs first", "Voeg eerst een paar nummers toe"],
+    [
+      "Add the folder that holds your music, or drop audio files onto the window.",
+      "Voeg de map met je muziek toe of sleep audiobestanden naar het venster."
+    ],
+    ["Add to Favourites", "Toevoegen aan favorieten"],
+    ["Add to Playlist", "Toevoegen aan afspeellijst"],
+    ["Add to Queue", "Toevoegen aan wachtrij"],
+    [
+      "Add your music folder in Settings and your library will fill in.",
+      "Voeg je muziekmap toe in Instellingen en je bibliotheek vult zich."
+    ],
+    ["Added to queue", "Toegevoegd aan wachtrij"],
+    [
+      "Added to queue: {} song|Added to queue: {} songs",
+      [
+        "Toegevoegd aan wachtrij: {} nummer",
+        "Toegevoegd aan wachtrij: {} nummers"
+      ]
+    ],
+    ["Added to the queue", "Toegevoegd aan de wachtrij"],
+    ["Added to {}", "Toegevoegd aan {}"],
+    ["Album", "Album"],
+    ["Album Art Colours", "Kleuren van de hoes"],
+    ["Album Art Colours on the Player Bar", "Kleuren van de hoes op de spelerbalk"],
+    ["Album Artist", "Albumartiest"],
+    ["Album Not Found", "Album niet gevonden"],
+    ["Album Order", "Albumvolgorde"],
+    ["Albums", "Albums"],
+    ["All Songs", "Alle nummers"],
+    ["All artwork cache cleared", "Hoescache volledig gewist"],
+    ["All files", "Alle bestanden"],
+    ["Already in {}", "Al in {}"],
+    ["Alternative", "Alternatief"],
+    [
+      "An audio export is already running. Wait for it or cancel it first.",
+      "Er loopt al een audio-export. Wacht tot die klaar is of annuleer hem eerst."
+    ],
+    [
+      "An audio export is already running. You can cancel it below the search bar.",
+      "Er loopt al een audio-export. Je kunt hem annuleren onder de zoekbalk."
+    ],
+    ["Appearance", "Uiterlijk"],
+    ["Artist", "Artiest"],
+    ["Artist Not Found", "Artiest niet gevonden"],
+    ["Artist album sections", "Albumsecties van de artiest"],
+    ["Artist albums", "Albums van de artiest"],
+    ["Artists", "Artiesten"],
+    ["Artwork Cache", "Hoescache"],
+    ["Artwork preservation check failed.", "De controle op behoud van de hoes is mislukt."],
+    ["Artwork verification failed.", "De verificatie van de hoes is mislukt."],
+    ["Audio Copy", "Audiokopie"],
+    ["Audio Export Progress", "Voortgang van audio-export"],
+    ["Audio Files", "Audiobestanden"],
+    ["Audio copy saved", "Audiokopie opgeslagen"],
+    ["Audio file", "Audiobestand"],
+    [
+      "Audio preservation check failed. The original has not been changed.",
+      "De controle op behoud van de audio is mislukt. Het origineel is niet gewijzigd."
+    ],
+    ["Audio processing produced an invalid sample.", "De audioverwerking leverde een ongeldig sample op."],
+    ["Audio verification failed.", "De audioverificatie is mislukt."],
+    ["Back", "Terug"],
+    ["Back / Cancel", "Terug / Annuleren"],
+    ["Back 5 seconds", "5 seconden terug"],
+    ["Back Up...", "Back-up maken..."],
+    ["Back to Queue", "Terug naar wachtrij"],
+    ["Backing Up", "Back-up maken"],
+    ["Backspace", "Backspace"],
+    ["Backup", "Back-up"],
+    ["Backup restored.", "Back-up teruggezet."],
+    ["Backup restored. Songs not found on this PC: {}", "Back-up teruggezet. Niet op deze pc gevonden nummers: {}"],
+    ["Backup saved.", "Back-up opgeslagen."],
+    ["Bars", "Balken"],
+    ["Bass Boost", "Basversterking"],
+    ["Blend Width", "Mengbreedte"],
+    [
+      "Blend colours across the visualizer. Turn off to use shades of your accent colour.",
+      "Mengt kleuren over de visualizer. Zet uit om tinten van je accentkleur te gebruiken."
+    ],
+    ["Cache: Unlimited", "Cache: onbeperkt"],
+    ["Cache: {}", "Cache: {}"],
+    ["Cached artwork size", "Grootte van de hoescache"],
+    [
+      "Cached artwork will be rebuilt as you browse. Your music, library, playlists and settings are kept.",
+      {"parts": [
+        "Hoezen in de cache worden opnieuw opgebouwd terwijl je bladert. Je muziek, bibliotheek, afspeellijsten ",
+        "en instellingen blijven behouden."
+      ]}
+    ],
+    ["Cancel", "Annuleren"],
+    ["Cancel Export", "Export annuleren"],
+    ["Cancelling export...", "Export wordt geannuleerd..."],
+    ["Change Artwork", "Hoes wijzigen"],
+    ["Change Artwork...", "Hoes wijzigen..."],
+    ["Change button for {}", "Knop voor {} wijzigen"],
+    ["Changes are saved into the audio file.", "Wijzigingen worden in het audiobestand opgeslagen."],
+    [
+      {"parts": [
+        "Changes take effect when you choose Save. Player-only bindings keep their context; text fields and ",
+        "control navigation remain protected."
+      ]},
+      {"parts": [
+        "Wijzigingen gaan in zodra je Opslaan kiest. Bindingen alleen voor de speler behouden hun context; ",
+        "tekstvelden en controllernavigatie blijven beschermd."
+      ]}
+    ],
+    [
+      "Changes tempo and pitch without changing the other.",
+      "Wijzigt het tempo en de toonhoogte zonder de ander te veranderen."
+    ],
+    ["Channels", "Kanalen"],
+    [
+      "Check the trim range, channel count, speed and pitch.",
+      "Controleer het knipbereik, het aantal kanalen, de snelheid en de toonhoogte."
+    ],
+    ["Checking MP3 Peaks", "MP3-pieken controleren"],
+    ["Checking MP3 peaks...", "MP3-pieken controleren..."],
+    ["Choose Mellow or Slowed", "Kies Mellow of Vertraagd"],
+    ["Choose Rush or Nightcore", "Kies Rush of Nightcore"],
+    ["Choose Vaporwave for audio files in Windows.", "Kies Vaporwave voor audiobestanden in Windows."],
+    ["Choose What to Keep", "Kies wat je bewaart"],
+    [
+      {"parts": [
+        "Choose a command, then press the button you want for it. If that button already has a job, the two ",
+        "commands trade places. The D-pad and left stick always move around."
+      ]},
+      {"parts": [
+        "Kies een opdracht en druk dan op de knop die je ervoor wilt. Heeft die knop al een taak, dan wisselen ",
+        "de twee opdrachten van plaats. De D-pad en de linkerstick dienen altijd om te navigeren."
+      ]}
+    ],
+    [
+      {"parts": [
+        "Choose a key to replace it, or add an alternative. Escape cancels key capture. Seek: 5 seconds per ",
+        "press, 2-second steps while held. Volume: 5% steps."
+      ]},
+      {"parts": [
+        "Kies een toets om te vervangen of voeg een alternatief toe. Escape annuleert het opnemen van toetsen. ",
+        "Zoeken: 5 seconden per druk, stappen van 2 seconden bij ingedrukt houden. Volume: stappen van 5%."
+      ]}
+    ],
+    [
+      "Choose a new filename. Existing files are never overwritten.",
+      "Kies een nieuwe bestandsnaam. Bestaande bestanden worden nooit overschreven."
+    ],
+    ["Choose a preset, then adjust its speed and pitch.", "Kies een preset en pas dan de snelheid en toonhoogte aan."],
+    [
+      "Choose a start before the end, within the track duration.",
+      "Kies een begin vóór het einde, binnen de duur van het nummer."
+    ],
+    ["Choose a visualizer profile", "Kies een visualizerprofiel"],
+    ["Choose an image...", "Kies een afbeelding..."],
+    [
+      "Choose another key. Modifier-only and reserved system keys stay available.",
+      "Kies een andere toets. Alleen-modificatortoetsen en gereserveerde systeemtoetsen blijven beschikbaar."
+    ],
+    ["Choose audio files to play", "Kies audiobestanden om af te spelen"],
+    ["Choose from the songs in this playlist", "Kies uit de nummers in deze afspeellijst"],
+    ["Choose the language Vaporwave uses.", "Kies de taal die Vaporwave gebruikt."],
+    ["Choose the maximum artwork cache stored on disk", "Kies de maximale grootte van de hoescache op schijf"],
+    ["Choose the part to keep.", "Kies het deel dat je wilt behouden."],
+    ["Classical", "Klassiek"],
+    ["Clear", "Wissen"],
+    ["Clear Cache", "Cache wissen"],
+    ["Clear Upcoming", "Volgende wissen"],
+    ["Clear artwork cache?", "Hoescache wissen?"],
+    [
+      "Clear cached artwork; keep your music, playlists and settings",
+      "Wist hoezen in de cache; behoudt je muziek, afspeellijsten en instellingen"
+    ],
+    ["Clear search", "Zoekopdracht wissen"],
+    ["Click to change this key", "Klik om deze toets te wijzigen"],
+    ["Click to reverse the order", "Klik om de volgorde om te keren"],
+    ["Close", "Sluiten"],
+    ["Close Lyrics", "Songtekst sluiten"],
+    ["Close Now Playing", "Now Playing sluiten"],
+    ["Close Transformer", "Transformer sluiten"],
+    ["Close panel", "Paneel sluiten"],
+    ["Close the full-screen player", "Volledigschermspeler sluiten"],
+    ["Close track editor", "Nummereditor sluiten"],
+    ["Close track information", "Nummerinformatie sluiten"],
+    ["Colour", "Kleur"],
+    ["Colour as hex", "Kleur als hex"],
+    ["Content", "Inhoud"],
+    ["Context Menu", "Contextmenu"],
+    ["Controller", "Controller"],
+    ["Controller button: {}", "Controllerknop: {}"],
+    ["Controller buttons saved", "Controllerknoppen opgeslagen"],
+    ["Copy Path", "Pad kopiëren"],
+    [
+      "Copy saved. Some processed peaks exceeded full scale and were clipped.",
+      "Kopie opgeslagen. Sommige verwerkte pieken overschreden de volle schaal en zijn afgekapt."
+    ],
+    [
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Use, modify and redistribute Vaporwave's original ",
+        "source code, including in closed-source products, under the conditions below. Third-party components ",
+        "retain their own licenses."
+      ]},
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Gebruik, wijzig en verspreid de oorspronkelijke ",
+        "broncode van Vaporwave, ook in closed-sourceproducten, onder de onderstaande voorwaarden. Onderdelen ",
+        "van derden behouden hun eigen licenties."
+      ]}
+    ],
+    ["Could not copy path", "Kon het pad niet kopiëren"],
+    ["Could not copy text", "Kon de tekst niet kopiëren"],
+    ["Could not create a file in the destination folder.", "Kon geen bestand maken in de doelmap."],
+    ["Could not create a temporary file identity.", "Kon geen tijdelijke bestandsidentiteit maken."],
+    [
+      "Could not create a working copy beside the audio file. Check free space and folder permissions.",
+      "Kon geen werkkopie maken naast het audiobestand. Controleer de vrije ruimte en de maprechten."
+    ],
+    ["Could not create an export identity.", "Kon geen exportidentiteit maken."],
+    [
+      "Could not delete this file. Nothing was removed from your library.",
+      "Kon dit bestand niet verwijderen. Er is niets uit je bibliotheek verwijderd."
+    ],
+    [
+      "Could not delete this track. Nothing was removed from your library.",
+      "Kon dit nummer niet verwijderen. Er is niets uit je bibliotheek verwijderd."
+    ],
+    ["Could not encode or write the exported audio.", "Kon de geëxporteerde audio niet coderen of schrijven."],
+    [
+      "Could not finish saving. Check the folder and choose a new filename.",
+      "Kon het opslaan niet voltooien. Controleer de map en kies een nieuwe bestandsnaam."
+    ],
+    ["Could not flush the replacement file to disk.", "Kon het vervangende bestand niet naar schijf wegschrijven."],
+    ["Could not format a temporary file identity.", "Kon een tijdelijke bestandsidentiteit niet opmaken."],
+    ["Could not initialise audio verification.", "Kon de audioverificatie niet initialiseren."],
+    ["Could not inspect the audio file.", "Kon het audiobestand niet inspecteren."],
+    ["Could not inspect the network file.", "Kon het netwerkbestand niet inspecteren."],
+    [
+      "Could not move this file to the Recycle Bin. The original was kept.",
+      "Kon dit bestand niet naar de Prullenbak verplaatsen. Het origineel is behouden."
+    ],
+    ["Could not name the export.", "Kon de export geen naam geven."],
+    ["Could not open the network file for deletion.", "Kon het netwerkbestand niet openen om te verwijderen."],
+    ["Could not open the new copy for metadata.", "Kon de nieuwe kopie niet openen voor metagegevens."],
+    [
+      "Could not open the preview audio output. Main playback is unchanged.",
+      "Kon de audio-uitvoer van de voorbeeldweergave niet openen. De hoofdweergave is ongewijzigd."
+    ],
+    ["Could not open the source audio.", "Kon de bronaudio niet openen."],
+    ["Could not open the working copy.", "Kon de werkkopie niet openen."],
+    ["Could not permanently delete the network file.", "Kon het netwerkbestand niet permanent verwijderen."],
+    ["Could not read audio for verification.", "Kon audio voor verificatie niet lezen."],
+    [
+      "Could not read preview audio. Main playback is unchanged.",
+      "Kon voorbeeldaudio niet lezen. De hoofdweergave is ongewijzigd."
+    ],
+    ["Could not read the complete audio container.", "Kon de volledige audiocontainer niet lezen."],
+    ["Could not read the preview audio.", "Kon de voorbeeldaudio niet lezen."],
+    ["Could not read the source audio.", "Kon de bronaudio niet lezen."],
+    ["Could not read the waveform audio.", "Kon de golfvormaudio niet lezen."],
+    ["Could not reopen the source audio.", "Kon de bronaudio niet opnieuw openen."],
+    [
+      "Could not restore to the original location. Nothing was overwritten.",
+      "Kon niet herstellen naar de oorspronkelijke locatie. Er is niets overschreven."
+    ],
+    ["Could not save metadata to the new copy.", "Kon de metagegevens niet opslaan in de nieuwe kopie."],
+    ["Could not save the backup there.", "De back-up kon daar niet worden opgeslagen."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "De huidige instellingen konden niet eerst worden opgeslagen. Er is niets gewijzigd."
+    ],
+    ["Could not save the working copy.", "Kon de werkkopie niet opslaan."],
+    ["Could not seek to the source start.", "Kon niet naar het begin van de bron zoeken."],
+    ["Could not seek to the trim start.", "Kon niet naar het begin van de knip zoeken."],
+    ["Could not show this file in File Explorer", "Kon dit bestand niet tonen in Verkenner"],
+    ["Could not start restoring this track.", "Kon het herstellen van dit nummer niet starten."],
+    ["Could not verify the encoded MP3 copy.", "Kon de gecodeerde MP3-kopie niet verifiëren."],
+    [
+      "Could not verify the restored copy. The recovery copy was kept.",
+      "Kon de herstelde kopie niet verifiëren. De herstelkopie is behouden."
+    ],
+    ["Couldn't open that file", "Kon dat bestand niet openen"],
+    ["Couldn't play \"{}\"", "Kon \"{}\" niet afspelen"],
+    ["Create", "Maken"],
+    ["Create an empty playlist", "Een lege afspeellijst maken"],
+    [
+      "Create one here, or use \"Add to playlist\" on any song.",
+      "Maak er hier een of gebruik \"Toevoegen aan afspeellijst\" bij een nummer."
+    ],
+    ["Created \"{}\"", "\"{}\" gemaakt"],
+    ["Crop Artwork", "Hoes bijsnijden"],
+    ["Custom", "Aangepast"],
+    ["Customize Controller", "Controller aanpassen"],
+    ["Customize Shortcuts", "Sneltoetsen aanpassen"],
+    ["Dark", "Donker"],
+    ["Date Added", "Datum toegevoegd"]
+  ]
+}

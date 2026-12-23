@@ -12,7 +12,7 @@ class TransitionPane final : public Widget {
   void paint(Painter& painter) override;
 
  private:
-  void paintBody(Painter& painter, Widget& body, float opacity, float offset);
+  static void paintBody(Painter& painter, Widget& body, float opacity, float offset);
   Widget* m_current = nullptr;
   Widget* m_previous = nullptr;
   AnimatedFloat m_transition{1};

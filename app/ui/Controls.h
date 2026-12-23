@@ -33,11 +33,14 @@ class IconButton : public Widget {
   }  // tinted with the accent colour
   // an active button also gets a soft circle (the EQ presets); the others only colour the icon
   void setActiveCircle(bool on) { m_activeCircle = on; }
-  // a round chip behind the icon, always: grey when off, the cover's colour when on
-  void setChip() { m_chip = true; }
-  void setPlain() { m_plain = true; }        // icon only, including on hover
+  void setPlain() { m_plain = true; }  // icon only, including on hover
+  // an arrow: in a right-to-left language the window is mirrored and the arrow with it
+  void setPointsWithWindow() { m_followsWindow = true; }
   void setNoShrink() { m_noShrink = true; }
-  void setStablePress() { m_stablePress = true; setNoShrink(); }
+  void setStablePress() {
+    m_stablePress = true;
+    setNoShrink();
+  }
   void animateActiveColor() {
     m_animateActive = true;
     m_activeAmount.set(m_active ? 1.0f : 0.0f);
@@ -54,7 +57,7 @@ class IconButton : public Widget {
   void enableMorph(bool playing);  // the icon is the play <-> pause shape-morph instead of a glyph
   void setPlaying(bool playing, bool animate = true);
   void setTintRoles(const AccentRoles& roles) {
-    auto different = [](Color a, Color b) {
+    auto const different = [](Color a, Color b) {
       return a.r != b.r || a.g != b.g || a.b != b.b || a.a != b.a;
     };
     if (!m_hasRoleTint || different(roles.fill, m_roleTint.fill) ||
@@ -124,7 +127,8 @@ class IconButton : public Widget {
   const wchar_t* m_family;
   float m_icon, m_box;
   bool m_filled, m_active = false, m_activeCircle = false, m_noShrink = false;
-  bool m_chip = false, m_down = false, m_kbFocus = false, m_plain = false;
+  bool m_down = false, m_kbFocus = false, m_plain = false;
+  bool m_followsWindow = false;
   bool m_animateActive = false, m_stablePress = false;
   AnimatedFloat m_activeAmount{0};
   AnimatedFloat m_hover{0}, m_press{0}, m_spin{0}, m_scale{1}, m_fx{1}, m_morph{1};
@@ -161,12 +165,9 @@ class Slider : public Widget {
   float displayedValue() const;
   void cancelClickAnimation();
   // Would setting `v` move the bar by at least one device pixel (or reach either end)? A progress
-  // bar that polls the player uses this to skip redraws nobody could see.
-  [[nodiscard]] bool movesVisibly(float v) const;
   bool dragging() const { return m_drag; }
-  bool pointerSliding() const { return m_drag && m_pointerMoved; }
   std::function<void(float value, bool final)> onChange;  // final == false while dragging
-  bool animateSteps = false;  // stepped audio controls animate drag and keyboard targets
+  bool animateSteps = false;   // stepped audio controls animate drag and keyboard targets
   bool animateClicks = false;  // playback sliders only; dragging stays direct
   bool alwaysShowThumb = false;
   bool vertical = false;                        // value 0 at the bottom, 1 at the top

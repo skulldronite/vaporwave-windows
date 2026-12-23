@@ -7,8 +7,8 @@
 // exist as widgets; widgets that leave the screen are reused for the rows that enter.
 #include "ui/Widget.h"
 
-#include <functional>
 #include <cmath>
+#include <functional>
 #include <unordered_map>
 
 namespace cr {
@@ -25,6 +25,12 @@ class ViewportAware {
   virtual void setViewport(float top, float viewHeight) = 0;
 };
 
+// A place in a labelled list (the first row of a letter) and the scroll offset that shows it.
+struct ScrollLabelStop {
+  std::wstring label;
+  float offset = 0;
+};
+
 class ScrollView : public Widget {
  public:
   void setContent(const std::shared_ptr<Widget>& c);
@@ -34,13 +40,18 @@ class ScrollView : public Widget {
   bool pointer(const PointerEvent& e) override;
   void hover(bool on) override;
   bool key(const KeyEvent& e) override;
+  // True when a finger at `local` should grab the scroll bar: the bar's gutter, or (while the bar
+  // is showing) a finger-sized area around its thumb.
+  bool touchBarHit(Point local) const;
+  // Every distinct bubbleText label in order, with the offset where it starts (empty without one).
+  std::vector<ScrollLabelStop> labelStops() const;
 
   void scrollTo(float y, bool animate = true);
   float offset() const { return m_pos; }
   bool canScroll() const { return maxOffset() > 0; }
   void stopMotion() { scrollTo(m_pos, false); }
   bool moving() const { return m_dragging || std::abs(m_pos - m_target) > 0.01f; }
-  bool reserveScrollbar = true;  // menus reclaim the gutter when all rows fit
+  bool reserveScrollbar = true;   // menus reclaim the gutter when all rows fit
   bool centerVertically = false;  // content shorter than the view sits in the middle of it
   std::function<std::wstring(float offset)>
       bubbleText;  // optional: text shown next to the thumb while dragging (A..Z jump)

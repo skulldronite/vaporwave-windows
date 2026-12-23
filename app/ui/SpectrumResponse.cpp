@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/SpectrumResponse.h"
+
 #include <algorithm>
 #include <cmath>
 namespace cr {
@@ -20,7 +21,7 @@ float VisualizerEnvelope(float previous, float target, float dt, const Visualize
   return previous + (target - previous) * (1 - std::exp(-std::max(0.0f, dt) / tau));
 }
 float VisualizerBarHeight(float level, float viewportHeight, const VisualizerTuning& tuning) {
-  return std::max(4.0f, (viewportHeight - 4) * (0.04f + 0.96f * std::pow(level, tuning.variation))
-      * tuning.height / 100);
+  return std::max(4.0f, (viewportHeight - 4) * (0.04f + 0.96f * std::pow(level, tuning.variation)) *
+                            tuning.height / 100);
 }
 }  // namespace cr

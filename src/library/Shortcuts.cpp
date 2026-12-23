@@ -2,7 +2,11 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "library/Shortcuts.h"
 
+#include "util/I18n.h"
+
 #include <windows.h>
+
+#include <bit>
 
 namespace vw {
 bool ShortcutBinding::sameKey(const ShortcutBinding& other) const {
@@ -11,7 +15,7 @@ bool ShortcutBinding::sameKey(const ShortcutBinding& other) const {
 
 ShortcutMap DefaultShortcuts() {
   ShortcutMap result;
-  auto add = [&](ShortcutAction action, uint32_t key, bool player = false) {
+  auto const add = [&](ShortcutAction action, uint32_t key, bool player = false) {
     result[static_cast<size_t>(action)].push_back(
         {.key = key, .ctrl = false, .shift = false, .alt = false, .playerOnly = player});
   };
@@ -40,51 +44,47 @@ const char* ShortcutId(size_t action) {
 }
 const wchar_t* ShortcutName(size_t action) {
   static constexpr const wchar_t* names[] = {
-      L"Play / Pause", L"Seek Back",     L"Seek Forward",     L"Volume Up",
-      L"Volume Down",  L"Mute / Unmute", L"Open Now Playing", L"Close Now Playing",
-      L"Shuffle",      L"Normal Speed",  L"Slowed",           L"Nightcore"};
-  return action < kShortcutActions ? names[action] : L"";
+      TrNoop(L"Play / Pause"),     TrNoop(L"Seek Back"),
+      TrNoop(L"Seek Forward"),     TrNoop(L"Volume Up"),
+      TrNoop(L"Volume Down"),      TrNoop(L"Mute / Unmute"),
+      TrNoop(L"Open Now Playing"), TrNoop(L"Close Now Playing"),
+      TrNoop(L"Shuffle"),          TrNoop(L"Normal Speed"),
+      TrNoop(L"Slowed"),           TrNoop(L"Nightcore")};
+  return action < kShortcutActions ? TrP(names[action]) : L"";
 }
 
-bool AllowedShortcut(const ShortcutBinding& b) {
-  if (b.key < VK_BACK || b.key > VK_OEM_CLEAR) return false;
-  if (b.key == VK_SHIFT || b.key == VK_CONTROL || b.key == VK_MENU ||
-      (b.key >= VK_LWIN && b.key <= VK_APPS) || (b.key >= VK_LSHIFT && b.key <= VK_RMENU) ||
-      (b.key >= VK_BROWSER_BACK && b.key <= VK_LAUNCH_APP2))
+bool AllowedShortcut(const ShortcutBinding& binding) {
+  if (binding.key < VK_BACK || binding.key > VK_OEM_CLEAR) return false;
+  if (binding.key == VK_SHIFT || binding.key == VK_CONTROL || binding.key == VK_MENU ||
+      (binding.key >= VK_LWIN && binding.key <= VK_APPS) ||
+      (binding.key >= VK_LSHIFT && binding.key <= VK_RMENU) ||
+      (binding.key >= VK_BROWSER_BACK && binding.key <= VK_LAUNCH_APP2))
     return false;
   // Keep standard focus traversal, menu access and operating-system commands available.
-  if (b.key == VK_TAB || b.key == VK_RETURN || b.key == VK_F10 ||
-      (b.alt && (b.key == VK_F4 || b.key == VK_SPACE || b.key == VK_ESCAPE)) ||
-      (b.ctrl && (b.key == VK_ESCAPE || (b.alt && b.key == VK_DELETE))))
+  if (binding.key == VK_TAB || binding.key == VK_RETURN || binding.key == VK_F10 ||
+      (binding.alt &&
+       (binding.key == VK_F4 || binding.key == VK_SPACE || binding.key == VK_ESCAPE)) ||
+      (binding.ctrl && (binding.key == VK_ESCAPE || (binding.alt && binding.key == VK_DELETE))))
     return false;
   return true;
 }
 
-std::wstring ShortcutKeyName(const ShortcutBinding& b) {
+std::wstring ShortcutKeyName(const ShortcutBinding& binding) {
   std::wstring result;
-  if (b.ctrl) result += L"Ctrl + ";
-  if (b.alt) result += L"Alt + ";
-  if (b.shift) result += L"Shift + ";
-  UINT scan = MapVirtualKeyW(b.key, MAPVK_VK_TO_VSC);
-  if (b.key == VK_LEFT || b.key == VK_RIGHT || b.key == VK_UP || b.key == VK_DOWN ||
-      b.key == VK_HOME || b.key == VK_END || b.key == VK_PRIOR || b.key == VK_NEXT ||
-      b.key == VK_INSERT || b.key == VK_DELETE || b.key == VK_DIVIDE)
-    scan |= 0x100;
+  if (binding.ctrl) result += L"Ctrl + ";
+  if (binding.alt) result += L"Alt + ";
+  if (binding.shift) result += L"Shift + ";
+  UINT scan = MapVirtualKeyW(binding.key, MAPVK_VK_TO_VSC);
+  if (binding.key == VK_LEFT || binding.key == VK_RIGHT || binding.key == VK_UP ||
+      binding.key == VK_DOWN || binding.key == VK_HOME || binding.key == VK_END ||
+      binding.key == VK_PRIOR || binding.key == VK_NEXT || binding.key == VK_INSERT ||
+      binding.key == VK_DELETE || binding.key == VK_DIVIDE)
+    scan |= 0x100U;
   wchar_t name[80]{};
-  if (GetKeyNameTextW(static_cast<LONG>(scan << 16), name, 80) > 0)
+  if (GetKeyNameTextW(std::bit_cast<LONG>(scan << 16U), name, 80) > 0)
     result += name;
   else
-    result += L"Key " + std::to_wstring(b.key);
+    result += Fmt(L"Key {}", binding.key);
   return result;
-}
-
-std::wstring ShortcutDescription(const std::vector<ShortcutBinding>& bindings) {
-  std::wstring result;
-  for (const auto& b : bindings) {
-    if (!result.empty()) result += L" / ";
-    result += ShortcutKeyName(b);
-    if (b.playerOnly) result += L" (player)";
-  }
-  return result.empty() ? L"Unassigned" : result;
 }
 }  // namespace vw

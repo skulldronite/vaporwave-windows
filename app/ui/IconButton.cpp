@@ -47,27 +47,12 @@ void IconButton::paint(Painter& p) {
   // a cover colour is split into a fill (dark enough for the white icon) and an ink (light enough
   // to show on the surface); colourless covers use the current theme accent
   bool const tinted = m_hasRoleTint || m_tint.r >= 0;
-  AccentRoles const roles = m_hasRoleTint ? m_roleTint
-                            : tinted      ? AccentRolesFor(m_tint)
-                                          : AccentRoles{};
+  AccentRoles roles = tinted ? AccentRolesFor(m_tint) : AccentRoles{};
+  if (m_hasRoleTint) roles = m_roleTint;
   Color const pc = tinted ? roles.fill : pal.primary;
   Color const onPc = tinted ? roles.onFill : pal.onPrimary;
-  Color chipInk = pal.text;
   if (m_plain) {
     // Tempo controls stay unframed on hover as well as at rest.
-  } else if (m_chip) {
-    Color const base = tinted ? roles.fill : pal.primary;
-    Color const white{.r = 1, .g = 1, .b = 1, .a = 1}, black{.r = 0, .g = 0, .b = 0, .a = 1};
-    Color const container = m_active ? Mix(pal.surface, base, pal.dark ? 0.42f : 0.24f) : pal.high;
-    chipInk = pal.textDim;
-    if (m_active) {
-      chipInk = pal.dark ? Mix(base, white, 0.80f) : Mix(base, black, 0.55f);
-      for (int i = 0; i < 12 && ContrastRatio(chipInk, container) < 4.5f; ++i)
-        chipInk = Mix(chipInk, pal.dark ? white : black, 0.2f);
-    }
-    Rect const disc{.x = 3, .y = 3, .w = r.w - 6, .h = r.h - 6};
-    p.fillRound(disc, disc.w / 2, container);
-    p.fillRound(disc, disc.w / 2, WithAlpha(pal.dark ? white : black, 0.08f * hv + 0.08f * pr));
   } else if (m_filled) {
     p.fillRound(r, rad, pc);
     p.fillRound(r, rad, WithAlpha(onPc, 0.10f * hv + 0.14f * pr));
@@ -75,21 +60,23 @@ void IconButton::paint(Painter& p) {
     Color const tint =
         pal.dark ? Color{.r = 1, .g = 1, .b = 1, .a = 1} : Color{.r = 0, .g = 0, .b = 0, .a = 1};
     if (m_activeCircle) {
-      float const active = m_animateActive ? m_activeAmount.value() : (m_active ? 1.0f : 0);
+      float active = m_active ? 1.0f : 0;
+      if (m_animateActive) active = m_activeAmount.value();
       p.fillRound(r, rad, WithAlpha(pc, active * (tinted ? 0.65f : pal.primarySoft.a)));
     }
-    p.fillRound(r, rad, WithAlpha(tint, 0.08f * hv + 0.08f * pr *
-        (m_stablePress ? 1 - m_activeAmount.value() : 1)));
+    p.fillRound(r, rad,
+                WithAlpha(tint, 0.08f * hv +
+                                    0.08f * pr * (m_stablePress ? 1 - m_activeAmount.value() : 1)));
   }
   if (m_kbFocus)
     p.strokeRound(Rect{.x = -3, .y = -3, .w = r.w + 6, .h = r.h + 6}, rad + 3, 2, pal.primary);
-  Color fg = m_active ? (tinted ? roles.ink : pc) : pal.text;
+  Color fg = pal.text;
+  if (m_active) fg = tinted ? roles.ink : pc;
   if (m_animateActive) {
     fg = Mix(pal.text, tinted ? roles.ink : pc, m_activeAmount.value());
     if (m_activeAmount.moving()) invalidate();
   }
   if (m_filled) fg = onPc;
-  if (m_chip) fg = chipInk;
   if (!a11y.enabled) fg = WithAlpha(fg, 0.4f);
   // the icon's own motion: press shrink + spring back, and the one-shot effects
   float sc = m_scale.value() * m_presence, sx = 1, rot = 0;
@@ -108,6 +95,10 @@ void IconButton::paint(Painter& p) {
     }
   }
   p.save();
+  // drawn shapes (the heart, the transport and morphing icons) keep their direction when the window
+  // is mirrored; font glyphs are already turned back by drawText
+  if (p.mirrored() && (m_heartOn || m_transport != 0 || m_morphOn))
+    p.scale(-1, 1, r.w / 2, r.h / 2);
   if (sc != 1.0f || sx != 1.0f) p.scale(sc * sx, sc, r.w / 2, r.h / 2);
   if (rot != 0.0f) p.rotate(rot, r.w / 2, r.h / 2);
   if (m_spinDir != 0) p.rotate(m_spin.value(), r.w / 2, r.h / 2);
@@ -146,7 +137,8 @@ void IconButton::paintGlyph(Painter& painter, Rect rect, Color ink) {
   auto const layout = painter.text().layout(m_glyph, style, rect.w, rect.h);
   DWRITE_TEXT_METRICS metrics{};
   layout->GetMetrics(&metrics);
-  painter.drawText(layout.Get(), Point{.x = 0, .y = (rect.h - metrics.height) / 2}, ink);
+  painter.drawText(layout.Get(), Point{.x = 0, .y = (rect.h - metrics.height) / 2}, ink,
+                   m_followsWindow);
 }
 bool IconButton::pointer(const PointerEvent& e) {
   if (!a11y.enabled) return e.type == PointerEvent::Down || e.type == PointerEvent::Up;

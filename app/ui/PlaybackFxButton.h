@@ -43,7 +43,8 @@ class PlaybackFxButton : public IconButton {
       }
       for (size_t i = 0; i < idle.size(); ++i) {
         float const target = playing ? PlaybackFxHeight(motion.sample[i]) : idle[i];
-        float const tau = playing ? (target > motion.level[i] ? 30.0f : 110.0f) : 220.0f;
+        float tau = 220.0f;
+        if (playing) tau = target > motion.level[i] ? 30.0f : 110.0f;
         motion.level[i] += (target - motion.level[i]) * (1 - std::exp(-dt / tau));
       }
       motion.frame = now;

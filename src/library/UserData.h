@@ -3,6 +3,7 @@
 #pragma once
 #include "audio/AudioProtection.h"
 #include "library/Library.h"
+#include "library/PadBindings.h"
 #include "library/Shortcuts.h"
 #include "library/VisualizerSettings.h"
 
@@ -49,7 +50,9 @@ struct Settings {
   bool artColors = true;      // Now Playing takes its accent from the cover art
   bool barArtColors = false;  // opt in to artwork colours on the player bar
   ShortcutMap shortcuts = DefaultShortcuts();
+  PadBindings padBindings = DefaultPadBindings();  // controller button for each command
   bool skipSplash = false;
+  std::string language = "en";   // the interface language (a code from vw::Languages())
   uint64_t artworkCacheMiB = 0;  // 0 = unlimited disk artwork; RAM remains bounded
   float volume = 0.85f;
   float speed = 1.0f;
@@ -59,10 +62,12 @@ struct Settings {
     float speed = 1, pitch = 1;
     bool operator==(const TempoPreset&) const = default;
   };
-  static constexpr std::array<TempoPreset, 4> factoryTempo{
-      {{0.85f, 0.85f}, {0.90f, 0.95f}, {1.20f, 1.05f}, {1.25f, 1.25f}}};
+  static constexpr std::array<TempoPreset, 4> factoryTempo{{{.speed = 0.85f, .pitch = 0.85f},
+                                                            {.speed = 0.90f, .pitch = 0.95f},
+                                                            {.speed = 1.20f, .pitch = 1.05f},
+                                                            {.speed = 1.25f, .pitch = 1.25f}}};
   std::array<TempoPreset, 4> tempoPresets = factoryTempo;
-  ProtectionSettings protection() const { return {}; }
+  [[nodiscard]] static ProtectionSettings protection() { return {}; }
   bool fxVisualizerExpanded = false;
   bool visualizerGradients = true;
   VisualizerPreferences visualizer;
@@ -92,6 +97,9 @@ class UserData {
   // Only a real app launch consumes onboarding; test launches may load/save without doing so.
   void initializeFirstLaunch();
   [[nodiscard]] bool playIntro() const { return m_firstLaunchIntro || !settings.skipSplash; }
+  // True when an existing settings file could not be opened: this session then writes nothing, so
+  // the file is still whole at the next launch.
+  [[nodiscard]] bool saveBlocked() const { return m_saveBlocked; }
   void markDirty() {
     m_dirty = true;
     m_dirtySince = nowMs();
@@ -124,6 +132,7 @@ class UserData {
  private:
   static int64_t nowMs();
   bool m_dirty = false;
+  bool m_saveBlocked = false;
   bool m_startupInitialized = false;
   bool m_firstLaunchIntro = false;
   int64_t m_dirtySince = 0;

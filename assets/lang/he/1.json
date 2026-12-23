@@ -1,0 +1,303 @@
+{
+  "strings": [
+    ["\"{}\" will be deleted. Your songs stay in the library.", "\"{}\" יוסר. השירים שלך יישארו בספרייה."],
+    ["(missing file)", "(קובץ חסר)"],
+    ["+ Add key", "+ הוסף מקש"],
+    ["A cleared field did not save correctly.", "השדה שרוקן לא נשמר כראוי."],
+    [
+      "A file already exists at the original location. Nothing was overwritten.",
+      "כבר קיים קובץ במיקום המקורי. שום דבר לא נדרס."
+    ],
+    ["A music player for your own audio files", "נגן מוזיקה לקובצי השמע שלך"],
+    ["A playlist with that name already exists", "כבר קיימת רשימת השמעה בשם הזה"],
+    ["A to Z", "A עד Z"],
+    ["ALBUM", "אלבום"],
+    ["ARTIST", "אמן"],
+    ["Accent Colour", "צבע הדגשה"],
+    ["Add Folder", "הוסף תיקייה"],
+    ["Add Music Folder", "הוסף תיקיית מוזיקה"],
+    ["Add a key for {}", "הוסף מקש עבור {}"],
+    ["Add some music to your library first.", "הוסף קודם מוזיקה לספרייה שלך."],
+    ["Add some songs first", "הוסף קודם כמה שירים"],
+    [
+      "Add the folder that holds your music, or drop audio files onto the window.",
+      "הוסף תיקייה שמכילה מוזיקה, או גרור קובצי שמע אל החלון."
+    ],
+    ["Add to Favourites", "הוסף למועדפים"],
+    ["Add to Playlist", "הוסף לרשימת השמעה"],
+    ["Add to Queue", "הוסף לתור"],
+    [
+      "Add your music folder in Settings and your library will fill in.",
+      "הוסף את תיקיות המוזיקה שלך בהגדרות והספרייה תתמלא."
+    ],
+    ["Added to queue", "נוסף לתור"],
+    [
+      "Added to queue: {} song|Added to queue: {} songs",
+      [
+        "נוסף לתור: {} שיר",
+        "נוספו לתור: {} שירים",
+        "נוספו לתור: {} שירים"
+      ]
+    ],
+    ["Added to the queue", "נוסף לתור"],
+    ["Added to {}", "נוסף אל {}"],
+    ["Album", "אלבום"],
+    ["Album Art Colours", "צבעי העטיפה"],
+    ["Album Art Colours on the Player Bar", "השתמש בצבעי העטיפה בסרגל הנגן"],
+    ["Album Artist", "אמן האלבום"],
+    ["Album Not Found", "האלבום לא נמצא"],
+    ["Album Order", "סדר האלבומים"],
+    ["Albums", "אלבומים"],
+    ["All Songs", "כל השירים"],
+    ["All artwork cache cleared", "מטמון העטיפות נוקה לחלוטין"],
+    ["All files", "כל הקבצים"],
+    ["Already in {}", "כבר נמצא ב-{}"],
+    ["Alternative", "חלופי"],
+    [
+      "An audio export is already running. Wait for it or cancel it first.",
+      "ייצוא שמע כבר מתבצע. המתן לסיומו, או בטל אותו קודם."
+    ],
+    [
+      "An audio export is already running. You can cancel it below the search bar.",
+      "ייצוא שמע כבר מתבצע. אפשר לבטל אותו מתחת לתיבת החיפוש."
+    ],
+    ["Appearance", "מראה"],
+    ["Artist", "אמן"],
+    ["Artist Not Found", "האמן לא נמצא"],
+    ["Artist album sections", "מקטע האלבומים של האמן"],
+    ["Artist albums", "האלבומים של האמן"],
+    ["Artists", "אמנים"],
+    ["Artwork Cache", "מטמון עטיפות"],
+    ["Artwork preservation check failed.", "בדיקת שימור העטיפה נכשלה."],
+    ["Artwork verification failed.", "אימות העטיפה נכשל."],
+    ["Audio Copy", "עותק שמע"],
+    ["Audio Export Progress", "התקדמות ייצוא השמע"],
+    ["Audio Files", "קובץ שמע"],
+    ["Audio copy saved", "עותק השמע נשמר"],
+    ["Audio file", "קובצי שמע"],
+    [
+      "Audio preservation check failed. The original has not been changed.",
+      "בדיקת שימור השמע נכשלה. הקובץ המקורי לא השתנה."
+    ],
+    ["Audio processing produced an invalid sample.", "עיבוד השמע יצר דגימות לא תקינות."],
+    ["Audio verification failed.", "אימות השמע נכשל."],
+    ["Back", "חזרה"],
+    ["Back / Cancel", "חזרה / ביטול"],
+    ["Back 5 seconds", "חזור 5 שניות אחורה"],
+    ["Back Up...", "גיבוי..."],
+    ["Back to Queue", "חזרה לתור"],
+    ["Backing Up", "מגבה"],
+    ["Backspace", "Backspace"],
+    ["Backup", "גיבוי"],
+    ["Backup restored.", "הגיבוי שוחזר."],
+    ["Backup restored. Songs not found on this PC: {}", "הגיבוי שוחזר. שירים שלא נמצאו במחשב הזה: {}"],
+    ["Backup saved.", "הגיבוי נשמר."],
+    ["Bars", "פסים"],
+    ["Bass Boost", "הגברת בס"],
+    ["Blend Width", "רוחב המיזוג"],
+    [
+      "Blend colours across the visualizer. Turn off to use shades of your accent colour.",
+      "מערבב צבעים לאורך הוויזואליזר. כשהאפשרות כבויה, נעשה שימוש בגוונים של צבע ההדגשה."
+    ],
+    ["Cache: Unlimited", "מטמון: ללא הגבלה"],
+    ["Cache: {}", "מטמון: {}"],
+    ["Cached artwork size", "גודל מטמון העטיפות"],
+    [
+      "Cached artwork will be rebuilt as you browse. Your music, library, playlists and settings are kept.",
+      "עטיפות שנשמרו במטמון ייווצרו מחדש בזמן הגלישה. המוזיקה, הספרייה, רשימות ההשמעה וההגדרות שלך נשמרות."
+    ],
+    ["Cancel", "ביטול"],
+    ["Cancel Export", "בטל ייצוא"],
+    ["Cancelling export...", "מבטל את הייצוא..."],
+    ["Change Artwork", "החלף עטיפה"],
+    ["Change Artwork...", "החלף עטיפה..."],
+    ["Change button for {}", "שנה כפתור עבור {}"],
+    ["Changes are saved into the audio file.", "השינויים נשמרים בקובץ השמע."],
+    [
+      {"parts": [
+        "Changes take effect when you choose Save. Player-only bindings keep their context; text fields and ",
+        "control navigation remain protected."
+      ]},
+      {"parts": [
+        "השינויים נכנסים לתוקף כשבוחרים שמור. הקצאות מקשים השמורות לנגן בלבד שומרות על ההיקף המקורי שלהן, ושדות ",
+        "טקסט וניווט בבקר נשארים מוגנים."
+      ]}
+    ],
+    ["Changes tempo and pitch without changing the other.", "שנה את הקצב או את גובה הצליל בלי להשפיע על האחר."],
+    ["Channels", "ערוצים"],
+    [
+      "Check the trim range, channel count, speed and pitch.",
+      "בדוק את טווח החיתוך, מספר הערוצים, המהירות וגובה הצליל."
+    ],
+    ["Checking MP3 Peaks", "בודק שיאי MP3"],
+    ["Checking MP3 peaks...", "בודק שיאי MP3..."],
+    ["Choose Mellow or Slowed", "בחר Mellow או איטי"],
+    ["Choose Rush or Nightcore", "בחר Rush או Nightcore"],
+    ["Choose Vaporwave for audio files in Windows.", "בחר ב-Vaporwave עבור קובצי שמע ב-Windows."],
+    ["Choose What to Keep", "בחרו מה לשמור"],
+    [
+      {"parts": [
+        "Choose a command, then press the button you want for it. If that button already has a job, the two ",
+        "commands trade places. The D-pad and left stick always move around."
+      ]},
+      {"parts": [
+        "בחר פקודה ולאחר מכן לחץ על הכפתור שברצונך להשתמש בו עבורה. אם לכפתור כבר יש תפקיד, שתי הפקודות מתחלפות. ",
+        "הכרית הכיוונית והסטיק השמאלי תמיד משמשים לניווט."
+      ]}
+    ],
+    [
+      {"parts": [
+        "Choose a key to replace it, or add an alternative. Escape cancels key capture. Seek: 5 seconds per ",
+        "press, 2-second steps while held. Volume: 5% steps."
+      ]},
+      {"parts": [
+        "בחר מקש להחלפה, או הוסף מקש חלופי. לחץ על Escape כדי לבטל את לכידת המקש. הזזה: לחיצה אחת 5 שניות, לחיצה ",
+        "ממושכת 2 שניות בכל צעד. עוצמת קול: 5% בכל צעד."
+      ]}
+    ],
+    ["Choose a new filename. Existing files are never overwritten.", "בחר שם קובץ חדש. קבצים קיימים לא נדרסים לעולם."],
+    ["Choose a preset, then adjust its speed and pitch.", "בחר הגדרה מוכנה, ואז כוונן את המהירות וגובה הצליל שלה."],
+    ["Choose a start before the end, within the track duration.", "בחר נקודת התחלה שקודמת לסיום, בתוך אורך הרצועה."],
+    ["Choose a visualizer profile", "בחר פרופיל ויזואליזר"],
+    ["Choose an image...", "בחר תמונה..."],
+    [
+      "Choose another key. Modifier-only and reserved system keys stay available.",
+      "בחר מקש אחר. מקשי שינוי בלבד ומקשי מערכת שמורים עדיין זמינים."
+    ],
+    ["Choose audio files to play", "בחר קובצי שמע להשמעה"],
+    ["Choose from the songs in this playlist", "בחר מתוך השירים ברשימת ההשמעה הזו"],
+    ["Choose the language Vaporwave uses.", "בחר את השפה ש-Vaporwave משתמש בה."],
+    ["Choose the maximum artwork cache stored on disk", "בחר את הגודל המרבי של מטמון העטיפות השמור בדיסק"],
+    ["Choose the part to keep.", "בחר את החלק שברצונך לשמור."],
+    ["Classical", "קלאסי"],
+    ["Clear", "נקה"],
+    ["Clear Cache", "נקה מטמון"],
+    ["Clear Upcoming", "נקה את ההשמעה הבאה"],
+    ["Clear artwork cache?", "לנקות את מטמון העטיפות?"],
+    [
+      "Clear cached artwork; keep your music, playlists and settings",
+      "מנקה עטיפות שנשמרו במטמון; המוזיקה, רשימות ההשמעה וההגדרות שלך נשמרות"
+    ],
+    ["Clear search", "נקה חיפוש"],
+    ["Click to change this key", "לחץ כדי לשנות את המקש הזה"],
+    ["Click to reverse the order", "לחץ כדי להפוך את הסדר"],
+    ["Close", "סגור"],
+    ["Close Lyrics", "סגור מילות שיר"],
+    ["Close Now Playing", "סגור את Now Playing"],
+    ["Close Transformer", "סגור את Transformer"],
+    ["Close panel", "סגור את החלונית"],
+    ["Close the full-screen player", "סגור את הנגן במסך מלא"],
+    ["Close track editor", "סגור את עורך הרצועה"],
+    ["Close track information", "סגור את פרטי הרצועה"],
+    ["Colour", "צבע"],
+    ["Colour as hex", "צבע הקסדצימלי"],
+    ["Content", "תוכן"],
+    ["Context Menu", "תפריט הקשר"],
+    ["Controller", "בקר"],
+    ["Controller button: {}", "לחצן בקר: {}"],
+    ["Controller buttons saved", "כפתורי הבקר נשמרו"],
+    ["Copy Path", "העתק נתיב"],
+    [
+      "Copy saved. Some processed peaks exceeded full scale and were clipped.",
+      "העתק נשמר. חלק מהשיאים לאחר העיבוד חרגו מהסקאלה המלאה ונחתכו."
+    ],
+    [
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Use, modify and redistribute Vaporwave's original ",
+        "source code, including in closed-source products, under the conditions below. Third-party components ",
+        "retain their own licenses."
+      ]},
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). מותר להשתמש בקוד המקור המקורי של Vaporwave, לשנות ",
+        "אותו ולהפיץ אותו מחדש, כולל במוצרים סגורים, בכפוף לתנאים להלן. רכיבי צד שלישי נשארים כפופים ",
+        "לרישיונותיהם."
+      ]}
+    ],
+    ["Could not copy path", "לא ניתן להעתיק את הנתיב"],
+    ["Could not copy text", "לא ניתן להעתיק את הטקסט"],
+    ["Could not create a file in the destination folder.", "לא ניתן ליצור קובץ בתיקיית היעד."],
+    ["Could not create a temporary file identity.", "לא ניתן ליצור מזהה קובץ זמני."],
+    [
+      "Could not create a working copy beside the audio file. Check free space and folder permissions.",
+      "לא ניתן ליצור עותק עבודה לצד קובץ השמע. בדוק את השטח הפנוי ואת הרשאות התיקייה."
+    ],
+    ["Could not create an export identity.", "לא ניתן ליצור מזהה ייצוא."],
+    [
+      "Could not delete this file. Nothing was removed from your library.",
+      "לא ניתן למחוק את הקובץ הזה. דבר לא הוסר מהספרייה שלך."
+    ],
+    [
+      "Could not delete this track. Nothing was removed from your library.",
+      "לא ניתן למחוק את הרצועה הזו. דבר לא הוסר מהספרייה שלך."
+    ],
+    ["Could not encode or write the exported audio.", "לא ניתן לקודד או לכתוב את השמע שיוצא."],
+    [
+      "Could not finish saving. Check the folder and choose a new filename.",
+      "לא ניתן להשלים את השמירה. בדוק את התיקייה ובחר שם קובץ חדש."
+    ],
+    ["Could not flush the replacement file to disk.", "לא ניתן לכתוב את קובץ ההחלפה לדיסק."],
+    ["Could not format a temporary file identity.", "לא ניתן לעצב את מזהה הקובץ הזמני."],
+    ["Could not initialise audio verification.", "לא ניתן לאתחל את אימות השמע."],
+    ["Could not inspect the audio file.", "לא ניתן לבדוק את קובץ השמע."],
+    ["Could not inspect the network file.", "לא ניתן לבדוק את קובץ הרשת."],
+    [
+      "Could not move this file to the Recycle Bin. The original was kept.",
+      "לא ניתן להעביר את הקובץ הזה לסל המחזור. הקובץ המקורי נשמר."
+    ],
+    ["Could not name the export.", "לא ניתן לתת שם לייצוא."],
+    ["Could not open the network file for deletion.", "לא ניתן לפתוח את קובץ הרשת למחיקה."],
+    ["Could not open the new copy for metadata.", "לא ניתן לפתוח את העותק החדש עבור מטא-נתונים."],
+    [
+      "Could not open the preview audio output. Main playback is unchanged.",
+      "לא ניתן לפתוח את פלט השמע של התצוגה המקדימה. ההשמעה הראשית לא השתנתה."
+    ],
+    ["Could not open the source audio.", "לא ניתן לפתוח את שמע המקור."],
+    ["Could not open the working copy.", "לא ניתן לפתוח את עותק העבודה."],
+    ["Could not permanently delete the network file.", "לא ניתן למחוק את קובץ הרשת לצמיתות."],
+    ["Could not read audio for verification.", "לא ניתן לקרוא את השמע לצורך אימות."],
+    [
+      "Could not read preview audio. Main playback is unchanged.",
+      "לא ניתן לקרוא את שמע התצוגה המקדימה. ההשמעה הראשית לא השתנתה."
+    ],
+    ["Could not read the complete audio container.", "לא ניתן לקרוא את כל מכל השמע."],
+    ["Could not read the preview audio.", "לא ניתן לקרוא את שמע התצוגה המקדימה."],
+    ["Could not read the source audio.", "לא ניתן לקרוא את שמע המקור."],
+    ["Could not read the waveform audio.", "לא ניתן לקרוא את השמע עבור צורת הגל."],
+    ["Could not reopen the source audio.", "לא ניתן לפתוח מחדש את שמע המקור."],
+    [
+      "Could not restore to the original location. Nothing was overwritten.",
+      "לא ניתן לשחזר למיקום המקורי. שום דבר לא נדרס."
+    ],
+    ["Could not save metadata to the new copy.", "לא ניתן לשמור מטא-נתונים בעותק החדש."],
+    ["Could not save the backup there.", "לא ניתן לשמור את הגיבוי שם."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "לא ניתן היה לשמור קודם את ההגדרה הנוכחית. דבר לא שונה."
+    ],
+    ["Could not save the working copy.", "לא ניתן לשמור את עותק העבודה."],
+    ["Could not seek to the source start.", "לא ניתן לדלג לתחילת שמע המקור."],
+    ["Could not seek to the trim start.", "לא ניתן לדלג לתחילת החיתוך."],
+    ["Could not show this file in File Explorer", "לא ניתן להציג את הקובץ הזה ב-File Explorer"],
+    ["Could not start restoring this track.", "לא ניתן להתחיל את שחזור הרצועה הזו."],
+    ["Could not verify the encoded MP3 copy.", "לא ניתן לאמת את עותק ה-MP3 המקודד."],
+    [
+      "Could not verify the restored copy. The recovery copy was kept.",
+      "לא ניתן לאמת את העותק ששוחזר. עותק השחזור נשמר."
+    ],
+    ["Couldn't open that file", "לא ניתן לפתוח את הקובץ הזה"],
+    ["Couldn't play \"{}\"", "לא ניתן להשמיע את \"{}\""],
+    ["Create", "צור"],
+    ["Create an empty playlist", "צור רשימת השמעה ריקה"],
+    [
+      "Create one here, or use \"Add to playlist\" on any song.",
+      "צור אחת כאן, או השתמש ב\"הוסף לרשימת השמעה\" בכל שיר."
+    ],
+    ["Created \"{}\"", "\"{}\" נוצרה"],
+    ["Crop Artwork", "חתוך עטיפה"],
+    ["Custom", "מותאם אישית"],
+    ["Customize Controller", "התאם אישית את הבקר"],
+    ["Customize Shortcuts", "התאם אישית את קיצורי הדרך"],
+    ["Dark", "כהה"],
+    ["Date Added", "תאריך הוספה"]
+  ]
+}

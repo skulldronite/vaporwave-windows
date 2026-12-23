@@ -51,16 +51,14 @@ std::vector<std::string> DecodeId3Strings(const uint8_t* d, size_t n, size_t sta
   if (n <= start) return out;
   uint8_t enc = d[start];
   size_t const p = start + 1;
-  auto const emit8 = [&](size_t a, size_t b, bool latin) {
-    std::string s(reinterpret_cast<const char*>(d) + a, b - a);
-    if (latin && !IsValidUtf8(s.data(), s.size())) s = Latin1ToUtf8(s.data(), s.size());
-    out.push_back(StripNuls(s));
+  auto const emit8 = [&](size_t a, size_t b) {
+    out.push_back(StripNuls(TagTextToUtf8(reinterpret_cast<const char*>(d) + a, b - a)));
   };
   if (enc == 0 || enc == 3) {
     size_t a = p;
     for (size_t i = p; i <= n; ++i) {
       if (i == n || d[i] == 0) {
-        if (i > a || i < n) emit8(a, i, enc == 0);
+        if (i > a || i < n) emit8(a, i);
         a = i + 1;
       }
     }

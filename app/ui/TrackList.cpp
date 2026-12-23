@@ -5,9 +5,11 @@
 #include "core/App.h"
 #include "ui/MatIcons.h"
 #include "ui/TrackSections.h"
+#include "util/I18n.h"
 #include "util/Text.h"
 
 #include <algorithm>
+#include <iterator>
 #include <utility>
 
 namespace cr {
@@ -36,12 +38,12 @@ TrackList::TrackList(bool album, std::shared_ptr<Widget> leading)
     setContent(MakeTrackSections(std::move(leading), m_items));
     a11y.role = Role::Pane;
     m_items->a11y.role = Role::List;
-    m_items->a11y.name = L"All Songs";
+    m_items->a11y.name = Tr(L"All Songs");
   } else {
     setContent(m_items);
     a11y.role = Role::List;
   }
-  a11y.name = L"Tracks";
+  a11y.name = Tr(L"Tracks");
   bubbleText = [this](float offset) -> std::wstring {
     if (m_album || m_idx.empty() || !bubbleFor) return L"";
     float const leadingHeight = m_items->parent() == this ? 0.0f : m_items->bounds().y;
@@ -54,11 +56,11 @@ TrackList::TrackList(bool album, std::shared_ptr<Widget> leading)
 void TrackList::setIndices(std::vector<int> idx, bool keepScroll,
                            std::vector<size_t> playlistPositions) {
   float const off = offset();
-  if (H() && m_boundSnapshot && H()->focus()) {
+  if ((H() != nullptr) && m_boundSnapshot && (H()->focus() != nullptr)) {
     for (size_t pos = 0; pos < m_idx.size(); ++pos) {
-      auto* row = m_items->realized(static_cast<int>(pos));
-      if (!row) continue;
-      for (auto* focus = H()->focus(); focus != nullptr; focus = focus->parent()) {
+      auto const* row = m_items->realized(static_cast<int>(pos));
+      if (row == nullptr) continue;
+      for (auto const* focus = H()->focus(); focus != nullptr; focus = focus->parent()) {
         if (focus == row) {
           m_restoreFocusId = m_boundSnapshot->tracks[static_cast<size_t>(m_idx[pos])].id;
           H()->setFocus(nullptr);
@@ -76,14 +78,15 @@ void TrackList::setIndices(std::vector<int> idx, bool keepScroll,
   });
   if (m_removing.empty()) m_items->itemScale = {};
   m_playlistPositions = std::move(playlistPositions);
-  m_albumRows =
-      m_album && Ctl().snap ? BuildAlbumRows(*Ctl().snap, m_idx, groupDiscs)
-                           : std::vector<AlbumRowEntry>{};
+  m_albumRows = m_album && Ctl().snap ? BuildAlbumRows(*Ctl().snap, m_idx, groupDiscs)
+                                      : std::vector<AlbumRowEntry>{};
   if (animateFiltering && !m_album) {
     std::vector<uint64_t> keys;
     keys.reserve(m_idx.size());
     if (Ctl().snap)
-      for (int index : m_idx) keys.push_back(Ctl().snap->tracks[static_cast<size_t>(index)].id);
+      std::ranges::transform(m_idx, std::back_inserter(keys), [](int const index) {
+        return Ctl().snap->tracks[static_cast<size_t>(index)].id;
+      });
     m_items->setKeys(std::move(keys), true, keepScroll ? 0 : off);
   } else {
     m_items->setCount(static_cast<int>(m_album ? m_albumRows.size() : m_idx.size()));
@@ -96,16 +99,16 @@ void TrackList::rebind() {
 }
 
 void TrackList::setSections(std::shared_ptr<Widget> hero, std::shared_ptr<Widget> toolbar,
-                             std::shared_ptr<Widget> leading, std::shared_ptr<Widget> footer) {
+                            std::shared_ptr<Widget> leading, std::shared_ptr<Widget> footer) {
   // Detach the reusable rows before replacing their old content parent.
-  if (m_items->parent()) m_items->parent()->remove(m_items.get());
+  if (m_items->parent() != nullptr) m_items->parent()->remove(m_items.get());
   std::shared_ptr<Widget> body = m_items;
   if (leading) body = MakeTrackSections(std::move(leading), body);
   if (footer) body = MakeTrackSections(body, std::move(footer));
   setContent(MakeStickyTrackSections(std::move(hero), std::move(toolbar), body));
   a11y.role = Role::Pane;
   m_items->a11y.role = Role::List;
-  m_items->a11y.name = L"All Songs";
+  m_items->a11y.name = Tr(L"All Songs");
 }
 
 void TrackList::bindRow(TrackRow& row, int pos) {

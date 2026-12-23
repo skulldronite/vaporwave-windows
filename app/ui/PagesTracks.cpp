@@ -15,6 +15,8 @@
 #include "ui/Shell.h"
 #include "ui/TrackList.h"
 #include "ui/TrackSortControls.h"
+#include "util/Counts.h"
+#include "util/I18n.h"
 #include "util/Text.h"
 
 #include <unordered_map>
@@ -27,7 +29,7 @@ namespace {
 class TracksPage : public Page {
  public:
   explicit TracksPage(bool favourites) : m_favs(favourites) {
-    a11y.name = favourites ? L"Favourites" : L"Tracks";
+    a11y.name = favourites ? Tr(L"Favourites") : Tr(L"Tracks");
     auto const head = std::make_shared<Stack>(false);
     head->padding = Insets(28, 22, 20, 8);
     head->cross = Align::Center;
@@ -41,7 +43,7 @@ class TracksPage : public Page {
     TextStyle s;
     s.size = 13.5f;
     s.trim = false;
-    m_title = std::make_shared<Label>(favourites ? L"Favourites" : L"Tracks", t);
+    m_title = std::make_shared<Label>(favourites ? Tr(L"Favourites") : Tr(L"Tracks"), t);
     m_sub = std::make_shared<Label>(L"", s, true);
     m_sub->width = 520;
     titles->add(m_title);
@@ -51,14 +53,14 @@ class TracksPage : public Page {
     controls->spacing = 8;
     controls->cross = Align::Center;
     auto const shuffle = std::make_shared<Button>(
-        L"Shuffle",
+        Tr(L"Shuffle"),
         [this] {
           if (!m_idx.empty()) Ctl().shuffleIndices(m_idx);
         },
         true);
     shuffle->setCardShuffle(true);
-    shuffle->a11y.name = L"Shuffle";
-    shuffle->tooltip = L"Play a random song and keep shuffling";
+    shuffle->a11y.name = Tr(L"Shuffle");
+    shuffle->tooltip = Tr(L"Play a random song and keep shuffling");
     m_sortBtn = std::make_shared<TrackSortButton>(
         [this] {
           ShowTrackSortMenu(*m_sortBtn, m_key, [this](TrackSort key) {
@@ -96,20 +98,23 @@ class TracksPage : public Page {
           Ctl().snap->tracks[static_cast<size_t>(m_list->indices()[static_cast<size_t>(pos)])];
       if (m_key != TrackSort::Title && m_key != TrackSort::Artist && m_key != TrackSort::Album)
         return L"";
-      std::string const& text = m_key == TrackSort::Artist  ? t.primaryArtist
-                                : m_key == TrackSort::Album ? t.album
-                                                            : t.title;
-      return std::wstring(1, JumpLetter(text));
+      std::string const* key = &t.title;
+      if (m_key == TrackSort::Artist)
+        key = &t.primaryArtist;
+      else if (m_key == TrackSort::Album)
+        key = &t.album;
+      std::string const& text = *key;
+      return {1, JumpLetter(text)};
     };
     add(m_list);
     auto const folder = std::make_shared<Button>(
-        L"Add Music Folder",
+        Tr(L"Add Music Folder"),
         [] {
           auto const paths = PickPaths(H()->hwnd(), true, false);
           if (!paths.empty()) Ctl().addLibraryFolder(vw::Narrow(paths.front()));
         },
         true);
-    auto const open = std::make_shared<Button>(L"Open Files", [] {
+    auto const open = std::make_shared<Button>(Tr(L"Open Files"), [] {
       auto const paths = PickPaths(H()->hwnd(), false, true);
       std::vector<std::string> files;
       files.reserve(paths.size());
@@ -233,15 +238,15 @@ class TracksPage : public Page {
   void updateEmpty() {
     m_scanning = Ctl().lib.scanning();
     if (m_favs)
-      m_empty->setContent(
-          icon::Heart, L"No Favourites Yet",
-          L"Favourite a song from the Now Playing screen or its menu and it will show up here.");
+      m_empty->setContent(icon::Heart, Tr(L"No Favourites Yet"),
+                          Tr(L"Favourite a song from the Now Playing screen or its menu and it "
+                             L"will show up here."));
     else
       m_empty->setContent(
-          icon::Music, m_scanning ? L"Scanning your music..." : L"Your Library Is Empty",
+          icon::Music, m_scanning ? Tr(L"Scanning your music...") : Tr(L"Your Library Is Empty"),
           m_scanning
-              ? L"Songs appear here as they are found."
-              : L"Add the folder that holds your music, or drop audio files onto the window.");
+              ? Tr(L"Songs appear here as they are found.")
+              : Tr(L"Add the folder that holds your music, or drop audio files onto the window."));
     m_empty->setActionsVisible(!m_favs && !m_scanning);
     if (m_favs && m_idx.empty() && m_list->visible) m_empty->fadeIn();
     SetPageSectionVisible(*m_list, !m_idx.empty());
@@ -254,13 +259,12 @@ class TracksPage : public Page {
       total = std::accumulate(m_idx.begin(), m_idx.end(), 0.0, [&](double sum, int index) {
         return sum + Ctl().snap->tracks[static_cast<size_t>(index)].durationSec;
       });
-    std::string sub = std::to_string(m_idx.size()) + (m_idx.size() == 1 ? " song" : " songs");
+    std::string sub = SongCount(m_idx.size());
     if (!m_idx.empty()) sub += "  -  " + vw::FormatTotalDuration(total);
-    if (!m_filter.empty()) sub += "  -  matching your search";
+    if (!m_filter.empty()) sub += "  -  " + Tr("matching your search");
     if (!m_favs && Ctl().lib.scanning())
-      sub += "  -  scanning " + std::to_string(Ctl().lib.scanDone()) + " / " +
-             std::to_string(Ctl().lib.scanTotal());
-    if (m_favs && m_idx.empty() && m_filter.empty()) sub = "Hearted songs show up here";
+      sub += "  -  " + Fmt("scanning {} / {}", Ctl().lib.scanDone(), Ctl().lib.scanTotal());
+    if (m_favs && m_idx.empty() && m_filter.empty()) sub = Tr("Hearted songs show up here");
     m_sub->setTextNoLayout(Wide(sub));
   }
 

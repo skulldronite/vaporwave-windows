@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "TestSupport.h"
-#include "ui/SpectrumResponse.h"
 #include "ui/NetworkVisualizer.h"
+#include "ui/SpectrumResponse.h"
+
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -16,12 +17,13 @@ void AlternativeOriginalResponse() {
     int const left = std::min(static_cast<int>(at), 2);
     float const t = at - static_cast<float>(left);
     Near(SampleVisualizer(values, at),
-         std::lerp(values[static_cast<size_t>(left)], values[static_cast<size_t>(left + 1)],
-                   t * t * (3 - 2 * t)), 1e-6);
+         std::lerp(values[static_cast<size_t>(left)], values[static_cast<size_t>(left) + 1],
+                   t * t * (3 - 2 * t)),
+         1e-6);
   }
-  auto tuning = VisualizerDefaults(VisualizerMode::Alternative);
-  for (float height : {120.0f, 232.0f, 700.0f}) {
-    for (float level : {0.0f, 0.1f, 0.5f, 1.0f})
+  auto const tuning = VisualizerDefaults(VisualizerMode::Alternative);
+  for (float const height : {120.0f, 232.0f, 700.0f}) {
+    for (float const level : {0.0f, 0.1f, 0.5f, 1.0f})
       Near(VisualizerBarHeight(level, height, tuning),
            std::max(4.0f, (height - 4) * (0.04f + 0.96f * std::pow(level, 1.5f))), 1e-5);
   }
@@ -37,7 +39,7 @@ void SharedCalibrationAndTransition() {
   SetVisualizerExpansion(0);
   Near(RenderVisualizerTuning().fullness, 35, 1e-5);
   SetVisualizerExpansion(0.5f);
-  auto middle = RenderVisualizerTuning();
+  auto const middle = RenderVisualizerTuning();
   Near(middle.fullness, 37.5, 1e-5);
   Near(middle.rise, 17.5, 1e-5);
   Near(middle.width, 1.5, 1e-5);

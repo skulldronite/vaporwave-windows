@@ -1,0 +1,267 @@
+{
+  "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Decodeert AAC- en M4A-bestanden met de codecs die deel uitmaken van Windows."
+    ],
+    ["Decodes Ogg Vorbis files.", "Decodeert Ogg Vorbis-bestanden."],
+    ["Default", "Standaard"],
+    ["Default ({})", "Standaard ({})"],
+    ["Default Player", "Standaardspeler"],
+    ["Delete", "Verwijderen"],
+    ["Delete \"{}\"", "\"{}\" verwijderen"],
+    ["Delete \"{}\"?", "\"{}\" verwijderen?"],
+    ["Delete Permanently", "Permanent verwijderen"],
+    ["Delete Playlist", "Afspeellijst verwijderen"],
+    ["Delete Playlist?", "Afspeellijst verwijderen?"],
+    ["Delete Preset", "Preset verwijderen"],
+    ["Delete Track", "Nummer verwijderen"],
+    ["Delete Track?", "Nummer verwijderen?"],
+    ["Disc Number", "Schijfnummer"],
+    ["Disc {}", "Schijf {}"],
+    ["Discard", "Negeren"],
+    ["Discard Changes", "Wijzigingen negeren"],
+    ["Discard Changes?", "Wijzigingen negeren?"],
+    ["Discard changes?", "Wijzigingen negeren?"],
+    ["Dismiss Export Status", "Exportstatus sluiten"],
+    ["Done", "Klaar"],
+    ["Drag the handles or enter trim times as m:ss.mmm.", "Sleep de handvatten of voer knippunten in als m:ss.mmm."],
+    [
+      "Drag to move the picture, scroll or use the slider to zoom.",
+      "Sleep om de afbeelding te verplaatsen, scroll of gebruik de schuifregelaar om te zoomen."
+    ],
+    ["Drag to reorder", "Slepen om te herordenen"],
+    [
+      "Drag to reorder, or activate to enter Move mode.",
+      "Sleep om te herordenen of activeer om de Verplaatsmodus te starten."
+    ],
+    ["Drag to reorder, or use Alt+Up and Alt+Down.", "Sleep om te herordenen of gebruik Alt+Omhoog en Alt+Omlaag."],
+    ["Edit Playback Presets", "Afspeelpresets bewerken"],
+    ["Edit Track", "Nummer bewerken"],
+    ["Edit {}", "{} bewerken"],
+    [
+      "Editing is available for MP3, FLAC, M4A and WAV files.",
+      "Bewerken is beschikbaar voor MP3-, FLAC-, M4A- en WAV-bestanden."
+    ],
+    ["Editing this audio format is not supported.", "Het bewerken van dit audioformaat wordt niet ondersteund."],
+    ["Electronic", "Elektronisch"],
+    ["Embedded", "Ingebed"],
+    ["Enable Visualizer Tuning", "Visualizer-afstemming inschakelen"],
+    [
+      {"parts": [
+        "Encodes MP3 exports. The replaceable DLL, corresponding source and build instructions are included with ",
+        "the release."
+      ]},
+      "Codeert MP3-exports. De vervangbare DLL, de bijbehorende broncode en bouwinstructies zitten bij de release."
+    ],
+    ["Encodes lossless FLAC exports.", "Codeert verliesvrije FLAC-exports."],
+    ["Encoding is read-only.", "Coderen is alleen-lezen."],
+    ["End", "Einde"],
+    ["Enter Text", "Tekst invoeren"],
+    ["Enter a track title to continue.", "Voer een nummertitel in om door te gaan."],
+    ["Enter a valid trim range before exporting.", "Voer een geldig knipbereik in voordat je exporteert."],
+    ["Enter trim times as m:ss.mmm, or as seconds.", "Voer knippunten in als m:ss.mmm of in seconden."],
+    ["Equaliser", "Equalizer"],
+    ["Equaliser band {} Hz", "Equalizerband {} Hz"],
+    ["Equaliser on", "Equalizer aan"],
+    ["Equaliser preset: {}", "Equalizervoorinstelling: {}"],
+    [
+      "Every file is read again. This can take a minute for big libraries.",
+      "Elk bestand wordt opnieuw gelezen. Bij grote bibliotheken kan dit een minuut duren."
+    ],
+    ["Expand visualizer", "Visualizer uitvouwen"],
+    ["Export Audio", "Audio exporteren"],
+    [
+      "Export Audio supports mono and stereo tracks with a known duration.",
+      "Audio exporteren ondersteunt mono- en stereonummers met een bekende duur."
+    ],
+    ["Export cancelled", "Export geannuleerd"],
+    ["Export cancelled. The original is unchanged.", "Export geannuleerd. Het origineel is ongewijzigd."],
+    ["Exporting Audio", "Audio wordt geëxporteerd"],
+    ["Exporting... {:.0f}%", "Exporteren... {:.0f}%"],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. Original-format ",
+        "encoding is not available for this source."
+      ]},
+      {"parts": [
+        "FLAC behoudt je bewerkte audio in volle kwaliteit, maar kan een groter bestand opleveren. Coderen in ",
+        "het oorspronkelijke formaat is voor deze bron niet beschikbaar."
+      ]}
+    ],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. You can also keep the ",
+        "original MP3 format."
+      ]},
+      {"parts": [
+        "FLAC behoudt je bewerkte audio in volle kwaliteit, maar kan een groter bestand opleveren. Je kunt ook ",
+        "het oorspronkelijke MP3-formaat behouden."
+      ]}
+    ],
+    ["FX Studio", "FX Studio"],
+    ["Fall", "Daling"],
+    ["Fast modes", "Snelle modi"],
+    ["Favourite", "Favoriet"],
+    [
+      "Favourite a song from the Now Playing screen or its menu and it will show up here.",
+      "Maak een nummer favoriet via het scherm Now Playing of het bijbehorende menu en het verschijnt hier."
+    ],
+    ["Favourites", "Favorieten"],
+    [
+      "Fields must be single-line text of at most 65,536 bytes.",
+      "Velden moeten tekst van één regel zijn van maximaal 65.536 bytes."
+    ],
+    ["Flat", "Vlak"],
+    ["Flutter Reduction", "Flutterreductie"],
+    [
+      "Fonts that come with Windows. Vaporwave draws with them but does not include them.",
+      "Lettertypen die bij Windows horen. Vaporwave tekent ermee maar bevat ze niet."
+    ],
+    ["Format", "Formaat"],
+    ["Forward 5 seconds", "5 seconden vooruit"],
+    ["Fragmented MP4 editing is not supported.", "Het bewerken van gefragmenteerde MP4 wordt niet ondersteund."],
+    ["Full Screen", "Volledig scherm"],
+    ["Full Track", "Volledig nummer"],
+    ["Fullness", "Volheid"],
+    ["GENRE", "GENRE"],
+    ["Genre", "Genre"],
+    ["Genre Not Found", "Genre niet gevonden"],
+    ["Genres", "Genres"],
+    ["Go Back", "Terug"],
+    ["Go straight to your library when the app starts.", "Ga direct naar je bibliotheek wanneer de app start."],
+    ["Go to Album", "Ga naar album"],
+    ["Go to Artist", "Ga naar artiest"],
+    ["Go to artist: {}", "Ga naar artiest: {}"],
+    ["Hearted songs show up here", "Favoriete nummers verschijnen hier"],
+    ["Height", "Hoogte"],
+    ["Highest First", "Hoogste eerst"],
+    ["Incomplete or nonstandard WAV file.", "Onvolledig of niet-standaard WAV-bestand."],
+    ["Intro animation. Click or press Escape to skip.", "Introanimatie. Klik of druk op Escape om over te slaan."],
+    ["Invalid APE tag.", "Ongeldige APE-tag."],
+    ["Invalid FLAC header.", "Ongeldige FLAC-header."],
+    ["Invalid FLAC metadata block.", "Ongeldig FLAC-metagegevensblok."],
+    ["Invalid ID3 size.", "Ongeldige ID3-grootte."],
+    ["Invalid MP3 audio extent.", "Ongeldig MP3-audiobereik."],
+    ["Invalid MP4 box.", "Ongeldige MP4-box."],
+    ["Invalid WAV chunk.", "Ongeldige WAV-chunk."],
+    ["Invalid WAV padding.", "Ongeldige WAV-padding."],
+    ["Invalid audio payload.", "Ongeldige audiopayload."],
+    ["Invalid encoded audio sample.", "Ongeldig gecodeerd audiosample."],
+    ["Invalid processing block size.", "Ongeldige verwerkingsblokgrootte."],
+    ["Invalid recovery record.", "Ongeldig herstelrecord."],
+    ["It may have been deleted.", "Het is mogelijk verwijderd."],
+    ["It may have been removed from the library.", "Het is mogelijk uit de bibliotheek verwijderd."],
+    ["Jump To", "Ga naar"],
+    ["Jump to Letter", "Ga naar letter"],
+    ["Jump to {}", "Ga naar {}"],
+    ["Keep Editing", "Blijven bewerken"],
+    ["Keep Your Processed Audio", "Je verwerkte audio behouden"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "Beide houden. Gewijzigde instellingen gaan voor standaardwaarden en lijsten worden samengevoegd."
+    ],
+    ["Keep this PC's", "Die van deze pc houden"],
+    ["Keep {}", "{} behouden"],
+    ["Key {}", "Toets {}"],
+    ["Keyboard", "Toetsenbord"],
+    ["Keyboard shortcut: {}", "Sneltoets: {}"],
+    ["LIBRARY", "BIBLIOTHEEK"],
+    ["Language", "Taal"],
+    ["Last Copy", "Laatste kopie"],
+    ["Least First", "Minste eerst"],
+    ["Least Tracks", "Minste nummers"],
+    [
+      "Left-click to seek. Hold right-click and drag to pan when zoomed in.",
+      "Klik links om te zoeken. Houd rechts ingedrukt en sleep om te pannen tijdens het inzoomen."
+    ],
+    ["Length", "Lengte"],
+    ["Library", "Bibliotheek"],
+    ["Licenses", "Licenties"],
+    ["Licenses page", "Licentiepagina"],
+    ["Light", "Licht"],
+    ["Link Speed and Pitch", "Snelheid en toonhoogte koppelen"],
+    [
+      "Linked: Moving one slider moves the other. Click to unlink.",
+      "Gekoppeld: als je de ene schuifregelaar beweegt, beweegt de andere mee. Klik om te ontkoppelen."
+    ],
+    ["Links and directories cannot be edited.", "Koppelingen en mappen kunnen niet worden bewerkt."],
+    ["Load 200 more", "200 meer laden"],
+    ["Load {} more", "{} meer laden"],
+    ["Load {} more songs", "{} meer nummers laden"],
+    ["Local recovery storage unavailable", "Lokale herstelopslag niet beschikbaar"],
+    ["Longest First", "Langste eerst"],
+    ["Loop Selection", "Selectie herhalen"],
+    ["Lossless", "Verliesvrij"],
+    ["Lowest First", "Laagste eerst"],
+    ["Lyrics", "Songteksten"],
+    ["MP3 verification could not align encoder padding.", "De MP3-verificatie kon de encoderpadding niet uitlijnen."],
+    ["Make Vaporwave look and sound the way you like", "Laat Vaporwave eruitzien en klinken zoals jij wilt"],
+    ["Malformed audio container.", "Misvormde audiocontainer."],
+    ["Maximize", "Maximaliseren"],
+    ["Measuring...", "Meten..."],
+    ["Mellow", "Mellow"],
+    ["Menu", "Menu"],
+    ["Merge", "Samenvoegen"],
+    [
+      "Metadata preservation check failed. The original has not been changed.",
+      "De controle op behoud van metagegevens is mislukt. Het origineel is niet gewijzigd."
+    ],
+    ["Minimize", "Minimaliseren"],
+    ["Mono", "Mono"],
+    ["More", "Meer"],
+    ["Most First", "Meeste eerst"],
+    ["Most Played", "Meest afgespeeld"],
+    ["Most Tracks", "Meeste nummers"],
+    [
+      "Move mode: Up or Down to reorder. Press again to finish.",
+      "Verplaatsmodus: Omhoog of Omlaag om te herordenen. Druk nogmaals om te stoppen."
+    ],
+    [
+      "Move this audio file to the Recycle Bin and remove it from your library, queue and playlists?",
+      "Dit audiobestand naar de Prullenbak verplaatsen en uit je bibliotheek, wachtrij en afspeellijsten verwijderen?"
+    ],
+    ["Move to Recycle Bin", "Naar Prullenbak verplaatsen"],
+    ["Moving file to the Recycle Bin...", "Bestand wordt naar de Prullenbak verplaatst..."],
+    ["Music Folders", "Muziekmappen"],
+    ["Mute", "Dempen"],
+    ["Mute / Unmute", "Dempen / Dempen opheffen"],
+    ["Mute Preview", "Voorbeeld dempen"],
+    ["My equaliser presets", "Mijn equalizerpresets"],
+    ["My presets", "Mijn presets"],
+    ["My presets: {}", "Mijn presets: {}"],
+    ["Name", "Naam"],
+    ["Navigation", "Navigatie"],
+    ["Neighbour Blend", "Buurmenging"],
+    ["New Playlist", "Nieuwe afspeellijst"],
+    ["New Playlist...", "Nieuwe afspeellijst..."],
+    [
+      "New copy saved with local MP3 peak protection. Your original is unchanged.",
+      "Nieuwe kopie opgeslagen met lokale MP3-piekbescherming. Je origineel is ongewijzigd."
+    ],
+    ["New copy saved. Your original is unchanged.", "Nieuwe kopie opgeslagen. Je origineel is ongewijzigd."],
+    ["Newest First", "Nieuwste eerst"],
+    ["Next", "Volgende"],
+    ["Next Track", "Volgend nummer"],
+    ["Next song", "Volgend nummer"],
+    ["Nightcore", "Nightcore"],
+    ["No Favourites Yet", "Nog geen favorieten"],
+    ["No Lyrics for This Song", "Geen songtekst voor dit nummer"],
+    ["No Playlists Yet", "Nog geen afspeellijsten"],
+    ["No Songs Match", "Geen nummers gevonden"],
+    [
+      "No button was pressed. Choose a command to try again.",
+      "Er is geen knop ingedrukt. Kies een opdracht om het opnieuw te proberen."
+    ],
+    ["No changes yet.", "Nog geen wijzigingen."],
+    [
+      "No edits have been made. You can still save a lossless copy as FLAC or WAV.",
+      "Er zijn geen bewerkingen gedaan. Je kunt nog steeds een verliesvrije kopie opslaan als FLAC of WAV."
+    ],
+    ["No folders yet. Add the folder that holds your music.", "Nog geen mappen. Voeg de map met je muziek toe."],
+    ["No network tracks are waiting to be restored.", "Er wachten geen netwerknummers op herstel."],
+    ["No playable audio files found", "Geen afspeelbare audiobestanden gevonden"],
+    ["No playlists yet", "Nog geen afspeellijsten"],
+    ["Normal", "Normaal"]
+  ]
+}

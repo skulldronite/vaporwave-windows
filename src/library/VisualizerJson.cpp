@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "library/VisualizerJson.h"
+
 #include <algorithm>
 #include <cmath>
 
@@ -40,9 +41,14 @@ json Presets(const std::array<VisualizerPreset, 2>& presets) {
   for (auto const& preset : presets) {
     json views = json::array();
     for (auto const& v : preset.views)
-      views.push_back({{"height", v.height}, {"variation", v.variation}, {"rise", v.rise},
-          {"fall", v.fall}, {"flutter", v.flutter}, {"fullness", v.fullness},
-          {"blend", v.blend}, {"width", v.width}});
+      views.push_back({{"height", v.height},
+                       {"variation", v.variation},
+                       {"rise", v.rise},
+                       {"fall", v.fall},
+                       {"flutter", v.flutter},
+                       {"fullness", v.fullness},
+                       {"blend", v.blend},
+                       {"width", v.width}});
     result.push_back({{"bars", preset.bars}, {"views", views}});
   }
   return result;
@@ -55,21 +61,23 @@ void LoadVisualizer(const json& j, VisualizerPreferences& p) {
   if (j.contains("selected") && j["selected"].is_number_integer())
     p.selected = static_cast<VisualizerProfile>(std::clamp(j["selected"].get<int>(), 0, 1));
   if (j.contains("profiles")) LoadPresets(j["profiles"], p.profiles);
-  bool snapshot = j.contains("previous") && j["previous"].is_array()
-      && j["previous"].size() == 2;
-  if (snapshot) for (auto const& entry : j["previous"])
-    snapshot = snapshot && entry.is_object() && entry.contains("views")
-        && entry["views"].is_array() && entry["views"].size() == 2
-        && entry["views"][0].is_object() && entry["views"][1].is_object();
+  bool snapshot = j.contains("previous") && j["previous"].is_array() && j["previous"].size() == 2;
+  if (snapshot)
+    for (auto const& entry : j["previous"])
+      snapshot = snapshot && entry.is_object() && entry.contains("views") &&
+                 entry["views"].is_array() && entry["views"].size() == 2 &&
+                 entry["views"][0].is_object() && entry["views"][1].is_object();
   if (snapshot) {
     LoadPresets(j["previous"], p.previous);
     p.hasPrevious = true;
   }
 }
-json SaveVisualizer(const VisualizerPreferences& p) {
-  json j{{"enabled", p.enabled}, {"edited", p.edited},
-         {"selected", static_cast<int>(p.selected)}, {"profiles", Presets(p.profiles)}};
-  if (p.hasPrevious) j["previous"] = Presets(p.previous);
+json SaveVisualizer(const VisualizerPreferences& preferences) {
+  json j{{"enabled", preferences.enabled},
+         {"edited", preferences.edited},
+         {"selected", static_cast<int>(preferences.selected)},
+         {"profiles", Presets(preferences.profiles)}};
+  if (preferences.hasPrevious) j["previous"] = Presets(preferences.previous);
   return j;
 }
 }  // namespace vw

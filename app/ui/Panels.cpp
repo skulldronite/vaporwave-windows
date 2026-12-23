@@ -2,12 +2,13 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/Panels.h"
 
+#include "audio/Dsp.h"
 #include "core/Anim.h"
 #include "core/App.h"
-#include "audio/Dsp.h"
-#include "ui/VisualizerTuning.h"
 #include "ui/NetworkVisualizer.h"
+#include "ui/VisualizerTuning.h"
 #include "ui/VisualizerTuningControls.h"
+#include "util/I18n.h"
 #include "util/Text.h"
 
 #include <algorithm>
@@ -175,8 +176,9 @@ void Spectrum::arrange(Rect rect) {
   if (barCount() != bars) {
     std::vector<float> levels(static_cast<size_t>(bars));
     for (int i = 0; i < bars; ++i) {
-      float const at = (static_cast<float>(i) + 0.5f)
-          * static_cast<float>(barCount()) / static_cast<float>(bars) - 0.5f;
+      float const at = (static_cast<float>(i) + 0.5f) * static_cast<float>(barCount()) /
+                           static_cast<float>(bars) -
+                       0.5f;
       levels[static_cast<size_t>(i)] = SampleVisualizer(m_level, at);
     }
     m_level = std::move(levels);
@@ -185,58 +187,67 @@ void Spectrum::arrange(Rect rect) {
     m_networkFilter.assign(m_level.size(), 0);
   int const measured = mode == VisualizerMode::Resonance ? 256 : 24;
   m_samples.resize(static_cast<size_t>(measured), 0);
-  a11y.description = std::format(L"{} displayed bars; {} measured frequency ranges", bars, measured);
+  a11y.description = Fmt(L"{} displayed bars; {} measured frequency ranges", bars, measured);
   m_mode = mode;
 }
 void Spectrum::paint(Painter& p) {
   double const now = FrameTimeMs();
-  float const dt = m_last > 0
-      ? static_cast<float>(std::clamp((now - m_last) / 1000.0, 0.0, 0.1)) : 0.016f;
+  float const dt =
+      m_last > 0 ? static_cast<float>(std::clamp((now - m_last) / 1000.0, 0.0, 0.1)) : 0.016f;
   m_last = now;
   auto const mode = LiveVisualizerMode();
-  if (mode != m_mode || barCount() != VisualizerBarCount(
-          VisualizerPreviewWidth(), LiveVisualizerPreset().bars)) arrange(m_bounds);
+  if (mode != m_mode ||
+      barCount() != VisualizerBarCount(VisualizerPreviewWidth(), LiveVisualizerPreset().bars))
+    arrange(m_bounds);
   int const bars = barCount();
   if (bars == 0) return;
   bool const network = mode == VisualizerMode::Resonance;
   bool const playing = HasCtl() && Ctl().audio.playing();
   auto& spec = m_samples;
   if (HasCtl()) {
-    if (network) Ctl().audio.networkSpectrum(spec.data(), static_cast<int>(spec.size()));
-    else Ctl().audio.spectrum(spec.data(), static_cast<int>(spec.size()));
-  } else std::fill(spec.begin(), spec.end(), 0.0f);
+    if (network)
+      Ctl().audio.networkSpectrum(spec.data(), static_cast<int>(spec.size()));
+    else
+      Ctl().audio.spectrum(spec.data(), static_cast<int>(spec.size()));
+  } else
+    std::ranges::fill(spec, 0.0f);
   auto const tuning = RenderVisualizerTuning();
   auto const& pal = Pal();
   float const slot = m_bounds.w / static_cast<float>(bars), bw = std::max(1.0f, slot - 4);
   bool moving = false;
   p.pushClip(localBounds());
   for (int i = 0; i < bars; ++i) {
-    float const position = (static_cast<float>(i) + 0.5f)
-        * static_cast<float>(spec.size()) / static_cast<float>(bars) - 0.5f;
-    float const source = network
-        ? NetworkBlendedLevel(spec, i, bars, tuning.blend, tuning.width)
-        : SampleVisualizer(spec, position);
+    float const position = (static_cast<float>(i) + 0.5f) * static_cast<float>(spec.size()) /
+                               static_cast<float>(bars) -
+                           0.5f;
+    float const source = network ? NetworkBlendedLevel(spec, i, bars, tuning.blend, tuning.width)
+                                 : SampleVisualizer(spec, position);
     float const raw = playing ? std::pow(std::clamp(source, 0.0f, 1.0f), 1.15f) : 0;
-    float const target = network
-        ? NetworkFlutter(m_networkFilter[static_cast<size_t>(i)], raw, dt, tuning.flutter) : raw;
+    float const target =
+        network ? NetworkFlutter(m_networkFilter[static_cast<size_t>(i)], raw, dt, tuning.flutter)
+                : raw;
     m_networkFilter[static_cast<size_t>(i)] = target;
     auto& level = m_level[static_cast<size_t>(i)];
     level = VisualizerEnvelope(level, target, dt, tuning);
-    if (std::abs(target - level) < 0.003f) level = target;
-    else moving = true;
+    if (std::abs(target - level) < 0.003f)
+      level = target;
+    else
+      moving = true;
     float const bh = network ? NetworkHeight(level, m_bounds.h, tuning.fullness)
-                            : VisualizerBarHeight(level, m_bounds.h, tuning);
+                             : VisualizerBarHeight(level, m_bounds.h, tuning);
     float const across = static_cast<float>(i) / static_cast<float>(bars - 1);
     bool const gradients = !HasCtl() || Ctl().user.settings.visualizerGradients;
     Color const ink = gradients ? Mix(pal.primary, pal.secondary, across)
-        : Mix(pal.primary, across < 0.5f ? Rgb(0x000000) : Rgb(0xFFFFFF),
-              0.06f * std::abs(2 * across - 1));
+                                : Mix(pal.primary, across < 0.5f ? Rgb(0x000000) : Rgb(0xFFFFFF),
+                                      0.06f * std::abs(2 * across - 1));
     p.fillRound(Rect{.x = slot * static_cast<float>(i) + 2, .y = m_bounds.h - bh, .w = bw, .h = bh},
                 3, WithAlpha(ink, 0.9f * (0.45f + 0.55f * level)));
   }
   p.popClip();
-  if (moving || playing) H()->requestFrameAfter(kSpectrumFrameMs);
-  else m_last = 0;
+  if (moving || playing)
+    H()->requestFrameAfter(kSpectrumFrameMs);
+  else
+    m_last = 0;
 }
 float WrapRow::flow(float w, bool place) {
   float x = 0, y = 0, lineH = 0;

@@ -1,0 +1,276 @@
+{
+  "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Decodifică fișiere AAC și M4A cu codecurile incluse în Windows."
+    ],
+    ["Decodes Ogg Vorbis files.", "Decodifică fișiere Ogg Vorbis."],
+    ["Default", "Implicit"],
+    ["Default ({})", "Implicit ({})"],
+    ["Default Player", "Player implicit"],
+    ["Delete", "Șterge"],
+    ["Delete \"{}\"", "Șterge „{}”"],
+    ["Delete \"{}\"?", "Ștergi „{}”?"],
+    ["Delete Permanently", "Șterge definitiv"],
+    ["Delete Playlist", "Șterge lista de redare"],
+    ["Delete Playlist?", "Ștergi lista de redare?"],
+    ["Delete Preset", "Șterge presetarea"],
+    ["Delete Track", "Șterge piesa"],
+    ["Delete Track?", "Ștergi piesa?"],
+    ["Disc Number", "Numărul discului"],
+    ["Disc {}", "Discul {}"],
+    ["Discard", "Renunță"],
+    ["Discard Changes", "Renunță la modificări"],
+    ["Discard Changes?", "Renunți la modificări?"],
+    ["Discard changes?", "Renunți la modificări?"],
+    ["Dismiss Export Status", "Închide starea exportării"],
+    ["Done", "Gata"],
+    [
+      "Drag the handles or enter trim times as m:ss.mmm.",
+      "Trage de mânere sau introdu duratele de tăiere în formatul m:ss.mmm."
+    ],
+    [
+      "Drag to move the picture, scroll or use the slider to zoom.",
+      "Trage pentru a muta imaginea, derulează sau folosește glisorul pentru zoom."
+    ],
+    ["Drag to reorder", "Trage pentru a reordona"],
+    [
+      "Drag to reorder, or activate to enter Move mode.",
+      "Trage pentru a reordona sau activează pentru a intra în modul de mutare."
+    ],
+    ["Drag to reorder, or use Alt+Up and Alt+Down.", "Trage pentru a reordona sau folosește Alt+Sus și Alt+Jos."],
+    ["Edit Playback Presets", "Editează presetările de redare"],
+    ["Edit Track", "Editează piesa"],
+    ["Edit {}", "Editează {}"],
+    [
+      "Editing is available for MP3, FLAC, M4A and WAV files.",
+      "Editarea este disponibilă pentru fișiere MP3, FLAC, M4A și WAV."
+    ],
+    ["Editing this audio format is not supported.", "Editarea acestui format audio nu este acceptată."],
+    ["Electronic", "Electronică"],
+    ["Embedded", "Încorporat"],
+    ["Enable Visualizer Tuning", "Activează reglajul vizualizării"],
+    [
+      {"parts": [
+        "Encodes MP3 exports. The replaceable DLL, corresponding source and build instructions are included with ",
+        "the release."
+      ]},
+      {"parts": [
+        "Codifică exporturile MP3. DLL-ul înlocuibil, codul sursă corespunzător și instrucțiunile de compilare ",
+        "sunt incluse în versiune."
+      ]}
+    ],
+    ["Encodes lossless FLAC exports.", "Codifică exporturile FLAC fără pierderi."],
+    ["Encoding is read-only.", "Codificarea este doar în citire."],
+    ["End", "Sfârșit"],
+    ["Enter Text", "Introdu text"],
+    ["Enter a track title to continue.", "Introdu un titlu de piesă pentru a continua."],
+    ["Enter a valid trim range before exporting.", "Introdu un interval de tăiere valid înainte de exportare."],
+    ["Enter trim times as m:ss.mmm, or as seconds.", "Introdu duratele de tăiere în formatul m:ss.mmm sau în secunde."],
+    ["Equaliser", "Egalizator"],
+    ["Equaliser band {} Hz", "Banda egalizatorului {} Hz"],
+    ["Equaliser on", "Egalizator activat"],
+    ["Equaliser preset: {}", "Presetare egalizator: {}"],
+    [
+      "Every file is read again. This can take a minute for big libraries.",
+      "Fiecare fișier este citit din nou. Pentru biblioteci mari poate dura un minut."
+    ],
+    ["Expand visualizer", "Extinde vizualizarea"],
+    ["Export Audio", "Exportă audio"],
+    [
+      "Export Audio supports mono and stereo tracks with a known duration.",
+      "Exportul audio acceptă piese mono și stereo cu durată cunoscută."
+    ],
+    ["Export cancelled", "Exportarea a fost anulată"],
+    ["Export cancelled. The original is unchanged.", "Exportarea a fost anulată. Originalul nu s-a modificat."],
+    ["Exporting Audio", "Se exportă audio"],
+    ["Exporting... {:.0f}%", "Se exportă... {:.0f} %"],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. Original-format ",
+        "encoding is not available for this source."
+      ]},
+      {"parts": [
+        "FLAC păstrează sunetul editat la calitate maximă, dar poate produce un fișier mai mare. Codificarea în ",
+        "formatul original nu este disponibilă pentru această sursă."
+      ]}
+    ],
+    [
+      {"parts": [
+        "FLAC preserves your edited audio at full quality, but may create a larger file. You can also keep the ",
+        "original MP3 format."
+      ]},
+      {"parts": [
+        "FLAC păstrează sunetul editat la calitate maximă, dar poate produce un fișier mai mare. Poți păstra și ",
+        "formatul MP3 original."
+      ]}
+    ],
+    ["FX Studio", "FX Studio"],
+    ["Fall", "Cădere"],
+    ["Fast modes", "Moduri rapide"],
+    ["Favourite", "Favorită"],
+    [
+      "Favourite a song from the Now Playing screen or its menu and it will show up here.",
+      "Marchează o melodie ca favorită din ecranul Now Playing sau din meniul ei și va apărea aici."
+    ],
+    ["Favourites", "Favorite"],
+    [
+      "Fields must be single-line text of at most 65,536 bytes.",
+      "Câmpurile trebuie să fie text pe o singură linie, de cel mult 65.536 de octeți."
+    ],
+    ["Flat", "Plat"],
+    ["Flutter Reduction", "Reducerea fluctuațiilor"],
+    [
+      "Fonts that come with Windows. Vaporwave draws with them but does not include them.",
+      "Fonturi livrate cu Windows. Vaporwave desenează cu ele, dar nu le include."
+    ],
+    ["Format", "Format"],
+    ["Forward 5 seconds", "Înainte 5 secunde"],
+    ["Fragmented MP4 editing is not supported.", "Editarea MP4 fragmentat nu este acceptată."],
+    ["Full Screen", "Ecran complet"],
+    ["Full Track", "Întreaga piesă"],
+    ["Fullness", "Plinătate"],
+    ["GENRE", "GEN"],
+    ["Genre", "Gen"],
+    ["Genre Not Found", "Genul nu a fost găsit"],
+    ["Genres", "Genuri"],
+    ["Go Back", "Mergi înapoi"],
+    ["Go straight to your library when the app starts.", "Mergi direct la bibliotecă la pornirea aplicației."],
+    ["Go to Album", "Mergi la album"],
+    ["Go to Artist", "Mergi la artist"],
+    ["Go to artist: {}", "Mergi la artist: {}"],
+    ["Hearted songs show up here", "Melodiile marcate ca favorite apar aici"],
+    ["Height", "Înălțime"],
+    ["Highest First", "Cele mai mari mai întâi"],
+    ["Incomplete or nonstandard WAV file.", "Fișier WAV incomplet sau nestandard."],
+    ["Intro animation. Click or press Escape to skip.", "Animație de intro. Fă clic sau apasă Escape pentru a o sări."],
+    ["Invalid APE tag.", "Etichetă APE nevalidă."],
+    ["Invalid FLAC header.", "Antet FLAC nevalid."],
+    ["Invalid FLAC metadata block.", "Bloc de metadate FLAC nevalid."],
+    ["Invalid ID3 size.", "Dimensiune ID3 nevalidă."],
+    ["Invalid MP3 audio extent.", "Interval audio MP3 nevalid."],
+    ["Invalid MP4 box.", "Box MP4 nevalid."],
+    ["Invalid WAV chunk.", "Bloc WAV nevalid."],
+    ["Invalid WAV padding.", "Completare WAV nevalidă."],
+    ["Invalid audio payload.", "Date audio nevalide."],
+    ["Invalid encoded audio sample.", "Eșantion audio codificat nevalid."],
+    ["Invalid processing block size.", "Dimensiune nevalidă a blocului de procesare."],
+    ["Invalid recovery record.", "Înregistrare de restaurare nevalidă."],
+    ["It may have been deleted.", "Este posibil să fi fost ștearsă."],
+    ["It may have been removed from the library.", "Este posibil să fi fost eliminată din bibliotecă."],
+    ["Jump To", "Salt la"],
+    ["Jump to Letter", "Salt la literă"],
+    ["Jump to {}", "Salt la {}"],
+    ["Keep Editing", "Continuă editarea"],
+    ["Keep Your Processed Audio", "Păstrează sunetul procesat"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "Păstrați ambele. Setările modificate au prioritate față de cele implicite, iar listele se unesc."
+    ],
+    ["Keep this PC's", "Păstrează de pe acest PC"],
+    ["Keep {}", "Păstrează {}"],
+    ["Key {}", "Tasta {}"],
+    ["Keyboard", "Tastatură"],
+    ["Keyboard shortcut: {}", "Comandă rapidă: {}"],
+    ["LIBRARY", "BIBLIOTECĂ"],
+    ["Language", "Limbă"],
+    ["Last Copy", "Ultima copie"],
+    ["Least First", "Cele mai puține mai întâi"],
+    ["Least Tracks", "Cele mai puține piese"],
+    [
+      "Left-click to seek. Hold right-click and drag to pan when zoomed in.",
+      "Clic stânga pentru a căuta. Ține apăsat clic dreapta și trage pentru a deplasa când e mărit."
+    ],
+    ["Length", "Durată"],
+    ["Library", "Bibliotecă"],
+    ["Licenses", "Licențe"],
+    ["Licenses page", "Pagina licențelor"],
+    ["Light", "Luminos"],
+    ["Link Speed and Pitch", "Leagă viteza și înălțimea"],
+    [
+      "Linked: Moving one slider moves the other. Click to unlink.",
+      "Legate: când muți una, se mută și cealaltă. Fă clic pentru a le dezlega."
+    ],
+    ["Links and directories cannot be edited.", "Linkurile și directoarele nu pot fi editate."],
+    ["Load 200 more", "Încarcă încă 200"],
+    ["Load {} more", "Încarcă încă {}"],
+    ["Load {} more songs", "Încarcă încă {} de melodii"],
+    ["Local recovery storage unavailable", "Stocarea locală pentru recuperare nu este disponibilă"],
+    ["Longest First", "Cele mai lungi mai întâi"],
+    ["Loop Selection", "Repetă selecția"],
+    ["Lossless", "Fără pierderi"],
+    ["Lowest First", "Cele mai mici mai întâi"],
+    ["Lyrics", "Versuri"],
+    [
+      "MP3 verification could not align encoder padding.",
+      "Verificarea MP3 nu a putut ajusta completarea codificatorului."
+    ],
+    ["Make Vaporwave look and sound the way you like", "Fă ca Vaporwave să arate și să sune cum vrei tu"],
+    ["Malformed audio container.", "Container audio malformat."],
+    ["Maximize", "Maximizează"],
+    ["Measuring...", "Se măsoară..."],
+    ["Mellow", "Mellow"],
+    ["Menu", "Meniu"],
+    ["Merge", "Îmbină"],
+    [
+      "Metadata preservation check failed. The original has not been changed.",
+      "Verificarea păstrării metadatelor a eșuat. Originalul nu a fost modificat."
+    ],
+    ["Minimize", "Minimizează"],
+    ["Mono", "Mono"],
+    ["More", "Mai multe"],
+    ["Most First", "Cele mai multe mai întâi"],
+    ["Most Played", "Cele mai redate"],
+    ["Most Tracks", "Cele mai multe piese"],
+    [
+      "Move mode: Up or Down to reorder. Press again to finish.",
+      "Mod de mutare: Sus sau Jos pentru a reordona. Apasă din nou pentru a ieși."
+    ],
+    [
+      "Move this audio file to the Recycle Bin and remove it from your library, queue and playlists?",
+      "Muți acest fișier audio în Coșul de reciclare și îl elimini din bibliotecă, coadă și listele de redare?"
+    ],
+    ["Move to Recycle Bin", "Mută în Coșul de reciclare"],
+    ["Moving file to the Recycle Bin...", "Se mută fișierul în Coșul de reciclare..."],
+    ["Music Folders", "Foldere de muzică"],
+    ["Mute", "Dezactivează sunetul"],
+    ["Mute / Unmute", "Dezactivează / Activează sunetul"],
+    ["Mute Preview", "Dezactivează sunetul previzualizării"],
+    ["My equaliser presets", "Presetările mele de egalizator"],
+    ["My presets", "Presetările mele"],
+    ["My presets: {}", "Presetările mele: {}"],
+    ["Name", "Nume"],
+    ["Navigation", "Navigare"],
+    ["Neighbour Blend", "Amestec cu vecinii"],
+    ["New Playlist", "Listă de redare nouă"],
+    ["New Playlist...", "Listă de redare nouă..."],
+    [
+      "New copy saved with local MP3 peak protection. Your original is unchanged.",
+      "Copie nouă salvată cu protecție locală a vârfurilor MP3. Originalul tău nu s-a modificat."
+    ],
+    ["New copy saved. Your original is unchanged.", "Copie nouă salvată. Originalul tău nu s-a modificat."],
+    ["Newest First", "Cele mai noi mai întâi"],
+    ["Next", "Următoarea"],
+    ["Next Track", "Piesa următoare"],
+    ["Next song", "Melodia următoare"],
+    ["Nightcore", "Nightcore"],
+    ["No Favourites Yet", "Încă nu ai favorite"],
+    ["No Lyrics for This Song", "Nu există versuri pentru această melodie"],
+    ["No Playlists Yet", "Încă nu ai liste de redare"],
+    ["No Songs Match", "Nicio melodie nu se potrivește"],
+    [
+      "No button was pressed. Choose a command to try again.",
+      "Nu a fost apăsat niciun buton. Alege o comandă pentru a încerca din nou."
+    ],
+    ["No changes yet.", "Încă nicio modificare."],
+    [
+      "No edits have been made. You can still save a lossless copy as FLAC or WAV.",
+      "Nu s-a făcut nicio editare. Poți totuși salva o copie fără pierderi în format FLAC sau WAV."
+    ],
+    ["No folders yet. Add the folder that holds your music.", "Încă niciun folder. Adaugă folderul cu muzica ta."],
+    ["No network tracks are waiting to be restored.", "Nicio piesă din rețea nu așteaptă să fie restaurată."],
+    ["No playable audio files found", "Nu s-au găsit fișiere audio redabile"],
+    ["No playlists yet", "Încă nu ai liste de redare"],
+    ["Normal", "Normală"]
+  ]
+}

@@ -5,6 +5,7 @@
 #include "ui/Automation.h"
 #include "ui/Controls.h"
 #include "ui/Icons.h"
+#include "util/I18n.h"
 #include "util/Text.h"
 
 #include <algorithm>
@@ -17,8 +18,8 @@ class HistoryRemove : public IconButton {
   explicit HistoryRemove(std::function<void()> fn)
       : IconButton(icon::Close, 10, 28, std::move(fn), false, L"Segoe Fluent Icons") {
     focusable = false;
-    a11y.name = L"Remove";
-    tooltip = L"Remove";
+    a11y.name = Tr(L"Remove");
+    tooltip = Tr(L"Remove");
   }
   bool pointer(const PointerEvent& e) override {
     if (e.button != 1) return false;
@@ -108,7 +109,7 @@ SearchHistory::SearchHistory() : Stack(true) {
   spacing = 2;
   cross = Align::Stretch;
   a11y.role = Role::List;
-  a11y.name = L"Recent Searches";
+  a11y.name = Tr(L"Recent Searches");
 }
 
 void SearchHistory::refresh(const std::vector<std::string>& history) {
@@ -123,7 +124,7 @@ void SearchHistory::refresh(const std::vector<std::string>& history) {
   TextStyle style;
   style.size = 12;
   style.weight = 650;
-  auto const head = std::make_shared<Label>(L"Recent Searches", style, true);
+  auto const head = std::make_shared<Label>(Tr(L"Recent Searches"), style, true);
   head->margin = Insets(12, 6, 12, 4);
   add(head);
   for (auto const& query : m_shown) {

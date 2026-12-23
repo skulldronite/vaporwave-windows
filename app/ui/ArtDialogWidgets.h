@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
-#include "ui/Panels.h"
 #include "gfx/Image.h"
+#include "ui/Panels.h"
+
 #include <algorithm>
 
 namespace cr::art_detail {
@@ -51,6 +52,6 @@ inline std::shared_ptr<Stack> ButtonRow(const std::vector<std::shared_ptr<Button
 
 void ShowCropper(uint64_t pid, const std::wstring& file);
 void ShowImageCropper(const std::wstring& file,
-                     std::function<void(const DecodedImage&, float, float, float)> use,
-                     std::function<void()> cancel);
+                      std::function<void(const DecodedImage&, float, float, float)> use,
+                      std::function<void()> cancel);
 }  // namespace cr::art_detail

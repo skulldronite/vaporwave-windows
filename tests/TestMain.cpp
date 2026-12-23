@@ -72,6 +72,7 @@ int Run(std::string_view selected) {
     std::span<const Case> (*cases)() = nullptr;
   };
   const Suite suites[] = {{.name = "queue", .cases = QueueCases},
+                          {.name = "backup", .cases = BackupCases},
                           {.name = "userdata", .cases = UserDataCases},
                           {.name = "library", .cases = LibraryCases},
                           {.name = "text-lyrics", .cases = TextLyricsCases},
@@ -91,10 +92,13 @@ int Run(std::string_view selected) {
                           {.name = "export-audio", .cases = ExportAudioCases},
                           {.name = "ui", .cases = UiCases},
                           {.name = "input-devices", .cases = InputDeviceCases},
+                          {.name = "pad-input", .cases = PadInputCases},
                           {.name = "appearance", .cases = AppearanceCases},
                           {.name = "storage-pages", .cases = StoragePageCases},
                           {.name = "player-controls", .cases = PlayerControlCases},
                           {.name = "fields", .cases = FieldCases},
+                          {.name = "i18n", .cases = I18nCases},
+                          {.name = "language-ui", .cases = LanguageUiCases},
                           {.name = "fx-motion", .cases = FxMotionCases},
                           {.name = "lyric-motion", .cases = LyricMotionCases},
                           {.name = "spectrum-detail", .cases = SpectrumDetailCases},

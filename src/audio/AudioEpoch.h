@@ -27,9 +27,13 @@ class AudioEpochMailbox {
   }
   bool tryRead(AudioEpoch& value) const {
     uint64_t const before = m_sequence.load();
-    if (before & 1) return false;
-    AudioEpoch snapshot{m_generation.load(), m_start.load(), m_seekId.load(),
-                        m_serial.load(),     m_eof.load(),   m_base.load()};
+    if ((before & 1U) != 0u) return false;
+    AudioEpoch const snapshot{.generation = m_generation.load(),
+                              .start = m_start.load(),
+                              .seekId = m_seekId.load(),
+                              .serial = m_serial.load(),
+                              .eof = m_eof.load(),
+                              .base = m_base.load()};
     if (m_sequence.load() != before) return false;
     value = snapshot;
     return true;

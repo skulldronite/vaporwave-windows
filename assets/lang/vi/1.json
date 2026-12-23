@@ -1,0 +1,308 @@
+{
+  "strings": [
+    [
+      "\"{}\" will be deleted. Your songs stay in the library.",
+      "\"{}\" sẽ bị xóa. Các bài hát của bạn vẫn còn trong thư viện."
+    ],
+    ["(missing file)", "(tệp bị thiếu)"],
+    ["+ Add key", "+ Thêm phím"],
+    ["A cleared field did not save correctly.", "Trường đã xóa trống chưa được lưu đúng cách."],
+    [
+      "A file already exists at the original location. Nothing was overwritten.",
+      "Đã có một tệp ở vị trí gốc. Không có gì bị ghi đè."
+    ],
+    ["A music player for your own audio files", "Trình phát nhạc cho các tệp âm thanh của riêng bạn"],
+    ["A playlist with that name already exists", "Đã có danh sách phát với tên đó"],
+    ["A to Z", "A đến Z"],
+    ["ALBUM", "Album"],
+    ["ARTIST", "Nghệ sĩ"],
+    ["Accent Colour", "Màu nhấn"],
+    ["Add Folder", "Thêm thư mục"],
+    ["Add Music Folder", "Thêm thư mục nhạc"],
+    ["Add a key for {}", "Thêm phím cho {}"],
+    ["Add some music to your library first.", "Hãy thêm nhạc vào thư viện của bạn trước."],
+    ["Add some songs first", "Hãy thêm một số bài hát trước"],
+    [
+      "Add the folder that holds your music, or drop audio files onto the window.",
+      "Thêm một thư mục có nhạc, hoặc thả tệp âm thanh vào cửa sổ."
+    ],
+    ["Add to Favourites", "Thêm vào mục yêu thích"],
+    ["Add to Playlist", "Thêm vào danh sách phát"],
+    ["Add to Queue", "Thêm vào hàng đợi"],
+    [
+      "Add your music folder in Settings and your library will fill in.",
+      "Thêm thư mục nhạc của bạn trong Cài đặt và thư viện sẽ có nội dung."
+    ],
+    ["Added to queue", "Đã thêm vào hàng đợi"],
+    ["Added to queue: {} song|Added to queue: {} songs", ["Đã thêm vào hàng đợi: {} bài hát"]],
+    ["Added to the queue", "Đã thêm vào hàng đợi"],
+    ["Added to {}", "Đã thêm vào {}"],
+    ["Album", "Album"],
+    ["Album Art Colours", "Màu bìa"],
+    ["Album Art Colours on the Player Bar", "Dùng màu bìa trên thanh trình phát"],
+    ["Album Artist", "Nghệ sĩ album"],
+    ["Album Not Found", "Không tìm thấy album"],
+    ["Album Order", "Thứ tự album"],
+    ["Albums", "Album"],
+    ["All Songs", "Tất cả bài hát"],
+    ["All artwork cache cleared", "Đã xóa sạch bộ nhớ đệm bìa"],
+    ["All files", "Tất cả tệp"],
+    ["Already in {}", "Đã có trong {}"],
+    ["Alternative", "Thay thế"],
+    [
+      "An audio export is already running. Wait for it or cancel it first.",
+      "Đang xuất âm thanh. Hãy đợi cho xong, hoặc hủy trước."
+    ],
+    [
+      "An audio export is already running. You can cancel it below the search bar.",
+      "Đang xuất âm thanh. Bạn có thể hủy bên dưới ô tìm kiếm."
+    ],
+    ["Appearance", "Giao diện"],
+    ["Artist", "Nghệ sĩ"],
+    ["Artist Not Found", "Không tìm thấy nghệ sĩ"],
+    ["Artist album sections", "Phần album của nghệ sĩ"],
+    ["Artist albums", "Album của nghệ sĩ"],
+    ["Artists", "Nghệ sĩ"],
+    ["Artwork Cache", "Bộ nhớ đệm bìa"],
+    ["Artwork preservation check failed.", "Kiểm tra bảo toàn bìa không thành công."],
+    ["Artwork verification failed.", "Xác minh bìa không thành công."],
+    ["Audio Copy", "Bản sao âm thanh"],
+    ["Audio Export Progress", "Tiến trình xuất âm thanh"],
+    ["Audio Files", "Tệp âm thanh"],
+    ["Audio copy saved", "Đã lưu bản sao âm thanh"],
+    ["Audio file", "Tệp âm thanh"],
+    [
+      "Audio preservation check failed. The original has not been changed.",
+      "Kiểm tra bảo toàn âm thanh không thành công. Tệp gốc không thay đổi."
+    ],
+    ["Audio processing produced an invalid sample.", "Quá trình xử lý âm thanh tạo ra mẫu không hợp lệ."],
+    ["Audio verification failed.", "Xác minh âm thanh không thành công."],
+    ["Back", "Quay lại"],
+    ["Back / Cancel", "Quay lại / Hủy"],
+    ["Back 5 seconds", "Tua lùi 5 giây"],
+    ["Back Up...", "Sao lưu..."],
+    ["Back to Queue", "Quay lại hàng đợi"],
+    ["Backing Up", "Đang sao lưu"],
+    ["Backspace", "Backspace"],
+    ["Backup", "Sao lưu"],
+    ["Backup restored.", "Đã khôi phục bản sao lưu."],
+    ["Backup restored. Songs not found on this PC: {}", "Đã khôi phục. Số bài hát không tìm thấy trên máy này: {}"],
+    ["Backup saved.", "Đã lưu bản sao lưu."],
+    ["Bars", "Cột"],
+    ["Bass Boost", "Tăng âm trầm"],
+    ["Blend Width", "Độ rộng pha trộn"],
+    [
+      "Blend colours across the visualizer. Turn off to use shades of your accent colour.",
+      "Pha trộn màu trên toàn bộ hình ảnh âm thanh. Khi tắt, các sắc độ của màu nhấn sẽ được dùng."
+    ],
+    ["Cache: Unlimited", "Bộ nhớ đệm: Không giới hạn"],
+    ["Cache: {}", "Bộ nhớ đệm: {}"],
+    ["Cached artwork size", "Kích thước bộ nhớ đệm bìa"],
+    [
+      "Cached artwork will be rebuilt as you browse. Your music, library, playlists and settings are kept.",
+      {"parts": [
+        "Bìa đã lưu đệm sẽ được tạo lại khi bạn duyệt. Nhạc, thư viện, danh sách phát và cài đặt của bạn được ",
+        "giữ nguyên."
+      ]}
+    ],
+    ["Cancel", "Hủy"],
+    ["Cancel Export", "Hủy xuất"],
+    ["Cancelling export...", "Đang hủy xuất..."],
+    ["Change Artwork", "Đổi bìa"],
+    ["Change Artwork...", "Đổi bìa..."],
+    ["Change button for {}", "Đổi nút cho {}"],
+    ["Changes are saved into the audio file.", "Các thay đổi được lưu vào tệp âm thanh."],
+    [
+      {"parts": [
+        "Changes take effect when you choose Save. Player-only bindings keep their context; text fields and ",
+        "control navigation remain protected."
+      ]},
+      {"parts": [
+        "Các thay đổi sẽ có hiệu lực khi bạn chọn Lưu. Các phím gán riêng cho trình phát giữ nguyên phạm vi ban ",
+        "đầu, còn trường văn bản và điều hướng bằng tay cầm vẫn được bảo vệ."
+      ]}
+    ],
+    [
+      "Changes tempo and pitch without changing the other.",
+      "Đổi nhịp độ hoặc cao độ mà không ảnh hưởng đến cái còn lại."
+    ],
+    ["Channels", "Kênh"],
+    ["Check the trim range, channel count, speed and pitch.", "Kiểm tra phạm vi cắt, số kênh, tốc độ và cao độ."],
+    ["Checking MP3 Peaks", "Đang kiểm tra đỉnh MP3"],
+    ["Checking MP3 peaks...", "Đang kiểm tra đỉnh MP3..."],
+    ["Choose Mellow or Slowed", "Chọn Mellow hoặc Chậm"],
+    ["Choose Rush or Nightcore", "Chọn Rush hoặc Nightcore"],
+    ["Choose Vaporwave for audio files in Windows.", "Chọn Vaporwave cho các tệp âm thanh trong Windows."],
+    ["Choose What to Keep", "Chọn mục cần giữ"],
+    [
+      {"parts": [
+        "Choose a command, then press the button you want for it. If that button already has a job, the two ",
+        "commands trade places. The D-pad and left stick always move around."
+      ]},
+      {"parts": [
+        "Chọn một lệnh, rồi nhấn nút bạn muốn dùng cho lệnh đó. Nếu nút đã có chức năng, hai lệnh sẽ được đổi ",
+        "chỗ. Nút điều hướng và cần analog trái luôn dùng để điều hướng."
+      ]}
+    ],
+    [
+      {"parts": [
+        "Choose a key to replace it, or add an alternative. Escape cancels key capture. Seek: 5 seconds per ",
+        "press, 2-second steps while held. Volume: 5% steps."
+      ]},
+      {"parts": [
+        "Chọn một phím để thay thế, hoặc thêm một phím thay thế. Nhấn Escape để hủy việc nhận phím. Tua: một lần ",
+        "nhấn là 5 giây, giữ là 2 giây mỗi lần. Âm lượng: mỗi lần 5%."
+      ]}
+    ],
+    [
+      "Choose a new filename. Existing files are never overwritten.",
+      "Chọn tên tệp mới. Tệp hiện có sẽ không bao giờ bị ghi đè."
+    ],
+    ["Choose a preset, then adjust its speed and pitch.", "Chọn một cấu hình có sẵn, rồi điều chỉnh tốc độ và cao độ."],
+    [
+      "Choose a start before the end, within the track duration.",
+      "Chọn điểm bắt đầu trước điểm kết thúc, trong độ dài của bản nhạc."
+    ],
+    ["Choose a visualizer profile", "Chọn hồ sơ hình ảnh âm thanh"],
+    ["Choose an image...", "Chọn hình ảnh..."],
+    [
+      "Choose another key. Modifier-only and reserved system keys stay available.",
+      "Chọn một phím khác. Các phím bổ trợ đứng một mình và phím hệ thống dành riêng vẫn dùng được."
+    ],
+    ["Choose audio files to play", "Chọn tệp âm thanh để phát"],
+    ["Choose from the songs in this playlist", "Chọn từ các bài hát trong danh sách phát này"],
+    ["Choose the language Vaporwave uses.", "Chọn ngôn ngữ mà Vaporwave sử dụng."],
+    ["Choose the maximum artwork cache stored on disk", "Chọn kích thước tối đa của bộ nhớ đệm bìa lưu trên đĩa"],
+    ["Choose the part to keep.", "Chọn phần cần giữ lại."],
+    ["Classical", "Cổ điển"],
+    ["Clear", "Xóa"],
+    ["Clear Cache", "Xóa bộ nhớ đệm"],
+    ["Clear Upcoming", "Xóa danh sách phát tiếp theo"],
+    ["Clear artwork cache?", "Xóa bộ nhớ đệm bìa?"],
+    [
+      "Clear cached artwork; keep your music, playlists and settings",
+      "Xóa các bìa đã lưu đệm; nhạc, danh sách phát và cài đặt của bạn được giữ nguyên"
+    ],
+    ["Clear search", "Xóa tìm kiếm"],
+    ["Click to change this key", "Nhấp để đổi phím này"],
+    ["Click to reverse the order", "Nhấp để đảo ngược thứ tự"],
+    ["Close", "Đóng"],
+    ["Close Lyrics", "Đóng lời bài hát"],
+    ["Close Now Playing", "Đóng Now Playing"],
+    ["Close Transformer", "Đóng Transformer"],
+    ["Close panel", "Đóng bảng"],
+    ["Close the full-screen player", "Đóng trình phát toàn màn hình"],
+    ["Close track editor", "Đóng trình chỉnh sửa bản nhạc"],
+    ["Close track information", "Đóng thông tin bản nhạc"],
+    ["Colour", "Màu"],
+    ["Colour as hex", "Màu thập lục phân"],
+    ["Content", "Nội dung"],
+    ["Context Menu", "Menu ngữ cảnh"],
+    ["Controller", "Tay cầm"],
+    ["Controller button: {}", "Nút tay cầm: {}"],
+    ["Controller buttons saved", "Đã lưu các nút tay cầm"],
+    ["Copy Path", "Sao chép đường dẫn"],
+    [
+      "Copy saved. Some processed peaks exceeded full scale and were clipped.",
+      "Đã lưu bản sao. Một số đỉnh sau khi xử lý vượt quá toàn thang và đã bị cắt."
+    ],
+    [
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Use, modify and redistribute Vaporwave's original ",
+        "source code, including in closed-source products, under the conditions below. Third-party components ",
+        "retain their own licenses."
+      ]},
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Bạn có thể sử dụng, sửa đổi và phân phối lại mã ",
+        "nguồn gốc của Vaporwave, kể cả trong sản phẩm đóng, theo các điều khoản bên dưới. Các thành phần của ",
+        "bên thứ ba giữ giấy phép riêng của chúng."
+      ]}
+    ],
+    ["Could not copy path", "Không thể sao chép đường dẫn"],
+    ["Could not copy text", "Không thể sao chép văn bản"],
+    ["Could not create a file in the destination folder.", "Không thể tạo tệp trong thư mục đích."],
+    ["Could not create a temporary file identity.", "Không thể tạo mã định danh tệp tạm thời."],
+    [
+      "Could not create a working copy beside the audio file. Check free space and folder permissions.",
+      "Không thể tạo bản sao làm việc cạnh tệp âm thanh. Hãy kiểm tra dung lượng trống và quyền của thư mục."
+    ],
+    ["Could not create an export identity.", "Không thể tạo mã định danh xuất."],
+    [
+      "Could not delete this file. Nothing was removed from your library.",
+      "Không thể xóa tệp này. Không có gì bị xóa khỏi thư viện của bạn."
+    ],
+    [
+      "Could not delete this track. Nothing was removed from your library.",
+      "Không thể xóa bản nhạc này. Không có gì bị xóa khỏi thư viện của bạn."
+    ],
+    ["Could not encode or write the exported audio.", "Không thể mã hóa hoặc ghi âm thanh đã xuất."],
+    [
+      "Could not finish saving. Check the folder and choose a new filename.",
+      "Không thể hoàn tất việc lưu. Hãy kiểm tra thư mục và chọn tên tệp mới."
+    ],
+    ["Could not flush the replacement file to disk.", "Không thể ghi tệp thay thế vào đĩa."],
+    ["Could not format a temporary file identity.", "Không thể định dạng mã định danh tệp tạm thời."],
+    ["Could not initialise audio verification.", "Không thể khởi tạo việc xác minh âm thanh."],
+    ["Could not inspect the audio file.", "Không thể kiểm tra tệp âm thanh."],
+    ["Could not inspect the network file.", "Không thể kiểm tra tệp mạng."],
+    [
+      "Could not move this file to the Recycle Bin. The original was kept.",
+      "Không thể chuyển tệp này vào Thùng rác. Tệp gốc vẫn được giữ nguyên."
+    ],
+    ["Could not name the export.", "Không thể đặt tên cho bản xuất."],
+    ["Could not open the network file for deletion.", "Không thể mở tệp mạng để xóa."],
+    ["Could not open the new copy for metadata.", "Không thể mở bản sao mới để ghi siêu dữ liệu."],
+    [
+      "Could not open the preview audio output. Main playback is unchanged.",
+      "Không thể mở đầu ra âm thanh cho bản nghe thử. Quá trình phát chính không thay đổi."
+    ],
+    ["Could not open the source audio.", "Không thể mở âm thanh nguồn."],
+    ["Could not open the working copy.", "Không thể mở bản sao làm việc."],
+    ["Could not permanently delete the network file.", "Không thể xóa vĩnh viễn tệp mạng."],
+    ["Could not read audio for verification.", "Không thể đọc âm thanh để xác minh."],
+    [
+      "Could not read preview audio. Main playback is unchanged.",
+      "Không thể đọc âm thanh nghe thử. Quá trình phát chính không thay đổi."
+    ],
+    ["Could not read the complete audio container.", "Không thể đọc toàn bộ vùng chứa âm thanh."],
+    ["Could not read the preview audio.", "Không thể đọc âm thanh nghe thử."],
+    ["Could not read the source audio.", "Không thể đọc âm thanh nguồn."],
+    ["Could not read the waveform audio.", "Không thể đọc âm thanh cho dạng sóng."],
+    ["Could not reopen the source audio.", "Không thể mở lại âm thanh nguồn."],
+    [
+      "Could not restore to the original location. Nothing was overwritten.",
+      "Không thể khôi phục về vị trí gốc. Không có gì bị ghi đè."
+    ],
+    ["Could not save metadata to the new copy.", "Không thể lưu siêu dữ liệu vào bản sao mới."],
+    ["Could not save the backup there.", "Không lưu được bản sao lưu vào đó."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "Không lưu được thiết lập hiện tại trước. Không có gì thay đổi."
+    ],
+    ["Could not save the working copy.", "Không thể lưu bản sao làm việc."],
+    ["Could not seek to the source start.", "Không thể tua đến đầu âm thanh nguồn."],
+    ["Could not seek to the trim start.", "Không thể tua đến đầu đoạn cắt."],
+    ["Could not show this file in File Explorer", "Không thể hiển thị tệp này trong File Explorer"],
+    ["Could not start restoring this track.", "Không thể bắt đầu khôi phục bản nhạc này."],
+    ["Could not verify the encoded MP3 copy.", "Không thể xác minh bản sao MP3 đã mã hóa."],
+    [
+      "Could not verify the restored copy. The recovery copy was kept.",
+      "Không thể xác minh bản sao đã khôi phục. Bản sao phục hồi vẫn được giữ nguyên."
+    ],
+    ["Couldn't open that file", "Không thể mở tệp đó"],
+    ["Couldn't play \"{}\"", "Không thể phát \"{}\""],
+    ["Create", "Tạo"],
+    ["Create an empty playlist", "Tạo danh sách phát trống"],
+    [
+      "Create one here, or use \"Add to playlist\" on any song.",
+      "Tạo một danh sách ở đây, hoặc dùng \"Thêm vào danh sách phát\" trên bất kỳ bài hát nào."
+    ],
+    ["Created \"{}\"", "Đã tạo \"{}\""],
+    ["Crop Artwork", "Cắt bìa"],
+    ["Custom", "Tùy chỉnh"],
+    ["Customize Controller", "Tùy chỉnh tay cầm"],
+    ["Customize Shortcuts", "Tùy chỉnh phím tắt"],
+    ["Dark", "Tối"],
+    ["Date Added", "Ngày thêm"]
+  ]
+}

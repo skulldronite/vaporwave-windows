@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/SearchHistory.h"
 #include "ui/ShellInternal.h"
+#include "util/I18n.h"
 #include "util/Text.h"
 
 namespace cr {
@@ -9,7 +10,7 @@ namespace {
 
 class SearchInput : public TextInput {
  public:
-  SearchInput() : TextInput(L"Search songs, artists or albums") {
+  SearchInput() : TextInput(Tr(L"Search songs, artists or albums")) {
     trailingInset = 24;
     searchStyle = true;
   }
@@ -45,14 +46,15 @@ void Shell::buildSearch(const std::shared_ptr<CaptionBar>& caption) {
   };
   auto const clear = std::make_shared<IconButton>(
       icon::Close, 11.0f, 28.0f, [this] { clearSearch(); }, false, L"Segoe Fluent Icons");
-  clear->a11y.name = L"Clear search";
-  clear->tooltip = L"Clear search";
+  clear->a11y.name = Tr(L"Clear search");
+  clear->tooltip = Tr(L"Clear search");
   m_search->add(clear);
   caption->setCenter(m_search);
   m_back = std::make_shared<IconButton>(
       icon::Back, 15.0f, 30.0f, [this] { back(); }, false, L"Segoe Fluent Icons");
-  m_back->a11y.name = L"Back";
-  m_back->tooltip = L"Back";
+  m_back->setPointsWithWindow();
+  m_back->a11y.name = Tr(L"Back");
+  m_back->tooltip = Tr(L"Back");
   m_back->visible = false;
   caption->setBack(m_back);
 

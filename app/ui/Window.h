@@ -8,9 +8,10 @@
 #include "gfx/Text.h"
 #include "ui/Automation.h"
 #include "ui/Caption.h"
+#include "ui/InputNavigation.h"
 #include "ui/ThemeFade.h"
 #include "ui/Widget.h"
-#include "ui/InputNavigation.h"
+#include "util/I18n.h"
 
 #include <oleidl.h>
 #include <wrl/client.h>
@@ -59,6 +60,7 @@ class Window : public Host, public UiaHost {
   void touchEvent(PointerEvent::Type type, Point pixels, bool cancelled = false);
   void padAction(PadAction action);
   std::function<void(PadAction)> onPadCommand;
+  std::function<void(float)> onPadVolume;  // a trigger or button held: change in volume (+/-)
   std::function<bool(UINT msg, WPARAM w, LPARAM l, LRESULT& result)>
       onMessage;  // first look at every window message (platform integration)
   std::function<void(double dt)>
@@ -136,6 +138,11 @@ class Window : public Host, public UiaHost {
   }
   void registerEdit(HWND e, TextInput* t) override { m_edits[e] = t; }
   void unregisterEdit(HWND e) override { m_edits.erase(e); }
+  [[nodiscard]] bool controllerConnected() const override { return m_padIndex >= 0; }
+  void setPadBindings(const vw::PadBindings& bindings) override { m_padBindings = bindings; }
+  void capturePadButton(const std::function<void(vw::PadButton)>& handler) override {
+    m_padCapture = handler;
+  }
 
  private:
   static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l);
@@ -150,18 +157,34 @@ class Window : public Host, public UiaHost {
                 .h = static_cast<float>(pixels.bottom - pixels.top) / scale()};
   }
   [[nodiscard]] Point toDip(POINT pixel) const {
-    return Point{.x = static_cast<float>(pixel.x) / scale(),
-                 .y = static_cast<float>(pixel.y) / scale()};
+    Point const logical = fromClient(pixel.x, pixel.y);
+    return Point{.x = logical.x / scale(), .y = logical.y / scale()};
+  }
+  // A client pixel as the widgets see it: in a right-to-left language the whole window is drawn
+  // mirrored, so the pointer is mirrored back before it is matched with the widgets.
+  [[nodiscard]] Point fromClient(long x, long y) const {
+    auto mirrored = static_cast<float>(x);
+    if (vw::CurrentLanguage().rtl) {
+      RECT pixels{};
+      GetClientRect(m_hwnd, &pixels);
+      mirrored = static_cast<float>(pixels.right - pixels.left - x);
+    }
+    return Point{.x = mirrored, .y = static_cast<float>(y)};
   }
   void render();
   void onSize();
   void pump(bool& quit);
   void setHover(Widget* w);
-  void pointerEvent(PointerEvent::Type t, Point px, int button, float wheel = 0, bool touch = false);
+  void pointerEvent(PointerEvent::Type t, Point px, int button, float wheel = 0,
+                    bool touch = false);
   void pollController();
   void tickTouch(double now);
   void cancelTouch();
   void focusDirection(int dx, int dy);
+  [[nodiscard]] Widget* navRoot() const;  // where focus may move: a popup, the player, or the page
+  void padStickScroll(short value);
+  void padDirection(PadAction action);
+  void padAccept();
   bool inputKey(KeyEvent event);
   Widget* touchTarget(Point dip);
   void drawControllerFocus(Painter& painter);
@@ -189,7 +212,7 @@ class Window : public Host, public UiaHost {
   bool m_kbFocus = false;
   bool m_controllerFocus = false;
   struct TouchState {
-    bool active = false, direct = false, scrolling = false, longPress = false;
+    bool active = false, direct = false, scrolling = false, longPress = false, bar = false;
     Point start{}, last{}, routed{};
     double started = 0, lastTime = 0;
     float velocity = 0;
@@ -202,12 +225,14 @@ class Window : public Host, public UiaHost {
   int m_padIndex = -1;
   bool m_padReady = false;
   InputRepeat m_padRepeat;
+  vw::PadBindings m_padBindings = vw::DefaultPadBindings();
+  std::function<void(vw::PadButton)> m_padCapture;
   double m_gpuWaitSince = 0;  // when the frame loop began waiting for the GPU (0: not waiting)
   bool m_dirty = true, m_layoutDirty = true, m_animating = false, m_inSizeLoop = false,
        m_trackingNc = false, m_trackingClient = false;
   uint32_t m_gfxGen = 0;
-  int m_exitCode = 0;  // the value the message loop was told to quit with
-  double m_wakeAt = 0;  // when a paced animation wants its next frame (NowMs); 0: none
+  int m_exitCode = 0;                // the value the message loop was told to quit with
+  double m_wakeAt = 0;               // when a paced animation wants its next frame (NowMs); 0: none
   std::vector<double> m_frameTimes;  // for the HUD
   std::shared_ptr<class BenchBar> m_bench;
   std::vector<std::shared_ptr<Widget>> m_pages;

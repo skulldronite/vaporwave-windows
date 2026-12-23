@@ -33,7 +33,10 @@ class Controller {
 
   // Called regularly by the UI (about 30 times a second): polls the engine, advances the queue,
   // credits plays, flushes saved data.
-  void tick(double);
+  void tick(double dt);
+
+  // Opens the sound device. Tests replace it to stand in for a machine without one.
+  std::function<bool()> openAudio = [this] { return audio.init(false); };
 
   // state (read-only for the UI)
   AudioEngine audio;
@@ -103,6 +106,8 @@ class Controller {
 
  private:
   void loadCurrent(bool autoplay, double startSec = 0.0);
+  // When there is no sound device yet: tries again, reloading the current song, and returns true.
+  bool restartWithoutDevice();
   void clearCurrent();
   void creditPlayback();
   void restoreLastSession();
@@ -114,6 +119,8 @@ class Controller {
   int m_failStreak = 0;
   double m_lastSavedPos = 0;
   bool m_muted = false;
+  bool m_warnUnsaved = false;
+  bool m_audioMissing = false;  // no sound device could be opened yet
   float m_preMuteVolume = 0.85f;
   bool m_wasPlaying = false;
   double m_protectionLogTime = 0;

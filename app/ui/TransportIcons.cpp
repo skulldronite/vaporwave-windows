@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 // Native transport paths: the arrows move, rather than spinning a font glyph.
 #include "ui/Controls.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <cmath>
@@ -11,8 +12,9 @@ namespace cr {
 namespace {
 Point Loop(float phase) {
   // Two level lanes and square returns, centred on the 24-unit grid.
-  constexpr Point corners[] = {{18, 5}, {21, 5}, {21, 19}, {18, 19}, {6, 19},
-                               {3, 19}, {3, 5},  {6, 5},   {18, 5}};
+  constexpr Point corners[] = {{.x = 18, .y = 5},  {.x = 21, .y = 5}, {.x = 21, .y = 19},
+                               {.x = 18, .y = 19}, {.x = 6, .y = 19}, {.x = 3, .y = 19},
+                               {.x = 3, .y = 5},   {.x = 6, .y = 5},  {.x = 18, .y = 5}};
   constexpr float lengths[] = {3, 14, 3, 12, 3, 14, 3, 12};
   // Resting tips align with the opposite return, rather than stopping three units inward.
   phase += 3.0f / 64.0f;
@@ -49,15 +51,14 @@ void Stroke(Painter& p, const std::vector<Point>& points, float width, Color ink
   p.strokeGeometry(geometry.Get(), style.Get(), 1, 0, 0, width, ink);
 }
 
-void Head(Painter& p, Point tip, Point tangent, Color ink) {
+// The arrow head at `tip`, pointing along `tangent`; empty when there is no direction.
+std::vector<Point> HeadPoints(Point tip, Point tangent) {
   float const length = std::hypot(tangent.x, tangent.y);
-  if (length < 0.001f) return;
+  if (length < 0.001f) return {};
   float const dx = tangent.x / length, dy = tangent.y / length;
-  Stroke(p,
-         {{.x = tip.x - dx * 3 - dy * 2.4f, .y = tip.y - dy * 3 + dx * 2.4f},
+  return {{.x = tip.x - dx * 3 - dy * 2.4f, .y = tip.y - dy * 3 + dx * 2.4f},
           tip,
-          {.x = tip.x - dx * 3 + dy * 2.4f, .y = tip.y - dy * 3 - dx * 2.4f}},
-         1.7f, ink, true);
+          {.x = tip.x - dx * 3 + dy * 2.4f, .y = tip.y - dy * 3 - dx * 2.4f}};
 }
 }  // namespace
 
@@ -80,7 +81,9 @@ void IconButton::setRepeatState(int mode, bool animate) {
   m_previousRepeat = m_repeatMode;
   m_repeatMode = mode;
   setActive(mode != 0);
-  a11y.name = mode == 0 ? L"Repeat off" : mode == 1 ? L"Repeat all" : L"Repeat one";
+  auto name = mode == 1 ? Tr(L"Repeat all") : Tr(L"Repeat one");
+  if (mode == 0) name = Tr(L"Repeat off");
+  a11y.name = name;
   tooltip = a11y.name;
   if (animate) {
     m_transportT.set(0);
@@ -124,13 +127,16 @@ void IconButton::paintTransport(Painter& p, Rect r, Color ink) {
           path.push_back(point);
         }
         if (raw < 1 && t >= progress - 0.28f && t <= progress &&
-            !(lane == 1 && std::abs(t - 0.5f) < 0.08f))
+            (lane != 1 || std::abs(t - 0.5f) >= 0.08f))
           highlight.push_back(point);
       }
       Stroke(p, path, 1.8f, base);
       Stroke(p, highlight, 2.3f, ink);
-      Stroke(p, {{14, end}, {18, end}, {18, end + (lane == 0 ? -4.0f : 4.0f)}}, 1.8f,
-             raw < 1 && progress < 0.8f ? base : ink);
+      Stroke(p,
+             {{.x = 14, .y = end},
+              {.x = 18, .y = end},
+              {.x = 18, .y = end + (lane == 0 ? -4.0f : 4.0f)}},
+             1.8f, raw < 1 && progress < 0.8f ? base : ink);
     }
   } else {
     float const direction = m_repeatMode == 0 ? -1.0f : 1.0f;
@@ -142,11 +148,10 @@ void IconButton::paintTransport(Painter& p, Rect r, Color ink) {
         path.push_back(Loop(tipPhase - 0.38f + 0.38f * static_cast<float>(i) / 36));
       Stroke(p, path, 1.7f, ink, true);
       Point const tip = Loop(tipPhase), before = Loop(tipPhase - 0.006f);
-      Head(p, tip, Point{.x = tip.x - before.x, .y = tip.y - before.y}, ink);
+      Stroke(p, HeadPoints(tip, {.x = tip.x - before.x, .y = tip.y - before.y}), 1.7f, ink, true);
     }
-    float const number = m_repeatMode == 2       ? std::clamp((u - 0.55f) / 0.45f, 0.0f, 1.0f)
-                         : m_previousRepeat == 2 ? 1 - std::min(1.0f, u * 3)
-                                                 : 0;
+    float number = m_previousRepeat == 2 ? 1 - std::min(1.0f, u * 3) : 0;
+    if (m_repeatMode == 2) number = std::clamp((u - 0.55f) / 0.45f, 0.0f, 1.0f);
     if (number > 0) {
       TextStyle style;
       style.size = 8;

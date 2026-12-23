@@ -1,0 +1,309 @@
+{
+  "strings": [
+    ["\"{}\" will be deleted. Your songs stay in the library.", "„{}“ bude smazáno. Vaše skladby zůstanou v knihovně."],
+    ["(missing file)", "(chybějící soubor)"],
+    ["+ Add key", "+ Přidat klávesu"],
+    ["A cleared field did not save correctly.", "Vymazané pole se neuložilo správně."],
+    [
+      "A file already exists at the original location. Nothing was overwritten.",
+      "Na původním umístění už soubor existuje. Nic nebylo přepsáno."
+    ],
+    ["A music player for your own audio files", "Hudební přehrávač pro vaše vlastní zvukové soubory"],
+    ["A playlist with that name already exists", "Playlist s tímto názvem už existuje"],
+    ["A to Z", "A až Z"],
+    ["ALBUM", "ALBUM"],
+    ["ARTIST", "INTERPRET"],
+    ["Accent Colour", "Barva zvýraznění"],
+    ["Add Folder", "Přidat složku"],
+    ["Add Music Folder", "Přidat složku s hudbou"],
+    ["Add a key for {}", "Přidat klávesu pro {}"],
+    ["Add some music to your library first.", "Nejdřív přidejte hudbu do knihovny."],
+    ["Add some songs first", "Nejdřív přidejte nějaké skladby"],
+    [
+      "Add the folder that holds your music, or drop audio files onto the window.",
+      "Přidejte složku s hudbou nebo na okno přetáhněte zvukové soubory."
+    ],
+    ["Add to Favourites", "Přidat k oblíbeným"],
+    ["Add to Playlist", "Přidat do playlistu"],
+    ["Add to Queue", "Přidat do fronty"],
+    [
+      "Add your music folder in Settings and your library will fill in.",
+      "Přidejte složku s hudbou v Nastavení a knihovna se naplní."
+    ],
+    ["Added to queue", "Přidáno do fronty"],
+    [
+      "Added to queue: {} song|Added to queue: {} songs",
+      [
+        "Přidána do fronty: {} skladba",
+        "Přidány do fronty: {} skladby",
+        "Přidáno do fronty: {} skladeb"
+      ]
+    ],
+    ["Added to the queue", "Přidáno do fronty"],
+    ["Added to {}", "Přidáno do {}"],
+    ["Album", "Album"],
+    ["Album Art Colours", "Barvy obalů"],
+    ["Album Art Colours on the Player Bar", "Barvy obalů na liště přehrávače"],
+    ["Album Artist", "Interpret alba"],
+    ["Album Not Found", "Album nebylo nalezeno"],
+    ["Album Order", "Pořadí alb"],
+    ["Albums", "Alba"],
+    ["All Songs", "Všechny skladby"],
+    ["All artwork cache cleared", "Mezipaměť obalů byla úplně vymazána"],
+    ["All files", "Všechny soubory"],
+    ["Already in {}", "Už v {}"],
+    ["Alternative", "Alternativní"],
+    [
+      "An audio export is already running. Wait for it or cancel it first.",
+      "Export zvuku už probíhá. Počkejte, až skončí, nebo ho nejdřív zrušte."
+    ],
+    [
+      "An audio export is already running. You can cancel it below the search bar.",
+      "Export zvuku už probíhá. Můžete ho zrušit pod vyhledávacím polem."
+    ],
+    ["Appearance", "Vzhled"],
+    ["Artist", "Interpret"],
+    ["Artist Not Found", "Interpret nebyl nalezen"],
+    ["Artist album sections", "Sekce alb interpreta"],
+    ["Artist albums", "Alba interpreta"],
+    ["Artists", "Interpreti"],
+    ["Artwork Cache", "Mezipaměť obalů"],
+    ["Artwork preservation check failed.", "Kontrola zachování obalu se nezdařila."],
+    ["Artwork verification failed.", "Ověření obalu se nezdařilo."],
+    ["Audio Copy", "Zvuková kopie"],
+    ["Audio Export Progress", "Průběh exportu zvuku"],
+    ["Audio Files", "Zvukové soubory"],
+    ["Audio copy saved", "Zvuková kopie byla uložena"],
+    ["Audio file", "Zvukový soubor"],
+    [
+      "Audio preservation check failed. The original has not been changed.",
+      "Kontrola zachování zvuku se nezdařila. Originál nebyl změněn."
+    ],
+    ["Audio processing produced an invalid sample.", "Zpracování zvuku vytvořilo neplatný vzorek."],
+    ["Audio verification failed.", "Ověření zvuku se nezdařilo."],
+    ["Back", "Zpět"],
+    ["Back / Cancel", "Zpět / Zrušit"],
+    ["Back 5 seconds", "Zpět o 5 sekund"],
+    ["Back Up...", "Zálohovat..."],
+    ["Back to Queue", "Zpět do fronty"],
+    ["Backing Up", "Zálohování"],
+    ["Backspace", "Backspace"],
+    ["Backup", "Záloha"],
+    ["Backup restored.", "Záloha obnovena."],
+    ["Backup restored. Songs not found on this PC: {}", "Záloha obnovena. Skladby nenalezené v tomto PC: {}"],
+    ["Backup saved.", "Záloha uložena."],
+    ["Bars", "Sloupce"],
+    ["Bass Boost", "Zesílení basů"],
+    ["Blend Width", "Šířka prolnutí"],
+    [
+      "Blend colours across the visualizer. Turn off to use shades of your accent colour.",
+      "Prolíná barvy napříč vizualizací. Vypněte pro použití odstínů vaší barvy zvýraznění."
+    ],
+    ["Cache: Unlimited", "Mezipaměť: neomezená"],
+    ["Cache: {}", "Mezipaměť: {}"],
+    ["Cached artwork size", "Velikost mezipaměti obalů"],
+    [
+      "Cached artwork will be rebuilt as you browse. Your music, library, playlists and settings are kept.",
+      {"parts": [
+        "Obaly v mezipaměti se při procházení znovu vytvoří. Vaše hudba, knihovna, playlisty a nastavení ",
+        "zůstanou zachovány."
+      ]}
+    ],
+    ["Cancel", "Zrušit"],
+    ["Cancel Export", "Zrušit export"],
+    ["Cancelling export...", "Ruším export..."],
+    ["Change Artwork", "Změnit obal"],
+    ["Change Artwork...", "Změnit obal..."],
+    ["Change button for {}", "Změnit tlačítko pro {}"],
+    ["Changes are saved into the audio file.", "Změny se ukládají do zvukového souboru."],
+    [
+      {"parts": [
+        "Changes take effect when you choose Save. Player-only bindings keep their context; text fields and ",
+        "control navigation remain protected."
+      ]},
+      {"parts": [
+        "Změny se projeví po výběru Uložit. Přiřazení jen pro přehrávač zachovávají svůj kontext; textová pole a ",
+        "ovládání ovladačem zůstávají chráněna."
+      ]}
+    ],
+    ["Changes tempo and pitch without changing the other.", "Mění tempo a výšku tónu, aniž by se změnilo to druhé."],
+    ["Channels", "Kanály"],
+    [
+      "Check the trim range, channel count, speed and pitch.",
+      "Zkontrolujte rozsah ořezu, počet kanálů, rychlost a výšku tónu."
+    ],
+    ["Checking MP3 Peaks", "Kontroluji špičky MP3"],
+    ["Checking MP3 peaks...", "Kontroluji špičky MP3..."],
+    ["Choose Mellow or Slowed", "Vyberte Mellow nebo Zpomalené"],
+    ["Choose Rush or Nightcore", "Vyberte Rush nebo Nightcore"],
+    ["Choose Vaporwave for audio files in Windows.", "Vyberte Vaporwave pro zvukové soubory ve Windows."],
+    ["Choose What to Keep", "Vyberte, co ponechat"],
+    [
+      {"parts": [
+        "Choose a command, then press the button you want for it. If that button already has a job, the two ",
+        "commands trade places. The D-pad and left stick always move around."
+      ]},
+      {"parts": [
+        "Vyberte příkaz a stiskněte tlačítko, které k němu chcete přiřadit. Pokud už má tlačítko nějakou funkci, ",
+        "oba příkazy si vymění místa. Křížový ovladač a levá páčka vždy slouží k navigaci."
+      ]}
+    ],
+    [
+      {"parts": [
+        "Choose a key to replace it, or add an alternative. Escape cancels key capture. Seek: 5 seconds per ",
+        "press, 2-second steps while held. Volume: 5% steps."
+      ]},
+      {"parts": [
+        "Vyberte klávesu k nahrazení nebo přidejte alternativní. Escape zruší zachytávání kláves. Přetáčení: 5 ",
+        "sekund na stisk, po 2 sekundách při držení. Hlasitost: kroky po 5 %."
+      ]}
+    ],
+    [
+      "Choose a new filename. Existing files are never overwritten.",
+      "Vyberte nový název souboru. Existující soubory se nikdy nepřepisují."
+    ],
+    ["Choose a preset, then adjust its speed and pitch.", "Vyberte předvolbu a upravte její rychlost a výšku tónu."],
+    ["Choose a start before the end, within the track duration.", "Vyberte začátek před koncem v rámci délky skladby."],
+    ["Choose a visualizer profile", "Vyberte profil vizualizace"],
+    ["Choose an image...", "Vyberte obrázek..."],
+    [
+      "Choose another key. Modifier-only and reserved system keys stay available.",
+      "Vyberte jinou klávesu. Samotné modifikační klávesy a vyhrazené systémové klávesy zůstávají dostupné."
+    ],
+    ["Choose audio files to play", "Vyberte zvukové soubory k přehrání"],
+    ["Choose from the songs in this playlist", "Vyberte ze skladeb v tomto playlistu"],
+    ["Choose the language Vaporwave uses.", "Vyberte jazyk, který Vaporwave používá."],
+    ["Choose the maximum artwork cache stored on disk", "Vyberte maximální velikost mezipaměti obalů uložené na disku"],
+    ["Choose the part to keep.", "Vyberte část, která se zachová."],
+    ["Classical", "Klasika"],
+    ["Clear", "Vymazat"],
+    ["Clear Cache", "Vymazat mezipaměť"],
+    ["Clear Upcoming", "Vymazat nadcházející"],
+    ["Clear artwork cache?", "Vymazat mezipaměť obalů?"],
+    [
+      "Clear cached artwork; keep your music, playlists and settings",
+      "Vymaže obaly v mezipaměti; vaše hudba, playlisty a nastavení zůstanou zachovány"
+    ],
+    ["Clear search", "Vymazat hledání"],
+    ["Click to change this key", "Kliknutím změníte tuto klávesu"],
+    ["Click to reverse the order", "Kliknutím obrátíte pořadí"],
+    ["Close", "Zavřít"],
+    ["Close Lyrics", "Zavřít texty písní"],
+    ["Close Now Playing", "Zavřít Now Playing"],
+    ["Close Transformer", "Zavřít Transformer"],
+    ["Close panel", "Zavřít panel"],
+    ["Close the full-screen player", "Zavřít přehrávač na celou obrazovku"],
+    ["Close track editor", "Zavřít editor skladby"],
+    ["Close track information", "Zavřít informace o skladbě"],
+    ["Colour", "Barva"],
+    ["Colour as hex", "Barva jako hex"],
+    ["Content", "Obsah"],
+    ["Context Menu", "Kontextová nabídka"],
+    ["Controller", "Ovladač"],
+    ["Controller button: {}", "Tlačítko ovladače: {}"],
+    ["Controller buttons saved", "Tlačítka ovladače byla uložena"],
+    ["Copy Path", "Kopírovat cestu"],
+    [
+      "Copy saved. Some processed peaks exceeded full scale and were clipped.",
+      "Kopie byla uložena. Některé zpracované špičky překročily plnou úroveň a byly oříznuty."
+    ],
+    [
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Use, modify and redistribute Vaporwave's original ",
+        "source code, including in closed-source products, under the conditions below. Third-party components ",
+        "retain their own licenses."
+      ]},
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Původní zdrojový kód Vaporwave můžete používat, ",
+        "upravovat a dále šířit, i v uzavřených produktech, za níže uvedených podmínek. Součásti třetích stran ",
+        "si zachovávají své vlastní licence."
+      ]}
+    ],
+    ["Could not copy path", "Cestu se nepodařilo zkopírovat"],
+    ["Could not copy text", "Text se nepodařilo zkopírovat"],
+    ["Could not create a file in the destination folder.", "V cílové složce se nepodařilo vytvořit soubor."],
+    ["Could not create a temporary file identity.", "Nepodařilo se vytvořit dočasnou identitu souboru."],
+    [
+      "Could not create a working copy beside the audio file. Check free space and folder permissions.",
+      "Nepodařilo se vytvořit pracovní kopii vedle zvukového souboru. Zkontrolujte volné místo a oprávnění složky."
+    ],
+    ["Could not create an export identity.", "Nepodařilo se vytvořit identitu exportu."],
+    [
+      "Could not delete this file. Nothing was removed from your library.",
+      "Tento soubor se nepodařilo smazat. Z vaší knihovny nebylo nic odstraněno."
+    ],
+    [
+      "Could not delete this track. Nothing was removed from your library.",
+      "Tuto skladbu se nepodařilo smazat. Z vaší knihovny nebylo nic odstraněno."
+    ],
+    ["Could not encode or write the exported audio.", "Exportovaný zvuk se nepodařilo zakódovat nebo zapsat."],
+    [
+      "Could not finish saving. Check the folder and choose a new filename.",
+      "Ukládání se nepodařilo dokončit. Zkontrolujte složku a vyberte nový název souboru."
+    ],
+    ["Could not flush the replacement file to disk.", "Náhradní soubor se nepodařilo zapsat na disk."],
+    ["Could not format a temporary file identity.", "Dočasnou identitu souboru se nepodařilo naformátovat."],
+    ["Could not initialise audio verification.", "Ověření zvuku se nepodařilo inicializovat."],
+    ["Could not inspect the audio file.", "Zvukový soubor se nepodařilo zkontrolovat."],
+    ["Could not inspect the network file.", "Síťový soubor se nepodařilo zkontrolovat."],
+    [
+      "Could not move this file to the Recycle Bin. The original was kept.",
+      "Tento soubor se nepodařilo přesunout do koše. Originál byl zachován."
+    ],
+    ["Could not name the export.", "Export se nepodařilo pojmenovat."],
+    ["Could not open the network file for deletion.", "Síťový soubor se nepodařilo otevřít ke smazání."],
+    ["Could not open the new copy for metadata.", "Novou kopii se nepodařilo otevřít kvůli metadatům."],
+    [
+      "Could not open the preview audio output. Main playback is unchanged.",
+      "Zvukový výstup náhledu se nepodařilo otevřít. Hlavní přehrávání se nezměnilo."
+    ],
+    ["Could not open the source audio.", "Zdrojový zvuk se nepodařilo otevřít."],
+    ["Could not open the working copy.", "Pracovní kopii se nepodařilo otevřít."],
+    ["Could not permanently delete the network file.", "Síťový soubor se nepodařilo trvale smazat."],
+    ["Could not read audio for verification.", "Zvuk se nepodařilo načíst k ověření."],
+    [
+      "Could not read preview audio. Main playback is unchanged.",
+      "Zvuk náhledu se nepodařilo načíst. Hlavní přehrávání se nezměnilo."
+    ],
+    ["Could not read the complete audio container.", "Celý zvukový kontejner se nepodařilo načíst."],
+    ["Could not read the preview audio.", "Zvuk náhledu se nepodařilo načíst."],
+    ["Could not read the source audio.", "Zdrojový zvuk se nepodařilo načíst."],
+    ["Could not read the waveform audio.", "Zvuk pro vlnový průběh se nepodařilo načíst."],
+    ["Could not reopen the source audio.", "Zdrojový zvuk se nepodařilo znovu otevřít."],
+    [
+      "Could not restore to the original location. Nothing was overwritten.",
+      "Obnovení na původní umístění se nepodařilo. Nic nebylo přepsáno."
+    ],
+    ["Could not save metadata to the new copy.", "Metadata se nepodařilo uložit do nové kopie."],
+    ["Could not save the backup there.", "Zálohu se tam nepodařilo uložit."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "Nejprve se nepodařilo uložit současné nastavení. Nic se nezměnilo."
+    ],
+    ["Could not save the working copy.", "Pracovní kopii se nepodařilo uložit."],
+    ["Could not seek to the source start.", "Nepodařilo se přejít na začátek zdroje."],
+    ["Could not seek to the trim start.", "Nepodařilo se přejít na začátek ořezu."],
+    ["Could not show this file in File Explorer", "Tento soubor se nepodařilo zobrazit v Průzkumníku"],
+    ["Could not start restoring this track.", "Obnovení této skladby se nepodařilo zahájit."],
+    ["Could not verify the encoded MP3 copy.", "Zakódovanou kopii MP3 se nepodařilo ověřit."],
+    [
+      "Could not verify the restored copy. The recovery copy was kept.",
+      "Obnovenou kopii se nepodařilo ověřit. Záložní kopie byla zachována."
+    ],
+    ["Couldn't open that file", "Tento soubor se nepodařilo otevřít"],
+    ["Couldn't play \"{}\"", "Nepodařilo se přehrát „{}“"],
+    ["Create", "Vytvořit"],
+    ["Create an empty playlist", "Vytvořit prázdný playlist"],
+    [
+      "Create one here, or use \"Add to playlist\" on any song.",
+      "Vytvořte ho tady, nebo u libovolné skladby použijte „Přidat do playlistu“."
+    ],
+    ["Created \"{}\"", "Vytvořen playlist „{}“"],
+    ["Crop Artwork", "Oříznout obal"],
+    ["Custom", "Vlastní"],
+    ["Customize Controller", "Přizpůsobit ovladač"],
+    ["Customize Shortcuts", "Přizpůsobit klávesové zkratky"],
+    ["Dark", "Tmavý"],
+    ["Date Added", "Datum přidání"]
+  ]
+}

@@ -157,6 +157,18 @@ void Mp4TagsAndMalformedBoxes() {
   Check(!ReadTrackInfo(path, truncated), "top-level MP4 truncation rejected");
 }
 
+void Mp4WronglyEncodedTitle() {
+  auto const path = TestPath("latin.m4a");
+  Bytes fixture = Mp4Metadata();
+  std::string_view const title = "Night";
+  auto const found = std::ranges::search(fixture, title);
+  Check(!found.empty(), "fixture title located");
+  found.begin()[1] = 0xe9;
+  WriteBytes(path, fixture);
+  Track track;
+  Check(ReadTrackInfo(path, track) && track.title == "Néght", "MP4 text holding Windows-1252");
+}
+
 void OggTagsAndPacketBounds() {
   auto const path = TestPath("metadata.ogg");
   Bytes fixture = OggMetadata();
@@ -190,6 +202,7 @@ std::span<const Case> ContainerCases() {
   static const Case cases[] = {
       {.name = "flac-blocks-truncation", .run = FlacTagsAndTruncation},
       {.name = "mp4-nested-box-bounds", .run = Mp4TagsAndMalformedBoxes},
+      {.name = "mp4-wrongly-encoded", .run = Mp4WronglyEncodedTitle},
       {.name = "ogg-packets-truncation", .run = OggTagsAndPacketBounds},
       {.name = "reused-output-state", .run = ReusedTrackHasNoStaleMetadata}};
   return cases;

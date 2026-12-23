@@ -11,10 +11,11 @@ class Mp3Correction {
  public:
   static constexpr uint32_t stride = 128;
   void prepare(uint64_t frames, uint32_t rate);
-  float gain(uint64_t frame) const;
+  [[nodiscard]] float gain(uint64_t frame) const;
   bool add(const std::vector<float>& peaks);
-  float affectedFraction() const;
-  float minimumGain() const;
+  [[nodiscard]] float affectedFraction() const;
+  [[nodiscard]] float minimumGain() const;
+
  private:
   uint32_t m_rate = 0;
   std::vector<float> m_gain;

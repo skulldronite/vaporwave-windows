@@ -31,6 +31,10 @@ bool IsPlayableExtension(const std::wstring& e) {
   return IsScannableExtension(e) || e == L".aac" || e == L".mp4" || e == L".wma" || e == L".oga";
 }
 
+bool IsOwnWorkingCopy(const fs::path& path) {
+  return Lower(PathToUtf8(path.filename())).starts_with(".vaporwave-");
+}
+
 bool ReadTrackInfo(const fs::path& file, Track& output, bool requireAudio) {
   const FileReader r(file);
   if (!r.ok()) return false;
@@ -124,7 +128,7 @@ std::string FindFolderCover(const fs::path& audioFile) {
   struct Remembered {
     fs::path dir;
     std::string result;
-    std::chrono::steady_clock::time_point when{};
+    std::chrono::steady_clock::time_point when;
   };
   thread_local Remembered last;
   auto const now = std::chrono::steady_clock::now();

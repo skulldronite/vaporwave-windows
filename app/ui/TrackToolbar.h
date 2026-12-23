@@ -9,8 +9,8 @@ namespace cr {
 std::shared_ptr<Button> MakeTrackPlayButton(std::function<void()> action);
 class TrackToolbar : public Stack {
  public:
-  TrackToolbar(std::wstring naturalName, bool naturalAscending,
-               std::function<void()> changed, std::function<void(bool)> play);
+  TrackToolbar(std::wstring naturalName, bool naturalAscending, std::function<void()> changed,
+               const std::function<void(bool)>& play);
   std::vector<int> ordered(const std::vector<int>& tracks) const;
   void orderPlaylist(std::vector<int>& tracks, std::vector<size_t>& positions) const;
   void chooseSort(std::optional<TrackSort> key, bool ascending);
@@ -28,4 +28,3 @@ class TrackToolbar : public Stack {
   std::shared_ptr<Button> m_sortButton, m_direction, m_shuffle, m_play;
 };
 }  // namespace cr
-

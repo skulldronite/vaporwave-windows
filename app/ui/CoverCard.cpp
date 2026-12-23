@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/Cards.h"
 #include "ui/Icons.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <utility>
@@ -162,8 +163,8 @@ void CoverCard::setData(const ItemData& d) {
   m_play->reset();
   m_title->setTextNoLayout(d.title);
   m_sub->setTextNoLayout(d.subtitle);
-  m_play->a11y.name = L"Play " + d.title;
-  m_play->tooltip = L"Play " + d.title;
+  m_play->a11y.name = Fmt(L"Play {}", d.title);
+  m_play->tooltip = Fmt(L"Play {}", d.title);
   a11y.name = d.title + L", " + d.subtitle;
   m_key = d.imageKey;
   uint64_t const token = ++m_token;

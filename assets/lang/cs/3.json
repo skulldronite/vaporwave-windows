@@ -1,0 +1,259 @@
+{
+  "strings": [
+    ["Normal Speed", "Normální rychlost"],
+    [
+      "Not linked: Speed and pitch move separately. Click to link.",
+      "Nepropojeno: rychlost a výška tónu se mění samostatně. Kliknutím propojíte."
+    ],
+    ["Nothing Here Yet", "Zatím tu nic není"],
+    ["Nothing Playing", "Nic nehraje"],
+    ["Nothing Yet", "Zatím nic"],
+    [
+      "Nothing found for \"{}\". Try fewer or different words.",
+      "Pro „{}“ nebylo nic nalezeno. Zkuste méně nebo jiná slova."
+    ],
+    ["Now Playing", "Now Playing"],
+    ["Now Playing takes its accent from the song's cover.", "Now Playing přebírá barvu zvýraznění z obalu skladby."],
+    ["Now playing", "Právě hraje"],
+    ["Off", "Vypnuto"],
+    ["Oldest First", "Nejstarší první"],
+    ["Only individual audio files can be deleted.", "Smazat lze jen jednotlivé zvukové soubory."],
+    ["Only network files can be permanently deleted here.", "Zde lze trvale smazat jen síťové soubory."],
+    ["Only standard RIFF WAV files can be edited.", "Upravovat lze jen standardní soubory RIFF WAV."],
+    ["Open", "Otevřít"],
+    ["Open Audio Files", "Otevřít zvukové soubory"],
+    ["Open Data Folder", "Otevřít složku s daty"],
+    ["Open Files", "Otevřít soubory"],
+    ["Open Files...", "Otevřít soubory..."],
+    ["Open Now Playing", "Otevřít Now Playing"],
+    ["Open the full-screen player", "Otevřít přehrávač na celou obrazovku"],
+    ["Opens submenu", "Otevře podnabídku"],
+    ["Original", "Originál"],
+    ["PLAYLIST", "PLAYLIST"],
+    ["Parts of Windows (used, Not Included)", "Součásti Windows (používají se, nejsou přibaleny)"],
+    ["Path", "Cesta"],
+    ["Path Copied", "Cesta byla zkopírována"],
+    ["Pause", "Pozastavit"],
+    ["Pause (Anywhere)", "Pozastavit (kdekoli)"],
+    [
+      "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
+      "Trvale smazat tento zvukový soubor ze síťového disku a odebrat ho z knihovny, fronty a playlistů?"
+    ],
+    ["Permanently delete track?", "Trvale smazat skladbu?"],
+    ["Permanently deleting the network file...", "Trvale mažu síťový soubor..."],
+    ["Pick a Song's Cover", "Vyberte obal skladby"],
+    ["Pick a song to start", "Pro začátek vyberte skladbu"],
+    ["Picture to crop. Drag to move, scroll to zoom.", "Obrázek k oříznutí. Tažením ho posunete, kolečkem přiblížíte."],
+    ["Pictures", "Obrázky"],
+    ["Pitch", "Výška tónu"],
+    ["Play", "Přehrát"],
+    ["Play / Pause", "Přehrát / Pozastavit"],
+    ["Play Copy", "Přehrát kopii"],
+    ["Play Last Saved Copy", "Přehrát naposledy uloženou kopii"],
+    ["Play Next", "Přehrát jako další"],
+    ["Play Preview", "Přehrát náhled"],
+    ["Play a random song and keep shuffling", "Přehraje náhodnou skladbu a dál míchá"],
+    ["Play all", "Přehrát vše"],
+    ["Play files without adding a music folder.", "Přehrajte soubory bez přidání složky s hudbou."],
+    ["Play most played", "Přehrát nejčastěji přehrávané"],
+    ["Play some songs and they will show up here.", "Přehrajte pár skladeb a zobrazí se tady."],
+    [
+      "Play the last saved copy; your current edits are not saved",
+      "Přehraje naposledy uloženou kopii; vaše aktuální úpravy se neuloží"
+    ],
+    ["Play the saved copy without applying effects again", "Přehraje uloženou kopii bez opětovného použití efektů"],
+    ["Play your whole library in a random order", "Přehraje celou vaši knihovnu v náhodném pořadí"],
+    ["Play {}", "Přehrát {}"],
+    ["Playback", "Přehrávání"],
+    ["Playback Effects", "Efekty přehrávání"],
+    ["Playback Presets", "Předvolby přehrávání"],
+    ["Player", "Přehrávač"],
+    ["Player Only", "Jen přehrávač"],
+    ["Playing next", "Hraje jako další"],
+    [
+      "Playing next: {} song|Playing next: {} songs",
+      [
+        "Hraje jako další: {} skladba",
+        "Hrají jako další: {} skladby",
+        "Hraje jako další: {} skladeb"
+      ]
+    ],
+    [
+      "Playing the saved copy. Your original is unchanged.",
+      "Přehrává se uložená kopie. Váš originál zůstal beze změny."
+    ],
+    ["Playing {}", "Přehrává se {}"],
+    ["Playing {} files", "Přehrává se {} souborů"],
+    ["Playlist Name", "Název playlistu"],
+    ["Playlist Not Found", "Playlist nebyl nalezen"],
+    ["Playlist Order", "Pořadí playlistu"],
+    ["Playlist artwork updated", "Obal playlistu byl aktualizován"],
+    ["Playlist deleted", "Playlist byl smazán"],
+    ["Playlist picture: {}", "Obrázek playlistu: {}"],
+    ["Playlists", "Playlisty"],
+    [
+      "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
+      "Přehrává zvuk přes vaše zvukové zařízení a dekóduje MP3, FLAC a WAV."
+    ],
+    ["Please Read", "Přečtěte si"],
+    ["Pop", "Pop"],
+    ["Position", "Pozice"],
+    ["Preparing and verifying a safe replacement...", "Připravuji a ověřuji bezpečnou náhradu..."],
+    ["Preparing the saved copy for playback...", "Připravuji uloženou kopii k přehrání..."],
+    ["Preset Name", "Název předvolby"],
+    ["Preset Pitch", "Výška tónu předvolby"],
+    ["Preset Speed", "Rychlost předvolby"],
+    ["Preset colour", "Barva předvolby"],
+    ["Press a controller button for {}. Escape cancels.", "Stiskněte tlačítko ovladače pro {}. Escape zruší."],
+    ["Press a key for {}. Escape cancels.", "Stiskněte klávesu pro {}. Escape zruší."],
+    ["Preview", "Náhled"],
+    ["Preview Volume", "Hlasitost náhledu"],
+    ["Preview your edits, then save a new copy.", "Poslechněte si náhled úprav a poté uložte novou kopii."],
+    ["Previous", "Předchozí"],
+    ["Previous Track", "Předchozí skladba"],
+    ["Previous song", "Předchozí skladba"],
+    ["Processed", "Zpracováno"],
+    [
+      "Put a .lrc file with the same name next to the song, or embed lyrics in its tags.",
+      "Vedle skladby umístěte soubor .lrc se stejným názvem nebo vložte texty do jejích štítků."
+    ],
+    ["Queue", "Fronta"],
+    ["Queue and lyrics", "Fronta a texty"],
+    ["Reading file metadata...", "Čtu metadata souboru..."],
+    ["Reading your songs. This can take a moment.", "Čtou se vaše skladby. Může to chvíli trvat."],
+    [
+      "Reads and writes the app's settings, library cache and playlists.",
+      "Čte a zapisuje nastavení aplikace, mezipaměť knihovny a playlisty."
+    ],
+    [
+      {"parts": [
+        "Reads and writes track metadata. Unmodified source and its bundled UTF8-CPP license are included in the ",
+        "licenses folder."
+      ]},
+      "Čte a zapisuje metadata skladeb. Nezměněný zdrojový kód a přiložená licence UTF8-CPP jsou ve složce licencí."
+    ],
+    ["Rebuild", "Znovu sestavit"],
+    ["Rebuild from Scratch", "Znovu sestavit od základu"],
+    ["Rebuild library?", "Znovu sestavit knihovnu?"],
+    ["Rebuilding the library...", "Znovu sestavuji knihovnu..."],
+    ["Recent Searches", "Poslední hledání"],
+    ["Recently Added", "Nedávno přidané"],
+    ["Recently Played", "Nedávno přehrané"],
+    ["Recording Date", "Datum nahrání"],
+    ["Recording Date (YYYY-MM-DD)", "Datum nahrání (RRRR-MM-DD)"],
+    ["Recovery copy: Windows Recycle Bin", "Záložní kopie: Koš Windows"],
+    ["Recovery copy: local recovery folder", "Záložní kopie: místní složka pro obnovení"],
+    ["Recovery copy: {}", "Záložní kopie: {}"],
+    ["Recovery identifier failed", "Identifikátor obnovení selhal"],
+    ["Recovery storage must be on a local fixed drive", "Úložiště pro obnovení musí být na místním pevném disku"],
+    ["Remove", "Odebrat"],
+    ["Remove Artwork", "Odebrat obal"],
+    ["Remove folder", "Odebrat složku"],
+    ["Remove folder {}", "Odebrat složku {}"],
+    ["Remove from Favourites", "Odebrat z oblíbených"],
+    ["Remove from This Playlist", "Odebrat z tohoto playlistu"],
+    ["Remove from queue", "Odebrat z fronty"],
+    ["Rename", "Přejmenovat"],
+    ["Rename \"{}\"...", "Přejmenovat „{}“..."],
+    ["Rename Playlist", "Přejmenovat playlist"],
+    ["Rename Preset", "Přejmenovat předvolbu"],
+    ["Reorder queue item", "Změnit pořadí položky ve frontě"],
+    ["Repeat", "Opakovat"],
+    ["Repeat all", "Opakovat vše"],
+    ["Repeat off", "Opakování vypnuto"],
+    ["Repeat one", "Opakovat jednu"],
+    ["Repeat the selected region during preview.", "Při náhledu opakuje vybranou oblast."],
+    ["Replace", "Nahradit"],
+    ["Rescan", "Prohledat znovu"],
+    ["Reset", "Obnovit"],
+    [
+      "Reset all preview and full-screen settings for {} to factory defaults?",
+      "Obnovit všechna nastavení náhledu a celé obrazovky pro {} na tovární hodnoty?"
+    ],
+    ["Reset to Factory", "Obnovit tovární nastavení"],
+    ["Reset visualizer profile?", "Obnovit profil vizualizace?"],
+    ["Reset {}", "Obnovit {}"],
+    ["Resonance", "Rezonance"],
+    ["Restore", "Obnovit"],
+    ["Restore Backup", "Obnovit zálohu"],
+    ["Restore Defaults", "Obnovit výchozí hodnoty"],
+    ["Restore FX Studio", "Obnovit FX Studio"],
+    ["Restore Previous Session", "Obnovit předchozí relaci"],
+    [
+      "Restore could not finish. The recovery copy was kept.",
+      "Obnovení se nepodařilo dokončit. Záložní kopie byla zachována."
+    ],
+    [
+      "Restore existing network recovery copies from earlier versions.",
+      "Obnoví existující síťové záložní kopie z předchozích verzí."
+    ],
+    [
+      {"parts": [
+        "Restore recovery copies saved by earlier versions to their original location. New network deletions are ",
+        "permanent. Existing files are never overwritten."
+      ]},
+      {"parts": [
+        "Obnoví záložní kopie uložené předchozími verzemi na jejich původní umístění. Nová síťová mazání jsou ",
+        "trvalá. Existující soubory se nikdy nepřepisují."
+      ]}
+    ],
+    [
+      "Restore this profile as it was when the app last closed",
+      "Obnoví tento profil do stavu, v jakém byl při posledním zavření aplikace"
+    ],
+    ["Restore to the original network location", "Obnovit na původní síťové umístění"],
+    ["Restore...", "Obnovit..."],
+    ["Restoring and verifying the track...", "Obnovuji a ověřuji skladbu..."],
+    ["Results for \"{}\"", "Výsledky pro „{}“"],
+    ["Return to Editor", "Zpět do editoru"],
+    ["Reverse Order", "Obrátit pořadí"],
+    ["Rise", "Nárůst"],
+    ["Rock", "Rock"],
+    ["Rotate 180 degrees", "Otočit o 180 stupňů"],
+    ["Rotate 90 degrees", "Otočit o 90 stupňů"],
+    ["Rush", "Rush"],
+    ["Save", "Uložit"],
+    ["Save New Audio Copy", "Uložit novou zvukovou kopii"],
+    ["Save New Copy", "Uložit novou kopii"],
+    ["Save Preset", "Uložit předvolbu"],
+    ["Save Presets", "Uložit předvolby"],
+    ["Save This Copy as FLAC?", "Uložit tuto kopii jako FLAC?"],
+    ["Save This Copy as MP3?", "Uložit tuto kopii jako MP3?"],
+    ["Save Track", "Uložit skladbu"],
+    ["Save Your Changes?", "Uložit změny?"],
+    ["Save a Lossless Copy", "Uložit bezeztrátovou kopii"],
+    [
+      "Save a new copy with playback effects. Your original stays unchanged.",
+      "Uloží novou kopii s efekty přehrávání. Váš originál zůstane beze změny."
+    ],
+    [
+      "Save a smaller copy as MP3, or keep {} for full-quality audio.",
+      "Uložte menší kopii jako MP3 nebo ponechte {} pro zvuk v plné kvalitě."
+    ],
+    ["Save as FLAC", "Uložit jako FLAC"],
+    ["Save as MP3", "Uložit jako MP3"],
+    ["Save as WAV", "Uložit jako WAV"],
+    ["Save current sound as...", "Uložit aktuální zvuk jako..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "Uložte všechna nastavení, playlisty a oblíbené do souboru, který přenesete na jiný počítač."
+    ],
+    ["Saving...", "Ukládám..."],
+    ["Scanning your library...", "Prohledávám vaši knihovnu..."],
+    ["Scanning your music...", "Prohledávám vaši hudbu..."],
+    ["Scanning {}...", "Prohledávám {}..."],
+    ["Scanning... {} / {}", "Prohledávám... {} / {}"],
+    ["Search", "Hledat"],
+    ["Search results", "Výsledky hledání"],
+    ["Search songs, artists or albums", "Hledejte skladby, interprety nebo alba"],
+    ["Seek", "Přetáčet"],
+    ["Seek Back", "Přetočit zpět"],
+    ["Seek Forward", "Přetočit vpřed"],
+    ["Seek to this lyric", "Přejít na tento řádek textu"],
+    ["Select / Activate", "Vybrat / Aktivovat"],
+    [
+      "Selectable text. Drag to select, Ctrl+A to select all, Ctrl+C to copy.",
+      "Text lze vybrat. Tažením vyberete, Ctrl+A vybere vše, Ctrl+C zkopíruje."
+    ]
+  ]
+}

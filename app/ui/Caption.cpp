@@ -2,6 +2,8 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/Caption.h"
 
+#include "util/I18n.h"
+
 #include <algorithm>
 
 namespace cr {
@@ -18,13 +20,13 @@ CaptionButton::CaptionButton(Kind k) : m_kind(k) {
   a11y.role = Role::Button;
   switch (k) {
     case Minimize:
-      a11y.name = L"Minimize";
+      a11y.name = Tr(L"Minimize");
       break;
     case Maximize:
-      a11y.name = L"Maximize";
+      a11y.name = Tr(L"Maximize");
       break;
     case Close:
-      a11y.name = L"Close";
+      a11y.name = Tr(L"Close");
       break;
   }
 }
@@ -105,7 +107,7 @@ CaptionBar::CaptionBar(std::wstring title)
       m_close(std::make_shared<CaptionButton>(CaptionButton::Close)) {
   height = kHeight;
   a11y.role = Role::Pane;
-  a11y.name = L"Title bar";
+  a11y.name = Tr(L"Title bar");
   add(m_min);
   add(m_max);
   add(m_close);

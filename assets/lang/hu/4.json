@@ -1,0 +1,312 @@
+{
+  "strings": [
+    ["Set Default", "Beállítás alapértelmezettként"],
+    ["Set End", "Vég beállítása"],
+    ["Set Start", "Kezdet beállítása"],
+    ["Settings", "Beállítások"],
+    ["Shift", "Shift"],
+    ["Shortcuts", "Gyorsbillentyűk"],
+    ["Shortcuts saved", "A gyorsbillentyűk mentve"],
+    ["Shortest First", "Legrövidebb elöl"],
+    ["Show Saved Copy in Explorer", "A mentett másolat megjelenítése a Fájlkezelőben"],
+    ["Show in Explorer", "Megjelenítés a Fájlkezelőben"],
+    ["Show in File Explorer", "Megjelenítés a Fájlkezelőben"],
+    ["Show or hide expanded tuning", "Kiterjesztett finomhangolás megjelenítése vagy elrejtése"],
+    ["Show or hide visualizer tuner", "Vizualizáció-finomhangoló megjelenítése vagy elrejtése"],
+    [
+      "Show the Visualizer Tuner controls in FX Studio.",
+      "Megjeleníti a vizualizáció-finomhangoló vezérlőit az FX Studióban."
+    ],
+    ["Showing {} of {} songs", "{} / {} dal látható"],
+    ["Shuffle", "Keverés"],
+    ["Size", "Méret"],
+    ["Skip Intro", "Bevezető kihagyása"],
+    ["Slider", "Csúszka"],
+    ["Slow modes", "Lassú módok"],
+    ["Slowed", "Lassított"],
+    ["Software and Fonts in Vaporwave", "A Vaporwave szoftverei és betűtípusai"],
+    [
+      "Some cache files could not be cleared. Try again.",
+      "Néhány gyorsítótárfájlt nem sikerült törölni. Próbáld újra."
+    ],
+    [
+      "Some of the player's button shapes (shuffle, repeat, favourite and others).",
+      "A lejátszó néhány gombformája (keverés, ismétlés, kedvenc és mások)."
+    ],
+    ["Songs", "Dalok"],
+    ["Songs appear here as they are found.", "A dalok itt jelennek meg, ahogy megtalálja őket."],
+    ["Sort by", "Rendezés"],
+    ["Space", "Szóköz"],
+    ["Spectrum of the playing song", "A szóló dal spektruma"],
+    ["Speed", "Sebesség"],
+    ["Speed and pitch linked", "A sebesség és a hangmagasság összekapcsolva"],
+    ["Speed and pitch not linked", "A sebesség és a hangmagasság nincs összekapcsolva"],
+    ["Speed preset {}", "Sebesség-előbeállítás {}"],
+    ["Spotlight", "Kiemelt"],
+    ["Start", "Kezdet"],
+    ["Stereo", "Sztereó"],
+    ["Switch", "Váltás"],
+    ["System", "Rendszer"],
+    ["Tempo & Pitch", "Tempó és hangmagasság"],
+    [
+      "Text fields, menus, sliders and hardware media keys keep their controls.",
+      "A szövegmezők, menük, csúszkák és a hardveres médiabillentyűk megtartják saját vezérlésüket."
+    ],
+    ["That did not work. Nothing was changed.", "Nem sikerült. Semmi sem változott."],
+    ["That file is not a Vaporwave backup, or it is damaged.", "Ez a fájl nem Vaporwave-mentés, vagy sérült."],
+    ["That picture could not be opened", "A képet nem sikerült megnyitni"],
+    ["That picture could not be shown", "A képet nem sikerült megjeleníteni"],
+    ["That song is no longer in the library", "Ez a dal már nincs a könyvtárban"],
+    ["That song is no longer in the playlist", "Ez a dal már nincs a lejátszási listán"],
+    ["The artwork could not be prepared.", "A borítót nem sikerült előkészíteni."],
+    ["The artwork is empty or too large.", "A borító üres vagy túl nagy."],
+    ["The audio file is locked by another application.", "A hangfájlt egy másik alkalmazás zárolta."],
+    ["The audio file is locked or unavailable.", "A hangfájl zárolt vagy nem érhető el."],
+    ["The audio file is read-only.", "A hangfájl csak olvasható."],
+    [
+      "The bar's buttons and sliders take the cover's colour too.",
+      "A sáv gombjai és csúszkái szintén átveszik a borító színét."
+    ],
+    [
+      "The fast Fourier transform used by Signalsmith Stretch.",
+      "A Signalsmith Stretch által használt gyors Fourier-transzformáció."
+    ],
+    ["The file can be restored from the Windows Recycle Bin.", "A fájl visszaállítható a Windows Lomtárból."],
+    [
+      "The file cannot represent one or more edited fields.",
+      "A fájl nem tudja megjeleníteni az egy vagy több szerkesztett mezőt."
+    ],
+    [
+      "The file changed outside Vaporwave. Close and reopen the editor before saving.",
+      "A fájl a Vaporwave-en kívül megváltozott. Mentés előtt zárd be, majd nyisd meg újra a szerkesztőt."
+    ],
+    [
+      "The file could not be read or is being changed by another application.",
+      "A fájlt nem sikerült beolvasni, vagy egy másik alkalmazás módosítja."
+    ],
+    ["The file's metadata could not be read safely.", "A fájl metaadatait nem sikerült biztonságosan beolvasni."],
+    [
+      "The filename extension must match the selected format.",
+      "A fájlnév kiterjesztésének egyeznie kell a kiválasztott formátummal."
+    ],
+    [
+      "The filename is chosen separately in the next window.",
+      "A fájlnevet külön kell kiválasztani a következő ablakban."
+    ],
+    ["The handwritten font of the start-up animation.", "A nyitóanimáció kézírásos betűtípusa."],
+    [
+      "The original changed while saving. Reopen the editor before trying again.",
+      "Az eredeti fájl a mentés közben megváltozott. Az újrapróbálás előtt nyisd meg újra a szerkesztőt."
+    ],
+    [
+      "The original folder is unavailable. Reconnect the network drive and try again.",
+      "Az eredeti mappa nem érhető el. Csatlakoztasd újra a hálózati meghajtót, és próbáld újra."
+    ],
+    ["The picture could not be saved", "A képet nem sikerült elmenteni"],
+    [
+      "The recovery copy is unavailable. It may have been removed from the Recycle Bin.",
+      "A helyreállítási másolat nem érhető el. Lehet, hogy eltávolították a Lomtárból."
+    ],
+    ["The saved metadata failed validation.", "A mentett metaadatok nem mentek át az ellenőrzésen."],
+    ["The selected region is too short.", "A kijelölt terület túl rövid."],
+    [
+      "The source audio ended unexpectedly or could not be read.",
+      "A forráshang váratlanul véget ért, vagy nem lehetett beolvasni."
+    ],
+    ["The source changed during MP3 export.", "A forrás megváltozott az MP3-exportálás közben."],
+    [
+      "The source changed during export. Please try again.",
+      "A forrás megváltozott az exportálás közben. Próbáld újra."
+    ],
+    [
+      "The source duration changed. Reopen Export Audio.",
+      "A forrás hossza megváltozott. Nyisd meg újra a Hang exportálása ablakot."
+    ],
+    [
+      "The text of this license is not available in this build.",
+      "Ennek a licencnek a szövege nem érhető el ebben a buildben."
+    ],
+    ["The trim end is beyond the playable audio.", "A vágás vége a lejátszható hangon túl van."],
+    ["The trim start is beyond the playable audio.", "A vágás kezdete a lejátszható hangon túl van."],
+    ["Theme", "Téma"],
+    ["There are no changes to save.", "Nincs mentendő módosítás."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "Ezek itt és a mentésben is megváltoztak. Minden más egyesül."
+    ],
+    ["This MP3 export is too long.", "Ez az MP3-exportálás túl hosszú."],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than our transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "Ehhez az MP3-hoz nagyobb csúcskorrekció kell, mint amennyit az átlátszó exportálás határa megenged. ",
+        "Mentsd FLAC-ként a feldolgozott hang megőrzéséhez, vagy térj vissza a szerkesztéshez."
+      ]}
+    ],
+    [
+      {"parts": [
+        "This MP3 needs more peak correction than the transparent export limit allows. Save as FLAC to keep your ",
+        "processed audio, or return to editing."
+      ]},
+      {"parts": [
+        "Ehhez az MP3-hoz nagyobb csúcskorrekció kell, mint amennyit az átlátszó exportálás határa megenged. ",
+        "Mentsd FLAC-ként a feldolgozott hang megőrzéséhez, vagy térj vissza a szerkesztéshez."
+      ]}
+    ],
+    [
+      "This MP3 needs more peak correction. Save as FLAC to keep your edited audio.",
+      "Ehhez az MP3-hoz nagyobb csúcskorrekció kell. Mentsd FLAC-ként a szerkesztett hang megőrzéséhez."
+    ],
+    ["This Playlist Is Empty", "Ez a lejátszási lista üres"],
+    ["This file cannot store the replacement artwork.", "Ez a fájl nem tudja tárolni a csereborítót."],
+    ["This file has no verifiable audio payload.", "Ez a fájl nem tartalmaz ellenőrizhető hangadatot."],
+    [
+      "This file will not go to the Recycle Bin. It cannot be restored through Vaporwave or the Windows Recycle Bin.",
+      "Ez a fájl nem a Lomtárba kerül. A Vaporwave-ből és a Windows Lomtárából sem állítható vissza."
+    ],
+    ["This format cannot be exported.", "Ez a formátum nem exportálható."],
+    ["This group is no longer in the library", "Ez a csoport már nincs a könyvtárban"],
+    ["This playlist no longer exists", "Ez a lejátszási lista már nem létezik"],
+    ["This recovery record is unavailable.", "Ez a helyreállítási bejegyzés nem érhető el."],
+    ["Title", "Cím"],
+    ["Title bar", "Címsor"],
+    ["Toggle expanded tuning", "Kiterjesztett finomhangolás be/ki"],
+    ["Toggle visualizer tuner", "Vizualizáció-finomhangoló be/ki"],
+    ["Track Details", "Szám részletei"],
+    ["Track Editor", "Számszerkesztő"],
+    ["Track Information", "Számadatok"],
+    ["Track Number", "Szám sorszáma"],
+    ["Track Order", "Számok sorrendje"],
+    ["Track Recovery", "Szám helyreállítása"],
+    ["Track Title", "Szám címe"],
+    [
+      "Track and disc numbers must be 1 to 9999, or blank to remove them.",
+      "A szám- és lemezszámnak 1 és 9999 között kell lennie, vagy üresnek az eltávolításhoz."
+    ],
+    ["Track controls", "Számvezérlők"],
+    ["Track moved to the Recycle Bin", "A szám a Lomtárba került"],
+    ["Track permanently deleted", "A szám véglegesen törölve"],
+    ["Track restored to its original location.", "A szám visszaállítva az eredeti helyére."],
+    [
+      "Track restored. Its recovery record could not be marked complete.",
+      "A szám visszaállítva. A helyreállítási bejegyzését nem sikerült késznek jelölni."
+    ],
+    ["Track updated", "A szám frissítve"],
+    ["Track {}", "{}. szám"],
+    ["Track {}, {}", "{}. szám, {}"],
+    ["Tracks", "Számok"],
+    ["Transformer", "Transformer"],
+    ["Treble Boost", "Magashangemelés"],
+    ["Trim Audio", "Hang körbevágása"],
+    ["Trim End", "Vágás vége"],
+    ["Trim Start", "Vágás kezdete"],
+    ["Trim Waveform", "Hullámforma körbevágása"],
+    ["Unassigned", "Nincs hozzárendelve"],
+    ["Unlimited", "Korlátlan"],
+    ["Unmute", "Némítás feloldása"],
+    ["Unsupported ID3 version.", "Az ID3 ezen verziója nem támogatott."],
+    ["Unsupported MP4 movie layout.", "Az MP4 filmelrendezése nem támogatott."],
+    ["Unsupported file format.", "A fájlformátum nem támogatott."],
+    [
+      "Use \"Add to playlist\" on any song to fill it.",
+      "A feltöltéséhez használd a „Hozzáadás lejátszási listához” parancsot bármelyik dalnál."
+    ],
+    ["Use Image", "Kép használata"],
+    [
+      "Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.",
+      "A felvétel dátumához használd az ÉÉÉÉ, ÉÉÉÉ-HH vagy ÉÉÉÉ-HH-NN formát."
+    ],
+    ["Use key and remove conflicting binding", "Billentyű használata és az ütköző hozzárendelés eltávolítása"],
+    ["Use the backup's", "A mentésbeli legyen"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "A mentés beállításai és listái lépnek az itteniek helyére."
+    ],
+    ["Use the preview playhead", "Az előnézet lejátszási pozíciójának használata"],
+    ["Vaporwave Backup", "Vaporwave biztonsági mentés"],
+    ["Vaporwave for Windows", "Vaporwave Windowsra"],
+    ["Variation", "Variáció"],
+    ["Version 1.0.0", "1.0.0 verzió"],
+    ["Version {}  -  {}", "{} verzió  -  {}"],
+    ["Visualizer Gradients", "A vizualizáció színátmenetei"],
+    ["Visualizer Tuner", "Vizualizáció-finomhangoló"],
+    ["Vocal", "Ének"],
+    ["Volume", "Hangerő"],
+    ["Volume Down", "Hangerő csökkentése"],
+    ["Volume Up", "Hangerő növelése"],
+    ["WAV does not support these editing controls.", "A WAV nem támogatja ezeket a szerkesztővezérlőket."],
+    ["WAV exceeds 4 GiB. Choose FLAC.", "A WAV meghaladja a 4 GiB-ot. Válaszd a FLAC-ot."],
+    [
+      "WAV: artwork, album artist and disc editing are unavailable.",
+      "WAV: a borító, az albumelőadó és a lemez szerkesztése nem érhető el."
+    ],
+    [
+      "Waveform unavailable. Preview and trim controls still work.",
+      "A hullámforma nem érhető el. Az előnézet és a vágásvezérlők ettől még működnek."
+    ],
+    [
+      "What Vaporwave is built from, and the terms that come with it",
+      "Miből épül fel a Vaporwave, és milyen feltételekkel"
+    ],
+    ["Windows could not replace the audio file.", "A Windows nem tudta lecserélni a hangfájlt."],
+    [
+      "Windows graphics and image parts, used to draw the app and read cover art.",
+      "A Windows grafikus és képkezelő összetevői, amelyekkel az alkalmazás rajzol és a borítókat olvassa."
+    ],
+    ["YYYY-MM-DD (year or year-month also accepted)", "ÉÉÉÉ-HH-NN (az év vagy az év-hónap is elfogadott)"],
+    ["Year", "Év"],
+    [
+      "You have unsaved audio edits. Save a new copy or keep editing.",
+      "Mentetlen hangszerkesztéseid vannak. Ments új másolatot, vagy folytasd a szerkesztést."
+    ],
+    ["You have unsaved playback preset changes.", "Mentetlen lejátszási előbeállítás-módosításaid vannak."],
+    ["Your Library Is Empty", "A könyvtárad üres"],
+    ["Your Playlists", "A lejátszási listáid"],
+    ["Your changes have not been saved to the audio file.", "A módosításaid nem lettek elmentve a hangfájlba."],
+    ["Your current setup is saved first.", "Előbb a jelenlegi beállítás mentődik."],
+    [
+      "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
+      {"parts": [
+        "A beállításfájlt egy másik program használja, ezért a módosítások nem lesznek mentve. Indítsd újra a ",
+        "Vaporwave-et az újrapróbáláshoz."
+      ]}
+    ],
+    ["Z to A", "Z–A"],
+    ["Zoom", "Nagyítás"],
+    ["matching your search", "amelyek megfelelnek a keresésednek"],
+    ["player", "csak lejátszó"],
+    ["scanning {} / {}", "beolvasás: {} / {}"],
+    ["{:.0f} ms", "{:.0f} ms"],
+    ["{:.2f}× · {} bars", "{:.2f}× · {} oszlop"],
+    ["{}  -  {}", "{}  -  {}"],
+    ["{} (opens submenu)", "{} (almenüt nyit meg)"],
+    ["{} accent colour", "{} kiemelőszín"],
+    ["{} albums and songs", "{} albumai és dalai"],
+    ["{} album|{} albums", ["{} album", "{} album"]],
+    ["{} cached artwork", "{} gyorsítótárazott borító"],
+    ["{} cached artwork. Some data is unavailable.", "{} gyorsítótárazott borító. Néhány adat nem érhető el."],
+    ["{} channel|{} channels", ["{} csatorna", "{} csatorna"]],
+    ["{} displayed bars; {} measured frequency ranges", "{} oszlop látható; {} frekvenciatartomány mérve"],
+    ["{} hr {} min", "{} ó {} p"],
+    [
+      "{} is assigned to {}. Replace it below, or choose another key.",
+      "A(z) {} hozzá van rendelve ehhez: {}. Cseréld le alább, vagy válassz másik billentyűt."
+    ],
+    ["{} is now on {}.", "A(z) {} mostantól itt van: {}."],
+    ["{} license text", "{} licencszövege"],
+    ["{} min", "{} p"],
+    ["{} song in your library|{} songs in your library", ["{} dal a könyvtáradban", "{} dal a könyvtáradban"]],
+    ["{} songs", "{} dalai"],
+    ["{} song|{} songs", ["{} dal", "{} dal"]],
+    ["{} theme", "{} téma"],
+    ["{}: Click to slow, arrow for options.", "{}: kattints a lassításhoz, a nyíl a beállításokat nyitja meg."],
+    ["{}: Click to speed up, arrow for options.", "{}: kattints a gyorsításhoz, a nyíl a beállításokat nyitja meg."],
+    [
+      "{}: Click to switch off, arrow for options.",
+      "{}: kattints a kikapcsoláshoz, a nyíl a beállításokat nyitja meg."
+    ],
+    ["{}: {}", "{}: {}"]
+  ]
+}

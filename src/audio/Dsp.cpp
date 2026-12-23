@@ -77,8 +77,10 @@ void SpectrumAnalyzer::init(float sampleRate) {
 }
 
 void SpectrumAnalyzer::push(const float* mono, int n, bool network) {
-  if (network) m_network.push(mono, n);
-  else if (m_networkActive) m_network.clear();
+  if (network)
+    m_network.push(mono, n);
+  else if (m_networkActive)
+    m_network.clear();
   m_networkActive = network;
   for (int i = 0; i < n; ++i) {
     m_ring[static_cast<size_t>(m_fill++)] = mono[i];
@@ -103,8 +105,9 @@ void SpectrumAnalyzer::compute() {
     const int half = len / 2, step = kFft / len;
     for (int s = 0; s < kFft; s += len)
       for (int k = 0; k < half; ++k) {
-        auto const lo = static_cast<size_t>(s + k), hi = static_cast<size_t>(s + k + half);
-        auto const w = static_cast<size_t>(k * step);
+        auto const lo = static_cast<size_t>(s) + static_cast<size_t>(k),
+                   hi = static_cast<size_t>(s) + static_cast<size_t>(k) + static_cast<size_t>(half);
+        auto const w = static_cast<size_t>(k) * static_cast<size_t>(step);
         float const tr = re[hi] * m_twRe[w] - im[hi] * m_twIm[w];
         float const ti = re[hi] * m_twIm[w] + im[hi] * m_twRe[w];
         float const ur = re[lo], ui = im[lo];
@@ -126,7 +129,7 @@ void SpectrumAnalyzer::compute() {
     // Narrower window plus a gentle curve so loud, compressed tracks still show peaks and valleys.
     float const level = std::pow(std::clamp((db + 54.0f) / 44.0f, 0.0f, 1.0f), 1.7f);
     float const prev = m_bands[b].load(std::memory_order_relaxed);
-    float const release = std::exp(-static_cast<float>(kFft / 2) / (m_rate * 0.040f));
+    float const release = std::exp(-(static_cast<float>(kFft) / 2) / (m_rate * 0.040f));
     m_bands[b].store(level > prev ? level : prev * release + level * (1.0f - release),
                      std::memory_order_relaxed);
   }

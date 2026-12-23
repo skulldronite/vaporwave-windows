@@ -5,6 +5,7 @@
 #include "ui/Panels.h"
 #include "ui/PresetButton.h"
 #include "ui/TempoModes.h"
+#include "util/I18n.h"
 
 #include <algorithm>
 #include <format>
@@ -30,40 +31,41 @@ class TempoEditor final : public Panel {
  public:
   TempoEditor() : Panel(true), m_draft(Ctl().user.settings.tempoPresets) {
     a11y.role = Role::Pane;
-    a11y.name = L"Edit Playback Presets";
+    a11y.name = Tr(L"Edit Playback Presets");
     auto const content = std::make_shared<Stack>(true);
     content->padding = Insets(24);
     content->spacing = 18;
     content->cross = Align::Stretch;
-    auto actions = std::make_shared<Stack>(false);
+    auto const actions = std::make_shared<Stack>(false);
     actions->spacing = 4;
-    auto saveButton = std::make_shared<IconButton>(
+    auto const saveButton = std::make_shared<IconButton>(
         L"\xE74E", 17.0f, 32.0f, [this] { save(); }, false, L"Segoe Fluent Icons");
-    saveButton->a11y.name = saveButton->tooltip = L"Save Presets";
-    auto closeButton = std::make_shared<IconButton>(
+    saveButton->a11y.name = saveButton->tooltip = Tr(L"Save Presets");
+    auto const closeButton = std::make_shared<IconButton>(
         L"\xE711", 14.0f, 32.0f, [this] { close(); }, false, L"Segoe Fluent Icons");
-    closeButton->a11y.name = closeButton->tooltip = L"Close";
+    closeButton->a11y.name = closeButton->tooltip = Tr(L"Close");
     actions->add(saveButton);
     actions->add(closeButton);
-    content->add(SectionHead(L"\xE70F", L"Playback Presets", actions));
-    content->add(DimLabel(L"Choose a preset, then adjust its speed and pitch.", 13, 400));
+    content->add(SectionHead(L"\xE70F", Tr(L"Playback Presets"), actions));
+    content->add(DimLabel(Tr(L"Choose a preset, then adjust its speed and pitch."), 13, 400));
     auto const choices = std::make_shared<PresetRow>();
     choices->gap = 8;
     choices->rowHeight = 40;
     for (int i = 0; i < 4; ++i) {
-      auto button = std::make_shared<PresetButton>(kTempoNames[i], [this, i] { select(i); });
-      button->a11y.name = std::wstring(L"Edit ") + kTempoNames[i];
+      auto const button =
+          std::make_shared<PresetButton>(TrP(kTempoNames[i]), [this, i] { select(i); });
+      button->a11y.name = Fmt(L"Edit {}", TrP(kTempoNames[i]));
       m_buttons.push_back(button);
       choices->add(button);
     }
     content->add(choices);
     auto const format = [](double value) { return std::format(L"{:.2f}x", value); };
     m_speed = std::make_shared<SliderRow>(
-        L"\xE916", L"Preset Speed", 0.5, 2, 0.05, 0.85, format, [this](double value) {
+        L"\xE916", Tr(L"Preset Speed"), 0.5, 2, 0.05, 0.85, format, [this](double value) {
           m_draft[static_cast<size_t>(m_selected)].speed = static_cast<float>(value);
         });
     m_pitch = std::make_shared<SliderRow>(
-        L"\xE8D6", L"Preset Pitch", 0.5, 1.5, 0.05, 0.85, format, [this](double value) {
+        L"\xE8D6", Tr(L"Preset Pitch"), 0.5, 1.5, 0.05, 0.85, format, [this](double value) {
           m_draft[static_cast<size_t>(m_selected)].pitch = static_cast<float>(value);
         });
     m_speed->animatePointerClicks(true);
@@ -100,7 +102,7 @@ class TempoEditor final : public Panel {
     }
     class DiscardCard : public art_detail::ModalCard {
      public:
-      DiscardCard() : ModalCard(L"Discard Changes?", 400) {}
+      DiscardCard() : ModalCard(Tr(L"Discard Changes?"), 400) {}
       std::function<void()> keep;
       bool captureKey(const KeyEvent& event) override {
         if (event.vk != VK_ESCAPE) return false;
@@ -108,18 +110,18 @@ class TempoEditor final : public Panel {
         return true;
       }
     };
-    auto card = std::make_shared<DiscardCard>();
+    auto const card = std::make_shared<DiscardCard>();
     card->shareModalBackdrop = true;
     card->dimPreviousPopup = true;
-    auto weak = std::weak_ptr<Widget>(shared_from_this());
-    auto keep = [weak] {
-      if (auto editor = weak.lock()) H()->closePopupsAfter(editor.get());
+    auto const weak = std::weak_ptr<Widget>(shared_from_this());
+    auto const keep = [weak] {
+      if (auto const editor = weak.lock()) H()->closePopupsAfter(editor.get());
     };
     card->keep = keep;
-    card->add(DimLabel(L"You have unsaved playback preset changes.", 14, 400));
+    card->add(DimLabel(Tr(L"You have unsaved playback preset changes."), 14, 400));
     card->add(art_detail::ButtonRow(
-        {std::make_shared<Button>(L"Keep Editing", keep),
-         std::make_shared<Button>(L"Discard", [] { H()->closePopups(); }, true)}));
+        {std::make_shared<Button>(Tr(L"Keep Editing"), keep),
+         std::make_shared<Button>(Tr(L"Discard"), [] { H()->closePopups(); }, true)}));
     H()->showPopup(card, {.x = -1, .y = -1}, true);
   }
   void select(int index, bool animate = true) {

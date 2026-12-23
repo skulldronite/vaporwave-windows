@@ -9,6 +9,7 @@
 #include "ui/Shell.h"
 #include "ui/SpectrumResponse.h"
 #include "ui/Widget.h"
+#include "util/I18n.h"
 
 #include <functional>
 #include <memory>
@@ -79,7 +80,7 @@ class SliderRow : public Stack {
             double def, std::function<std::wstring(double)> fmt,
             std::function<void(double)> onChange);
   void set(double x, bool animate = false);  // from code: no callback
-  void setDefault(double value);
+  void setDefault(double def);
   void paint(Painter& p) override;
   double value() const { return m_x; }
   void animatePointerClicks(bool enabled) { m_animatePointerClicks = enabled; }
@@ -145,7 +146,7 @@ class Spectrum : public Widget {
   static constexpr int kBars = 40;
   Spectrum() {
     a11y.role = Role::Image;
-    a11y.name = L"Spectrum of the playing song";
+    a11y.name = Tr(L"Spectrum of the playing song");
   }
   Size measure(Size avail) override { return Size{.w = avail.w, .h = 232}; }
   void paint(Painter& p) override;

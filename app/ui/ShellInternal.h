@@ -10,6 +10,7 @@
 #include "ui/Shell.h"
 #include "ui/TextInput.h"
 #include "ui/VisualizerTuning.h"
+#include "util/I18n.h"
 
 namespace cr {
 class NavButton : public Widget {
@@ -66,8 +67,7 @@ class NavButton : public Widget {
     }
     // the accent bar on the left edge of the selected row
     if (sv > 0.01f)
-      p.fillRound(Rect{.x = 0, .y = r.h / 2 - 11 * sv, .w = 3, .h = 22 * sv}, 1.5f,
-                  selectedInk);
+      p.fillRound(Rect{.x = 0, .y = r.h / 2 - 11 * sv, .w = 3, .h = 22 * sv}, 1.5f, selectedInk);
   }
   bool pointer(const PointerEvent& e) override {
     if (e.type == PointerEvent::Down && e.button == 1) {
@@ -112,11 +112,14 @@ class NavButton : public Widget {
 class ShellBody : public Stack {
  public:
   ShellBody(std::shared_ptr<Stack> sidebar, std::shared_ptr<Label> heading,
-            std::shared_ptr<Widget> tuning,
-            std::function<int()> showTuning, std::function<bool()> effectsShown)
-      : Stack(false), m_sidebar(std::move(sidebar)), m_heading(std::move(heading)),
+            std::shared_ptr<Widget> tuning, std::function<int()> showTuning,
+            std::function<bool()> effectsShown)
+      : Stack(false),
+        m_sidebar(std::move(sidebar)),
+        m_heading(std::move(heading)),
         m_tuning(std::move(tuning)),
-        m_showTuning(std::move(showTuning)), m_effectsShown(std::move(effectsShown)) {
+        m_showTuning(std::move(showTuning)),
+        m_effectsShown(std::move(effectsShown)) {
     flex = 1;
     cross = Align::Stretch;
     add(m_sidebar);
@@ -140,7 +143,8 @@ class ShellBody : public Stack {
       if (auto* button = dynamic_cast<NavButton*>(child.get())) {
         button->visible = !tuning;
         button->setCompact(compact);
-      } else child->visible = child == m_tuning ? tuning : !tuning;
+      } else
+        child->visible = child == m_tuning ? tuning : !tuning;
     }
     m_heading->visible = !compact && !tuning;
   }
@@ -157,40 +161,40 @@ class PageHost : public Widget {
  public:
   explicit PageHost(Shell* s) : m_shell(s) {
     a11y.role = Role::Pane;
-    a11y.name = L"Content";
+    a11y.name = Tr(L"Content");
   }
   void paint(Painter& p) override {
     Rect const r = localBounds();
     p.fillRound(r, 20, Pal().container);
-    float const elapsed = m_shell->m_transition.value() * (m_shell->m_outgoing ? 350 : 260);
+    float const elapsed = m_shell->m_transition.value() * (m_shell->m_outgoing ? 350.0f : 260.0f);
     bool const outgoing = m_shell->m_transitionFrom && elapsed < 90;
-    float const incoming = std::max(0.0f, elapsed - (m_shell->m_outgoing ? 90 : 0));
+    float const incoming = std::max(0.0f, elapsed - (m_shell->m_outgoing ? 90.0f : 0.0f));
     float const alpha = outgoing ? 1 - EaseFastOutSlowIn(elapsed / 90)
-                                : EaseFastOutSlowIn(std::min(1.0f, incoming / 220));
+                                 : EaseFastOutSlowIn(std::min(1.0f, incoming / 220));
     float const y = outgoing ? 0 : 14 * (1 - EaseFastOutSlowIn(std::min(1.0f, incoming / 260)));
     Page* page = outgoing ? m_shell->m_transitionFrom.get() : m_shell->m_current;
     p.pushClip(r);
     if (alpha < 0.999f) p.pushOpacity(alpha, r);
     p.save();
     p.translate(0, y);
-    if (page) page->paint(p);
+    if (page != nullptr) page->paint(p);
     p.restore();
     if (alpha < 0.999f) p.popOpacity();
     p.popClip();
   }
   Widget* hitTest(Point local) override {
     if (!localBounds().contains(local)) return nullptr;
-    float const elapsed = m_shell->m_transition.value() * (m_shell->m_outgoing ? 350 : 260);
+    float const elapsed = m_shell->m_transition.value() * (m_shell->m_outgoing ? 350.0f : 260.0f);
     if (m_shell->m_transitionFrom && elapsed < 90) return this;
-    float const incoming = std::max(0.0f, elapsed - (m_shell->m_outgoing ? 90 : 0));
+    float const incoming = std::max(0.0f, elapsed - (m_shell->m_outgoing ? 90.0f : 0.0f));
     local.y -= 14 * (1 - EaseFastOutSlowIn(std::min(1.0f, incoming / 260)));
     return Widget::hitTest(local);
   }
   void arrange(Rect r) override {
     Widget::arrange(r);
-    if (m_shell->m_transitionFrom)
-      m_shell->m_transitionFrom->arrange(Rect{.w = r.w, .h = r.h});
+    if (m_shell->m_transitionFrom) m_shell->m_transitionFrom->arrange(Rect{.w = r.w, .h = r.h});
   }
+
  private:
   Shell* m_shell;
 };

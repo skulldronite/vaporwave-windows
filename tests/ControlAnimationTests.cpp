@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
-#include "TestSupport.h"
 #include "MediaFixtures.h"
+#include "TestSupport.h"
 #include "core/App.h"
 #include "core/ExportJobs.h"
 #include "library/TagReader.h"
@@ -11,14 +11,19 @@
 #include "ui/Window.h"
 #include "util/Apartment.h"
 
-#include <vector>
 #include <chrono>
+#include <cstddef>
 #include <thread>
+#include <vector>
 
 namespace vw::tests {
 namespace {
 using namespace cr;
 struct Session {
+  Session(const Session&) = delete;
+  Session& operator=(const Session&) = delete;
+  Session(Session&&) = delete;
+  Session& operator=(Session&&) = delete;
   ComApartment apartment{COINIT_APARTMENTTHREADED};
   Controller controller;
   Window window;
@@ -31,7 +36,7 @@ struct Session {
     Animator::I().setFrameTime(NowMs());
   }
   ~Session() {
-    if (IsWindow(window.hwnd())) DestroyWindow(window.hwnd());
+    if (IsWindow(window.hwnd()) != 0) DestroyWindow(window.hwnd());
     SetController(nullptr);
     Animator::I().setFrameTime(NowMs());
   }
@@ -40,8 +45,7 @@ std::vector<unsigned char> Render(Session& s, Widget& widget) {
   auto* dc = s.window.gfx().dc();
   ComPtr<ID2D1Bitmap1> target, read;
   auto const size = D2D1::SizeU(80, 30);
-  auto const format = D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM,
-                                       D2D1_ALPHA_MODE_PREMULTIPLIED);
+  auto const format = D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED);
   auto const props = D2D1::BitmapProperties1(D2D1_BITMAP_OPTIONS_TARGET, format, 96, 96);
   Check(SUCCEEDED(dc->CreateBitmap(size, nullptr, 0, props, &target)), "number target");
   dc->SetTarget(target.Get());
@@ -61,14 +65,15 @@ std::vector<unsigned char> Render(Session& s, Widget& widget) {
   Check(SUCCEEDED(read->Map(D2D1_MAP_OPTIONS_READ, &map)), "number map");
   std::vector<unsigned char> pixels;
   for (UINT y = 0; y < size.height; ++y)
-    pixels.insert(pixels.end(), map.bits + y * map.pitch, map.bits + y * map.pitch + 80 * 4);
+    pixels.insert(pixels.end(), map.bits + static_cast<size_t>(y * map.pitch),
+                  map.bits + static_cast<size_t>(y * map.pitch) + static_cast<ptrdiff_t>(80 * 4));
   read->Unmap();
   return pixels;
 }
-}
+}  // namespace
 void SteppedControlAnimationChecks() {
   Session session;
-  auto slider = std::make_shared<Slider>();
+  auto const slider = std::make_shared<Slider>();
   session.window.setRoot(slider);
   slider->arrange({.w = 200, .h = 24});
   slider->animateSteps = true;
@@ -97,7 +102,7 @@ void NumberSignAnimationChecks() {
   style.size = 12;
   style.weight = 650;
   style.align = DWRITE_TEXT_ALIGNMENT_CENTER;
-  auto number = std::make_shared<AnimatedNumber>(style);
+  auto const number = std::make_shared<AnimatedNumber>(style);
   session.window.setRoot(number);
   number->arrange({.w = 80, .h = 30});
   number->setNumberText(L"0.5", true);
@@ -115,7 +120,7 @@ void NumberSignAnimationChecks() {
       for (size_t c = 0; c < 4; ++c)
         Check(plain[(y * 80 + x) * 4 + c] == positive[(y * 80 + x) * 4 + c],
               "adding a sign leaves numeric pixels stationary");
-  for (auto text : {L"-1.0", L"8.0", L"+10.0"}) {
+  for (const auto* text : {L"-1.0", L"8.0", L"+10.0"}) {
     number->setNumberText(text, true);
     auto const immediate = Render(session, *number);
     Animator::I().setFrameTime(NowMs() + 300);
@@ -148,7 +153,7 @@ void BackgroundExportUiChecks() {
   options.source = track;
   options.end = track.durationSec;
   options.destination = TestPath("strip-copy.flac");
-  auto strip = MakeExportProgressStrip();
+  auto const strip = MakeExportProgressStrip();
   session.window.setRoot(strip);
   strip->arrange({.w = 560, .h = 52});
   auto& jobs = BackgroundExports();
@@ -180,4 +185,3 @@ void BackgroundExportUiChecks() {
   Check(!strip->visible, "polling does not reopen a dismissed completion");
 }
 }  // namespace vw::tests
-

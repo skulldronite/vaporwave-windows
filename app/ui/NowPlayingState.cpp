@@ -6,6 +6,7 @@
 #include "ui/NowPlayingInternal.h"
 #include "ui/TempoModes.h"
 #include "ui/TrackList.h"
+#include "util/I18n.h"
 #include "util/Text.h"
 
 #include <algorithm>
@@ -59,8 +60,8 @@ void NowPlayingView::Impl::updateTrack() {
     button->setEnabled(c.hasCur);
   seek->setEnabled(c.hasCur);
   if (!c.hasCur) {
-    title->setTextNoLayout(L"Nothing Playing");
-    sub->setTextNoLayout(L"Pick a song to start");
+    title->setTextNoLayout(Tr(L"Nothing Playing"));
+    sub->setTextNoLayout(Tr(L"Pick a song to start"));
     cover->setBitmap(nullptr);
     cover->noArt = false;
     setAccent(Pal().primary);
@@ -129,8 +130,8 @@ void NowPlayingView::Impl::loadCover() {
 
 void NowPlayingView::Impl::updateQueue() {
   std::vector<uint64_t> keys;
-  for (auto const& item : Ctl().queue.items())
-    keys.push_back(item.uid);
+  std::ranges::transform(Ctl().queue.items(), std::back_inserter(keys),
+                         [](auto const& item) { return item.uid; });
   bool const animate = animateQueueRemoval && panelOpen && tab == 0;
   if (keys != queueKeys) {
     float const totalHeight = std::max(0.0f, static_cast<float>(keys.size()) * 58 - 2) + 12;
@@ -216,7 +217,7 @@ void NowPlayingView::tick() {
   if (playing != im.lastPlaying) {
     im.lastPlaying = playing;
     im.play->setPlaying(playing, im.ready);
-    im.play->a11y.name = playing ? L"Pause" : L"Play";
+    im.play->a11y.name = playing ? Tr(L"Pause") : Tr(L"Play");
     im.glowPlay.animateTo(playing ? 1.0f : 0.0f, 500);
   }
   bool const shuf = c.queue.shuffle();
@@ -238,7 +239,7 @@ void NowPlayingView::tick() {
   bool const muteChanged = muted != im.lastMuted;
   if (muteChanged) {
     im.lastMuted = muted;
-    im.mute->a11y.name = muted ? L"Unmute" : L"Mute";
+    im.mute->a11y.name = muted ? Tr(L"Unmute") : Tr(L"Mute");
     im.mute->tooltip = im.mute->a11y.name;
   }
   float const vol = muted ? 0.0f : c.audio.volume();

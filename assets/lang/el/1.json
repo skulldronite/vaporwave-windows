@@ -1,0 +1,349 @@
+{
+  "strings": [
+    [
+      "\"{}\" will be deleted. Your songs stay in the library.",
+      "Το «{}» θα διαγραφεί. Τα τραγούδια σας παραμένουν στη βιβλιοθήκη."
+    ],
+    ["(missing file)", "(αρχείο που λείπει)"],
+    ["+ Add key", "+ Προσθήκη πλήκτρου"],
+    ["A cleared field did not save correctly.", "Ένα πεδίο που αδειάσατε δεν αποθηκεύτηκε σωστά."],
+    [
+      "A file already exists at the original location. Nothing was overwritten.",
+      "Υπάρχει ήδη αρχείο στην αρχική θέση. Δεν αντικαταστάθηκε τίποτα."
+    ],
+    ["A music player for your own audio files", "Ένα πρόγραμμα αναπαραγωγής μουσικής για τα δικά σας αρχεία ήχου"],
+    ["A playlist with that name already exists", "Υπάρχει ήδη λίστα αναπαραγωγής με αυτό το όνομα"],
+    ["A to Z", "Α έως Ω"],
+    ["ALBUM", "ΑΛΜΠΟΥΜ"],
+    ["ARTIST", "ΚΑΛΛΙΤΕΧΝΗΣ"],
+    ["Accent Colour", "Χρώμα έμφασης"],
+    ["Add Folder", "Προσθήκη φακέλου"],
+    ["Add Music Folder", "Προσθήκη φακέλου μουσικής"],
+    ["Add a key for {}", "Προσθήκη πλήκτρου για {}"],
+    ["Add some music to your library first.", "Προσθέστε πρώτα μουσική στη βιβλιοθήκη σας."],
+    ["Add some songs first", "Προσθέστε πρώτα μερικά τραγούδια"],
+    [
+      "Add the folder that holds your music, or drop audio files onto the window.",
+      "Προσθέστε το φάκελο με τη μουσική σας ή σύρετε αρχεία ήχου στο παράθυρο."
+    ],
+    ["Add to Favourites", "Προσθήκη στα αγαπημένα"],
+    ["Add to Playlist", "Προσθήκη σε λίστα αναπαραγωγής"],
+    ["Add to Queue", "Προσθήκη στην ουρά"],
+    [
+      "Add your music folder in Settings and your library will fill in.",
+      "Προσθέστε το φάκελο μουσικής σας στις Ρυθμίσεις και η βιβλιοθήκη σας θα γεμίσει."
+    ],
+    ["Added to queue", "Προστέθηκε στην ουρά"],
+    [
+      "Added to queue: {} song|Added to queue: {} songs",
+      [
+        "Προστέθηκε στην ουρά: {} τραγούδι",
+        "Προστέθηκαν στην ουρά: {} τραγούδια"
+      ]
+    ],
+    ["Added to the queue", "Προστέθηκε στην ουρά"],
+    ["Added to {}", "Προστέθηκε στο {}"],
+    ["Album", "Άλμπουμ"],
+    ["Album Art Colours", "Χρώματα εξωφύλλων"],
+    ["Album Art Colours on the Player Bar", "Χρώματα εξωφύλλων στη γραμμή αναπαραγωγής"],
+    ["Album Artist", "Καλλιτέχνης άλμπουμ"],
+    ["Album Not Found", "Το άλμπουμ δεν βρέθηκε"],
+    ["Album Order", "Σειρά άλμπουμ"],
+    ["Albums", "Άλμπουμ"],
+    ["All Songs", "Όλα τα τραγούδια"],
+    ["All artwork cache cleared", "Η προσωρινή μνήμη εξωφύλλων αδειάστηκε πλήρως"],
+    ["All files", "Όλα τα αρχεία"],
+    ["Already in {}", "Ήδη στο {}"],
+    ["Alternative", "Εναλλακτικό"],
+    [
+      "An audio export is already running. Wait for it or cancel it first.",
+      "Μια εξαγωγή ήχου βρίσκεται ήδη σε εξέλιξη. Περιμένετε να ολοκληρωθεί ή ακυρώστε την πρώτα."
+    ],
+    [
+      "An audio export is already running. You can cancel it below the search bar.",
+      "Μια εξαγωγή ήχου βρίσκεται ήδη σε εξέλιξη. Μπορείτε να την ακυρώσετε κάτω από το πεδίο αναζήτησης."
+    ],
+    ["Appearance", "Εμφάνιση"],
+    ["Artist", "Καλλιτέχνης"],
+    ["Artist Not Found", "Ο καλλιτέχνης δεν βρέθηκε"],
+    ["Artist album sections", "Ενότητες άλμπουμ του καλλιτέχνη"],
+    ["Artist albums", "Άλμπουμ του καλλιτέχνη"],
+    ["Artists", "Καλλιτέχνες"],
+    ["Artwork Cache", "Προσωρινή μνήμη εξωφύλλων"],
+    ["Artwork preservation check failed.", "Ο έλεγχος διατήρησης του εξωφύλλου απέτυχε."],
+    ["Artwork verification failed.", "Η επαλήθευση του εξωφύλλου απέτυχε."],
+    ["Audio Copy", "Αντίγραφο ήχου"],
+    ["Audio Export Progress", "Πρόοδος εξαγωγής ήχου"],
+    ["Audio Files", "Αρχεία ήχου"],
+    ["Audio copy saved", "Το αντίγραφο ήχου αποθηκεύτηκε"],
+    ["Audio file", "Αρχείο ήχου"],
+    [
+      "Audio preservation check failed. The original has not been changed.",
+      "Ο έλεγχος διατήρησης του ήχου απέτυχε. Το πρωτότυπο δεν άλλαξε."
+    ],
+    ["Audio processing produced an invalid sample.", "Η επεξεργασία ήχου παρήγαγε μη έγκυρο δείγμα."],
+    ["Audio verification failed.", "Η επαλήθευση του ήχου απέτυχε."],
+    ["Back", "Πίσω"],
+    ["Back / Cancel", "Πίσω / Ακύρωση"],
+    ["Back 5 seconds", "Πίσω 5 δευτερόλεπτα"],
+    ["Back Up...", "Δημιουργία..."],
+    ["Back to Queue", "Πίσω στην ουρά"],
+    ["Backing Up", "Δημιουργία αντιγράφου"],
+    ["Backspace", "Backspace"],
+    ["Backup", "Αντίγραφο ασφαλείας"],
+    ["Backup restored.", "Το αντίγραφο επαναφέρθηκε."],
+    [
+      "Backup restored. Songs not found on this PC: {}",
+      "Το αντίγραφο επαναφέρθηκε. Τραγούδια που δεν βρέθηκαν σε αυτό το PC: {}"
+    ],
+    ["Backup saved.", "Το αντίγραφο αποθηκεύτηκε."],
+    ["Bars", "Ράβδοι"],
+    ["Bass Boost", "Ενίσχυση μπάσων"],
+    ["Blend Width", "Πλάτος ανάμειξης"],
+    [
+      "Blend colours across the visualizer. Turn off to use shades of your accent colour.",
+      {"parts": [
+        "Αναμειγνύει χρώματα σε όλη την οπτικοποίηση. Απενεργοποιήστε το για να χρησιμοποιήσετε αποχρώσεις του ",
+        "χρώματος έμφασης."
+      ]}
+    ],
+    ["Cache: Unlimited", "Προσωρινή μνήμη: απεριόριστη"],
+    ["Cache: {}", "Προσωρινή μνήμη: {}"],
+    ["Cached artwork size", "Μέγεθος προσωρινής μνήμης εξωφύλλων"],
+    [
+      "Cached artwork will be rebuilt as you browse. Your music, library, playlists and settings are kept.",
+      {"parts": [
+        "Τα εξώφυλλα στην προσωρινή μνήμη δημιουργούνται ξανά καθώς περιηγείστε. Η μουσική, η βιβλιοθήκη, οι ",
+        "λίστες αναπαραγωγής και οι ρυθμίσεις σας διατηρούνται."
+      ]}
+    ],
+    ["Cancel", "Ακύρωση"],
+    ["Cancel Export", "Ακύρωση εξαγωγής"],
+    ["Cancelling export...", "Ακύρωση εξαγωγής..."],
+    ["Change Artwork", "Αλλαγή εξωφύλλου"],
+    ["Change Artwork...", "Αλλαγή εξωφύλλου..."],
+    ["Change button for {}", "Αλλαγή κουμπιού για {}"],
+    ["Changes are saved into the audio file.", "Οι αλλαγές αποθηκεύονται στο αρχείο ήχου."],
+    [
+      {"parts": [
+        "Changes take effect when you choose Save. Player-only bindings keep their context; text fields and ",
+        "control navigation remain protected."
+      ]},
+      {"parts": [
+        "Οι αλλαγές ισχύουν όταν επιλέξετε Αποθήκευση. Οι αντιστοιχίσεις μόνο για το πρόγραμμα αναπαραγωγής ",
+        "διατηρούν το πλαίσιό τους· τα πεδία κειμένου και η πλοήγηση με χειριστήριο παραμένουν προστατευμένα."
+      ]}
+    ],
+    ["Changes tempo and pitch without changing the other.", "Αλλάζει το τέμπο και τον τόνο χωρίς να αλλάξει το άλλο."],
+    ["Channels", "Κανάλια"],
+    [
+      "Check the trim range, channel count, speed and pitch.",
+      "Ελέγξτε το εύρος περικοπής, τον αριθμό καναλιών, την ταχύτητα και τον τόνο."
+    ],
+    ["Checking MP3 Peaks", "Έλεγχος κορυφών MP3"],
+    ["Checking MP3 peaks...", "Έλεγχος κορυφών MP3..."],
+    ["Choose Mellow or Slowed", "Επιλέξτε Mellow ή Επιβραδυμένο"],
+    ["Choose Rush or Nightcore", "Επιλέξτε Rush ή Nightcore"],
+    ["Choose Vaporwave for audio files in Windows.", "Επιλέξτε Vaporwave για αρχεία ήχου στα Windows."],
+    ["Choose What to Keep", "Επιλέξτε τι θα κρατήσετε"],
+    [
+      {"parts": [
+        "Choose a command, then press the button you want for it. If that button already has a job, the two ",
+        "commands trade places. The D-pad and left stick always move around."
+      ]},
+      {"parts": [
+        "Επιλέξτε μια εντολή και μετά πατήστε το κουμπί που θέλετε γι' αυτήν. Αν το κουμπί έχει ήδη κάποια ",
+        "λειτουργία, οι δύο εντολές ανταλλάσσουν θέσεις. Το D-pad και ο αριστερός μοχλός χρησιμοποιούνται πάντα ",
+        "για πλοήγηση."
+      ]}
+    ],
+    [
+      {"parts": [
+        "Choose a key to replace it, or add an alternative. Escape cancels key capture. Seek: 5 seconds per ",
+        "press, 2-second steps while held. Volume: 5% steps."
+      ]},
+      {"parts": [
+        "Επιλέξτε ένα πλήκτρο προς αντικατάσταση ή προσθέστε ένα εναλλακτικό. Το Escape ακυρώνει την καταγραφή ",
+        "πλήκτρων. Μετακίνηση: 5 δευτερόλεπτα ανά πάτημα, βήματα 2 δευτερολέπτων όταν κρατιέται πατημένο. ",
+        "Ένταση: βήματα 5%."
+      ]}
+    ],
+    [
+      "Choose a new filename. Existing files are never overwritten.",
+      "Επιλέξτε νέο όνομα αρχείου. Τα υπάρχοντα αρχεία δεν αντικαθίστανται ποτέ."
+    ],
+    [
+      "Choose a preset, then adjust its speed and pitch.",
+      "Επιλέξτε μια προεπιλογή και μετά προσαρμόστε την ταχύτητα και τον τόνο της."
+    ],
+    [
+      "Choose a start before the end, within the track duration.",
+      "Επιλέξτε μια αρχή πριν από το τέλος, εντός της διάρκειας του κομματιού."
+    ],
+    ["Choose a visualizer profile", "Επιλέξτε προφίλ οπτικοποίησης"],
+    ["Choose an image...", "Επιλέξτε μια εικόνα..."],
+    [
+      "Choose another key. Modifier-only and reserved system keys stay available.",
+      {"parts": [
+        "Επιλέξτε άλλο πλήκτρο. Τα καθαρά πλήκτρα τροποποίησης και τα δεσμευμένα πλήκτρα συστήματος παραμένουν ",
+        "διαθέσιμα."
+      ]}
+    ],
+    ["Choose audio files to play", "Επιλέξτε αρχεία ήχου για αναπαραγωγή"],
+    ["Choose from the songs in this playlist", "Επιλέξτε από τα τραγούδια αυτής της λίστας αναπαραγωγής"],
+    ["Choose the language Vaporwave uses.", "Επιλέξτε τη γλώσσα που χρησιμοποιεί το Vaporwave."],
+    [
+      "Choose the maximum artwork cache stored on disk",
+      "Επιλέξτε το μέγιστο μέγεθος της προσωρινής μνήμης εξωφύλλων στον δίσκο"
+    ],
+    ["Choose the part to keep.", "Επιλέξτε το τμήμα που θα διατηρηθεί."],
+    ["Classical", "Κλασικό"],
+    ["Clear", "Εκκαθάριση"],
+    ["Clear Cache", "Εκκαθάριση προσωρινής μνήμης"],
+    ["Clear Upcoming", "Εκκαθάριση επόμενων"],
+    ["Clear artwork cache?", "Εκκαθάριση της προσωρινής μνήμης εξωφύλλων;"],
+    [
+      "Clear cached artwork; keep your music, playlists and settings",
+      {"parts": [
+        "Διαγράφει τα εξώφυλλα της προσωρινής μνήμης· η μουσική, οι λίστες αναπαραγωγής και οι ρυθμίσεις σας ",
+        "διατηρούνται"
+      ]}
+    ],
+    ["Clear search", "Εκκαθάριση αναζήτησης"],
+    ["Click to change this key", "Κάντε κλικ για να αλλάξετε αυτό το πλήκτρο"],
+    ["Click to reverse the order", "Κάντε κλικ για να αντιστρέψετε τη σειρά"],
+    ["Close", "Κλείσιμο"],
+    ["Close Lyrics", "Κλείσιμο στίχων"],
+    ["Close Now Playing", "Κλείσιμο του Now Playing"],
+    ["Close Transformer", "Κλείσιμο του Transformer"],
+    ["Close panel", "Κλείσιμο πίνακα"],
+    ["Close the full-screen player", "Κλείσιμο του προγράμματος αναπαραγωγής πλήρους οθόνης"],
+    ["Close track editor", "Κλείσιμο του επεξεργαστή κομματιού"],
+    ["Close track information", "Κλείσιμο των πληροφοριών κομματιού"],
+    ["Colour", "Χρώμα"],
+    ["Colour as hex", "Χρώμα σε δεκαεξαδική μορφή"],
+    ["Content", "Περιεχόμενα"],
+    ["Context Menu", "Μενού περιβάλλοντος"],
+    ["Controller", "Χειριστήριο"],
+    ["Controller button: {}", "Κουμπί χειριστηρίου: {}"],
+    ["Controller buttons saved", "Τα κουμπιά του χειριστηρίου αποθηκεύτηκαν"],
+    ["Copy Path", "Αντιγραφή διαδρομής"],
+    [
+      "Copy saved. Some processed peaks exceeded full scale and were clipped.",
+      "Το αντίγραφο αποθηκεύτηκε. Ορισμένες επεξεργασμένες κορυφές ξεπέρασαν την πλήρη κλίμακα και περικόπηκαν."
+    ],
+    [
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Use, modify and redistribute Vaporwave's original ",
+        "source code, including in closed-source products, under the conditions below. Third-party components ",
+        "retain their own licenses."
+      ]},
+      {"parts": [
+        "Copyright (c) 2026 Vishan Karunaratne (skulldronite). Χρησιμοποιήστε, τροποποιήστε και αναδιανείμετε ",
+        "τον πρωτότυπο πηγαίο κώδικα του Vaporwave, ακόμη και σε κλειστά προϊόντα, υπό τους παρακάτω όρους. Τα ",
+        "στοιχεία τρίτων διατηρούν τις δικές τους άδειες."
+      ]}
+    ],
+    ["Could not copy path", "Δεν ήταν δυνατή η αντιγραφή της διαδρομής"],
+    ["Could not copy text", "Δεν ήταν δυνατή η αντιγραφή του κειμένου"],
+    [
+      "Could not create a file in the destination folder.",
+      "Δεν ήταν δυνατή η δημιουργία αρχείου στον φάκελο προορισμού."
+    ],
+    ["Could not create a temporary file identity.", "Δεν ήταν δυνατή η δημιουργία προσωρινής ταυτότητας αρχείου."],
+    [
+      "Could not create a working copy beside the audio file. Check free space and folder permissions.",
+      {"parts": [
+        "Δεν ήταν δυνατή η δημιουργία αντιγράφου εργασίας δίπλα στο αρχείο ήχου. Ελέγξτε τον ελεύθερο χώρο και ",
+        "τα δικαιώματα του φακέλου."
+      ]}
+    ],
+    ["Could not create an export identity.", "Δεν ήταν δυνατή η δημιουργία ταυτότητας εξαγωγής."],
+    [
+      "Could not delete this file. Nothing was removed from your library.",
+      "Δεν ήταν δυνατή η διαγραφή αυτού του αρχείου. Δεν αφαιρέθηκε τίποτα από τη βιβλιοθήκη σας."
+    ],
+    [
+      "Could not delete this track. Nothing was removed from your library.",
+      "Δεν ήταν δυνατή η διαγραφή αυτού του κομματιού. Δεν αφαιρέθηκε τίποτα από τη βιβλιοθήκη σας."
+    ],
+    [
+      "Could not encode or write the exported audio.",
+      "Δεν ήταν δυνατή η κωδικοποίηση ή η εγγραφή του εξαγόμενου ήχου."
+    ],
+    [
+      "Could not finish saving. Check the folder and choose a new filename.",
+      "Δεν ήταν δυνατή η ολοκλήρωση της αποθήκευσης. Ελέγξτε τον φάκελο και επιλέξτε νέο όνομα αρχείου."
+    ],
+    [
+      "Could not flush the replacement file to disk.",
+      "Δεν ήταν δυνατή η εγγραφή του αρχείου αντικατάστασης στον δίσκο."
+    ],
+    ["Could not format a temporary file identity.", "Δεν ήταν δυνατή η μορφοποίηση προσωρινής ταυτότητας αρχείου."],
+    ["Could not initialise audio verification.", "Δεν ήταν δυνατή η έναρξη της επαλήθευσης ήχου."],
+    ["Could not inspect the audio file.", "Δεν ήταν δυνατή η επιθεώρηση του αρχείου ήχου."],
+    ["Could not inspect the network file.", "Δεν ήταν δυνατή η επιθεώρηση του αρχείου δικτύου."],
+    [
+      "Could not move this file to the Recycle Bin. The original was kept.",
+      "Δεν ήταν δυνατή η μετακίνηση αυτού του αρχείου στον Κάδο Ανακύκλωσης. Το πρωτότυπο διατηρήθηκε."
+    ],
+    ["Could not name the export.", "Δεν ήταν δυνατή η ονομασία της εξαγωγής."],
+    ["Could not open the network file for deletion.", "Δεν ήταν δυνατό το άνοιγμα του αρχείου δικτύου για διαγραφή."],
+    ["Could not open the new copy for metadata.", "Δεν ήταν δυνατό το άνοιγμα του νέου αντιγράφου για μεταδεδομένα."],
+    [
+      "Could not open the preview audio output. Main playback is unchanged.",
+      "Δεν ήταν δυνατό το άνοιγμα της εξόδου ήχου της προεπισκόπησης. Η κύρια αναπαραγωγή δεν άλλαξε."
+    ],
+    ["Could not open the source audio.", "Δεν ήταν δυνατό το άνοιγμα του ήχου πηγής."],
+    ["Could not open the working copy.", "Δεν ήταν δυνατό το άνοιγμα του αντιγράφου εργασίας."],
+    ["Could not permanently delete the network file.", "Δεν ήταν δυνατή η οριστική διαγραφή του αρχείου δικτύου."],
+    ["Could not read audio for verification.", "Δεν ήταν δυνατή η ανάγνωση του ήχου για επαλήθευση."],
+    [
+      "Could not read preview audio. Main playback is unchanged.",
+      "Δεν ήταν δυνατή η ανάγνωση του ήχου της προεπισκόπησης. Η κύρια αναπαραγωγή δεν άλλαξε."
+    ],
+    ["Could not read the complete audio container.", "Δεν ήταν δυνατή η ανάγνωση ολόκληρου του κοντέινερ ήχου."],
+    ["Could not read the preview audio.", "Δεν ήταν δυνατή η ανάγνωση του ήχου της προεπισκόπησης."],
+    ["Could not read the source audio.", "Δεν ήταν δυνατή η ανάγνωση του ήχου πηγής."],
+    ["Could not read the waveform audio.", "Δεν ήταν δυνατή η ανάγνωση του ήχου για τη μορφή κύματος."],
+    ["Could not reopen the source audio.", "Δεν ήταν δυνατό το επανάνοιγμα του ήχου πηγής."],
+    [
+      "Could not restore to the original location. Nothing was overwritten.",
+      "Δεν ήταν δυνατή η επαναφορά στην αρχική θέση. Δεν αντικαταστάθηκε τίποτα."
+    ],
+    ["Could not save metadata to the new copy.", "Δεν ήταν δυνατή η αποθήκευση των μεταδεδομένων στο νέο αντίγραφο."],
+    ["Could not save the backup there.", "Δεν ήταν δυνατή η αποθήκευση του αντιγράφου εκεί."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "Δεν ήταν δυνατή πρώτα η αποθήκευση της τρέχουσας ρύθμισης. Δεν άλλαξε τίποτα."
+    ],
+    ["Could not save the working copy.", "Δεν ήταν δυνατή η αποθήκευση του αντιγράφου εργασίας."],
+    ["Could not seek to the source start.", "Δεν ήταν δυνατή η μετάβαση στην αρχή της πηγής."],
+    ["Could not seek to the trim start.", "Δεν ήταν δυνατή η μετάβαση στην αρχή της περικοπής."],
+    [
+      "Could not show this file in File Explorer",
+      "Δεν ήταν δυνατή η εμφάνιση αυτού του αρχείου στην Εξερεύνηση αρχείων"
+    ],
+    ["Could not start restoring this track.", "Δεν ήταν δυνατή η έναρξη της επαναφοράς αυτού του κομματιού."],
+    ["Could not verify the encoded MP3 copy.", "Δεν ήταν δυνατή η επαλήθευση του κωδικοποιημένου αντιγράφου MP3."],
+    [
+      "Could not verify the restored copy. The recovery copy was kept.",
+      "Δεν ήταν δυνατή η επαλήθευση του αντιγράφου που επαναφέρθηκε. Το αντίγραφο ανάκτησης διατηρήθηκε."
+    ],
+    ["Couldn't open that file", "Δεν ήταν δυνατό το άνοιγμα αυτού του αρχείου"],
+    ["Couldn't play \"{}\"", "Δεν ήταν δυνατή η αναπαραγωγή του «{}»"],
+    ["Create", "Δημιουργία"],
+    ["Create an empty playlist", "Δημιουργία κενής λίστας αναπαραγωγής"],
+    [
+      "Create one here, or use \"Add to playlist\" on any song.",
+      "Δημιουργήστε μία εδώ ή χρησιμοποιήστε το «Προσθήκη σε λίστα αναπαραγωγής» σε οποιοδήποτε τραγούδι."
+    ],
+    ["Created \"{}\"", "Δημιουργήθηκε η «{}»"],
+    ["Crop Artwork", "Περικοπή εξωφύλλου"],
+    ["Custom", "Προσαρμοσμένο"],
+    ["Customize Controller", "Προσαρμογή χειριστηρίου"],
+    ["Customize Shortcuts", "Προσαρμογή συντομεύσεων"],
+    ["Dark", "Σκούρο"],
+    ["Date Added", "Ημερομηνία προσθήκης"]
+  ]
+}

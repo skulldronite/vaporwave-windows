@@ -6,6 +6,7 @@
 #include "ui/NowPlaying.h"
 #include "ui/PlayerBar.h"
 #include "ui/TempoModes.h"
+#include "util/I18n.h"
 #include "util/Text.h"
 
 #include <algorithm>
@@ -18,11 +19,12 @@ void PlayerBar::updateTrack() {
     button->setEnabled(c.hasCur);
   m_seek->setEnabled(c.hasCur);
   if (!c.hasCur) {
-    m_title->setTextNoLayout(L"Nothing Playing");
-    m_artist->setTextNoLayout(L"Pick a song to start");
+    m_title->setTextNoLayout(Tr(L"Nothing Playing"));
+    m_artist->setTextNoLayout(Tr(L"Pick a song to start"));
     m_cover->setBitmap(nullptr);
     m_cover->noArt = false;
     m_expand->visible = false;
+    H()->requestLayout();  // the text may use the room the button leaves
   } else {
     m_title->setTextNoLayout(Wide(c.cur.title));
     m_artist->setText(Wide(c.cur.artist + (c.cur.album.empty() ? "" : "  -  " + c.cur.album)));
@@ -63,7 +65,7 @@ void PlayerBar::tick() {
   if (playing != m_lastPlaying) {
     m_lastPlaying = playing;
     m_play->setPlaying(playing, m_ready);
-    m_play->a11y.name = playing ? L"Pause" : L"Play";
+    m_play->a11y.name = playing ? Tr(L"Pause") : Tr(L"Play");
     dirty = true;
   }
   bool const shuf = c.queue.shuffle();
@@ -77,11 +79,11 @@ void PlayerBar::tick() {
     m_lastRepeat = rep;
     m_repeat->setRepeatState(rep, m_ready);
     if (rep == 0)
-      m_repeat->a11y.name = L"Repeat off";
+      m_repeat->a11y.name = Tr(L"Repeat off");
     else if (rep == 1)
-      m_repeat->a11y.name = L"Repeat all";
+      m_repeat->a11y.name = Tr(L"Repeat all");
     else
-      m_repeat->a11y.name = L"Repeat one";
+      m_repeat->a11y.name = Tr(L"Repeat one");
     dirty = true;
   }
   bool const fav = c.hasCur && c.user.isFavourite(c.cur.id);
@@ -95,7 +97,7 @@ void PlayerBar::tick() {
   bool const muteChanged = muted != m_lastMuted;
   if (muteChanged) {
     m_lastMuted = muted;
-    m_mute->a11y.name = muted ? L"Unmute" : L"Mute";
+    m_mute->a11y.name = muted ? Tr(L"Unmute") : Tr(L"Mute");
     m_mute->tooltip = m_mute->a11y.name;
     dirty = true;
   }
