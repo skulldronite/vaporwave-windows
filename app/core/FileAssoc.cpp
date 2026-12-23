@@ -3,9 +3,9 @@
 #include "core/FileAssoc.h"
 
 #include "util/CommandLine.h"
+#include "util/I18n.h"
 #include "util/Log.h"
 #include "util/Text.h"
-#include "util/I18n.h"
 
 #include <shellapi.h>
 #include <shlobj.h>

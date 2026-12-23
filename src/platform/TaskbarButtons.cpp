@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <cmath>
 #include <functional>
+#include <string>
 #include <vector>
 
 namespace vw {
@@ -146,16 +147,26 @@ void TaskbarButtons::setPlaying(bool playing) {
   m_list->ThumbBarUpdateButtons(m_hwnd, 1, &b);
 }
 
+namespace {
+// An update that changes only a button's tooltip. Every member is named, because dwMask has no
+// zero value to start from.
+THUMBBUTTON TooltipButton(UINT id, const std::wstring& tip) {
+  THUMBBUTTON button{.dwMask = THB_TOOLTIP,
+                     .iId = id,
+                     .iBitmap = 0,
+                     .hIcon = nullptr,
+                     .szTip = {},
+                     .dwFlags = THBF_ENABLED};
+  wcscpy_s(button.szTip, tip.c_str());
+  return button;
+}
+}  // namespace
+
 void TaskbarButtons::retranslate() {
   if (!m_added || (m_list == nullptr)) return;
-  THUMBBUTTON b[3]{};
-  UINT const ids[3] = {kIdPrev, kIdPlay, kIdNext};
-  std::wstring const tips[3] = {Tr(L"Previous"), Tr(m_playing ? L"Pause" : L"Play"), Tr(L"Next")};
-  for (int i = 0; i < 3; ++i) {
-    b[i].dwMask = THB_TOOLTIP;
-    b[i].iId = ids[i];
-    wcscpy_s(b[i].szTip, tips[i].c_str());
-  }
+  THUMBBUTTON b[3]{TooltipButton(kIdPrev, Tr(L"Previous")),
+                   TooltipButton(kIdPlay, Tr(m_playing ? L"Pause" : L"Play")),
+                   TooltipButton(kIdNext, Tr(L"Next"))};
   m_list->ThumbBarUpdateButtons(m_hwnd, 3, b);
 }
 

@@ -5,4 +5,4 @@
 namespace cr {
 std::shared_ptr<Widget> MakeExportProgressStrip();
 void TickBackgroundExports();
-}
+}  // namespace cr

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
-#include "ui/TrackList.h"
 #include "core/App.h"
+#include "ui/TrackList.h"
 
 #include <algorithm>
 
@@ -9,8 +9,8 @@ namespace cr {
 float TrackList::removalProgress(vw::TrackId id) const {
   auto const it = m_removing.find(id);
   if (it == m_removing.end()) return 0;
-  float const progress = static_cast<float>(
-      std::clamp((FrameTimeMs() - it->second) / TrackRow::kRemovalMs, 0.0, 1.0));
+  float const progress =
+      static_cast<float>(std::clamp((FrameTimeMs() - it->second) / TrackRow::kRemovalMs, 0.0, 1.0));
   return EaseFastOutSlowIn(progress);
 }
 
@@ -38,9 +38,9 @@ void TrackList::beginRemoval(vw::TrackId id) {
   m_removing[id] = NowMs();
   for (size_t pos = 0; pos < m_idx.size(); ++pos) {
     if (!Ctl().snap || Ctl().snap->tracks[static_cast<size_t>(m_idx[pos])].id != id) continue;
-    Widget* const row = m_items->realized(static_cast<int>(pos));
+    Widget const* const row = m_items->realized(static_cast<int>(pos));
     if (row != nullptr) {
-      for (auto* focus = H()->focus(); focus != nullptr; focus = focus->parent()) {
+      for (auto const* focus = H()->focus(); focus != nullptr; focus = focus->parent()) {
         if (focus == row) {
           H()->setFocus(nullptr);
           break;
@@ -68,12 +68,13 @@ void TrackList::paint(Painter& painter) {
 void TrackList::arrange(Rect rect) {
   ScrollView::arrange(rect);
   if (m_restoreFocusId == 0 || !Ctl().snap) return;
-  for (size_t pos = 0; pos < m_idx.size(); ++pos) {
-    if (Ctl().snap->tracks[static_cast<size_t>(m_idx[pos])].id == m_restoreFocusId) {
-      if (auto* row = m_items->realized(static_cast<int>(pos)); row && row->a11y.enabled)
-        H()->setFocus(row);
-      break;
-    }
+  auto const at = std::ranges::find_if(m_idx, [&](int const index) {
+    return Ctl().snap->tracks[static_cast<size_t>(index)].id == m_restoreFocusId;
+  });
+  if (at != m_idx.end()) {
+    if (auto* row = m_items->realized(static_cast<int>(at - m_idx.begin()));
+        (row != nullptr) && row->a11y.enabled)
+      H()->setFocus(row);
   }
   m_restoreFocusId = 0;
 }

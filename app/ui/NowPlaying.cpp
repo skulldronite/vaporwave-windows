@@ -7,8 +7,8 @@
 #include "ui/MatIcons.h"
 #include "ui/NowPlayingInternal.h"
 #include "ui/TrackList.h"
-#include "util/Text.h"
 #include "util/I18n.h"
+#include "util/Text.h"
 
 #include <algorithm>
 #include <cmath>
@@ -61,7 +61,7 @@ bool PlayerArtColor(Color& c, bool& moving) {
 
 bool PlayerArtRoles(AccentRoles& roles, bool& moving) {
   auto const& state = CurrentAccent();
-  if (!state.a || !state.b || !state.t) return false;
+  if ((state.a == nullptr) || (state.b == nullptr) || (state.t == nullptr)) return false;
   roles = state.roles();
   moving = state.t->moving();
   return true;

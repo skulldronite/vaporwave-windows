@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "library/UserData.h"
-#include "util/Text.h"
 #include "util/I18n.h"
+#include "util/Text.h"
 
 #include <algorithm>
 #include <chrono>

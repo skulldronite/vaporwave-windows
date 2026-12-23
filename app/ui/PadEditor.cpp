@@ -32,7 +32,8 @@ class PadEditor : public Panel {
     auto const rows = std::make_shared<Stack>(true);
     rows->spacing = 6;
     rows->cross = Align::Stretch;
-    for (size_t command = 0; command < vw::kPadCommands; ++command) rows->add(row(command));
+    for (size_t command = 0; command < vw::kPadCommands; ++command)
+      rows->add(row(command));
     scroll->setContent(rows);
     add(scroll);
     auto const actions = std::make_shared<WrapRow>();
@@ -92,7 +93,7 @@ class PadEditor : public Panel {
       m_waiting = false;
       vw::RebindPad(m_draft, static_cast<vw::PadCommand>(command), button);
       m_message->setText(Fmt(L"{} is now on {}.", vw::PadCommandName(command),
-                         vw::PadButtonName(static_cast<size_t>(button))));
+                             vw::PadButtonName(static_cast<size_t>(button))));
       refresh();
       if (command < m_buttons.size()) H()->setFocus(m_buttons[command].get());
     });

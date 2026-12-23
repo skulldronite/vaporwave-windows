@@ -12,7 +12,6 @@
 #include "ui/TempoModes.h"
 #include "util/I18n.h"
 #include "util/Text.h"
-#include "util/I18n.h"
 
 #include <algorithm>
 #include <numeric>

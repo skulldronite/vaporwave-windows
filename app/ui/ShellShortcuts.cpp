@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
+#include "ui/FirstFound.h"
 #include "ui/ShellInternal.h"
 #include "ui/TempoModes.h"
 
@@ -17,28 +18,40 @@ bool IsInside(Widget const* widget, Widget const* area) {
 ScrollView* FindScroll(Widget* widget) {
   if (widget == nullptr || !widget->visible || !widget->a11y.exposed) return nullptr;
   if (auto* scroll = dynamic_cast<ScrollView*>(widget)) return scroll;
-  for (auto const& child : widget->children())
-    if (auto* scroll = FindScroll(child.get())) return scroll;
-  return nullptr;
+  return cr::FirstFound(widget->children(),
+                        [&](auto const& child) { return FindScroll(child.get()); });
 }
 }  // namespace
 
 void Shell::controllerCommand(PadAction action) {
   switch (action) {
     case PadAction::PlayPause:
-    case PadAction::PauseAnywhere: Ctl().togglePlay(); break;
-    case PadAction::Mute: Ctl().setMuted(!Ctl().muted()); break;
-    case PadAction::Previous: Ctl().prevTrack(); break;
-    case PadAction::Next: Ctl().nextTrack(); break;
+    case PadAction::PauseAnywhere:
+      Ctl().togglePlay();
+      break;
+    case PadAction::Mute:
+      Ctl().setMuted(!Ctl().muted());
+      break;
+    case PadAction::Previous:
+      Ctl().prevTrack();
+      break;
+    case PadAction::Next:
+      Ctl().nextTrack();
+      break;
     case PadAction::Player:
-      if (m_np->visible) m_np->close();
-      else m_np->open();
+      if (m_np->visible)
+        m_np->close();
+      else
+        m_np->open();
       break;
     case PadAction::Back:
-      if (m_np && m_np->visible) m_np->close();
-      else back();
+      if (m_np && m_np->visible)
+        m_np->close();
+      else
+        back();
       break;
-    default: break;
+    default:
+      break;
   }
 }
 

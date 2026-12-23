@@ -117,7 +117,8 @@ void ShuffleNearTheEndStillShufflesEverything() {
     queue.setQueue(ids, 17);
     const uint64_t uid = CurrentUid(queue);
     queue.setShuffle(true);
-    Check(queue.current() == 0 && CurrentUid(queue) == uid, "the playing song stays and goes first");
+    Check(queue.current() == 0 && CurrentUid(queue) == uid,
+          "the playing song stays and goes first");
     auto sorted = Ids(queue);
     std::ranges::sort(sorted);
     Check(sorted == ids, "every song is still in the queue once");

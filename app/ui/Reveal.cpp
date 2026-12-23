@@ -3,13 +3,14 @@
 #include "ui/Reveal.h"
 
 #include "gfx/LagLog.h"
+
 #include <cmath>
 
 namespace cr {
 
 namespace {
 constexpr float kRoom = 6;  // under the content, so its last pixels are not cut by the clip
-}
+}  // namespace
 
 Reveal::Reveal(std::shared_ptr<Widget> body) {
   add(std::move(body));

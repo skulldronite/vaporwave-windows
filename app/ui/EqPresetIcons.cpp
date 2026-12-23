@@ -58,44 +58,44 @@ void Curved(Shapes& out, D2D1_POINT_2F start, D2D1_FIGURE_END end, float width, 
   if (SUCCEEDED(sink->Close())) AddPath(out, std::move(path), width);
 }
 void Guitar(Shapes& out) {
-  Curved(out, {7, 12}, D2D1_FIGURE_END_CLOSED, 1.7f, [](ID2D1GeometrySink& sink) {
-    sink.AddBezier(D2D1::BezierSegment({2, 12}, {1, 18}, {5, 21}));
-    sink.AddBezier(D2D1::BezierSegment({9, 24}, {14, 19}, {12, 16}));
-    sink.AddLine({11, 14});
-    sink.AddLine({18, 7});
-    sink.AddLine({20, 7});
-    sink.AddLine({22, 3});
-    sink.AddLine({20, 1});
-    sink.AddLine({16, 4});
-    sink.AddLine({16, 6});
-    sink.AddLine({9, 13});
-    sink.AddLine({9, 10});
-    sink.AddBezier(D2D1::BezierSegment({7, 9}, {6, 10}, {7, 12}));
+  Curved(out, {.x = 7, .y = 12}, D2D1_FIGURE_END_CLOSED, 1.7f, [](ID2D1GeometrySink& sink) {
+    sink.AddBezier(D2D1::BezierSegment({.x = 2, .y = 12}, {.x = 1, .y = 18}, {.x = 5, .y = 21}));
+    sink.AddBezier(D2D1::BezierSegment({.x = 9, .y = 24}, {.x = 14, .y = 19}, {.x = 12, .y = 16}));
+    sink.AddLine({.x = 11, .y = 14});
+    sink.AddLine({.x = 18, .y = 7});
+    sink.AddLine({.x = 20, .y = 7});
+    sink.AddLine({.x = 22, .y = 3});
+    sink.AddLine({.x = 20, .y = 1});
+    sink.AddLine({.x = 16, .y = 4});
+    sink.AddLine({.x = 16, .y = 6});
+    sink.AddLine({.x = 9, .y = 13});
+    sink.AddLine({.x = 9, .y = 10});
+    sink.AddBezier(D2D1::BezierSegment({.x = 7, .y = 9}, {.x = 6, .y = 10}, {.x = 7, .y = 12}));
   });
-  Line(out, {{6, 18}, {18, 5}}, 1.1f);
-  Line(out, {{5, 17}, {8, 20}});
+  Line(out, {{.x = 6, .y = 18}, {.x = 18, .y = 5}}, 1.1f);
+  Line(out, {{.x = 5, .y = 17}, {.x = 8, .y = 20}});
 }
 void HandheldMic(Shapes& out) {
   Circle(out, 15, 6, 4.5f);
-  Line(out, {{12, 10}, {5, 18}, {8, 20}, {15, 11}});
-  Line(out, {{12, 3}, {18, 8}}, 1.0f);
-  Line(out, {{11, 6}, {16, 10}}, 1.0f);
-  Curved(out, {6, 20}, D2D1_FIGURE_END_OPEN, 1.5f, [](ID2D1GeometrySink& sink) {
-    sink.AddBezier(D2D1::BezierSegment({3, 24}, {14, 24}, {13, 19}));
+  Line(out, {{.x = 12, .y = 10}, {.x = 5, .y = 18}, {.x = 8, .y = 20}, {.x = 15, .y = 11}});
+  Line(out, {{.x = 12, .y = 3}, {.x = 18, .y = 8}}, 1.0f);
+  Line(out, {{.x = 11, .y = 6}, {.x = 16, .y = 10}}, 1.0f);
+  Curved(out, {.x = 6, .y = 20}, D2D1_FIGURE_END_OPEN, 1.5f, [](ID2D1GeometrySink& sink) {
+    sink.AddBezier(D2D1::BezierSegment({.x = 3, .y = 24}, {.x = 14, .y = 24}, {.x = 13, .y = 19}));
   });
 }
 void Piano(Shapes& out) {
-  Curved(out, {4, 15}, D2D1_FIGURE_END_CLOSED, 1.7f, [](ID2D1GeometrySink& sink) {
-    sink.AddLine({4, 3});
-    sink.AddBezier(D2D1::BezierSegment({18, 1}, {24, 8}, {17, 12}));
-    sink.AddLine({17, 19});
-    sink.AddLine({4, 19});
+  Curved(out, {.x = 4, .y = 15}, D2D1_FIGURE_END_CLOSED, 1.7f, [](ID2D1GeometrySink& sink) {
+    sink.AddLine({.x = 4, .y = 3});
+    sink.AddBezier(D2D1::BezierSegment({.x = 18, .y = 1}, {.x = 24, .y = 8}, {.x = 17, .y = 12}));
+    sink.AddLine({.x = 17, .y = 19});
+    sink.AddLine({.x = 4, .y = 19});
   });
-  Line(out, {{4, 15}, {17, 15}});
-  for (float x : {7.0f, 10.0f, 13.0f})
-    Line(out, {{x, 15}, {x, 18}}, 1.0f);
-  Line(out, {{6, 19}, {6, 23}});
-  Line(out, {{16, 19}, {17, 23}});
+  Line(out, {{.x = 4, .y = 15}, {.x = 17, .y = 15}});
+  for (float const x : {7.0f, 10.0f, 13.0f})
+    Line(out, {{.x = x, .y = 15}, {.x = x, .y = 18}}, 1.0f);
+  Line(out, {{.x = 6, .y = 19}, {.x = 6, .y = 23}});
+  Line(out, {{.x = 16, .y = 19}, {.x = 17, .y = 23}});
 }
 
 // Records the strokes of one preset icon, in its 24 x 24 grid.
@@ -103,8 +103,8 @@ Shapes Build(EqIcon icon) {
   Shapes out;
   switch (icon) {
     case EqIcon::Flat:
-      Line(out, {{2, 12}, {22, 12}});
-      for (float x : {6.0f, 12.0f, 18.0f})
+      Line(out, {{.x = 2, .y = 12}, {.x = 22, .y = 12}});
+      for (float const x : {6.0f, 12.0f, 18.0f})
         Dot(out, x, 12, 2);
       break;
     case EqIcon::Bass:
@@ -117,20 +117,28 @@ Shapes Build(EqIcon icon) {
       Box(out, Rect{.x = 3, .y = 1, .w = 18, .h = 22}, 2);
       Circle(out, 12, 8, 4.5f);
       Circle(out, 12, 8, 1.3f, 1.1f);
-      Line(out, {{6, 17}, {9, 19}, {15, 19}, {18, 17}}, 1.3f);
+      Line(out, {{.x = 6, .y = 17}, {.x = 9, .y = 19}, {.x = 15, .y = 19}, {.x = 18, .y = 17}},
+           1.3f);
       break;
-    case EqIcon::Rock: Guitar(out); break;
-    case EqIcon::Pop: HandheldMic(out); break;
+    case EqIcon::Rock:
+      Guitar(out);
+      break;
+    case EqIcon::Pop:
+      HandheldMic(out);
+      break;
     case EqIcon::Electronic:
       Box(out, Rect{.x = 1, .y = 4, .w = 22, .h = 16}, 2);
-      Line(out, {{2, 11}, {22, 11}}, 1.3f);
-      for (float x : {6.0f, 10.0f, 14.0f, 18.0f})
-        Line(out, {{x, 12}, {x, 19}}, 1.1f);
-      for (float x : {5.0f, 10.0f, 15.0f})
+      Line(out, {{.x = 2, .y = 11}, {.x = 22, .y = 11}}, 1.3f);
+      for (float const x : {6.0f, 10.0f, 14.0f, 18.0f})
+        Line(out, {{.x = x, .y = 12}, {.x = x, .y = 19}}, 1.1f);
+      for (float const x : {5.0f, 10.0f, 15.0f})
         Dot(out, x, 7.5f, 1);
       break;
-    case EqIcon::Classical: Piano(out); break;
-    default: break;
+    case EqIcon::Classical:
+      Piano(out);
+      break;
+    default:
+      break;
   }
   return out;
 }
@@ -145,9 +153,9 @@ EqPresetButton::EqPresetButton(EqIcon icon, std::function<void()> click)
   animateActiveColor();
 }
 
-void EqPresetButton::paintGlyph(Painter& p, Rect r, Color ink) {
+void EqPresetButton::paintGlyph(Painter& painter, Rect rect, Color ink) {
   if (m_icon == EqIcon::Vocal || m_icon == EqIcon::Custom) {  // a font glyph
-    IconButton::paintGlyph(p, r, ink);
+    IconButton::paintGlyph(painter, rect, ink);
     return;
   }
   if (!m_built) {  // the outlines never change: build them on the first paint only
@@ -158,18 +166,18 @@ void EqPresetButton::paintGlyph(Painter& p, Rect r, Color ink) {
     m_ink = ink;
     m_cache.touch();  // the saved picture has the old colour
   }
-  float const size = std::min(22.0f, std::min(r.w, r.h) - 6);
+  float const size = std::min(22.0f, std::min(rect.w, rect.h) - 6);
   float const pad = 1;  // strokes at the edge of the grid reach a little outside it
-  p.save();
-  p.translate((r.w - size) / 2 - pad, (r.h - size) / 2 - pad);
+  painter.save();
+  painter.translate((rect.w - size) / 2 - pad, (rect.h - size) / 2 - pad);
   // Direct2D redraws these strokes from their outlines every frame, which is slow, so the icon is
   // saved as a picture while it keeps the same colour and size.
-  m_cache.paint(p, Size{.w = size + 2 * pad, .h = size + 2 * pad}, true, [&](Painter& q) {
+  m_cache.paint(painter, Size{.w = size + 2 * pad, .h = size + 2 * pad}, true, [&](Painter& q) {
     q.translate(pad, pad);
     q.scale(size / 24.0f, size / 24.0f, 0, 0);
     drawShapes(q, ink);
   });
-  p.restore();
+  painter.restore();
 }
 
 void EqPresetButton::drawShapes(Painter& p, Color ink) const {
@@ -181,8 +189,12 @@ void EqPresetButton::drawShapes(Painter& p, Color ink) const {
       case EqShape::Kind::Circle:
         p.strokeCircle(s.centre, s.radius, s.width, nullptr, ink, 0);
         break;
-      case EqShape::Kind::Dot: p.fillEllipse(s.centre, s.radius, s.radius, ink); break;
-      case EqShape::Kind::Box: p.strokeRound(s.box, s.radius, s.width, ink); break;
+      case EqShape::Kind::Dot:
+        p.fillEllipse(s.centre, s.radius, s.radius, ink);
+        break;
+      case EqShape::Kind::Box:
+        p.strokeRound(s.box, s.radius, s.width, ink);
+        break;
     }
   }
 }

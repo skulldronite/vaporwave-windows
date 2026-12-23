@@ -90,8 +90,7 @@ void Painter::drawText(IDWriteTextLayout* l, Point at, Color c, bool followsWind
     // text itself (its box can be much wider than it).
     DWRITE_TEXT_METRICS tm{};
     l->GetMetrics(&tm);
-    float const centre =
-        at.x + (tm.lineCount > 1 ? l->GetMaxWidth() / 2 : tm.left + tm.width / 2);
+    float const centre = at.x + (tm.lineCount > 1 ? l->GetMaxWidth() / 2 : tm.left + tm.width / 2);
     D2D1_MATRIX_3X2_F old;
     m_dc->GetTransform(&old);
     m_dc->SetTransform(D2D1::Matrix3x2F::Scale(-1, 1, D2D1::Point2F(centre, 0)) * old);
@@ -102,8 +101,7 @@ void Painter::drawText(IDWriteTextLayout* l, Point at, Color c, bool followsWind
   }
   // Keep glyph baselines attached to fractional page/scroll transforms instead of hopping
   // independently to the next physical pixel during an animation.
-  m_dc->DrawTextLayout(D2D1::Point2F(at.x, at.y), l, m_brush.Get(),
-                       D2D1_DRAW_TEXT_OPTIONS_NO_SNAP);
+  m_dc->DrawTextLayout(D2D1::Point2F(at.x, at.y), l, m_brush.Get(), D2D1_DRAW_TEXT_OPTIONS_NO_SNAP);
 }
 void Painter::bitmap(ID2D1Bitmap* b, Rect dst, float opacity) {
   if (b == nullptr) return;
@@ -159,11 +157,10 @@ void Painter::restore() {
   }
 }
 void Painter::pushOpacity(float a, Rect bounds) {
-  m_dc->PushLayer(
-      D2D1::LayerParameters1(
-          D2D1::RectF(bounds.x, bounds.y, bounds.x + bounds.w, bounds.y + bounds.h), nullptr,
-          D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1::IdentityMatrix(), a),
-      nullptr);
+  m_dc->PushLayer(D2D1::LayerParameters1(
+                      D2D1::RectF(bounds.x, bounds.y, bounds.x + bounds.w, bounds.y + bounds.h),
+                      nullptr, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1::IdentityMatrix(), a),
+                  nullptr);
 }
 void Painter::popOpacity() {
   m_dc->PopLayer();

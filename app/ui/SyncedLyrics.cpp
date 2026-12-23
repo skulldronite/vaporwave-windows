@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/SyncedLyrics.h"
+
 #include "util/I18n.h"
 
 #include <algorithm>

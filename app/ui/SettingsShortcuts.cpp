@@ -67,12 +67,15 @@ void SettingsPage::buildShortcuts() {
   card->padding = Insets(22, 18, 22, 20);
   card->spacing = 14;
   card->cross = Align::Stretch;
-  m_controlsEdit = std::make_shared<IconButton>(L"\xE70F", 16.0f, 30.0f, [this] {
-    if (m_controlsShown == 1)
-      ShowPadEditor();
-    else
-      ShowShortcutEditor();
-  }, false, L"Segoe Fluent Icons");
+  m_controlsEdit = std::make_shared<IconButton>(
+      L"\xE70F", 16.0f, 30.0f,
+      [this] {
+        if (m_controlsShown == 1)
+          ShowPadEditor();
+        else
+          ShowShortcutEditor();
+      },
+      false, L"Segoe Fluent Icons");
   card->add(SectionHead(L"\xE765", Tr(L"Shortcuts"), m_controlsEdit));
   m_controlsPills =
       std::make_shared<Pills>(std::vector<std::wstring>{Tr(L"Keyboard"), Tr(L"Controller")},

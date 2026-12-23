@@ -9,11 +9,11 @@ std::shared_ptr<SliderRow> MakeTuningRow(const std::wstring& name, double lo, do
                                          double step, double def,
                                          std::function<std::wstring(double)> format,
                                          std::function<void(double)> change) {
-  auto slider = std::make_shared<SliderRow>(L"", name, lo, hi, step, def,
-      std::move(format), [change = std::move(change)](double v) {
-        change(v);
-        Widget::invalidateLayout();
-      });
+  auto slider = std::make_shared<SliderRow>(L"", name, lo, hi, step, def, std::move(format),
+                                            [change = std::move(change)](double v) {
+                                              change(v);
+                                              Widget::invalidateLayout();
+                                            });
   slider->spacing = 0;
   auto const head = std::static_pointer_cast<Stack>(slider->children()[0]);
   head->spacing = 2;

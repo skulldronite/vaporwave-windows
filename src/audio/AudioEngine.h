@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
-#include "audio/AudioProtection.h"
 #include "audio/AudioEpoch.h"
+#include "audio/AudioProtection.h"
 #include "audio/RingBuffer.h"
 
 #include <array>
@@ -53,7 +53,8 @@ class AudioEngine {
   bool readyToPlay() const {
     AudioEpoch epoch;
     if (loading() || !hasTrack() || seeking() || !m_epoch.tryRead(epoch) ||
-        epoch.serial != m_serial.load()) return false;
+        epoch.serial != m_serial.load())
+      return false;
     auto const queued = m_ring.writePos() - epoch.start;
     // Processed playback also needs the stretcher's pre-roll plus a callback block.
     auto const needed = speed() == 1 && pitch() == 1 ? m_rate / 10 : 36864u;
@@ -62,9 +63,9 @@ class AudioEngine {
   // While a seek is pending this reports its target, so the UI never sees the old
   // position again between the click and the jump.
   double position() const {
-    bool const seeking = m_hasTrack.load() && m_seekIssued.load(std::memory_order_acquire) >
-                                                  m_seekApplied.load(std::memory_order_acquire);
-    return seeking ? m_seekTarget.load() : m_posSec.load();
+    bool const seekPending = m_hasTrack.load() && m_seekIssued.load(std::memory_order_acquire) >
+                                                      m_seekApplied.load(std::memory_order_acquire);
+    return seekPending ? m_seekTarget.load() : m_posSec.load();
   }
   uint64_t seekRevision() const { return m_seekIssued.load(std::memory_order_acquire); }
   bool seeking() const {
@@ -113,7 +114,7 @@ class AudioEngine {
     uint32_t elapsed = 0, duration = 0;
     void reset(float value);
     float advance(float value, uint32_t frames, uint32_t rate);
-    bool moving() const { return elapsed < duration; }
+    [[nodiscard]] bool moving() const { return elapsed < duration; }
   };
   struct Impl;
   struct Pending {

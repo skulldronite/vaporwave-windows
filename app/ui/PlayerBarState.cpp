@@ -6,8 +6,8 @@
 #include "ui/NowPlaying.h"
 #include "ui/PlayerBar.h"
 #include "ui/TempoModes.h"
-#include "util/Text.h"
 #include "util/I18n.h"
+#include "util/Text.h"
 
 #include <algorithm>
 

@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "library/Backup.h"
-
 #include "util/Text.h"
 
 #include <algorithm>
+#include <iterator>
 #include <map>
 
 namespace vw {
@@ -25,7 +25,8 @@ auto FindNamed(List& list, const std::string& name) {
 
 std::string GainsText(const std::array<float, 10>& gains) {
   std::string out;
-  for (float const g : gains) out += (out.empty() ? "" : " ") + std::to_string(g).substr(0, 4);
+  for (float const g : gains)
+    out += (out.empty() ? "" : " ") + std::to_string(g).substr(0, 4);
   return out;
 }
 
@@ -37,9 +38,10 @@ bool TakeTheirs(const std::vector<MergeConflict>& answers, Kind kind, const std:
 
 template <class Item, class Same>
 void Append(std::vector<Item>& into, const std::vector<Item>& more, Same same) {
-  for (auto const& item : more)
-    if (std::ranges::none_of(into, [&](const Item& have) { return same(have, item); }))
-      into.push_back(item);
+  // `into` grows as this runs, so a repeat inside `more` is added only once
+  std::ranges::copy_if(more, std::back_inserter(into), [&](const Item& item) {
+    return std::ranges::none_of(into, [&](const Item& have) { return same(have, item); });
+  });
 }
 
 }  // namespace
@@ -54,25 +56,28 @@ std::vector<MergeConflict> FindConflicts(const Backup& mine, const Backup& their
     // the undo copy of the visualizer is not something to ask about
     if (b == other.end() || d == usual.end() || name.starts_with("VisualizerUndo")) continue;
     if (value != b->second && value != d->second && b->second != d->second)
-      out.push_back({Kind::Setting, name, value, b->second});
+      out.push_back({.kind = Kind::Setting, .name = name, .mine = value, .theirs = b->second});
   }
   for (auto const& preset : mine.eqPresets) {
     auto const b = FindNamed(theirs.eqPresets, preset.name);
     if (b != theirs.eqPresets.end() && b->gains != preset.gains)
-      out.push_back({Kind::EqPreset, preset.name, GainsText(preset.gains), GainsText(b->gains)});
+      out.push_back({.kind = Kind::EqPreset,
+                     .name = preset.name,
+                     .mine = GainsText(preset.gains),
+                     .theirs = GainsText(b->gains)});
   }
   for (auto const& list : mine.playlists) {
     auto const b = FindNamed(theirs.playlists, list.name);
     if (b != theirs.playlists.end() && !list.picture.empty() && !b->picture.empty() &&
         list.picture != b->picture)
-      out.push_back({Kind::PlaylistPicture, list.name, {}, {}});
+      out.push_back({.kind = Kind::PlaylistPicture, .name = list.name, .mine = {}, .theirs = {}});
   }
   return out;
 }
 
-Backup MergeBackups(const Backup& mine, const Backup& theirs,
-                    const std::vector<MergeConflict>& answers) {
-  Backup out = mine;
+void MergeBackups(const Backup& mine, const Backup& theirs,
+                  const std::vector<MergeConflict>& answers, Backup& out) {
+  out = mine;
   Values const usual = AsMap(CaptureSettings(Settings{}));
   Values const other = AsMap(theirs.settings);
   for (auto& [name, value] : out.settings) {
@@ -110,7 +115,7 @@ Backup MergeBackups(const Backup& mine, const Backup& theirs,
   for (auto const& [id, stat] : theirs.stats) {
     PlayStat& s = out.stats[id];
     // the larger count, not the sum: merging the same backup twice must change nothing
-    s = {std::max(s.count, stat.count), std::max(s.last, stat.last)};
+    s = {.count = std::max(s.count, stat.count), .last = std::max(s.last, stat.last)};
   }
   Append(out.recents, theirs.recents,
          [](const RecentFile& a, const RecentFile& b) { return Lower(a.path) == Lower(b.path); });
@@ -119,7 +124,6 @@ Backup MergeBackups(const Backup& mine, const Backup& theirs,
   Append(out.searchHistory, theirs.searchHistory,
          [](const std::string& a, const std::string& b) { return Lower(a) == Lower(b); });
   if (out.searchHistory.size() > 3) out.searchHistory.resize(3);
-  return out;
 }
 
 }  // namespace vw

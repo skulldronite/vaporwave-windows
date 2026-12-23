@@ -8,9 +8,7 @@
 #include <vector>
 
 namespace cr {
-enum class EqIcon : uint8_t {
-  Flat, Bass, Treble, Vocal, Rock, Pop, Electronic, Classical, Custom
-};
+enum class EqIcon : uint8_t { Flat, Bass, Treble, Vocal, Rock, Pop, Electronic, Classical, Custom };
 
 // One stroke or fill of a preset icon, recorded once and replayed on every frame. Coordinates are
 // in the icon's own 24 x 24 grid.

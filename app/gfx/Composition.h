@@ -59,8 +59,8 @@ class Composition {
   };
 
   bool makeVisual(ComPtr<IDCompositionVisual2>& visual, ComPtr<IDCompositionVisual3>* visual3);
-  bool paintSurface(IDCompositionSurface* surface, UINT w, UINT h, ID2D1DeviceContext* dc,
-                    const std::function<void()>& draw);
+  static bool paintSurface(IDCompositionSurface* surface, UINT w, UINT h, ID2D1DeviceContext* dc,
+                           const std::function<void()>& draw);
   bool applyBackground(ID2D1DeviceContext* dc);
   bool applyLayer(Layer& layer, ID2D1DeviceContext* dc);
   bool drawGlow(Layer& layer, ID2D1DeviceContext* dc);

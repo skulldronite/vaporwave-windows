@@ -7,8 +7,8 @@
 // exist as widgets; widgets that leave the screen are reused for the rows that enter.
 #include "ui/Widget.h"
 
-#include <functional>
 #include <cmath>
+#include <functional>
 #include <unordered_map>
 
 namespace cr {
@@ -51,7 +51,7 @@ class ScrollView : public Widget {
   bool canScroll() const { return maxOffset() > 0; }
   void stopMotion() { scrollTo(m_pos, false); }
   bool moving() const { return m_dragging || std::abs(m_pos - m_target) > 0.01f; }
-  bool reserveScrollbar = true;  // menus reclaim the gutter when all rows fit
+  bool reserveScrollbar = true;   // menus reclaim the gutter when all rows fit
   bool centerVertically = false;  // content shorter than the view sits in the middle of it
   std::function<std::wstring(float offset)>
       bubbleText;  // optional: text shown next to the thumb while dragging (A..Z jump)

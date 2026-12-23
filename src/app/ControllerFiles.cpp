@@ -2,8 +2,8 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "app/Controller.h"
 #include "library/TagReader.h"
-#include "util/Text.h"
 #include "util/I18n.h"
+#include "util/Text.h"
 
 #include <algorithm>
 

@@ -6,4 +6,4 @@
 namespace vw {
 // Combined filter response, not merely the largest individual slider boost.
 float EqHeadroomGain(const std::array<float, 10>& gains, uint32_t rate);
-}
+}  // namespace vw

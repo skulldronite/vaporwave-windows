@@ -2,9 +2,9 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "core/App.h"
 #include "ui/ExportDialog.h"
-#include "util/Text.h"
 #include "util/Apartment.h"
 #include "util/I18n.h"
+#include "util/Text.h"
 
 #include <algorithm>
 #include <chrono>
@@ -29,7 +29,8 @@ void ExportDialog::takePlayback() {
 void ExportDialog::returnPlayback() {
   if (!m_controlsMain || !m_device || !m_preview->hasTrack() || !Ctl().hasCur ||
       Ctl().cur.path != m_options.source.path || Ctl().audio.playing() ||
-      Ctl().audio.seekRevision() != m_returnRevision) return;
+      Ctl().audio.seekRevision() != m_returnRevision)
+    return;
   double at = m_preview->position();
   if (m_copyPlayback) at = m_savedStart + at * m_savedSpeed;
   bool const playing = m_preview->playing();
@@ -51,7 +52,11 @@ void ExportDialog::startPreviewDevice() {
 void ExportDialog::preparePreview() {
   if (m_deviceJob.valid() &&
       m_deviceJob.wait_for(std::chrono::seconds(0)) == std::future_status::ready) {
-    try { m_device = m_deviceJob.get(); } catch (...) { m_device = false; }
+    try {
+      m_device = m_deviceJob.get();
+    } catch (...) {
+      m_device = false;
+    }
     if (!m_device) {
       m_playWhenReady = m_handoff = false;
       m_pendingCopy = false;
@@ -63,17 +68,18 @@ void ExportDialog::preparePreview() {
     playCopy();
   }
   if (!m_device || !m_playWhenReady) return;
-  if (m_handoff && (!Ctl().hasCur || Ctl().cur.path != m_options.source.path ||
-                     !Ctl().audio.playing())) {
+  if (m_handoff &&
+      (!Ctl().hasCur || Ctl().cur.path != m_options.source.path || !Ctl().audio.playing())) {
     m_handoff = m_playWhenReady = m_pendingStart = false;
     return;
   }
   if (!m_pendingStart) {
     m_preview->setSpeed(m_original ? 1 : m_options.speed);
     m_preview->setPitch(m_original ? 1 : m_options.pitch);
-    m_handoffTarget = m_handoff
-        ? std::min(m_options.end, Ctl().audio.position() + m_handoffLead * Ctl().audio.speed())
-        : std::clamp(m_wave->position, m_options.start, m_options.end);
+    m_handoffTarget =
+        m_handoff
+            ? std::min(m_options.end, Ctl().audio.position() + m_handoffLead * Ctl().audio.speed())
+            : std::clamp(m_wave->position, m_options.start, m_options.end);
     m_preview->load(m_options.source.path, m_options.source.durationSec, m_handoffTarget, false);
     m_pendingStart = true;
   }
@@ -115,7 +121,7 @@ void ExportDialog::leaveCopy() {
   bool const playing = m_preview->playing();
   m_preview->pause();
   m_copyPlayback = false;
-  m_preview->setProtectionSettings(Ctl().user.settings.protection());
+  m_preview->setProtectionSettings(vw::Settings::protection());
   m_compare->select(m_original ? 0 : 1);
   m_playCopy->setActive(false);
   m_preview->setSpeed(m_original ? 1 : m_options.speed);
@@ -188,7 +194,7 @@ void ExportDialog::playCopy() {
   m_playCopy->setActive(true);
   double const at = std::clamp((sourceTime - m_savedStart) / m_savedSpeed, 0.0, m_savedDuration);
   m_preview->load(vw::PathToUtf8(m_savedPath), m_savedDuration, at >= m_savedDuration ? 0 : at,
-                 true);
+                  true);
   status(Tr(L"Playing the saved copy. Your original is unchanged."));
   H()->requestFrame();
 }

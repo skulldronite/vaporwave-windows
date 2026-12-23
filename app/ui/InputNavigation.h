@@ -2,15 +2,31 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 #include "ui/WidgetPrimitives.h"
+
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
 #include <limits>
 #include <span>
 
 namespace cr {
-enum class PadAction {
-  Left, Right, Up, Down, Accept, Back, Context, PlayPause, Previous, Next, Player,
-  PauseAnywhere, VolumeDown, VolumeUp, Mute, LetterJump
+enum class PadAction : uint8_t {
+  Left,
+  Right,
+  Up,
+  Down,
+  Accept,
+  Back,
+  Context,
+  PlayPause,
+  Previous,
+  Next,
+  Player,
+  PauseAnywhere,
+  VolumeDown,
+  VolumeUp,
+  Mute,
+  LetterJump
 };
 
 // Deterministic repeat state: navigation repeats, commands only fire on their leading edge.
@@ -21,10 +37,17 @@ struct InputRepeat {
   int repeats = 0;
   unsigned update(unsigned value, unsigned repeatable, double now) {
     unsigned fired = value & ~held;
-    if (value != held) { next = now + 380; repeats = 0; }
-    else if (value && now >= next) {
+    if (value != held) {
+      next = now + 380;
+      repeats = 0;
+    } else if ((value != 0u) && now >= next) {
       fired |= value & repeatable;
-      next = now + (repeats < 5 ? 110 : repeats < 14 ? 66 : 40);
+      int interval = 40;  // the repeat speeds up the longer the direction is held
+      if (repeats < 5)
+        interval = 110;
+      else if (repeats < 14)
+        interval = 66;
+      next = now + interval;
       ++repeats;
     }
     held = value;
@@ -38,7 +61,8 @@ struct InputRepeat {
 };
 
 inline int StickDirection(short value, int deadZone = 10000) {
-  return value > deadZone ? 1 : value < -deadZone ? -1 : 0;
+  if (value > deadZone) return 1;
+  return value < -deadZone ? -1 : 0;
 }
 
 // How far a stick is pushed past its dead zone, 0 (inside) to 1 (fully tilted), with a curve so
@@ -74,7 +98,10 @@ inline int DirectionalTarget(std::span<const Rect> rects, Rect from, int dx, int
       offset = std::abs(x);
     }
     float const score = std::max(gap, 0.0f) + side * 4 + offset * 0.5f;
-    if (score < best) { best = score; result = static_cast<int>(i); }
+    if (score < best) {
+      best = score;
+      result = static_cast<int>(i);
+    }
   }
   return result;
 }

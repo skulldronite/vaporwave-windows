@@ -5,7 +5,7 @@
 #include <string_view>
 
 namespace cr {
-enum class CoverEvent { SourceRead, Decode, DiskHit, MemoryHit, Joined };
+enum class CoverEvent : uint8_t { SourceRead, Decode, DiskHit, MemoryHit, Joined };
 struct CoverCounts {
   uint64_t sourceReads = 0, decodes = 0, diskHits = 0, memoryHits = 0, joins = 0;
 };

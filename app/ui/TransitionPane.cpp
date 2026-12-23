@@ -40,8 +40,7 @@ void TransitionPane::paintBody(Painter& painter, Widget& body, float opacity, fl
 void TransitionPane::paint(Painter& painter) {
   float const t = m_transition.value();
   for (auto const& child : children()) {
-    if (child.get() == m_current || child.get() == m_previous ||
-        !child->visible || child->occluded)
+    if (child.get() == m_current || child.get() == m_previous || !child->visible || child->occluded)
       continue;
     painter.save();
     painter.translate(child->bounds().x, child->bounds().y);

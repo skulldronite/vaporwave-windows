@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
-#include "ui/WidgetPrimitives.h"
 #include "ui/CardShuffle.h"
+#include "ui/WidgetPrimitives.h"
 
 namespace cr {
 // the widget
@@ -44,8 +44,8 @@ class Widget : public std::enable_shared_from_this<Widget> {
   bool dismissOnBackdrop = false;
   bool suspendWhenCovered = false;
   bool shareModalBackdrop = false;  // nested extensions retain the existing dimming layer
-  bool dimPreviousPopup = false;  // dim only the parent card for a nested confirmation
-  float maxWidth = -1;            // upper limit for the width when >= 0
+  bool dimPreviousPopup = false;    // dim only the parent card for a nested confirmation
+  float maxWidth = -1;              // upper limit for the width when >= 0
   Insets margin;
 
   // painting: draws this widget; the default draws the children
@@ -74,7 +74,7 @@ class Widget : public std::enable_shared_from_this<Widget> {
     return false;
   }
   virtual void focusChanged(bool focused) { (void)focused; }
-  virtual void popupClosed() {}  // notified when a popup begins closing
+  virtual void popupClosed() {}                     // notified when a popup begins closing
   virtual bool invokable() const { return false; }  // can be activated by a screen reader ("click")
   // Sliders, trim handles and queue grips own touch drags instead of scrolling their parent.
   virtual bool directTouch() const { return false; }

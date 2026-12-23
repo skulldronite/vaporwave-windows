@@ -105,7 +105,7 @@ struct NowPlayingView::Impl {
   void setTab(int t, bool animate = true);
   void ensureGlow();
   // tells the compositor where and how the glow behind the cover looks (see gfx/Composition.h)
-  void showGlow(Color acc, float amp, float light);
+  void showGlow(Color acc, float amp, float light) const;
   [[nodiscard]] Color accent() const {
     return Ctl().user.settings.artColors && !Pal().highContrast ? Mix(accA, accB, accT.value())
                                                                 : Pal().primary;

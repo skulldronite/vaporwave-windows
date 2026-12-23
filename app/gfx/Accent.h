@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
-// The colour a cover "is": what the player's controls and the glow behind the cover are tinted with.
-#include <cstdint>
+// The colour a cover "is": what the player's controls and the glow behind the cover are tinted
+// with.
 #include <cstddef>
+#include <cstdint>
 #include <vector>
 
 namespace cr {

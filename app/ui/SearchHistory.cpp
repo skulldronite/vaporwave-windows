@@ -5,8 +5,8 @@
 #include "ui/Automation.h"
 #include "ui/Controls.h"
 #include "ui/Icons.h"
-#include "util/Text.h"
 #include "util/I18n.h"
+#include "util/Text.h"
 
 #include <algorithm>
 

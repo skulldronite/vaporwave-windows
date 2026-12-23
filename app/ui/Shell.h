@@ -73,7 +73,6 @@ class Shell {
   void searchChanged();
   void clearSearch();
   void focusSearch();
-  void openAudioFiles();
   void updateHistory(bool deliberate = false);
   void updateNavigation();
   Window& m_win;
@@ -88,8 +87,8 @@ class Shell {
   std::vector<std::shared_ptr<Page>>
       m_dead;  // closed pages, freed on the next tick (a page's own button may have closed it)
   void show(Page* next);
-  void beginTransition(Page* next);
-  void pushPage(const std::shared_ptr<Page>& page);  // on top of the current destination
+  void beginTransition(const Page* next);
+  void pushPage(const std::shared_ptr<Page>& next);  // on top of the current destination
   Dest m_dest = Dest::Tracks;
   Page* m_current = nullptr;
   std::shared_ptr<class TextInput> m_search;

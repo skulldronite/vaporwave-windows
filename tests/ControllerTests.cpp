@@ -161,11 +161,11 @@ void ListeningClockIgnoresUiGaps() {
 void DeletedTrackReferences() {
   Controller controller;
   Check(controller.audio.init(true), "headless deletion state");
-  auto first = AddTrack(controller, "deleted-reference.wav");
-  auto second = AddTrack(controller, "retained-reference.wav");
+  auto const first = AddTrack(controller, "deleted-reference.wav");
+  auto const second = AddTrack(controller, "retained-reference.wav");
   controller.playIds({first.id, second.id, first.id}, 1, false);
   controller.user.favourites.insert(first.id);
-  auto playlistId = controller.user.createPlaylist("Deletion test");
+  auto const playlistId = controller.user.createPlaylist("Deletion test");
   controller.user.addToPlaylist(playlistId, first.id);
   controller.user.addToPlaylist(playlistId, second.id);
   controller.user.findPlaylist(playlistId)->coverTrack = first.id;
@@ -173,12 +173,14 @@ void DeletedTrackReferences() {
   Check(controller.queue.size() == 1 && controller.cur.id == second.id,
         "all deleted occurrences disappear without changing unrelated playback");
   Check(!controller.user.isFavourite(first.id) &&
-        controller.user.findPlaylist(playlistId)->tracks == std::vector<TrackId>{second.id} &&
-        controller.user.findPlaylist(playlistId)->coverTrack == 0,
+            controller.user.findPlaylist(playlistId)->tracks == std::vector<TrackId>{second.id} &&
+            controller.user.findPlaylist(playlistId)->coverTrack == 0,
         "deleted references and cover choice are removed");
-  Track absent; Check(!controller.resolve(first.id, absent), "deleted external track is no longer resolved");
+  Track absent;
+  Check(!controller.resolve(first.id, absent), "deleted external track is no longer resolved");
   controller.trackDeleted(second, false);
-  Check(!controller.hasCur && controller.queue.empty(), "deleting final current track clears playback");
+  Check(!controller.hasCur && controller.queue.empty(),
+        "deleting final current track clears playback");
   controller.lib.waitForScan();
 }
 

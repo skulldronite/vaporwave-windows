@@ -13,11 +13,12 @@ float NetworkPooledLevel(std::span<const float> measured, int bar, int bars) {
   if (bar >= visible) return 0;
   int const first = bar * count / visible, last = (bar + 1) * count / visible;
   float peak = 0;
-  for (int i = first; i < last; ++i) peak = std::max(peak, measured[static_cast<size_t>(i)]);
+  for (int i = first; i < last; ++i)
+    peak = std::max(peak, measured[static_cast<size_t>(i)]);
   return peak;
 }
-float NetworkShoulderLevel(std::span<const float> measured, int bar, int bars,
-                           float blend, int width) {
+float NetworkShoulderLevel(std::span<const float> measured, int bar, int bars, float blend,
+                           int width) {
   float const own = NetworkPooledLevel(measured, bar, bars);
   if (blend <= 0 || width <= 0 || bar < 0 || bar >= bars) return own;
   int const radius = std::clamp(width, 1, 8);
@@ -25,7 +26,7 @@ float NetworkShoulderLevel(std::span<const float> measured, int bar, int bars,
   for (int distance = 1; distance <= radius; ++distance) {
     float const fade = static_cast<float>(radius + 1 - distance) / static_cast<float>(radius);
     float const weight = std::clamp(blend / 100 * fade, 0.0f, 1.0f);
-    for (int neighbour : {bar - distance, bar + distance}) {
+    for (int const neighbour : {bar - distance, bar + distance}) {
       if (neighbour < 0 || neighbour >= bars) continue;
       float const source = NetworkPooledLevel(measured, neighbour, bars);
       lifted = std::max(lifted, own + (source - own) * weight);
@@ -33,8 +34,8 @@ float NetworkShoulderLevel(std::span<const float> measured, int bar, int bars,
   }
   return lifted;  // Read original peaks only: no cascading, no loss of strong notes.
 }
-float NetworkBlendedLevel(std::span<const float> measured, int bar, int bars,
-                          float blend, float width) {
+float NetworkBlendedLevel(std::span<const float> measured, int bar, int bars, float blend,
+                          float width) {
   float const radius = std::clamp(width, 0.0f, 8.0f);
   int const low = static_cast<int>(std::floor(radius)), high = static_cast<int>(std::ceil(radius));
   float const a = NetworkShoulderLevel(measured, bar, bars, blend, low);

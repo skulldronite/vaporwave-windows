@@ -5,6 +5,9 @@ add_executable(
   TestSupport.cpp
   QueueTests.cpp
   BackupTests.cpp
+  UiTestSupport.cpp
+  FieldSearchTests.cpp
+  FieldPanelTests.cpp
   UserDataTests.cpp
   VisualizerPersistenceTests.cpp
   LibraryTests.cpp
@@ -48,12 +51,15 @@ add_executable(
 vw_apply_project_options(VaporwaveTests)
 target_link_libraries(VaporwaveTests PRIVATE VaporwaveUi)
 
-add_test(NAME build.release-optimization
-  COMMAND "${CMAKE_COMMAND}" "-DROOT=${PROJECT_SOURCE_DIR}"
-    "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/release-checks"
-    -P "${CMAKE_CURRENT_SOURCE_DIR}/ReleaseBuildChecks.cmake")
-target_compile_definitions(VaporwaveTests PRIVATE
-  VW_TAGLIB_FIXTURES=L"${PROJECT_SOURCE_DIR}/third_party/taglib-2.3.2/tests/data")
+add_test(
+  NAME build.release-optimization
+  COMMAND
+    "${CMAKE_COMMAND}" "-DROOT=${PROJECT_SOURCE_DIR}"
+    "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/release-checks" -P
+    "${CMAKE_CURRENT_SOURCE_DIR}/ReleaseBuildChecks.cmake")
+target_compile_definitions(
+  VaporwaveTests
+  PRIVATE VW_TAGLIB_FIXTURES=L"${PROJECT_SOURCE_DIR}/third_party/taglib-2.3.2/tests/data")
 set_target_properties(VaporwaveTests PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}")
 
 foreach(
@@ -82,8 +88,8 @@ foreach(
   set_tests_properties("core.${suite}" PROPERTIES TIMEOUT 30 LABELS core)
 endforeach()
 
-# These suites exercise multiple sample rates and independent oversampled references.
-# Their workload is intentionally larger than a basic engine transport test.
+# These suites exercise multiple sample rates and independent oversampled references. Their workload
+# is intentionally larger than a basic engine transport test.
 set_tests_properties(core.audio-protection core.protection-advanced PROPERTIES TIMEOUT 90)
 
 add_test(NAME ui.regression COMMAND VaporwaveTests ui)

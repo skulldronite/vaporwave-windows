@@ -80,7 +80,7 @@ class SliderRow : public Stack {
             double def, std::function<std::wstring(double)> fmt,
             std::function<void(double)> onChange);
   void set(double x, bool animate = false);  // from code: no callback
-  void setDefault(double value);
+  void setDefault(double def);
   void paint(Painter& p) override;
   double value() const { return m_x; }
   void animatePointerClicks(bool enabled) { m_animatePointerClicks = enabled; }

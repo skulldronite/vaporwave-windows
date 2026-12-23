@@ -16,9 +16,9 @@
 #include "ui/TrackList.h"
 #include "ui/TrackSections.h"
 #include "ui/TrackToolbar.h"
-#include "util/Text.h"
-#include "util/I18n.h"
 #include "util/Counts.h"
+#include "util/I18n.h"
+#include "util/Text.h"
 
 #include <algorithm>
 #include <utility>
@@ -60,7 +60,7 @@ class DetailPage : public Page {
     s.size = 14;
     s.trim = false;
     static const wchar_t* kinds[] = {TrNoop(L"ALBUM"), TrNoop(L"ARTIST"), TrNoop(L"GENRE"),
-                                         TrNoop(L"PLAYLIST")};
+                                     TrNoop(L"PLAYLIST")};
     auto const kind = std::make_shared<Label>(TrP(kinds[static_cast<size_t>(d.kind)]), k);
     kind->accent = true;
     col->add(kind);
@@ -82,15 +82,20 @@ class DetailPage : public Page {
         if (m_d.kind == Detail::Playlist) H()->showToast(Tr(L"This Playlist Is Empty"));
         return;
       }
-      if (random) Ctl().shuffleIndices(tracks);
-      else Ctl().playIndices(tracks, 0);
+      if (random)
+        Ctl().shuffleIndices(tracks);
+      else
+        Ctl().playIndices(tracks, 0);
     };
-    auto const natural = d.kind == Detail::Playlist ? Tr(L"Playlist Order")
-        : d.kind == Detail::Genre ? Tr(L"Title") : Tr(L"Album Order");
-    m_toolbar = std::make_shared<TrackToolbar>(natural, true, [this] {
-      build(true);
-      m_list->scrollTo(0, true);
-    }, playTracks);
+    auto natural = d.kind == Detail::Genre ? Tr(L"Title") : Tr(L"Album Order");
+    if (d.kind == Detail::Playlist) natural = Tr(L"Playlist Order");
+    m_toolbar = std::make_shared<TrackToolbar>(
+        natural, true,
+        [this] {
+          build(true);
+          m_list->scrollTo(0, true);
+        },
+        playTracks);
     if (d.kind == Detail::Playlist) {
       uint64_t const pid = d.id;
       AddPlaylistActions(*buttons, pid, backBtn->onClick);
@@ -264,9 +269,8 @@ class DetailPage : public Page {
     m_title->setText(Wide(title));
     m_meta->setText(Wide(line));
     a11y.name = Wide(title);
-    m_list->a11y.name =
-        m_d.kind == Detail::Artist ? Fmt(L"{} albums and songs", Wide(title))
-                                   : Fmt(L"{} songs", Wide(title));
+    m_list->a11y.name = m_d.kind == Detail::Artist ? Fmt(L"{} albums and songs", Wide(title))
+                                                   : Fmt(L"{} songs", Wide(title));
     m_list->setIndices(idx, keepScroll, std::move(playlistPositions));
     // the big picture
     ItemData d;

@@ -1,12 +1,19 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "library/PadBindings.h"
+
 #include "util/I18n.h"
+
+#include <algorithm>
 
 namespace vw {
 namespace {
-constexpr size_t Index(PadCommand command) { return static_cast<size_t>(command); }
-constexpr uint8_t Index(PadButton button) { return static_cast<uint8_t>(button); }
+constexpr size_t Index(PadCommand command) {
+  return static_cast<size_t>(command);
+}
+constexpr uint8_t Index(PadButton button) {
+  return static_cast<uint8_t>(button);
+}
 }  // namespace
 
 PadBindings DefaultPadBindings() {
@@ -29,8 +36,9 @@ PadBindings DefaultPadBindings() {
 void RebindPad(PadBindings& bindings, PadCommand command, PadButton button) {
   uint8_t const wanted = Index(button);
   uint8_t& mine = bindings[Index(command)];
-  for (auto& other : bindings)
-    if (&other != &mine && other == wanted) other = mine;
+  uint8_t const previous = mine;
+  std::ranges::replace_if(
+      bindings, [&](uint8_t const& other) { return &other != &mine && other == wanted; }, previous);
   mine = wanted;
 }
 
@@ -44,9 +52,9 @@ bool PadBindingsValid(const PadBindings& bindings) {
 }
 
 const char* PadCommandId(size_t command) {
-  static constexpr const char* ids[] = {"accept",     "back",     "context",    "playPause",
-                                        "pause",      "previous", "next",       "volumeDown",
-                                        "volumeUp",   "mute",     "nowPlaying", "letterJump"};
+  static constexpr const char* ids[] = {"accept",   "back",     "context",    "playPause",
+                                        "pause",    "previous", "next",       "volumeDown",
+                                        "volumeUp", "mute",     "nowPlaying", "letterJump"};
   return command < kPadCommands ? ids[command] : "";
 }
 
@@ -66,7 +74,7 @@ const char* PadButtonId(size_t button) {
 }
 
 const wchar_t* PadButtonName(size_t button) {
-  static constexpr const wchar_t* names[] = {L"A",  L"B",  L"X",     L"Y",    L"LB", L"RB",
+  static constexpr const wchar_t* names[] = {L"A",  L"B",  L"X",     L"Y",      L"LB", L"RB",
                                              L"LT", L"RT", L"Start", L"Select", L"L3", L"R3"};
   return button < kPadButtons ? names[button] : L"";
 }

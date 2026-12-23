@@ -42,9 +42,11 @@ void Hsv(const float rgb[3], float& h, float& s, float& v) {
 // brown that averaging in the darkness gives.
 void VividPartsDecide() {
   auto const pic = Picture([](unsigned x, unsigned y) -> Rgb8 {
-    if (y > 44) return {6, 12, 6};                                              // dark ground
-    if (x > 20 && x < 40 && y > 14) return {8, 10, 8};                          // dark silhouette
-    return {static_cast<uint8_t>(235 - y), static_cast<uint8_t>(110 + y), 30};  // orange sky
+    if (y > 44) return {.r = 6, .g = 12, .b = 6};                      // dark ground
+    if (x > 20 && x < 40 && y > 14) return {.r = 8, .g = 10, .b = 8};  // dark silhouette
+    return {.r = static_cast<uint8_t>(235 - y),
+            .g = static_cast<uint8_t>(110 + y),
+            .b = 30};  // orange sky
   });
   float rgb[3] = {-1, 0, 0};
   ComputeAccent(pic, rgb, kSide);
@@ -57,7 +59,7 @@ void VividPartsDecide() {
 void GreyStaysGrey() {
   auto const pic = Picture([](unsigned x, unsigned y) -> Rgb8 {
     auto const g = static_cast<uint8_t>(40 + (x + y) * 160 / (2 * kSide));
-    return {g, g, g};
+    return {.r = g, .g = g, .b = g};
   });
   float rgb[3] = {-1, 0, 0};
   ComputeAccent(pic, rgb, kSide);
@@ -69,7 +71,8 @@ void GreyStaysGrey() {
 
 void TwoHuesLargestWins() {
   auto const pic = Picture([](unsigned x, unsigned) -> Rgb8 {
-    return x < 44 ? Rgb8{20, 90, 230} : Rgb8{230, 30, 40};  // mostly blue, some red
+    return x < 44 ? Rgb8{.r = 20, .g = 90, .b = 230}
+                  : Rgb8{.r = 230, .g = 30, .b = 40};  // mostly blue, some red
   });
   float rgb[3] = {-1, 0, 0};
   ComputeAccent(pic, rgb, kSide);
@@ -82,8 +85,8 @@ void RolesAreReadable() {
   Color const darkSurface = Rgb(0x16161B), lightSurface = Rgb(0xFCF7FD);
   int checked = 0;
   for (int hue = 0; hue < 360; hue += 20) {
-    for (float s : {0.0f, 0.15f, 0.4f, 0.7f, 1.0f}) {
-      for (float v : {0.15f, 0.4f, 0.7f, 1.0f}) {
+    for (float const s : {0.0f, 0.15f, 0.4f, 0.7f, 1.0f}) {
+      for (float const v : {0.15f, 0.4f, 0.7f, 1.0f}) {
         Color const cover = FromHsv(static_cast<float>(hue), s, v);
         AccentRoles const dark = DeriveAccentRoles(cover, darkSurface, true, Rgb(0x4C7DD9));
         AccentRoles const light = DeriveAccentRoles(cover, lightSurface, false, Rgb(0x4C7DD9));
@@ -111,9 +114,9 @@ void RolesAreReadable() {
 
 void GreyRolesUseTheme() {
   Color const grey = Rgb(0x808080);
-  for (bool dark : {false, true}) {
+  for (bool const dark : {false, true}) {
     Color const surface = dark ? Rgb(0x111111) : Rgb(0xFCF7FD);
-    for (Color theme : {Rgb(0x4C7DD9), Rgb(0xD94C9F), Rgb(0x319D76)}) {
+    for (Color const theme : {Rgb(0x4C7DD9), Rgb(0xD94C9F), Rgb(0x319D76)}) {
       auto const roles = DeriveAccentRoles(grey, surface, dark, theme);
       auto const expected = DeriveAccentRoles(theme, surface, dark, theme);
       Near(roles.ink.r, expected.ink.r, 1e-6);
@@ -130,8 +133,8 @@ void GreyRolesUseTheme() {
 
 void SmallColourDetail() {
   auto const pic = Picture([](unsigned x, unsigned y) -> Rgb8 {
-    if (x >= 51 && x < 55 && y >= 52 && y < 58) return {240, 220, 35};
-    return {130, 130, 130};
+    if (x >= 51 && x < 55 && y >= 52 && y < 58) return {.r = 240, .g = 220, .b = 35};
+    return {.r = 130, .g = 130, .b = 130};
   });
   float rgb[3] = {-1, 0, 0};
   ComputeAccent(pic, rgb, kSide);
@@ -141,7 +144,8 @@ void SmallColourDetail() {
 }
 
 void WeakHueIsStrengthened() {
-  auto const pic = Picture([](unsigned, unsigned) -> Rgb8 { return {190, 180, 175}; });
+  auto const pic =
+      Picture([](unsigned, unsigned) -> Rgb8 { return {.r = 190, .g = 180, .b = 175}; });
   float rgb[3] = {-1, 0, 0};
   ComputeAccent(pic, rgb, kSide);
   float h = 0, s = 0, v = 0;
@@ -153,9 +157,10 @@ void WeakHueIsStrengthened() {
 
 void NoiseDoesNotChooseAccent() {
   auto const pic = Picture([](unsigned x, unsigned y) -> Rgb8 {
-    if (y == 17 && x % 8 == 0) return {240, 220, 35};  // isolated coloured speckles
+    if (y == 17 && x % 8 == 0) return {.r = 240, .g = 220, .b = 35};  // isolated coloured speckles
     auto const delta = static_cast<uint8_t>((x + y) % 4);
-    return {static_cast<uint8_t>(130 + delta), 130, static_cast<uint8_t>(130 - delta)};
+    return {
+        .r = static_cast<uint8_t>(130 + delta), .g = 130, .b = static_cast<uint8_t>(130 - delta)};
   });
   float rgb[3] = {-1, 0, 0};
   ComputeAccent(pic, rgb, kSide);
@@ -165,15 +170,15 @@ void NoiseDoesNotChooseAccent() {
 }
 
 void NavigationContrast() {
-  for (bool dark : {false, true}) {
+  for (bool const dark : {false, true}) {
     for (int hue = 0; hue < 360; hue += 5) {
-      for (float value : {0.0f, 0.15f, 0.5f, 1.0f}) {
+      for (float const value : {0.0f, 0.15f, 0.5f, 1.0f}) {
         auto const palette =
-            BuildPalette(dark, ColorKind::Custom, FromHsv(float(hue), 0.8f, value));
+            BuildPalette(dark, ColorKind::Custom, FromHsv(static_cast<float>(hue), 0.8f, value));
         Color const surface = Mix(palette.bg, palette.primary, palette.primarySoft.a);
         Check(ContrastRatio(NavigationInk(palette), surface) >= 6.999f,
               "selected navigation label and icon remain readable across accent colours");
-        for (float hoverPress : {0.07f, 0.13f, 0.20f}) {
+        for (float const hoverPress : {0.07f, 0.13f, 0.20f}) {
           Color const tint = Rgb(dark ? 0xffffff : 0);
           Color const chip =
               Mix(Mix(palette.high, tint, hoverPress), palette.primarySoft, palette.primarySoft.a);
@@ -183,8 +188,8 @@ void NavigationContrast() {
       }
     }
   }
-  for (bool dark : {false, true})
-    for (auto kind : {ColorKind::Default, ColorKind::NeonPink}) {
+  for (bool const dark : {false, true})
+    for (auto const kind : {ColorKind::Default, ColorKind::NeonPink}) {
       auto const palette = BuildPalette(dark, kind, Rgb(0));
       float h = 0, s = 0, v = 0;
       ToHsv(palette.primary, h, s, v);
@@ -194,7 +199,7 @@ void NavigationContrast() {
     }
   for (int hue = 0; hue < 360; hue += 30) {
     float h = 0, s = 0, v = 0;
-    ToHsv(ControlAccent(FromHsv(float(hue), 0.7325f, 0.85f)), h, s, v);
+    ToHsv(ControlAccent(FromHsv(static_cast<float>(hue), 0.7325f, 0.85f)), h, s, v);
     Near(s, 0.65925f, 1e-5);
   }
   auto const hc =

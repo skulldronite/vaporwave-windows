@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/Controls.h"
+
 #include "util/I18n.h"
 
 namespace cr {

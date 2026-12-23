@@ -76,8 +76,7 @@ StartupOptions ParseArgs() {
         o.width = std::clamp(_wtoi(v.substr(0, x).c_str()), 400, 4000);
         o.height = std::clamp(_wtoi(v.substr(x + 1).c_str()), 300, 3000);
       }
-    }
-    else if (a == L"--page") {
+    } else if (a == L"--page") {
       std::wstring const v = next();
       if (v == L"grid")
         o.page = 1;

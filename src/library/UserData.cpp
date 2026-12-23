@@ -17,6 +17,7 @@
 #include <cstddef>
 #include <fstream>
 #include <iterator>
+#include <ranges>
 #include <thread>
 #include <utility>
 
@@ -121,13 +122,13 @@ void UserData::load() {
         auto const& saved = s["tempoPresets"];
         for (size_t i = 0; i < st.tempoPresets.size() && i < saved.size(); ++i) {
           if (!saved[i].is_object()) continue;
-          auto load = [&](const char* key, float fallback, float maximum) {
+          auto const read = [&](const char* key, float fallback, float maximum) {
             if (!saved[i].contains(key) || !saved[i][key].is_number()) return fallback;
             float const value = saved[i][key].get<float>();
             return std::isfinite(value) ? std::clamp(value, 0.5f, maximum) : fallback;
           };
-          st.tempoPresets[i].speed = load("speed", st.tempoPresets[i].speed, 2.0f);
-          st.tempoPresets[i].pitch = load("pitch", st.tempoPresets[i].pitch, 1.5f);
+          st.tempoPresets[i].speed = read("speed", st.tempoPresets[i].speed, 2.0f);
+          st.tempoPresets[i].pitch = read("pitch", st.tempoPresets[i].pitch, 1.5f);
         }
       }
       st.eqEnabled = s.value("eqEnabled", st.eqEnabled);
@@ -155,11 +156,11 @@ void UserData::load() {
           std::vector<ShortcutBinding> bindings;
           for (const auto& entry : *found) {
             if (!entry.is_object()) continue;
-            ShortcutBinding binding{.key = entry.value("key", uint32_t{0}),
-                                    .ctrl = entry.value("ctrl", false),
-                                    .shift = entry.value("shift", false),
-                                    .alt = entry.value("alt", false),
-                                    .playerOnly = entry.value("playerOnly", false)};
+            ShortcutBinding const binding{.key = entry.value("key", uint32_t{0}),
+                                          .ctrl = entry.value("ctrl", false),
+                                          .shift = entry.value("shift", false),
+                                          .alt = entry.value("alt", false),
+                                          .playerOnly = entry.value("playerOnly", false)};
             if (AllowedShortcut(binding) && bindings.size() < 3) bindings.push_back(binding);
           }
           st.shortcuts[action] = std::move(bindings);
@@ -213,8 +214,8 @@ void UserData::load() {
     if (j.contains("searchHistory")) {
       auto const history = j["searchHistory"].get<std::vector<std::string>>();
       // Insert oldest first so trimming and case-insensitive deduplication retain recency.
-      for (auto it = history.rbegin(); it != history.rend(); ++it)
-        addSearchHistory(*it);
+      for (const auto& it : std::views::reverse(history))
+        addSearchHistory(it);
     }
   } catch (const std::exception& e) {
     Log("state.json unreadable ({}); starting with defaults", e.what());

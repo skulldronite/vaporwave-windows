@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "core/App.h"
-
 #include "gfx/BadCovers.h"
 #include "gfx/CoverDiskCache.h"
 #include "gfx/CoverMetrics.h"
 #include "gfx/LagLog.h"
 #include "library/TagReader.h"
-#include "util/Text.h"
 #include "util/I18n.h"
+#include "util/Text.h"
 
 #include <chrono>
+#include <utility>
 
 namespace cr {
 namespace {
@@ -19,23 +19,24 @@ std::string CoverKey(const vw::Track& t) {
   return "T|" + t.path;
 }
 bool Keep(int px) {
-  return px > 0 && static_cast<UINT>(px) <= kCoverDiskMaxPx;
+  return px > 0 && std::cmp_less_equal(px, kCoverDiskMaxPx);
 }
-}
+}  // namespace
 
 void FillFileCover(ItemData& d, const std::string& path, int px, CoverUse use) {
   WIN32_FILE_ATTRIBUTE_DATA info{};
   std::wstring const wide = vw::Widen(path);
   bool const available = GetFileAttributesExW(wide.c_str(), GetFileExInfoStandard, &info) != 0;
-  uint64_t const size = (uint64_t{info.nFileSizeHigh} << 32) | info.nFileSizeLow;
-  uint64_t const time = (uint64_t{info.ftLastWriteTime.dwHighDateTime} << 32) |
-                        info.ftLastWriteTime.dwLowDateTime;
+  uint64_t const size = (uint64_t{info.nFileSizeHigh} << 32U) | info.nFileSizeLow;
+  uint64_t const time =
+      (uint64_t{info.ftLastWriteTime.dwHighDateTime} << 32U) | info.ftLastWriteTime.dwLowDateTime;
   std::string const signature = "F|" + path + "|" + std::to_string(size) + "|" +
                                 std::to_string(time) + "|" + std::to_string(px);
   d.imageKey = signature;
   if (available && Keep(px)) CoverDiskClaim(CoverDiskDir(), signature, use, d.imageKey);
   auto const ticket = CoverDiskGeneration();
-  d.imageLoader = [wide, signature, available, px, ticket] {
+  d.imageLoader = [wide = wide, signature = signature, available = available, px = px,
+                   ticket = ticket] {
     bool const kept = available && Keep(px);
     DecodedImage cached;
     if (kept && CoverDiskLoad(CoverDiskDir(), signature, cached)) {
@@ -82,9 +83,9 @@ void FillCover(ItemData& d, const vw::Track& t, int px, CoverUse use) {
     CountCover(CoverEvent::SourceRead, signature);
     std::vector<uint8_t> bytes = vw::ReadCoverBytes(track);
     if (lag::Enabled())
-      lag::Note("cover read: {} bytes in {:.1f} ms", bytes.size(),
-                std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0)
-                    .count());
+      lag::Note(
+          "cover read: {} bytes in {:.1f} ms", bytes.size(),
+          std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count());
     if (bytes.empty()) return {};
     CountCover(CoverEvent::Decode, signature);
     DecodedImage img = DecodeImageMemory(bytes.data(), bytes.size(), static_cast<UINT>(px));

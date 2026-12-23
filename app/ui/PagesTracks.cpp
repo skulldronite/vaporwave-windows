@@ -15,9 +15,9 @@
 #include "ui/Shell.h"
 #include "ui/TrackList.h"
 #include "ui/TrackSortControls.h"
-#include "util/Text.h"
-#include "util/I18n.h"
 #include "util/Counts.h"
+#include "util/I18n.h"
+#include "util/Text.h"
 
 #include <unordered_map>
 #include <utility>
@@ -98,10 +98,13 @@ class TracksPage : public Page {
           Ctl().snap->tracks[static_cast<size_t>(m_list->indices()[static_cast<size_t>(pos)])];
       if (m_key != TrackSort::Title && m_key != TrackSort::Artist && m_key != TrackSort::Album)
         return L"";
-      std::string const& text = m_key == TrackSort::Artist  ? t.primaryArtist
-                                : m_key == TrackSort::Album ? t.album
-                                                            : t.title;
-      return std::wstring(1, JumpLetter(text));
+      std::string const* key = &t.title;
+      if (m_key == TrackSort::Artist)
+        key = &t.primaryArtist;
+      else if (m_key == TrackSort::Album)
+        key = &t.album;
+      std::string const& text = *key;
+      return {1, JumpLetter(text)};
     };
     add(m_list);
     auto const folder = std::make_shared<Button>(

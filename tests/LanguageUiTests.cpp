@@ -12,11 +12,14 @@
 
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <iostream>
+#include <iterator>
 #include <memory>
 #include <ranges>
 #include <set>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace vw::tests {
@@ -25,6 +28,10 @@ using namespace cr;
 
 class Session {
  public:
+  Session(const Session&) = delete;
+  Session& operator=(const Session&) = delete;
+  Session(Session&&) = delete;
+  Session& operator=(Session&&) = delete;
   Session() : apartment(COINIT_APARTMENTTHREADED) {
     Check(apartment.ok(), "language ui apartment");
     SetController(&controller);
@@ -36,7 +43,7 @@ class Session {
     SetInterfaceRebuilder({});
     SetLanguage("en");
     Animator::I().setFrameTime(frameTime);
-    if (IsWindow(window.hwnd())) DestroyWindow(window.hwnd());
+    if (IsWindow(window.hwnd()) != 0) DestroyWindow(window.hwnd());
     SetController(nullptr);
   }
   double frameTime = FrameTimeMs();
@@ -57,7 +64,10 @@ bool HasLabel(Widget& root, const std::wstring& text) {
                              [&](const auto& child) { return HasLabel(*child, text); });
 }
 
-int g_notified = 0;
+std::atomic<int>& Notified() {
+  static std::atomic<int> value = 0;
+  return value;
+}
 
 void LiveSwitch() {
   Session session;
@@ -70,10 +80,10 @@ void LiveSwitch() {
     fresh->navigate(Dest::Settings);
     shell.swap(fresh);
   });
-  OnLanguageChanged([] { ++g_notified; });
+  OnLanguageChanged([] { ++Notified(); });
   Layout(*shell->root(), 1100, 700);
   Check(HasLabel(*shell->root(), L"Language"), "the settings page starts in English");
-  int const before = g_notified;
+  int const before = Notified().load();
 
   ChangeLanguage("es");
   Layout(*shell->root(), 1100, 700);
@@ -81,10 +91,10 @@ void LiveSwitch() {
   Check(std::string_view(vw::CurrentLanguage().code) == "es", "and in use");
   Check(HasLabel(*shell->root(), L"Idioma"), "the interface was built again in Spanish");
   Check(!HasLabel(*shell->root(), L"Language"), "no English heading is left");
-  Check(g_notified == before + 1, "listeners are told once");
+  Check(Notified().load() == before + 1, "listeners are told once");
 
   ChangeLanguage("es");
-  Check(g_notified == before + 1, "choosing the same language does nothing");
+  Check(Notified().load() == before + 1, "choosing the same language does nothing");
   ChangeLanguage("xx");
   Check(session.controller.user.settings.language == "es", "an unknown language is ignored");
 
@@ -104,7 +114,9 @@ struct Finding {
   std::string text;
 };
 
-std::string Utf8(const std::wstring& text) { return Narrow(text); }
+std::string Utf8(const std::wstring& text) {
+  return Narrow(text);
+}
 
 // `trimmed`: inside the player bar, whose song texts are meant to end in "..." when they are long.
 void Walk(Window& window, Widget& node, const std::string& where, int& index,
@@ -116,18 +128,21 @@ void Walk(Window& window, Widget& node, const std::string& where, int& index,
   if (auto const* label = dynamic_cast<Label*>(&node); label != nullptr && box.w > 0) {
     auto const natural = window.text().measure(label->text(), label->style, 10000);
     // Only single-line text is cut by a narrow space; wrapping text grows taller instead.
-    bool const tooWide = !trimmed && label->style.trim && natural.widthIncludingTrailingWhitespace > box.w + 1;
+    bool const tooWide =
+        !trimmed && label->style.trim && natural.widthIncludingTrailingWhitespace > box.w + 1;
     auto const wrapped = window.text().measure(label->text(), label->style, box.w);
     bool const tooTall = wrapped.height > box.h + 1 && box.h > 0;
     if (tooWide || tooTall)
-      out.push_back({place, std::string(tooWide ? "[cut] " : "[tall] ") + Utf8(label->text())});
+      out.push_back({.where = place,
+                     .text = std::string(tooWide ? "[cut] " : "[tall] ") + Utf8(label->text())});
   } else if (auto const* button = dynamic_cast<Button*>(&node); button != nullptr && box.w > 0) {
     auto const natural = window.text().measure(button->label(), button->style);
     if (natural.widthIncludingTrailingWhitespace + 36 > box.w + 1)
-      out.push_back({place, Utf8(button->label())});
+      out.push_back({.where = place, .text = Utf8(button->label())});
   }
   trimmed = trimmed || dynamic_cast<PlayerBar*>(&node) != nullptr;
-  for (auto const& child : node.children()) Walk(window, *child, where, index, out, trimmed);
+  for (auto const& child : node.children())
+    Walk(window, *child, where, index, out, trimmed);
 }
 
 std::vector<Finding> Scan(Session& session) {
@@ -137,23 +152,29 @@ std::vector<Finding> Scan(Session& session) {
     std::shared_ptr<Widget> (*make)();
   };
   static const Screen screens[] = {
-      {"settings", [] { return std::static_pointer_cast<Widget>(MakeSettingsPage()); }},
-      {"effects", [] { return std::static_pointer_cast<Widget>(MakeFxPage()); }},
-      {"albums", [] { return std::static_pointer_cast<Widget>(MakeGroupsPage(0)); }},
-      {"playlists", [] { return std::static_pointer_cast<Widget>(MakeGroupsPage(3)); }},
-      {"tracks", [] { return std::static_pointer_cast<Widget>(MakeTracksPage(false)); }},
-      {"favourites", [] { return std::static_pointer_cast<Widget>(MakeTracksPage(true)); }}};
+      {.name = "settings",
+       .make = [] { return std::static_pointer_cast<Widget>(MakeSettingsPage()); }},
+      {.name = "effects", .make = [] { return std::static_pointer_cast<Widget>(MakeFxPage()); }},
+      {.name = "albums",
+       .make = [] { return std::static_pointer_cast<Widget>(MakeGroupsPage(0)); }},
+      {.name = "playlists",
+       .make = [] { return std::static_pointer_cast<Widget>(MakeGroupsPage(3)); }},
+      {.name = "tracks",
+       .make = [] { return std::static_pointer_cast<Widget>(MakeTracksPage(false)); }},
+      {.name = "favourites",
+       .make = [] { return std::static_pointer_cast<Widget>(MakeTracksPage(true)); }}};
   for (float const width : {820.0f, 1100.0f, 1500.0f}) {
     Shell const shell(session.window);
     Layout(*shell.root(), width, 700);
     int index = 0;
-    Walk(session.window, *shell.root(), "shell@" + std::to_string(int(width)), index, out);
+    Walk(session.window, *shell.root(), "shell@" + std::to_string(static_cast<int>(width)), index,
+         out);
     for (auto const& screen : screens) {
       auto const page = screen.make();
       Layout(*page, width - 100, 640);
       index = 0;
-      Walk(session.window, *page, std::string(screen.name) + "@" + std::to_string(int(width)),
-           index, out);
+      Walk(session.window, *page,
+           std::string(screen.name) + "@" + std::to_string(static_cast<int>(width)), index, out);
     }
   }
   return out;
@@ -163,14 +184,15 @@ void TextFits() {
   Session session;
   SetLanguage("en");
   std::set<std::string> english;
-  for (auto const& finding : Scan(session)) english.insert(finding.where);
+  std::ranges::transform(Scan(session), std::inserter(english, english.end()),
+                         [](auto const& finding) { return finding.where; });
   int total = 0;
   for (const Language& language : Languages()) {
     if (std::string_view(language.code) == "en") continue;
     SetLanguage(language.code);
     std::vector<Finding> fresh;
-    for (auto const& finding : Scan(session))
-      if (!english.contains(finding.where)) fresh.push_back(finding);
+    std::ranges::copy_if(Scan(session), std::back_inserter(fresh),
+                         [&](auto const& finding) { return !english.contains(finding.where); });
     for (auto const& finding : fresh)
       std::cout << "OVERFLOW " << language.code << " " << finding.where << " " << finding.text
                 << "\n";
@@ -220,13 +242,15 @@ std::vector<float> InkPerColumn(Session& session, Widget& widget, UINT width, UI
 
 int InkStart(const std::vector<float>& columns) {
   int at = 0;
-  while (at < static_cast<int>(columns.size()) && columns[static_cast<size_t>(at)] <= 0) ++at;
+  while (std::cmp_less(at, columns.size()) && columns[static_cast<size_t>(at)] <= 0)
+    ++at;
   return at;
 }
 
 int InkEnd(const std::vector<float>& columns) {  // one past the last column with ink
   int at = static_cast<int>(columns.size());
-  while (at > 0 && columns[static_cast<size_t>(at - 1)] <= 0) --at;
+  while (at > 0 && columns[static_cast<size_t>(at - 1)] <= 0)
+    --at;
   return at;
 }
 
@@ -240,9 +264,10 @@ float Difference(const std::vector<float>& a, const std::vector<float>& b) {
   float best = 1e30f;
   for (int shift = -3; shift <= 3; ++shift) {
     float sum = 0;
-    for (int i = 0; i < static_cast<int>(a.size()); ++i) {
+    for (int i = 0; std::cmp_less(i, a.size()); ++i) {
       int const at = i + shift;
-      float const other = at >= 0 && at < static_cast<int>(b.size()) ? b[static_cast<size_t>(at)] : 0.0f;
+      float const other =
+          at >= 0 && std::cmp_less(at, b.size()) ? b[static_cast<size_t>(at)] : 0.0f;
       sum += std::abs(a[static_cast<size_t>(i)] - other);
     }
     best = std::min(best, sum);
@@ -253,7 +278,7 @@ float Difference(const std::vector<float>& a, const std::vector<float>& b) {
 void RtlText() {
   Session session;
   auto& engine = session.window.text();
-  TextStyle style;
+  TextStyle const style;
   SetLanguage("en");
   engine.layout(L"x", style, 300);  // the engine follows the language when it lays text out
   Check(!engine.rtl(), "English is left to right");
@@ -298,8 +323,7 @@ void RtlMirrorRender() {
   auto const flat = Segment(plain), shown = Segment(mirrored);
   std::vector<float> const turned(flat.rbegin(), flat.rend());
   float const same = Difference(flat, shown), backwards = Difference(turned, shown);
-  Check(same < 0.6f * backwards,
-        "the letters are not drawn backwards");
+  Check(same < 0.6f * backwards, "the letters are not drawn backwards");
 }
 
 // Draws whole frames through the window itself. The device context keeps its transform from one
@@ -308,7 +332,7 @@ void RtlMirrorRender() {
 void RtlFrames() {
   Session session;
   session.window.setRoot(std::make_shared<Label>(L"Lilly Tilt", TextStyle{}));
-  auto frame = [&](const char* language) {
+  auto const frame = [&](const char* language) {
     SetLanguage(language);
     SendMessageW(session.window.hwnd(), WM_SIZE, SIZE_RESTORED, 0);
     D2D1_MATRIX_3X2_F m{};
@@ -330,9 +354,9 @@ void RtlFrames() {
 void RtlInput() {
   Session session;
   int clicked = 0;
-  auto left = std::make_shared<Button>(L"Left", [&] { clicked = 1; });
-  auto right = std::make_shared<Button>(L"Right", [&] { clicked = 2; });
-  auto root = std::make_shared<Stack>(false);
+  auto const left = std::make_shared<Button>(L"Left", [&] { clicked = 1; });
+  auto const right = std::make_shared<Button>(L"Right", [&] { clicked = 2; });
+  auto const root = std::make_shared<Stack>(false);
   root->add(left);
   root->add(std::make_shared<Spacer>(0.0f, 0.0f, 1.0f));
   root->add(right);
@@ -340,8 +364,9 @@ void RtlInput() {
   RECT client{};
   GetClientRect(session.window.hwnd(), &client);
   float const scale = session.window.scale();
-  Layout(*root, static_cast<float>(client.right) / scale, static_cast<float>(client.bottom) / scale);
-  auto click = [&](float pixelX, float pixelY) {
+  Layout(*root, static_cast<float>(client.right) / scale,
+         static_cast<float>(client.bottom) / scale);
+  auto const click = [&](float pixelX, float pixelY) {
     clicked = 0;
     LPARAM const at = MAKELPARAM(static_cast<int>(pixelX), static_cast<int>(pixelY));
     SendMessageW(session.window.hwnd(), WM_MOUSEMOVE, 0, at);

@@ -24,51 +24,13 @@ namespace {
 constexpr int kResourceBase = 2000;
 constexpr int kParts = 4;
 
-constexpr std::array<Language, 35> kLanguages{{
-    {"en", L"English", "English", PluralRule::OneOther, false},
-    {"es", L"Español", "Spanish", PluralRule::OneOther, false},
-    {"fr", L"Français", "French", PluralRule::ZeroOneOne, false},
-    {"de", L"Deutsch", "German", PluralRule::OneOther, false},
-    {"pt-BR", L"Português (Brasil)", "Portuguese (Brazil)", PluralRule::ZeroOneOne, false},
-    {"pt-PT", L"Português (Portugal)", "Portuguese (Portugal)", PluralRule::OneOther, false},
-    {"it", L"Italiano", "Italian", PluralRule::OneOther, false},
-    {"ru", L"Русский", "Russian", PluralRule::EastSlavic, false},
-    {"uk", L"Українська", "Ukrainian", PluralRule::EastSlavic, false},
-    {"pl", L"Polski", "Polish", PluralRule::Polish, false},
-    {"nl", L"Nederlands", "Dutch", PluralRule::OneOther, false},
-    {"tr", L"Türkçe", "Turkish", PluralRule::OneOther, false},
-    {"sv", L"Svenska", "Swedish", PluralRule::OneOther, false},
-    {"da", L"Dansk", "Danish", PluralRule::OneOther, false},
-    {"nb", L"Norsk bokmål", "Norwegian", PluralRule::OneOther, false},
-    {"fi", L"Suomi", "Finnish", PluralRule::OneOther, false},
-    {"cs", L"Čeština", "Czech", PluralRule::Czech, false},
-    {"ro", L"Română", "Romanian", PluralRule::Romanian, false},
-    {"hu", L"Magyar", "Hungarian", PluralRule::OneOther, false},
-    {"el", L"Ελληνικά", "Greek", PluralRule::OneOther, false},
-    {"id", L"Bahasa Indonesia", "Indonesian", PluralRule::Other, false},
-    {"ms", L"Bahasa Melayu", "Malay", PluralRule::Other, false},
-    {"ja", L"日本語", "Japanese", PluralRule::Other, false},
-    {"ko", L"한국어", "Korean", PluralRule::Other, false},
-    {"zh-Hans", L"简体中文", "Chinese (Simplified)", PluralRule::Other, false},
-    {"zh-Hant", L"繁體中文", "Chinese (Traditional)", PluralRule::Other, false},
-    {"th", L"ไทย", "Thai", PluralRule::Other, false},
-    {"vi", L"Tiếng Việt", "Vietnamese", PluralRule::Other, false},
-    {"hi", L"हिन्दी", "Hindi", PluralRule::ZeroOneOne, false},
-    {"bn", L"বাংলা", "Bengali", PluralRule::ZeroOneOne, false},
-    {"ta", L"தமிழ்", "Tamil", PluralRule::OneOther, false},
-    {"ar", L"العربية", "Arabic", PluralRule::Arabic, true},
-    {"he", L"עברית", "Hebrew", PluralRule::Hebrew, true},
-    {"fa", L"فارسی", "Persian", PluralRule::ZeroOneOne, true},
-    {"ur", L"اردو", "Urdu", PluralRule::OneOther, true},
-}};
-
 // One translated text: its forms in the language's plural order (a plain text has one form).
 struct Entry {
   std::vector<std::string> utf8;
   std::vector<std::wstring> wide;
 };
 struct Catalog {
-  const Language* language = &kLanguages[0];
+  const Language* language = Languages().data();
   std::unordered_map<std::string, Entry> texts;
 };
 
@@ -79,7 +41,7 @@ std::atomic<std::shared_ptr<const Catalog>>& Current() {
 
 std::string ResourceText(int id) {
   HMODULE const module = GetModuleHandleW(nullptr);
-  HRSRC const found = FindResourceW(module, MAKEINTRESOURCEW(id), RT_RCDATA);
+  auto* const found = FindResourceW(module, MAKEINTRESOURCEW(id), RT_RCDATA);
   HGLOBAL const loaded = found != nullptr ? LoadResource(module, found) : nullptr;
   if (loaded == nullptr) return {};
   std::string_view bytes(static_cast<const char*>(LockResource(loaded)),
@@ -119,21 +81,23 @@ void ReadEntry(const nlohmann::json& node, size_t forms, Catalog& catalog) {
     entry.utf8.push_back(text);
   }
   if (entry.utf8.empty()) return;
-  for (auto const& form : entry.utf8) entry.wide.push_back(Widen(form));
+  for (auto const& form : entry.utf8)
+    entry.wide.push_back(Widen(form));
   catalog.texts.emplace(std::move(key), std::move(entry));
 }
 
 std::shared_ptr<const Catalog> Load(size_t index) {
   auto catalog = std::make_shared<Catalog>();
-  catalog->language = &kLanguages[index];
+  catalog->language = &Languages()[index];
   if (index == 0) return catalog;  // English is the source text itself
-  auto const forms = static_cast<size_t>(PluralForms(kLanguages[index].plural));
+  auto const forms = static_cast<size_t>(PluralForms(Languages()[index].plural));
   for (int part = 1; part <= kParts; ++part) {
     int const id = kResourceBase + 10 * static_cast<int>(index) + part;
     auto const parsed = nlohmann::json::parse(ResourceText(id), nullptr, false);
     if (parsed.is_discarded() || !parsed.contains("strings") || !parsed["strings"].is_array())
       return nullptr;
-    for (auto const& node : parsed["strings"]) ReadEntry(node, forms, *catalog);
+    for (auto const& node : parsed["strings"])
+      ReadEntry(node, forms, *catalog);
   }
   return catalog;
 }
@@ -152,15 +116,15 @@ std::string PluralKey(std::string_view one, std::string_view other) {
 
 }  // namespace
 
-std::span<const Language> Languages() { return kLanguages; }
-
 int LanguageIndex(std::string_view code) {
-  for (size_t i = 0; i < kLanguages.size(); ++i)
-    if (code == kLanguages[i].code) return static_cast<int>(i);
+  for (size_t i = 0; i < Languages().size(); ++i)
+    if (code == Languages()[i].code) return static_cast<int>(i);
   return -1;
 }
 
-const Language& CurrentLanguage() { return *Current().load()->language; }
+const Language& CurrentLanguage() {
+  return *Current().load()->language;
+}
 
 bool SetLanguage(std::string_view code) {
   int const index = LanguageIndex(code);
@@ -173,11 +137,15 @@ bool SetLanguage(std::string_view code) {
 
 int PluralForms(PluralRule rule) {
   switch (rule) {
-    case PluralRule::Other: return 1;
+    case PluralRule::Other:
+      return 1;
     case PluralRule::OneOther:
-    case PluralRule::ZeroOneOne: return 2;
-    case PluralRule::Arabic: return 6;
-    default: return 3;
+    case PluralRule::ZeroOneOne:
+      return 2;
+    case PluralRule::Arabic:
+      return 6;
+    default:
+      return 3;
   }
 }
 
@@ -186,9 +154,12 @@ int PluralIndex(PluralRule rule, long long n) {
   long long const m10 = m % 10;
   long long const m100 = m % 100;
   switch (rule) {
-    case PluralRule::Other: return 0;
-    case PluralRule::OneOther: return m == 1 ? 0 : 1;
-    case PluralRule::ZeroOneOne: return m <= 1 ? 0 : 1;
+    case PluralRule::Other:
+      return 0;
+    case PluralRule::OneOther:
+      return m == 1 ? 0 : 1;
+    case PluralRule::ZeroOneOne:
+      return m <= 1 ? 0 : 1;
     case PluralRule::EastSlavic:
       if (m10 == 1 && m100 != 11) return 0;
       if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 1;
@@ -228,7 +199,7 @@ const wchar_t* TrP(const wchar_t* english) {
   std::wstring key = Widen(CurrentLanguage().code);
   key += L'\x1';
   key += english;
-  std::lock_guard guard(lock);
+  std::scoped_lock const guard(lock);
   auto it = kept.find(key);
   if (it == kept.end()) it = kept.emplace(std::move(key), Tr(std::wstring_view(english))).first;
   return it->second.c_str();
@@ -255,8 +226,8 @@ std::wstring TrN(long long n, std::wstring_view one, std::wstring_view other) {
   auto const catalog = Current().load();
   std::wstring text(n == 1 || n == -1 ? one : other);
   if (!catalog->texts.empty()) {
-    if (auto const* entry = Find(*catalog, PluralKey(Narrow(std::wstring(one)),
-                                                     Narrow(std::wstring(other))))) {
+    if (auto const* entry =
+            Find(*catalog, PluralKey(Narrow(std::wstring(one)), Narrow(std::wstring(other))))) {
       auto const index = static_cast<size_t>(PluralIndex(catalog->language->plural, n));
       if (index < entry->wide.size()) text = entry->wide[index];
     }

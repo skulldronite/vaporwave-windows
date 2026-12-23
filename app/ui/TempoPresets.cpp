@@ -36,12 +36,12 @@ class TempoEditor final : public Panel {
     content->padding = Insets(24);
     content->spacing = 18;
     content->cross = Align::Stretch;
-    auto actions = std::make_shared<Stack>(false);
+    auto const actions = std::make_shared<Stack>(false);
     actions->spacing = 4;
-    auto saveButton = std::make_shared<IconButton>(
+    auto const saveButton = std::make_shared<IconButton>(
         L"\xE74E", 17.0f, 32.0f, [this] { save(); }, false, L"Segoe Fluent Icons");
     saveButton->a11y.name = saveButton->tooltip = Tr(L"Save Presets");
-    auto closeButton = std::make_shared<IconButton>(
+    auto const closeButton = std::make_shared<IconButton>(
         L"\xE711", 14.0f, 32.0f, [this] { close(); }, false, L"Segoe Fluent Icons");
     closeButton->a11y.name = closeButton->tooltip = Tr(L"Close");
     actions->add(saveButton);
@@ -52,7 +52,8 @@ class TempoEditor final : public Panel {
     choices->gap = 8;
     choices->rowHeight = 40;
     for (int i = 0; i < 4; ++i) {
-      auto button = std::make_shared<PresetButton>(TrP(kTempoNames[i]), [this, i] { select(i); });
+      auto const button =
+          std::make_shared<PresetButton>(TrP(kTempoNames[i]), [this, i] { select(i); });
       button->a11y.name = Fmt(L"Edit {}", TrP(kTempoNames[i]));
       m_buttons.push_back(button);
       choices->add(button);
@@ -109,12 +110,12 @@ class TempoEditor final : public Panel {
         return true;
       }
     };
-    auto card = std::make_shared<DiscardCard>();
+    auto const card = std::make_shared<DiscardCard>();
     card->shareModalBackdrop = true;
     card->dimPreviousPopup = true;
-    auto weak = std::weak_ptr<Widget>(shared_from_this());
-    auto keep = [weak] {
-      if (auto editor = weak.lock()) H()->closePopupsAfter(editor.get());
+    auto const weak = std::weak_ptr<Widget>(shared_from_this());
+    auto const keep = [weak] {
+      if (auto const editor = weak.lock()) H()->closePopupsAfter(editor.get());
     };
     card->keep = keep;
     card->add(DimLabel(Tr(L"You have unsaved playback preset changes."), 14, 400));

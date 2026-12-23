@@ -2,7 +2,6 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 // The backup file. It is written to be read by people: <Volume>85</Volume>.
 #include "library/Backup.h"
-
 #include "util/Text.h"
 #include "util/XmlTree.h"
 
@@ -14,7 +13,8 @@ namespace {
 constexpr const char* kRoot = "VaporwaveBackup";
 
 XmlNode& Child(XmlNode& parent, std::string name, std::string text = {}) {
-  parent.children.push_back({std::move(name), {}, std::move(text), {}});
+  parent.children.push_back(
+      {.name = std::move(name), .attributes = {}, .text = std::move(text), .children = {}});
   return parent.children.back();
 }
 
@@ -31,10 +31,11 @@ std::string Base64(const std::string& bytes) {
   uint32_t bits = 0;
   int held = 0;
   for (char const c : bytes) {
-    bits = (bits << 8) | static_cast<uint8_t>(c);
-    for (held += 8; held >= 6; held -= 6) out += k[(bits >> (held - 6)) & 63];
+    bits = (bits << 8U) | static_cast<uint8_t>(c);
+    for (held += 8; held >= 6; held -= 6)
+      out += k[(bits >> static_cast<uint32_t>(held - 6)) & 63U];
   }
-  if (held > 0) out += k[(bits << (6 - held)) & 63];
+  if (held > 0) out += k[(bits << static_cast<uint32_t>(6 - held)) & 63U];
   out.append((4 - out.size() % 4) % 4, '=');
   return out;
 }
@@ -51,25 +52,30 @@ std::string FromBase64(const std::string& text) {
     if (c == '+') value = 62;
     if (c == '/') value = 63;
     if (value < 0) continue;
-    bits = (bits << 6) | static_cast<uint32_t>(value);
+    bits = (bits << 6U) | static_cast<uint32_t>(value);
     held += 6;
-    if (held >= 8) out += static_cast<char>((bits >> (held -= 8)) & 0xFF);
+    if (held >= 8) out += static_cast<char>((bits >> static_cast<uint32_t>(held -= 8)) & 0xFFU);
   }
   return out;
 }
 
-XmlNode SongRef(TrackId id) { return {"Song", {{"id", std::to_string(id)}}, {}, {}}; }
+XmlNode SongRef(TrackId id) {
+  return {.name = "Song", .attributes = {{"id", std::to_string(id)}}, .text = {}, .children = {}};
+}
 
 XmlNode ToTree(const Backup& b) {
-  XmlNode root{kRoot, {{"version", "1"}}, {}, {}};
+  XmlNode root{.name = kRoot, .attributes = {{"version", "1"}}, .text = {}, .children = {}};
   XmlNode& settings = Child(root, "Settings");
-  for (auto const& [name, value] : b.settings) Child(settings, name, value);
+  for (auto const& [name, value] : b.settings)
+    Child(settings, name, value);
   XmlNode& folders = Child(root, "MusicFolders");
-  for (auto const& f : b.folders) Child(folders, "Folder", f);
+  for (auto const& f : b.folders)
+    Child(folders, "Folder", f);
   XmlNode& presets = Child(root, "EqualizerPresets");
   for (auto const& p : b.eqPresets) {
     std::string gains;
-    for (float const g : p.gains) gains += (gains.empty() ? "" : " ") + std::to_string(g);
+    for (float const g : p.gains)
+      gains += (gains.empty() ? "" : " ") + std::to_string(g);
     Child(presets, "Preset", gains).attributes = {{"name", p.name}};
   }
   XmlNode& songs = Child(root, "Songs");
@@ -79,12 +85,14 @@ XmlNode ToTree(const Backup& b) {
                                        {"seconds", std::to_string(info.seconds)},
                                        {"audioHash", info.hash}};
   XmlNode& favourites = Child(root, "Favourites");
-  for (TrackId const id : b.favourites) favourites.children.push_back(SongRef(id));
+  for (TrackId const id : b.favourites)
+    favourites.children.push_back(SongRef(id));
   XmlNode& playlists = Child(root, "Playlists");
   for (auto const& p : b.playlists) {
     XmlNode& list = Child(playlists, "Playlist");
     list.attributes = {{"name", p.name}, {"coverSong", std::to_string(p.coverTrack)}};
-    for (TrackId const id : p.tracks) list.children.push_back(SongRef(id));
+    for (TrackId const id : p.tracks)
+      list.children.push_back(SongRef(id));
     if (!p.picture.empty()) Child(list, "Picture", Base64(p.picture));
   }
   XmlNode& plays = Child(root, "PlayCounts");
@@ -98,11 +106,14 @@ XmlNode ToTree(const Backup& b) {
                                                  {"opened", std::to_string(r.openedAt)},
                                                  {"bytes", std::to_string(r.sizeBytes)}};
   XmlNode& history = Child(root, "SearchHistory");
-  for (auto const& q : b.searchHistory) Child(history, "Search", q);
+  for (auto const& q : b.searchHistory)
+    Child(history, "Search", q);
   return root;
 }
 
-TrackId Id(const XmlNode& n) { return Number<TrackId>(n.attribute("id")); }
+TrackId Id(const XmlNode& n) {
+  return Number<TrackId>(n.attribute("id"));
+}
 
 void FromSection(const XmlNode& section, Backup& b) {
   for (auto const& n : section.children) {
@@ -123,8 +134,9 @@ void FromSection(const XmlNode& section, Backup& b) {
       if (!p.name.empty()) b.eqPresets.push_back(std::move(p));
     } else if (section.name == "Songs") {
       if (Id(n) != 0)
-        b.songs[Id(n)] = {n.attribute("file"), n.attribute("audioHash"),
-                          Number<double>(n.attribute("seconds"))};
+        b.songs[Id(n)] = {.path = n.attribute("file"),
+                          .hash = n.attribute("audioHash"),
+                          .seconds = Number<double>(n.attribute("seconds"))};
     } else if (section.name == "Favourites") {
       if (Id(n) != 0) b.favourites.insert(Id(n));
     } else if (section.name == "Playlists") {
@@ -138,13 +150,14 @@ void FromSection(const XmlNode& section, Backup& b) {
       b.playlists.push_back(std::move(p));
     } else if (section.name == "PlayCounts") {
       if (Id(n) != 0)
-        b.stats[Id(n)] = {Number<int>(n.attribute("plays")),
-                          Number<int64_t>(n.attribute("lastPlayed"))};
+        b.stats[Id(n)] = {.count = Number<int>(n.attribute("plays")),
+                          .last = Number<int64_t>(n.attribute("lastPlayed"))};
     } else if (section.name == "RecentFiles") {
       if (!n.text.empty())
-        b.recents.push_back({n.text, n.attribute("title"),
-                             Number<int64_t>(n.attribute("opened")),
-                             Number<uint64_t>(n.attribute("bytes"))});
+        b.recents.push_back({.path = n.text,
+                             .title = n.attribute("title"),
+                             .openedAt = Number<int64_t>(n.attribute("opened")),
+                             .sizeBytes = Number<uint64_t>(n.attribute("bytes"))});
     } else if (section.name == "SearchHistory") {
       b.searchHistory.push_back(n.text);
     }
@@ -165,7 +178,8 @@ bool ReadBackupFile(const std::filesystem::path& file, Backup& backup, std::stri
     return false;
   }
   backup = {};
-  for (auto const& section : root.children) FromSection(section, backup);
+  for (auto const& section : root.children)
+    FromSection(section, backup);
   if (backup.settings.empty()) {
     error = "the backup holds no settings";
     return false;

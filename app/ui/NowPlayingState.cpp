@@ -6,8 +6,8 @@
 #include "ui/NowPlayingInternal.h"
 #include "ui/TempoModes.h"
 #include "ui/TrackList.h"
-#include "util/Text.h"
 #include "util/I18n.h"
+#include "util/Text.h"
 
 #include <algorithm>
 #include <cmath>
@@ -130,8 +130,8 @@ void NowPlayingView::Impl::loadCover() {
 
 void NowPlayingView::Impl::updateQueue() {
   std::vector<uint64_t> keys;
-  for (auto const& item : Ctl().queue.items())
-    keys.push_back(item.uid);
+  std::ranges::transform(Ctl().queue.items(), std::back_inserter(keys),
+                         [](auto const& item) { return item.uid; });
   bool const animate = animateQueueRemoval && panelOpen && tab == 0;
   if (keys != queueKeys) {
     float const totalHeight = std::max(0.0f, static_cast<float>(keys.size()) * 58 - 2) + 12;

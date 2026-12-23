@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/LetterJump.h"
+
 #include "ui/ArtDialogWidgets.h"
 #include "util/I18n.h"
 
@@ -21,10 +22,10 @@ void FocusFirstRow(const std::shared_ptr<ScrollView>& scroll) {
 }
 }  // namespace
 
-void ShowLetterJump(std::shared_ptr<ScrollView> scroll) {
+void ShowLetterJump(const std::shared_ptr<ScrollView>& scroll) {
   auto const stops = scroll->labelStops();
   if (stops.size() < 2) return;
-  auto card = std::make_shared<art_detail::ModalCard>(Tr(L"Jump To"), 420.0f);
+  auto const card = std::make_shared<art_detail::ModalCard>(Tr(L"Jump To"), 420.0f);
   card->dismissOnBackdrop = true;
   std::wstring const current = scroll->bubbleText(scroll->offset());
   Widget* start = nullptr;
@@ -35,11 +36,12 @@ void ShowLetterJump(std::shared_ptr<ScrollView> scroll) {
       row->spacing = 6;
       card->add(row);
     }
-    auto button = std::make_shared<Button>(stops[i].label, [scroll, offset = stops[i].offset] {
-      H()->closePopups();
-      scroll->scrollTo(offset, false);
-      H()->defer([scroll] { FocusFirstRow(scroll); });
-    });
+    auto const button =
+        std::make_shared<Button>(stops[i].label, [scroll, offset = stops[i].offset] {
+          H()->closePopups();
+          scroll->scrollTo(offset, false);
+          H()->defer([scroll] { FocusFirstRow(scroll); });
+        });
     button->width = 50;
     button->height = 40;
     button->a11y.name = Fmt(L"Jump to {}", stops[i].label);

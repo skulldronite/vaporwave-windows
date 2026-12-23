@@ -9,9 +9,9 @@
 #include "ui/TrackList.h"
 #include "ui/TrackSortControls.h"
 #include "ui/TrackToolbar.h"
-#include "util/Text.h"
-#include "util/I18n.h"
 #include "util/Counts.h"
+#include "util/I18n.h"
+#include "util/Text.h"
 
 #include <algorithm>
 #include <iterator>

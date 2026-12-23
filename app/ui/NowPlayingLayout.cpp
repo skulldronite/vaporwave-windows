@@ -143,7 +143,7 @@ void NowPlayingView::Impl::place() {
   panelTitle->arrange(
       {.x = 20 - 6 * lyric, .y = 14 + (34 - titleSize.h) / 2, .w = titleWidth, .h = titleSize.h});
   bool const wrapHeader =
-      destination->visible && 20 + titleWidth + 12 + destination->lyricsWidth() + 62 > pw;
+      destination->visible && 20 + titleWidth + 12 + PanelDestination::lyricsWidth() + 62 > pw;
   float const queueX = wrapHeader ? 16 : 20 + titleWidth + 12;
   float const destinationX = queueX + (16 - queueX) * lyric;
   destination->arrange({.x = destinationX,

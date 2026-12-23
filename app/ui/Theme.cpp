@@ -107,9 +107,11 @@ Palette FactoryPalette(bool dark, ColorKind kind) {
   p.dark = dark;
   NeutralSurfaces(p, dark);
   bool const pink = kind == ColorKind::NeonPink;
-  p.primary = Rgb(pink ? (dark ? 0xBE4A96 : 0xB5328B) : (dark ? 0x4574CB : 0x3259A3));
-  p.secondary = Rgb(pink ? (dark ? 0x10809B : 0x0D697E) : (dark ? 0xBC5745 : 0x453694));
-  p.tertiary = Rgb(pink ? (dark ? 0x10865A : 0x0B6C4F) : (dark ? 0x707C31 : 0x6D338C));
+  // one shade per theme (dark or light) for each of the two palettes
+  auto const shade = [dark](uint32_t onDark, uint32_t onLight) { return dark ? onDark : onLight; };
+  p.primary = Rgb(pink ? shade(0xBE4A96, 0xB5328B) : shade(0x4574CB, 0x3259A3));
+  p.secondary = Rgb(pink ? shade(0x10809B, 0x0D697E) : shade(0xBC5745, 0x453694));
+  p.tertiary = Rgb(pink ? shade(0x10865A, 0x0B6C4F) : shade(0x707C31, 0x6D338C));
   p.glowA = p.primary;
   p.glowB = p.secondary;
   return p;
@@ -237,14 +239,17 @@ const Palette& Pal() {
   return CurrentPalette();
 }
 namespace {
-uint32_t g_paletteVersion = 1;
+uint32_t& PaletteCounter() {
+  static uint32_t value = 1;
+  return value;
+}
 }  // namespace
 void SetPalette(const Palette& p) {
   CurrentPalette() = p;
-  ++g_paletteVersion;
+  ++PaletteCounter();
 }
 uint32_t PaletteVersion() {
-  return g_paletteVersion;
+  return PaletteCounter();
 }
 
 bool SystemPrefersDark() {

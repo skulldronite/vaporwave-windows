@@ -37,9 +37,9 @@ file(GLOB_RECURSE VW_CORE_SOURCES CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/src/*
 add_library(VaporwaveCore STATIC ${VW_CORE_SOURCES})
 vw_apply_project_options(VaporwaveCore)
 target_include_directories(VaporwaveCore PUBLIC "${PROJECT_SOURCE_DIR}/src")
-target_include_directories(VaporwaveCore SYSTEM PRIVATE
-  "${PROJECT_SOURCE_DIR}/third_party/taglib-2.3.2/taglib/mpeg/id3v2"
-  "${PROJECT_SOURCE_DIR}/third_party/taglib-2.3.2/taglib/mpeg/id3v1")
+target_include_directories(
+  VaporwaveCore SYSTEM PRIVATE "${PROJECT_SOURCE_DIR}/third_party/taglib-2.3.2/taglib/mpeg/id3v2"
+                               "${PROJECT_SOURCE_DIR}/third_party/taglib-2.3.2/taglib/mpeg/id3v1")
 target_link_libraries(
   VaporwaveCore
   PUBLIC vw_third_party
@@ -74,24 +74,27 @@ add_executable(
                   "${PROJECT_SOURCE_DIR}/app/app.manifest")
 file(GLOB_RECURSE VW_LANGUAGE_FILES CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/assets/lang/*.json")
 # Recompile embedded resources whenever the icon or a license text or a language file changes.
-set_property(SOURCE "${PROJECT_SOURCE_DIR}/app/app.rc" APPEND PROPERTY
-             OBJECT_DEPENDS "${PROJECT_SOURCE_DIR}/assets/vaporwave.ico"
-                            "${PROJECT_SOURCE_DIR}/assets/vaporwave-light.ico"
-                            "${PROJECT_SOURCE_DIR}/LICENSE"
-                            "${PROJECT_SOURCE_DIR}/assets/licenses/taglib-NOTICE.txt"
-                            "${PROJECT_SOURCE_DIR}/assets/licenses/lame-NOTICE.txt"
-                            "${PROJECT_SOURCE_DIR}/assets/licenses/flac-NOTICE.txt"
-                            "${PROJECT_SOURCE_DIR}/assets/licenses/disclaimer.txt"
-                            "${PROJECT_SOURCE_DIR}/assets/licenses/miniaudio-LICENSE.txt"
-                            "${PROJECT_SOURCE_DIR}/assets/licenses/alex-brush-OFL.txt"
-                            "${PROJECT_SOURCE_DIR}/assets/licenses/material-icons-LICENSE.txt"
-                            "${PROJECT_SOURCE_DIR}/assets/licenses/vaporwave-icons-NOTICE.txt"
-                            "${PROJECT_SOURCE_DIR}/third_party/json/LICENSE.MIT"
-                            "${PROJECT_SOURCE_DIR}/third_party/signalsmith-stretch/LICENSE.txt"
-                            "${PROJECT_SOURCE_DIR}/third_party/signalsmith-linear/LICENSE.txt"
-                            "${PROJECT_SOURCE_DIR}/third_party/stb/LICENSE"
-                            "${PROJECT_SOURCE_DIR}/app/lang.rc"
-                            ${VW_LANGUAGE_FILES})
+set_property(
+  SOURCE "${PROJECT_SOURCE_DIR}/app/app.rc"
+  APPEND
+  PROPERTY OBJECT_DEPENDS
+           "${PROJECT_SOURCE_DIR}/assets/vaporwave.ico"
+           "${PROJECT_SOURCE_DIR}/assets/vaporwave-light.ico"
+           "${PROJECT_SOURCE_DIR}/LICENSE"
+           "${PROJECT_SOURCE_DIR}/assets/licenses/taglib-NOTICE.txt"
+           "${PROJECT_SOURCE_DIR}/assets/licenses/lame-NOTICE.txt"
+           "${PROJECT_SOURCE_DIR}/assets/licenses/flac-NOTICE.txt"
+           "${PROJECT_SOURCE_DIR}/assets/licenses/disclaimer.txt"
+           "${PROJECT_SOURCE_DIR}/assets/licenses/miniaudio-LICENSE.txt"
+           "${PROJECT_SOURCE_DIR}/assets/licenses/alex-brush-OFL.txt"
+           "${PROJECT_SOURCE_DIR}/assets/licenses/material-icons-LICENSE.txt"
+           "${PROJECT_SOURCE_DIR}/assets/licenses/vaporwave-icons-NOTICE.txt"
+           "${PROJECT_SOURCE_DIR}/third_party/json/LICENSE.MIT"
+           "${PROJECT_SOURCE_DIR}/third_party/signalsmith-stretch/LICENSE.txt"
+           "${PROJECT_SOURCE_DIR}/third_party/signalsmith-linear/LICENSE.txt"
+           "${PROJECT_SOURCE_DIR}/third_party/stb/LICENSE"
+           "${PROJECT_SOURCE_DIR}/app/lang.rc"
+           ${VW_LANGUAGE_FILES})
 vw_apply_project_options(Vaporwave)
 target_include_directories(Vaporwave PRIVATE "${PROJECT_SOURCE_DIR}/app")
 target_link_libraries(Vaporwave PRIVATE VaporwaveUi)
@@ -111,38 +114,44 @@ add_custom_command(
   COMMENT "Copying fonts next to Vaporwave.exe"
   VERBATIM)
 
-# MPL-covered library source accompanies the executable, including its original notices
-# and bundled UTF8-CPP source. Vaporwave's own code remains BSD-3-Clause.
-add_custom_command(TARGET Vaporwave POST_BUILD
+# MPL-covered library source accompanies the executable, including its original notices and bundled
+# UTF8-CPP source. Vaporwave's own code remains BSD-3-Clause.
+add_custom_command(
+  TARGET Vaporwave
+  POST_BUILD
   COMMAND "${CMAKE_COMMAND}" -E make_directory "$<TARGET_FILE_DIR:Vaporwave>/licenses"
-  COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-    "${PROJECT_SOURCE_DIR}/third_party/taglib-2.3.2.tar.gz"
+  COMMAND
+    "${CMAKE_COMMAND}" -E copy_if_different "${PROJECT_SOURCE_DIR}/third_party/taglib-2.3.2.tar.gz"
     "${PROJECT_SOURCE_DIR}/assets/licenses/taglib-NOTICE.txt"
     "$<TARGET_FILE_DIR:Vaporwave>/licenses"
+  COMMENT "Copying the TagLib source and notice"
   VERBATIM)
 
 # ----------------------------------------
 # Tools
 # ----------------------------------------
-add_custom_command(TARGET Vaporwave POST_BUILD
+add_custom_command(
+  TARGET Vaporwave
+  POST_BUILD
   COMMAND "${CMAKE_COMMAND}" -E make_directory "$<TARGET_FILE_DIR:Vaporwave>/licenses/lame-build"
-  COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-    "${PROJECT_SOURCE_DIR}/third_party/lame-4.1.tar.gz"
+  COMMAND
+    "${CMAKE_COMMAND}" -E copy_if_different "${PROJECT_SOURCE_DIR}/third_party/lame-4.1.tar.gz"
     "${PROJECT_SOURCE_DIR}/third_party/flac-1.5.0.tar.xz"
     "${PROJECT_SOURCE_DIR}/assets/licenses/lame-NOTICE.txt"
     "${PROJECT_SOURCE_DIR}/assets/licenses/lame-BUILD.txt"
     "${PROJECT_SOURCE_DIR}/assets/licenses/LGPL-2.1.txt"
-    "${PROJECT_SOURCE_DIR}/assets/licenses/flac-NOTICE.txt"
-    "$<TARGET_FILE_DIR:Vaporwave>/licenses"
-  COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-    "${PROJECT_SOURCE_DIR}/third_party/lame-4.1/COPYING"
+    "${PROJECT_SOURCE_DIR}/assets/licenses/flac-NOTICE.txt" "$<TARGET_FILE_DIR:Vaporwave>/licenses"
+  COMMAND
+    "${CMAKE_COMMAND}" -E copy_if_different "${PROJECT_SOURCE_DIR}/third_party/lame-4.1/COPYING"
     "$<TARGET_FILE_DIR:Vaporwave>/licenses/lame-COPYING.txt"
-  COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-    "${PROJECT_SOURCE_DIR}/third_party/lame-4.1/LICENSE"
+  COMMAND
+    "${CMAKE_COMMAND}" -E copy_if_different "${PROJECT_SOURCE_DIR}/third_party/lame-4.1/LICENSE"
     "$<TARGET_FILE_DIR:Vaporwave>/licenses/lame-LICENSE.txt"
-  COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+  COMMAND
+    "${CMAKE_COMMAND}" -E copy_if_different
     "${PROJECT_SOURCE_DIR}/third_party/export/CMakeLists.txt"
     "$<TARGET_FILE_DIR:Vaporwave>/licenses/lame-build/CMakeLists.txt"
+  COMMENT "Copying the codec sources and licences"
   VERBATIM)
 add_executable(framerec "${PROJECT_SOURCE_DIR}/tools/perf/framerec.cpp")
 vw_apply_project_options(framerec)

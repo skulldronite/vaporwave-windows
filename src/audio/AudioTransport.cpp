@@ -8,6 +8,7 @@
 #include <array>
 #include <chrono>
 #include <cmath>
+#include <numeric>
 
 namespace vw {
 // Transport
@@ -159,9 +160,9 @@ void AudioEngine::playbackSpectrum(float* out, int count) const {
   for (int group = 0; group < groups; ++group) {
     int const first = group * static_cast<int>(bands.size()) / groups;
     int const end = (group + 1) * static_cast<int>(bands.size()) / groups;
-    float energy = 0;
-    for (int band = first; band < end; ++band)
-      energy += bands[band] * bands[band];
+    float const energy =
+        std::accumulate(bands.begin() + first, bands.begin() + end, 0.0f,
+                        [](float sum, float level) { return sum + (level * level); });
     out[group] = std::sqrt(energy / static_cast<float>(end - first));
   }
   std::fill(out + groups, out + count, 0.0f);

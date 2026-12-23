@@ -31,7 +31,7 @@ class ImageCache {
   void init(Gfx* gfx, HWND notify, UINT wakeMessage, int workers = 2);
   void shutdown();
   void gfxChanged();  // the device was recreated: cached bitmaps are gone
-  void clear();  // UI thread: discard cache and queued work, fence old completions
+  void clear();       // UI thread: discard cache and queued work, fence old completions
 
   // the bitmap for `key` if it is already there (also marks it as recently used)
   ComPtr<ID2D1Bitmap1> peek(const std::string& key);
@@ -64,7 +64,7 @@ class ImageCache {
   std::mutex m_mtx;
   std::condition_variable m_cv;
   static constexpr size_t kMaxQueued = 96;  // waiting requests kept (more than any screen shows)
-  std::deque<Job> m_jobs;  // newest first: what is on screen now loads first
+  std::deque<Job> m_jobs;                   // newest first: what is on screen now loads first
   std::deque<Done> m_done;
   std::vector<std::thread> m_workers;
   bool m_quit = false;
@@ -80,8 +80,8 @@ class ImageCache {
   std::unordered_map<std::string, Entry> m_cache;  // UI thread only
   std::list<std::string> m_lru;
   std::unordered_map<std::string, std::vector<std::function<void()>>> m_waiters;
-  size_t m_cap = 700;                       // most pictures kept
-  size_t m_byteCap = size_t{96} << 20;      // most pixel memory kept (a few large covers add up)
+  size_t m_cap = 700;                    // most pictures kept
+  size_t m_byteCap = size_t{96} << 20U;  // most pixel memory kept (a few large covers add up)
   size_t m_bytes = 0;
 };
 

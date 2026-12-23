@@ -2,7 +2,6 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 // Composition: bringing the compositor up to date with what the UI asked for.
 #include "gfx/Composition.h"
-
 #include "util/Log.h"
 
 namespace cr {

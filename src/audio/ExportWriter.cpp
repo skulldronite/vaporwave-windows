@@ -20,6 +20,11 @@ void Require(bool ok) {
 }
 }  // namespace
 struct Writer::Impl {
+  Impl() = default;
+  Impl(const Impl&) = delete;
+  Impl& operator=(const Impl&) = delete;
+  Impl(Impl&&) = delete;
+  Impl& operator=(Impl&&) = delete;
   UniqueFile file;
   lame_t lame = nullptr;
   FLAC__StreamEncoder* flac = nullptr;
@@ -29,17 +34,17 @@ struct Writer::Impl {
   uint64_t bytes = 0, clipped = 0;
   uint32_t ditherSeed = 0x74b91a63;
   double uniform() {
-    ditherSeed ^= ditherSeed << 13;
-    ditherSeed ^= ditherSeed >> 17;
-    ditherSeed ^= ditherSeed << 5;
+    ditherSeed ^= ditherSeed << 13U;
+    ditherSeed ^= ditherSeed >> 17U;
+    ditherSeed ^= ditherSeed << 5U;
     return static_cast<double>(ditherSeed) / 4294967296.0;
   }
   std::vector<float> samples;
   std::vector<int32_t> integers;
   std::vector<unsigned char> encoded;
   ~Impl() {
-    if (lame) lame_close(lame);
-    if (flac) FLAC__stream_encoder_delete(flac);
+    if (lame != nullptr) lame_close(lame);
+    if (flac != nullptr) FLAC__stream_encoder_delete(flac);
   }
   void put(const void* data, size_t count) {
     Require(std::fwrite(data, 1, count, file.get()) == count);
@@ -48,7 +53,7 @@ struct Writer::Impl {
   static FLAC__StreamEncoderWriteStatus flacWrite(const FLAC__StreamEncoder*,
                                                   const FLAC__byte data[], size_t count, uint32_t,
                                                   uint32_t, void* client) {
-    auto* self = static_cast<Impl*>(client);
+    auto const* self = static_cast<Impl*>(client);
     return std::fwrite(data, 1, count, self->file.get()) == count
                ? FLAC__STREAM_ENCODER_WRITE_STATUS_OK
                : FLAC__STREAM_ENCODER_WRITE_STATUS_FATAL_ERROR;
@@ -69,13 +74,14 @@ struct Writer::Impl {
   }
   void waveHeader(uint32_t size) {
     std::array<unsigned char, 44> h{};
-    auto text = [&](size_t at, const char* s) {
+    auto const text = [&](size_t at, const char* s) {
       for (size_t i = 0; i < 4; ++i)
         h[at + i] = static_cast<unsigned char>(s[i]);
     };
-    auto le = [&](size_t at, uint32_t value, int n) {
+    auto const le = [&](size_t at, uint32_t value, int n) {
       for (int i = 0; i < n; ++i)
-        h[at + static_cast<size_t>(i)] = static_cast<unsigned char>(value >> (i * 8));
+        h[at + static_cast<size_t>(i)] =
+            static_cast<unsigned char>(value >> static_cast<uint32_t>(i * 8));
     };
     text(0, "RIFF");
     le(4, size + 36, 4);
@@ -112,8 +118,12 @@ Writer::Writer(const ExportOptions& options, const std::filesystem::path& tempor
     lame_set_write_id3tag_automatic(m->lame, 0);
     if (options.mp3Quality == 1) {
       Require(lame_set_VBR(m->lame, vbr_off) == 0);
-      Require(lame_set_brate(m->lame, std::clamp(options.mp3Bitrate, 8,
-          m->rate < 16000 ? 64 : m->rate < 32000 ? 160 : 320)) == 0);
+      int highest = 320;  // lower sample rates allow only lower bit rates
+      if (m->rate < 16000)
+        highest = 64;
+      else if (m->rate < 32000)
+        highest = 160;
+      Require(lame_set_brate(m->lame, std::clamp(options.mp3Bitrate, 8, highest)) == 0);
     } else {
       Require(lame_set_VBR(m->lame, vbr_mtrh) == 0);
       Require(lame_set_VBR_quality(m->lame, options.mp3Quality == 2 ? 5.0f : 2.0f) == 0);
@@ -130,12 +140,12 @@ Writer::Writer(const ExportOptions& options, const std::filesystem::path& tempor
     } else {
       m->flac = FLAC__stream_encoder_new();
       Require(m->flac != nullptr);
-      Require(FLAC__stream_encoder_set_channels(m->flac, static_cast<uint32_t>(m->channels)));
-      Require(FLAC__stream_encoder_set_sample_rate(m->flac, m->rate));
-      Require(
-          FLAC__stream_encoder_set_bits_per_sample(m->flac, static_cast<uint32_t>(options.bits)));
-      Require(FLAC__stream_encoder_set_compression_level(m->flac, 5));
-      Require(FLAC__stream_encoder_set_verify(m->flac, true));
+      Require(FLAC__stream_encoder_set_channels(m->flac, static_cast<uint32_t>(m->channels)) != 0);
+      Require(FLAC__stream_encoder_set_sample_rate(m->flac, m->rate) != 0);
+      Require(FLAC__stream_encoder_set_bits_per_sample(m->flac,
+                                                       static_cast<uint32_t>(options.bits)) != 0);
+      Require(FLAC__stream_encoder_set_compression_level(m->flac, 5) != 0);
+      Require(FLAC__stream_encoder_set_verify(m->flac, 1) != 0);
       Require(FLAC__stream_encoder_init_stream(m->flac, Impl::flacWrite, Impl::flacSeek,
                                                Impl::flacTell, nullptr,
                                                m.get()) == FLAC__STREAM_ENCODER_INIT_STATUS_OK);
@@ -157,7 +167,7 @@ void Writer::write(std::span<const float> stereo, float gain) {
     if (std::abs(x) > 1) ++m->clipped;
     m->samples[i] = std::clamp(x, -1.0f, 1.0f);
   }
-  if (m->lame) {
+  if (m->lame != nullptr) {
     int const n = m->channels == 2
                       ? lame_encode_buffer_interleaved_ieee_float(
                             m->lame, m->samples.data(), static_cast<int>(frames), m->encoded.data(),
@@ -170,40 +180,40 @@ void Writer::write(std::span<const float> stereo, float gain) {
     return;
   }
   int const bits = m->options.bits;
-  double const scale = static_cast<double>(uint32_t{1} << (bits - 1));
+  auto const scale = static_cast<double>(uint32_t{1} << static_cast<uint32_t>(bits - 1));
   m->integers.resize(m->samples.size());
   for (size_t i = 0; i < m->samples.size(); ++i) {
     double const noise = bits == 16 ? m->uniform() - m->uniform() : 0;
-    m->integers[i] = static_cast<int32_t>(std::clamp(
-        std::round(m->samples[i] * scale + noise), -scale, scale - 1));
+    m->integers[i] = static_cast<int32_t>(
+        std::clamp(std::round(m->samples[i] * scale + noise), -scale, scale - 1));
   }
-  if (m->flac) {
+  if (m->flac != nullptr) {
     Require(FLAC__stream_encoder_process_interleaved(m->flac, m->integers.data(),
-                                                     static_cast<uint32_t>(frames)));
+                                                     static_cast<uint32_t>(frames)) != 0);
   } else {
     m->encoded.resize(m->integers.size() * static_cast<size_t>(bits / 8));
     size_t at = 0;
-    for (auto x : m->integers)
+    for (auto const x : m->integers)
       for (int b = 0; b < bits / 8; ++b)
         m->encoded[at++] = static_cast<unsigned char>(
-            static_cast<uint32_t>(bits == 8 ? x + 128 : x) >> (8 * b));
+            static_cast<uint32_t>(bits == 8 ? x + 128 : x) >> static_cast<uint32_t>(8 * b));
     m->put(m->encoded.data(), m->encoded.size());
   }
 }
 void Writer::finish() {
-  if (m->lame) {
+  if (m->lame != nullptr) {
     int const n =
         lame_encode_flush(m->lame, m->encoded.data(), static_cast<int>(m->encoded.size()));
     Require(n >= 0);
     m->put(m->encoded.data(), static_cast<size_t>(n));
     size_t const tag = lame_get_lametag_frame(m->lame, m->encoded.data(), m->encoded.size());
     Require(tag <= m->encoded.size());
-    if (tag) {
+    if (tag != 0u) {
       Require(_fseeki64(m->file.get(), 0, SEEK_SET) == 0);
       m->put(m->encoded.data(), tag);
     }
-  } else if (m->flac)
-    Require(FLAC__stream_encoder_finish(m->flac));
+  } else if (m->flac != nullptr)
+    Require(FLAC__stream_encoder_finish(m->flac) != 0);
   else
     m->waveHeader(static_cast<uint32_t>(m->bytes));
   Require(std::fflush(m->file.get()) == 0);

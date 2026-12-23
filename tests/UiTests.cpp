@@ -85,7 +85,8 @@ void ResponsiveShellAndFocus() {
             "named accessible navigation");
       Check(button->tooltip == (width < 1120 ? name : L""), "compact full-name tooltip");
     }
-    Check(Named(*nav, L"Open Audio Files...") == nullptr, "file opening does not occupy a navigation row");
+    Check(Named(*nav, L"Open Audio Files...") == nullptr,
+          "file opening does not occupy a navigation row");
     auto const* volume = Named(*root, L"Volume");
     Check(volume != nullptr && volume->visible == (width >= 1050), "volume breakpoint");
     Check(volume->a11y.enabled == (width >= 1050), "hidden volume rejects accessibility input");
@@ -285,9 +286,8 @@ void MeasuredNavigation() {
               << '\n';
     Check(ms < 2000, "10k-track navigation completes without a multi-second UI stall");
   };
-  for (Dest const destination :
-       {Dest::Albums, Dest::Artists, Dest::Genres, Dest::Playlists, Dest::Favourites, Dest::Effects,
-        Dest::Settings, Dest::Tracks})
+  for (Dest const destination : {Dest::Albums, Dest::Artists, Dest::Genres, Dest::Playlists,
+                                 Dest::Favourites, Dest::Effects, Dest::Settings, Dest::Tracks})
     measure(destination, "cold");
   for (Dest const destination :
        {Dest::Albums, Dest::Artists, Dest::Genres, Dest::Settings, Dest::Tracks})
@@ -302,7 +302,7 @@ void HexColourField() {
   session.window.setRoot(shell.root());
   shell.navigate(Dest::Settings);
   Layout(*shell.root(), 1280, 800);
-  auto* const field = dynamic_cast<TextInput*>(Named(*shell.root(), L"Colour as hex"));
+  auto const* const field = dynamic_cast<TextInput*>(Named(*shell.root(), L"Colour as hex"));
   Check(field != nullptr && field->onChange != nullptr, "hex field exists");
   const vw::Settings& st = Ctl().user.settings;
   auto const saved = [&st] {
@@ -314,8 +314,7 @@ void HexColourField() {
   };
   auto const before = saved();
   for (const wchar_t* text : {L"", L"#", L"#12345", L"#1234567", L"12345G", L"#12 456", L"+12345",
-                              L"0x1234", L"-12345", L" 12345", L"##112233",
-                              L"ＡＢＣＤＥＦ"}) {
+                              L"0x1234", L"-12345", L" 12345", L"##112233", L"ＡＢＣＤＥＦ"}) {
     field->onChange(text);
     Check(saved() == before, "text that is not six hex digits changes nothing");
   }
@@ -353,10 +352,10 @@ void LicensesPage() {
   for (const LicenseEntry& entry : LicenseEntries())
     Check(Named(*shell.root(), entry.name) != nullptr, "every component has a section");
   auto* const header = Named(*shell.root(), L"nlohmann/json");
-  auto* const text = Named(*shell.root(), L"nlohmann/json license text");
+  auto const* const text = Named(*shell.root(), L"nlohmann/json license text");
   Check(header != nullptr && header->invokable() && text != nullptr, "a section has a header");
   auto* reveal = dynamic_cast<Reveal*>(text->parent()->parent());
-  Check(reveal && !reveal->visible, "sections start closed");
+  Check((reveal != nullptr) && !reveal->visible, "sections start closed");
   Check(Named(*shell.root(), L"Vaporwave icons") == nullptr, "obsolete icon notice removed");
   header->invoke();
   double const opening = NowMs();
@@ -365,7 +364,8 @@ void LicensesPage() {
   float const partial = reveal->bounds().h;
   Animator::I().setFrameTime(opening + 350);
   Layout(*shell.root(), 1280, 800);
-  Check(partial > 0 && partial < reveal->bounds().h, "license expands through intermediate heights");
+  Check(partial > 0 && partial < reveal->bounds().h,
+        "license expands through intermediate heights");
   header->invoke();
   Animator::I().setFrameTime(NowMs() + 350);
   (void)reveal->update();
@@ -386,7 +386,7 @@ void OverlayFocusAndScroll() {
   open->invoke();
   auto* const view = dynamic_cast<NowPlayingView*>(Named(*shell.root(), L"Now playing"));
   Check(view != nullptr && view->visible, "full player opens");
-  auto* const info = Named(*view, L"Track Information");
+  auto const* const info = Named(*view, L"Track Information");
   Check(info != nullptr && info->invokable(), "full player reuses track information dialog");
   Check(!info->a11y.enabled, "track information unavailable without a current track");
   auto const* navigation = Named(*shell.root(), L"Navigation");

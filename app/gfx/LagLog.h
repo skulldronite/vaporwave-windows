@@ -44,11 +44,15 @@ class Span {
   Span(Span&&) = delete;
   Span& operator=(Span&&) = delete;
   ~Span() {
-    if (!Enabled()) return;
-    double const ms = std::chrono::duration<double, std::milli>(
-                          std::chrono::steady_clock::now() - m_start)
-                          .count();
-    if (ms > m_warnMs) Note("{} took {:.1f} ms", m_name, ms);
+    try {
+      if (!Enabled()) return;
+      double const ms =
+          std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - m_start)
+              .count();
+      if (ms > m_warnMs) Note("{} took {:.1f} ms", m_name, ms);
+    } catch (...) {
+      vw::LogFailed();
+    }
   }
 
  private:

@@ -6,8 +6,8 @@
 #include "ui/TextInput.h"
 
 namespace cr {
-std::wstring FormatTrimTime(double seconds);        // m:ss.mmm
+std::wstring FormatTrimTime(double seconds);                    // m:ss.mmm
 bool ParseTrimTime(const std::wstring& text, double& seconds);  // m:ss.mmm, m:ss or plain seconds
-void ShowTimeEditor(std::shared_ptr<TextInput> field, std::shared_ptr<Widget> parent,
+void ShowTimeEditor(const std::shared_ptr<TextInput>& field, const std::shared_ptr<Widget>& parent,
                     double maxSeconds);
 }  // namespace cr

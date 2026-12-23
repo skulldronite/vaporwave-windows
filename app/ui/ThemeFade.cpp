@@ -10,7 +10,7 @@
 
 namespace cr {
 
-void ThemeFade::capture(Gfx& gfx, TextEngine& text, Widget& root, Size size, float dpi) {
+void ThemeFade::capture(const Gfx& gfx, TextEngine& text, Widget& root, Size size, float dpi) {
   m_bitmap.Reset();
   ID2D1DeviceContext* dc = gfx.dc();
   if (dc == nullptr || size.w < 1 || size.h < 1) return;

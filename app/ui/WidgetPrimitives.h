@@ -77,7 +77,7 @@ struct PointerEvent {
   enum class Type : std::uint8_t { Move, Down, Up, Wheel, Leave };
   using enum Type;
   Type type = Move;
-  Point pos;        // in the receiving widget's own coordinates
+  Point pos{};      // in the receiving widget's own coordinates
   int button = 0;   // 1 left, 2 right, 3 middle
   float wheel = 0;  // wheel notches (positive: away from the user)
   bool shift = false, ctrl = false;
@@ -137,10 +137,11 @@ struct Host {
   // controller: whether a pad is connected, and which button runs each command
   [[nodiscard]] virtual bool controllerConnected() const { return false; }
   virtual void setPadBindings(const vw::PadBindings& bindings) { (void)bindings; }
-  [[nodiscard]] virtual vw::PadBindings padBindings() const { return vw::DefaultPadBindings(); }
   // The next controller button press is reported to `capture` instead of running its command (the
   // rebinding dialog). Pass an empty function to stop listening.
-  virtual void capturePadButton(std::function<void(vw::PadButton)> capture) { (void)capture; }
+  virtual void capturePadButton(const std::function<void(vw::PadButton)>& handler) {
+    (void)handler;
+  }
 };
 Host* H();
 void SetHost(Host* h);

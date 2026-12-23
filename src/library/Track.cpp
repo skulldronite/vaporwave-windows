@@ -3,8 +3,8 @@
 #include "library/Track.h"
 
 #include "library/Genres.h"
-#include "util/Text.h"
 #include "util/I18n.h"
+#include "util/Text.h"
 
 #include <format>
 

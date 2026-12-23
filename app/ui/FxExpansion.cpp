@@ -5,14 +5,14 @@
 #include "core/App.h"
 #include "ui/VisualizerTuning.h"
 #include "util/I18n.h"
+
 #include <algorithm>
 
 namespace cr {
 namespace {
 class ExpandButton final : public IconButton {
  public:
-  explicit ExpandButton(std::function<void()> toggle)
-      : IconButton(L"", 16, 28, std::move(toggle)) {
+  explicit ExpandButton(std::function<void()> toggle) : IconButton(L"", 16, 28, std::move(toggle)) {
     setPlain();
     setNoShrink();
   }
@@ -27,34 +27,33 @@ class ExpandButton final : public IconButton {
     m_hot.animateTo(on ? 1.0f : 0.0f, 160);
     IconButton::hover(on);
   }
+
  protected:
   void paintGlyph(Painter& painter, Rect rect, Color ink) override {
     bool const inward = Ctl().user.settings.fxVisualizerExpanded;
     painter.save();
     painter.translate(rect.w / 2, rect.h / 2);
     ComPtr<ID2D1SolidColorBrush> brush;
-    if (FAILED(painter.dc()->CreateSolidColorBrush(
-            D2D1::ColorF(ink.r, ink.g, ink.b, ink.a), &brush))) {
+    if (FAILED(painter.dc()->CreateSolidColorBrush(D2D1::ColorF(ink.r, ink.g, ink.b, ink.a),
+                                                   &brush))) {
       painter.restore();
       return;
     }
-    auto line = [&](Point a, Point b) {
-      painter.dc()->DrawLine(D2D1::Point2F(a.x, a.y), D2D1::Point2F(b.x, b.y),
-                             brush.Get(), 1.5f);
+    auto const line = [&](Point a, Point b) {
+      painter.dc()->DrawLine(D2D1::Point2F(a.x, a.y), D2D1::Point2F(b.x, b.y), brush.Get(), 1.5f);
     };
-    for (int sign : {-1, 1}) {
-      float const s = static_cast<float>(sign);
-      Point const tip{.x = (inward ? 1.5f : 6.5f) * s,
-                       .y = (inward ? -1.5f : -6.5f) * s};
-      Point const tail{.x = (inward ? 6.5f : 1.5f) * s,
-                        .y = (inward ? -6.5f : -1.5f) * s};
+    for (int const sign : {-1, 1}) {
+      auto const s = static_cast<float>(sign);
+      Point const tip{.x = (inward ? 1.5f : 6.5f) * s, .y = (inward ? -1.5f : -6.5f) * s};
+      Point const tail{.x = (inward ? 6.5f : 1.5f) * s, .y = (inward ? -6.5f : -1.5f) * s};
       line(tail, tip);
-      float const d = (inward ? 1 : -1) * 4.0f * s;
+      float const d = (inward ? 1.0f : -1.0f) * 4.0f * s;
       line(tip, Point{.x = tip.x + d, .y = tip.y});
       line(tip, Point{.x = tip.x, .y = tip.y - d});
     }
     painter.restore();
   }
+
  private:
   AnimatedFloat m_hot{0};
 };
@@ -62,18 +61,22 @@ class ExpandButton final : public IconButton {
 class VisualizerCard final : public Panel {
  public:
   VisualizerCard(std::shared_ptr<Spectrum> spectrum, std::function<void()> toggle)
-      : Panel(true), m_spectrum(std::move(spectrum)),
+      : Panel(true),
+        m_spectrum(std::move(spectrum)),
         m_expand(std::make_shared<ExpandButton>(std::move(toggle))) {
-    m_expand->a11y.name = Ctl().user.settings.fxVisualizerExpanded
-        ? Tr(L"Restore FX Studio") : Tr(L"Expand visualizer");
+    m_expand->a11y.name = Ctl().user.settings.fxVisualizerExpanded ? Tr(L"Restore FX Studio")
+                                                                   : Tr(L"Expand visualizer");
     add(m_spectrum);
-    m_preview = std::make_shared<IconButton>(L"\xE9E9", 16.0f, 28.0f, [this] {
-      auto& open = Ctl().user.settings.fxVisualizerExpanded
-          ? ExpandedVisualizerTuningOpen() : PreviewVisualizerTuningOpen();
-      open = !open;
-      m_preview->setActive(open);
-      Widget::invalidateLayout();
-    }, false, L"Segoe Fluent Icons");
+    m_preview = std::make_shared<IconButton>(
+        L"\xE9E9", 16.0f, 28.0f,
+        [this] {
+          auto& open = Ctl().user.settings.fxVisualizerExpanded ? ExpandedVisualizerTuningOpen()
+                                                                : PreviewVisualizerTuningOpen();
+          open = !open;
+          m_preview->setActive(open);
+          Widget::invalidateLayout();
+        },
+        false, L"Segoe Fluent Icons");
     m_preview->setPlain();
     m_preview->setNoShrink();
     m_preview->setActive(PreviewVisualizerTuningOpen());
@@ -88,9 +91,10 @@ class VisualizerCard final : public Panel {
   }
   void arrange(Rect rect) override {
     m_bounds = rect;
-    m_spectrum->arrange(Rect{.x = padding.l, .y = padding.t,
-        .w = std::max(1.0f, rect.w - padding.l - padding.r),
-        .h = std::max(1.0f, rect.h - padding.t - padding.b)});
+    m_spectrum->arrange(Rect{.x = padding.l,
+                             .y = padding.t,
+                             .w = std::max(1.0f, rect.w - padding.l - padding.r),
+                             .h = std::max(1.0f, rect.h - padding.t - padding.b)});
     m_expand->arrange(Rect{.x = std::max(0.0f, rect.w - 38), .y = 8, .w = 28, .h = 28});
     bool const expanded = Ctl().user.settings.fxVisualizerExpanded;
     m_preview->setActive(expanded ? ExpandedVisualizerTuningOpen() : PreviewVisualizerTuningOpen());
@@ -101,6 +105,7 @@ class VisualizerCard final : public Panel {
     m_preview->visible = Ctl().user.settings.visualizer.enabled;
     m_preview->arrange(Rect{.x = std::max(0.0f, rect.w - 72), .y = 8, .w = 28, .h = 28});
   }
+
  private:
   std::shared_ptr<Spectrum> m_spectrum;
   std::shared_ptr<ExpandButton> m_expand;
@@ -109,7 +114,7 @@ class VisualizerCard final : public Panel {
 }  // namespace
 
 std::shared_ptr<Panel> MakeVisualizerCard(std::shared_ptr<Spectrum> spectrum,
-                                         std::function<void()> toggle) {
+                                          std::function<void()> toggle) {
   return std::make_shared<VisualizerCard>(std::move(spectrum), std::move(toggle));
 }
 
@@ -123,30 +128,36 @@ void FxExpansion::toggle() {
   m_t.animateTo(expanded ? 1.0f : 0.0f, 360);
   Widget::invalidateLayout();
 }
-void FxExpansion::prepare(ColumnPage& page) {
-  for (auto const& section : page.fold->children()) section->visible = true;
+void FxExpansion::prepare(const ColumnPage& page) {
+  for (auto const& section : page.fold->children())
+    section->visible = true;
 }
 void FxExpansion::arrange(ColumnPage& page, Rect bounds) {
   Point const origin = page.toWindow({});
   Point const start = m_card.toWindow({});
   Point const parent = m_card.parent()->toWindow({});
-  Rect const normal{.x = start.x - origin.x, .y = start.y - origin.y,
-                     .w = m_card.bounds().w, .h = m_card.bounds().h};
-  Rect const full{.x = 12, .y = 12, .w = std::max(1.0f, bounds.w - 24),
-                   .h = std::max(1.0f, bounds.h - 24)};
+  Rect const normal{.x = start.x - origin.x,
+                    .y = start.y - origin.y,
+                    .w = m_card.bounds().w,
+                    .h = m_card.bounds().h};
+  Rect const full{
+      .x = 12, .y = 12, .w = std::max(1.0f, bounds.w - 24), .h = std::max(1.0f, bounds.h - 24)};
   float const t = m_t.value();
   SetVisualizerExpansion(t);
-  auto mix = [t](float a, float b) { return a + (b - a) * t; };
-  m_frame = Rect{.x = mix(normal.x, full.x), .y = mix(normal.y, full.y),
-                 .w = mix(normal.w, full.w), .h = mix(normal.h, full.h)};
+  auto const mix = [t](float a, float b) { return a + (b - a) * t; };
+  m_frame = Rect{.x = mix(normal.x, full.x),
+                 .y = mix(normal.y, full.y),
+                 .w = mix(normal.w, full.w),
+                 .h = mix(normal.h, full.h)};
   m_card.arrange(Rect{.x = m_frame.x + origin.x - parent.x,
                       .y = m_frame.y + origin.y - parent.y,
-                      .w = m_frame.w, .h = m_frame.h});
+                      .w = m_frame.w,
+                      .h = m_frame.h});
   for (auto const& section : page.fold->children())
     section->visible = section.get() == &m_card || t < 0.999f;
   m_arranged = t;
 }
-void FxExpansion::paint(ColumnPage& page, Painter& painter) {
+void FxExpansion::paint(const ColumnPage& page, Painter& painter) {
   float const t = m_t.value();
   SetVisualizerExpansion(t);
   painter.pushClip(page.localBounds());

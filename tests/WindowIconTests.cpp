@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
-#include "TestSupport.h"
 #include "IconResources.h"
+#include "TestSupport.h"
 #include "core/App.h"
 #include "ui/Window.h"
 #include "util/Apartment.h"
@@ -22,9 +22,9 @@ std::vector<unsigned char> IconPixels(HICON icon) {
   dib.bmiHeader.biPlanes = 1;
   dib.bmiHeader.biBitCount = 32;
   std::vector<unsigned char> pixels(static_cast<size_t>(bitmap.bmWidth * bitmap.bmHeight) * 4);
-  HDC const dc = GetDC(nullptr);
+  auto* const dc = GetDC(nullptr);
   int const rows = GetDIBits(dc, info.hbmColor, 0, static_cast<UINT>(bitmap.bmHeight),
-                           pixels.data(), &dib, DIB_RGB_COLORS);
+                             pixels.data(), &dib, DIB_RGB_COLORS);
   ReleaseDC(nullptr, dc);
   DeleteObject(info.hbmColor);
   DeleteObject(info.hbmMask);
@@ -32,17 +32,17 @@ std::vector<unsigned char> IconPixels(HICON icon) {
   return pixels;
 }
 
-void CheckIcons(cr::Window& window, bool dark) {
-  auto const instance = GetModuleHandleW(nullptr);
+void CheckIcons(cr::Window const& window, bool dark) {
+  auto* const instance = GetModuleHandleW(nullptr);
   UINT const dpi = GetDpiForWindow(window.hwnd());
-  for (bool smallIcon : {false, true}) {
+  for (bool const smallIcon : {false, true}) {
     int const width = GetSystemMetricsForDpi(smallIcon ? SM_CXSMICON : SM_CXICON, dpi);
     int const height = GetSystemMetricsForDpi(smallIcon ? SM_CYSMICON : SM_CYICON, dpi);
-    auto const expected = static_cast<HICON>(LoadImageW(instance,
-        MAKEINTRESOURCEW(dark ? VW_ICON_DARK : VW_ICON_LIGHT), IMAGE_ICON,
-        width, height, 0));
-    auto const actual = reinterpret_cast<HICON>(SendMessageW(window.hwnd(), WM_GETICON,
-        smallIcon ? ICON_SMALL : ICON_BIG, 0));
+    auto* const expected = static_cast<HICON>(
+        LoadImageW(instance, MAKEINTRESOURCEW(dark ? VW_ICON_DARK : VW_ICON_LIGHT), IMAGE_ICON,
+                   width, height, 0));
+    auto* const actual = reinterpret_cast<HICON>(
+        SendMessageW(window.hwnd(), WM_GETICON, smallIcon ? ICON_SMALL : ICON_BIG, 0));
     Check(expected != nullptr && actual != nullptr, "native theme icons loaded");
     auto const expectedPixels = IconPixels(expected);
     DestroyIcon(expected);
@@ -59,7 +59,7 @@ void CheckIcons(cr::Window& window, bool dark) {
 }  // namespace
 
 void WindowIconChecks() {
-  ComApartment apartment(COINIT_APARTMENTTHREADED);
+  ComApartment const apartment(COINIT_APARTMENTTHREADED);
   Check(apartment.ok(), "theme icon apartment");
   Controller controller;
   cr::SetController(&controller);
@@ -71,8 +71,9 @@ void WindowIconChecks() {
     controller.user.settings.appearance = 1;
     Check(window.create(GetModuleHandleW(nullptr), options), "light startup window");
     CheckIcons(window, cr::Pal().dark);
-    HICON const light = reinterpret_cast<HICON>(SendMessageW(window.hwnd(), WM_GETICON, ICON_BIG, 0));
-    for (int appearance : {2, 1, 2, 0, 1}) {
+    auto const* const light =
+        reinterpret_cast<HICON>(SendMessageW(window.hwnd(), WM_GETICON, ICON_BIG, 0));
+    for (int const appearance : {2, 1, 2, 0, 1}) {
       controller.user.settings.appearance = appearance;
       window.applyTheme();
       CheckIcons(window, cr::Pal().dark);

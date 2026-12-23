@@ -25,8 +25,7 @@ std::vector<AlbumRowEntry> BuildAlbumRows(const vw::LibrarySnapshot& snap,
       previousDisc = track.discNo;
       discPosition = 0;
       if (groupDiscs && discs.size() > 1)
-        rows.push_back(
-            {.position = -1, .label = Fmt(L"Disc {}", std::max(1, track.discNo))});
+        rows.push_back({.position = -1, .label = Fmt(L"Disc {}", std::max(1, track.discNo))});
     }
     ++discPosition;
     rows.push_back({.position = static_cast<int>(position),

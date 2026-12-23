@@ -52,7 +52,7 @@ struct Settings {
   ShortcutMap shortcuts = DefaultShortcuts();
   PadBindings padBindings = DefaultPadBindings();  // controller button for each command
   bool skipSplash = false;
-  std::string language = "en";  // the interface language (a code from vw::Languages())
+  std::string language = "en";   // the interface language (a code from vw::Languages())
   uint64_t artworkCacheMiB = 0;  // 0 = unlimited disk artwork; RAM remains bounded
   float volume = 0.85f;
   float speed = 1.0f;
@@ -62,10 +62,12 @@ struct Settings {
     float speed = 1, pitch = 1;
     bool operator==(const TempoPreset&) const = default;
   };
-  static constexpr std::array<TempoPreset, 4> factoryTempo{
-      {{0.85f, 0.85f}, {0.90f, 0.95f}, {1.20f, 1.05f}, {1.25f, 1.25f}}};
+  static constexpr std::array<TempoPreset, 4> factoryTempo{{{.speed = 0.85f, .pitch = 0.85f},
+                                                            {.speed = 0.90f, .pitch = 0.95f},
+                                                            {.speed = 1.20f, .pitch = 1.05f},
+                                                            {.speed = 1.25f, .pitch = 1.25f}}};
   std::array<TempoPreset, 4> tempoPresets = factoryTempo;
-  ProtectionSettings protection() const { return {}; }
+  [[nodiscard]] static ProtectionSettings protection() { return {}; }
   bool fxVisualizerExpanded = false;
   bool visualizerGradients = true;
   VisualizerPreferences visualizer;
@@ -101,11 +103,6 @@ class UserData {
   void markDirty() {
     m_dirty = true;
     m_dirtySince = nowMs();
-  }
-  // Writes now and never again this session: a restored backup must survive the shutdown save.
-  void saveAndFreeze() {
-    save();
-    m_saveBlocked = true;
   }
   // Call every frame; writes the file ~1.5 s after the last change.
   void flushIfDue();

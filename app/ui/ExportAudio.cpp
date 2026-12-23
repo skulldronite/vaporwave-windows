@@ -1,15 +1,16 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/ExportAudio.h"
-#include "core/ExportJobs.h"
 
 #include "audio/ExportNaming.h"
 #include "core/App.h"
+#include "core/ExportJobs.h"
 #include "core/Pickers.h"
 #include "ui/ExportDialog.h"
 #include "ui/TempoModes.h"
-#include "util/Text.h"
 #include "util/I18n.h"
+#include "util/Log.h"
+#include "util/Text.h"
 
 #include <algorithm>
 #include <chrono>
@@ -19,7 +20,7 @@
 namespace cr {
 namespace {
 std::wstring Time(double seconds) {
-  int64_t const ms = static_cast<int64_t>(std::llround(seconds * 1000));
+  auto const ms = static_cast<int64_t>(std::llround(seconds * 1000));
   return std::format(L"{}:{:02}.{:03}", ms / 60000, (ms / 1000) % 60, ms % 1000);
 }
 bool Parse(const std::wstring& text, double& value) {
@@ -41,50 +42,62 @@ bool Parse(const std::wstring& text, double& value) {
     return false;
   }
 }
+// What a freshly opened dialog exports: the whole track with the listener's protection settings.
+vw::ExportOptions InitialOptions(vw::Track track) {
+  vw::ExportOptions options;
+  options.source = std::move(track);
+  options.end = options.source.durationSec;
+  options.protection = vw::Settings::protection();
+  return options;
+}
 }  // namespace
-ExportDialog::ExportDialog(vw::Track track, Widget* parent) : m_parentDialog(parent) {
+ExportDialog::ExportDialog(vw::Track track, Widget* parent)
+    : m_options(InitialOptions(std::move(track))),
+      m_parentDialog(parent),
+      m_trimEnd(m_options.end),
+      m_cleanEnd(m_options.end),
+      m_volume(Ctl().audio.volume()),
+      m_restoreVolume(m_volume > 0 ? m_volume : .85f) {
   shareModalBackdrop = true;
   a11y.role = Role::Pane;
   a11y.name = Tr(L"Transformer");
-  m_options.source = std::move(track);
-  m_options.end = m_options.source.durationSec;
-  m_trimEnd = m_options.end;
-  m_options.protection = Ctl().user.settings.protection();
   m_preview->setProtectionSettings(m_options.protection);
-  m_volume = Ctl().audio.volume();
-  m_restoreVolume = m_volume > 0 ? m_volume : .85f;
+
   m_preview->setVolume(m_volume);
   build();
   range(0, m_options.end);
-  m_cleanEnd = m_options.end;
-  m_waveJob = std::async(std::launch::async,
-      [this] {
-        return vw::ReadExportWaveform(m_options.source, m_cancelWave,
-            [this](const vw::ExportEnvelope& data) {
-              std::scoped_lock lock(m_waveMutex);
-              m_waveUpdate = data;
-            });
-      });
+
+  m_waveJob = std::async(std::launch::async, [this] {
+    return vw::ReadExportWaveform(m_options.source, m_cancelWave,
+                                  [this](const vw::ExportEnvelope& data) {
+                                    std::scoped_lock const lock(m_waveMutex);
+                                    m_waveUpdate = data;
+                                  });
+  });
 }
 ExportDialog::~ExportDialog() {
   m_cancelWave.store(true);
   m_progress->cancel.store(true);
-  if (m_device) m_preview->shutdown();
-  // The waveform worker reads the cancellation member, so join before members are destroyed.
-  if (m_waveJob.valid()) m_waveJob.wait();
+  try {
+    if (m_device) m_preview->shutdown();
+    // The waveform worker reads the cancellation member, so join before members are destroyed.
+    if (m_waveJob.valid()) m_waveJob.wait();
+  } catch (const std::exception& error) {
+    vw::Log("export dialog did not close cleanly: {}", error.what());
+  }
 }
-bool ExportDialog::captureKey(const KeyEvent& e) {
-  if (e.vk == VK_ESCAPE) {
+bool ExportDialog::captureKey(const KeyEvent& event) {
+  if (event.vk == VK_ESCAPE) {
     close();
     return true;
   }
-  if (m_busy && e.vk != VK_TAB) {
-    for (auto* node = H()->focus(); node; node = node->parent()) {
+  if (m_busy && event.vk != VK_TAB) {
+    for (auto const* node = H()->focus(); node != nullptr; node = node->parent()) {
       if (node == m_previewRow.get()) break;
       if (node == m_editable.get() || node == m_processing.get()) return true;
     }
   }
-  if (e.vk == VK_SPACE && dynamic_cast<TextInput*>(H()->focus()) == nullptr) {
+  if (event.vk == VK_SPACE && dynamic_cast<TextInput*>(H()->focus()) == nullptr) {
     preview();
     return true;
   }
@@ -120,7 +133,7 @@ void ExportDialog::preset(int index) {
     return;
   }
   m_reference = index;
-  auto const p = TempoPresetAt(index == 2 ? -1 : index > 2 ? index - 1 : index);
+  auto const p = TempoPresetAt(TempoChipPreset(index));
   values(p.speed, p.pitch);
 }
 void ExportDialog::values(float speed, float pitch) {
@@ -130,17 +143,17 @@ void ExportDialog::values(float speed, float pitch) {
   m_options.pitch = std::clamp(pitch, .5f, 1.5f);
   int active = 5;
   for (int i = 0; i < 5; ++i) {
-    auto p = TempoPresetAt(i == 2 ? -1 : i > 2 ? i - 1 : i);
+    auto const p = TempoPresetAt(TempoChipPreset(i));
     if (IsTempo(m_options.speed, m_options.pitch, p.speed, p.pitch)) active = i;
   }
   m_selectedPreset = active;
-  m_options.variant = active < 2                   ? vw::ExportVariant::Slowed
-                      : active == 3 || active == 4 ? vw::ExportVariant::SpedUp
-                                                   : vw::ExportVariant::Automatic;
+  m_options.variant = vw::ExportVariant::Automatic;
+  if (active < 2)
+    m_options.variant = vw::ExportVariant::Slowed;
+  else if (active == 3 || active == 4)
+    m_options.variant = vw::ExportVariant::SpedUp;
   if (active != 5) m_reference = active;
-  auto const reference = TempoPresetAt(m_reference == 2  ? -1
-                                       : m_reference > 2 ? m_reference - 1
-                                                         : m_reference);
+  auto const reference = TempoPresetAt(TempoChipPreset(m_reference));
   m_speed->setDefault(reference.speed);
   m_pitch->setDefault(reference.pitch);
   m_speed->set(m_options.speed, true);
@@ -205,13 +218,12 @@ bool ExportDialog::prepareRange() {
 void ExportDialog::save() {
   if (m_busy) return;
   if (!prepareRange()) return;
-  auto const ext = m_options.format == vw::ExportFormat::Mp3    ? L"mp3"
-                   : m_options.format == vw::ExportFormat::Flac ? L"flac"
-                                                                : L"wav";
-  auto destination = PickAudioDestination(H()->hwnd(), vw::ExportFilename(m_options), ext);
+  // the picker wants the extension without its dot
+  const auto* const ext = vw::ExportExtension(m_options.format) + 1;
+  auto const destination = PickAudioDestination(H()->hwnd(), vw::ExportFilename(m_options), ext);
   if (destination.empty()) return;
   m_options.destination = destination;
-  m_options.protection = Ctl().user.settings.protection();
+  m_options.protection = vw::Settings::protection();
   if (!BackgroundExports().start(m_options)) {
     H()->showToast(Tr(L"An audio export is already running. Wait for it or cancel it first."));
     return;
@@ -231,7 +243,7 @@ void ExportDialog::complete() {
   m_end->setEnabled(true);
   m_save->setEnabled(true);
   try {
-    auto result = m_job.get();
+    auto const result = m_job.get();
     if (result.cancelled)
       status(Tr(L"Export cancelled. The original is unchanged."));
     else {
@@ -250,11 +262,12 @@ void ExportDialog::complete() {
       m_showPresence.animateTo(1, 180);
       m_copyReveal->setOpen(true);
       updateCopy();
-      status(result.clippedSamples ? Tr(L"Copy saved. Some processed peaks exceeded full scale "
-                                     L"and were clipped.")
-             : result.correctedFraction > 0 ? Tr(L"New copy saved with local MP3 peak protection. "
-                                              L"Your original is unchanged.")
-                                            : Tr(L"New copy saved. Your original is unchanged."));
+      auto saved = Tr(L"New copy saved. Your original is unchanged.");
+      if (result.clippedSamples != 0u)
+        saved = Tr(L"Copy saved. Some processed peaks exceeded full scale and were clipped.");
+      else if (result.correctedFraction > 0)
+        saved = Tr(L"New copy saved with local MP3 peak protection. Your original is unchanged.");
+      status(saved);
     }
   } catch (const vw::Mp3ProtectionError& e) {
     status(vw::Widen(e.what()));
@@ -274,7 +287,7 @@ void ExportDialog::poll() {
   if (m_closed) return;
   preparePreview();
   {
-    std::scoped_lock lock(m_waveMutex);
+    std::scoped_lock const lock(m_waveMutex);
     if (!m_waveUpdate.peaks.empty()) {
       m_wave->setEnvelope(std::move(m_waveUpdate.peaks), std::move(m_waveUpdate.energy));
       m_waveUpdate = {};
@@ -290,11 +303,15 @@ void ExportDialog::poll() {
       if (!m_copyPlayback && m_trim && m_loop) m_preview->play();
     }
   }
-  if (!m_busy) m_options.protection = Ctl().user.settings.protection();
-  if (!m_copyPlayback) m_preview->setProtectionSettings(Ctl().user.settings.protection());
+  if (!m_busy) m_options.protection = vw::Settings::protection();
+  if (!m_copyPlayback) m_preview->setProtectionSettings(vw::Settings::protection());
   if (m_device && m_preview->playing() && Ctl().audio.playing()) {
-    if (Ctl().hasCur && Ctl().cur.path == m_options.source.path) takePlayback();
-    else { m_preview->pause(); m_controlsMain = false; }
+    if (Ctl().hasCur && Ctl().cur.path == m_options.source.path)
+      takePlayback();
+    else {
+      m_preview->pause();
+      m_controlsMain = false;
+    }
   }
   if (m_device && m_preview->playing() && !m_copyPlayback) {
     if (Ctl().audio.playing()) takePlayback();
@@ -324,10 +341,10 @@ void ExportDialog::poll() {
       m_job.valid() && m_job.wait_for(std::chrono::seconds(0)) == std::future_status::ready;
   if (!m_deferred && (waveReady || done)) {
     m_deferred = true;
-    auto weak =
+    auto const weak =
         std::weak_ptr<ExportDialog>(std::static_pointer_cast<ExportDialog>(shared_from_this()));
     H()->defer([weak, waveReady, done] {
-      auto s = weak.lock();
+      auto const s = weak.lock();
       if (!s || s->m_closed) return;
       s->m_deferred = false;
       if (waveReady) {
@@ -354,7 +371,7 @@ void ShowExportAudio(const vw::Track& track, Widget* parent) {
     H()->showToast(Tr(L"Export Audio supports mono and stereo tracks with a known duration."));
     return;
   }
-  auto dialog = std::make_shared<ExportDialog>(track, parent);
+  auto const dialog = std::make_shared<ExportDialog>(track, parent);
   H()->showPopup(dialog, {.x = -1, .y = -1}, true);
   dialog->focusInitial();
 }

@@ -3,8 +3,8 @@
 #include "ui/TrackActions.h"
 
 #include "ui/Widget.h"
-#include "util/Text.h"
 #include "util/I18n.h"
+#include "util/Text.h"
 
 #include <shlobj.h>
 

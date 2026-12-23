@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
-#include <windows.h>
 #include "gfx/StorageUsage.h"
+
 #include "gfx/CoverOwnership.h"
 #include "util/I18n.h"
 
-#include <bit>
+#include <windows.h>
 
+#include <bit>
 #include <format>
 
 namespace cr {
@@ -22,8 +23,8 @@ StorageUsage ReadStorageUsage(const std::filesystem::path& root) {
     usage.complete = !ec;
     return usage;
   }
-  for (fs::recursive_directory_iterator it(root, fs::directory_options::skip_permission_denied,
-                                            ec), end;
+  for (fs::recursive_directory_iterator it(root, fs::directory_options::skip_permission_denied, ec),
+       end;
        !ec && it != end; it.increment(ec)) {
     std::error_code error;
     auto const attributes = GetFileAttributesW(it->path().c_str());
@@ -43,7 +44,8 @@ StorageUsage ReadStorageUsage(const std::filesystem::path& root) {
     }
     auto const relative = it->path().lexically_relative(root);
     size_t category = 2;
-    if (!relative.empty() && *relative.begin() == L"cover-cache") category = 0;
+    if (!relative.empty() && *relative.begin() == L"cover-cache")
+      category = 0;
     else if (relative == L"library_cache.json" || relative == L"library_cache.json.tmp")
       category = 1;
     usage.bytes[category] += size;
@@ -65,7 +67,7 @@ StorageUsage ReadStorageUsage(const std::filesystem::path& root) {
 }
 std::wstring StorageSize(uint64_t bytes) {
   static constexpr const wchar_t* units[] = {L"B", L"KiB", L"MiB", L"GiB", L"TiB"};
-  double value = static_cast<double>(bytes);
+  auto value = static_cast<double>(bytes);
   size_t unit = 0;
   while (value >= 1024 && unit < 4) {
     value /= 1024;

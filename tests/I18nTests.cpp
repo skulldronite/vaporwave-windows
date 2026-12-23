@@ -13,6 +13,11 @@ namespace {
 
 // Puts English back whatever happens, so one case cannot change the next.
 struct EnglishGuard {
+  EnglishGuard() = default;
+  EnglishGuard(const EnglishGuard&) = delete;
+  EnglishGuard& operator=(const EnglishGuard&) = delete;
+  EnglishGuard(EnglishGuard&&) = delete;
+  EnglishGuard& operator=(EnglishGuard&&) = delete;
   ~EnglishGuard() { SetLanguage("en"); }
 };
 
@@ -35,7 +40,8 @@ void LanguageTable() {
 void PluralRules() {
   auto const index = [](PluralRule rule, std::initializer_list<long long> counts) {
     std::string out;
-    for (long long n : counts) out += std::to_string(PluralIndex(rule, n));
+    for (long long const n : counts)
+      out += std::to_string(PluralIndex(rule, n));
     return out;
   };
   Check(index(PluralRule::Other, {0, 1, 5}) == "000", "one form for Japanese");
@@ -49,16 +55,16 @@ void PluralRules() {
   Check(index(PluralRule::Arabic, {0, 1, 2, 3, 10, 11, 99, 100, 102}) == "012334455",
         "Arabic forms");
   Check(index(PluralRule::Hebrew, {1, 2, 3}) == "012", "Hebrew forms");
-  for (PluralRule rule : {PluralRule::Other, PluralRule::OneOther, PluralRule::ZeroOneOne,
-                          PluralRule::EastSlavic, PluralRule::Polish, PluralRule::Czech,
-                          PluralRule::Romanian, PluralRule::Arabic, PluralRule::Hebrew})
+  for (PluralRule const rule : {PluralRule::Other, PluralRule::OneOther, PluralRule::ZeroOneOne,
+                                PluralRule::EastSlavic, PluralRule::Polish, PluralRule::Czech,
+                                PluralRule::Romanian, PluralRule::Arabic, PluralRule::Hebrew})
     for (long long n = -3; n < 250; ++n)
       Check(PluralIndex(rule, n) >= 0 && PluralIndex(rule, n) < PluralForms(rule),
             "plural index stays inside the language's forms");
 }
 
 void EnglishFallback() {
-  EnglishGuard guard;
+  EnglishGuard const guard;
   Check(!SetLanguage("xx"), "an unknown language is refused");
   Check(std::string_view(CurrentLanguage().code) == "en", "and English stays on");
   Check(Tr(L"Never translated") == L"Never translated", "text without a translation stays");
@@ -72,7 +78,7 @@ void EnglishFallback() {
 }
 
 void EveryLanguageLoads() {
-  EnglishGuard guard;
+  EnglishGuard const guard;
   for (const Language& language : Languages()) {
     Check(SetLanguage(language.code), std::string("loads ") + language.code);
     Check(std::string_view(CurrentLanguage().code) == language.code, "and becomes current");
@@ -82,7 +88,7 @@ void EveryLanguageLoads() {
 
 // Every shipped catalog really translates: a known text changes, counted texts keep their number.
 void CatalogsTranslate() {
-  EnglishGuard guard;
+  EnglishGuard const guard;
   for (const Language& language : Languages()) {
     if (std::string_view(language.code) == "en") continue;
     SetLanguage(language.code);
@@ -90,14 +96,14 @@ void CatalogsTranslate() {
     Check(Tr(L"Settings") != L"Settings", name + " translates Settings");
     Check(Tr(L"Play") != L"Play", name + " translates Play");
     // A text too long for one line of the file is stored in parts; it must come back whole.
-    std::wstring const longText = Tr(
-        L"Copyright (c) 2026 Vishan Karunaratne (skulldronite). Use, modify and redistribute "
-        L"Vaporwave's original source code, including in closed-source products, under the "
-        L"conditions below. Third-party components retain their own licenses.");
+    std::wstring const longText =
+        Tr(L"Copyright (c) 2026 Vishan Karunaratne (skulldronite). Use, modify and redistribute "
+           L"Vaporwave's original source code, including in closed-source products, under the "
+           L"conditions below. Third-party components retain their own licenses.");
     Check(longText.find(L"Vishan Karunaratne") != std::wstring::npos && longText.size() > 100 &&
               longText.find(L"Use, modify and redistribute") == std::wstring::npos,
           name + " reads a long text stored in parts");
-    for (long long n : {0, 1, 2, 5, 11, 21, 100}) {
+    for (long long const n : {0, 1, 2, 5, 11, 21, 100}) {
       Check(TrN(n, L"{} song", L"{} songs").find(std::to_wstring(n)) != std::wstring::npos,
             name + " keeps the count in a plural text");
     }
@@ -107,12 +113,11 @@ void CatalogsTranslate() {
 }  // namespace
 
 std::span<const Case> I18nCases() {
-  static const std::array cases{
-      Case{.name = "language-table", .run = LanguageTable},
-      Case{.name = "plural-rules", .run = PluralRules},
-      Case{.name = "english-fallback", .run = EnglishFallback},
-      Case{.name = "every-language-loads", .run = EveryLanguageLoads},
-      Case{.name = "catalogs-translate", .run = CatalogsTranslate}};
+  static const std::array cases{Case{.name = "language-table", .run = LanguageTable},
+                                Case{.name = "plural-rules", .run = PluralRules},
+                                Case{.name = "english-fallback", .run = EnglishFallback},
+                                Case{.name = "every-language-loads", .run = EveryLanguageLoads},
+                                Case{.name = "catalogs-translate", .run = CatalogsTranslate}};
   return cases;
 }
 

@@ -13,6 +13,7 @@ class NetworkSpectrum {
   void push(const float* mono, int count);
   void clear();
   uint64_t read(float* out, int count) const;
+
  private:
   struct Transform {
     void init(int size);

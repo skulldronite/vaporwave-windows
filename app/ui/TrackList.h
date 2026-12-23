@@ -35,7 +35,7 @@ class TrackList : public ScrollView {
   bool animateFiltering = false;  // Search: reconcile visible tracks by identity.
   int highlightRow = -1;
   bool albumColumn = true;
-  bool groupDiscs = true;  // natural album order keeps disc headings; explicit sorting omits them
+  bool groupDiscs = true;   // natural album order keeps disc headings; explicit sorting omits them
   bool hideGoTo = false;    // album pages omit the album/artist navigation actions
   bool showHeart = false;   // Favourites: a heart on every row
   uint64_t playlistId = 0;  // inside a playlist: the menu gets "Remove from playlist"

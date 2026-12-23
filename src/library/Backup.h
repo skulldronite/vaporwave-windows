@@ -49,7 +49,8 @@ void ApplySetting(Settings& settings, const std::string& name, const std::string
 
 // ---- this PC (BackupData.cpp)
 // Reads song files to fingerprint them, so call it off the UI thread with a copy of the data.
-Backup CaptureBackup(const UserData& user, const LibrarySnapshot& library);
+// `out` must be a fresh Backup: it is filled, never moved, because moving its maps can throw.
+void CaptureBackup(const UserData& user, const LibrarySnapshot& library, Backup& out);
 // Re-points the songs of a backup from another PC at this library. Returns how many were not found.
 size_t ResolveSongs(Backup& backup, const LibrarySnapshot& library);
 // Replaces everything in `user` with the backup's content. Playlist pictures go under `artDir`.
@@ -66,8 +67,8 @@ struct MergeConflict {
 // Settings both sides changed from the default, in different ways.
 std::vector<MergeConflict> FindConflicts(const Backup& mine, const Backup& theirs);
 // Both together. A changed setting beats a default; `answers` decides the conflicts.
-Backup MergeBackups(const Backup& mine, const Backup& theirs,
-                    const std::vector<MergeConflict>& answers);
+void MergeBackups(const Backup& mine, const Backup& theirs,
+                  const std::vector<MergeConflict>& answers, Backup& out);
 
 // ---- the file (BackupXml.cpp)
 // Both return false with a short technical reason in `error`.

@@ -2,8 +2,8 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "core/DropTarget.h"
 
-#include "util/Log.h"
 #include "util/I18n.h"
+#include "util/Log.h"
 
 #include <shellapi.h>
 #include <shlobj.h>

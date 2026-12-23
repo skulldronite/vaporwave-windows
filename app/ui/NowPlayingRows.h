@@ -41,8 +41,10 @@ class QueueRow : public Widget {
     };
     m_grip->onStep = [this](int step) {
       auto const callback = controllerStep;
-      if (callback) callback(m_pos, step);
-      else if (dragEnd) dragEnd(m_pos, static_cast<float>(step) * 58);
+      if (callback)
+        callback(m_pos, step);
+      else if (dragEnd)
+        dragEnd(m_pos, static_cast<float>(step) * 58);
     };
     for (auto const& child :
          std::initializer_list<std::shared_ptr<Widget>>{m_img, m_title, m_sub, m_remove, m_grip})
@@ -98,7 +100,12 @@ class QueueRow : public Widget {
   bool pointer(const PointerEvent& event) override {
     if (event.type == PointerEvent::Leave) {
       m_pressed = false;
-      if (m_dragging) { m_dragging = false; m_dy = 0; H()->capture(nullptr); invalidate(); }
+      if (m_dragging) {
+        m_dragging = false;
+        m_dy = 0;
+        H()->capture(nullptr);
+        invalidate();
+      }
       return true;
     }
     if (m_dragging) {

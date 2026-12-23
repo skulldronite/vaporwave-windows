@@ -3,14 +3,15 @@
 #include "TestSupport.h"
 #include "core/App.h"
 #include "ui/DefaultArt.h"
-#include "ui/FxLayout.h"
 #include "ui/EmptyState.h"
+#include "ui/FirstFound.h"
+#include "ui/FxLayout.h"
 #include "ui/Panels.h"
+#include "ui/Reveal.h"
+#include "ui/SettingsInternal.h"
 #include "ui/Shell.h"
 #include "ui/Spotlights.h"
 #include "ui/TrackList.h"
-#include "ui/Reveal.h"
-#include "ui/SettingsInternal.h"
 #include "ui/Window.h"
 #include "util/Apartment.h"
 
@@ -19,16 +20,19 @@
 #include <cmath>
 #include <format>
 #include <memory>
+#include <numeric>
 #include <thread>
 
 namespace vw::tests {
-void ProtectionSettingsUiChecks();
-void WindowIconChecks();
 namespace {
 using namespace cr;
 
 class Session {
  public:
+  Session(const Session&) = delete;
+  Session& operator=(const Session&) = delete;
+  Session(Session&&) = delete;
+  Session& operator=(Session&&) = delete;
   Session() : apartment(COINIT_APARTMENTTHREADED) {
     Check(apartment.ok(), "appearance test apartment");
     SetController(&controller);
@@ -50,9 +54,7 @@ class Session {
 
 Widget* Named(Widget& root, std::wstring_view name) {
   if (root.a11y.name == name) return &root;
-  for (auto const& child : root.children())
-    if (auto* found = Named(*child, name)) return found;
-  return nullptr;
+  return cr::FirstFound(root.children(), [&](auto const& child) { return Named(*child, name); });
 }
 
 void ArtworkChoices() {
@@ -60,12 +62,12 @@ void ArtworkChoices() {
   auto const page = std::make_shared<settings_detail::SettingsPage>();
   session.window.setRoot(page);
   Check(Named(*page, L"Default album art hue") == nullptr &&
-        Named(*page, L"Follow theme default album art") == nullptr,
+            Named(*page, L"Follow theme default album art") == nullptr,
         "separate artwork customization is removed");
   auto& st = session.controller.user.settings;
-  for (int appearance : {1, 2}) {
+  for (int const appearance : {1, 2}) {
     st.appearance = appearance;
-    for (int kind : {0, 1, 2}) {
+    for (int const kind : {0, 1, 2}) {
       int const mode = appearance == 1 ? 0 : 1;
       st.colorKind[mode] = kind;
       st.customRgb[mode][0] = 0.12f;
@@ -141,9 +143,7 @@ void RevealFollowsFrames() {
 template <class T>
 T* FindKind(Widget& root) {
   if (auto* found = dynamic_cast<T*>(&root)) return found;
-  for (auto const& child : root.children())
-    if (auto* found = FindKind<T>(*child)) return found;
-  return nullptr;
+  return cr::FirstFound(root.children(), [&](auto const& child) { return FindKind<T>(*child); });
 }
 
 void MotionLibrary(Session& session) {
@@ -170,9 +170,9 @@ void MotionLayout(Widget& page, float width = 1100, float height = 520) {
 }
 
 int TrackWidgets(Widget& root) {
-  int count = dynamic_cast<TrackRow*>(&root) != nullptr ? 1 : 0;
-  for (auto const& child : root.children()) count += TrackWidgets(*child);
-  return count;
+  return std::accumulate(root.children().begin(), root.children().end(),
+                         dynamic_cast<TrackRow*>(&root) != nullptr ? 1 : 0,
+                         [](int count, auto const& child) { return count + TrackWidgets(*child); });
 }
 
 void HeadersScrollWithTracks() {
@@ -183,22 +183,22 @@ void HeadersScrollWithTracks() {
       Detail{.kind = Detail::Album, .key = snap.tracks[0].albumKey},
       Detail{.kind = Detail::Artist, .key = "Artist"},
       Detail{.kind = Detail::Genre, .key = "Vaporwave"},
-      Detail{.kind = Detail::Spotlight, .id = 0},
-      Detail{.kind = Detail::Spotlight, .id = 1},
-      Detail{.kind = Detail::Spotlight, .id = 2}};
+      Detail{.kind = Detail::Spotlight, .key = {}, .id = 0},
+      Detail{.kind = Detail::Spotlight, .key = {}, .id = 1},
+      Detail{.kind = Detail::Spotlight, .key = {}, .id = 2}};
   for (auto const& detail : details) {
     auto const page = MakeDetailPage(detail, [] {});
     session.window.setRoot(page);
     MotionLayout(*page);
     auto* list = FindKind<TrackList>(*page);
-    auto* back = Named(*page, L"Back");
+    auto const* back = Named(*page, L"Back");
     Check(list != nullptr && back != nullptr && list->indices().size() == 80,
           "requested detail page has tracks and its header");
     if (detail.kind == Detail::Spotlight) {
-      auto* row = FindKind<TrackRow>(*page);
-      auto* header = back->parent();
-      Check(row != nullptr && row->toWindow(Point{}).y <
-                                  header->toWindow(Point{}).y + header->bounds().h + 92,
+      auto const* row = FindKind<TrackRow>(*page);
+      auto const* header = back->parent();
+      Check(row != nullptr &&
+                row->toWindow(Point{}).y < header->toWindow(Point{}).y + header->bounds().h + 92,
             "hidden spotlight empty state leaves no blank gap under the header");
     }
     float const before = back->toWindow(Point{}).y;
@@ -223,17 +223,18 @@ void FxReclaimsSubtitleSpace() {
   session.window.setRoot(page);
   Check(Named(*page, L"Shape the sound: tempo, pitch and the equaliser") == nullptr,
         "FX subtitle is absent");
-  auto* spectrum = FindKind<Spectrum>(*page);
+  auto const* spectrum = FindKind<Spectrum>(*page);
   Check(spectrum != nullptr, "FX visualizer exists");
   Label* title = nullptr;
   std::function<void(Widget&)> findTitle = [&](Widget& widget) {
     if (auto* label = dynamic_cast<Label*>(&widget); label && label->text() == L"FX Studio")
       title = label;
-    for (auto const& child : widget.children()) findTitle(*child);
+    for (auto const& child : widget.children())
+      findTitle(*child);
   };
   findTitle(*page);
   Check(title != nullptr && title->parent() != nullptr, "FX title has a header");
-  for (auto size : {Size{.w = 1100, .h = 700}, Size{.w = 900, .h = 540}}) {
+  for (auto const size : {Size{.w = 1100, .h = 700}, Size{.w = 900, .h = 540}}) {
     MotionLayout(*page, size.w, size.h);
     float const freed = spectrum->bounds().h;
     auto const subtitle = std::make_shared<Label>(
@@ -253,7 +254,7 @@ void FxResponsiveLayout() {
   auto const page = MakeFxPage();
   session.window.setRoot(page);
   auto* spectrum = FindKind<Spectrum>(*page);
-  auto* header = FindKind<FxEqHeader>(*page);
+  auto const* header = FindKind<FxEqHeader>(*page);
   auto* tempo = Named(*page, L"Tempo & Pitch")->parent()->parent();
   auto* eq = header->parent();
   auto* custom = Named(*page, L"My equaliser presets");
@@ -262,11 +263,12 @@ void FxResponsiveLayout() {
   for (float width : {1500.0f, 900.0f}) {
     MotionLayout(*page, width, 700);
     float const height = tempo->bounds().h;
-    auto* frequency = Named(*page, L"16k");
-    auto* eqPanel = dynamic_cast<Panel*>(eq);
-    Check(frequency && eqPanel, "equaliser has its bottom frequency label and panel");
-    Near(eq->toWindow(Point{}).y + height - frequency->toWindow(Point{}).y -
-             frequency->bounds().h, eqPanel->padding.b, 0.1);
+    auto const* frequency = Named(*page, L"16k");
+    auto const* eqPanel = dynamic_cast<Panel*>(eq);
+    Check((frequency != nullptr) && (eqPanel != nullptr),
+          "equaliser has its bottom frequency label and panel");
+    Near(eq->toWindow(Point{}).y + height - frequency->toWindow(Point{}).y - frequency->bounds().h,
+         eqPanel->padding.b, 0.1);
     float const visualHeight = spectrum->bounds().h;
     Near(eq->bounds().h, height, 0.01);
     MotionLayout(*page, width, 1200);
@@ -277,7 +279,7 @@ void FxResponsiveLayout() {
     float const presetY = flat->toWindow(Point{}).y;
     Check(width > 1000 ? std::abs(titleY - presetY) < 8 : presetY > titleY + 24,
           "presets share the wide title row and fall below it only when narrow");
-    auto stable = [&] {
+    auto const stable = [&] {
       MotionLayout(*page, width, 1200);
       Near(tempo->bounds().h, height, 0.01);
       Near(eq->bounds().h, height, 0.01);
@@ -286,7 +288,7 @@ void FxResponsiveLayout() {
     Named(*page, L"Mellow")->invoke();
     page->tick();
     stable();
-    auto* speed = FindKind<Slider>(*Named(*page, L"Speed")->parent()->parent());
+    auto const* speed = FindKind<Slider>(*Named(*page, L"Speed")->parent()->parent());
     Check(speed != nullptr, "tempo slider exists");
     speed->onChange(0.6f, false);
     page->tick();
@@ -294,20 +296,20 @@ void FxResponsiveLayout() {
     Named(*page, L"Rock")->invoke();
     page->tick();
     stable();
-    auto* slider = dynamic_cast<Slider*>(Named(*page, L"Equaliser band 32 Hz"));
+    auto const* slider = dynamic_cast<Slider*>(Named(*page, L"Equaliser band 32 Hz"));
     Check(slider != nullptr, "first equaliser slider exists");
-    for (float value : {0.25f, 0.75f, 1.0f}) {
+    for (float const value : {0.25f, 0.75f, 1.0f}) {
       slider->onChange(value, false);
       page->tick();
       stable();
     }
     auto& saved = session.controller.user.settings.eqPresets;
-    saved = {{.name = "Headphones", .gains = {1, 2, 3}},
-             {.name = "Speakers", .gains = {4, 3, 2}}};
+    saved = {{.name = "Headphones", .gains = {1, 2, 3}}, {.name = "Speakers", .gains = {4, 3, 2}}};
     custom->invoke();
     auto popups = session.window.uiaPopups();
-    Check(popups.size() == 1 && Named(*popups[0], L"Headphones") &&
-              Named(*popups[0], L"Speakers") && Named(*popups[0], L"Save current sound as..."),
+    Check(popups.size() == 1 && (Named(*popups[0], L"Headphones") != nullptr) &&
+              (Named(*popups[0], L"Speakers") != nullptr) &&
+              (Named(*popups[0], L"Save current sound as...") != nullptr),
           "custom icon opens multiple saved sounds and save action");
     stable();
     Named(*popups[0], L"Speakers")->invoke();
@@ -317,8 +319,9 @@ void FxResponsiveLayout() {
     stable();
     custom->invoke();
     popups = session.window.uiaPopups();
-    Check(popups.size() == 1 && Named(*popups[0], L"Rename \"Speakers\"...") &&
-              Named(*popups[0], L"Delete \"Speakers\""), "saved-sound management remains available");
+    Check(popups.size() == 1 && (Named(*popups[0], L"Rename \"Speakers\"...") != nullptr) &&
+              (Named(*popups[0], L"Delete \"Speakers\"") != nullptr),
+          "saved-sound management remains available");
     session.window.closePopups();
     flat->invoke();
     page->tick();
@@ -356,7 +359,8 @@ void FavouriteRemovalLifecycle() {
   MotionLayout(*page);
   keep = Named(*page, keepName);
   session.window.setFocus(keep);
-  for (auto id : ids) list->onHeart(id);
+  for (auto const id : ids)
+    list->onHeart(id);
   list->onHeart(ids[2]);
   Check(list->ringStart(ids[2]) == 0 && session.controller.user.favourites.size() == 3,
         "countdown cancellation preserves favourite before expiry");
@@ -377,8 +381,8 @@ void FavouriteRemovalLifecycle() {
     Painter painter(session.window.gfx().dc(), &session.window.text());
     page->paint(painter);
     HRESULT const result = painter.dc()->Flush();
-    Check(SUCCEEDED(result), std::format("row fade/slide rendering HRESULT: {:08X}",
-                                         static_cast<uint32_t>(result)));
+    Check(SUCCEEDED(result),
+          std::format("row fade/slide rendering HRESULT: {:08X}", static_cast<uint32_t>(result)));
   }
   session.window.gfx().end();
   std::this_thread::sleep_for(std::chrono::milliseconds(340));
@@ -396,7 +400,7 @@ void FavouriteRemovalLifecycle() {
   Animator::I().setFrameTime(NowMs());
   page->tick();
   MotionLayout(*page);
-  auto* empty = FindKind<EmptyState>(*page);
+  auto const* empty = FindKind<EmptyState>(*page);
   Check(list->indices().empty() && !list->visible && empty != nullptr && empty->visible,
         "last departure transitions into the empty state");
   Check(session.window.gfx().begin(96), "begin empty transition frame");

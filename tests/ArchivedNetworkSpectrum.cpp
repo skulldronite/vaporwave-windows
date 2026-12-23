@@ -2,12 +2,15 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 // Original Vaporwave network build source, preserved as an independent compatibility oracle.
 #include "ArchivedNetworkSpectrum.h"
+
 #include <algorithm>
 #include <cmath>
 #include <cstring>
 #include <numbers>
 namespace vw::tests {
-namespace { constexpr float kPi = std::numbers::pi_v<float>; }
+namespace {
+constexpr float kPi = std::numbers::pi_v<float>;
+}  // namespace
 void ArchivedNetworkSpectrum::init(float sampleRate) {
   m_rate = std::isfinite(sampleRate) ? std::clamp(sampleRate, 8000.0f, 384000.0f) : 44100;
   m_hop = std::clamp(static_cast<int>(m_rate / 60), 128, kFft / 2);
@@ -45,12 +48,12 @@ void ArchivedNetworkSpectrum::init(float sampleRate) {
   int const end = std::min(static_cast<int>(std::ceil(hi / binHz)), kFft / 2);
   int previous = std::max(1, static_cast<int>(std::floor(lo / binHz)));
   for (int b = 0; b < kBands; ++b) {
-    float const edge = (lo + offset) *
-        std::pow((hi + offset) / (lo + offset), static_cast<float>(b + 1) / kBands) - offset;
+    float const edge = (lo + offset) * std::pow((hi + offset) / (lo + offset),
+                                                static_cast<float>(b + 1) / kBands) -
+                       offset;
     int const i0 = previous;
     int const remaining = kBands - b - 1;
-    int const i1 = std::clamp(static_cast<int>(std::round(edge / binHz)),
-                             i0 + 1, end - remaining);
+    int const i1 = std::clamp(static_cast<int>(std::round(edge / binHz)), i0 + 1, end - remaining);
     m_bandLo[static_cast<size_t>(b)] = i0;
     m_bandHi[static_cast<size_t>(b)] = i1;
     previous = i1;
@@ -86,8 +89,9 @@ void ArchivedNetworkSpectrum::compute() {
     const int half = len / 2, step = kFft / len;
     for (int s = 0; s < kFft; s += len)
       for (int k = 0; k < half; ++k) {
-        auto const lo = static_cast<size_t>(s + k), hi = static_cast<size_t>(s + k + half);
-        auto const w = static_cast<size_t>(k * step);
+        auto const lo = static_cast<size_t>(s) + static_cast<size_t>(k),
+                   hi = static_cast<size_t>(s) + static_cast<size_t>(k) + static_cast<size_t>(half);
+        auto const w = static_cast<size_t>(k) * static_cast<size_t>(step);
         float const tr = re[hi] * m_twRe[w] - im[hi] * m_twIm[w];
         float const ti = re[hi] * m_twIm[w] + im[hi] * m_twRe[w];
         float const ur = re[lo], ui = im[lo];
@@ -131,4 +135,4 @@ void ArchivedNetworkSpectrum::decay(float amount) {
   for (auto& a : m_bands)
     a.store(a.load(std::memory_order_relaxed) * amount, std::memory_order_relaxed);
 }
-}
+}  // namespace vw::tests

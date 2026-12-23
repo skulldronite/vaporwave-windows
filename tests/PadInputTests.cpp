@@ -20,6 +20,10 @@ namespace {
 using namespace cr;
 
 struct Session {
+  Session(const Session&) = delete;
+  Session& operator=(const Session&) = delete;
+  Session(Session&&) = delete;
+  Session& operator=(Session&&) = delete;
   ComApartment apartment{COINIT_APARTMENTTHREADED};
   Window window;
   Session() {
@@ -29,15 +33,19 @@ struct Session {
     Check(window.create(GetModuleHandleW(nullptr), options), "pad test window");
   }
   ~Session() {
-    if (IsWindow(window.hwnd())) DestroyWindow(window.hwnd());
+    if (IsWindow(window.hwnd()) != 0) DestroyWindow(window.hwnd());
   }
   void touch(PointerEvent::Type type, float x, float y) {
-    window.touchEvent(type, {x * window.scale(), y * window.scale()}, false);
+    window.touchEvent(type, {.x = x * window.scale(), .y = y * window.scale()}, false);
   }
 };
 
-PadBindings Defaults() { return DefaultPadBindings(); }
-size_t Index(PadCommand command) { return static_cast<size_t>(command); }
+PadBindings Defaults() {
+  return DefaultPadBindings();
+}
+size_t Index(PadCommand command) {
+  return static_cast<size_t>(command);
+}
 
 void BindingsDefaultsAndSwap() {
   PadBindings bindings = Defaults();
@@ -58,12 +66,12 @@ void BindingsDefaultsAndSwap() {
   bindings[0] = static_cast<uint8_t>(kPadButtons);
   Check(!PadBindingsValid(bindings), "an out-of-range button is invalid");
   for (size_t command = 0; command < kPadCommands; ++command)
-    Check(std::wstring_view(PadCommandName(command)).size() > 0 &&
-              std::string_view(PadCommandId(command)).size() > 0,
+    Check(!std::wstring_view(PadCommandName(command)).empty() &&
+              !std::string_view(PadCommandId(command)).empty(),
           "every command has a name and an id");
   for (size_t button = 0; button < kPadButtons; ++button)
-    Check(std::wstring_view(PadButtonName(button)).size() > 0 &&
-              std::string_view(PadButtonId(button)).size() > 0,
+    Check(!std::wstring_view(PadButtonName(button)).empty() &&
+              !std::string_view(PadButtonId(button)).empty(),
           "every button has a name and an id");
 }
 
@@ -76,8 +84,7 @@ void BindingsPersist() {
   loaded.load();
   Check(loaded.settings.padBindings == original.settings.padBindings,
         "controller bindings survive a save and load");
-  WriteText(TestPath("state.json"),
-            R"({"settings":{"padBindings":{"accept":"a","back":"a"}}})");
+  WriteText(TestPath("state.json"), R"({"settings":{"padBindings":{"accept":"a","back":"a"}}})");
   UserData damaged;
   damaged.load();
   Check(damaged.settings.padBindings == Defaults(),
@@ -97,14 +104,17 @@ void RepeatAccelerates() {
   }
   Check(early > 0, "a held direction repeats");
   Check(late > early + 4, "a held direction speeds up the longer it is held");
-  Check(StickScrollSpeed(0) == 0 && StickScrollSpeed(5000) == 0, "the scroll stick has a dead zone");
-  Check(StickScrollSpeed(32767) <= 1.0f && StickScrollSpeed(32767) > 0.9f, "full push scrolls at full speed");
+  Check(StickScrollSpeed(0) == 0 && StickScrollSpeed(5000) == 0,
+        "the scroll stick has a dead zone");
+  Check(StickScrollSpeed(32767) <= 1.0f && StickScrollSpeed(32767) > 0.9f,
+        "full push scrolls at full speed");
   Check(StickScrollSpeed(18000) < StickScrollSpeed(28000), "a harder push scrolls faster");
 }
 
 void NavigationUsesEdges() {
   // a wide row, with a small button under its right end, and a wide row far below
-  std::array<Rect, 2> below{{{.x = 350, .y = 50, .w = 40, .h = 30}, {.x = 0, .y = 200, .w = 400, .h = 40}}};
+  std::array<Rect, 2> below{
+      {{.x = 350, .y = 50, .w = 40, .h = 30}, {.x = 0, .y = 200, .w = 400, .h = 40}}};
   Check(DirectionalTarget(below, {.x = 0, .y = 0, .w = 400, .h = 40}, 0, 1) == 0,
         "down from a wide row reaches the small button under its edge");
   // a small button above a wide row can be reached from the row
@@ -112,7 +122,8 @@ void NavigationUsesEdges() {
   Check(DirectionalTarget(above, {.x = 0, .y = 50, .w = 400, .h = 40}, 0, -1) == 0,
         "up from a wide row reaches the small button above its edge");
   // beside: the button on the same row beats one that is nearer but on another row
-  std::array<Rect, 2> side{{{.x = 120, .y = 100, .w = 40, .h = 40}, {.x = 60, .y = 0, .w = 40, .h = 40}}};
+  std::array<Rect, 2> side{
+      {{.x = 120, .y = 100, .w = 40, .h = 40}, {.x = 60, .y = 0, .w = 40, .h = 40}}};
   Check(DirectionalTarget(side, {.x = 0, .y = 0, .w = 40, .h = 40}, 1, 0) == 1,
         "right keeps to the same row");
   std::array<Rect, 1> none{{{.x = 0, .y = 100, .w = 40, .h = 40}}};
@@ -122,10 +133,10 @@ void NavigationUsesEdges() {
 
 void FocusStaysInTrap() {
   Session s;
-  auto root = std::make_shared<Widget>();
-  auto behind = std::make_shared<Button>(L"Behind", [] {});
-  auto panel = std::make_shared<Widget>();
-  auto inside = std::make_shared<Button>(L"Inside", [] {});
+  auto const root = std::make_shared<Widget>();
+  auto const behind = std::make_shared<Button>(L"Behind", [] {});
+  auto const panel = std::make_shared<Widget>();
+  auto const inside = std::make_shared<Button>(L"Inside", [] {});
   panel->add(inside);
   root->add(behind);
   root->add(panel);
@@ -149,7 +160,7 @@ void FocusStaysInTrap() {
 
 void TextFieldReleasesFocusAtEdges() {
   Session s;
-  auto field = std::make_shared<TextInput>(L"Search");
+  auto const field = std::make_shared<TextInput>(L"Search");
   s.window.setRoot(field);
   field->arrange({.w = 300, .h = 40});
   field->setText(L"abc");
@@ -162,10 +173,10 @@ void TextFieldReleasesFocusAtEdges() {
 void TouchDragsScrollBar() {
   Session s;
   int clicks = 0;
-  auto scroll = std::make_shared<ScrollView>();
-  auto content = std::make_shared<Stack>(true);
+  auto const scroll = std::make_shared<ScrollView>();
+  auto const content = std::make_shared<Stack>(true);
   for (int i = 0; i < 30; ++i) {
-    auto button = std::make_shared<Button>(L"Track", [&] { ++clicks; });
+    auto const button = std::make_shared<Button>(L"Track", [&] { ++clicks; });
     button->height = 50;
     content->add(button);
   }
@@ -183,8 +194,8 @@ void TouchDragsScrollBar() {
 }
 
 void LabelStopsListLetters() {
-  auto scroll = std::make_shared<ScrollView>();
-  auto content = std::make_shared<Stack>(true);
+  auto const scroll = std::make_shared<ScrollView>();
+  auto const content = std::make_shared<Stack>(true);
   content->add(std::make_shared<Spacer>(0.0f, 3000.0f));
   scroll->setContent(content);
   scroll->arrange({.w = 400, .h = 300});
@@ -209,15 +220,16 @@ void TimeFieldFormatting() {
 }  // namespace
 
 std::span<const Case> PadInputCases() {
-  static constexpr Case cases[] = {{"bindings defaults and swap", BindingsDefaultsAndSwap},
-                                   {"bindings persist", BindingsPersist},
-                                   {"repeat accelerates", RepeatAccelerates},
-                                   {"navigation uses edges", NavigationUsesEdges},
-                                   {"focus stays in trap", FocusStaysInTrap},
-                                   {"text field releases focus", TextFieldReleasesFocusAtEdges},
-                                   {"touch drags scroll bar", TouchDragsScrollBar},
-                                   {"label stops list letters", LabelStopsListLetters},
-                                   {"time field formatting", TimeFieldFormatting}};
+  static constexpr Case cases[] = {
+      {.name = "bindings defaults and swap", .run = BindingsDefaultsAndSwap},
+      {.name = "bindings persist", .run = BindingsPersist},
+      {.name = "repeat accelerates", .run = RepeatAccelerates},
+      {.name = "navigation uses edges", .run = NavigationUsesEdges},
+      {.name = "focus stays in trap", .run = FocusStaysInTrap},
+      {.name = "text field releases focus", .run = TextFieldReleasesFocusAtEdges},
+      {.name = "touch drags scroll bar", .run = TouchDragsScrollBar},
+      {.name = "label stops list letters", .run = LabelStopsListLetters},
+      {.name = "time field formatting", .run = TimeFieldFormatting}};
   return cases;
 }
 }  // namespace vw::tests

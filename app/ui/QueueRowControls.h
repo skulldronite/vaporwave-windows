@@ -2,8 +2,8 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 #include "ui/NowPlaying.h"
-#include "util/I18n.h"
 #include "util/Counts.h"
+#include "util/I18n.h"
 namespace cr::now_playing_detail {
 class QueueGrip : public Widget {
  public:
@@ -41,11 +41,15 @@ class QueueGrip : public Widget {
     if (event.vk == VK_RETURN || event.vk == VK_SPACE) {
       m_move = !m_move;
       a11y.description = m_move ? Tr(L"Move mode: Up or Down to reorder. Press again to finish.")
-                               : Tr(L"Drag to reorder, or activate to enter Move mode.");
+                                : Tr(L"Drag to reorder, or activate to enter Move mode.");
       invalidate();
       return true;
     }
-    if (event.vk == VK_ESCAPE && m_move) { m_move = false; invalidate(); return true; }
+    if (event.vk == VK_ESCAPE && m_move) {
+      m_move = false;
+      invalidate();
+      return true;
+    }
     if ((event.alt || m_move) && (event.vk == VK_UP || event.vk == VK_DOWN)) {
       if (onStep) onStep(event.vk == VK_UP ? -1 : 1);
       return true;
@@ -71,7 +75,7 @@ class QueueGrip : public Widget {
 
 class QueueCountLabel : public Label {
  public:
-  explicit QueueCountLabel(TextStyle style) : Label(L"", style) {}
+  explicit QueueCountLabel(const TextStyle& style) : Label(L"", style) {}
   void setCount(int count, bool animate) {
     if (count == m_count) return;
     m_count = count;

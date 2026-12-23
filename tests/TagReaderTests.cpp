@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cstddef>
 #include <limits>
 #include <span>
 #include <string>
@@ -258,8 +259,8 @@ Bytes OggFixture(const Bytes& comment) {
   Bytes ident{1};
   AppendText(ident, "vorbis");
   Append32(ident, 0);
-  ident.push_back(2);       // channels
-  Append32(ident, 44100);   // sample rate
+  ident.push_back(2);      // channels
+  Append32(ident, 44100);  // sample rate
   ident.resize(30, 0);
   Bytes out;
   uint32_t sequence = 0;
@@ -282,7 +283,8 @@ void OggTagsAndDuration() {
 // A comment packet over the 8 MB limit (big embedded art) is skipped, not fatal.
 void OggOversizeCommentIsSkipped() {
   const auto path = TestPath("oversize.ogg");
-  std::string const art = "METADATA_BLOCK_PICTURE=" + std::string(9u * 1024 * 1024, 'a');
+  std::string const art =
+      "METADATA_BLOCK_PICTURE=" + std::string(static_cast<size_t>(9u * 1024 * 1024), 'a');
   WriteBytes(path, OggFixture(VorbisCommentPacket({"TITLE=Song", art})));
   Track track;
   Check(tags::ReadOgg(tags::FileReader(path), track), "an oversize comment packet is not fatal");
@@ -307,7 +309,7 @@ Bytes TwoMp3Frames() {
 }
 
 void Mp3WithoutFramesIsOnlyRejectedByTheScanner() {
-  const Bytes tagOnly{'I', 'D', '3', 3, 0, 0, 0, 0, 0, 15, 'T', 'I', 'T',
+  const Bytes tagOnly{'I', 'D', '3', 3, 0, 0, 0, 0, 0,   15,  'T', 'I', 'T',
                       '2', 0,   0,   0, 5, 0, 0, 3, 'S', 'o', 'n', 'g'};
   Bytes tagAndPadding = tagOnly;  // more audio than the search window covers: cannot be judged
   tagAndPadding.resize(tagOnly.size() + 70000, 0);
@@ -315,14 +317,15 @@ void Mp3WithoutFramesIsOnlyRejectedByTheScanner() {
   Bytes const frames = TwoMp3Frames();
   tagAndFrames.insert(tagAndFrames.end(), frames.begin(), frames.end());
   struct Fixture {
-    const char* name;
+    const char* name = nullptr;
     Bytes bytes;
-    bool scannerAccepts;
+    bool scannerAccepts = false;
   };
-  const Fixture fixtures[] = {{"tag-only.mp3", tagOnly, false},
-                           {"not-audio.mp3", Bytes{'n', 'o', 'p', 'e'}, false},
-                           {"padded.mp3", tagAndPadding, true},
-                           {"real.mp3", tagAndFrames, true}};
+  const Fixture fixtures[] = {
+      {.name = "tag-only.mp3", .bytes = tagOnly, .scannerAccepts = false},
+      {.name = "not-audio.mp3", .bytes = Bytes{'n', 'o', 'p', 'e'}, .scannerAccepts = false},
+      {.name = "padded.mp3", .bytes = tagAndPadding, .scannerAccepts = true},
+      {.name = "real.mp3", .bytes = tagAndFrames, .scannerAccepts = true}};
   for (const Fixture& c : fixtures) {
     const auto path = TestPath(c.name);
     WriteBytes(path, c.bytes);

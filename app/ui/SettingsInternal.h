@@ -11,9 +11,9 @@
 #include "ui/StorageCard.h"
 #include "ui/TextInput.h"
 #include "ui/TileGrid.h"
+#include "util/I18n.h"
 #include "util/Log.h"
 #include "util/Text.h"
-#include "util/I18n.h"
 
 #include <shellapi.h>
 
@@ -65,10 +65,11 @@ class SettingsPage : public ColumnPage {
     refreshShortcuts();
     refreshPadTiles();
     {
-      int const wanted =
-          m_controlsChoice >= 0 ? m_controlsChoice : (H()->controllerConnected() ? 1 : 0);
+      int wanted = m_controlsChoice;
+      if (wanted < 0) wanted = H()->controllerConnected() ? 1 : 0;
       if (wanted != m_controlsShown) showControls(wanted == 1, true);
-      bool const moving = m_keyboardReveal->update() | m_padReveal->update();
+      bool const moving = (static_cast<unsigned>(m_keyboardReveal->update()) |
+                           static_cast<unsigned>(m_padReveal->update())) != 0;
       if (moving) invalidateLayout();
     }
     TickStorageCard(*m_storage);
@@ -124,8 +125,8 @@ class SettingsPage : public ColumnPage {
   std::shared_ptr<Pills> m_controlsPills;
   std::shared_ptr<IconButton> m_controlsEdit;
   vw::PadBindings m_lastPad{};
-  int m_controlsChoice = -1;      // -1 follows the controller, 0 keyboard, 1 controller
-  int m_controlsShown = -1;       // the layout on screen: 0 keyboard, 1 controller
+  int m_controlsChoice = -1;  // -1 follows the controller, 0 keyboard, 1 controller
+  int m_controlsShown = -1;   // the layout on screen: 0 keyboard, 1 controller
   bool m_padTilesBuilt = false;
   std::shared_ptr<ColorPicker> m_picker;
   std::shared_ptr<ColorDot> m_swatch;

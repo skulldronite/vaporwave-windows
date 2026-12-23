@@ -5,9 +5,9 @@
 #include "core/App.h"
 #include "ui/EmptyState.h"
 #include "ui/GroupActions.h"
-#include "util/Text.h"
-#include "util/I18n.h"
 #include "util/Counts.h"
+#include "util/I18n.h"
+#include "util/Text.h"
 
 #include <algorithm>
 #include <utility>
@@ -65,7 +65,7 @@ void ArtistAlbums::setArtist(const std::string& artist, size_t songCount) {
       item.data.subtitle = Wide(year + SongCount(album.tracks.size()));
       if (album.coverTrack >= 0 && std::cmp_less(album.coverTrack, snapshot->tracks.size()))
         FillCover(item.data, snapshot->tracks[static_cast<size_t>(album.coverTrack)], 256,
-                   CoverUse::Albums);
+                  CoverUse::Albums);
       item.detail =
           Detail{.kind = Detail::Album,
                  .key = snapshot->tracks[static_cast<size_t>(album.tracks.front())].albumKey};

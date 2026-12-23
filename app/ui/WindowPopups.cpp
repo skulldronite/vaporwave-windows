@@ -8,9 +8,9 @@
 #include "ui/TextInput.h"
 #include "ui/WindowInternal.h"
 #include "util/File.h"
+#include "util/I18n.h"
 #include "util/Log.h"
 #include "util/Text.h"
-#include "util/I18n.h"
 
 #include <dwmapi.h>
 #include <shellapi.h>
@@ -138,9 +138,10 @@ void Window::showTip() {
   Widget const* src = tipSource(m_hover);
   if (src == nullptr) return;
   if (!m_popups.empty()) {
-    auto* ancestor = src;
-    while (ancestor && ancestor != m_popups.back()->w.get()) ancestor = ancestor->parent();
-    if (!ancestor) return;  // tooltips belong only to the foreground modal
+    const auto* ancestor = src;
+    while ((ancestor != nullptr) && ancestor != m_popups.back()->w.get())
+      ancestor = ancestor->parent();
+    if (ancestor == nullptr) return;  // tooltips belong only to the foreground modal
   }
   struct TipWidget : Widget {
     std::wstring text;
@@ -170,8 +171,7 @@ void Window::showTip() {
   Size const d = t->desired(Size{.w = winW, .h = winH});
   // Anchor to the source control, independent of the pointer's position inside it.
   Rect const anchor = src->tooltipAnchor();
-  float const x = std::clamp(anchor.x + (anchor.w - d.w) / 2, 4.0f,
-                             std::max(4.0f, winW - d.w - 4));
+  float const x = std::clamp(anchor.x + (anchor.w - d.w) / 2, 4.0f, std::max(4.0f, winW - d.w - 4));
   float y = anchor.y - d.h - 8;
   if (y < 4) y = anchor.y + anchor.h + 8;
   y = std::clamp(y, 4.0f, std::max(4.0f, winH - d.h - 4));

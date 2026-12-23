@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/LanguageRow.h"
+
 #include "ui/AccentRoles.h"
 #include "ui/Icons.h"
 #include "util/Text.h"
@@ -77,8 +78,8 @@ void LanguageRow::paint(Painter& p) {
   bool const tick = m_look == Look::Entry;
   if (tick && chosen <= 0.0f) return;
   TextStyle icon;
-  icon.family = p.text().hasSystemFont(L"Segoe Fluent Icons") ? L"Segoe Fluent Icons"
-                                                                : L"Segoe MDL2 Assets";
+  icon.family =
+      p.text().hasSystemFont(L"Segoe Fluent Icons") ? L"Segoe Fluent Icons" : L"Segoe MDL2 Assets";
   icon.size = tick ? 18.0f : 14.0f;
   icon.align = DWRITE_TEXT_ALIGNMENT_CENTER;
   icon.trim = false;

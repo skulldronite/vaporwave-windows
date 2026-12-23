@@ -5,6 +5,9 @@
 #include "ui/TrackActions.h"
 #include "util/I18n.h"
 
+#include <algorithm>
+#include <iterator>
+
 namespace cr::settings_detail {
 
 void SettingsPage::buildDefaultPlayer() {
@@ -14,10 +17,12 @@ void SettingsPage::buildDefaultPlayer() {
   card->cross = Align::Stretch;
   card->add(SectionHead(L"\xE8D6", Tr(L"Default Player")));
   auto const defaults = std::make_shared<Stack>(false);
-  defaults->spacing = 16; defaults->cross = Align::Center;
+  defaults->spacing = 16;
+  defaults->cross = Align::Center;
   auto const descriptionDefault =
       DimLabel(Tr(L"Choose Vaporwave for audio files in Windows."), 13, 400);
-  descriptionDefault->style.trim = false; descriptionDefault->flex = 1;
+  descriptionDefault->style.trim = false;
+  descriptionDefault->flex = 1;
   defaults->add(descriptionDefault);
   defaults->add(
       std::make_shared<Button>(Tr(L"Set Default"), [] { OpenDefaultAppsSettings(); }, true));
@@ -39,7 +44,8 @@ void SettingsPage::buildDefaultPlayer() {
     auto const files = PickPaths(H()->hwnd(), false, true);
     std::vector<std::string> paths;
     paths.reserve(files.size());
-    for (auto const& file : files) paths.push_back(vw::Narrow(file));
+    std::ranges::transform(files, std::back_inserter(paths),
+                           [](auto const& file) { return vw::Narrow(file); });
     if (!paths.empty()) Ctl().openPaths(paths);
   });
   open->a11y.name = Tr(L"Open Audio Files");
@@ -47,10 +53,12 @@ void SettingsPage::buildDefaultPlayer() {
   openRow->add(open);
   card->add(openRow);
   auto const recoveryRow = std::make_shared<Stack>(false);
-  recoveryRow->spacing = 16; recoveryRow->cross = Align::Center;
+  recoveryRow->spacing = 16;
+  recoveryRow->cross = Align::Center;
   auto const recoveryText =
       DimLabel(Tr(L"Restore existing network recovery copies from earlier versions."), 12.5f, 400);
-  recoveryText->style.trim = false; recoveryText->flex = 1;
+  recoveryText->style.trim = false;
+  recoveryText->flex = 1;
   recoveryRow->add(recoveryText);
   recoveryRow->add(std::make_shared<Button>(Tr(L"Track Recovery"), [] { ShowTrackRecovery(); }));
   card->add(recoveryRow);

@@ -5,8 +5,8 @@
 #include "core/App.h"
 #include "ui/ArtDialogs.h"
 #include "ui/Icons.h"
-#include "util/Text.h"
 #include "util/I18n.h"
+#include "util/Text.h"
 
 #include <utility>
 

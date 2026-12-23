@@ -78,7 +78,7 @@ void NowPlayingView::Impl::ensureGlow() {
 
 // The glow breathes with a 2.8 s period: opacity = base + swing * amp * (0.5 - 0.5 * cos(phase)).
 // The compositor runs it as bias + amplitude * sin(...), so a settled pulse costs us no frames.
-void NowPlayingView::Impl::showGlow(Color acc, float amp, float light) {
+void NowPlayingView::Impl::showGlow(Color acc, float amp, float light) const {
   constexpr double kPeriodSeconds = 2.8;
   float const scale = H()->scale();
   Rect const cb = cover->bounds();
@@ -98,8 +98,12 @@ void NowPlayingView::Impl::showGlow(Color acc, float amp, float light) {
     float size, base, swing;
   };
   int index = 0;
-  for (Layer const& layer : {Layer{glow.wide.Get(), GlowMasks::kWideSize, 0.34f, 0.38f},
-                             Layer{glow.tight.Get(), GlowMasks::kTightSize, 0.38f, 0.24f}}) {
+  for (Layer const& layer :
+       {Layer{.mask = glow.wide.Get(), .size = GlowMasks::kWideSize, .base = 0.34f, .swing = 0.38f},
+        Layer{.mask = glow.tight.Get(),
+              .size = GlowMasks::kTightSize,
+              .base = 0.38f,
+              .swing = 0.24f}}) {
     float const full = layer.size * unit;  // this layer's side, in pixels
     GlowParams g;
     g.visible = true;

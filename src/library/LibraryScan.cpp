@@ -15,6 +15,7 @@
 #include <optional>
 #include <stdexcept>
 #include <unordered_set>
+#include <utility>
 
 namespace vw {
 namespace fs = std::filesystem;
@@ -138,8 +139,8 @@ void Library::scanThread(bool full) {
           if (ReadTrackInfo(it.path, t, true)) {
             t.sizeBytes = it.size;
             t.mtime = it.mtime;
-            t.dateAdded = (c != nullptr && c->dateAdded) ? c->dateAdded
-                                                         : CreationUnixSeconds(it.path);
+            t.dateAdded =
+                (c != nullptr && c->dateAdded) ? c->dateAdded : CreationUnixSeconds(it.path);
             if (t.dateAdded == 0)
               t.dateAdded =
                   static_cast<int64_t>(std::chrono::duration_cast<std::chrono::seconds>(
@@ -186,7 +187,7 @@ void Library::scanThread(bool full) {
            waited += std::chrono::milliseconds(50))
         std::this_thread::sleep_for(std::chrono::milliseconds(50));
       int const done = m_scanDone.load();
-      if (done >= static_cast<int>(items.size())) break;  // the final snapshot follows
+      if (std::cmp_greater_equal(done, items.size())) break;  // the final snapshot follows
       if (done < 48 || done == published) continue;
       auto const begin = std::chrono::steady_clock::now();
       std::vector<Track> partial = kept;

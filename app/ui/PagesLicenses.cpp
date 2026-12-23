@@ -32,8 +32,7 @@ class LicenseSection : public Panel {
     title.weight = 650;
     names->add(std::make_shared<Label>(entry.name, title));
     std::wstring detail = entry.license;
-    if (entry.version[0] != L'\0')
-      detail = Fmt(L"Version {}  -  {}", entry.version, detail);
+    if (entry.version[0] != L'\0') detail = Fmt(L"Version {}  -  {}", entry.version, detail);
     names->add(DimLabel(detail, 12.5f, 400));
     header->add(names);
     TextStyle chevron;
@@ -136,10 +135,11 @@ class LicensesPage : public Page {
         .name = L"Vaporwave",
         .version = L"1.0.0",
         .license = L"BSD 3-Clause",
-        .use = TrNoop(L"Copyright (c) 2026 Vishan Karunaratne (skulldronite). "
-               L"Use, modify and redistribute Vaporwave's original source code, including in "
-               L"closed-source products, under the conditions below. Third-party components "
-               L"retain their own licenses."),
+        .use =
+            TrNoop(L"Copyright (c) 2026 Vishan Karunaratne (skulldronite). "
+                   L"Use, modify and redistribute Vaporwave's original source code, including in "
+                   L"closed-source products, under the conditions below. Third-party components "
+                   L"retain their own licenses."),
         .resource = kVaporwaveLicenseResource}));
     fold->addSection(Heading(Tr(L"Software and Fonts in Vaporwave")));
     for (const LicenseEntry& entry : LicenseEntries())

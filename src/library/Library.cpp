@@ -244,7 +244,7 @@ void Library::forgetDeletedTrack(TrackId id) {
   {
     std::scoped_lock const lock(m_mutex);
     m_external.erase(id);
-    if (m_snapshot && m_snapshot->find(id)) {
+    if (m_snapshot && (m_snapshot->find(id) != nullptr)) {
       auto tracks = m_snapshot->tracks;
       std::erase_if(tracks, [id](const Track& track) { return track.id == id; });
       m_snapshot = BuildSnapshot(std::move(tracks), ++m_version);
@@ -257,13 +257,14 @@ void Library::metadataChanged(const Track& track) {
   {
     std::scoped_lock const lock(m_mutex);
     if (m_external.contains(track.id)) m_external[track.id] = track;
-    if (m_snapshot && m_snapshot->find(track.id)) {
+    if (m_snapshot && (m_snapshot->find(track.id) != nullptr)) {
       auto tracks = m_snapshot->tracks;
-      for (auto& item : tracks) if (item.id == track.id) item = track;
+      std::ranges::replace_if(
+          tracks, [&](const Track& item) { return item.id == track.id; }, track);
       m_snapshot = BuildSnapshot(std::move(tracks), ++m_version);
     }
   }
-  rescan(false); // supersede an in-flight scan that may have seen the old file
+  rescan(false);  // supersede an in-flight scan that may have seen the old file
 }
 
 }  // namespace vw

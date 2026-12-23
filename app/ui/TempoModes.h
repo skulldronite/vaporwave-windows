@@ -2,10 +2,11 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 // Tempo presets match both speed and pitch. Split buttons remember a choice per speed family.
-#include <memory>
-#include <cmath>
 #include "library/UserData.h"
 #include "util/I18n.h"
+
+#include <cmath>
+#include <memory>
 
 namespace cr {
 
@@ -25,6 +26,11 @@ void SyncTempoButton(IconButton& button);
 inline constexpr const wchar_t* kTempoNames[] = {TrNoop(L"Slowed"), TrNoop(L"Mellow"),
                                                  TrNoop(L"Rush"), TrNoop(L"Nightcore")};
 vw::Settings::TempoPreset TempoPresetAt(int index);  // -1 is immutable Normal
+// The preset behind a chip in a preset row: Normal sits third, so the chips after it shift by one.
+inline int TempoChipPreset(int chip) {
+  if (chip == 2) return -1;
+  return chip > 2 ? chip - 1 : chip;
+}
 void ApplyTempoPreset(int index);
 void ShowTempoPresetEditor();
 

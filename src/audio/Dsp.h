@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 #include "audio/NetworkSpectrum.h"
+
 #include <atomic>
 #include <cmath>
 #include <vector>
@@ -36,7 +37,7 @@ class SpectrumAnalyzer {
   void push(const float* mono, int n, bool network = false);  // audio thread
   void read(float* out, int count) const;
   uint64_t readNetwork(float* out, int count) const;
-  void decay(float amount);                // audio thread, when nothing is playing
+  void decay(float amount);  // audio thread, when nothing is playing
 
  private:
   void compute();

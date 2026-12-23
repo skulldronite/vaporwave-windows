@@ -10,10 +10,10 @@ vw_require_optimized_release()
 
 if(CMAKE_BUILD_TYPE STREQUAL "Release")
   set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-  add_custom_target(vw_verify_release_optimization ALL
-    COMMAND "${CMAKE_COMMAND}"
-      "-DVW_COMPILE_COMMANDS=${CMAKE_BINARY_DIR}/compile_commands.json"
-      -P "${CMAKE_CURRENT_LIST_DIR}/VaporwaveReleaseChecks.cmake"
+  add_custom_target(
+    vw_verify_release_optimization ALL
+    COMMAND "${CMAKE_COMMAND}" "-DVW_COMPILE_COMMANDS=${CMAKE_BINARY_DIR}/compile_commands.json" -P
+            "${CMAKE_CURRENT_LIST_DIR}/VaporwaveReleaseChecks.cmake"
     COMMENT "Checking Release compiler optimization"
     VERBATIM)
 endif()
@@ -60,6 +60,7 @@ function(vw_apply_project_options target)
   target_link_options(
     ${target}
     PRIVATE
+    /WX # linker warnings stop the build too
     /guard:cf
     /DEBUG # write the .pdb
     $<$<CONFIG:Release>:/OPT:REF>

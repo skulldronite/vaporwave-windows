@@ -11,8 +11,8 @@
 #include "ui/TrackDetails.h"
 #include "ui/TrackList.h"
 #include "ui/TransitionPane.h"
-#include "util/Text.h"
 #include "util/I18n.h"
+#include "util/Text.h"
 
 #include <algorithm>
 #include <cmath>
@@ -203,7 +203,8 @@ void NowPlayingView::Impl::build() {
       queueDrag(from, static_cast<float>(step) * 58, true);
       updateQueue();
       float const top = static_cast<float>(to) * 58;
-      if (top < qScroll->offset()) qScroll->scrollTo(top, false);
+      if (top < qScroll->offset())
+        qScroll->scrollTo(top, false);
       else if (top + 58 > qScroll->offset() + qScroll->bounds().h)
         qScroll->scrollTo(top + 58 - qScroll->bounds().h, false);
       if (auto* moved = dynamic_cast<QueueRow*>(qItems->realized(to))) moved->focusMoveGrip();
@@ -294,10 +295,12 @@ void NowPlayingView::Impl::setTab(int t, bool animate) {
   lyScroll->visible = lyr && L.has && L.synced;
   plainScroll->visible = lyr && L.has && !L.synced;
   lyricsNone->visible = lyr && !L.has;
-  Widget* body = !lyr    ? qScroll.get()
-                 : L.has ? (L.synced ? lyScroll.get() : plainScroll.get())
-                         : lyricsNone.get();
-  static_cast<TransitionPane&>(*panel).selectBody(body, animate);
+  Widget* body = qScroll.get();
+  if (lyr) {
+    body = lyricsNone.get();
+    if (L.has) body = L.synced ? lyScroll.get() : plainScroll.get();
+  }
+  dynamic_cast<TransitionPane&>(*panel).selectBody(body, animate);
   panelTitle->a11y.exposed = !lyr;
   panelTitle->setCount(queueCount(), false);
   geomDirty = true;

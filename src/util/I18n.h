@@ -35,14 +35,14 @@ enum class PluralRule : uint8_t {
 };
 
 struct Language {
-  const char* code;          // "en", "pt-BR", "zh-Hans"
+  const char* code;           // "en", "pt-BR", "zh-Hans"
   const wchar_t* nativeName;  // how its own speakers write it
   const char* englishName;
   PluralRule plural;
   bool rtl;  // written right to left
 };
 
-[[nodiscard]] std::span<const Language> Languages();  // English first, then the others
+[[nodiscard]] std::span<const Language> Languages();     // English first, then the others
 [[nodiscard]] int LanguageIndex(std::string_view code);  // -1 when unknown
 [[nodiscard]] const Language& CurrentLanguage();
 // Makes `code` the language of every Tr / Fmt / TrN from now on. False (and nothing changes) when
@@ -65,8 +65,12 @@ bool SetLanguage(std::string_view code);
 [[nodiscard]] const wchar_t* TrP(const wchar_t* english);
 // Marks a text that is translated later, where it is shown (static tables cannot call Tr when the
 // program starts, before the language is chosen). TrP(table[i]) or Tr(table[i]) does the lookup.
-[[nodiscard]] constexpr const wchar_t* TrNoop(const wchar_t* english) { return english; }
-[[nodiscard]] constexpr const char* TrNoop(const char* english) { return english; }
+[[nodiscard]] constexpr const wchar_t* TrNoop(const wchar_t* english) noexcept {
+  return english;
+}
+[[nodiscard]] constexpr const char* TrNoop(const char* english) noexcept {
+  return english;
+}
 
 namespace i18n_detail {
 std::wstring Format(const std::wstring& text, std::wstring_view english, std::wformat_args args);
@@ -75,11 +79,11 @@ std::string Format(const std::string& text, std::string_view english, std::forma
 
 // Fmt(L"Showing {} of {}", shown, total): the translated sentence with the values in it.
 template <class... Args>
-[[nodiscard]] std::wstring Fmt(std::wstring_view english, Args&&... args) {
+[[nodiscard]] std::wstring Fmt(std::wstring_view english, const Args&... args) {
   return i18n_detail::Format(Tr(english), english, std::make_wformat_args(args...));
 }
 template <class... Args>
-[[nodiscard]] std::string Fmt(std::string_view english, Args&&... args) {
+[[nodiscard]] std::string Fmt(std::string_view english, const Args&... args) {
   return i18n_detail::Format(Tr(english), english, std::make_format_args(args...));
 }
 

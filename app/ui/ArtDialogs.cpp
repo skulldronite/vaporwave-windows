@@ -11,9 +11,9 @@
 #include "ui/Controls.h"
 #include "ui/Icons.h"
 #include "ui/Panels.h"
+#include "util/I18n.h"
 #include "util/Log.h"
 #include "util/Text.h"
-#include "util/I18n.h"
 
 #include <algorithm>
 #include <chrono>

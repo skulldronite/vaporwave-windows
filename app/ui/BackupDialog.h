@@ -11,7 +11,7 @@
 
 namespace cr {
 
-void ShowBackUp();  // asks where to save, then saves
+void ShowBackUp();   // asks where to save, then saves
 void ShowRestore();  // asks for a file, then whether to replace or merge
 
 namespace backup_detail {

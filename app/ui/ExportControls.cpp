@@ -10,8 +10,8 @@
 #include "ui/TempoModes.h"
 #include "ui/TimeEditor.h"
 #include "ui/TrackActions.h"
-#include "util/Text.h"
 #include "util/I18n.h"
+#include "util/Text.h"
 
 #include <cmath>
 #include <format>
@@ -19,7 +19,7 @@
 namespace cr {
 namespace {
 std::wstring Time(double seconds) {
-  int64_t const ms = static_cast<int64_t>(std::llround(seconds * 1000));
+  auto const ms = static_cast<int64_t>(std::llround(seconds * 1000));
   return std::format(L"{}:{:02}.{:03}", ms / 60000, (ms / 1000) % 60, ms % 1000);
 }
 }  // namespace
@@ -39,16 +39,16 @@ void ExportDialog::build() {
   m_processing = std::make_shared<Stack>(true);
   m_processing->cross = Align::Stretch;
   m_processing->spacing = 16;
-  auto source = std::make_shared<Stack>(false);
+  auto const source = std::make_shared<Stack>(false);
   source->spacing = 14;
-  auto image = std::make_shared<ImageView>(10.0f);
+  auto const image = std::make_shared<ImageView>(10.0f);
   image->width = image->height = 112;
   image->noArt = true;
   auto bytes = vw::ReadCoverBytes(m_options.source);
   if (!bytes.empty())
     image->setBitmap(MakeBitmap(H()->gfx(), DecodeImageMemory(bytes.data(), bytes.size(), 112)));
   source->add(image);
-  auto details = std::make_shared<Stack>(true);
+  auto const details = std::make_shared<Stack>(true);
   details->cross = Align::Stretch;
   details->flex = 1;
   details->spacing = 3;
@@ -57,8 +57,8 @@ void ExportDialog::build() {
   details->add(DimLabel(vw::Widen(vw::TechnicalDetails(m_options.source)), 13, 400));
   source->add(details);
   m_processing->add(source);
-  auto note = DimLabel(Tr(L"Save a new copy with playback effects. Your original stays unchanged."),
-                       13, 400);
+  auto const note = DimLabel(
+      Tr(L"Save a new copy with playback effects. Your original stays unchanged."), 13, 400);
   note->style.trim = false;
   m_processing->add(note);
   buildPreview(m_editable);
@@ -93,19 +93,20 @@ void ExportDialog::buildPreview(const std::shared_ptr<Stack>& content) {
       SwitchRow(Tr(L"Trim Audio"), Tr(L"Choose the part to keep."), false, [this](bool on) {
         if (!m_busy) setTrim(on);
       }));
-  auto loop = SwitchRow(Tr(L"Loop Selection"), Tr(L"Repeat the selected region during preview."),
-                        false, [this](bool on) { m_loop = on; });
+  auto const loop =
+      SwitchRow(Tr(L"Loop Selection"), Tr(L"Repeat the selected region during preview."), false,
+                [this](bool on) { m_loop = on; });
   m_loopReveal = std::make_shared<Reveal>(loop);
   content->add(m_loopReveal);
   content->add(m_wave);
-  auto zoom = std::make_shared<ExportChoices>(
+  auto const zoom = std::make_shared<ExportChoices>(
       std::vector<std::wstring>{Tr(L"Full Track"), L"2x", L"4x", L"8x"}, [this](int i) {
-        m_wave->setZoom(static_cast<double>(1 << i));
+        m_wave->setZoom(static_cast<double>(1U << static_cast<unsigned>(i)));
         invalidate();
       });
   zoom->select(0);
 
-  auto row = std::make_shared<Stack>(false);
+  auto const row = std::make_shared<Stack>(false);
   m_previewRow = row;
   row->spacing = 6;
   row->cross = Align::Center;
@@ -126,7 +127,7 @@ void ExportDialog::buildPreview(const std::shared_ptr<Stack>& content) {
   m_copyReveal = std::make_shared<Reveal>(m_playCopy);
   m_copyReveal->width = 96;
   row->add(m_copyReveal);
-  auto volume = std::make_shared<Slider>();
+  auto const volume = std::make_shared<Slider>();
   volume->width = 80;
   volume->animateClicks = true;
   volume->setValue(m_volume);
@@ -151,21 +152,21 @@ void ExportDialog::buildPreview(const std::shared_ptr<Stack>& content) {
   };
   row->add(volume);
 
-  auto trim = std::make_shared<Stack>(false);
+  auto const trim = std::make_shared<Stack>(false);
   m_trimRow = trim;
   trim->cross = Align::Center;
   trim->spacing = 8;
   for (int i = 0; i < 2; ++i) {
-    auto field = std::make_shared<TextInput>(L"m:ss.mmm");
+    auto const field = std::make_shared<TextInput>(L"m:ss.mmm");
     field->searchIcon = false;
     field->centered = true;
     field->height = 36;
     field->width = 100;
     field->a11y.name = i == 0 ? Tr(L"Trim Start") : Tr(L"Trim End");
-    field->padActivate = [this, weak = std::weak_ptr<TextInput>(field)](
-                             std::shared_ptr<Widget> parent) {
-      if (auto const target = weak.lock()) ShowTimeEditor(target, parent, m_wave->duration);
-    };
+    field->padActivate =
+        [this, weak = std::weak_ptr<TextInput>(field)](const std::shared_ptr<Widget>& parent) {
+          if (auto const target = weak.lock()) ShowTimeEditor(target, parent, m_wave->duration);
+        };
     field->onSubmit = [this](const std::wstring&) { readRange(); };
     field->onChange = [this](const std::wstring&) { readRange(false); };
     if (i == 0)
@@ -173,32 +174,33 @@ void ExportDialog::buildPreview(const std::shared_ptr<Stack>& content) {
     else
       m_end = field;
     if (i == 1) trim->add(std::make_shared<Spacer>(0.0f, 0.0f, 1.0f));
-    auto column = std::make_shared<Stack>(true);
+    auto const column = std::make_shared<Stack>(true);
     column->spacing = 4;
-    auto label = DimLabel(i == 0 ? Tr(L"Start") : Tr(L"End"), 12, 500);
+    auto const label = DimLabel(i == 0 ? Tr(L"Start") : Tr(L"End"), 12, 500);
     label->style.align = DWRITE_TEXT_ALIGNMENT_CENTER;
     label->width = 100;
     column->add(label);
     column->add(field);
     if (i == 0) trim->add(column);
-    auto set = std::make_shared<Button>(i == 0 ? Tr(L"Set Start") : Tr(L"Set End"), [this, i] {
-      leaveCopy();
-      double const at = m_device ? m_preview->position() : m_wave->position;
-      if (i == 0)
-        range(at, m_options.end);
-      else
-        range(m_options.start, at);
-    });
+    auto const set =
+        std::make_shared<Button>(i == 0 ? Tr(L"Set Start") : Tr(L"Set End"), [this, i] {
+          leaveCopy();
+          double const at = m_device ? m_preview->position() : m_wave->position;
+          if (i == 0)
+            range(at, m_options.end);
+          else
+            range(m_options.start, at);
+        });
     set->tooltip = Tr(L"Use the preview playhead");
     set->margin.t = 20;
     trim->add(set);
     if (i == 1) trim->add(column);
   }
-  auto trimBody = std::make_shared<Stack>(true);
+  auto const trimBody = std::make_shared<Stack>(true);
   trimBody->cross = Align::Stretch;
   trimBody->spacing = 6;
   trimBody->add(trim);
-  auto help = DimLabel(Tr(L"Drag the handles or enter trim times as m:ss.mmm."), 12, 400);
+  auto const help = DimLabel(Tr(L"Drag the handles or enter trim times as m:ss.mmm."), 12, 400);
   help->style.align = DWRITE_TEXT_ALIGNMENT_CENTER;
   trimBody->add(help);
   m_trimReveal = std::make_shared<Reveal>(trimBody);
@@ -225,7 +227,7 @@ void ExportDialog::buildProcessing(const std::shared_ptr<Stack>& content) {
   const wchar_t* names[] = {TrP(L"Slowed"), TrP(L"Mellow"),    TrP(L"Normal"),
                             TrP(L"Rush"),   TrP(L"Nightcore"), TrP(L"Custom")};
   for (int i = 0; i < 6; ++i) {
-    auto button = std::make_shared<PresetButton>(names[i], [this, i] { preset(i); });
+    auto const button = std::make_shared<PresetButton>(names[i], [this, i] { preset(i); });
     if (i == 3) {
       content->add(choices);
       choices = std::make_shared<PresetRow>();
@@ -236,7 +238,7 @@ void ExportDialog::buildProcessing(const std::shared_ptr<Stack>& content) {
     m_presets.push_back(button);
   }
   content->add(choices);
-  auto format = [](double x) { return std::format(L"{:.2f}x", x); };
+  auto const format = [](double x) { return std::format(L"{:.2f}x", x); };
   m_speed =
       std::make_shared<SliderRow>(L"\xE916", Tr(L"Speed"), .5, 2, .05, 1, format, [this](double x) {
         values(static_cast<float>(x),

@@ -6,6 +6,7 @@
 #include "util/I18n.h"
 
 #include <atomic>
+#include <cstdint>
 #include <filesystem>
 #include <functional>
 #include <optional>
@@ -14,8 +15,8 @@
 #include <vector>
 
 namespace vw {
-enum class ExportFormat { Flac, Wave, Mp3 };
-enum class ExportVariant { Automatic, Slowed, SpedUp, Custom };
+enum class ExportFormat : uint8_t { Flac, Wave, Mp3 };
+enum class ExportVariant : uint8_t { Automatic, Slowed, SpedUp, Custom };
 struct ExportOptions {
   Track source;
   std::filesystem::path destination;
@@ -27,7 +28,7 @@ struct ExportOptions {
   double start = 0, end = 0;
   int mp3Quality = 0;  // 0: VBR V2, 1: CBR 320, 2: VBR V5
   int mp3Bitrate = 320;
-  int bits = 24;       // WAV/FLAC: 16 or 24
+  int bits = 24;  // WAV/FLAC: 16 or 24
 };
 struct ExportProgress {
   std::atomic<bool> cancel{false};
@@ -44,9 +45,10 @@ struct ExportResult {
 };
 class Mp3ProtectionError : public std::runtime_error {
  public:
-  Mp3ProtectionError() : std::runtime_error(
-      Tr("This MP3 needs more peak correction than the transparent export limit allows. "
-      "Save as FLAC to keep your processed audio, or return to editing.")) {}
+  Mp3ProtectionError()
+      : std::runtime_error(
+            Tr("This MP3 needs more peak correction than the transparent export limit allows. "
+               "Save as FLAC to keep your processed audio, or return to editing.")) {}
 };
 bool CanExportAudio(const Track& track);
 uint32_t ExportSampleRate(const ExportOptions& options);
@@ -57,7 +59,9 @@ using ExportSink = std::function<void(std::span<const float>)>;
 void RenderExport(const ExportOptions& options, ExportProgress& progress, const ExportSink& sink,
                   size_t processingBlockFrames = 1024);
 ExportResult SaveAudioCopy(const ExportOptions& options, ExportProgress& progress);
-struct ExportEnvelope { std::vector<float> peaks, energy; };
+struct ExportEnvelope {
+  std::vector<float> peaks, energy;
+};
 using ExportEnvelopeUpdate = std::function<void(const ExportEnvelope&)>;
 ExportEnvelope ReadExportWaveform(const Track& track, const std::atomic<bool>& cancel,
                                   const ExportEnvelopeUpdate& update = {});

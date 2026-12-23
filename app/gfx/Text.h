@@ -48,8 +48,8 @@ class TextEngine {
 
  private:
   IDWriteTextFormat* format(const TextStyle& s);
-  void adaptToMirroredScreen(IDWriteTextLayout& l, const std::wstring& text,
-                             const TextStyle& style);
+  static void adaptToMirroredScreen(IDWriteTextLayout& l, const std::wstring& text,
+                                    const TextStyle& style);
   // The text locale follows the app language: it picks the right Han glyph shapes (Japanese,
   // Chinese, Korean) and the right fallback font for scripts Segoe UI lacks. A new language drops
   // every cached format and layout.

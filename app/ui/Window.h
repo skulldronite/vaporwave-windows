@@ -8,9 +8,9 @@
 #include "gfx/Text.h"
 #include "ui/Automation.h"
 #include "ui/Caption.h"
+#include "ui/InputNavigation.h"
 #include "ui/ThemeFade.h"
 #include "ui/Widget.h"
-#include "ui/InputNavigation.h"
 #include "util/I18n.h"
 
 #include <oleidl.h>
@@ -140,9 +140,8 @@ class Window : public Host, public UiaHost {
   void unregisterEdit(HWND e) override { m_edits.erase(e); }
   [[nodiscard]] bool controllerConnected() const override { return m_padIndex >= 0; }
   void setPadBindings(const vw::PadBindings& bindings) override { m_padBindings = bindings; }
-  [[nodiscard]] vw::PadBindings padBindings() const override { return m_padBindings; }
-  void capturePadButton(std::function<void(vw::PadButton)> capture) override {
-    m_padCapture = std::move(capture);
+  void capturePadButton(const std::function<void(vw::PadButton)>& handler) override {
+    m_padCapture = handler;
   }
 
  private:
@@ -164,7 +163,7 @@ class Window : public Host, public UiaHost {
   // A client pixel as the widgets see it: in a right-to-left language the whole window is drawn
   // mirrored, so the pointer is mirrored back before it is matched with the widgets.
   [[nodiscard]] Point fromClient(long x, long y) const {
-    float mirrored = static_cast<float>(x);
+    auto mirrored = static_cast<float>(x);
     if (vw::CurrentLanguage().rtl) {
       RECT pixels{};
       GetClientRect(m_hwnd, &pixels);
@@ -232,8 +231,8 @@ class Window : public Host, public UiaHost {
   bool m_dirty = true, m_layoutDirty = true, m_animating = false, m_inSizeLoop = false,
        m_trackingNc = false, m_trackingClient = false;
   uint32_t m_gfxGen = 0;
-  int m_exitCode = 0;  // the value the message loop was told to quit with
-  double m_wakeAt = 0;  // when a paced animation wants its next frame (NowMs); 0: none
+  int m_exitCode = 0;                // the value the message loop was told to quit with
+  double m_wakeAt = 0;               // when a paced animation wants its next frame (NowMs); 0: none
   std::vector<double> m_frameTimes;  // for the HUD
   std::shared_ptr<class BenchBar> m_bench;
   std::vector<std::shared_ptr<Widget>> m_pages;

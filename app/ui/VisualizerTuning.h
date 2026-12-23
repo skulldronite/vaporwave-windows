@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #pragma once
 #include "library/VisualizerSettings.h"
+
 #include <memory>
 namespace cr {
 class Widget;

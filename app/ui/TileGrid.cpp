@@ -3,6 +3,7 @@
 #include "ui/TileGrid.h"
 
 #include <algorithm>
+#include <utility>
 #include <vector>
 
 namespace cr {
@@ -23,15 +24,17 @@ float TileGrid::flow(float w, bool place) {
     }
     if (place)
       for (size_t i = 0; i < row.size(); ++i)
-        row[i]->arrange(Rect{.x = static_cast<float>(i) * (columnWidth + hGap), .y = y,
-                             .w = columnWidth, .h = height});
+        row[i]->arrange(Rect{.x = static_cast<float>(i) * (columnWidth + hGap),
+                             .y = y,
+                             .w = columnWidth,
+                             .h = height});
     y += height + vGap;
     row.clear();
   };
   for (auto const& kid : m_kids) {
     if (!kid->visible) continue;
     row.push_back(kid.get());
-    if (static_cast<int>(row.size()) == columns) finishRow();
+    if (std::cmp_equal(row.size(), columns)) finishRow();
   }
   if (!row.empty()) finishRow();
   return std::max(0.0f, y - vGap);

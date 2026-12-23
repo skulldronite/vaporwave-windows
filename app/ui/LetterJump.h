@@ -6,5 +6,5 @@
 #include "ui/Scroll.h"
 
 namespace cr {
-void ShowLetterJump(std::shared_ptr<ScrollView> scroll);
+void ShowLetterJump(const std::shared_ptr<ScrollView>& scroll);
 }  // namespace cr

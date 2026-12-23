@@ -3,9 +3,9 @@
 #include "app/Controller.h"
 
 #include "library/TagReader.h"
+#include "util/I18n.h"
 #include "util/Log.h"
 #include "util/Text.h"
-#include "util/I18n.h"
 
 #include <algorithm>
 #include <random>
@@ -23,27 +23,37 @@ void Controller::metadataChanged(const Track& track) {
     cur = track;
     lyrics = LoadLyrics(cur);
     ++trackSerial;
-    if (m_smtc) m_smtc->setTrack(cur, ReadCoverBytes(cur));
+    if (m_smtc != nullptr) m_smtc->setTrack(cur, ReadCoverBytes(cur));
   }
 }
 
 void Controller::trackDeleted(const Track& track, bool resume) {
   bool const wasCurrent = hasCur && cur.id == track.id;
-  lib.forgetDeletedTrack(track.id); snap = lib.snapshot(); ++libSerial;
+  lib.forgetDeletedTrack(track.id);
+  snap = lib.snapshot();
+  ++libSerial;
   for (int i = queue.size(); i-- > 0;)
     if (queue.items()[static_cast<size_t>(i)].id == track.id) queue.remove(i);
   ++queueSerial;
-  user.favourites.erase(track.id); user.stats.erase(track.id); user.removeRecent(track.path);
+  user.favourites.erase(track.id);
+  user.stats.erase(track.id);
+  user.removeRecent(track.path);
   for (auto& playlist : user.playlists) {
     std::erase(playlist.tracks, track.id);
     if (playlist.coverTrack == track.id) playlist.coverTrack = 0;
   }
   if (user.settings.lastTrackId == track.id) {
-    user.settings.lastTrackId = 0; user.settings.lastTrackPath.clear();
+    user.settings.lastTrackId = 0;
+    user.settings.lastTrackPath.clear();
     user.settings.lastPositionSec = 0;
   }
   notifyUserChanged();
-  if (wasCurrent) { if (queue.empty()) clearCurrent(); else loadCurrent(resume); }
+  if (wasCurrent) {
+    if (queue.empty())
+      clearCurrent();
+    else
+      loadCurrent(resume);
+  }
 }
 
 Controller::Controller() = default;
@@ -80,7 +90,7 @@ void Controller::applySettingsToEngine() {
   audio.setVolume(s.volume);
   audio.setSpeed(s.speed);
   audio.setPitch(s.pitch);
-  audio.setProtectionSettings(s.protection());
+  audio.setProtectionSettings(vw::Settings::protection());
   audio.setEqEnabled(s.eqEnabled);
   for (int i = 0; i < AudioEngine::kEqBands; ++i)
     audio.setEqGain(i, s.eqGains[static_cast<size_t>(i)]);
@@ -306,10 +316,11 @@ void Controller::tick(double dt) {
       m_lastProtectionFrames = frames;
     }
   }
-  audio.setProtectionSettings(user.settings.protection());
+  audio.setProtectionSettings(vw::Settings::protection());
   if (std::exchange(m_warnUnsaved, false))  // here, once the window can show it
-    toast(Tr("Your settings file is in use by another program, so changes will not be saved. "
-             "Restart Vaporwave to try again."));
+    toast(
+        Tr("Your settings file is in use by another program, so changes will not be saved. "
+           "Restart Vaporwave to try again."));
   creditPlayback();  // account for delivered audio before advancing an ended queue occurrence
   if (m_smtc != nullptr) {
     MediaCommand const c = m_smtc->poll();

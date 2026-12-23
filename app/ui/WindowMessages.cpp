@@ -8,8 +8,8 @@
 #include "ui/Controls.h"
 #include "ui/Scroll.h"
 #include "ui/TextInput.h"
-#include "ui/WindowInternal.h"
 #include "ui/WindowIcons.h"
+#include "ui/WindowInternal.h"
 #include "util/File.h"
 #include "util/Log.h"
 #include "util/Text.h"
@@ -87,15 +87,17 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_POINTERUP: {
       UINT32 const id = GET_POINTERID_WPARAM(w);
       POINTER_INFO info{};
-      if (!GetPointerInfo(id, &info) || info.pointerType != PT_TOUCH) break;
+      if ((GetPointerInfo(id, &info) == 0) || info.pointerType != PT_TOUCH) break;
       if (m != WM_POINTERDOWN && (!m_touch.active || m_touch.id != id)) return 0;
       if (m == WM_POINTERDOWN && m_touch.active) return 0;
       POINT pt = info.ptPixelLocation;
       ScreenToClient(h, &pt);
-      touchEvent(m == WM_POINTERDOWN ? PointerEvent::Down :
-                 m == WM_POINTERUP ? PointerEvent::Up : PointerEvent::Move,
-                 fromClient(pt.x, pt.y),
-                 (info.pointerFlags & POINTER_FLAG_CANCELED) != 0);
+      auto phase = PointerEvent::Move;
+      if (m == WM_POINTERDOWN)
+        phase = PointerEvent::Down;
+      else if (m == WM_POINTERUP)
+        phase = PointerEvent::Up;
+      touchEvent(phase, fromClient(pt.x, pt.y), (info.pointerFlags & POINTER_FLAG_CANCELED) != 0);
       if (m == WM_POINTERDOWN && m_touch.active) m_touch.id = id;
       return 0;
     }
@@ -106,7 +108,11 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
       cancelTouch();
       break;
     case WM_ACTIVATEAPP:
-      if (!w) { cancelTouch(); m_padReady = false; m_padRepeat.reset(); }
+      if (w == 0u) {
+        cancelTouch();
+        m_padReady = false;
+        m_padRepeat.reset();
+      }
       break;
     case WM_NCCALCSIZE:
       if (w != 0u) {  // our title bar: the client area is the whole window
@@ -186,10 +192,7 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
         TrackMouseEvent(&t);
         m_trackingClient = true;
       }
-      pointerEvent(
-          PointerEvent::Move,
-          fromClient(GET_X_LPARAM(l), GET_Y_LPARAM(l)),
-          0);
+      pointerEvent(PointerEvent::Move, fromClient(GET_X_LPARAM(l), GET_Y_LPARAM(l)), 0);
       return 0;
     case WM_MOUSELEAVE:
       m_trackingClient = false;
@@ -199,40 +202,27 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_LBUTTONDOWN:
       m_controllerFocus = false;
       m_kbFocus = false;
-      pointerEvent(
-          PointerEvent::Down,
-          fromClient(GET_X_LPARAM(l), GET_Y_LPARAM(l)),
-          1);
+      pointerEvent(PointerEvent::Down, fromClient(GET_X_LPARAM(l), GET_Y_LPARAM(l)), 1);
       return 0;
     case WM_LBUTTONUP:
-      pointerEvent(
-          PointerEvent::Up,
-          fromClient(GET_X_LPARAM(l), GET_Y_LPARAM(l)),
-          1);
+      pointerEvent(PointerEvent::Up, fromClient(GET_X_LPARAM(l), GET_Y_LPARAM(l)), 1);
       return 0;
     case WM_RBUTTONDBLCLK:
     case WM_RBUTTONDOWN:
-      pointerEvent(
-          PointerEvent::Down,
-          fromClient(GET_X_LPARAM(l), GET_Y_LPARAM(l)),
-          2);
+      pointerEvent(PointerEvent::Down, fromClient(GET_X_LPARAM(l), GET_Y_LPARAM(l)), 2);
       return 0;
     case WM_RBUTTONUP:
-      pointerEvent(
-          PointerEvent::Up,
-          fromClient(GET_X_LPARAM(l), GET_Y_LPARAM(l)),
-          2);
+      pointerEvent(PointerEvent::Up, fromClient(GET_X_LPARAM(l), GET_Y_LPARAM(l)), 2);
       return 0;
     case WM_MOUSEWHEEL: {
       POINT pt{.x = GET_X_LPARAM(l), .y = GET_Y_LPARAM(l)};
       ScreenToClient(h, &pt);
-      pointerEvent(PointerEvent::Wheel,
-                   fromClient(pt.x, pt.y), 0,
+      pointerEvent(PointerEvent::Wheel, fromClient(pt.x, pt.y), 0,
                    GET_WHEEL_DELTA_WPARAM(w) / static_cast<float>(WHEEL_DELTA));
       return 0;
     }
     case WM_CAPTURECHANGED:
-      if (m_capture) {
+      if (m_capture != nullptr) {
         Widget* const previous = m_capture;
         m_capture = nullptr;
         PointerEvent cancelled;
@@ -254,8 +244,7 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
       }
       POINT pt{.x = GET_X_LPARAM(l), .y = GET_Y_LPARAM(l)};
       ScreenToClient(h, &pt);
-      pointerEvent(PointerEvent::Move,
-                   fromClient(pt.x, pt.y), 0);
+      pointerEvent(PointerEvent::Move, fromClient(pt.x, pt.y), 0);
       break;
     }
     case WM_NCMOUSELEAVE:
@@ -292,7 +281,7 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
       e.shift = GetKeyState(VK_SHIFT) < 0;
       e.ctrl = GetKeyState(VK_CONTROL) < 0;
       e.alt = GetKeyState(VK_MENU) < 0;
-      e.repeat = (l & (LPARAM{1} << 30)) != 0;
+      e.repeat = (static_cast<ULONG_PTR>(l) & (ULONG_PTR{1} << 30U)) != 0;
       hideTip();
       for (Widget* owner = m_focus; owner != nullptr; owner = owner->parent())
         if (owner->captureKey(e)) return 0;
@@ -307,8 +296,7 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
         return 0;
       }
       if (e.vk == VK_SPACE || e.vk == VK_RETURN) m_kbFocus = true;
-      bool const arrow = e.vk == VK_LEFT || e.vk == VK_RIGHT ||
-                         e.vk == VK_UP || e.vk == VK_DOWN;
+      bool const arrow = e.vk == VK_LEFT || e.vk == VK_RIGHT || e.vk == VK_UP || e.vk == VK_DOWN;
       if (m_popups.empty() && !arrow && e.vk != VK_TAB && e.vk != VK_RETURN &&
           dynamic_cast<TextInput*>(m_focus) == nullptr && onKey && onKey(e))
         return 0;
@@ -317,7 +305,8 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
           (e.vk == VK_UP || e.vk == VK_DOWN)) {
         for (Widget* ancestor = m_focus->parent(); ancestor != nullptr;
              ancestor = ancestor->parent())
-          if (auto* scroll = dynamic_cast<ScrollView*>(ancestor); scroll && scroll->key(e))
+          if (auto* scroll = dynamic_cast<ScrollView*>(ancestor);
+              (scroll != nullptr) && scroll->key(e))
             return 0;
       }
       if (m_popups.empty() && onKey && onKey(e)) return 0;

@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstddef>
 #include <numbers>
 #include <numeric>
 #include <random>
@@ -107,7 +108,7 @@ void EqualizerResponse() {
 void SpectrumBoundsAndDecay() {
   SpectrumAnalyzer spectrum;
   spectrum.init(48000);
-  std::array<float, SpectrumAnalyzer::kFft * 2> signal{};
+  std::array<float, static_cast<size_t>(SpectrumAnalyzer::kFft * 2)> signal{};
   for (size_t i = 0; i < signal.size(); ++i)
     signal[i] =
         static_cast<float>(std::sin(2 * std::numbers::pi * 1000 * static_cast<double>(i) / 48000));

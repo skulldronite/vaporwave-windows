@@ -6,8 +6,8 @@
 
 #include <windows.h>
 #include <shlwapi.h>
-#include <wrl/client.h>
 #include <xmllite.h>
+#include <wrl/client.h>
 
 #include <format>
 
@@ -15,7 +15,7 @@ namespace vw {
 namespace {
 using Microsoft::WRL::ComPtr;
 
-constexpr uintmax_t kLargestFile = 512u << 20;
+constexpr uintmax_t kLargestFile = 512u << 20U;
 constexpr size_t kDeepest = 16;
 
 bool Failed(HRESULT result, const char* step, std::string& error) {
@@ -37,8 +37,8 @@ HRESULT WriteNode(IXmlWriter* writer, const XmlNode& node) {
   HRESULT result = writer->WriteStartElement(nullptr, Clean(node.name).c_str(), nullptr);
   for (auto const& [key, value] : node.attributes)
     if (SUCCEEDED(result))
-      result = writer->WriteAttributeString(nullptr, Clean(key).c_str(), nullptr,
-                                            Clean(value).c_str());
+      result =
+          writer->WriteAttributeString(nullptr, Clean(key).c_str(), nullptr, Clean(value).c_str());
   if (SUCCEEDED(result) && !node.text.empty())
     result = writer->WriteString(Clean(node.text).c_str());
   for (auto const& child : node.children)

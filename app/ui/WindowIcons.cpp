@@ -5,6 +5,8 @@
 #include "IconResources.h"
 #include "util/Log.h"
 
+#include <algorithm>
+#include <iterator>
 #include <vector>
 
 namespace cr {
@@ -15,18 +17,31 @@ struct IconEntry {
   HICON icon;
 };
 struct IconCache {
+  IconCache() = default;
+  IconCache(const IconCache&) = delete;
+  IconCache& operator=(const IconCache&) = delete;
+  IconCache(IconCache&&) = delete;
+  IconCache& operator=(IconCache&&) = delete;
   std::vector<IconEntry> entries;
   ~IconCache() {
-    for (auto const& entry : entries) DestroyIcon(entry.icon);
+    for (auto const& entry : entries)
+      DestroyIcon(entry.icon);
   }
   HICON load(HINSTANCE instance, int resource, int width, int height) {
-    for (auto const& entry : entries)
-      if (entry.instance == instance && entry.resource == resource &&
-          entry.width == width && entry.height == height) return entry.icon;
+    auto const cached = std::ranges::find_if(entries, [&](auto const& entry) {
+      return entry.instance == instance && entry.resource == resource && entry.width == width &&
+             entry.height == height;
+    });
+    if (cached != std::end(entries)) return cached->icon;
     // LR_SHARED can return the first cached size instead of the requested DPI size.
-    auto icon = static_cast<HICON>(LoadImageW(instance, MAKEINTRESOURCEW(resource), IMAGE_ICON,
-                                            width, height, 0));
-    if (icon != nullptr) entries.push_back({instance, resource, width, height, icon});
+    auto* icon = static_cast<HICON>(
+        LoadImageW(instance, MAKEINTRESOURCEW(resource), IMAGE_ICON, width, height, 0));
+    if (icon != nullptr)
+      entries.push_back({.instance = instance,
+                         .resource = resource,
+                         .width = width,
+                         .height = height,
+                         .icon = icon});
     return icon;
   }
 };
@@ -34,7 +49,7 @@ struct IconCache {
 
 void ApplyWindowIcons(HWND window, bool dark) {
   if (window == nullptr) return;
-  auto const instance = reinterpret_cast<HINSTANCE>(GetWindowLongPtrW(window, GWLP_HINSTANCE));
+  auto* const instance = reinterpret_cast<HINSTANCE>(GetWindowLongPtrW(window, GWLP_HINSTANCE));
   UINT const dpi = GetDpiForWindow(window);
   int const resource = dark ? VW_ICON_DARK : VW_ICON_LIGHT;
   thread_local IconCache cache;
@@ -42,8 +57,8 @@ void ApplyWindowIcons(HWND window, bool dark) {
     return cache.load(instance, resource, GetSystemMetricsForDpi(widthMetric, dpi),
                       GetSystemMetricsForDpi(heightMetric, dpi));
   };
-  HICON const large = load(SM_CXICON, SM_CYICON);
-  HICON const smallIcon = load(SM_CXSMICON, SM_CYSMICON);
+  auto const* const large = load(SM_CXICON, SM_CYICON);
+  auto const* const smallIcon = load(SM_CXSMICON, SM_CYSMICON);
   if (large == nullptr || smallIcon == nullptr) {
     vw::Log("window: theme icon resource {} could not be loaded", resource);
     return;  // Keep the previous working icon if resources are unavailable.

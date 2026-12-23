@@ -2,12 +2,13 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/Intro.h"
 
-#include "util/Log.h"
 #include "util/I18n.h"
+#include "util/Log.h"
 
 #include <algorithm>
 #include <cmath>
 #include <new>
+#include <numbers>
 #include <utility>
 
 namespace cr {
@@ -29,7 +30,7 @@ float Ease(float x) {
 float Brightness(float seconds) {
   // One shallow shimmer, with zero slope at both ends and no dark flashes.
   float const phase = std::clamp((seconds - 1.1f) / 0.225f, 0.0f, 1.0f);
-  float const wave = std::sin(phase * 3.14159265f);
+  float const wave = std::sin(phase * std::numbers::pi_v<float>);
   return 1.0f - 0.08f * wave * wave;
 }
 ComPtr<ID2D1PathGeometry> Trace(const intro_detail::Lettering& word, float progress) {
@@ -129,11 +130,11 @@ void Intro::paint(Painter& painter) {
   // unnecessary GPU work. Reuse the finished lettering picture through the handoff.
   painter.pushOpacity(1 - fade, localBounds());
   m_letterCache.paint(painter, {.w = m_bounds.w, .h = m_bounds.h}, seconds >= 1.325f,
-                      [this, seconds](Painter& target) { paintLettering(target, seconds); });
+                      [this, seconds](const Painter& target) { paintLettering(target, seconds); });
   painter.popOpacity();
   invalidate();
 }
-void Intro::paintLettering(Painter& painter, float seconds) {
+void Intro::paintLettering(const Painter& painter, float seconds) {
   auto const geometry = Trace(m_word, Ease(seconds / 1.1f));
   if (geometry == nullptr) {
     finish();

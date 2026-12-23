@@ -30,7 +30,7 @@ ComPtr<IWICImagingFactory> Factory() {
 
 // No cover or picked photo needs more than this once decoded; a broken or hostile file that claims
 // to is refused before the memory is asked for.
-constexpr UINT kMaxDecodedBytes = 256u << 20;
+constexpr UINT kMaxDecodedBytes = 256u << 20U;
 
 // A JPEG decoder can produce a picture 1/2, 1/4 or 1/8 the size directly (the inverse transform
 // simply works on fewer coefficients), which skips most of a full-size decode. Returns the
@@ -50,7 +50,8 @@ ComPtr<IWICBitmapSource> DecodeReduced(IWICImagingFactory* f, IWICBitmapFrameDec
     ComPtr<IWICBitmap> bmp;
     if (FAILED(f->CreateBitmap(rw, rh, format, WICBitmapCacheOnLoad, &bmp))) return nullptr;
     ComPtr<IWICBitmapLock> lock;
-    WICRect const all{0, 0, static_cast<INT>(rw), static_cast<INT>(rh)};
+    WICRect const all{
+        .X = 0, .Y = 0, .Width = static_cast<INT>(rw), .Height = static_cast<INT>(rh)};
     UINT stride = 0, size = 0;
     BYTE* data = nullptr;
     if (FAILED(bmp->Lock(&all, WICBitmapLockWrite, &lock)) || FAILED(lock->GetStride(&stride)) ||

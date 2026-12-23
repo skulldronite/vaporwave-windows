@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "TestSupport.h"
-
 #include "library/AudioHash.h"
 #include "library/Backup.h"
 #include "util/Text.h"
@@ -21,7 +20,8 @@ Settings Changed() {
   s.colorKind[0] = 1;
   s.colorKind[1] = 2;
   for (int m = 0; m < 2; ++m)
-    for (int i = 0; i < 3; ++i) s.customRgb[m][i] = static_cast<float>(10 + m * 3 + i) / 255.f;
+    for (int i = 0; i < 3; ++i)
+      s.customRgb[m][i] = static_cast<float>(10 + m * 3 + i) / 255.f;
   s.artColors = false;
   s.barArtColors = true;
   s.skipSplash = true;
@@ -34,9 +34,10 @@ Settings Changed() {
   s.shuffle = true;
   s.repeatMode = 2;
   for (size_t i = 0; i < s.tempoPresets.size(); ++i)
-    s.tempoPresets[i] = {0.6f + 0.1f * static_cast<float>(i), 0.7f};
+    s.tempoPresets[i] = {.speed = 0.6f + 0.1f * static_cast<float>(i), .pitch = 0.7f};
   s.eqEnabled = true;
-  for (size_t i = 0; i < s.eqGains.size(); ++i) s.eqGains[i] = static_cast<float>(i) - 4.5f;
+  for (size_t i = 0; i < s.eqGains.size(); ++i)
+    s.eqGains[i] = static_cast<float>(i) - 4.5f;
   s.fxVisualizerExpanded = true;
   s.visualizerGradients = false;
   s.visualizer.enabled = true;
@@ -46,7 +47,14 @@ Settings Changed() {
   for (auto* set : {&s.visualizer.profiles, &s.visualizer.previous})
     for (auto& preset : *set) {
       preset.bars = 2;
-      for (auto& v : preset.views) v = {120, 2, 40, 90, 5, 6, 7, 3};
+      std::ranges::fill(preset.views, decltype(preset.views)::value_type{.height = 120,
+                                                                         .variation = 2,
+                                                                         .rise = 40,
+                                                                         .fall = 90,
+                                                                         .flutter = 5,
+                                                                         .fullness = 6,
+                                                                         .blend = 7,
+                                                                         .width = 3});
     }
   for (size_t a = 0; a < kShortcutActions; ++a)
     s.shortcuts[a] = {{.key = static_cast<uint32_t>('A' + a), .ctrl = true, .shift = true}};
@@ -62,33 +70,37 @@ void EverySettingSurvives() {
   for (size_t i = 0; i < usual.size(); ++i)
     Check(usual[i].second != changed[i].second, "not changed by the test: " + usual[i].first);
   Settings restored;
-  for (auto const& [name, value] : changed) ApplySetting(restored, name, value);
+  for (auto const& [name, value] : changed)
+    ApplySetting(restored, name, value);
   auto const again = CaptureSettings(restored);
   for (size_t i = 0; i < again.size(); ++i)
     Check(again[i].second == changed[i].second, "did not read back: " + again[i].first);
-  for (auto const& [name, value] : usual) ApplySetting(restored, name, "nonsense");
+  for (auto const& [name, value] : usual)
+    ApplySetting(restored, name, "nonsense");
   Check(CaptureSettings(restored) == again, "unreadable values change nothing");
 }
 
-Backup Sample() {
-  Backup b;
+void FillSample(Backup& b) {
   b.settings = CaptureSettings(Changed());
-  b.folders = {"C:\\Music", "\\\\nas\\songs & more <1>"};
+  b.folders = {"C:\\Music", R"(\\nas\songs & more <1>)"};
   b.eqPresets = {{.name = "Mine \"best\"", .gains = {1, -2, 3, 0, 0, 0, 0, 0, 0, 12}}};
-  b.songs[11] = {"C:\\Music\\ünï.mp3", "abc123", 215.5};
-  b.songs[22] = {"C:\\Music\\b.flac", "", 90};
+  b.songs[11] = {.path = "C:\\Music\\ünï.mp3", .hash = "abc123", .seconds = 215.5};
+  b.songs[22] = {.path = "C:\\Music\\b.flac", .hash = "", .seconds = 90};
   b.favourites = {11, 22};
-  b.playlists = {{.name = "Road", .tracks = {22, 11}, .coverTrack = 11},
-                 {.name = "Art", .picture = std::string("\x89PNG\0\x01\x02", 7)}};
+  b.playlists = {{.name = "Road", .tracks = {22, 11}, .coverTrack = 11, .picture = {}},
+                 {.name = "Art",
+                  .tracks = {},
+                  .coverTrack = 0,
+                  .picture = std::string("\x89PNG\0\x01\x02", 7)}};
   b.stats[11] = {.count = 7, .last = 1700000000};
   b.recents = {{.path = "D:\\x.wav", .title = "x", .openedAt = 5, .sizeBytes = 99}};
   b.searchHistory = {"night", "  spaced  "};
-  return b;
 }
 
 void FileRoundTrip() {
   auto const file = TestPath("backup.xml");
-  Backup const in = Sample();
+  Backup in;
+  FillSample(in);
   std::string error;
   Check(WriteBackupFile(file, in, error), "written: " + error);
   std::string const text = ReadText(file);
@@ -105,10 +117,11 @@ void FileRoundTrip() {
   Near(out.songs.at(11).seconds, 215.5, 0.001);
   Check(out.favourites == in.favourites && out.playlists.size() == 2 &&
             out.playlists[0].tracks == in.playlists[0].tracks &&
-            out.playlists[0].coverTrack == 11 && out.playlists[1].picture == in.playlists[1].picture,
+            out.playlists[0].coverTrack == 11 &&
+            out.playlists[1].picture == in.playlists[1].picture,
         "favourites and playlists");
-  Check(out.stats.at(11).count == 7 && out.recents.size() == 1 &&
-            out.recents[0].sizeBytes == 99 && out.searchHistory == in.searchHistory,
+  Check(out.stats.at(11).count == 7 && out.recents.size() == 1 && out.recents[0].sizeBytes == 99 &&
+            out.searchHistory == in.searchHistory,
         "history");
 }
 
@@ -116,10 +129,10 @@ void DamagedFilesAreRefused() {
   auto const file = TestPath("damaged.xml");
   std::string error;
   Backup out;
-  for (std::string const bad :
+  for (std::string const& bad :
        {std::string(), std::string("not xml"), std::string("<Other version=\"1\"/>"),
         std::string("<VaporwaveBackup version=\"1\"><Settings><Volume>1</Volume>"),
-        std::string("<!DOCTYPE x [<!ENTITY a \"b\">]><VaporwaveBackup version=\"1\"/>"),
+        std::string(R"(<!DOCTYPE x [<!ENTITY a "b">]><VaporwaveBackup version="1"/>)"),
         std::string("<VaporwaveBackup version=\"1\"/>")}) {
     WriteText(file, bad);
     Check(!ReadBackupFile(file, out, error) && !error.empty(), "refused: " + bad);
@@ -136,16 +149,19 @@ void MergeRules() {
   a.pitch = b.pitch = 1.2f;
   mine.settings = CaptureSettings(a);
   theirs.settings = CaptureSettings(b);
-  mine.playlists = {{.name = "Road", .tracks = {1, 2}}};
-  theirs.playlists = {{.name = "road", .tracks = {2, 3}}, {.name = "New", .tracks = {4}}};
+  mine.playlists = {{.name = "Road", .tracks = {1, 2}, .coverTrack = 0, .picture = {}}};
+  theirs.playlists = {{.name = "road", .tracks = {2, 3}, .coverTrack = 0, .picture = {}},
+                      {.name = "New", .tracks = {4}, .coverTrack = 0, .picture = {}}};
   mine.stats[1] = {.count = 5, .last = 10};
   theirs.stats[1] = {.count = 3, .last = 20};
   auto conflicts = FindConflicts(mine, theirs);
   Check(conflicts.size() == 1 && conflicts[0].name == "Volume", "only the real clash is asked");
-  auto merged = [&] {
+  auto const merged = [&] {
     Settings s;
-    Backup const m = MergeBackups(mine, theirs, conflicts);
-    for (auto const& [name, value] : m.settings) ApplySetting(s, name, value);
+    Backup m;
+    MergeBackups(mine, theirs, conflicts, m);
+    for (auto const& [name, value] : m.settings)
+      ApplySetting(s, name, value);
     return std::pair(s, m);
   };
   auto [kept, both] = merged();
@@ -163,9 +179,10 @@ void SongsAreFoundByTheirAudio() {
   auto const wav = [](const char* extra, const char* data) {
     auto const chunk = [](const char* id, const std::string& body) {
       std::string out = id;
-      uint32_t const size = static_cast<uint32_t>(body.size());
-      for (int i = 0; i < 4; ++i) out += static_cast<char>((size >> (8 * i)) & 0xFF);
-      return out + body + std::string(size & 1, '\0');
+      auto const size = static_cast<uint32_t>(body.size());
+      for (int i = 0; i < 4; ++i)
+        out += static_cast<char>((size >> static_cast<uint32_t>(8 * i)) & 0xFFU);
+      return out + body + std::string(size & 1U, '\0');
     };
     return chunk("RIFF", "WAVE" + chunk("LIST", extra) + chunk("data", data));
   };
@@ -184,10 +201,10 @@ void SongsAreFoundByTheirAudio() {
   here.durationSec = 100;
   library.tracks.push_back(here);
   Backup b;
-  b.songs[7] = {"E:\\old place\\gone.wav", hash, 100};
-  b.songs[8] = {"E:\\nowhere.wav", "00", 3};
+  b.songs[7] = {.path = "E:\\old place\\gone.wav", .hash = hash, .seconds = 100};
+  b.songs[8] = {.path = "E:\\nowhere.wav", .hash = "00", .seconds = 3};
   b.favourites = {7, 8};
-  b.playlists = {{.name = "p", .tracks = {7, 8}, .coverTrack = 7}};
+  b.playlists = {{.name = "p", .tracks = {7, 8}, .coverTrack = 7, .picture = {}}};
   b.stats[7] = {.count = 2, .last = 1};
   Check(ResolveSongs(b, library) == 1, "one song is not here");
   Check(b.favourites == std::set<TrackId>{8, 500} && b.playlists[0].coverTrack == 500 &&
@@ -204,7 +221,8 @@ void CaptureAndApply() {
   auto const art = TestPath("art.png");
   WriteText(art, "picture bytes");
   from.findPlaylist(id)->customArt = Narrow(art.wstring());
-  Backup const b = CaptureBackup(from, {});
+  Backup b;
+  CaptureBackup(from, {}, b);
   UserData to;
   to.settings.lastTrackId = 42;
   to.createPlaylist("Old");

@@ -2,8 +2,8 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/SearchHistory.h"
 #include "ui/ShellInternal.h"
-#include "util/Text.h"
 #include "util/I18n.h"
+#include "util/Text.h"
 
 namespace cr {
 namespace {

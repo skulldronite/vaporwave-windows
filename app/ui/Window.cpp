@@ -8,8 +8,8 @@
 #include "ui/Controls.h"
 #include "ui/Scroll.h"
 #include "ui/TextInput.h"
-#include "ui/WindowInternal.h"
 #include "ui/WindowIcons.h"
+#include "ui/WindowInternal.h"
 #include "util/File.h"
 #include "util/Log.h"
 #include "util/Text.h"
@@ -111,7 +111,7 @@ bool Window::create(HINSTANCE inst, const WindowOptions& opt) {
   m_gfxGen = m_gfx.generation();
   m_text.init(&m_gfx);
   m_images.init(&m_gfx, m_hwnd, WM_APP + 1);
-  if (HasCtl()) CoverDiskSetLimit(Ctl().user.settings.artworkCacheMiB << 20);
+  if (HasCtl()) CoverDiskSetLimit(Ctl().user.settings.artworkCacheMiB << 20U);
   wchar_t exe[MAX_PATH];
   GetModuleFileNameW(nullptr, exe, MAX_PATH);
   std::wstring dir = exe;

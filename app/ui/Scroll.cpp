@@ -10,14 +10,18 @@ namespace cr {
 
 namespace {
 void RetireInput(Widget* row) {
-  if (!H()) return;
+  if (H() == nullptr) return;
   row->pointer(PointerEvent{.type = PointerEvent::Leave});
-  for (auto* focus = H()->focus(); focus; focus = focus->parent())
-    if (focus == row) { H()->setFocus(nullptr); break; }
+  for (auto const* focus = H()->focus(); focus != nullptr; focus = focus->parent())
+    if (focus == row) {
+      H()->setFocus(nullptr);
+      break;
+    }
   H()->forget(row);
-  for (auto const& child : row->children()) RetireInput(child.get());
+  for (auto const& child : row->children())
+    RetireInput(child.get());
 }
-}
+}  // namespace
 
 // ScrollView
 void ScrollView::setContent(const std::shared_ptr<Widget>& c) {
@@ -83,13 +87,13 @@ Rect ScrollView::thumbRect() const {
 
 void ScrollView::paint(Painter& p) {
   double const now = FrameTimeMs();
-  bool moving = false;
+  bool animating = false;
   if (std::fabs(m_target - m_pos) > 0.01f) {
     float const dt = static_cast<float>(std::clamp(now - m_last, 1.0, 50.0));
     m_pos += (m_target - m_pos) *
              (1.0f - std::exp(-dt / 55.0f));  // eases toward where the wheel / bar asked to go
     if (std::fabs(m_target - m_pos) < 0.25f) m_pos = m_target;
-    moving = m_pos != m_target;
+    animating = m_pos != m_target;
   }
   m_last = now;
   if (m_content) {
@@ -101,7 +105,7 @@ void ScrollView::paint(Painter& p) {
   p.popClip();
 
   // scroll bar: appears while scrolling or hovering, then fades
-  bool const wantBar = m_dragging || m_hovered || now < m_barUntil || moving;
+  bool const wantBar = m_dragging || m_hovered || now < m_barUntil || animating;
   if (!wantBar && m_bar.target() > 0) m_bar.animateTo(0, 300);
   float const a = m_bar.value();
   Rect const t = thumbRect();
@@ -126,7 +130,7 @@ void ScrollView::paint(Painter& p) {
       }
     }
   }
-  if (moving || (now < m_barUntil) || m_bar.moving()) invalidate();
+  if (animating || (now < m_barUntil) || m_bar.moving()) invalidate();
 }
 
 bool ScrollView::pointer(const PointerEvent& e) {
@@ -252,7 +256,9 @@ void VirtualItems::computeLayout(float availableWidth) {
 
 Rect VirtualItems::cellRect(int index) const {
   if (!m_heights.empty())
-    return Rect{.x = padding.l, .y = m_offsets[static_cast<size_t>(index)], .w = m_cellW,
+    return Rect{.x = padding.l,
+                .y = m_offsets[static_cast<size_t>(index)],
+                .w = m_cellW,
                 .h = m_heights[static_cast<size_t>(index)]};
   const int row = index / m_cols, col = index % m_cols;
   return Rect{.x = padding.l + static_cast<float>(col) * (m_cellW + gapX),
@@ -282,12 +288,11 @@ void VirtualItems::arrange(Rect r) {
 
 int VirtualItems::indexAtOffset(float offset) const {
   if (!m_offsets.empty()) {
-    auto const end = std::upper_bound(m_offsets.begin(), m_offsets.end(), offset);
-    return std::clamp(static_cast<int>(end - m_offsets.begin()) - 1, 0,
-                      std::max(0, m_count - 1));
+    auto const end = std::ranges::upper_bound(m_offsets, offset);
+    return std::clamp(static_cast<int>(end - m_offsets.begin()) - 1, 0, std::max(0, m_count - 1));
   }
-  return std::max(0, static_cast<int>(std::floor((offset - padding.t) /
-                                               std::max(1.0f, m_rowH)))) * m_cols;
+  return std::max(0, static_cast<int>(std::floor((offset - padding.t) / std::max(1.0f, m_rowH)))) *
+         m_cols;
 }
 
 void VirtualItems::setViewport(float top, float viewHeight) {
@@ -323,10 +328,16 @@ void VirtualItems::realize() {
       // A queue grip or slider can remain captured while its row moves outside
       // the viewport. Do not recycle that row into a different track mid-drag.
       bool captured = false;
-      if (H() && GetCapture() == H()->hwnd())
-        for (auto* focus = H()->focus(); focus; focus = focus->parent())
-          if (focus == w.get()) { captured = true; break; }
-      if (captured) { ++it; continue; }
+      if ((H() != nullptr) && GetCapture() == H()->hwnd())
+        for (auto const* focus = H()->focus(); focus != nullptr; focus = focus->parent())
+          if (focus == w.get()) {
+            captured = true;
+            break;
+          }
+      if (captured) {
+        ++it;
+        continue;
+      }
       RetireInput(w.get());
       w->setParentRaw(nullptr);
       std::erase(m_kids, w);
@@ -351,7 +362,7 @@ void VirtualItems::realize() {
     w->arrange(cellRect(i));
     if (bind) bind(*w, i);
     if (m_filterEnter && static_cast<size_t>(i) < m_keys.size()) {
-      auto motion = std::make_shared<RowMotion>();
+      auto const motion = std::make_shared<RowMotion>();
       motion->key = m_keys[static_cast<size_t>(i)];
       motion->row = w;
       motion->y.set(cellRect(i).y + 12);
@@ -367,9 +378,6 @@ void VirtualItems::realize() {
   invalidate();
 }
 
-}  // namespace cr
-
-namespace cr {
 Widget* VirtualItems::hitTest(Point local) {
   if (!visible || !localBounds().contains(local)) return nullptr;
   const float hx = grid ? gapX / 2 : 0, hy = gapY / 2 + 0.5f;

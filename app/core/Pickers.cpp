@@ -5,8 +5,8 @@
 #include "util/Env.h"
 #include "util/I18n.h"
 
-#include <shobjidl.h>
 #include <shlobj.h>
+#include <shobjidl.h>
 #include <wrl/client.h>
 
 #include <utility>
@@ -21,7 +21,8 @@ std::wstring PickBackupFile(HWND owner, bool save) {
     return {};
   const std::wstring kind = Tr(L"Vaporwave Backup");
   const std::wstring all = Tr(L"All files");
-  COMDLG_FILTERSPEC filters[] = {{kind.c_str(), L"*.xml"}, {all.c_str(), L"*.*"}};
+  COMDLG_FILTERSPEC filters[] = {{.pszName = kind.c_str(), .pszSpec = L"*.xml"},
+                                 {.pszName = all.c_str(), .pszSpec = L"*.*"}};
   dialog->SetFileTypes(2, filters);
   dialog->SetDefaultExtension(L"xml");
   if (save) dialog->SetFileName(L"Vaporwave Backup.xml");
@@ -39,20 +40,20 @@ std::wstring PickBackupFile(HWND owner, bool save) {
   return result;
 }
 
-std::wstring PickAudioDestination(HWND owner, const std::wstring& name,
-                                  const wchar_t* extension) {
+std::wstring PickAudioDestination(HWND owner, const std::wstring& name, const wchar_t* extension) {
   Microsoft::WRL::ComPtr<IFileSaveDialog> dialog;
   if (FAILED(CoCreateInstance(CLSID_FileSaveDialog, nullptr, CLSCTX_INPROC_SERVER,
-                             IID_PPV_ARGS(&dialog)))) return {};
-  std::wstring pattern = std::wstring(L"*.") + extension;
+                              IID_PPV_ARGS(&dialog))))
+    return {};
+  std::wstring const pattern = std::wstring(L"*.") + extension;
   const std::wstring copyName = Tr(L"Audio Copy");
-  COMDLG_FILTERSPEC filter{copyName.c_str(), pattern.c_str()};
+  COMDLG_FILTERSPEC const filter{.pszName = copyName.c_str(), .pszSpec = pattern.c_str()};
   dialog->SetFileTypes(1, &filter);
   dialog->SetDefaultExtension(extension);
   dialog->SetFileName(name.c_str());
   dialog->SetTitle(Tr(L"Save New Audio Copy").c_str());
-  dialog->SetOptions(FOS_FORCEFILESYSTEM | FOS_PATHMUSTEXIST | FOS_OVERWRITEPROMPT |
-                    FOS_NOCHANGEDIR);
+  dialog->SetOptions(DWORD{FOS_FORCEFILESYSTEM} | DWORD{FOS_PATHMUSTEXIST} |
+                     DWORD{FOS_OVERWRITEPROMPT} | DWORD{FOS_NOCHANGEDIR});
   PWSTR musicPath = nullptr;
   if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_Music, 0, nullptr, &musicPath))) {
     Microsoft::WRL::ComPtr<IShellItem> music;
@@ -65,7 +66,9 @@ std::wstring PickAudioDestination(HWND owner, const std::wstring& name,
   if (FAILED(dialog->GetResult(&item))) return {};
   PWSTR path = nullptr;
   if (FAILED(item->GetDisplayName(SIGDN_FILESYSPATH, &path))) return {};
-  std::wstring result(path); CoTaskMemFree(path); return result;
+  std::wstring result(path);
+  CoTaskMemFree(path);
+  return result;
 }
 
 std::vector<std::wstring> PickPaths(HWND owner, bool folder, bool multi, bool images) {

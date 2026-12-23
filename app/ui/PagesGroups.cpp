@@ -15,8 +15,8 @@
 #include "ui/Spotlights.h"
 #include "ui/TrackSections.h"
 #include "ui/TrackSortControls.h"
-#include "util/Text.h"
 #include "util/I18n.h"
+#include "util/Text.h"
 
 #include <algorithm>
 #include <utility>
@@ -32,7 +32,7 @@ class GroupsPage : public Page {
  public:
   explicit GroupsPage(Kind kind) : m_kind(kind) {
     static const wchar_t* names[] = {TrNoop(L"Albums"), TrNoop(L"Artists"), TrNoop(L"Genres"),
-                                         TrNoop(L"Playlists")};
+                                     TrNoop(L"Playlists")};
     a11y.name = TrP(names[static_cast<int>(kind)]);
     auto const head = std::make_shared<Stack>(false);
     head->padding = Insets(28, 22, 20, 8);
@@ -129,8 +129,7 @@ class GroupsPage : public Page {
       int const idx =
           std::clamp(row * std::max(1, m_cols()), 0, static_cast<int>(m_groups.size()) - 1);
       Group const& group = m_groups[static_cast<size_t>(idx)];
-      if (m_kind == Kind::Albums && m_sort == 1)
-        return std::wstring(1, JumpLetter(group.artistLower));
+      if (m_kind == Kind::Albums && m_sort == 1) return {1, JumpLetter(group.artistLower)};
       return m_sort == 0 ? std::wstring(1, JumpLetter(group.title)) : L"";
     };
     add(m_scroll);

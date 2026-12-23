@@ -4,10 +4,9 @@
 
 #include "core/App.h"
 #include "core/Pickers.h"
-#include "util/Text.h"
 #include "ui/Automation.h"
-#include "ui/ExportProgressStrip.h"
 #include "ui/Controls.h"
+#include "ui/ExportProgressStrip.h"
 #include "ui/Icons.h"
 #include "ui/NowPlaying.h"
 #include "ui/SearchHistory.h"
@@ -15,6 +14,7 @@
 #include "ui/TextInput.h"
 #include "ui/VisualizerTuning.h"
 #include "util/I18n.h"
+#include "util/Text.h"
 
 namespace cr {
 
@@ -59,15 +59,18 @@ class Overlay : public Widget {
                               .y = CaptionBar::kHeight,
                               .w = r.w,
                               .h = std::max(0.0f, r.h - CaptionBar::kHeight)});
-    if (exportStrip && exportStrip->visible) {
+    if ((exportStrip != nullptr) && exportStrip->visible) {
       Point const at = search->toWindow(Point{.x = 0, .y = search->bounds().h + 6});
       exportStrip->arrange({.x = at.x, .y = at.y, .w = search->bounds().w, .h = 52});
     }
     if (m_kids.size() > 3 && m_kids[3]->visible) {
       Size const size = m_kids[3]->desired(Size{.w = search->bounds().w, .h = r.h - 48});
       Point const at = search->toWindow(Point{.x = 0, .y = search->bounds().h + 6});
-      m_kids[3]->arrange(Rect{.x = at.x, .y = at.y + (exportStrip && exportStrip->visible ? 58 : 0),
-                               .w = search->bounds().w, .h = size.h});
+      m_kids[3]->arrange(
+          Rect{.x = at.x,
+               .y = at.y + ((exportStrip != nullptr) && exportStrip->visible ? 58.0f : 0.0f),
+               .w = search->bounds().w,
+               .h = size.h});
     }
   }
 };
@@ -101,8 +104,8 @@ Shell::Shell(Window& w) : m_win(w) {
   libLabel->margin = Insets(16, 8, 0, 8);
   side->add(libLabel);
   struct Item {
-    Dest d;
-    const wchar_t* glyph;
+    Dest d{};
+    const wchar_t* glyph = nullptr;
     std::wstring name;
   };
   const Item top[] = {{.d = Dest::Tracks, .glyph = icon::Music, .name = Tr(L"Tracks")},
@@ -126,13 +129,18 @@ Shell::Shell(Window& w) : m_win(w) {
   tuner->flex = 1;
   side->add(tuner);
   side->add(std::make_shared<Spacer>(0.0f, 0.0f, 1.0f));
-  for (const auto& it : bottom) addNav(it);
-  auto const mid = std::make_shared<ShellBody>(side, libLabel, tuner, [this] {
-    if (m_dest != Dest::Effects || !m_stack.empty() || m_searching
-        || !Ctl().user.settings.visualizer.enabled) return 0;
-    if (Ctl().user.settings.fxVisualizerExpanded) return ExpandedVisualizerTuningOpen() ? 1 : 0;
-    return PreviewVisualizerTuningOpen() ? 2 : 0;
-  }, [this] { return m_dest == Dest::Effects && m_stack.empty() && !m_searching; });
+  for (const auto& it : bottom)
+    addNav(it);
+  auto const mid = std::make_shared<ShellBody>(
+      side, libLabel, tuner,
+      [this] {
+        if (m_dest != Dest::Effects || !m_stack.empty() || m_searching ||
+            !Ctl().user.settings.visualizer.enabled)
+          return 0;
+        if (Ctl().user.settings.fxVisualizerExpanded) return ExpandedVisualizerTuningOpen() ? 1 : 0;
+        return PreviewVisualizerTuningOpen() ? 2 : 0;
+      },
+      [this] { return m_dest == Dest::Effects && m_stack.empty() && !m_searching; });
 
   // page area
   m_pageHost = std::make_shared<PageHost>(this);
@@ -164,7 +172,7 @@ Shell::Shell(Window& w) : m_win(w) {
   ov->body = mid.get();
   ov->bar = m_bar.get();
   ov->search = m_search;
-  auto exportStrip = MakeExportProgressStrip();
+  auto const exportStrip = MakeExportProgressStrip();
   ov->add(exportStrip);
   ov->exportStrip = exportStrip.get();
   ov->add(m_history);
@@ -174,12 +182,4 @@ Shell::Shell(Window& w) : m_win(w) {
 
 }  // namespace cr
 
-namespace cr {
-void Shell::openAudioFiles() {
-  auto const files = PickPaths(m_win.hwnd(), false, true);
-  std::vector<std::string> paths;
-  paths.reserve(files.size());
-  for (auto const& file : files) paths.push_back(vw::Narrow(file));
-  if (!paths.empty()) Ctl().openPaths(paths);
-}
-}  // namespace cr
+namespace cr {}  // namespace cr

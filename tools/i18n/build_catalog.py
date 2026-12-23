@@ -20,9 +20,9 @@ PLACEHOLDER = re.compile(r'\{[^{}]*\}')
 
 
 def language_table():
-    text = (ROOT / 'src/util/I18n.cpp').read_text(encoding='utf-8')
+    text = (ROOT / 'src/util/Languages.cpp').read_text(encoding='utf-8')
     return {m.group(1): m.group(2) for m in re.finditer(
-        r'\{"([A-Za-z-]+)", L"[^"]*", "[^"]*", PluralRule::(\w+)', text)}
+        r'\.code = "([A-Za-z-]+)",[^}]*?PluralRule::(\w+)', text)}
 
 
 def shape(text):

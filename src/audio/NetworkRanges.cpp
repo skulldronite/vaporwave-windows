@@ -14,11 +14,10 @@ void NetworkSpectrum::configureNetworkRanges() {
   int const end = std::min(static_cast<int>(std::ceil(hi / binHz)), 4096);
   int previous = std::max(1, static_cast<int>(std::floor(40 / binHz)));
   for (int band = 0; band < 256; ++band) {
-    float const edge = 540 * std::pow((hi + 500) / 540,
-                                      static_cast<float>(band + 1) / 256) - 500;
+    float const edge = 540 * std::pow((hi + 500) / 540, static_cast<float>(band + 1) / 256) - 500;
     int const first = previous;
-    int const last = std::clamp(static_cast<int>(std::round(edge / binHz)),
-                                first + 1, end - (255 - band));
+    int const last =
+        std::clamp(static_cast<int>(std::round(edge / binHz)), first + 1, end - (255 - band));
     auto const index = static_cast<size_t>(band);
     m_first[index] = first;
     m_end[index] = last;

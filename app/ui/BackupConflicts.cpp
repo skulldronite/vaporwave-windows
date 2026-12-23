@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
-#include "ui/BackupDialog.h"
-
 #include "ui/ArtDialogWidgets.h"
+#include "ui/BackupDialog.h"
 #include "ui/Scroll.h"
 #include "util/I18n.h"
 #include "util/Text.h"
 
 #include <algorithm>
+#include <bit>
 #include <charconv>
 #include <memory>
 #include <sstream>
@@ -49,10 +49,13 @@ namespace {
 // Only settings with more than two values can clash, so on/off switches need no name here.
 std::wstring SettingLabel(const std::string& name) {
   static const std::pair<const char*, const wchar_t*> kNames[] = {
-      {"Theme", TrP(L"Theme")},           {"Language", TrP(L"Language")},
+      {"Theme", TrP(L"Theme")},
+      {"Language", TrP(L"Language")},
       {"ArtworkCacheMB", TrP(L"Artwork Cache")},
-      {"Volume", TrP(L"Volume")},         {"Speed", TrP(L"Speed")},
-      {"Pitch", TrP(L"Pitch")},           {"Repeat", TrP(L"Repeat")},
+      {"Volume", TrP(L"Volume")},
+      {"Speed", TrP(L"Speed")},
+      {"Pitch", TrP(L"Pitch")},
+      {"Repeat", TrP(L"Repeat")},
       {"EqualizerBands", TrP(L"Equaliser")}};
   for (auto const& [id, label] : kNames)
     if (name == id) return Tr(label);
@@ -70,8 +73,7 @@ std::wstring SettingLabel(const std::string& name) {
   for (size_t i = 0; i < vw::kPadCommands; ++i)
     if (name == std::string("Controller.") + vw::PadCommandId(i))
       return Fmt(L"Controller button: {}", Tr(vw::PadCommandName(i)));
-  if (name.starts_with("SpeedPreset"))
-    return Fmt(L"Speed preset {}", vw::Widen(name.substr(11)));
+  if (name.starts_with("SpeedPreset")) return Fmt(L"Speed preset {}", vw::Widen(name.substr(11)));
   return vw::Widen(name);
 }
 
@@ -85,7 +87,7 @@ std::wstring KeyText(const std::string& bindings) {
     std::from_chars(word.data() + digits, word.data() + word.size(), key);
     wchar_t name[64] = {};
     UINT const scan = MapVirtualKeyW(key, MAPVK_VK_TO_VSC);
-    GetKeyNameTextW(static_cast<LONG>(scan << 16), name, 64);
+    GetKeyNameTextW(std::bit_cast<LONG>(scan << 16U), name, 64);
     out += (out.empty() ? L"" : L", ") + vw::Widen(word.substr(0, digits)) + name;
   }
   return out;
@@ -93,8 +95,7 @@ std::wstring KeyText(const std::string& bindings) {
 
 // The file's words, as this language says them. Empty when a value is not worth showing.
 std::wstring ValueText(const std::string& name, const std::string& value) {
-  if (name.starts_with("Shortcut."))
-    return value == "None" ? L"-" : KeyText(value);
+  if (name.starts_with("Shortcut.")) return value == "None" ? L"-" : KeyText(value);
   if (name.starts_with("Controller.")) {
     for (size_t i = 0; i < vw::kPadButtons; ++i)
       if (value == vw::PadButtonId(i)) return Tr(vw::PadButtonName(i));
@@ -128,22 +129,22 @@ class ConflictCard : public art_detail::ModalCard {
     auto const list = std::make_shared<Stack>(true);
     list->spacing = 16;
     list->cross = Align::Stretch;
-    for (size_t i = 0; i < m_conflicts.size(); ++i) list->add(row(i));
+    for (size_t i = 0; i < m_conflicts.size(); ++i)
+      list->add(row(i));
     auto const scroll = std::make_shared<ScrollView>();
     scroll->height = std::min(330.f, 100.f * static_cast<float>(m_conflicts.size()));
     scroll->setContent(list);
     add(scroll);
-    add(art_detail::ButtonRow(
-        {std::make_shared<Button>(Tr(L"Cancel"), [] { H()->closePopups(); }),
-         std::make_shared<Button>(
-             Tr(L"Merge"),
-             [this] {
-               auto const answers = m_conflicts;
-               auto const finish = m_done;
-               H()->closePopups();
-               finish(answers);
-             },
-             true)}));
+    add(art_detail::ButtonRow({std::make_shared<Button>(Tr(L"Cancel"), [] { H()->closePopups(); }),
+                               std::make_shared<Button>(
+                                   Tr(L"Merge"),
+                                   [this] {
+                                     auto const answers = m_conflicts;
+                                     auto const finish = m_done;
+                                     H()->closePopups();
+                                     finish(answers);
+                                   },
+                                   true)}));
   }
   bool captureKey(const KeyEvent& e) override {
     if (e.vk != VK_ESCAPE) return false;
@@ -155,10 +156,13 @@ class ConflictCard : public art_detail::ModalCard {
   std::shared_ptr<Stack> row(size_t i) {
     vw::MergeConflict const& c = m_conflicts[i];
     using Kind = vw::MergeConflict::Kind;
-    std::wstring const title =
-        c.kind == Kind::Setting    ? SettingLabel(c.name)
-        : c.kind == Kind::EqPreset ? Fmt(L"Equaliser preset: {}", vw::Widen(c.name))
-                                   : Fmt(L"Playlist picture: {}", vw::Widen(c.name));
+    std::wstring title;
+    if (c.kind == Kind::Setting)
+      title = SettingLabel(c.name);
+    else if (c.kind == Kind::EqPreset)
+      title = Fmt(L"Equaliser preset: {}", vw::Widen(c.name));
+    else
+      title = Fmt(L"Playlist picture: {}", vw::Widen(c.name));
     auto const block = std::make_shared<Stack>(true);
     block->spacing = 6;
     block->cross = Align::Stretch;

@@ -20,7 +20,9 @@ namespace {
 
 using backup_detail::ChoiceCard;
 
-std::filesystem::path ArtDir() { return vw::AppDataDir() / L"playlist-art"; }
+std::filesystem::path ArtDir() {
+  return vw::AppDataDir() / L"playlist-art";
+}
 
 // Shown while song files are read, so the window never freezes. `job` runs on another thread;
 // `then` runs here once it is done.
@@ -83,14 +85,14 @@ void Apply(const Restore& restore, const vw::Backup& result) {
   c.applySettingsToEngine();
   c.lib.setFolders(c.user.settings.folders);
   c.lib.rescan(false);
-  CoverDiskSetLimit(c.user.settings.artworkCacheMiB << 20);
+  CoverDiskSetLimit(c.user.settings.artworkCacheMiB << 20U);
   c.user.save();
   H()->defer([missing = restore.missing] {
     RebuildInterface();
     H()->defer([missing] {
-      H()->showToast(missing == 0 ? Tr(L"Backup restored.")
-                                  : Fmt(L"Backup restored. Songs not found on this PC: {}",
-                                        missing));
+      H()->showToast(missing == 0
+                         ? Tr(L"Backup restored.")
+                         : Fmt(L"Backup restored. Songs not found on this PC: {}", missing));
     });
   });
 }
@@ -112,11 +114,15 @@ class RestoreCard : public art_detail::ModalCard {
       H()->closePopups();
       auto conflicts = vw::FindConflicts(r->mine, r->theirs);
       if (conflicts.empty()) {
-        Apply(*r, vw::MergeBackups(r->mine, r->theirs, {}));
+        vw::Backup merged;
+        vw::MergeBackups(r->mine, r->theirs, {}, merged);
+        Apply(*r, merged);
         return;
       }
       backup_detail::ShowConflicts(std::move(conflicts), [r](const auto& answers) {
-        Apply(*r, vw::MergeBackups(r->mine, r->theirs, answers));
+        vw::Backup merged;
+        vw::MergeBackups(r->mine, r->theirs, answers, merged);
+        Apply(*r, merged);
       });
     };
     add(replace);
@@ -142,18 +148,20 @@ class RestoreCard : public art_detail::ModalCard {
 void ShowBackUp() {
   std::wstring const file = PickBackupFile(H()->hwnd(), true);
   if (file.empty()) return;
-  auto const error = std::make_shared<std::string>();
+  auto const saved = std::make_shared<bool>(false);
   // copies, so the other thread never reads what the app is changing
   auto const user = std::make_shared<vw::UserData>(Ctl().user);
   auto const library = Ctl().snap;
   Busy(
       Tr(L"Backing Up"),
-      [file, error, user, library] {
-        vw::WriteBackupFile(file, vw::CaptureBackup(*user, *library), *error);
+      [file = file, saved = saved, user = user, library = library] {
+        vw::Backup current;
+        vw::CaptureBackup(*user, *library, current);
+        std::string error;
+        *saved = vw::WriteBackupFile(file, current, error);
       },
-      [error] {
-        H()->showToast(error->empty() ? Tr(L"Backup saved.")
-                                      : Tr(L"Could not save the backup there."));
+      [saved] {
+        H()->showToast(*saved ? Tr(L"Backup saved.") : Tr(L"Could not save the backup there."));
       });
 }
 
@@ -165,10 +173,10 @@ void ShowRestore() {
   auto const library = Ctl().snap;
   Busy(
       Tr(L"Restore Backup"),
-      [file, restore, user, library] {
+      [file = file, restore = restore, user = user, library = library] {
         if (!vw::ReadBackupFile(file, restore->theirs, restore->error)) return;
         restore->missing = vw::ResolveSongs(restore->theirs, *library);
-        restore->mine = vw::CaptureBackup(*user, *library);
+        vw::CaptureBackup(*user, *library, restore->mine);
       },
       [restore] {
         if (!restore->error.empty()) {

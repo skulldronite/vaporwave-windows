@@ -9,18 +9,18 @@ namespace cr {
 
 // Measures natural control heights first; only the spectrum receives surplus height.
 struct FxLayout {
-  ColumnPage& page;
-  Panel& visualCard;
-  Panel& tempoCard;
-  Panel& eqCard;
-  Spectrum& spectrum;
-  PresetRow& tempoRow;
-  const std::vector<std::shared_ptr<PresetButton>>& tempoButtons;
-  SliderRow& tempo;
-  SliderRow& pitch;
-  const std::vector<std::shared_ptr<Slider>>& bars;
-  const std::vector<std::shared_ptr<Label>>& values;
-  const std::vector<std::shared_ptr<Label>>& frequencies;
+  ColumnPage* page;
+  Panel* visualCard;
+  Panel* tempoCard;
+  Panel* eqCard;
+  Spectrum* spectrum;
+  PresetRow* tempoRow;
+  const std::vector<std::shared_ptr<PresetButton>>* tempoButtons;
+  SliderRow* tempo;
+  SliderRow* pitch;
+  const std::vector<std::shared_ptr<Slider>>* bars;
+  const std::vector<std::shared_ptr<Label>>* values;
+  const std::vector<std::shared_ptr<Label>>* frequencies;
   void arrange(Rect r);
 };
 

@@ -290,7 +290,7 @@ void TrackRow::setNumber(const std::wstring& number) {
 }
 void TrackRow::setData(const ItemData& d, bool fav) {
   if (d.identity != m_identity ||
-      (!d.identity && (d.title != m_title->text() || d.subtitle != m_sub->text()))) {
+      ((d.identity == 0u) && (d.title != m_title->text() || d.subtitle != m_sub->text()))) {
     m_identity = d.identity;
     m_ringStart = m_ringDrawStart = 0;
     m_ringPresence.set(0);

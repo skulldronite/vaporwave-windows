@@ -15,13 +15,14 @@ Size Stack::measure(Size avail) {
   // In a row the flexible children share what the fixed ones leave over. They are measured at that
   // width, so text in them wraps as it will when drawn and the row is as tall as the text.
   std::vector<Size> fixed(m_kids.size());
-  float flexSum = 0, fixedMain = 0, fixedPresence = 0;
+  float flexSum = 0, fixedMain = 0;
   if (!vertical) {
+    float fixedPresence = 0;
     for (size_t i = 0; i < m_kids.size(); ++i) {
       Widget& k = *m_kids[i];
       if (!k.visible) continue;
-      fixedMain += spacing * std::min(1.0f, fixedPresence) * k.layoutPresence() + k.margin.l +
-                   k.margin.r;
+      fixedMain +=
+          spacing * std::min(1.0f, fixedPresence) * k.layoutPresence() + k.margin.l + k.margin.r;
       fixedPresence += k.layoutPresence();
       if (k.flex > 0) {
         flexSum += k.flex;
@@ -94,7 +95,8 @@ void Stack::arrange(Rect r) {
     float const cm = (vertical ? d[i].h : d[i].w) + extra;
     if (!vertical && k->flex > 0)  // as tall as its content is at the width it really gets
       d[i].h = k->desired(Size{.w = std::max(0.0f, cm - k->margin.l - k->margin.r),
-                               .h = std::max(0.0f, Hh)}).h;
+                               .h = std::max(0.0f, Hh)})
+                   .h;
     const float mLead = vertical ? k->margin.t : k->margin.l,
                 mTrail = vertical ? k->margin.b : k->margin.r;
     const float cLead = vertical ? k->margin.l : k->margin.t,

@@ -33,7 +33,7 @@ class Controller {
 
   // Called regularly by the UI (about 30 times a second): polls the engine, advances the queue,
   // credits plays, flushes saved data.
-  void tick(double);
+  void tick(double dt);
 
   // Opens the sound device. Tests replace it to stand in for a machine without one.
   std::function<bool()> openAudio = [this] { return audio.init(false); };

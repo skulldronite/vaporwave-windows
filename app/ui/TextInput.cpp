@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/TextInput.h"
 
+#include "ui/EditSelection.h"
 #include "util/I18n.h"
 
 #include <algorithm>
@@ -10,7 +11,7 @@
 namespace cr {
 void TextInput::setEnabled(bool enabled) {
   a11y.enabled = enabled;
-  if (m_edit) EnableWindow(m_edit, enabled ? TRUE : FALSE);
+  if (m_edit != nullptr) EnableWindow(m_edit, enabled ? TRUE : FALSE);
   invalidate();
 }
 
@@ -81,15 +82,14 @@ bool TextInput::character(wchar_t value) {
   return true;
 }
 bool TextInput::key(const KeyEvent& event) {
-  if (event.vk != VK_LEFT && event.vk != VK_RIGHT && event.vk != VK_HOME &&
-      event.vk != VK_END && event.vk != VK_BACK) return false;
+  if (event.vk != VK_LEFT && event.vk != VK_RIGHT && event.vk != VK_HOME && event.vk != VK_END &&
+      event.vk != VK_BACK)
+    return false;
   ensureEdit();
   if (event.vk == VK_LEFT || event.vk == VK_RIGHT) {
     // At the edge of the text there is nowhere left for the caret to go: let focus move on, so a
     // controller can never be trapped inside the field.
-    DWORD first = 0, last = 0;
-    SendMessageW(m_edit, EM_GETSEL, reinterpret_cast<WPARAM>(&first),
-                 reinterpret_cast<LPARAM>(&last));
+    auto const [first, last] = cr::EditSelection(m_edit);
     auto const length = static_cast<DWORD>(GetWindowTextLengthW(m_edit));
     if (event.vk == VK_LEFT && first == 0 && last == 0) return false;
     if (event.vk == VK_RIGHT && first >= length && last >= length) return false;
@@ -120,19 +120,20 @@ bool TextInput::pointer(const PointerEvent& e) {
     place();
     float const scale = H()->scale();
     // the ink is drawn as left to right pixels, then mirrored with the window
-    float const across = vw::CurrentLanguage().rtl ? m_inkBox.w - (e.pos.x - m_inkBox.x)
-                                                   : e.pos.x - m_inkBox.x;
+    float const across =
+        vw::CurrentLanguage().rtl ? m_inkBox.w - (e.pos.x - m_inkBox.x) : e.pos.x - m_inkBox.x;
     auto const x = static_cast<short>(std::lround(across * scale));
     auto const y = static_cast<short>(std::lround((e.pos.y - m_inkBox.y) * scale));
     double const now = NowMs();
     bool const twice = now - m_lastClick < GetDoubleClickTime() &&
-        std::abs(e.pos.x - m_clickAt.x) * scale < GetSystemMetrics(SM_CXDOUBLECLK) &&
-        std::abs(e.pos.y - m_clickAt.y) * scale < GetSystemMetrics(SM_CYDOUBLECLK);
+                       std::abs(e.pos.x - m_clickAt.x) * scale <
+                           static_cast<float>(GetSystemMetrics(SM_CXDOUBLECLK)) &&
+                       std::abs(e.pos.y - m_clickAt.y) * scale <
+                           static_cast<float>(GetSystemMetrics(SM_CYDOUBLECLK));
     m_lastClick = twice ? 0 : now;
     m_clickAt = e.pos;
     SendMessageW(m_edit, twice ? WM_LBUTTONDBLCLK : WM_LBUTTONDOWN,
-                 e.shift ? MK_SHIFT | MK_LBUTTON : MK_LBUTTON,
-                 MAKELPARAM(x, y));
+                 e.shift ? MK_SHIFT | MK_LBUTTON : MK_LBUTTON, MAKELPARAM(x, y));
     return true;
   }
   if (e.type == PointerEvent::Down && e.button == 2) {
@@ -191,11 +192,11 @@ void TextInput::notification(WORD code) {
     }
     invalidate();
   } else if (code == EN_KILLFOCUS) {
-    Widget* under = H()->topWidgetAt(CursorInWindow());
+    Widget const* under = H()->topWidgetAt(CursorInWindow());
     auto const peer = focusPeer.lock();
-    HWND const foreground = GetForegroundWindow();
+    auto const* const foreground = GetForegroundWindow();
     if (foreground == H()->hwnd() || foreground == m_host) {
-      for (auto* widget = under; widget; widget = widget->parent())
+      for (auto const* widget = under; widget != nullptr; widget = widget->parent())
         if (widget == this || (peer && widget == peer.get())) return;
     }
     if (m_focused) {

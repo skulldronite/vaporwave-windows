@@ -4,7 +4,7 @@
 #include <array>
 
 namespace vw {
-enum class VisualizerProfile { Resonance, Alternative };
+enum class VisualizerProfile : uint8_t { Resonance, Alternative };
 struct VisualizerView {
   float height = 100, variation = 1.5f, rise = 30, fall = 110;
   float flutter = 0, fullness = 0, blend = 0, width = 0;
@@ -23,6 +23,6 @@ struct VisualizerPreferences {
   std::array<VisualizerPreset, 2> profiles, previous;
 };
 bool VisualizerDiffers(const VisualizerPreset& a, const VisualizerPreset& b,
-                      VisualizerProfile profile);
+                       VisualizerProfile profile);
 void CloseVisualizerSession(VisualizerPreferences& preferences);
 }  // namespace vw

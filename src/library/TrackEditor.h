@@ -11,7 +11,17 @@
 #include <vector>
 
 namespace vw {
-enum class EditField : size_t { Title, Artist, Album, AlbumArtist, Genre, Date, Track, Disc, Count };
+enum class EditField : uint8_t {
+  Title,
+  Artist,
+  Album,
+  AlbumArtist,
+  Genre,
+  Date,
+  Track,
+  Disc,
+  Count
+};
 constexpr size_t kEditFieldCount = static_cast<size_t>(EditField::Count);
 using EditValues = std::array<std::string, kEditFieldCount>;
 struct EditStamp {
@@ -27,7 +37,7 @@ struct EditableTrack {
 };
 struct TrackEdit {
   std::array<std::optional<std::string>, kEditFieldCount> fields;
-  std::optional<std::vector<uint8_t>> picture; // Replacement PNG, absent means preserve.
+  std::optional<std::vector<uint8_t>> picture;  // Replacement PNG, absent means preserve.
 };
 // No display fallbacks: absent tags stay blank; a read failure is an error.
 EditableTrack ReadEditableTrack(const std::filesystem::path& path);
@@ -38,16 +48,20 @@ bool ValidateEdit(const TrackEdit& edit, std::string& error);
 // cancels it without touching the source. Neither operation calls UI or playback code.
 class PreparedTrackEdit {
  public:
+  PreparedTrackEdit(PreparedTrackEdit&&) = delete;
+  PreparedTrackEdit& operator=(PreparedTrackEdit&&) = delete;
   ~PreparedTrackEdit();
   PreparedTrackEdit(const PreparedTrackEdit&) = delete;
   PreparedTrackEdit& operator=(const PreparedTrackEdit&) = delete;
   bool commit(std::string& error);
+
  private:
   PreparedTrackEdit() = default;
-  friend std::unique_ptr<PreparedTrackEdit> PrepareTrackEdit(const EditableTrack&, const TrackEdit&);
+  friend std::unique_ptr<PreparedTrackEdit> PrepareTrackEdit(const EditableTrack&,
+                                                             const TrackEdit&);
   std::filesystem::path m_source, m_temp, m_backup;
   EditStamp m_expected;
 };
 std::unique_ptr<PreparedTrackEdit> PrepareTrackEdit(const EditableTrack& original,
-                                                 const TrackEdit& edit);
-} // namespace vw
+                                                    const TrackEdit& edit);
+}  // namespace vw

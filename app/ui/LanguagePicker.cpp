@@ -23,7 +23,7 @@ constexpr auto kCloseTime = std::chrono::milliseconds(170);  // the dialog's fad
 // Waits for the dialog to finish fading out, then switches the language. The wait is a chain of
 // deferred calls so nothing runs while a button of the closing dialog is still handling its click.
 void SwitchAfterClose(const std::string& code, Clock::time_point when) {
-  H()->defer([code, when] {
+  H()->defer([code = code, when = when] {
     if (Clock::now() < when)
       SwitchAfterClose(code, when);
     else
@@ -49,8 +49,8 @@ class LanguagePicker : public Panel {
     rows->cross = Align::Stretch;
     for (const vw::Language& language : vw::Languages()) {
       std::string const code = language.code;
-      auto const row = std::make_shared<LanguageRow>(
-          language, LanguageRow::Look::Entry, [code] { choose(code); });
+      auto const row = std::make_shared<LanguageRow>(language, LanguageRow::Look::Entry,
+                                                     [code = code] { choose(code); });
       bool const current = code == vw::CurrentLanguage().code;
       row->setChosen(current);
       if (current) m_current = row;

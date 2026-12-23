@@ -115,7 +115,7 @@ Point CursorInWindow() {
   POINT cursor{};
   GetCursorPos(&cursor);
   ScreenToClient(H()->hwnd(), &cursor);
-  float x = static_cast<float>(cursor.x);
+  auto x = static_cast<float>(cursor.x);
   if (vw::CurrentLanguage().rtl) {
     RECT client{};
     GetClientRect(H()->hwnd(), &client);

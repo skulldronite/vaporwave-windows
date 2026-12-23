@@ -23,34 +23,39 @@ void ExportDialog::arrange(Rect rect) {
   m_show->arrange({.x = rect.w - 120, .y = 16, .w = 32, .h = 32});
   m_status->arrange({.x = 24, .y = rect.h - 42, .w = left, .h = 30});
 }
-void ExportDialog::paint(Painter& p) {
+void ExportDialog::paint(Painter& painter) {
   poll();
-  if (m_trimReveal->update() | m_loopReveal->update() | m_copyReveal->update()) invalidateLayout();
+  if ((static_cast<unsigned>(m_trimReveal->update()) |
+       static_cast<unsigned>(m_loopReveal->update()) |
+       static_cast<unsigned>(m_copyReveal->update())) != 0)
+    invalidateLayout();
   if (!m_cancelPresence.moving() && m_cancelPresence.value() == 0) m_cancel->visible = false;
-  p.fillRound(localBounds(), 22, Pal().container);
-  p.strokeRound(localBounds(), 22, 1, Pal().outlineVar);
+  painter.fillRound(localBounds(), 22, Pal().container);
+  painter.strokeRound(localBounds(), 22, 1, Pal().outlineVar);
   for (auto const& child : children()) {
     if (!child->visible) continue;
-    float alpha = child == m_cancel ? m_cancelPresence.value()
-                  : child == m_show ? m_showPresence.value() * (1 - m_cancelPresence.value())
-                                    : 1;
-    p.save();
-    p.translate(child->bounds().x, child->bounds().y);
-    p.pushOpacity(alpha, child->localBounds().inflated(4));
-    child->paint(p);
-    p.popOpacity();
-    p.restore();
+    float alpha = 1;
+    if (child == m_cancel)
+      alpha = m_cancelPresence.value();
+    else if (child == m_show)
+      alpha = m_showPresence.value() * (1 - m_cancelPresence.value());
+    painter.save();
+    painter.translate(child->bounds().x, child->bounds().y);
+    painter.pushOpacity(alpha, child->localBounds().inflated(4));
+    child->paint(painter);
+    painter.popOpacity();
+    painter.restore();
   }
   if (m_cancelPresence.moving() || m_showPresence.moving()) invalidate();
 }
-bool ExportDialog::pointer(const PointerEvent& e) {
-  return e.type == PointerEvent::Down || e.type == PointerEvent::Up;
+bool ExportDialog::pointer(const PointerEvent& event) {
+  return event.type == PointerEvent::Down || event.type == PointerEvent::Up;
 }
 Widget* ExportDialog::hitTest(Point local) {
   auto* target = Widget::hitTest(local);
   if (target == m_show.get() && m_busy) return m_cancel.get();
   if (m_busy) {
-    for (auto* node = target; node; node = node->parent()) {
+    for (auto const* node = target; node != nullptr; node = node->parent()) {
       if (node == m_previewRow.get()) return target;
       if (node == m_editable.get() || node == m_processing.get()) return this;
     }

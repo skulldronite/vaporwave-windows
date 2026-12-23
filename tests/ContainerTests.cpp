@@ -161,9 +161,9 @@ void Mp4WronglyEncodedTitle() {
   auto const path = TestPath("latin.m4a");
   Bytes fixture = Mp4Metadata();
   std::string_view const title = "Night";
-  auto const found = std::search(fixture.begin(), fixture.end(), title.begin(), title.end());
-  Check(found != fixture.end(), "fixture title located");
-  found[1] = 0xe9;
+  auto const found = std::ranges::search(fixture, title);
+  Check(!found.empty(), "fixture title located");
+  found.begin()[1] = 0xe9;
   WriteBytes(path, fixture);
   Track track;
   Check(ReadTrackInfo(path, track) && track.title == "Néght", "MP4 text holding Windows-1252");

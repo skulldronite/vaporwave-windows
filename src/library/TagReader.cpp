@@ -128,7 +128,7 @@ std::string FindFolderCover(const fs::path& audioFile) {
   struct Remembered {
     fs::path dir;
     std::string result;
-    std::chrono::steady_clock::time_point when{};
+    std::chrono::steady_clock::time_point when;
   };
   thread_local Remembered last;
   auto const now = std::chrono::steady_clock::now();

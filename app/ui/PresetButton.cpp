@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/PresetButton.h"
+
 #include "ui/AccentRoles.h"
 
 #include <algorithm>
@@ -47,8 +48,8 @@ void PresetButton::paint(Painter& p) {
       pal.dark ? Color{.r = 1, .g = 1, .b = 1, .a = 1} : Color{.r = 0, .g = 0, .b = 0, .a = 1};
   Color const base = Mix(pal.high, tint, 0.07f + 0.06f * hot + 0.07f * pressed);
   Color const selectedSurface = Mix(base, pal.primarySoft, pal.primarySoft.a);
-  Color const selectedInk = pal.highContrast ? pal.onPrimary
-                                            : ReadableAccentInk(pal.primary, selectedSurface);
+  Color const selectedInk =
+      pal.highContrast ? pal.onPrimary : ReadableAccentInk(pal.primary, selectedSurface);
   p.fillRound(r, radius, WithAlpha(tint, 0.07f + 0.06f * hot + 0.07f * pressed));
   if (chosen > 0.0f) {
     p.fillRound(r, radius, WithAlpha(pal.primarySoft, pal.primarySoft.a * chosen));
@@ -121,9 +122,8 @@ void PresetButton::focusChanged(bool focused) {
 
 void PresetRow::arrange(Rect r) {
   m_bounds = r;
-  int count = 0;
-  for (auto const& kid : m_kids)
-    if (kid->visible) ++count;
+  auto const count =
+      static_cast<int>(std::ranges::count_if(m_kids, [](auto const& kid) { return kid->visible; }));
   if (count == 0) return;
   float const each = (r.w - gap * static_cast<float>(count - 1)) / static_cast<float>(count);
   float x = 0;

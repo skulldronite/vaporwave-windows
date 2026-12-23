@@ -8,12 +8,17 @@
 #include "util/Apartment.h"
 
 #include <cmath>
+#include <cstddef>
 
 namespace vw::tests {
 namespace {
 using namespace cr;
 class Session {
  public:
+  Session(const Session&) = delete;
+  Session& operator=(const Session&) = delete;
+  Session(Session&&) = delete;
+  Session& operator=(Session&&) = delete;
   Session() : apartment(COINIT_APARTMENTTHREADED) {
     Check(apartment.ok(), "lyrics apartment");
     SetController(&controller);
@@ -25,7 +30,7 @@ class Session {
   }
   ~Session() {
     Animator::I().setFrameTime(time);
-    if (IsWindow(window.hwnd())) DestroyWindow(window.hwnd());
+    if (IsWindow(window.hwnd()) != 0) DestroyWindow(window.hwnd());
     SetController(nullptr);
   }
   ComApartment apartment;
@@ -61,14 +66,15 @@ std::vector<unsigned char> Render(Session& session, Widget& widget) {
   Check(SUCCEEDED(read->Map(D2D1_MAP_OPTIONS_READ, &map)), "map motion pixels");
   std::vector<unsigned char> pixels;
   for (UINT y = 0; y < size.height; ++y)
-    pixels.insert(pixels.end(), map.bits + y * map.pitch,
-                  map.bits + y * map.pitch + size.width * 4);
+    pixels.insert(
+        pixels.end(), map.bits + static_cast<size_t>(y * map.pitch),
+        map.bits + static_cast<size_t>(y * map.pitch) + static_cast<size_t>(size.width * 4));
   Check(SUCCEEDED(read->Unmap()), "unmap motion pixels");
   return pixels;
 }
 void LyricsGrowWithoutReflow() {
   Session session;
-  auto lyrics = std::make_shared<SyncedLyrics>();
+  auto const lyrics = std::make_shared<SyncedLyrics>();
   session.window.setRoot(lyrics);
   lyrics->setLines({L"First lyric", L"A longer lyric that wraps onto several lines in this panel",
                     L"Last lyric"});
@@ -86,7 +92,7 @@ void LyricsGrowWithoutReflow() {
   Check(middle != idle && middle != selected, "lyric grows and brightens over intermediate frames");
   size_t white = 0;
   for (size_t i = 0; i < selected.size(); i += 4) {
-    Check(std::abs(int(selected[i]) - int(selected[i + 2])) <= 1,
+    Check(std::abs(static_cast<int>(selected[i]) - static_cast<int>(selected[i + 2])) <= 1,
           "synced text stays neutral despite a red theme");
     if (selected[i] > 240 && selected[i + 1] > 240 && selected[i + 2] > 240) ++white;
   }
@@ -100,7 +106,7 @@ void LyricsGrowWithoutReflow() {
   Near(lyrics->measure(Size{.w = 420, .h = 500}).h, size.h, 1e-5);
   Advance(400);
   auto const beforeHover = Render(session, *lyrics);
-  auto row = lyrics->children()[1];
+  auto const row = lyrics->children()[1];
   Animator::I().setFrameTime(NowMs());
   row->hover(true);
   Advance(70);
@@ -126,10 +132,10 @@ class Solid final : public Widget {
 };
 void PaneSwitchesProgressively() {
   Session session;
-  auto pane = std::make_shared<TransitionPane>();
-  auto queue = std::make_shared<Solid>(Rgb(0x305080));
-  auto synced = std::make_shared<Solid>(Rgb(0x805030));
-  auto plain = std::make_shared<Solid>(Rgb(0x308050));
+  auto const pane = std::make_shared<TransitionPane>();
+  auto const queue = std::make_shared<Solid>(Rgb(0x305080));
+  auto const synced = std::make_shared<Solid>(Rgb(0x805030));
+  auto const plain = std::make_shared<Solid>(Rgb(0x308050));
   pane->add(queue);
   pane->add(synced);
   pane->add(plain);
@@ -142,7 +148,8 @@ void PaneSwitchesProgressively() {
   synced->visible = true;
   pane->selectBody(synced.get());
   Check(Render(session, *pane) == initial, "tab switch preserves outgoing frame initially");
-  Check(pane->hitTest(Point{100, 100}) == synced.get(), "only incoming tab accepts input");
+  Check(pane->hitTest(Point{.x = 100, .y = 100}) == synced.get(),
+        "only incoming tab accepts input");
   Advance(100);
   auto const middle = Render(session, *pane);
   Advance(400);

@@ -4,9 +4,9 @@
 
 #include "core/App.h"
 #include "ui/TrackList.h"
-#include "util/Text.h"
-#include "util/I18n.h"
 #include "util/Counts.h"
+#include "util/I18n.h"
+#include "util/Text.h"
 
 #include <algorithm>
 #include <utility>
@@ -39,7 +39,7 @@ std::vector<Group> BuildGroups(Kind kind, const std::string& filter, const std::
         Group g;
         g.title = a.name;
         g.subtitle = Fmt("{}  -  {}", AlbumCount(static_cast<size_t>(a.albumCount)),
-                       SongCount(a.tracks.size()));
+                         SongCount(a.tracks.size()));
         g.coverTrack = a.coverTrack;
         g.count = static_cast<int>(a.tracks.size());
         g.albumCount = a.albumCount;

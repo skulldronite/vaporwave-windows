@@ -3,9 +3,9 @@
 #include "core/App.h"
 #include "ui/ArtDialogWidgets.h"
 #include "ui/ArtImage.h"
+#include "util/I18n.h"
 #include "util/Log.h"
 #include "util/Text.h"
-#include "util/I18n.h"
 
 #include <algorithm>
 #include <chrono>
@@ -48,7 +48,8 @@ class CropView : public Widget {
     turns %= 4;
     for (unsigned turn = 0; turn < turns; ++turn) {
       DecodedImage rotated;
-      rotated.width = m_img.height; rotated.height = m_img.width;
+      rotated.width = m_img.height;
+      rotated.height = m_img.width;
       rotated.bgra.resize(m_img.bgra.size());
       for (UINT y = 0; y < m_img.height; ++y)
         for (UINT x = 0; x < m_img.width; ++x) {
@@ -58,9 +59,13 @@ class CropView : public Widget {
         }
       std::copy_n(m_img.accent, 3, rotated.accent);
       m_img = std::move(rotated);
-      float const oldX = m_ox; m_ox = -m_oy; m_oy = oldX;
+      float const oldX = m_ox;
+      m_ox = -m_oy;
+      m_oy = oldX;
     }
-    m_bmp = MakeBitmap(H()->gfx(), m_img); clampOffset(); invalidate();
+    m_bmp = MakeBitmap(H()->gfx(), m_img);
+    clampOffset();
+    invalidate();
   }
   std::function<void(float)> onZoom;
 
@@ -152,8 +157,8 @@ class CropView : public Widget {
 }  // namespace
 
 void ShowImageCropper(const std::wstring& file,
-                     std::function<void(const DecodedImage&, float, float, float)> use,
-                     std::function<void()> cancel) {
+                      std::function<void(const DecodedImage&, float, float, float)> use,
+                      std::function<void()> cancel) {
   DecodedImage img = DecodeImageFile(file.c_str(), 2048);
   if (!img.ok()) {
     H()->showToast(Tr(L"That picture could not be opened"));
@@ -165,7 +170,8 @@ void ShowImageCropper(const std::wstring& file,
         : ModalCard(Tr(L"Crop Artwork"), 400.0f), cancel(std::move(close)) {}
     bool captureKey(const KeyEvent& e) override {
       if (e.vk != VK_ESCAPE) return false;
-      cancel(); return true;
+      cancel();
+      return true;
     }
     std::function<void()> cancel;
   };
@@ -176,14 +182,17 @@ void ShowImageCropper(const std::wstring& file,
     H()->showToast(Tr(L"That picture could not be shown"));
     return;
   }
-  auto heading = card->children().front();
+  auto const heading = card->children().front();
   card->remove(heading.get());
-  auto header = std::make_shared<Stack>(false);
-  header->cross = Align::Center; header->spacing = 4;
-  heading->flex = 1; header->add(heading);
-  for (unsigned turns : {1u, 2u}) {
-    auto rotate = std::make_shared<IconButton>(L"\xE7AD", 15.0f, 30.0f,
-        [view, turns] { view->rotate(turns); }, false, L"Segoe Fluent Icons");
+  auto const header = std::make_shared<Stack>(false);
+  header->cross = Align::Center;
+  header->spacing = 4;
+  heading->flex = 1;
+  header->add(heading);
+  for (unsigned const turns : {1u, 2u}) {
+    auto const rotate = std::make_shared<IconButton>(
+        L"\xE7AD", 15.0f, 30.0f, [view, turns] { view->rotate(turns); }, false,
+        L"Segoe Fluent Icons");
     rotate->a11y.name = rotate->tooltip =
         turns == 1 ? Tr(L"Rotate 90 degrees") : Tr(L"Rotate 180 degrees");
     if (turns == 2) rotate->setBadge(L"2");
@@ -211,8 +220,7 @@ void ShowImageCropper(const std::wstring& file,
   card->add(
       DimLabel(Tr(L"Drag to move the picture, scroll or use the slider to zoom."), 12.5f, 400));
   std::weak_ptr<CropView> const wv = view;
-  card->add(ButtonRow({std::make_shared<Button>(
-                           Tr(L"Cancel"), std::move(cancel), false),
+  card->add(ButtonRow({std::make_shared<Button>(Tr(L"Cancel"), std::move(cancel), false),
                        std::make_shared<Button>(
                            Tr(L"Use Image"),
                            [wv, use = std::move(use)] {

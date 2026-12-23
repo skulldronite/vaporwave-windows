@@ -7,6 +7,11 @@
 #include <span>
 #include <string_view>
 
+namespace cr {
+class Widget;
+class Window;
+}  // namespace cr
+
 namespace vw::tests {
 
 struct Case {
@@ -26,6 +31,26 @@ std::filesystem::path TestPath(std::string_view name);
 
 std::span<const Case> QueueCases();
 std::span<const Case> BackupCases();
+// single checks that live in a file of their own
+void VisualizerPersistenceChecks();
+void BackgroundExportChecks();
+void NetworkProfileChecks();
+void AccentRoleMotionChecks();
+void BackgroundExportUiChecks();
+void CardPressChecks();
+void CompareVisualizerControls(const cr::Window& window, cr::Widget& panel);
+void HeartMotionChecks();
+void LiveQueueColourChecks();
+void NumberSignAnimationChecks();
+void ProtectionSettingsUiChecks();
+void QueueEntryMotionChecks();
+void SearchHistoryMotionChecks();
+void SearchTitleMotionChecks();
+void SortPillMotionChecks();
+void SteppedControlAnimationChecks();
+void TrackCurrentMotionChecks();
+void VisualizerColourChecks();
+void WindowIconChecks();
 std::span<const Case> UserDataCases();
 std::span<const Case> LibraryCases();
 std::span<const Case> TextLyricsCases();

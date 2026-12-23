@@ -12,6 +12,7 @@ class ExportFileButton : public IconButton {
       : IconButton(L"", 20, 32, std::move(click)), m_copy(copy) {
     a11y.name = tooltip = copy ? Tr(L"Save New Copy") : Tr(L"Export Audio");
   }
+
  protected:
   void paintGlyph(Painter& p, Rect r, Color ink) override {
     float const x = (r.w - 22) / 2, y = (r.h - 22) / 2;
@@ -24,11 +25,13 @@ class ExportFileButton : public IconButton {
       p.fillRect({.x = x + 16, .y = y + 12, .w = 1.5f, .h = 10}, ink);
     } else {
       p.fillRect({.x = x + 12, .y = y + 16, .w = 9, .h = 1.5f}, ink);
-      TextStyle style; style.size = 18;
-      auto arrow = p.text().layout(L"›", style, 12);
+      TextStyle style;
+      style.size = 18;
+      auto const arrow = p.text().layout(L"›", style, 12);
       p.drawText(arrow.Get(), {.x = x + 17, .y = y + 5}, ink);
     }
   }
+
  private:
   bool m_copy;
 };

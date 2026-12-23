@@ -6,9 +6,9 @@
 #include "ui/Cards.h"
 #include "ui/Icons.h"
 #include "ui/Panels.h"
-#include "util/Text.h"
-#include "util/I18n.h"
 #include "util/Counts.h"
+#include "util/I18n.h"
+#include "util/Text.h"
 
 #include <algorithm>
 #include <cmath>
@@ -16,7 +16,7 @@
 namespace cr {
 const wchar_t* SpotlightTitle(SpotlightKind kind) {
   static const wchar_t* titles[] = {TrNoop(L"Recently Added"), TrNoop(L"Most Played"),
-                                        TrNoop(L"Recently Played")};
+                                    TrNoop(L"Recently Played")};
   return TrP(titles[static_cast<size_t>(kind)]);
 }
 const wchar_t* SpotlightGlyph(SpotlightKind kind) {
@@ -109,15 +109,15 @@ class SpotlightArtwork : public ClickPanel {
     paintChildren(painter);
     painter.popClip();
     painter.restore();
-    float const hover = m_overlay.value();
-    if (onClick && hover > 0) {
-      painter.fillRound(localBounds(), 16, Color{.r = 0, .g = 0, .b = 0, .a = 0.22f * hover});
+    float const glow = m_overlay.value();
+    if (onClick && glow > 0) {
+      painter.fillRound(localBounds(), 16, Color{.r = 0, .g = 0, .b = 0, .a = 0.22f * glow});
       Point const center{.x = m_bounds.w / 2, .y = m_bounds.h / 2};
-      painter.fillEllipse(center, 24, 24, Color{.r = 0, .g = 0, .b = 0, .a = 0.55f * hover});
+      painter.fillEllipse(center, 24, 24, Color{.r = 0, .g = 0, .b = 0, .a = 0.55f * glow});
       painter.fillPolygon(
           {Point{.x = center.x - 5, .y = center.y - 9}, Point{.x = center.x + 10, .y = center.y},
            Point{.x = center.x - 5, .y = center.y + 9}},
-          Color{.r = 1, .g = 1, .b = 1, .a = hover});
+          Color{.r = 1, .g = 1, .b = 1, .a = glow});
     }
     if (focusable && H()->focus() == this && H()->focusVisible())
       painter.strokeRound(localBounds(), 16, 2, Pal().primary);
@@ -165,8 +165,7 @@ class SpotlightTile : public ClickPanel {
   }
   void refresh() {
     auto const tracks = SpotlightTracks(m_kind);
-    std::wstring const count = tracks.empty() ? Tr(L"Nothing Yet")
-                                              : SongCountW(tracks.size());
+    std::wstring const count = tracks.empty() ? Tr(L"Nothing Yet") : SongCountW(tracks.size());
     m_count->setText(count);
     a11y.name = std::wstring(SpotlightTitle(m_kind)) + L", " + count;
     m_art->update(tracks);

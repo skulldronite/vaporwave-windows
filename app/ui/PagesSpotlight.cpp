@@ -9,9 +9,9 @@
 #include "ui/TrackList.h"
 #include "ui/TrackSections.h"
 #include "ui/TrackToolbar.h"
-#include "util/Text.h"
-#include "util/I18n.h"
 #include "util/Counts.h"
+#include "util/I18n.h"
+#include "util/Text.h"
 
 #include <algorithm>
 #include <numeric>
@@ -48,10 +48,13 @@ class SpotlightPage : public Page {
     text->add(m_meta);
     head->add(text);
     head->add(MakeDetailActions());  // The hero has no duplicate playback controls.
-    m_toolbar = std::make_shared<TrackToolbar>(SpotlightTitle(kind), false, [this] {
-      rebuild(true);
-      m_list->scrollTo(0, true);
-    }, [this](bool shuffle) { play(shuffle); });
+    m_toolbar = std::make_shared<TrackToolbar>(
+        SpotlightTitle(kind), false,
+        [this] {
+          rebuild(true);
+          m_list->scrollTo(0, true);
+        },
+        [this](bool shuffle) { play(shuffle); });
     m_footer = std::make_shared<Stack>(true);
     m_footer->padding = Insets(20, 18);
     m_footer->spacing = 10;
@@ -117,8 +120,9 @@ class SpotlightPage : public Page {
   }
   void showTracks(bool keepScroll) {
     size_t const count = std::min(m_shown, m_all.size());
-    m_list->setIndices(std::vector<int>(m_all.begin(), m_all.begin() +
-                                        static_cast<std::ptrdiff_t>(count)), keepScroll);
+    m_list->setIndices(
+        std::vector<int>(m_all.begin(), m_all.begin() + static_cast<std::ptrdiff_t>(count)),
+        keepScroll);
     SetPageSectionVisible(*m_footer, count < m_all.size());
     size_t const next = std::min(size_t{200}, m_all.size() - count);
     m_more->setLabel(Fmt(L"Load {} more", next));
@@ -126,9 +130,7 @@ class SpotlightPage : public Page {
     m_progress->setText(Fmt(L"Showing {} of {} songs", count, m_all.size()));
     invalidateLayout();
   }
-  static std::wstring m_moreLabel(size_t next) {
-    return Fmt(L"Load {} more songs", next);
-  }
+  static std::wstring m_moreLabel(size_t next) { return Fmt(L"Load {} more songs", next); }
   SpotlightKind m_kind;
   std::shared_ptr<Widget> m_artwork;
   std::shared_ptr<Label> m_meta;

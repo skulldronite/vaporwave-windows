@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/TrackToolbar.h"
+
 #include "util/I18n.h"
 
 #include <algorithm>
@@ -21,8 +22,13 @@ class OutlinePlay : public Button {
     Button::paint(p);
     Point const c{.x = m_bounds.w / 2, .y = m_bounds.h / 2};
     Color const ink = WithAlpha(Pal().onPrimary, a11y.enabled ? 1.0f : 0.4f);
-    p.fillPolygon({{c.x - 4.5f, c.y - 7.5f}, {c.x + 7.5f, c.y}, {c.x - 4.5f, c.y + 7.5f}}, ink);
-    p.fillPolygon({{c.x - 2.5f, c.y - 4.0f}, {c.x + 4.5f, c.y}, {c.x - 2.5f, c.y + 4.0f}},
+    p.fillPolygon({{.x = c.x - 4.5f, .y = c.y - 7.5f},
+                   {.x = c.x + 7.5f, .y = c.y},
+                   {.x = c.x - 4.5f, .y = c.y + 7.5f}},
+                  ink);
+    p.fillPolygon({{.x = c.x - 2.5f, .y = c.y - 4.0f},
+                   {.x = c.x + 4.5f, .y = c.y},
+                   {.x = c.x - 2.5f, .y = c.y + 4.0f}},
                   Pal().primary);
   }
 };
@@ -32,7 +38,7 @@ std::shared_ptr<Button> MakeTrackPlayButton(std::function<void()> action) {
 }
 
 TrackToolbar::TrackToolbar(std::wstring naturalName, bool naturalAscending,
-                           std::function<void()> changed, std::function<void(bool)> play)
+                           std::function<void()> changed, const std::function<void(bool)>& play)
     : Stack(false),
       m_naturalName(std::move(naturalName)),
       m_naturalAscending(naturalAscending),
@@ -113,14 +119,14 @@ void TrackToolbar::setAvailable(bool available) {
   m_play->setEnabled(available);
   m_shuffle->setEnabled(available);
 }
-void TrackToolbar::paint(Painter& p) {
-  p.fillRect(localBounds(), Pal().container);
-  Stack::paint(p);
-  p.fillRect(Rect{.x = padding.l,
-                  .y = m_bounds.h - 1,
-                  .w = std::max(0.0f, m_bounds.w - padding.l - padding.r),
-                  .h = 1},
-             WithAlpha(Pal().outlineVar, 0.55f));
+void TrackToolbar::paint(Painter& painter) {
+  painter.fillRect(localBounds(), Pal().container);
+  Stack::paint(painter);
+  painter.fillRect(Rect{.x = padding.l,
+                        .y = m_bounds.h - 1,
+                        .w = std::max(0.0f, m_bounds.w - padding.l - padding.r),
+                        .h = 1},
+                   WithAlpha(Pal().outlineVar, 0.55f));
 }
 void TrackToolbar::menu() {
   std::vector<MenuItem> items;
@@ -131,8 +137,8 @@ void TrackToolbar::menu() {
   natural.checked = !m_sort;
   natural.onClick = [this] { chooseSort(std::nullopt, m_naturalAscending); };
   items.push_back(std::move(natural));
-  for (auto key : {TrackSort::Title, TrackSort::Artist, TrackSort::Album, TrackSort::DateAdded,
-                   TrackSort::Duration, TrackSort::Year}) {
+  for (auto const key : {TrackSort::Title, TrackSort::Artist, TrackSort::Album,
+                         TrackSort::DateAdded, TrackSort::Duration, TrackSort::Year}) {
     MenuItem item;
     item.label = TrackSortName(key);
     item.glyph = SortGlyph(item.label.c_str());

@@ -163,8 +163,8 @@ void FullRescanKeepsWhatItCannotOpen() {
   std::filesystem::last_write_time(folder / "locked.wav",
                                    std::filesystem::file_time_type::clock::now());
   {
-    HANDLE const lock = CreateFileW((folder / "locked.wav").c_str(), GENERIC_READ, 0, nullptr,
-                                    OPEN_EXISTING, 0, nullptr);
+    auto* const lock = CreateFileW((folder / "locked.wav").c_str(), GENERIC_READ, 0, nullptr,
+                                   OPEN_EXISTING, 0, nullptr);
     Check(lock != INVALID_HANDLE_VALUE, "file locked");
     library.rescan(true);
     library.waitForScan();
@@ -180,8 +180,8 @@ void ScanSkipsOurOwnWorkingCopies() {
   auto const folder = TestPath("scan-working-copies");
   std::filesystem::create_directories(folder);
   WriteBytes(folder / "song.wav", MakeWave());
-  for (const char* name : {".vaporwave-edit-1.wav", ".Vaporwave-backup-2.wav",
-                           ".vaporwave-export-3.wav"})
+  for (const char* name :
+       {".vaporwave-edit-1.wav", ".Vaporwave-backup-2.wav", ".vaporwave-export-3.wav"})
     WriteBytes(folder / name, MakeWave());
   Library library;
   library.setFolders({PathToUtf8(folder)});

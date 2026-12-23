@@ -54,12 +54,6 @@ float Slider::displayedValue() const {
 void Slider::cancelClickAnimation() {
   m_clickOffset.set(0);
 }
-bool Slider::movesVisibly(float v) const {
-  if (!std::isfinite(v) || v == m_value) return false;
-  if (v <= 0.0f || v >= 1.0f) return true;
-  float const pixel = 1.0f / std::max(1.0f, len() * H()->scale());
-  return std::fabs(v - m_value) >= pixel;
-}
 void Slider::updateThumb() {
   float target = 0;
   if (a11y.enabled) {
@@ -117,7 +111,8 @@ void Slider::setFromX(float x, bool final) {
   if (animateSteps) {
     if (step > 0) v = std::clamp(std::round(v / step) * step, 0.0f, 1.0f);
     animateValue(v, 100);
-  } else setValue(v);
+  } else
+    setValue(v);
   if (onChange) onChange(v, final);
 }
 bool Slider::pointer(const PointerEvent& e) {

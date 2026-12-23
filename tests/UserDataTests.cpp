@@ -14,7 +14,6 @@
 #include <vector>
 
 namespace vw::tests {
-void VisualizerPersistenceChecks();
 namespace {
 
 void ResetState(std::string_view text = "{}") {
@@ -40,7 +39,7 @@ void SettingsRoundTrip() {
   s.speed = 0.85f;
   s.pitch = 1.25f;
   s.linkSpeedPitch = false;
-  s.tempoPresets[1] = {0.77f, 0.91f};
+  s.tempoPresets[1] = {.speed = 0.77f, .pitch = 0.91f};
   s.fxVisualizerExpanded = true;
   s.visualizerGradients = false;
   s.eqEnabled = true;
@@ -59,7 +58,7 @@ void SettingsRoundTrip() {
   UserData loaded;
   loaded.load();
   const Settings& actual = loaded.settings;
-  Check(!actual.protection().eqHeadroom, "limiter-only EQ is the permanent default");
+  Check(!vw::Settings::protection().eqHeadroom, "limiter-only EQ is the permanent default");
   Near(actual.tempoPresets[1].speed, 0.77, 1e-5);
   Near(actual.tempoPresets[1].pitch, 0.91, 1e-5);
   Check(actual.fxVisualizerExpanded, "expanded visualizer preference survives restart");
@@ -261,8 +260,8 @@ void LockedSettingsFileIsNotReplaced() {
   ResetState(original);
   UserData user;
   {
-    HANDLE const lock = CreateFileW((TestPath("state.json")).c_str(), GENERIC_READ, 0,
-                                    nullptr, OPEN_EXISTING, 0, nullptr);
+    auto* const lock = CreateFileW((TestPath("state.json")).c_str(), GENERIC_READ, 0, nullptr,
+                                   OPEN_EXISTING, 0, nullptr);
     Check(lock != INVALID_HANDLE_VALUE, "settings file locked");
     user.load();
     CloseHandle(lock);

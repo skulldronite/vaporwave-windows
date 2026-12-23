@@ -2,8 +2,8 @@
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
 #include "ui/LicenseData.h"
 
-#include "util/Text.h"
 #include "util/I18n.h"
+#include "util/Text.h"
 
 #include <windows.h>
 
@@ -88,7 +88,7 @@ const std::vector<SystemPart>& SystemParts() {
 
 std::wstring LicenseText(int resource) {
   HMODULE const module = GetModuleHandleW(nullptr);
-  HRSRC const found = FindResourceW(module, MAKEINTRESOURCEW(resource), RT_RCDATA);
+  auto* const found = FindResourceW(module, MAKEINTRESOURCEW(resource), RT_RCDATA);
   HGLOBAL const loaded = found != nullptr ? LoadResource(module, found) : nullptr;
   if (loaded == nullptr) return Tr(L"The text of this license is not available in this build.");
   std::string_view bytes(static_cast<const char*>(LockResource(loaded)),
@@ -96,7 +96,8 @@ std::wstring LicenseText(int resource) {
   if (bytes.starts_with("\xEF\xBB\xBF")) bytes.remove_prefix(3);  // a UTF-8 byte order mark
   std::wstring text = vw::Widen(std::string(bytes));
   std::erase(text, L'\r');  // the files have Windows line ends; one kind is enough
-  while (!text.empty() && (text.back() == L'\n' || text.back() == L' ')) text.pop_back();
+  while (!text.empty() && (text.back() == L'\n' || text.back() == L' '))
+    text.pop_back();
   return text;
 }
 

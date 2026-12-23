@@ -7,8 +7,8 @@
 #include "ui/TrackActions.h"
 #include "ui/TrackDetails.h"
 #include "ui/TrackList.h"
-#include "util/Text.h"
 #include "util/I18n.h"
+#include "util/Text.h"
 
 namespace cr {
 
@@ -149,9 +149,12 @@ void ShowTrackMenu(vw::TrackId id, Point at, uint64_t playlistId,
                        .systemIcon = true,
                        .children = {}});
     }
-    items.push_back({.label = Tr(L"Delete Track"), .glyph = L"\xE74D", .shortcut = L"",
-                     .onClick = [track] { ConfirmDeleteTrack(track); },
-                     .systemIcon = true, .children = {}});
+    items.push_back({.label = Tr(L"Delete Track"),
+                     .glyph = L"\xE74D",
+                     .shortcut = L"",
+                     .onClick = [track = track] { ConfirmDeleteTrack(track); },
+                     .systemIcon = true,
+                     .children = {}});
     items.push_back({.label = Tr(L"Track Details"),
                      .glyph = icon::Info,
                      .shortcut = L"",

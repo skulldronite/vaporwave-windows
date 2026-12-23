@@ -7,8 +7,7 @@
 #include <span>
 
 namespace cr {
-float VisualizerEnvelope(float previous, float target, float dt,
-                         const VisualizerTuning& tuning);
+float VisualizerEnvelope(float previous, float target, float dt, const VisualizerTuning& tuning);
 // Position is in measured-band coordinates, independent of display width/height.
 float SampleVisualizer(std::span<const float> values, float position);
 float VisualizerBarHeight(float level, float viewportHeight, const VisualizerTuning& tuning);

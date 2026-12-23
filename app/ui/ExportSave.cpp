@@ -4,8 +4,8 @@
 #include "core/ExportJobs.h"
 #include "ui/ArtDialogWidgets.h"
 #include "ui/ExportDialog.h"
-#include "util/Text.h"
 #include "util/I18n.h"
+#include "util/Text.h"
 
 #include <cmath>
 #include <format>
@@ -61,7 +61,7 @@ class ExportPrompt : public art_detail::ModalCard {
 }  // namespace
 bool ExportDialog::dirty() const {
   if (m_trim) {
-    auto time = [](double seconds) {
+    auto const time = [](double seconds) {
       auto const ms = static_cast<int64_t>(std::llround(seconds * 1000));
       return std::format(L"{}:{:02}.{:03}", ms / 60000, (ms / 1000) % 60, ms % 1000);
     };
@@ -73,7 +73,7 @@ bool ExportDialog::dirty() const {
          std::abs(m_options.end - m_cleanEnd) > .0005;
 }
 void ExportDialog::dismiss() {
-  if (m_parentDialog)
+  if (m_parentDialog != nullptr)
     H()->closePopupsAfter(m_parentDialog);
   else
     H()->closePopups();
@@ -90,16 +90,16 @@ void ExportDialog::close() {
     return;
   }
   bool const reuse = m_prompt != nullptr;
-  auto card = reuse ? std::static_pointer_cast<ExportPrompt>(m_prompt)
-                    : std::make_shared<ExportPrompt>(Tr(L"Save Your Changes?"));
+  auto const card = reuse ? std::static_pointer_cast<ExportPrompt>(m_prompt)
+                          : std::make_shared<ExportPrompt>(Tr(L"Save Your Changes?"));
   if (reuse) card->refresh(Tr(L"Save Your Changes?"));
   m_prompt = card;
-  auto keep = [this] {
+  auto const keep = [this] {
     H()->closePopupsAfter(this);
     m_prompt.reset();
   };
   card->cancel = keep;
-  auto note =
+  auto const note =
       DimLabel(Tr(L"You have unsaved audio edits. Save a new copy or keep editing."), 14, 400);
   note->style.trim = false;
   card->add(note);
@@ -122,12 +122,11 @@ void ExportDialog::chooseFormat(bool closing) {
   bool const flac = vw::EqualsNoCase(m_options.source.format, "FLAC");
   bool const wav = vw::EqualsNoCase(m_options.source.format, "WAV");
   bool const mp3 = vw::EqualsNoCase(m_options.source.format, "MP3");
-  auto title = unchanged     ? Tr(L"Save a Lossless Copy")
-               : flac || wav ? Tr(L"Save This Copy as MP3?")
-                             : Tr(L"Save This Copy as FLAC?");
+  auto title = flac || wav ? Tr(L"Save This Copy as MP3?") : Tr(L"Save This Copy as FLAC?");
+  if (unchanged) title = Tr(L"Save a Lossless Copy");
   bool const reuse = m_prompt != nullptr;
-  auto card = reuse ? std::static_pointer_cast<ExportPrompt>(m_prompt)
-                    : std::make_shared<ExportPrompt>(title);
+  auto const card = reuse ? std::static_pointer_cast<ExportPrompt>(m_prompt)
+                          : std::make_shared<ExportPrompt>(title);
   if (reuse) card->refresh(title);
   m_prompt = card;
   card->cancel = [this, closing] {
@@ -138,42 +137,48 @@ void ExportDialog::chooseFormat(bool closing) {
       m_prompt.reset();
     }
   };
-  auto original = flac  ? vw::ExportFormat::Flac
-                  : wav ? vw::ExportFormat::Wave
-                        : vw::ExportFormat::Mp3;
-  std::wstring name = flac ? L"FLAC" : wav ? L"WAV" : L"MP3";
-  auto note = DimLabel(
+  auto original = vw::ExportFormat::Mp3;
+  std::wstring name = L"MP3";
+  if (flac) {
+    original = vw::ExportFormat::Flac;
+    name = L"FLAC";
+  } else if (wav) {
+    original = vw::ExportFormat::Wave;
+    name = L"WAV";
+  }
+  auto const note = DimLabel(
       flac || wav
           ? Fmt(L"Save a smaller copy as MP3, or keep {} for full-quality audio.", name)
           : Tr(L"FLAC preserves your edited audio at full quality, but may create a larger file."
-            L" You can also keep the original MP3 format."),
+               L" You can also keep the original MP3 format."),
       14, 400);
   if (!flac && !wav && !mp3)
     note->setText(
         Tr(L"FLAC preserves your edited audio at full quality, but may create a larger "
-        L"file. Original-format encoding is not available for this source."));
+           L"file. Original-format encoding is not available for this source."));
   if (unchanged)
     note->setText(
         Tr(L"No edits have been made. You can still save a lossless copy as FLAC or WAV."));
   note->style.trim = false;
   card->add(note);
-  auto titleGroup = std::make_shared<Stack>(true);
+  auto const titleGroup = std::make_shared<Stack>(true);
   titleGroup->spacing = 6;
   titleGroup->cross = Align::Stretch;
   titleGroup->add(DimLabel(Tr(L"Track Title"), 13, 600));
-  auto field = std::make_shared<TextInput>(Tr(L"Track Title"));
+  auto const field = std::make_shared<TextInput>(Tr(L"Track Title"));
   field->searchIcon = false;
   field->setText(vw::Widen(vw::ExportTitle(m_options)));
   titleGroup->add(field);
   titleGroup->add(DimLabel(Tr(L"The filename is chosen separately in the next window."), 12, 400));
-  auto error = std::make_shared<Reveal>(DimLabel(Tr(L"Enter a track title to continue."), 12, 500));
+  auto const error =
+      std::make_shared<Reveal>(DimLabel(Tr(L"Enter a track title to continue."), 12, 500));
   titleGroup->add(error);
   card->add(titleGroup);
   field->onChange = [this, error](const std::wstring& text) {
     m_options.title = vw::Narrow(text);
     if (text.find_first_not_of(L" \t\r\n") != std::wstring::npos) error->setOpen(false);
   };
-  auto choose = [this, field, error](vw::ExportFormat format) {
+  auto const choose = [this, field, error](vw::ExportFormat format) {
     auto text = field->text();
     auto const first = text.find_first_not_of(L" \t\r\n");
     if (first == std::wstring::npos) {
@@ -210,17 +215,17 @@ void ExportDialog::chooseFormat(bool closing) {
 }
 void ExportDialog::mp3ProtectionChoice() {
   if (m_closed) return;
-  auto card = std::make_shared<ExportPrompt>(Tr(L"Keep Your Processed Audio"));
+  auto const card = std::make_shared<ExportPrompt>(Tr(L"Keep Your Processed Audio"));
   m_prompt = card;
-  auto keep = [this] {
+  auto const keep = [this] {
     H()->closePopupsAfter(this);
     m_prompt.reset();
   };
   card->cancel = keep;
-  auto note = DimLabel(
-      Tr(L"This MP3 needs more peak correction than our transparent export limit "
-      L"allows. Save as FLAC to keep your processed audio, or return to editing."),
-      14, 400);
+  auto const note =
+      DimLabel(Tr(L"This MP3 needs more peak correction than our transparent export limit "
+                  L"allows. Save as FLAC to keep your processed audio, or return to editing."),
+               14, 400);
   note->style.trim = false;
   card->add(note);
   card->add(art_detail::ButtonRow(
