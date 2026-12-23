@@ -33,7 +33,7 @@ def main() -> int:
                "--enable=all", "--inconclusive",
                "--check-level=exhaustive", "--library=" + models["std"]["path"],
                "--library=" + models["windows"]["path"], "--platform=win64",
-               "--std=c++20", "--error-exitcode=1", "--xml", "--xml-version=2",
+               "--std=c++20", "--suppress=*:*lame-4.1*", "--error-exitcode=1", "--xml", "--xml-version=2",
                f"--cppcheck-build-dir={cache}", "-j2"]
     (directory / "command.json").write_text(json.dumps(command, indent=2) + "\n", encoding="utf-8")
     with (directory / "progress.log").open("wb") as progress, (directory / "results.xml").open("wb") as errors:

@@ -70,7 +70,7 @@ Checks: >
 #   trailing-comma, uppercase-literal-suffix   style
 WarningsAsErrors: '*'
 HeaderFilterRegex: '.*[/\\](app|src|tools|tests)[/\\].*'
-ExcludeHeaderFilterRegex: '.*[/\\]third_party[/\\].*'
+ExcludeHeaderFilterRegex: '.*[/\\](third_party|lame-4\.1)[/\\].*'
 SystemHeaders: false
 FormatStyle: file
 # Every enabled check runs with its default options.

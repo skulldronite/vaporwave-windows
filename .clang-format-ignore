@@ -1,3 +1,5 @@
 # Vendored code stays byte-for-byte as published. This also covers vendored folders that ship
 # their own .clang-format (LAME), which would otherwise override third_party/.clang-format.
 third_party/**
+# LAME, named on its own as a second guard.
+third_party/lame-4.1/**
