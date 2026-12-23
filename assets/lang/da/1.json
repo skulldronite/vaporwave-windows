@@ -80,8 +80,17 @@
     ["Back", "Tilbage"],
     ["Back / Cancel", "Tilbage / Annuller"],
     ["Back 5 seconds", "5 sekunder tilbage"],
+    ["Back Up...", "Sikkerhedskopiér..."],
     ["Back to Queue", "Tilbage til køen"],
+    ["Backing Up", "Sikkerhedskopierer"],
     ["Backspace", "Backspace"],
+    ["Backup", "Sikkerhedskopi"],
+    ["Backup restored.", "Sikkerhedskopien er gendannet."],
+    [
+      "Backup restored. Songs not found on this PC: {}",
+      "Sikkerhedskopien er gendannet. Sange ikke fundet på denne pc: {}"
+    ],
+    ["Backup saved.", "Sikkerhedskopien er gemt."],
     ["Bars", "Søjler"],
     ["Bass Boost", "Basforstærkning"],
     ["Blend Width", "Blandingsbredde"],
@@ -127,6 +136,7 @@
     ["Choose Mellow or Slowed", "Vælg Mellow eller Sænket"],
     ["Choose Rush or Nightcore", "Vælg Rush eller Nightcore"],
     ["Choose Vaporwave for audio files in Windows.", "Vælg Vaporwave til lydfiler i Windows."],
+    ["Choose What to Keep", "Vælg, hvad du vil beholde"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -196,6 +206,7 @@
     ["Content", "Indhold"],
     ["Context Menu", "Genvejsmenu"],
     ["Controller", "Controller"],
+    ["Controller button: {}", "Controllerknap: {}"],
     ["Controller buttons saved", "Controllerknapper gemt"],
     ["Copy Path", "Kopiér sti"],
     [
@@ -270,6 +281,11 @@
       "Kunne ikke gendanne til den oprindelige placering. Intet blev overskrevet."
     ],
     ["Could not save metadata to the new copy.", "Kunne ikke gemme metadata i den nye kopi."],
+    ["Could not save the backup there.", "Sikkerhedskopien kunne ikke gemmes der."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "Den nuværende opsætning kunne ikke gemmes først. Intet blev ændret."
+    ],
     ["Could not save the working copy.", "Kunne ikke gemme arbejdskopien."],
     ["Could not seek to the source start.", "Kunne ikke søge til kildens start."],
     ["Could not seek to the trim start.", "Kunne ikke søge til beskæringens start."],
@@ -294,12 +310,6 @@
     ["Customize Controller", "Tilpas controller"],
     ["Customize Shortcuts", "Tilpas genveje"],
     ["Dark", "Mørk"],
-    ["Date Added", "Dato tilføjet"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "Afkoder AAC- og M4A-filer med de codecs, der er en del af Windows."
-    ],
-    ["Decodes Ogg Vorbis files.", "Afkoder Ogg Vorbis-filer."],
-    ["Default", "Standard"]
+    ["Date Added", "Dato tilføjet"]
   ]
 }

@@ -83,8 +83,17 @@
     ["Back", "Takaisin"],
     ["Back / Cancel", "Takaisin / Peruuta"],
     ["Back 5 seconds", "Taakse 5 sekuntia"],
+    ["Back Up...", "Varmuuskopioi..."],
     ["Back to Queue", "Takaisin jonoon"],
+    ["Backing Up", "Varmuuskopioidaan"],
     ["Backspace", "Askelpalautin"],
+    ["Backup", "Varmuuskopio"],
+    ["Backup restored.", "Varmuuskopio palautettu."],
+    [
+      "Backup restored. Songs not found on this PC: {}",
+      "Varmuuskopio palautettu. Kappaleita, joita ei löytynyt tältä PC:ltä: {}"
+    ],
+    ["Backup saved.", "Varmuuskopio tallennettu."],
     ["Bars", "Pylväät"],
     ["Bass Boost", "Bassonkorostus"],
     ["Blend Width", "Sekoituksen leveys"],
@@ -130,6 +139,7 @@
     ["Choose Mellow or Slowed", "Valitse Mellow tai Hidastettu"],
     ["Choose Rush or Nightcore", "Valitse Rush tai Nightcore"],
     ["Choose Vaporwave for audio files in Windows.", "Valitse Vaporwave Windowsin äänitiedostoille."],
+    ["Choose What to Keep", "Valitse mitä säilytetään"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -198,6 +208,7 @@
     ["Content", "Sisältö"],
     ["Context Menu", "Pikavalikko"],
     ["Controller", "Ohjain"],
+    ["Controller button: {}", "Ohjaimen painike: {}"],
     ["Controller buttons saved", "Ohjaimen painikkeet tallennettu"],
     ["Copy Path", "Kopioi polku"],
     [
@@ -272,6 +283,11 @@
       "Alkuperäiseen sijaintiin palauttaminen ei onnistunut. Mitään ei korvattu."
     ],
     ["Could not save metadata to the new copy.", "Metatietoja ei voitu tallentaa uuteen kopioon."],
+    ["Could not save the backup there.", "Varmuuskopiota ei voitu tallentaa sinne."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "Nykyisiä asetuksia ei voitu ensin tallentaa. Mitään ei muutettu."
+    ],
     ["Could not save the working copy.", "Työkopiota ei voitu tallentaa."],
     ["Could not seek to the source start.", "Lähteen alkuun ei voitu siirtyä."],
     ["Could not seek to the trim start.", "Leikkauksen alkuun ei voitu siirtyä."],
@@ -296,12 +312,6 @@
     ["Customize Controller", "Mukauta ohjainta"],
     ["Customize Shortcuts", "Mukauta pikanäppäimiä"],
     ["Dark", "Tumma"],
-    ["Date Added", "Lisäyspäivä"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "Purkaa AAC- ja M4A-tiedostot Windowsin mukana tulevilla koodekeilla."
-    ],
-    ["Decodes Ogg Vorbis files.", "Purkaa Ogg Vorbis -tiedostot."],
-    ["Default", "Oletus"]
+    ["Date Added", "Lisäyspäivä"]
   ]
 }

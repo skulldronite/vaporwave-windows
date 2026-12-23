@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "正常速度"],
     ["Not linked: Speed and pitch move separately. Click to link.", "未关联：速度和音高各自独立移动。单击以关联。"],
     ["Nothing Here Yet", "这里还没有内容"],
     ["Nothing Playing", "没有正在播放的内容"],
@@ -69,6 +70,7 @@
     ["Playlist Order", "播放列表顺序"],
     ["Playlist artwork updated", "播放列表封面已更新"],
     ["Playlist deleted", "播放列表已删除"],
+    ["Playlist picture: {}", "播放列表图片：{}"],
     ["Playlists", "播放列表"],
     ["Plays sound through your audio device and decodes MP3, FLAC and WAV.", "通过你的音频设备播放声音，并解码 MP3、FLAC 和 WAV。"],
     ["Please Read", "请阅读"],
@@ -96,6 +98,7 @@
     ["Queue", "队列"],
     ["Queue and lyrics", "队列和歌词"],
     ["Reading file metadata...", "正在读取文件元数据..."],
+    ["Reading your songs. This can take a moment.", "正在读取你的歌曲，可能需要片刻。"],
     ["Reads and writes the app's settings, library cache and playlists.", "读取和写入应用设置、资料库缓存和播放列表。"],
     [
       {"parts": [
@@ -135,6 +138,7 @@
     ["Repeat off", "重复已关闭"],
     ["Repeat one", "重复一首"],
     ["Repeat the selected region during preview.", "预览时循环播放所选部分。"],
+    ["Replace", "替换"],
     ["Rescan", "重新扫描"],
     ["Reset", "重置"],
     ["Reset all preview and full-screen settings for {} to factory defaults?", "将 {} 的所有预览和全屏设置重置为出厂默认值？"],
@@ -143,6 +147,7 @@
     ["Reset {}", "重置 {}"],
     ["Resonance", "共鸣"],
     ["Restore", "还原"],
+    ["Restore Backup", "恢复备份"],
     ["Restore Defaults", "还原默认值"],
     ["Restore FX Studio", "还原 FX Studio"],
     ["Restore Previous Session", "还原上次会话"],
@@ -157,6 +162,7 @@
     ],
     ["Restore this profile as it was when the app last closed", "将此配置文件还原为应用上次关闭时的状态"],
     ["Restore to the original network location", "还原到原网络位置"],
+    ["Restore...", "恢复..."],
     ["Restoring and verifying the track...", "正在还原并验证曲目..."],
     ["Results for \"{}\"", "“{}”的搜索结果"],
     ["Return to Editor", "返回编辑器"],
@@ -182,6 +188,10 @@
     ["Save as MP3", "另存为 MP3"],
     ["Save as WAV", "另存为 WAV"],
     ["Save current sound as...", "将当前音频另存为..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "将所有设置、播放列表和收藏保存到一个文件，可带到另一台电脑。"
+    ],
     ["Saving...", "正在保存..."],
     ["Scanning your library...", "正在扫描你的资料库..."],
     ["Scanning your music...", "正在扫描你的音乐..."],

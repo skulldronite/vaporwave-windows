@@ -1,5 +1,8 @@
 {
   "strings": [
+    ["Decodes AAC and M4A files with the codecs that are part of Windows.", "Windows에 포함된 코덱으로 AAC 및 M4A 파일을 디코딩합니다."],
+    ["Decodes Ogg Vorbis files.", "Ogg Vorbis 파일을 디코딩합니다."],
+    ["Default", "기본값"],
     ["Default ({})", "기본값 ({})"],
     ["Default Player", "기본 플레이어"],
     ["Delete", "삭제"],
@@ -49,6 +52,7 @@
     ["Equaliser", "이퀄라이저"],
     ["Equaliser band {} Hz", "이퀄라이저 대역 {} Hz"],
     ["Equaliser on", "이퀄라이저 켜짐"],
+    ["Equaliser preset: {}", "이퀄라이저 프리셋: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "모든 파일을 다시 읽습니다. 큰 라이브러리는 1분 정도 걸릴 수 있습니다."
@@ -132,9 +136,15 @@
     ["Jump to {}", "{}(으)로 이동"],
     ["Keep Editing", "계속 편집"],
     ["Keep Your Processed Audio", "처리된 오디오 유지"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "둘 다 유지합니다. 변경한 설정이 기본값보다 우선하며 목록은 합쳐집니다."
+    ],
+    ["Keep this PC's", "이 PC의 것 유지"],
     ["Keep {}", "{} 유지"],
     ["Key {}", "{} 키"],
     ["Keyboard", "키보드"],
+    ["Keyboard shortcut: {}", "키보드 단축키: {}"],
     ["LIBRARY", "라이브러리"],
     ["Language", "언어"],
     ["Last Copy", "최근 사본"],
@@ -168,6 +178,7 @@
     ["Measuring...", "측정 중..."],
     ["Mellow", "Mellow"],
     ["Menu", "메뉴"],
+    ["Merge", "병합"],
     ["Metadata preservation check failed. The original has not been changed.", "메타데이터 보존 검사에 실패했습니다. 원본은 변경되지 않았습니다."],
     ["Minimize", "최소화"],
     ["Mono", "모노"],
@@ -218,7 +229,6 @@
     ["No network tracks are waiting to be restored.", "복원을 기다리는 네트워크 트랙이 없습니다."],
     ["No playable audio files found", "재생할 수 있는 오디오 파일을 찾지 못했습니다"],
     ["No playlists yet", "아직 재생 목록이 없습니다"],
-    ["Normal", "보통"],
-    ["Normal Speed", "보통 속도"]
+    ["Normal", "보통"]
   ]
 }

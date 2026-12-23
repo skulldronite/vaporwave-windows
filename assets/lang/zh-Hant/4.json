@@ -32,6 +32,7 @@
     ["Speed", "速度"],
     ["Speed and pitch linked", "速度和音高已連結"],
     ["Speed and pitch not linked", "速度和音高未連結"],
+    ["Speed preset {}", "速度預設 {}"],
     ["Spotlight", "聚光"],
     ["Start", "開始"],
     ["Stereo", "立體聲"],
@@ -39,6 +40,8 @@
     ["System", "系統"],
     ["Tempo & Pitch", "節奏和音高"],
     ["Text fields, menus, sliders and hardware media keys keep their controls.", "文字欄位、功能表、滑桿和硬體媒體鍵保留各自的控制。"],
+    ["That did not work. Nothing was changed.", "操作失敗，未做任何變更。"],
+    ["That file is not a Vaporwave backup, or it is damaged.", "該檔案不是 Vaporwave 備份，或已損毀。"],
     ["That picture could not be opened", "無法開啟該圖片"],
     ["That picture could not be shown", "無法顯示該圖片"],
     ["That song is no longer in the library", "該歌曲已不在你的音樂庫中"],
@@ -76,6 +79,7 @@
     ["The trim start is beyond the playable audio.", "剪裁起點超出了可播放音訊的範圍。"],
     ["Theme", "佈景主題"],
     ["There are no changes to save.", "沒有需要儲存的變更。"],
+    ["These were changed both here and in the backup. Everything else is combined.", "這些內容在本機和備份中都改過。其餘內容將全部合併。"],
     ["This MP3 export is too long.", "此 MP3 匯出過長。"],
     [
       {"parts": [
@@ -143,7 +147,10 @@
     ["Use Image", "使用圖片"],
     ["Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.", "錄製日期請使用 YYYY、YYYY-MM 或 YYYY-MM-DD。"],
     ["Use key and remove conflicting binding", "使用按鍵並移除衝突的設定"],
+    ["Use the backup's", "使用備份的"],
+    ["Use the backup's settings and lists instead of the ones here.", "以備份中的設定和清單取代本機的。"],
     ["Use the preview playhead", "使用預覽位置"],
+    ["Vaporwave Backup", "Vaporwave 備份"],
     ["Vaporwave for Windows", "適用於 Windows 的 Vaporwave"],
     ["Variation", "變化"],
     ["Version 1.0.0", "版本 1.0.0"],
@@ -168,6 +175,7 @@
     ["Your Library Is Empty", "你的音樂庫是空的"],
     ["Your Playlists", "你的播放清單"],
     ["Your changes have not been saved to the audio file.", "你的變更尚未儲存到音訊檔案中。"],
+    ["Your current setup is saved first.", "會先儲存你目前的設定。"],
     [
       "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
       "設定檔正由其他程式使用，因此變更不會儲存。請重新啟動 Vaporwave 再試一次。"

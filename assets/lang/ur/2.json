@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Windows کے ساتھ آنے والے کوڈیکس سے AAC اور M4A فائلیں ڈی کوڈ کرتا ہے۔"
+    ],
+    ["Decodes Ogg Vorbis files.", "Ogg Vorbis فائلیں ڈی کوڈ کرتا ہے۔"],
+    ["Default", "پہلے سے طے شدہ"],
     ["Default ({})", "پہلے سے طے شدہ ({})"],
     ["Default Player", "ڈیفالٹ پلیئر"],
     ["Delete", "حذف کریں"],
@@ -58,6 +64,7 @@
     ["Equaliser", "ایکولائزر"],
     ["Equaliser band {} Hz", "ایکولائزر بینڈ {} Hz"],
     ["Equaliser on", "ایکولائزر آن ہے"],
+    ["Equaliser preset: {}", "ایکولائزر پری سیٹ: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "ہر فائل دوبارہ پڑھتا ہے۔ بڑی لائبریریوں میں تقریباً ایک منٹ لگ سکتا ہے۔"
@@ -150,9 +157,15 @@
     ["Jump to {}", "{} پر جائیں"],
     ["Keep Editing", "ترمیم جاری رکھیں"],
     ["Keep Your Processed Audio", "پروسیس شدہ آڈیو رکھیں"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "دونوں رکھیں۔ بدلی ہوئی سیٹنگز ڈیفالٹ پر غالب آتی ہیں اور فہرستیں مل جاتی ہیں۔"
+    ],
+    ["Keep this PC's", "اس PC والا رکھیں"],
     ["Keep {}", "{} رکھیں"],
     ["Key {}", "{} کلید"],
     ["Keyboard", "کی بورڈ"],
+    ["Keyboard shortcut: {}", "کی بورڈ شارٹ کٹ: {}"],
     ["LIBRARY", "لائبریری"],
     ["Language", "زبان"],
     ["Last Copy", "آخری کاپی"],
@@ -189,6 +202,7 @@
     ["Measuring...", "ناپا جا رہا ہے..."],
     ["Mellow", "Mellow"],
     ["Menu", "مینو"],
+    ["Merge", "ضم کریں"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "میٹا ڈیٹا کے تحفظ کی جانچ ناکام ہو گئی۔ اصل فائل میں کوئی تبدیلی نہیں ہوئی۔"
@@ -251,7 +265,6 @@
     ["No network tracks are waiting to be restored.", "بحالی کے منتظر کوئی نیٹ ورک ٹریکس نہیں ہیں۔"],
     ["No playable audio files found", "کوئی قابل پلے آڈیو فائل نہیں ملی"],
     ["No playlists yet", "ابھی کوئی پلے لسٹ نہیں"],
-    ["Normal", "عام"],
-    ["Normal Speed", "عام رفتار"]
+    ["Normal", "عام"]
   ]
 }

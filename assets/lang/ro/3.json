@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "Viteză normală"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
       "Nelegate: viteza și înălțimea se mișcă separat. Fă clic pentru a le lega."
@@ -94,6 +95,7 @@
     ["Playlist Order", "Ordinea listei de redare"],
     ["Playlist artwork updated", "Coperta listei de redare a fost actualizată"],
     ["Playlist deleted", "Lista de redare a fost ștearsă"],
+    ["Playlist picture: {}", "Imagine playlist: {}"],
     ["Playlists", "Liste de redare"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -127,6 +129,7 @@
     ["Queue", "Coadă"],
     ["Queue and lyrics", "Coadă și versuri"],
     ["Reading file metadata...", "Se citesc metadatele fișierului..."],
+    ["Reading your songs. This can take a moment.", "Se citesc melodiile. Poate dura puțin."],
     [
       "Reads and writes the app's settings, library cache and playlists.",
       "Citește și scrie setările aplicației, cache-ul bibliotecii și listele de redare."
@@ -175,6 +178,7 @@
     ["Repeat off", "Repetare dezactivată"],
     ["Repeat one", "Repetă una"],
     ["Repeat the selected region during preview.", "Repetă zona selectată în timpul previzualizării."],
+    ["Replace", "Înlocuiește"],
     ["Rescan", "Scanează din nou"],
     ["Reset", "Resetează"],
     [
@@ -186,6 +190,7 @@
     ["Reset {}", "Resetează {}"],
     ["Resonance", "Rezonanță"],
     ["Restore", "Restaurează"],
+    ["Restore Backup", "Restaurează copia"],
     ["Restore Defaults", "Restaurează valorile implicite"],
     ["Restore FX Studio", "Restaurează FX Studio"],
     ["Restore Previous Session", "Restaurează sesiunea anterioară"],
@@ -212,6 +217,7 @@
       "Restaurează acest profil la starea de la ultima închidere a aplicației"
     ],
     ["Restore to the original network location", "Restaurează în locația inițială din rețea"],
+    ["Restore...", "Restaurează..."],
     ["Restoring and verifying the track...", "Se restaurează și se verifică piesa..."],
     ["Results for \"{}\"", "Rezultate pentru „{}”"],
     ["Return to Editor", "Înapoi la editor"],
@@ -243,6 +249,10 @@
     ["Save as MP3", "Salvează ca MP3"],
     ["Save as WAV", "Salvează ca WAV"],
     ["Save current sound as...", "Salvează sunetul curent ca..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "Salvați setările, playlisturile și favoritele într-un fișier pe care îl duceți pe alt PC."
+    ],
     ["Saving...", "Se salvează..."],
     ["Scanning your library...", "Se scanează biblioteca..."],
     ["Scanning your music...", "Se scanează muzica..."],

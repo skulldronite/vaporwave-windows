@@ -38,6 +38,7 @@
     ["Speed", "Tốc độ"],
     ["Speed and pitch linked", "Tốc độ và cao độ được liên kết"],
     ["Speed and pitch not linked", "Tốc độ và cao độ không được liên kết"],
+    ["Speed preset {}", "Mẫu tốc độ {}"],
     ["Spotlight", "Tiêu điểm"],
     ["Start", "Bắt đầu"],
     ["Stereo", "Stereo"],
@@ -47,6 +48,11 @@
     [
       "Text fields, menus, sliders and hardware media keys keep their controls.",
       "Trường văn bản, menu, thanh trượt và phím đa phương tiện phần cứng giữ lại điều khiển của riêng chúng."
+    ],
+    ["That did not work. Nothing was changed.", "Không thành công. Không có gì thay đổi."],
+    [
+      "That file is not a Vaporwave backup, or it is damaged.",
+      "Tệp này không phải bản sao lưu Vaporwave hoặc đã hỏng."
     ],
     ["That picture could not be opened", "Không thể mở hình ảnh đó"],
     ["That picture could not be shown", "Không thể hiển thị hình ảnh đó"],
@@ -112,6 +118,10 @@
     ["The trim start is beyond the playable audio.", "Điểm bắt đầu đoạn cắt vượt quá phạm vi âm thanh có thể phát."],
     ["Theme", "Chủ đề"],
     ["There are no changes to save.", "Không có thay đổi nào để lưu."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "Các mục này đã đổi cả ở đây lẫn trong bản sao lưu. Phần còn lại được gộp lại."
+    ],
     ["This MP3 export is too long.", "Bản xuất MP3 này quá dài."],
     [
       {"parts": [
@@ -194,7 +204,13 @@
     ["Use Image", "Dùng hình ảnh"],
     ["Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.", "Dùng YYYY, YYYY-MM hoặc YYYY-MM-DD cho ngày thu âm."],
     ["Use key and remove conflicting binding", "Dùng phím và gỡ các phím gán xung đột"],
+    ["Use the backup's", "Dùng của bản sao lưu"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "Dùng cài đặt và danh sách trong bản sao lưu thay cho ở đây."
+    ],
     ["Use the preview playhead", "Dùng vị trí nghe thử"],
+    ["Vaporwave Backup", "Bản sao lưu Vaporwave"],
     ["Vaporwave for Windows", "Vaporwave cho Windows"],
     ["Variation", "Biến thể"],
     ["Version 1.0.0", "Phiên bản 1.0.0"],
@@ -234,6 +250,7 @@
     ["Your Library Is Empty", "Thư viện của bạn trống"],
     ["Your Playlists", "Danh sách phát của bạn"],
     ["Your changes have not been saved to the audio file.", "Các thay đổi của bạn chưa được lưu vào tệp âm thanh."],
+    ["Your current setup is saved first.", "Thiết lập hiện tại được lưu trước."],
     [
       "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
       {"parts": [

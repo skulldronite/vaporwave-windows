@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "Kelajuan biasa"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
       "Tidak dipautkan: kelajuan dan nada bergerak secara berasingan. Klik untuk memaut."
@@ -96,6 +97,7 @@
     ["Playlist Order", "Susunan senarai main"],
     ["Playlist artwork updated", "Sampul senarai main dikemas kini"],
     ["Playlist deleted", "Senarai main dipadam"],
+    ["Playlist picture: {}", "Gambar senarai main: {}"],
     ["Playlists", "Senarai main"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -126,6 +128,7 @@
     ["Queue", "Baris gilir"],
     ["Queue and lyrics", "Baris gilir dan lirik"],
     ["Reading file metadata...", "Membaca metadata fail..."],
+    ["Reading your songs. This can take a moment.", "Membaca lagu anda. Ini mungkin mengambil sedikit masa."],
     [
       "Reads and writes the app's settings, library cache and playlists.",
       "Membaca dan menulis tetapan aplikasi, cache pustaka dan senarai main."
@@ -171,6 +174,7 @@
     ["Repeat off", "Ulang mati"],
     ["Repeat one", "Ulang satu"],
     ["Repeat the selected region during preview.", "Mengulang kawasan yang dipilih semasa pratonton."],
+    ["Replace", "Ganti"],
     ["Rescan", "Imbas semula"],
     ["Reset", "Set semula"],
     [
@@ -182,6 +186,7 @@
     ["Reset {}", "Set semula {}"],
     ["Resonance", "Resonans"],
     ["Restore", "Pulihkan"],
+    ["Restore Backup", "Pulihkan Sandaran"],
     ["Restore Defaults", "Pulihkan lalai"],
     ["Restore FX Studio", "Pulihkan FX Studio"],
     ["Restore Previous Session", "Pulihkan sesi sebelumnya"],
@@ -208,6 +213,7 @@
       "Memulihkan profil ini seperti ketika aplikasi terakhir ditutup"
     ],
     ["Restore to the original network location", "Pulihkan ke lokasi rangkaian asal"],
+    ["Restore...", "Pulihkan..."],
     ["Restoring and verifying the track...", "Memulihkan dan mengesahkan trek..."],
     ["Results for \"{}\"", "Hasil untuk \"{}\""],
     ["Return to Editor", "Kembali ke editor"],
@@ -239,6 +245,10 @@
     ["Save as MP3", "Simpan sebagai MP3"],
     ["Save as WAV", "Simpan sebagai WAV"],
     ["Save current sound as...", "Simpan audio semasa sebagai..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "Simpan semua tetapan, senarai main dan kegemaran ke fail yang boleh dibawa ke PC lain."
+    ],
     ["Saving...", "Menyimpan..."],
     ["Scanning your library...", "Mengimbas pustaka anda..."],
     ["Scanning your music...", "Mengimbas muzik anda..."],

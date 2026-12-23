@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "Звичайна швидкість"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
       "Не зв'язано: швидкість і висота тону змінюються окремо. Натисніть, щоб зв'язати."
@@ -84,6 +85,7 @@
     ["Playlist Order", "Порядок плейлиста"],
     ["Playlist artwork updated", "Обкладинку плейлиста оновлено"],
     ["Playlist deleted", "Плейлист видалено"],
+    ["Playlist picture: {}", "Зображення плейлиста: {}"],
     ["Playlists", "Плейлисти"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -114,6 +116,7 @@
     ["Queue", "Черга"],
     ["Queue and lyrics", "Черга й тексти"],
     ["Reading file metadata...", "Читання метаданих файлу..."],
+    ["Reading your songs. This can take a moment.", "Читаємо ваші пісні. Це може тривати трохи."],
     [
       "Reads and writes the app's settings, library cache and playlists.",
       "Читає й записує налаштування застосунку, кеш медіатеки та плейлисти."
@@ -159,6 +162,7 @@
     ["Repeat off", "Повтор вимкнено"],
     ["Repeat one", "Повторювати один"],
     ["Repeat the selected region during preview.", "Повторює вибрану ділянку під час попереднього прослуховування."],
+    ["Replace", "Замінити"],
     ["Rescan", "Пересканувати"],
     ["Reset", "Скинути"],
     [
@@ -170,6 +174,7 @@
     ["Reset {}", "Скинути «{}»"],
     ["Resonance", "Резонанс"],
     ["Restore", "Відновити"],
+    ["Restore Backup", "Відновлення копії"],
     ["Restore Defaults", "Відновити типові значення"],
     ["Restore FX Studio", "Відновити FX Studio"],
     ["Restore Previous Session", "Відновити попередній сеанс"],
@@ -196,6 +201,7 @@
       "Відновлює цей профіль таким, яким він був під час останнього закриття застосунку"
     ],
     ["Restore to the original network location", "Відновити у вихідне мережеве розташування"],
+    ["Restore...", "Відновити..."],
     ["Restoring and verifying the track...", "Відновлення та перевірка треку..."],
     ["Results for \"{}\"", "Результати за запитом «{}»"],
     ["Return to Editor", "Повернутися до редактора"],
@@ -227,6 +233,10 @@
     ["Save as MP3", "Зберегти як MP3"],
     ["Save as WAV", "Зберегти як WAV"],
     ["Save current sound as...", "Зберегти поточне звучання як..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "Збережіть налаштування, плейлисти й улюблене у файл, який можна перенести на інший ПК."
+    ],
     ["Saving...", "Збереження..."],
     ["Scanning your library...", "Сканування медіатеки..."],
     ["Scanning your music...", "Сканування вашої музики..."],

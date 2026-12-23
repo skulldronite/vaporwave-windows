@@ -84,8 +84,14 @@
     ["Back", "Zpět"],
     ["Back / Cancel", "Zpět / Zrušit"],
     ["Back 5 seconds", "Zpět o 5 sekund"],
+    ["Back Up...", "Zálohovat..."],
     ["Back to Queue", "Zpět do fronty"],
+    ["Backing Up", "Zálohování"],
     ["Backspace", "Backspace"],
+    ["Backup", "Záloha"],
+    ["Backup restored.", "Záloha obnovena."],
+    ["Backup restored. Songs not found on this PC: {}", "Záloha obnovena. Skladby nenalezené v tomto PC: {}"],
+    ["Backup saved.", "Záloha uložena."],
     ["Bars", "Sloupce"],
     ["Bass Boost", "Zesílení basů"],
     ["Blend Width", "Šířka prolnutí"],
@@ -131,6 +137,7 @@
     ["Choose Mellow or Slowed", "Vyberte Mellow nebo Zpomalené"],
     ["Choose Rush or Nightcore", "Vyberte Rush nebo Nightcore"],
     ["Choose Vaporwave for audio files in Windows.", "Vyberte Vaporwave pro zvukové soubory ve Windows."],
+    ["Choose What to Keep", "Vyberte, co ponechat"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -193,6 +200,7 @@
     ["Content", "Obsah"],
     ["Context Menu", "Kontextová nabídka"],
     ["Controller", "Ovladač"],
+    ["Controller button: {}", "Tlačítko ovladače: {}"],
     ["Controller buttons saved", "Tlačítka ovladače byla uložena"],
     ["Copy Path", "Kopírovat cestu"],
     [
@@ -267,6 +275,11 @@
       "Obnovení na původní umístění se nepodařilo. Nic nebylo přepsáno."
     ],
     ["Could not save metadata to the new copy.", "Metadata se nepodařilo uložit do nové kopie."],
+    ["Could not save the backup there.", "Zálohu se tam nepodařilo uložit."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "Nejprve se nepodařilo uložit současné nastavení. Nic se nezměnilo."
+    ],
     ["Could not save the working copy.", "Pracovní kopii se nepodařilo uložit."],
     ["Could not seek to the source start.", "Nepodařilo se přejít na začátek zdroje."],
     ["Could not seek to the trim start.", "Nepodařilo se přejít na začátek ořezu."],
@@ -291,12 +304,6 @@
     ["Customize Controller", "Přizpůsobit ovladač"],
     ["Customize Shortcuts", "Přizpůsobit klávesové zkratky"],
     ["Dark", "Tmavý"],
-    ["Date Added", "Datum přidání"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "Dekóduje soubory AAC a M4A pomocí kodeků, které jsou součástí Windows."
-    ],
-    ["Decodes Ogg Vorbis files.", "Dekóduje soubory Ogg Vorbis."],
-    ["Default", "Výchozí"]
+    ["Date Added", "Datum přidání"]
   ]
 }

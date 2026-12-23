@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Windows-உடன் வரும் கோடெக்குகளைக் கொண்டு AAC மற்றும் M4A கோப்புகளை டிகோட் செய்கிறது."
+    ],
+    ["Decodes Ogg Vorbis files.", "Ogg Vorbis கோப்புகளை டிகோட் செய்கிறது."],
+    ["Default", "இயல்புநிலை"],
     ["Default ({})", "இயல்புநிலை ({})"],
     ["Default Player", "இயல்புநிலை இயக்கி"],
     ["Delete", "நீக்கு"],
@@ -64,6 +70,7 @@
     ["Equaliser", "சமநிலைப்படுத்தி"],
     ["Equaliser band {} Hz", "சமநிலைப்படுத்தி பட்டை {} Hz"],
     ["Equaliser on", "சமநிலைப்படுத்தி இயக்கத்தில்"],
+    ["Equaliser preset: {}", "ஈக்வலைசர் முன்னமைவு: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "ஒவ்வொரு கோப்பையும் மீண்டும் படிக்கிறது. பெரிய நூலகங்களுக்கு ஒரு நிமிடம் ஆகலாம்."
@@ -162,9 +169,15 @@
     ["Jump to {}", "{}-க்குச் செல்"],
     ["Keep Editing", "தொகுப்பதைத் தொடர்"],
     ["Keep Your Processed Audio", "செயலாக்கிய ஆடியோவை வைத்திரு"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "இரண்டையும் வை. மாற்றிய அமைப்புகள் இயல்புநிலையை மேவும்; பட்டியல்கள் இணையும்."
+    ],
+    ["Keep this PC's", "இந்த PC-யினதை வை"],
     ["Keep {}", "{} ஐ வைத்திரு"],
     ["Key {}", "விசை {}"],
     ["Keyboard", "விசைப்பலகை"],
+    ["Keyboard shortcut: {}", "விசைப்பலகை குறுக்குவழி: {}"],
     ["LIBRARY", "நூலகம்"],
     ["Language", "மொழி"],
     ["Last Copy", "சமீபத்திய நகல்"],
@@ -207,6 +220,7 @@
     ["Measuring...", "அளக்கப்படுகிறது..."],
     ["Mellow", "Mellow"],
     ["Menu", "பட்டி"],
+    ["Merge", "ஒன்றிணை"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "மெட்டாடேட்டா பாதுகாப்புச் சோதனை தோல்வியடைந்தது. அசல் கோப்பு மாறவில்லை."
@@ -269,7 +283,6 @@
     ["No network tracks are waiting to be restored.", "மீட்டெடுப்புக்காகக் காத்திருக்கும் பிணையப் பாடல்கள் இல்லை."],
     ["No playable audio files found", "இயக்கக்கூடிய ஆடியோ கோப்புகள் கிடைக்கவில்லை"],
     ["No playlists yet", "இன்னும் பிளேலிஸ்ட்கள் இல்லை"],
-    ["Normal", "இயல்பு"],
-    ["Normal Speed", "இயல்பு வேகம்"]
+    ["Normal", "இயல்பு"]
   ]
 }

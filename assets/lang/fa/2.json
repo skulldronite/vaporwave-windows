@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "پرونده‌های AAC و M4A را با کدک‌های همراه Windows رمزگشایی می‌کند."
+    ],
+    ["Decodes Ogg Vorbis files.", "پرونده‌های Ogg Vorbis را رمزگشایی می‌کند."],
+    ["Default", "پیش‌فرض"],
     ["Default ({})", "پیش‌فرض ({})"],
     ["Default Player", "پخش‌کننده پیش‌فرض"],
     ["Delete", "حذف"],
@@ -64,6 +70,7 @@
     ["Equaliser", "اکولایزر"],
     ["Equaliser band {} Hz", "باند اکولایزر {} Hz"],
     ["Equaliser on", "اکولایزر روشن است"],
+    ["Equaliser preset: {}", "پیش‌تنظیم اکولایزر: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "هر پرونده را دوباره می‌خواند. کتابخانه‌های بزرگ ممکن است حدود یک دقیقه طول بکشند."
@@ -153,9 +160,15 @@
     ["Jump to {}", "پرش به {}"],
     ["Keep Editing", "ادامه ویرایش"],
     ["Keep Your Processed Audio", "نگه داشتن صدای پردازش‌شده"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "هر دو بمانند. تنظیمات تغییریافته بر پیش‌فرض‌ها مقدم‌اند و فهرست‌ها ترکیب می‌شوند."
+    ],
+    ["Keep this PC's", "نگه داشتن این رایانه"],
     ["Keep {}", "نگه داشتن {}"],
     ["Key {}", "کلید {}"],
     ["Keyboard", "صفحه‌کلید"],
+    ["Keyboard shortcut: {}", "میان‌بر صفحه‌کلید: {}"],
     ["LIBRARY", "کتابخانه"],
     ["Language", "زبان"],
     ["Last Copy", "آخرین نسخه"],
@@ -192,6 +205,7 @@
     ["Measuring...", "در حال اندازه‌گیری..."],
     ["Mellow", "Mellow"],
     ["Menu", "منو"],
+    ["Merge", "ادغام"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "بررسی حفظ فراداده ناموفق بود. پرونده اصلی تغییر نکرده است."
@@ -254,7 +268,6 @@
     ["No network tracks are waiting to be restored.", "هیچ قطعه شبکه‌ای در انتظار بازیابی نیست."],
     ["No playable audio files found", "پرونده صوتی قابل پخشی پیدا نشد"],
     ["No playlists yet", "هنوز فهرست پخشی نیست"],
-    ["Normal", "عادی"],
-    ["Normal Speed", "سرعت عادی"]
+    ["Normal", "عادی"]
   ]
 }

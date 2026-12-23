@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "AAC ve M4A dosyalarını Windows'un parçası olan kodeklerle çözer."
+    ],
+    ["Decodes Ogg Vorbis files.", "Ogg Vorbis dosyalarını çözer."],
+    ["Default", "Varsayılan"],
     ["Default ({})", "Varsayılan ({})"],
     ["Default Player", "Varsayılan çalar"],
     ["Delete", "Sil"],
@@ -67,6 +73,7 @@
     ["Equaliser", "Ekolayzır"],
     ["Equaliser band {} Hz", "Ekolayzır bandı {} Hz"],
     ["Equaliser on", "Ekolayzır açık"],
+    ["Equaliser preset: {}", "Ekolayzer ön ayarı: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "Her dosya yeniden okunur. Büyük kitaplıklarda bir dakika sürebilir."
@@ -159,9 +166,15 @@
     ["Jump to {}", "{} öğesine atla"],
     ["Keep Editing", "Düzenlemeye devam et"],
     ["Keep Your Processed Audio", "İşlenmiş sesinizi koruyun"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "İkisini de tut. Değiştirilen ayarlar varsayılanlara üstün gelir, listeler birleştirilir."
+    ],
+    ["Keep this PC's", "Bu bilgisayardakini tut"],
     ["Keep {}", "{} biçimini koru"],
     ["Key {}", "{} tuşu"],
     ["Keyboard", "Klavye"],
+    ["Keyboard shortcut: {}", "Klavye kısayolu: {}"],
     ["LIBRARY", "KİTAPLIK"],
     ["Language", "Dil"],
     ["Last Copy", "Son kopya"],
@@ -198,6 +211,7 @@
     ["Measuring...", "Ölçülüyor..."],
     ["Mellow", "Mellow"],
     ["Menu", "Menü"],
+    ["Merge", "Birleştir"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "Meta verilerin korunması denetimi başarısız oldu. Özgün dosya değiştirilmedi."
@@ -263,7 +277,6 @@
     ["No network tracks are waiting to be restored.", "Geri yüklenmeyi bekleyen ağ parçası yok."],
     ["No playable audio files found", "Çalınabilir ses dosyası bulunamadı"],
     ["No playlists yet", "Henüz çalma listesi yok"],
-    ["Normal", "Normal"],
-    ["Normal Speed", "Normal hız"]
+    ["Normal", "Normal"]
   ]
 }

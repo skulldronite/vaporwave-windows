@@ -87,8 +87,14 @@
     ["Back", "Înapoi"],
     ["Back / Cancel", "Înapoi / Anulează"],
     ["Back 5 seconds", "Înapoi 5 secunde"],
+    ["Back Up...", "Creează copie..."],
     ["Back to Queue", "Înapoi la coadă"],
+    ["Backing Up", "Se creează copia"],
     ["Backspace", "Backspace"],
+    ["Backup", "Copie de rezervă"],
+    ["Backup restored.", "Copia a fost restaurată."],
+    ["Backup restored. Songs not found on this PC: {}", "Copia a fost restaurată. Melodii negăsite pe acest PC: {}"],
+    ["Backup saved.", "Copia a fost salvată."],
     ["Bars", "Bare"],
     ["Bass Boost", "Accentuare bași"],
     ["Blend Width", "Lățimea amestecului"],
@@ -137,6 +143,7 @@
     ["Choose Mellow or Slowed", "Alege Mellow sau Încetinit"],
     ["Choose Rush or Nightcore", "Alege Rush sau Nightcore"],
     ["Choose Vaporwave for audio files in Windows.", "Alege Vaporwave pentru fișiere audio în Windows."],
+    ["Choose What to Keep", "Alegeți ce păstrați"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -209,6 +216,7 @@
     ["Content", "Conținut"],
     ["Context Menu", "Meniu contextual"],
     ["Controller", "Controler"],
+    ["Controller button: {}", "Buton controler: {}"],
     ["Controller buttons saved", "Butoanele controlerului au fost salvate"],
     ["Copy Path", "Copiază calea"],
     [
@@ -283,6 +291,11 @@
       "Nu s-a putut restaura la locația inițială. Nu s-a suprascris nimic."
     ],
     ["Could not save metadata to the new copy.", "Nu s-au putut salva metadatele în noua copie."],
+    ["Could not save the backup there.", "Copia nu a putut fi salvată acolo."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "Configurația actuală nu a putut fi salvată mai întâi. Nu s-a schimbat nimic."
+    ],
     ["Could not save the working copy.", "Nu s-a putut salva copia de lucru."],
     ["Could not seek to the source start.", "Nu s-a putut căuta începutul sursei."],
     ["Could not seek to the trim start.", "Nu s-a putut căuta începutul tăierii."],
@@ -307,12 +320,6 @@
     ["Customize Controller", "Personalizează controlerul"],
     ["Customize Shortcuts", "Personalizează comenzile rapide"],
     ["Dark", "Întunecat"],
-    ["Date Added", "Data adăugării"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "Decodifică fișiere AAC și M4A cu codecurile incluse în Windows."
-    ],
-    ["Decodes Ogg Vorbis files.", "Decodifică fișiere Ogg Vorbis."],
-    ["Default", "Implicit"]
+    ["Date Added", "Data adăugării"]
   ]
 }

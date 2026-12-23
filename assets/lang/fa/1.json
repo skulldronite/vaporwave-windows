@@ -80,8 +80,14 @@
     ["Back", "بازگشت"],
     ["Back / Cancel", "بازگشت / لغو"],
     ["Back 5 seconds", "۵ ثانیه به عقب"],
+    ["Back Up...", "پشتیبان‌گیری..."],
     ["Back to Queue", "بازگشت به صف"],
+    ["Backing Up", "در حال پشتیبان‌گیری"],
     ["Backspace", "Backspace"],
+    ["Backup", "پشتیبان‌گیری"],
+    ["Backup restored.", "پشتیبان بازیابی شد."],
+    ["Backup restored. Songs not found on this PC: {}", "پشتیبان بازیابی شد. آهنگ‌های پیدانشده در این رایانه: {}"],
+    ["Backup saved.", "پشتیبان ذخیره شد."],
     ["Bars", "میله‌ها"],
     ["Bass Boost", "تقویت بیس"],
     ["Blend Width", "پهنای ترکیب"],
@@ -124,6 +130,7 @@
     ["Choose Mellow or Slowed", "Mellow یا آهسته را انتخاب کنید"],
     ["Choose Rush or Nightcore", "Rush یا Nightcore را انتخاب کنید"],
     ["Choose Vaporwave for audio files in Windows.", "Vaporwave را برای پرونده‌های صوتی در Windows انتخاب کنید."],
+    ["Choose What to Keep", "انتخاب کنید چه بماند"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -192,6 +199,7 @@
     ["Content", "محتوا"],
     ["Context Menu", "منوی زمینه"],
     ["Controller", "دسته"],
+    ["Controller button: {}", "دکمه دسته بازی: {}"],
     ["Controller buttons saved", "دکمه‌های دسته ذخیره شد"],
     ["Copy Path", "کپی مسیر"],
     [
@@ -266,6 +274,11 @@
       "بازیابی به مکان اصلی ممکن نیست. چیزی بازنویسی نشد."
     ],
     ["Could not save metadata to the new copy.", "ذخیره فراداده در نسخه جدید ممکن نیست."],
+    ["Could not save the backup there.", "ذخیره پشتیبان در آنجا ممکن نشد."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "ابتدا ذخیره تنظیمات فعلی ممکن نشد. چیزی تغییر نکرد."
+    ],
     ["Could not save the working copy.", "ذخیره نسخه کاری ممکن نیست."],
     ["Could not seek to the source start.", "رفتن به ابتدای صدای مبدأ ممکن نیست."],
     ["Could not seek to the trim start.", "رفتن به ابتدای برش ممکن نیست."],
@@ -290,12 +303,6 @@
     ["Customize Controller", "سفارشی‌سازی دسته"],
     ["Customize Shortcuts", "سفارشی‌سازی میان‌برها"],
     ["Dark", "تیره"],
-    ["Date Added", "تاریخ افزودن"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "پرونده‌های AAC و M4A را با کدک‌های همراه Windows رمزگشایی می‌کند."
-    ],
-    ["Decodes Ogg Vorbis files.", "پرونده‌های Ogg Vorbis را رمزگشایی می‌کند."],
-    ["Default", "پیش‌فرض"]
+    ["Date Added", "تاریخ افزودن"]
   ]
 }

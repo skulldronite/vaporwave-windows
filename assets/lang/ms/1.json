@@ -77,8 +77,14 @@
     ["Back", "Kembali"],
     ["Back / Cancel", "Kembali / Batal"],
     ["Back 5 seconds", "Undur 5 saat"],
+    ["Back Up...", "Sandarkan..."],
     ["Back to Queue", "Kembali ke baris gilir"],
+    ["Backing Up", "Menyandarkan"],
     ["Backspace", "Backspace"],
+    ["Backup", "Sandaran"],
+    ["Backup restored.", "Sandaran dipulihkan."],
+    ["Backup restored. Songs not found on this PC: {}", "Sandaran dipulihkan. Lagu tidak ditemui pada PC ini: {}"],
+    ["Backup saved.", "Sandaran disimpan."],
     ["Bars", "Palang"],
     ["Bass Boost", "Peningkatan bass"],
     ["Blend Width", "Lebar campuran"],
@@ -124,6 +130,7 @@
     ["Choose Mellow or Slowed", "Pilih Mellow atau Diperlahankan"],
     ["Choose Rush or Nightcore", "Pilih Rush atau Nightcore"],
     ["Choose Vaporwave for audio files in Windows.", "Pilih Vaporwave untuk fail audio di Windows."],
+    ["Choose What to Keep", "Pilih yang mahu disimpan"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -189,6 +196,7 @@
     ["Content", "Kandungan"],
     ["Context Menu", "Menu konteks"],
     ["Controller", "Pengawal"],
+    ["Controller button: {}", "Butang pengawal: {}"],
     ["Controller buttons saved", "Butang pengawal disimpan"],
     ["Copy Path", "Salin laluan"],
     [
@@ -263,6 +271,11 @@
       "Tidak dapat memulihkan ke lokasi asal. Tiada apa-apa yang ditimpa."
     ],
     ["Could not save metadata to the new copy.", "Tidak dapat menyimpan metadata ke dalam salinan baharu."],
+    ["Could not save the backup there.", "Sandaran tidak dapat disimpan di situ."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "Persediaan semasa tidak dapat disimpan dahulu. Tiada apa yang diubah."
+    ],
     ["Could not save the working copy.", "Tidak dapat menyimpan salinan kerja."],
     ["Could not seek to the source start.", "Tidak dapat mencari permulaan sumber."],
     ["Could not seek to the trim start.", "Tidak dapat mencari permulaan pangkasan."],
@@ -287,12 +300,6 @@
     ["Customize Controller", "Sesuaikan pengawal"],
     ["Customize Shortcuts", "Sesuaikan pintasan"],
     ["Dark", "Gelap"],
-    ["Date Added", "Tarikh ditambah"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "Menyahkod fail AAC dan M4A dengan kodek yang disertakan dalam Windows."
-    ],
-    ["Decodes Ogg Vorbis files.", "Menyahkod fail Ogg Vorbis."],
-    ["Default", "Lalai"]
+    ["Date Added", "Tarikh ditambah"]
   ]
 }

@@ -77,8 +77,14 @@
     ["Back", "Kembali"],
     ["Back / Cancel", "Kembali / Batal"],
     ["Back 5 seconds", "Mundur 5 detik"],
+    ["Back Up...", "Cadangkan..."],
     ["Back to Queue", "Kembali ke antrean"],
+    ["Backing Up", "Mencadangkan"],
     ["Backspace", "Backspace"],
+    ["Backup", "Cadangan"],
+    ["Backup restored.", "Cadangan dipulihkan."],
+    ["Backup restored. Songs not found on this PC: {}", "Cadangan dipulihkan. Lagu yang tidak ditemukan di PC ini: {}"],
+    ["Backup saved.", "Cadangan disimpan."],
     ["Bars", "Bilah"],
     ["Bass Boost", "Penguatan bass"],
     ["Blend Width", "Lebar campuran"],
@@ -124,6 +130,7 @@
     ["Choose Mellow or Slowed", "Pilih Mellow atau Diperlambat"],
     ["Choose Rush or Nightcore", "Pilih Rush atau Nightcore"],
     ["Choose Vaporwave for audio files in Windows.", "Pilih Vaporwave untuk file audio di Windows."],
+    ["Choose What to Keep", "Pilih yang disimpan"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -186,6 +193,7 @@
     ["Content", "Konten"],
     ["Context Menu", "Menu konteks"],
     ["Controller", "Pengontrol"],
+    ["Controller button: {}", "Tombol kontroler: {}"],
     ["Controller buttons saved", "Tombol pengontrol disimpan"],
     ["Copy Path", "Salin jalur"],
     [
@@ -260,6 +268,11 @@
       "Tidak dapat memulihkan ke lokasi asli. Tidak ada yang ditimpa."
     ],
     ["Could not save metadata to the new copy.", "Tidak dapat menyimpan metadata ke salinan baru."],
+    ["Could not save the backup there.", "Tidak bisa menyimpan cadangan di sana."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "Pengaturan saat ini gagal disimpan lebih dulu. Tidak ada yang diubah."
+    ],
     ["Could not save the working copy.", "Tidak dapat menyimpan salinan kerja."],
     ["Could not seek to the source start.", "Tidak dapat mencari awal sumber."],
     ["Could not seek to the trim start.", "Tidak dapat mencari awal potongan."],
@@ -284,12 +297,6 @@
     ["Customize Controller", "Sesuaikan pengontrol"],
     ["Customize Shortcuts", "Sesuaikan pintasan"],
     ["Dark", "Gelap"],
-    ["Date Added", "Tanggal ditambahkan"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "Mendekode file AAC dan M4A dengan codec yang disertakan dalam Windows."
-    ],
-    ["Decodes Ogg Vorbis files.", "Mendekode file Ogg Vorbis."],
-    ["Default", "Default"]
+    ["Date Added", "Tanggal ditambahkan"]
   ]
 }

@@ -38,6 +38,7 @@
     ["Speed", "Швидкість"],
     ["Speed and pitch linked", "Швидкість і висота тону зв'язані"],
     ["Speed and pitch not linked", "Швидкість і висота тону не зв'язані"],
+    ["Speed preset {}", "Пресет швидкості {}"],
     ["Spotlight", "У центрі уваги"],
     ["Start", "Початок"],
     ["Stereo", "Стерео"],
@@ -48,6 +49,8 @@
       "Text fields, menus, sliders and hardware media keys keep their controls.",
       "Текстові поля, меню, повзунки та апаратні мультимедійні клавіші зберігають свої функції."
     ],
+    ["That did not work. Nothing was changed.", "Не вдалося. Нічого не змінено."],
+    ["That file is not a Vaporwave backup, or it is damaged.", "Цей файл не є копією Vaporwave або пошкоджений."],
     ["That picture could not be opened", "Не вдалося відкрити це зображення"],
     ["That picture could not be shown", "Не вдалося показати це зображення"],
     ["That song is no longer in the library", "Цієї пісні вже немає в медіатеці"],
@@ -115,6 +118,10 @@
     ["The trim start is beyond the playable audio.", "Початок обрізання виходить за межі відтворюваного аудіо."],
     ["Theme", "Тема"],
     ["There are no changes to save.", "Немає змін для збереження."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "Це змінено і тут, і в копії. Усе інше об’єднується."
+    ],
     ["This MP3 export is too long.", "Цей експорт у MP3 задовгий."],
     [
       {"parts": [
@@ -200,7 +207,13 @@
       "Використовуйте РРРР, РРРР-ММ або РРРР-ММ-ДД для дати запису."
     ],
     ["Use key and remove conflicting binding", "Використати клавішу та вилучити конфліктну прив'язку"],
+    ["Use the backup's", "Узяти з копії"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "Використати налаштування та списки з копії замість тутешніх."
+    ],
     ["Use the preview playhead", "Використати позицію відтворення попереднього прослуховування"],
+    ["Vaporwave Backup", "Резервна копія Vaporwave"],
     ["Vaporwave for Windows", "Vaporwave для Windows"],
     ["Variation", "Варіація"],
     ["Version 1.0.0", "Версія 1.0.0"],
@@ -243,6 +256,7 @@
     ["Your Library Is Empty", "Ваша медіатека порожня"],
     ["Your Playlists", "Ваші плейлисти"],
     ["Your changes have not been saved to the audio file.", "Ваші зміни не було збережено в аудіофайл."],
+    ["Your current setup is saved first.", "Спершу зберігаються поточні налаштування."],
     [
       "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
       {"parts": [

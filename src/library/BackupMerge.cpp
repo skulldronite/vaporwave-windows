@@ -51,7 +51,8 @@ std::vector<MergeConflict> FindConflicts(const Backup& mine, const Backup& their
   for (auto const& [name, value] : mine.settings) {
     auto const b = other.find(name);
     auto const d = usual.find(name);
-    if (b == other.end() || d == usual.end()) continue;
+    // the undo copy of the visualizer is not something to ask about
+    if (b == other.end() || d == usual.end() || name.starts_with("VisualizerUndo")) continue;
     if (value != b->second && value != d->second && b->second != d->second)
       out.push_back({Kind::Setting, name, value, b->second});
   }

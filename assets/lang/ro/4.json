@@ -38,6 +38,7 @@
     ["Speed", "Viteză"],
     ["Speed and pitch linked", "Viteza și înălțimea sunt legate"],
     ["Speed and pitch not linked", "Viteza și înălțimea nu sunt legate"],
+    ["Speed preset {}", "Presetare viteză {}"],
     ["Spotlight", "În lumina reflectoarelor"],
     ["Start", "Început"],
     ["Stereo", "Stereo"],
@@ -47,6 +48,11 @@
     [
       "Text fields, menus, sliders and hardware media keys keep their controls.",
       "Câmpurile de text, meniurile, glisoarele și tastele media hardware își păstrează propriile comenzi."
+    ],
+    ["That did not work. Nothing was changed.", "Nu a mers. Nu s-a schimbat nimic."],
+    [
+      "That file is not a Vaporwave backup, or it is damaged.",
+      "Fișierul nu este o copie Vaporwave sau este deteriorat."
     ],
     ["That picture could not be opened", "Imaginea nu a putut fi deschisă"],
     ["That picture could not be shown", "Imaginea nu a putut fi afișată"],
@@ -124,6 +130,10 @@
     ["The trim start is beyond the playable audio.", "Începutul tăierii depășește sunetul redabil."],
     ["Theme", "Temă"],
     ["There are no changes to save.", "Nu există modificări de salvat."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "Acestea au fost schimbate și aici, și în copie. Restul se combină."
+    ],
     ["This MP3 export is too long.", "Această exportare MP3 este prea lungă."],
     [
       {"parts": [
@@ -212,7 +222,13 @@
       "Folosește AAAA, AAAA-LL sau AAAA-LL-ZZ pentru data înregistrării."
     ],
     ["Use key and remove conflicting binding", "Folosește tasta și elimină asocierea în conflict"],
+    ["Use the backup's", "Folosește din copie"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "Folosiți setările și listele din copie în locul celor de aici."
+    ],
     ["Use the preview playhead", "Folosește poziția de redare a previzualizării"],
+    ["Vaporwave Backup", "Copie de rezervă Vaporwave"],
     ["Vaporwave for Windows", "Vaporwave pentru Windows"],
     ["Variation", "Variație"],
     ["Version 1.0.0", "Versiunea 1.0.0"],
@@ -252,6 +268,7 @@
     ["Your Library Is Empty", "Biblioteca ta este goală"],
     ["Your Playlists", "Listele tale de redare"],
     ["Your changes have not been saved to the audio file.", "Modificările tale nu au fost salvate în fișierul audio."],
+    ["Your current setup is saved first.", "Configurația actuală se salvează mai întâi."],
     [
       "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
       {"parts": [

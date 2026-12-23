@@ -38,6 +38,7 @@
     ["Speed", "Rychlost"],
     ["Speed and pitch linked", "Rychlost a výška tónu jsou propojeny"],
     ["Speed and pitch not linked", "Rychlost a výška tónu nejsou propojeny"],
+    ["Speed preset {}", "Předvolba rychlosti {}"],
     ["Spotlight", "Ve světle reflektorů"],
     ["Start", "Začátek"],
     ["Stereo", "Stereo"],
@@ -48,6 +49,8 @@
       "Text fields, menus, sliders and hardware media keys keep their controls.",
       "Textová pole, nabídky, posuvníky a hardwarové multimediální klávesy si ponechávají svá ovládání."
     ],
+    ["That did not work. Nothing was changed.", "Nepodařilo se. Nic se nezměnilo."],
+    ["That file is not a Vaporwave backup, or it is damaged.", "Tento soubor není záloha Vaporwave nebo je poškozený."],
     ["That picture could not be opened", "Tento obrázek se nepodařilo otevřít"],
     ["That picture could not be shown", "Tento obrázek se nepodařilo zobrazit"],
     ["That song is no longer in the library", "Tato skladba už není v knihovně"],
@@ -109,6 +112,10 @@
     ["The trim start is beyond the playable audio.", "Začátek ořezu je za koncem přehratelného zvuku."],
     ["Theme", "Motiv"],
     ["There are no changes to save.", "Žádné změny k uložení."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "Tyto položky se změnily tady i v záloze. Vše ostatní se sloučí."
+    ],
     ["This MP3 export is too long.", "Tento export MP3 je příliš dlouhý."],
     [
       {"parts": [
@@ -194,7 +201,13 @@
       "Pro datum nahrání použijte RRRR, RRRR-MM nebo RRRR-MM-DD."
     ],
     ["Use key and remove conflicting binding", "Použít klávesu a odebrat kolidující přiřazení"],
+    ["Use the backup's", "Použít ze zálohy"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "Použít nastavení a seznamy ze zálohy místo zdejších."
+    ],
     ["Use the preview playhead", "Použít pozici přehrávání z náhledu"],
+    ["Vaporwave Backup", "Záloha Vaporwave"],
     ["Vaporwave for Windows", "Vaporwave pro Windows"],
     ["Variation", "Variace"],
     ["Version 1.0.0", "Verze 1.0.0"],
@@ -234,6 +247,7 @@
     ["Your Library Is Empty", "Vaše knihovna je prázdná"],
     ["Your Playlists", "Vaše playlisty"],
     ["Your changes have not been saved to the audio file.", "Vaše změny nebyly uloženy do zvukového souboru."],
+    ["Your current setup is saved first.", "Současné nastavení se nejprve uloží."],
     [
       "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
       "Soubor s nastavením používá jiný program, takže změny se neuloží. Zkuste to znovu po restartování Vaporwave."

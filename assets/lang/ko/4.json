@@ -32,6 +32,7 @@
     ["Speed", "속도"],
     ["Speed and pitch linked", "속도와 음높이 연결됨"],
     ["Speed and pitch not linked", "속도와 음높이 연결 안 됨"],
+    ["Speed preset {}", "속도 프리셋 {}"],
     ["Spotlight", "주목"],
     ["Start", "시작"],
     ["Stereo", "스테레오"],
@@ -42,6 +43,8 @@
       "Text fields, menus, sliders and hardware media keys keep their controls.",
       "텍스트 필드, 메뉴, 슬라이더, 하드웨어 미디어 키는 각자의 컨트롤을 유지합니다."
     ],
+    ["That did not work. Nothing was changed.", "실패했습니다. 아무것도 바뀌지 않았습니다."],
+    ["That file is not a Vaporwave backup, or it is damaged.", "이 파일은 Vaporwave 백업이 아니거나 손상되었습니다."],
     ["That picture could not be opened", "해당 이미지를 열 수 없습니다"],
     ["That picture could not be shown", "해당 이미지를 표시할 수 없습니다"],
     ["That song is no longer in the library", "해당 곡이 더 이상 라이브러리에 없습니다"],
@@ -88,6 +91,10 @@
     ["The trim start is beyond the playable audio.", "자르기 시작 위치가 재생 가능한 오디오 범위를 벗어났습니다."],
     ["Theme", "테마"],
     ["There are no changes to save.", "저장할 변경 내용이 없습니다."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "이 항목은 여기와 백업에서 모두 변경되었습니다. 나머지는 모두 합쳐집니다."
+    ],
     ["This MP3 export is too long.", "이 MP3 내보내기는 너무 깁니다."],
     [
       {"parts": [
@@ -158,7 +165,10 @@
     ["Use Image", "이미지 사용"],
     ["Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.", "녹음 날짜는 YYYY, YYYY-MM 또는 YYYY-MM-DD 형식을 사용하세요."],
     ["Use key and remove conflicting binding", "키를 사용하고 충돌하는 지정 제거"],
+    ["Use the backup's", "백업의 것 사용"],
+    ["Use the backup's settings and lists instead of the ones here.", "여기 있는 것 대신 백업의 설정과 목록을 사용합니다."],
     ["Use the preview playhead", "미리 듣기 재생 위치 사용"],
+    ["Vaporwave Backup", "Vaporwave 백업"],
     ["Vaporwave for Windows", "Windows용 Vaporwave"],
     ["Variation", "변주"],
     ["Version 1.0.0", "버전 1.0.0"],
@@ -189,6 +199,7 @@
     ["Your Library Is Empty", "라이브러리가 비어 있습니다"],
     ["Your Playlists", "내 재생 목록"],
     ["Your changes have not been saved to the audio file.", "변경 내용이 오디오 파일에 저장되지 않았습니다."],
+    ["Your current setup is saved first.", "현재 설정을 먼저 저장합니다."],
     [
       "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
       "다른 프로그램이 설정 파일을 사용 중이어서 변경 사항이 저장되지 않습니다. 다시 시도하려면 Vaporwave를 다시 시작하세요."

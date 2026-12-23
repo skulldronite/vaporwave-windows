@@ -33,4 +33,12 @@ void ChangeLanguage(const std::string& code) {
   for (const auto& listener : Listeners()) listener();
 }
 
+void RebuildInterface() {
+  vw::SetLanguage(Ctl().user.settings.language);
+  H()->applyTheme();
+  H()->setPadBindings(Ctl().user.settings.padBindings);
+  if (Rebuilder()) Rebuilder()();
+  for (const auto& listener : Listeners()) listener();
+}
+
 }  // namespace cr

@@ -87,8 +87,14 @@
     ["Back", "رجوع"],
     ["Back / Cancel", "رجوع / إلغاء"],
     ["Back 5 seconds", "الرجوع 5 ثوانٍ"],
+    ["Back Up...", "نسخ احتياطي..."],
     ["Back to Queue", "العودة إلى قائمة الانتظار"],
+    ["Backing Up", "جارٍ النسخ الاحتياطي"],
     ["Backspace", "Backspace"],
+    ["Backup", "النسخ الاحتياطي"],
+    ["Backup restored.", "تمت استعادة النسخة الاحتياطية."],
+    ["Backup restored. Songs not found on this PC: {}", "تمت الاستعادة. أغانٍ غير موجودة على هذا الكمبيوتر: {}"],
+    ["Backup saved.", "تم حفظ النسخة الاحتياطية."],
     ["Bars", "أشرطة"],
     ["Bass Boost", "تعزيز الجهير"],
     ["Blend Width", "عرض المزج"],
@@ -128,6 +134,7 @@
     ["Choose Mellow or Slowed", "اختر Mellow أو بطيء"],
     ["Choose Rush or Nightcore", "اختر Rush أو Nightcore"],
     ["Choose Vaporwave for audio files in Windows.", "اختر Vaporwave للملفات الصوتية في Windows."],
+    ["Choose What to Keep", "اختر ما تحتفظ به"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -190,6 +197,7 @@
     ["Content", "المحتوى"],
     ["Context Menu", "قائمة السياق"],
     ["Controller", "وحدة التحكم"],
+    ["Controller button: {}", "زر يد التحكم: {}"],
     ["Controller buttons saved", "تم حفظ أزرار وحدة التحكم"],
     ["Copy Path", "نسخ المسار"],
     [
@@ -261,6 +269,8 @@
       "تعذر الاستعادة إلى الموقع الأصلي. لم يتم استبدال أي شيء."
     ],
     ["Could not save metadata to the new copy.", "تعذر حفظ البيانات الوصفية في النسخة الجديدة."],
+    ["Could not save the backup there.", "تعذر حفظ النسخة الاحتياطية هناك."],
+    ["Could not save the current setup first. Nothing was changed.", "تعذر حفظ الإعداد الحالي أولًا. لم يتغير شيء."],
     ["Could not save the working copy.", "تعذر حفظ نسخة العمل."],
     ["Could not seek to the source start.", "تعذر الانتقال إلى بداية الصوت المصدر."],
     ["Could not seek to the trim start.", "تعذر الانتقال إلى بداية القص."],
@@ -285,12 +295,6 @@
     ["Customize Controller", "تخصيص وحدة التحكم"],
     ["Customize Shortcuts", "تخصيص الاختصارات"],
     ["Dark", "داكن"],
-    ["Date Added", "تاريخ الإضافة"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "يفك ترميز ملفات AAC وM4A باستخدام الترميزات المضمّنة في Windows."
-    ],
-    ["Decodes Ogg Vorbis files.", "يفك ترميز ملفات Ogg Vorbis."],
-    ["Default", "الافتراضي"]
+    ["Date Added", "تاريخ الإضافة"]
   ]
 }

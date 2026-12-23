@@ -41,6 +41,7 @@
     ["Speed", "Velocidade"],
     ["Speed and pitch linked", "Velocidade e tom ligados"],
     ["Speed and pitch not linked", "Velocidade e tom não ligados"],
+    ["Speed preset {}", "Predefinição de velocidade {}"],
     ["Spotlight", "Destaques"],
     ["Start", "Início"],
     ["Stereo", "Estéreo"],
@@ -50,6 +51,11 @@
     [
       "Text fields, menus, sliders and hardware media keys keep their controls.",
       "Os campos de texto, menus, controlos de deslize e teclas multimédia do equipamento mantêm os seus controlos."
+    ],
+    ["That did not work. Nothing was changed.", "Não resultou. Nada foi alterado."],
+    [
+      "That file is not a Vaporwave backup, or it is damaged.",
+      "Esse ficheiro não é uma cópia do Vaporwave ou está danificado."
     ],
     ["That picture could not be opened", "Não foi possível abrir essa imagem"],
     ["That picture could not be shown", "Não foi possível mostrar essa imagem"],
@@ -130,6 +136,10 @@
     ["The trim start is beyond the playable audio.", "O início do corte está para além do áudio reproduzível."],
     ["Theme", "Tema"],
     ["There are no changes to save.", "Não há alterações para guardar."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "Estes foram alterados aqui e na cópia. Tudo o resto é combinado."
+    ],
     ["This MP3 export is too long.", "Esta exportação para MP3 é demasiado longa."],
     [
       {"parts": [
@@ -218,7 +228,13 @@
       "Utilize AAAA, AAAA-MM ou AAAA-MM-DD para a data de gravação."
     ],
     ["Use key and remove conflicting binding", "Utilizar a tecla e remover a atribuição em conflito"],
+    ["Use the backup's", "Usar o da cópia"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "Usar as definições e listas da cópia em vez das que estão aqui."
+    ],
     ["Use the preview playhead", "Utilizar o cursor da pré-visualização"],
+    ["Vaporwave Backup", "Cópia de segurança do Vaporwave"],
     ["Vaporwave for Windows", "Vaporwave para Windows"],
     ["Variation", "Variação"],
     ["Version 1.0.0", "Versão 1.0.0"],
@@ -261,6 +277,7 @@
       "Your changes have not been saved to the audio file.",
       "As suas alterações não foram guardadas no ficheiro de áudio."
     ],
+    ["Your current setup is saved first.", "A sua configuração atual é guardada primeiro."],
     [
       "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
       {"parts": [

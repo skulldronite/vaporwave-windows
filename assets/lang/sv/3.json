@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "Normal hastighet"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
       "Inte länkade: hastighet och tonhöjd rör sig separat. Klicka för att länka."
@@ -87,6 +88,7 @@
     ["Playlist Order", "Spellistans ordning"],
     ["Playlist artwork updated", "Spellistans omslag uppdaterades"],
     ["Playlist deleted", "Spellistan togs bort"],
+    ["Playlist picture: {}", "Spellistebild: {}"],
     ["Playlists", "Spellistor"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -120,6 +122,7 @@
     ["Queue", "Kö"],
     ["Queue and lyrics", "Kö och låttexter"],
     ["Reading file metadata...", "Läser filens metadata..."],
+    ["Reading your songs. This can take a moment.", "Läser dina låtar. Det kan ta en stund."],
     [
       "Reads and writes the app's settings, library cache and playlists.",
       "Läser och skriver appens inställningar, bibliotekscache och spellistor."
@@ -165,6 +168,7 @@
     ["Repeat off", "Upprepning av"],
     ["Repeat one", "Upprepa en"],
     ["Repeat the selected region during preview.", "Upprepar det markerade området under förhandsvisningen."],
+    ["Replace", "Ersätt"],
     ["Rescan", "Sök igen"],
     ["Reset", "Återställ"],
     [
@@ -176,6 +180,7 @@
     ["Reset {}", "Återställ {}"],
     ["Resonance", "Resonans"],
     ["Restore", "Återställ"],
+    ["Restore Backup", "Återställ säkerhetskopia"],
     ["Restore Defaults", "Återställ standardvärden"],
     ["Restore FX Studio", "Återställ FX Studio"],
     ["Restore Previous Session", "Återställ föregående session"],
@@ -202,6 +207,7 @@
       "Återställer den här profilen som den var när appen stängdes senast"
     ],
     ["Restore to the original network location", "Återställ till den ursprungliga nätverksplatsen"],
+    ["Restore...", "Återställ..."],
     ["Restoring and verifying the track...", "Återställer och verifierar spåret..."],
     ["Results for \"{}\"", "Resultat för \"{}\""],
     ["Return to Editor", "Tillbaka till redigeraren"],
@@ -233,6 +239,10 @@
     ["Save as MP3", "Spara som MP3"],
     ["Save as WAV", "Spara som WAV"],
     ["Save current sound as...", "Spara nuvarande ljud som..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "Spara alla inställningar, spellistor och favoriter i en fil du kan ta till en annan dator."
+    ],
     ["Saving...", "Sparar..."],
     ["Scanning your library...", "Söker igenom ditt bibliotek..."],
     ["Scanning your music...", "Söker igenom din musik..."],

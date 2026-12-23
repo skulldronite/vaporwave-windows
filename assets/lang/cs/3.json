@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "Normální rychlost"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
       "Nepropojeno: rychlost a výška tónu se mění samostatně. Kliknutím propojíte."
@@ -88,6 +89,7 @@
     ["Playlist Order", "Pořadí playlistu"],
     ["Playlist artwork updated", "Obal playlistu byl aktualizován"],
     ["Playlist deleted", "Playlist byl smazán"],
+    ["Playlist picture: {}", "Obrázek playlistu: {}"],
     ["Playlists", "Playlisty"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -118,6 +120,7 @@
     ["Queue", "Fronta"],
     ["Queue and lyrics", "Fronta a texty"],
     ["Reading file metadata...", "Čtu metadata souboru..."],
+    ["Reading your songs. This can take a moment.", "Čtou se vaše skladby. Může to chvíli trvat."],
     [
       "Reads and writes the app's settings, library cache and playlists.",
       "Čte a zapisuje nastavení aplikace, mezipaměť knihovny a playlisty."
@@ -160,6 +163,7 @@
     ["Repeat off", "Opakování vypnuto"],
     ["Repeat one", "Opakovat jednu"],
     ["Repeat the selected region during preview.", "Při náhledu opakuje vybranou oblast."],
+    ["Replace", "Nahradit"],
     ["Rescan", "Prohledat znovu"],
     ["Reset", "Obnovit"],
     [
@@ -171,6 +175,7 @@
     ["Reset {}", "Obnovit {}"],
     ["Resonance", "Rezonance"],
     ["Restore", "Obnovit"],
+    ["Restore Backup", "Obnovit zálohu"],
     ["Restore Defaults", "Obnovit výchozí hodnoty"],
     ["Restore FX Studio", "Obnovit FX Studio"],
     ["Restore Previous Session", "Obnovit předchozí relaci"],
@@ -197,6 +202,7 @@
       "Obnoví tento profil do stavu, v jakém byl při posledním zavření aplikace"
     ],
     ["Restore to the original network location", "Obnovit na původní síťové umístění"],
+    ["Restore...", "Obnovit..."],
     ["Restoring and verifying the track...", "Obnovuji a ověřuji skladbu..."],
     ["Results for \"{}\"", "Výsledky pro „{}“"],
     ["Return to Editor", "Zpět do editoru"],
@@ -228,6 +234,10 @@
     ["Save as MP3", "Uložit jako MP3"],
     ["Save as WAV", "Uložit jako WAV"],
     ["Save current sound as...", "Uložit aktuální zvuk jako..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "Uložte všechna nastavení, playlisty a oblíbené do souboru, který přenesete na jiný počítač."
+    ],
     ["Saving...", "Ukládám..."],
     ["Scanning your library...", "Prohledávám vaši knihovnu..."],
     ["Scanning your music...", "Prohledávám vaši hudbu..."],

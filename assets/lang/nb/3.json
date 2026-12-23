@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "Normal hastighet"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
       "Ikke koblet: Hastighet og tonehøyde flyttes hver for seg. Klikk for å koble."
@@ -84,6 +85,7 @@
     ["Playlist Order", "Rekkefølge i spillelisten"],
     ["Playlist artwork updated", "Omslaget til spillelisten er oppdatert"],
     ["Playlist deleted", "Spillelisten er slettet"],
+    ["Playlist picture: {}", "Spillelistebilde: {}"],
     ["Playlists", "Spillelister"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -114,6 +116,7 @@
     ["Queue", "Kø"],
     ["Queue and lyrics", "Kø og sangtekster"],
     ["Reading file metadata...", "Leser filens metadata..."],
+    ["Reading your songs. This can take a moment.", "Leser sangene dine. Dette kan ta en liten stund."],
     [
       "Reads and writes the app's settings, library cache and playlists.",
       "Leser og skriver appens innstillinger, bibliotekbuffer og spillelister."
@@ -159,6 +162,7 @@
     ["Repeat off", "Gjenta av"],
     ["Repeat one", "Gjenta én"],
     ["Repeat the selected region during preview.", "Gjentar det valgte området under forhåndsvisning."],
+    ["Replace", "Erstatt"],
     ["Rescan", "Skann på nytt"],
     ["Reset", "Tilbakestill"],
     [
@@ -170,6 +174,7 @@
     ["Reset {}", "Tilbakestill {}"],
     ["Resonance", "Resonans"],
     ["Restore", "Gjenopprett"],
+    ["Restore Backup", "Gjenopprett sikkerhetskopi"],
     ["Restore Defaults", "Gjenopprett standardverdier"],
     ["Restore FX Studio", "Gjenopprett FX Studio"],
     ["Restore Previous Session", "Gjenopprett forrige økt"],
@@ -196,6 +201,7 @@
       "Gjenoppretter denne profilen slik den var da appen sist ble lukket"
     ],
     ["Restore to the original network location", "Gjenopprett til den opprinnelige nettverksplasseringen"],
+    ["Restore...", "Gjenopprett..."],
     ["Restoring and verifying the track...", "Gjenoppretter og verifiserer sporet..."],
     ["Results for \"{}\"", "Resultater for «{}»"],
     ["Return to Editor", "Tilbake til redigeringen"],
@@ -227,6 +233,10 @@
     ["Save as MP3", "Lagre som MP3"],
     ["Save as WAV", "Lagre som WAV"],
     ["Save current sound as...", "Lagre gjeldende lyd som..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "Lagre alle innstillinger, spillelister og favoritter i en fil du kan ta med til en annen PC."
+    ],
     ["Saving...", "Lagrer..."],
     ["Scanning your library...", "Skanner biblioteket ditt..."],
     ["Scanning your music...", "Skanner musikken din..."],

@@ -87,8 +87,14 @@
     ["Back", "Назад"],
     ["Back / Cancel", "Назад / Скасувати"],
     ["Back 5 seconds", "Назад на 5 секунд"],
+    ["Back Up...", "Створити копію..."],
     ["Back to Queue", "Назад до черги"],
+    ["Backing Up", "Створення копії"],
     ["Backspace", "Backspace"],
+    ["Backup", "Резервна копія"],
+    ["Backup restored.", "Копію відновлено."],
+    ["Backup restored. Songs not found on this PC: {}", "Копію відновлено. Пісні, не знайдені на цьому ПК: {}"],
+    ["Backup saved.", "Копію збережено."],
     ["Bars", "Смуги"],
     ["Bass Boost", "Підсилення басів"],
     ["Blend Width", "Ширина змішування"],
@@ -134,6 +140,7 @@
     ["Choose Mellow or Slowed", "Виберіть «М'який» або «Уповільнений»"],
     ["Choose Rush or Nightcore", "Виберіть «Прискорений» або Nightcore"],
     ["Choose Vaporwave for audio files in Windows.", "Виберіть Vaporwave для аудіофайлів у Windows."],
+    ["Choose What to Keep", "Виберіть, що залишити"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -202,6 +209,7 @@
     ["Content", "Вміст"],
     ["Context Menu", "Контекстне меню"],
     ["Controller", "Геймпад"],
+    ["Controller button: {}", "Кнопка контролера: {}"],
     ["Controller buttons saved", "Кнопки геймпада збережено"],
     ["Copy Path", "Копіювати шлях"],
     [
@@ -276,6 +284,11 @@
       "Не вдалося відновити у вихідне розташування. Нічого не було перезаписано."
     ],
     ["Could not save metadata to the new copy.", "Не вдалося зберегти метадані в нову копію."],
+    ["Could not save the backup there.", "Не вдалося зберегти копію туди."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "Не вдалося спершу зберегти поточні налаштування. Нічого не змінено."
+    ],
     ["Could not save the working copy.", "Не вдалося зберегти робочу копію."],
     ["Could not seek to the source start.", "Не вдалося перейти до початку джерела."],
     ["Could not seek to the trim start.", "Не вдалося перейти до початку обрізання."],
@@ -300,12 +313,6 @@
     ["Customize Controller", "Налаштувати геймпад"],
     ["Customize Shortcuts", "Налаштувати комбінації клавіш"],
     ["Dark", "Темна"],
-    ["Date Added", "Дата додавання"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "Декодує файли AAC і M4A за допомогою кодеків, що входять до Windows."
-    ],
-    ["Decodes Ogg Vorbis files.", "Декодує файли Ogg Vorbis."],
-    ["Default", "Типово"]
+    ["Date Added", "Дата додавання"]
   ]
 }

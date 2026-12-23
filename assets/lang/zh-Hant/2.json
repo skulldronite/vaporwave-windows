@@ -1,5 +1,8 @@
 {
   "strings": [
+    ["Decodes AAC and M4A files with the codecs that are part of Windows.", "使用 Windows 內建的轉碼器解碼 AAC 和 M4A 檔案。"],
+    ["Decodes Ogg Vorbis files.", "解碼 Ogg Vorbis 檔案。"],
+    ["Default", "預設"],
     ["Default ({})", "預設 ({})"],
     ["Default Player", "預設播放器"],
     ["Delete", "刪除"],
@@ -49,6 +52,7 @@
     ["Equaliser", "等化器"],
     ["Equaliser band {} Hz", "等化器頻段 {} Hz"],
     ["Equaliser on", "等化器已開啟"],
+    ["Equaliser preset: {}", "等化器預設：{}"],
     ["Every file is read again. This can take a minute for big libraries.", "將重新讀取每個檔案。對於較大的音樂庫，這可能需要一分鐘。"],
     ["Expand visualizer", "展開視覺化效果"],
     ["Export Audio", "匯出音訊"],
@@ -126,9 +130,12 @@
     ["Jump to {}", "跳至 {}"],
     ["Keep Editing", "繼續編輯"],
     ["Keep Your Processed Audio", "保留處理後的音訊"],
+    ["Keep both. Changed settings win over defaults, and lists are combined.", "兩者都保留。改過的設定優先於預設值，清單會合併。"],
+    ["Keep this PC's", "保留本機的"],
     ["Keep {}", "保留 {}"],
     ["Key {}", "按鍵 {}"],
     ["Keyboard", "鍵盤"],
+    ["Keyboard shortcut: {}", "鍵盤快速鍵：{}"],
     ["LIBRARY", "音樂庫"],
     ["Language", "語言"],
     ["Last Copy", "最新複本"],
@@ -159,6 +166,7 @@
     ["Measuring...", "正在測量..."],
     ["Mellow", "Mellow"],
     ["Menu", "功能表"],
+    ["Merge", "合併"],
     ["Metadata preservation check failed. The original has not been changed.", "中繼資料保留檢查失敗。原始檔案未變更。"],
     ["Minimize", "最小化"],
     ["Mono", "單聲道"],
@@ -206,7 +214,6 @@
     ["No network tracks are waiting to be restored.", "沒有等待還原的網路曲目。"],
     ["No playable audio files found", "找不到可播放的音訊檔案"],
     ["No playlists yet", "還沒有播放清單"],
-    ["Normal", "標準"],
-    ["Normal Speed", "正常速度"]
+    ["Normal", "標準"]
   ]
 }

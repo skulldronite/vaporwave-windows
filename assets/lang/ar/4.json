@@ -35,6 +35,7 @@
     ["Speed", "السرعة"],
     ["Speed and pitch linked", "السرعة وطبقة الصوت مرتبطتان"],
     ["Speed and pitch not linked", "السرعة وطبقة الصوت غير مرتبطتين"],
+    ["Speed preset {}", "الإعداد المسبق للسرعة {}"],
     ["Spotlight", "تسليط الضوء"],
     ["Start", "البداية"],
     ["Stereo", "ستيريو"],
@@ -44,6 +45,11 @@
     [
       "Text fields, menus, sliders and hardware media keys keep their controls.",
       "تحتفظ حقول النص والقوائم والمنزلقات ومفاتيح الوسائط في الجهاز بعناصر التحكم الخاصة بها."
+    ],
+    ["That did not work. Nothing was changed.", "لم تنجح العملية. لم يتغير شيء."],
+    [
+      "That file is not a Vaporwave backup, or it is damaged.",
+      "هذا الملف ليس نسخة احتياطية من Vaporwave، أو أنه تالف."
     ],
     ["That picture could not be opened", "تعذر فتح هذه الصورة"],
     ["That picture could not be shown", "تعذر عرض هذه الصورة"],
@@ -100,6 +106,10 @@
     ["The trim start is beyond the playable audio.", "بداية القص تتجاوز الصوت القابل للتشغيل."],
     ["Theme", "المظهر"],
     ["There are no changes to save.", "لا توجد تغييرات لحفظها."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "تغيّرت هذه هنا وفي النسخة الاحتياطية معًا. سيُدمج كل ما عدا ذلك."
+    ],
     ["This MP3 export is too long.", "تصدير MP3 هذا طويل جداً."],
     [
       {"parts": [
@@ -182,7 +192,13 @@
       "استخدم YYYY أو YYYY-MM أو YYYY-MM-DD لتاريخ التسجيل."
     ],
     ["Use key and remove conflicting binding", "استخدام المفتاح وإزالة التعيينات المتعارضة"],
+    ["Use the backup's", "استخدام ما في النسخة"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "استخدم إعدادات النسخة وقوائمها بدلًا من الموجودة هنا."
+    ],
     ["Use the preview playhead", "استخدام موضع المعاينة"],
+    ["Vaporwave Backup", "نسخة Vaporwave الاحتياطية"],
     ["Vaporwave for Windows", "Vaporwave لنظام Windows"],
     ["Variation", "التنوع"],
     ["Version 1.0.0", "الإصدار 1.0.0"],
@@ -219,6 +235,7 @@
     ["Your Library Is Empty", "مكتبتك فارغة"],
     ["Your Playlists", "قوائم التشغيل الخاصة بك"],
     ["Your changes have not been saved to the audio file.", "لم تُحفظ تغييراتك في الملف الصوتي."],
+    ["Your current setup is saved first.", "يُحفظ إعدادك الحالي أولًا."],
     [
       "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
       "ملف الإعدادات قيد الاستخدام من قِبل برنامج آخر، لذا لن تُحفظ التغييرات. أعد تشغيل Vaporwave للمحاولة مرة أخرى."

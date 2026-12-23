@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Dekóduje soubory AAC a M4A pomocí kodeků, které jsou součástí Windows."
+    ],
+    ["Decodes Ogg Vorbis files.", "Dekóduje soubory Ogg Vorbis."],
+    ["Default", "Výchozí"],
     ["Default ({})", "Výchozí ({})"],
     ["Default Player", "Výchozí přehrávač"],
     ["Delete", "Smazat"],
@@ -64,6 +70,7 @@
     ["Equaliser", "Ekvalizér"],
     ["Equaliser band {} Hz", "Pásmo ekvalizéru {} Hz"],
     ["Equaliser on", "Ekvalizér zapnut"],
+    ["Equaliser preset: {}", "Předvolba ekvalizéru: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "Každý soubor se načte znovu. U velkých knihoven to může trvat minutu."
@@ -159,9 +166,15 @@
     ["Jump to {}", "Přejít na {}"],
     ["Keep Editing", "Pokračovat v úpravách"],
     ["Keep Your Processed Audio", "Zachovat zpracovaný zvuk"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "Ponechat obojí. Změněná nastavení mají přednost před výchozími a seznamy se spojí."
+    ],
+    ["Keep this PC's", "Ponechat z tohoto PC"],
     ["Keep {}", "Zachovat {}"],
     ["Key {}", "Klávesa {}"],
     ["Keyboard", "Klávesnice"],
+    ["Keyboard shortcut: {}", "Klávesová zkratka: {}"],
     ["LIBRARY", "KNIHOVNA"],
     ["Language", "Jazyk"],
     ["Last Copy", "Poslední kopie"],
@@ -198,6 +211,7 @@
     ["Measuring...", "Měřím..."],
     ["Mellow", "Mellow"],
     ["Menu", "Nabídka"],
+    ["Merge", "Sloučit"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "Kontrola zachování metadat se nezdařila. Originál nebyl změněn."
@@ -257,7 +271,6 @@
     ["No network tracks are waiting to be restored.", "Žádné síťové skladby nečekají na obnovení."],
     ["No playable audio files found", "Nebyly nalezeny žádné přehratelné zvukové soubory"],
     ["No playlists yet", "Zatím žádné playlisty"],
-    ["Normal", "Normální"],
-    ["Normal Speed", "Normální rychlost"]
+    ["Normal", "Normální"]
   ]
 }

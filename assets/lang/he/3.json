@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "מהירות רגילה"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
       "לא מקושרים: המהירות וגובה הצליל זזים בנפרד. לחץ כדי לקשר."
@@ -82,6 +83,7 @@
     ["Playlist Order", "סדר רשימות ההשמעה"],
     ["Playlist artwork updated", "עטיפת רשימת ההשמעה עודכנה"],
     ["Playlist deleted", "רשימת ההשמעה נמחקה"],
+    ["Playlist picture: {}", "תמונת פלייליסט: {}"],
     ["Playlists", "רשימות השמעה"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -115,6 +117,7 @@
     ["Queue", "תור"],
     ["Queue and lyrics", "תור ומילים"],
     ["Reading file metadata...", "קורא את המטא-נתונים של הקובץ..."],
+    ["Reading your songs. This can take a moment.", "קורא את השירים שלכם. זה עשוי להימשך רגע."],
     [
       "Reads and writes the app's settings, library cache and playlists.",
       "קורא וכותב את הגדרות האפליקציה, מטמון הספרייה ורשימות ההשמעה."
@@ -157,6 +160,7 @@
     ["Repeat off", "חזרה כבויה"],
     ["Repeat one", "חזור על שיר אחד"],
     ["Repeat the selected region during preview.", "חוזר על החלק שנבחר בזמן תצוגה מקדימה."],
+    ["Replace", "החלפה"],
     ["Rescan", "סרוק מחדש"],
     ["Reset", "אפס"],
     [
@@ -168,6 +172,7 @@
     ["Reset {}", "אפס את {}"],
     ["Resonance", "רזוננס"],
     ["Restore", "שחזר"],
+    ["Restore Backup", "שחזור גיבוי"],
     ["Restore Defaults", "שחזר ברירות מחדל"],
     ["Restore FX Studio", "שחזר את FX Studio"],
     ["Restore Previous Session", "שחזר את ההפעלה הקודמת"],
@@ -191,6 +196,7 @@
       "מחזיר את הפרופיל הזה למצבו כשהאפליקציה נסגרה בפעם האחרונה"
     ],
     ["Restore to the original network location", "שחזר למיקום המקורי ברשת"],
+    ["Restore...", "שחזור..."],
     ["Restoring and verifying the track...", "משחזר ומאמת את הרצועה..."],
     ["Results for \"{}\"", "תוצאות חיפוש עבור \"{}\""],
     ["Return to Editor", "חזרה לעורך"],
@@ -222,6 +228,10 @@
     ["Save as MP3", "שמור כ-MP3"],
     ["Save as WAV", "שמור כ-WAV"],
     ["Save current sound as...", "שמור את השמע הנוכחי בשם..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "שמרו את כל ההגדרות, הפלייליסטים והמועדפים בקובץ שאפשר לקחת למחשב אחר."
+    ],
     ["Saving...", "שומר..."],
     ["Scanning your library...", "סורק את הספרייה שלך..."],
     ["Scanning your music...", "סורק את המוזיקה שלך..."],

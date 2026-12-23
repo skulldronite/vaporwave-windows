@@ -87,8 +87,17 @@
     ["Back", "Wstecz"],
     ["Back / Cancel", "Wstecz / Anuluj"],
     ["Back 5 seconds", "Cofnij o 5 sekund"],
+    ["Back Up...", "Utwórz kopię..."],
     ["Back to Queue", "Wróć do kolejki"],
+    ["Backing Up", "Tworzenie kopii"],
     ["Backspace", "Backspace"],
+    ["Backup", "Kopia zapasowa"],
+    ["Backup restored.", "Przywrócono kopię."],
+    [
+      "Backup restored. Songs not found on this PC: {}",
+      "Przywrócono kopię. Utwory nieznalezione na tym komputerze: {}"
+    ],
+    ["Backup saved.", "Zapisano kopię."],
     ["Bars", "Słupki"],
     ["Bass Boost", "Wzmocnienie basów"],
     ["Blend Width", "Szerokość mieszania"],
@@ -137,6 +146,7 @@
     ["Choose Mellow or Slowed", "Wybierz Łagodny lub Zwolniony"],
     ["Choose Rush or Nightcore", "Wybierz Przyspieszony lub Nightcore"],
     ["Choose Vaporwave for audio files in Windows.", "Wybierz Vaporwave dla plików audio w systemie Windows."],
+    ["Choose What to Keep", "Wybierz, co zachować"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -211,6 +221,7 @@
     ["Content", "Zawartość"],
     ["Context Menu", "Menu kontekstowe"],
     ["Controller", "Kontroler"],
+    ["Controller button: {}", "Przycisk kontrolera: {}"],
     ["Controller buttons saved", "Zapisano przyciski kontrolera"],
     ["Copy Path", "Kopiuj ścieżkę"],
     [
@@ -285,6 +296,11 @@
       "Nie można przywrócić do oryginalnej lokalizacji. Nic nie zostało nadpisane."
     ],
     ["Could not save metadata to the new copy.", "Nie można zapisać metadanych w nowej kopii."],
+    ["Could not save the backup there.", "Nie można tam zapisać kopii."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "Nie udało się najpierw zapisać obecnej konfiguracji. Nic nie zmieniono."
+    ],
     ["Could not save the working copy.", "Nie można zapisać kopii roboczej."],
     ["Could not seek to the source start.", "Nie można przejść do początku źródła."],
     ["Could not seek to the trim start.", "Nie można przejść do początku przycięcia."],
@@ -309,12 +325,6 @@
     ["Customize Controller", "Dostosuj kontroler"],
     ["Customize Shortcuts", "Dostosuj skróty"],
     ["Dark", "Ciemny"],
-    ["Date Added", "Data dodania"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "Dekoduje pliki AAC i M4A za pomocą kodeków wchodzących w skład systemu Windows."
-    ],
-    ["Decodes Ogg Vorbis files.", "Dekoduje pliki Ogg Vorbis."],
-    ["Default", "Domyślny"]
+    ["Date Added", "Data dodania"]
   ]
 }

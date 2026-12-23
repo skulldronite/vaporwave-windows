@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "ถอดรหัสไฟล์ AAC และ M4A ด้วยตัวแปลงรหัสที่มาพร้อม Windows"
+    ],
+    ["Decodes Ogg Vorbis files.", "ถอดรหัสไฟล์ Ogg Vorbis"],
+    ["Default", "ค่าเริ่มต้น"],
     ["Default ({})", "ค่าเริ่มต้น ({})"],
     ["Default Player", "เครื่องเล่นเริ่มต้น"],
     ["Delete", "ลบ"],
@@ -52,6 +58,7 @@
     ["Equaliser", "อีควอไลเซอร์"],
     ["Equaliser band {} Hz", "ย่านอีควอไลเซอร์ {} Hz"],
     ["Equaliser on", "เปิดอีควอไลเซอร์"],
+    ["Equaliser preset: {}", "ค่าอีควอไลเซอร์ที่ตั้งไว้: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "จะอ่านทุกไฟล์อีกครั้ง คลังขนาดใหญ่อาจใช้เวลาประมาณหนึ่งนาที"
@@ -135,9 +142,15 @@
     ["Jump to {}", "ข้ามไปที่ {}"],
     ["Keep Editing", "แก้ไขต่อ"],
     ["Keep Your Processed Audio", "เก็บเสียงที่ประมวลผลแล้ว"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "เก็บทั้งสองอย่าง ค่าที่เปลี่ยนแล้วมาก่อนค่าเริ่มต้น และรายการจะรวมกัน"
+    ],
+    ["Keep this PC's", "เก็บของเครื่องนี้"],
     ["Keep {}", "เก็บ {}"],
     ["Key {}", "ปุ่ม {}"],
     ["Keyboard", "คีย์บอร์ด"],
+    ["Keyboard shortcut: {}", "ปุ่มลัดแป้นพิมพ์: {}"],
     ["LIBRARY", "คลัง"],
     ["Language", "ภาษา"],
     ["Last Copy", "สำเนาล่าสุด"],
@@ -174,6 +187,7 @@
     ["Measuring...", "กำลังวัด..."],
     ["Mellow", "Mellow"],
     ["Menu", "เมนู"],
+    ["Merge", "ผสาน"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "การตรวจสอบการเก็บรักษาเมทาดาทาล้มเหลว ไฟล์ต้นฉบับไม่มีการเปลี่ยนแปลง"
@@ -230,7 +244,6 @@
     ["No network tracks are waiting to be restored.", "ไม่มีแทร็กบนเครือข่ายที่รอการกู้คืน"],
     ["No playable audio files found", "ไม่พบไฟล์เสียงที่เล่นได้"],
     ["No playlists yet", "ยังไม่มีเพลย์ลิสต์"],
-    ["Normal", "ปกติ"],
-    ["Normal Speed", "ความเร็วปกติ"]
+    ["Normal", "ปกติ"]
   ]
 }

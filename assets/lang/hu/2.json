@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "A Windowsban található kodekekkel dekódolja az AAC- és M4A-fájlokat."
+    ],
+    ["Decodes Ogg Vorbis files.", "Az Ogg Vorbis fájlokat dekódolja."],
+    ["Default", "Alapértelmezett"],
     ["Default ({})", "Alapértelmezett ({})"],
     ["Default Player", "Alapértelmezett lejátszó"],
     ["Delete", "Törlés"],
@@ -64,6 +70,7 @@
     ["Equaliser", "Hangszínszabályzó"],
     ["Equaliser band {} Hz", "Hangszínszabályzó sáv, {} Hz"],
     ["Equaliser on", "Hangszínszabályzó bekapcsolva"],
+    ["Equaliser preset: {}", "Hangszínszabályzó-beállítás: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "Minden fájl újra beolvasásra kerül. Nagy könyvtáraknál ez egy percig is eltarthat."
@@ -159,9 +166,15 @@
     ["Jump to {}", "Ugrás ide: {}"],
     ["Keep Editing", "Szerkesztés folytatása"],
     ["Keep Your Processed Audio", "A feldolgozott hang megtartása"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "Mindkettő megmarad. A módosított beállítás erősebb az alapértéknél, a listák egyesülnek."
+    ],
+    ["Keep this PC's", "Ezen a gépen lévő marad"],
     ["Keep {}", "{} megtartása"],
     ["Key {}", "{} billentyű"],
     ["Keyboard", "Billentyűzet"],
+    ["Keyboard shortcut: {}", "Billentyűparancs: {}"],
     ["LIBRARY", "KÖNYVTÁR"],
     ["Language", "Nyelv"],
     ["Last Copy", "Legutóbbi másolat"],
@@ -204,6 +217,7 @@
     ["Measuring...", "Mérés..."],
     ["Mellow", "Mellow"],
     ["Menu", "Menü"],
+    ["Merge", "Egyesítés"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "A metaadatok megőrzésének ellenőrzése nem sikerült. Az eredeti nem változott."
@@ -266,7 +280,6 @@
     ["No network tracks are waiting to be restored.", "Nincs helyreállításra váró hálózati szám."],
     ["No playable audio files found", "Nem található lejátszható hangfájl"],
     ["No playlists yet", "Még nincsenek lejátszási listák"],
-    ["Normal", "Normál"],
-    ["Normal Speed", "Normál sebesség"]
+    ["Normal", "Normál"]
   ]
 }

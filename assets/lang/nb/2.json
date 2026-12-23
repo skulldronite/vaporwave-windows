@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Dekoder AAC- og M4A-filer med kodekene som følger med Windows."
+    ],
+    ["Decodes Ogg Vorbis files.", "Dekoder Ogg Vorbis-filer."],
+    ["Default", "Standard"],
     ["Default ({})", "Standard ({})"],
     ["Default Player", "Standardspiller"],
     ["Delete", "Slett"],
@@ -64,6 +70,7 @@
     ["Equaliser", "Equalizer"],
     ["Equaliser band {} Hz", "Equalizerbånd {} Hz"],
     ["Equaliser on", "Equalizer på"],
+    ["Equaliser preset: {}", "Equalizerforvalg: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "Hver fil leses på nytt. Det kan ta et minutt for store bibliotek."
@@ -156,9 +163,15 @@
     ["Jump to {}", "Hopp til {}"],
     ["Keep Editing", "Fortsett redigering"],
     ["Keep Your Processed Audio", "Behold den behandlede lyden"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "Behold begge. Endrede innstillinger går foran standardene, og listene kombineres."
+    ],
+    ["Keep this PC's", "Behold denne PC-ens"],
     ["Keep {}", "Behold {}"],
     ["Key {}", "Tast {}"],
     ["Keyboard", "Tastatur"],
+    ["Keyboard shortcut: {}", "Hurtigtast: {}"],
     ["LIBRARY", "BIBLIOTEK"],
     ["Language", "Språk"],
     ["Last Copy", "Siste kopi"],
@@ -198,6 +211,7 @@
     ["Measuring...", "Måler..."],
     ["Mellow", "Mellow"],
     ["Menu", "Meny"],
+    ["Merge", "Slå sammen"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "Kontrollen av metadatabevaring mislyktes. Originalen er ikke endret."
@@ -257,7 +271,6 @@
     ["No network tracks are waiting to be restored.", "Ingen nettverksspor venter på å bli gjenopprettet."],
     ["No playable audio files found", "Fant ingen spillbare lydfiler"],
     ["No playlists yet", "Ingen spillelister ennå"],
-    ["Normal", "Normal"],
-    ["Normal Speed", "Normal hastighet"]
+    ["Normal", "Normal"]
   ]
 }

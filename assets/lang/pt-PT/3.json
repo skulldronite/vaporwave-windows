@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "Velocidade normal"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
       "Não ligados: a velocidade e o tom movem-se em separado. Clique para ligar."
@@ -93,6 +94,7 @@
     ["Playlist Order", "Ordem da playlist"],
     ["Playlist artwork updated", "Capa da playlist atualizada"],
     ["Playlist deleted", "Playlist eliminada"],
+    ["Playlist picture: {}", "Imagem da lista: {}"],
     ["Playlists", "Playlists"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -123,6 +125,7 @@
     ["Queue", "Fila"],
     ["Queue and lyrics", "Fila e letras"],
     ["Reading file metadata...", "A ler os metadados do ficheiro..."],
+    ["Reading your songs. This can take a moment.", "A ler as suas músicas. Pode demorar um momento."],
     [
       "Reads and writes the app's settings, library cache and playlists.",
       "Lê e escreve as definições, a cache da biblioteca e as playlists da aplicação."
@@ -171,6 +174,7 @@
     ["Repeat off", "Repetição desligada"],
     ["Repeat one", "Repetir uma"],
     ["Repeat the selected region during preview.", "Repete a região selecionada durante a pré-visualização."],
+    ["Replace", "Substituir"],
     ["Rescan", "Analisar novamente"],
     ["Reset", "Repor"],
     [
@@ -182,6 +186,7 @@
     ["Reset {}", "Repor {}"],
     ["Resonance", "Ressonância"],
     ["Restore", "Restaurar"],
+    ["Restore Backup", "Restaurar cópia"],
     ["Restore Defaults", "Restaurar predefinições"],
     ["Restore FX Studio", "Restaurar FX Studio"],
     ["Restore Previous Session", "Restaurar sessão anterior"],
@@ -208,6 +213,7 @@
       "Restaura este perfil como estava quando a aplicação foi fechada pela última vez"
     ],
     ["Restore to the original network location", "Restaurar na localização de rede original"],
+    ["Restore...", "Restaurar..."],
     ["Restoring and verifying the track...", "A restaurar e a verificar a faixa..."],
     ["Results for \"{}\"", "Resultados para \"{}\""],
     ["Return to Editor", "Voltar ao editor"],
@@ -239,6 +245,10 @@
     ["Save as MP3", "Guardar como MP3"],
     ["Save as WAV", "Guardar como WAV"],
     ["Save current sound as...", "Guardar o som atual como..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "Guarde definições, listas e favoritos num ficheiro que pode levar para outro PC."
+    ],
     ["Saving...", "A guardar..."],
     ["Scanning your library...", "A analisar a biblioteca..."],
     ["Scanning your music...", "A analisar a sua música..."],

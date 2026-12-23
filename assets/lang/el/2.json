@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Αποκωδικοποιεί αρχεία AAC και M4A με τους κωδικοποιητές που περιλαμβάνονται στα Windows."
+    ],
+    ["Decodes Ogg Vorbis files.", "Αποκωδικοποιεί αρχεία Ogg Vorbis."],
+    ["Default", "Προεπιλογή"],
     ["Default ({})", "Προεπιλογή ({})"],
     ["Default Player", "Προεπιλεγμένο πρόγραμμα αναπαραγωγής"],
     ["Delete", "Διαγραφή"],
@@ -64,6 +70,7 @@
     ["Equaliser", "Ισοσταθμιστής"],
     ["Equaliser band {} Hz", "Ζώνη ισοσταθμιστή {} Hz"],
     ["Equaliser on", "Ισοσταθμιστής ενεργός"],
+    ["Equaliser preset: {}", "Προεπιλογή ισοσταθμιστή: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "Κάθε αρχείο διαβάζεται ξανά. Μπορεί να πάρει ένα λεπτό για μεγάλες βιβλιοθήκες."
@@ -159,9 +166,15 @@
     ["Jump to {}", "Μετάβαση στο {}"],
     ["Keep Editing", "Συνέχεια επεξεργασίας"],
     ["Keep Your Processed Audio", "Διατήρηση του επεξεργασμένου ήχου"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "Διατήρηση και των δύο. Οι αλλαγμένες ρυθμίσεις υπερισχύουν και οι λίστες ενώνονται."
+    ],
+    ["Keep this PC's", "Διατήρηση αυτού του PC"],
     ["Keep {}", "Διατήρηση {}"],
     ["Key {}", "Πλήκτρο {}"],
     ["Keyboard", "Πληκτρολόγιο"],
+    ["Keyboard shortcut: {}", "Συντόμευση πληκτρολογίου: {}"],
     ["LIBRARY", "ΒΙΒΛΙΟΘΗΚΗ"],
     ["Language", "Γλώσσα"],
     ["Last Copy", "Τελευταίο αντίγραφο"],
@@ -204,6 +217,7 @@
     ["Measuring...", "Μέτρηση..."],
     ["Mellow", "Mellow"],
     ["Menu", "Μενού"],
+    ["Merge", "Συγχώνευση"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "Ο έλεγχος διατήρησης μεταδεδομένων απέτυχε. Το πρωτότυπο δεν άλλαξε."
@@ -275,7 +289,6 @@
     ["No network tracks are waiting to be restored.", "Κανένα κομμάτι δικτύου δεν περιμένει επαναφορά."],
     ["No playable audio files found", "Δεν βρέθηκαν αρχεία ήχου που να μπορούν να αναπαραχθούν"],
     ["No playlists yet", "Δεν υπάρχουν ακόμη λίστες αναπαραγωγής"],
-    ["Normal", "Κανονική"],
-    ["Normal Speed", "Κανονική ταχύτητα"]
+    ["Normal", "Κανονική"]
   ]
 }

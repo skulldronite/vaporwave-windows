@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "Κανονική ταχύτητα"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
       "Μη συνδεδεμένα: η ταχύτητα και ο τόνος κινούνται ξεχωριστά. Κάντε κλικ για σύνδεση."
@@ -99,6 +100,7 @@
     ["Playlist Order", "Σειρά λίστας αναπαραγωγής"],
     ["Playlist artwork updated", "Το εξώφυλλο της λίστας αναπαραγωγής ενημερώθηκε"],
     ["Playlist deleted", "Η λίστα αναπαραγωγής διαγράφηκε"],
+    ["Playlist picture: {}", "Εικόνα λίστας: {}"],
     ["Playlists", "Λίστες αναπαραγωγής"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -135,6 +137,7 @@
     ["Queue", "Ουρά"],
     ["Queue and lyrics", "Ουρά και στίχοι"],
     ["Reading file metadata...", "Ανάγνωση μεταδεδομένων αρχείου..."],
+    ["Reading your songs. This can take a moment.", "Ανάγνωση των τραγουδιών σας. Ίσως χρειαστεί λίγο."],
     [
       "Reads and writes the app's settings, library cache and playlists.",
       {"parts": [
@@ -186,6 +189,7 @@
     ["Repeat off", "Επανάληψη ανενεργή"],
     ["Repeat one", "Επανάληψη ενός"],
     ["Repeat the selected region during preview.", "Επαναλαμβάνει την επιλεγμένη περιοχή κατά την προεπισκόπηση."],
+    ["Replace", "Αντικατάσταση"],
     ["Rescan", "Νέα σάρωση"],
     ["Reset", "Επαναφορά"],
     [
@@ -197,6 +201,7 @@
     ["Reset {}", "Επαναφορά {}"],
     ["Resonance", "Συντονισμός"],
     ["Restore", "Επαναφορά"],
+    ["Restore Backup", "Επαναφορά αντιγράφου"],
     ["Restore Defaults", "Επαναφορά προεπιλογών"],
     ["Restore FX Studio", "Επαναφορά του FX Studio"],
     ["Restore Previous Session", "Επαναφορά προηγούμενης συνεδρίας"],
@@ -223,6 +228,7 @@
       "Επαναφέρει αυτό το προφίλ όπως ήταν όταν έκλεισε τελευταία φορά η εφαρμογή"
     ],
     ["Restore to the original network location", "Επαναφορά στην αρχική θέση δικτύου"],
+    ["Restore...", "Επαναφορά..."],
     ["Restoring and verifying the track...", "Επαναφορά και επαλήθευση του κομματιού..."],
     ["Results for \"{}\"", "Αποτελέσματα για «{}»"],
     ["Return to Editor", "Επιστροφή στον επεξεργαστή"],
@@ -254,6 +260,10 @@
     ["Save as MP3", "Αποθήκευση ως MP3"],
     ["Save as WAV", "Αποθήκευση ως WAV"],
     ["Save current sound as...", "Αποθήκευση τρέχοντος ήχου ως..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "Αποθηκεύστε ρυθμίσεις, λίστες και αγαπημένα σε αρχείο που μεταφέρεται σε άλλο PC."
+    ],
     ["Saving...", "Αποθήκευση..."],
     ["Scanning your library...", "Σάρωση της βιβλιοθήκης σας..."],
     ["Scanning your music...", "Σάρωση της μουσικής σας..."],

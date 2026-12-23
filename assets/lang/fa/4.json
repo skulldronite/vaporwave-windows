@@ -35,6 +35,7 @@
     ["Speed", "سرعت"],
     ["Speed and pitch linked", "سرعت و گام پیوند دارند"],
     ["Speed and pitch not linked", "سرعت و گام پیوند ندارند"],
+    ["Speed preset {}", "پیش‌تنظیم سرعت {}"],
     ["Spotlight", "نورافکن"],
     ["Start", "شروع"],
     ["Stereo", "استریو"],
@@ -45,6 +46,8 @@
       "Text fields, menus, sliders and hardware media keys keep their controls.",
       "فیلدهای متنی، منوها، لغزنده‌ها و کلیدهای رسانه سخت‌افزاری کنترل‌های خودشان را نگه می‌دارند."
     ],
+    ["That did not work. Nothing was changed.", "انجام نشد. چیزی تغییر نکرد."],
+    ["That file is not a Vaporwave backup, or it is damaged.", "این فایل پشتیبان Vaporwave نیست یا آسیب دیده است."],
     ["That picture could not be opened", "این تصویر باز نمی‌شود"],
     ["That picture could not be shown", "این تصویر نمایش داده نمی‌شود"],
     ["That song is no longer in the library", "این آهنگ دیگر در کتابخانه شما نیست"],
@@ -103,6 +106,10 @@
     ["The trim start is beyond the playable audio.", "شروع برش از صدای قابل پخش فراتر می‌رود."],
     ["Theme", "زمینه"],
     ["There are no changes to save.", "تغییری برای ذخیره نیست."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "این‌ها هم اینجا و هم در پشتیبان تغییر کرده‌اند. بقیه با هم ترکیب می‌شوند."
+    ],
     ["This MP3 export is too long.", "این خروجی MP3 بیش از حد طولانی است."],
     [
       {"parts": [
@@ -188,7 +195,13 @@
       "برای تاریخ ضبط از YYYY، YYYY-MM یا YYYY-MM-DD استفاده کنید."
     ],
     ["Use key and remove conflicting binding", "استفاده از کلید و برداشتن تخصیص‌های متعارض"],
+    ["Use the backup's", "استفاده از پشتیبان"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "تنظیمات و فهرست‌های پشتیبان به‌جای موارد اینجا استفاده شوند."
+    ],
     ["Use the preview playhead", "استفاده از موقعیت پیش‌نمایش"],
+    ["Vaporwave Backup", "پشتیبان Vaporwave"],
     ["Vaporwave for Windows", "Vaporwave برای Windows"],
     ["Variation", "تنوع"],
     ["Version 1.0.0", "نسخه ۱٫۰٫۰"],
@@ -225,6 +238,7 @@
     ["Your Library Is Empty", "کتابخانه شما خالی است"],
     ["Your Playlists", "فهرست‌های پخش شما"],
     ["Your changes have not been saved to the audio file.", "تغییرات شما در پرونده صوتی ذخیره نشد."],
+    ["Your current setup is saved first.", "ابتدا تنظیمات فعلی شما ذخیره می‌شود."],
     [
       "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
       {"parts": [

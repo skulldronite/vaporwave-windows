@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Copyright (c) 2026 Vishan Karunaratne (skulldronite)
+#include "ui/BackupDialog.h"
 #include "ui/SettingsInternal.h"
 #include "ui/TrackActions.h"
 #include "util/I18n.h"
@@ -53,6 +54,26 @@ void SettingsPage::buildDefaultPlayer() {
   recoveryRow->add(recoveryText);
   recoveryRow->add(std::make_shared<Button>(Tr(L"Track Recovery"), [] { ShowTrackRecovery(); }));
   card->add(recoveryRow);
+  fold->addSection(card, false, 1);
+}
+
+void SettingsPage::buildBackup() {
+  auto const card = std::make_shared<Panel>(true);
+  card->padding = Insets(22, 16);
+  card->spacing = 12;
+  card->cross = Align::Stretch;
+  card->add(SectionHead(L"\xE74E", Tr(L"Backup")));
+  auto const note = DimLabel(
+      Tr(L"Save every setting, playlist and favourite to a file you can take to another PC."),
+      12.5f, 400);
+  note->style.trim = false;
+  card->add(note);
+  auto const buttons = std::make_shared<WrapRow>();
+  buttons->hGap = 8;
+  buttons->vGap = 8;
+  buttons->add(std::make_shared<Button>(Tr(L"Back Up..."), [] { ShowBackUp(); }, true));
+  buttons->add(std::make_shared<Button>(Tr(L"Restore..."), [] { ShowRestore(); }));
+  card->add(buttons);
   fold->addSection(card, false, 1);
 }
 

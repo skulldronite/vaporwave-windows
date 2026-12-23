@@ -77,8 +77,17 @@
     ["Back", "Geri"],
     ["Back / Cancel", "Geri / İptal"],
     ["Back 5 seconds", "5 saniye geri"],
+    ["Back Up...", "Yedekle..."],
     ["Back to Queue", "Kuyruğa dön"],
+    ["Backing Up", "Yedekleniyor"],
     ["Backspace", "Backspace"],
+    ["Backup", "Yedek"],
+    ["Backup restored.", "Yedek geri yüklendi."],
+    [
+      "Backup restored. Songs not found on this PC: {}",
+      "Yedek geri yüklendi. Bu bilgisayarda bulunamayan şarkılar: {}"
+    ],
+    ["Backup saved.", "Yedek kaydedildi."],
     ["Bars", "Çubuklar"],
     ["Bass Boost", "Bas güçlendirme"],
     ["Blend Width", "Karışım genişliği"],
@@ -124,6 +133,7 @@
     ["Choose Mellow or Slowed", "Mellow veya Yavaşlatılmış seçin"],
     ["Choose Rush or Nightcore", "Rush veya Nightcore seçin"],
     ["Choose Vaporwave for audio files in Windows.", "Windows'ta ses dosyaları için Vaporwave'i seçin."],
+    ["Choose What to Keep", "Neyin kalacağını seçin"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -189,6 +199,7 @@
     ["Content", "İçerik"],
     ["Context Menu", "Bağlam menüsü"],
     ["Controller", "Kumanda"],
+    ["Controller button: {}", "Kumanda düğmesi: {}"],
     ["Controller buttons saved", "Kumanda düğmeleri kaydedildi"],
     ["Copy Path", "Yolu kopyala"],
     [
@@ -260,6 +271,11 @@
       "Özgün konuma geri yüklenemedi. Hiçbir şeyin üzerine yazılmadı."
     ],
     ["Could not save metadata to the new copy.", "Meta veriler yeni kopyaya kaydedilemedi."],
+    ["Could not save the backup there.", "Yedek oraya kaydedilemedi."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "Önce mevcut düzen kaydedilemedi. Hiçbir şey değiştirilmedi."
+    ],
     ["Could not save the working copy.", "Çalışma kopyası kaydedilemedi."],
     ["Could not seek to the source start.", "Kaynağın başına gidilemedi."],
     ["Could not seek to the trim start.", "Kırpmanın başına gidilemedi."],
@@ -284,12 +300,6 @@
     ["Customize Controller", "Kumandayı özelleştir"],
     ["Customize Shortcuts", "Kısayolları özelleştir"],
     ["Dark", "Koyu"],
-    ["Date Added", "Eklenme tarihi"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "AAC ve M4A dosyalarını Windows'un parçası olan kodeklerle çözer."
-    ],
-    ["Decodes Ogg Vorbis files.", "Ogg Vorbis dosyalarını çözer."],
-    ["Default", "Varsayılan"]
+    ["Date Added", "Eklenme tarihi"]
   ]
 }

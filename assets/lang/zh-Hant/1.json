@@ -59,8 +59,14 @@
     ["Back", "返回"],
     ["Back / Cancel", "返回 / 取消"],
     ["Back 5 seconds", "倒退 5 秒"],
+    ["Back Up...", "備份..."],
     ["Back to Queue", "返回佇列"],
+    ["Backing Up", "正在備份"],
     ["Backspace", "Backspace"],
+    ["Backup", "備份"],
+    ["Backup restored.", "備份已還原。"],
+    ["Backup restored. Songs not found on this PC: {}", "備份已還原。本機找不到的歌曲：{}"],
+    ["Backup saved.", "備份已儲存。"],
     ["Bars", "長條"],
     ["Bass Boost", "低音增強"],
     ["Blend Width", "混合寬度"],
@@ -97,6 +103,7 @@
     ["Choose Mellow or Slowed", "選擇 Mellow 或慢速"],
     ["Choose Rush or Nightcore", "選擇 Rush 或 Nightcore"],
     ["Choose Vaporwave for audio files in Windows.", "為 Windows 中的音訊檔案選擇 Vaporwave。"],
+    ["Choose What to Keep", "選擇要保留的內容"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -144,6 +151,7 @@
     ["Content", "內容"],
     ["Context Menu", "快顯功能表"],
     ["Controller", "控制器"],
+    ["Controller button: {}", "控制器按鈕：{}"],
     ["Controller buttons saved", "控制器按鈕已儲存"],
     ["Copy Path", "複製路徑"],
     ["Copy saved. Some processed peaks exceeded full scale and were clipped.", "複本已儲存。部分處理後的峰值超出滿量程，已被削波。"],
@@ -193,6 +201,8 @@
     ["Could not reopen the source audio.", "無法重新開啟來源音訊。"],
     ["Could not restore to the original location. Nothing was overwritten.", "無法還原到原位置。未覆寫任何內容。"],
     ["Could not save metadata to the new copy.", "無法將中繼資料儲存到新複本。"],
+    ["Could not save the backup there.", "無法將備份儲存到該位置。"],
+    ["Could not save the current setup first. Nothing was changed.", "無法先儲存目前設定，未做任何變更。"],
     ["Could not save the working copy.", "無法儲存工作複本。"],
     ["Could not seek to the source start.", "無法定位到來源的開頭。"],
     ["Could not seek to the trim start.", "無法定位到剪裁的開頭。"],
@@ -211,9 +221,6 @@
     ["Customize Controller", "自訂控制器"],
     ["Customize Shortcuts", "自訂快速鍵"],
     ["Dark", "深色"],
-    ["Date Added", "加入日期"],
-    ["Decodes AAC and M4A files with the codecs that are part of Windows.", "使用 Windows 內建的轉碼器解碼 AAC 和 M4A 檔案。"],
-    ["Decodes Ogg Vorbis files.", "解碼 Ogg Vorbis 檔案。"],
-    ["Default", "預設"]
+    ["Date Added", "加入日期"]
   ]
 }

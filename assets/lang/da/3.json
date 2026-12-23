@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "Normal hastighed"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
       "Ikke sammenkædet: Hastighed og tonehøjde flyttes hver for sig. Klik for at sammenkæde."
@@ -81,6 +82,7 @@
     ["Playlist Order", "Afspilningslistens rækkefølge"],
     ["Playlist artwork updated", "Afspilningslistens cover opdateret"],
     ["Playlist deleted", "Afspilningsliste slettet"],
+    ["Playlist picture: {}", "Playlistebillede: {}"],
     ["Playlists", "Afspilningslister"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -114,6 +116,7 @@
     ["Queue", "Kø"],
     ["Queue and lyrics", "Kø og sangtekster"],
     ["Reading file metadata...", "Læser filens metadata..."],
+    ["Reading your songs. This can take a moment.", "Læser dine sange. Det kan tage et øjeblik."],
     [
       "Reads and writes the app's settings, library cache and playlists.",
       "Læser og skriver appens indstillinger, bibliotekscache og afspilningslister."
@@ -159,6 +162,7 @@
     ["Repeat off", "Gentagelse fra"],
     ["Repeat one", "Gentag én"],
     ["Repeat the selected region during preview.", "Gentager det valgte område under eksempelvisning."],
+    ["Replace", "Erstat"],
     ["Rescan", "Scan igen"],
     ["Reset", "Nulstil"],
     [
@@ -170,6 +174,7 @@
     ["Reset {}", "Nulstil {}"],
     ["Resonance", "Resonans"],
     ["Restore", "Gendan"],
+    ["Restore Backup", "Gendan sikkerhedskopi"],
     ["Restore Defaults", "Gendan standardværdier"],
     ["Restore FX Studio", "Gendan FX Studio"],
     ["Restore Previous Session", "Gendan forrige session"],
@@ -196,6 +201,7 @@
       "Gendanner denne profil, som den var, da appen sidst blev lukket"
     ],
     ["Restore to the original network location", "Gendan til den oprindelige netværksplacering"],
+    ["Restore...", "Gendan..."],
     ["Restoring and verifying the track...", "Gendanner og verificerer nummeret..."],
     ["Results for \"{}\"", "Resultater for \"{}\""],
     ["Return to Editor", "Tilbage til editoren"],
@@ -227,6 +233,10 @@
     ["Save as MP3", "Gem som MP3"],
     ["Save as WAV", "Gem som WAV"],
     ["Save current sound as...", "Gem den nuværende lyd som..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "Gem alle indstillinger, playlister og favoritter i en fil, du kan tage med til en anden pc."
+    ],
     ["Saving...", "Gemmer..."],
     ["Scanning your library...", "Scanner dit bibliotek..."],
     ["Scanning your music...", "Scanner din musik..."],

@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Windows में शामिल कोडेक से AAC और M4A फ़ाइलें डिकोड करता है।"
+    ],
+    ["Decodes Ogg Vorbis files.", "Ogg Vorbis फ़ाइलें डिकोड करता है।"],
+    ["Default", "डिफ़ॉल्ट"],
     ["Default ({})", "डिफ़ॉल्ट ({})"],
     ["Default Player", "डिफ़ॉल्ट प्लेयर"],
     ["Delete", "हटाएँ"],
@@ -58,6 +64,7 @@
     ["Equaliser", "इक्वलाइज़र"],
     ["Equaliser band {} Hz", "इक्वलाइज़र बैंड {} Hz"],
     ["Equaliser on", "इक्वलाइज़र चालू"],
+    ["Equaliser preset: {}", "इक्वलाइज़र प्रीसेट: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "हर फ़ाइल को दोबारा पढ़ता है। बड़ी लाइब्रेरी में लगभग एक मिनट लग सकता है।"
@@ -150,9 +157,15 @@
     ["Jump to {}", "{} पर जाएँ"],
     ["Keep Editing", "संपादन जारी रखें"],
     ["Keep Your Processed Audio", "प्रोसेस किया हुआ ऑडियो रखें"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "दोनों रखें। बदली हुई सेटिंग डिफ़ॉल्ट पर भारी पड़ती हैं और सूचियाँ जुड़ जाती हैं।"
+    ],
+    ["Keep this PC's", "इस PC वाला रखें"],
     ["Keep {}", "{} रखें"],
     ["Key {}", "कुंजी {}"],
     ["Keyboard", "कीबोर्ड"],
+    ["Keyboard shortcut: {}", "कीबोर्ड शॉर्टकट: {}"],
     ["LIBRARY", "लाइब्रेरी"],
     ["Language", "भाषा"],
     ["Last Copy", "सबसे नई प्रति"],
@@ -189,6 +202,7 @@
     ["Measuring...", "मापा जा रहा है..."],
     ["Mellow", "Mellow"],
     ["Menu", "मेनू"],
+    ["Merge", "मिलाएँ"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "मेटाडेटा संरक्षण जाँच विफल रही। मूल फ़ाइल में कोई बदलाव नहीं हुआ।"
@@ -248,7 +262,6 @@
     ["No network tracks are waiting to be restored.", "पुनर्स्थापना की प्रतीक्षा में कोई नेटवर्क ट्रैक नहीं है।"],
     ["No playable audio files found", "चलाने योग्य कोई ऑडियो फ़ाइल नहीं मिली"],
     ["No playlists yet", "अभी कोई प्लेलिस्ट नहीं"],
-    ["Normal", "सामान्य"],
-    ["Normal Speed", "सामान्य गति"]
+    ["Normal", "सामान्य"]
   ]
 }

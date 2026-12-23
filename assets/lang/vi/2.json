@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Giải mã tệp AAC và M4A bằng bộ giải mã có sẵn trong Windows."
+    ],
+    ["Decodes Ogg Vorbis files.", "Giải mã tệp Ogg Vorbis."],
+    ["Default", "Mặc định"],
     ["Default ({})", "Mặc định ({})"],
     ["Default Player", "Trình phát mặc định"],
     ["Delete", "Xóa"],
@@ -58,6 +64,7 @@
     ["Equaliser", "Bộ cân bằng"],
     ["Equaliser band {} Hz", "Dải cân bằng {} Hz"],
     ["Equaliser on", "Bộ cân bằng đang bật"],
+    ["Equaliser preset: {}", "Mẫu bộ chỉnh âm: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "Mọi tệp sẽ được đọc lại. Thư viện lớn có thể mất khoảng một phút."
@@ -150,9 +157,15 @@
     ["Jump to {}", "Chuyển đến {}"],
     ["Keep Editing", "Tiếp tục chỉnh sửa"],
     ["Keep Your Processed Audio", "Giữ âm thanh đã xử lý"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "Giữ cả hai. Cài đặt đã đổi được ưu tiên hơn mặc định và các danh sách được gộp."
+    ],
+    ["Keep this PC's", "Giữ của máy này"],
     ["Keep {}", "Giữ {}"],
     ["Key {}", "Phím {}"],
     ["Keyboard", "Bàn phím"],
+    ["Keyboard shortcut: {}", "Phím tắt: {}"],
     ["LIBRARY", "Thư viện"],
     ["Language", "Ngôn ngữ"],
     ["Last Copy", "Bản sao mới nhất"],
@@ -192,6 +205,7 @@
     ["Measuring...", "Đang đo..."],
     ["Mellow", "Mellow"],
     ["Menu", "Menu"],
+    ["Merge", "Gộp"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "Kiểm tra bảo toàn siêu dữ liệu không thành công. Tệp gốc không thay đổi."
@@ -251,7 +265,6 @@
     ["No network tracks are waiting to be restored.", "Không có bản nhạc mạng nào đang chờ khôi phục."],
     ["No playable audio files found", "Không tìm thấy tệp âm thanh nào có thể phát"],
     ["No playlists yet", "Chưa có danh sách phát nào"],
-    ["Normal", "Bình thường"],
-    ["Normal Speed", "Tốc độ bình thường"]
+    ["Normal", "Bình thường"]
   ]
 }

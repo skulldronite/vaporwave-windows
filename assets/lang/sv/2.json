@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Avkodar AAC- och M4A-filer med de kodekar som ingår i Windows."
+    ],
+    ["Decodes Ogg Vorbis files.", "Avkodar Ogg Vorbis-filer."],
+    ["Default", "Standard"],
     ["Default ({})", "Standard ({})"],
     ["Default Player", "Standardspelare"],
     ["Delete", "Ta bort"],
@@ -55,6 +61,7 @@
     ["Equaliser", "Equalizer"],
     ["Equaliser band {} Hz", "Equalizerband {} Hz"],
     ["Equaliser on", "Equalizer på"],
+    ["Equaliser preset: {}", "Equalizerförval: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "Varje fil läses om. Det kan ta en minut för stora bibliotek."
@@ -147,9 +154,15 @@
     ["Jump to {}", "Hoppa till {}"],
     ["Keep Editing", "Fortsätt redigera"],
     ["Keep Your Processed Audio", "Behåll ditt bearbetade ljud"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "Behåll båda. Ändrade inställningar går före standardvärden och listor slås ihop."
+    ],
+    ["Keep this PC's", "Behåll den här datorns"],
     ["Keep {}", "Behåll {}"],
     ["Key {}", "Tangent {}"],
     ["Keyboard", "Tangentbord"],
+    ["Keyboard shortcut: {}", "Kortkommando: {}"],
     ["LIBRARY", "BIBLIOTEK"],
     ["Language", "Språk"],
     ["Last Copy", "Senaste kopia"],
@@ -186,6 +199,7 @@
     ["Measuring...", "Mäter..."],
     ["Mellow", "Mellow"],
     ["Menu", "Meny"],
+    ["Merge", "Slå ihop"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "Kontrollen av metadatabevarande misslyckades. Originalet har inte ändrats."
@@ -245,7 +259,6 @@
     ["No network tracks are waiting to be restored.", "Inga nätverksspår väntar på att återställas."],
     ["No playable audio files found", "Inga spelbara ljudfiler hittades"],
     ["No playlists yet", "Inga spellistor ännu"],
-    ["Normal", "Normal"],
-    ["Normal Speed", "Normal hastighet"]
+    ["Normal", "Normal"]
   ]
 }

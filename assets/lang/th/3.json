@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "ความเร็วปกติ"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
       "ไม่ได้เชื่อมโยง: ความเร็วและระดับเสียงเลื่อนแยกกัน คลิกเพื่อเชื่อมโยง"
@@ -81,6 +82,7 @@
     ["Playlist Order", "ลำดับเพลย์ลิสต์"],
     ["Playlist artwork updated", "อัปเดตปกเพลย์ลิสต์แล้ว"],
     ["Playlist deleted", "ลบเพลย์ลิสต์แล้ว"],
+    ["Playlist picture: {}", "รูปเพลย์ลิสต์: {}"],
     ["Playlists", "เพลย์ลิสต์"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -114,6 +116,7 @@
     ["Queue", "คิว"],
     ["Queue and lyrics", "คิวและเนื้อเพลง"],
     ["Reading file metadata...", "กำลังอ่านเมทาดาทาของไฟล์..."],
+    ["Reading your songs. This can take a moment.", "กำลังอ่านเพลงของคุณ อาจใช้เวลาสักครู่"],
     [
       "Reads and writes the app's settings, library cache and playlists.",
       "อ่านและเขียนการตั้งค่าแอป แคชคลัง และเพลย์ลิสต์"
@@ -156,6 +159,7 @@
     ["Repeat off", "ปิดการเล่นซ้ำ"],
     ["Repeat one", "เล่นซ้ำหนึ่งเพลง"],
     ["Repeat the selected region during preview.", "วนซ้ำส่วนที่เลือกขณะฟังตัวอย่าง"],
+    ["Replace", "แทนที่"],
     ["Rescan", "สแกนใหม่"],
     ["Reset", "รีเซ็ต"],
     [
@@ -167,6 +171,7 @@
     ["Reset {}", "รีเซ็ต {}"],
     ["Resonance", "เรโซแนนซ์"],
     ["Restore", "กู้คืน"],
+    ["Restore Backup", "กู้คืนข้อมูลสำรอง"],
     ["Restore Defaults", "กู้คืนค่าเริ่มต้น"],
     ["Restore FX Studio", "กู้คืน FX Studio"],
     ["Restore Previous Session", "กู้คืนเซสชันก่อนหน้า"],
@@ -187,6 +192,7 @@
     ],
     ["Restore this profile as it was when the app last closed", "คืนโปรไฟล์นี้กลับเป็นสถานะตอนที่ปิดแอปครั้งล่าสุด"],
     ["Restore to the original network location", "กู้คืนไปยังตำแหน่งเดิมบนเครือข่าย"],
+    ["Restore...", "กู้คืน..."],
     ["Restoring and verifying the track...", "กำลังกู้คืนและตรวจสอบแทร็ก..."],
     ["Results for \"{}\"", "ผลการค้นหา \"{}\""],
     ["Return to Editor", "กลับไปที่ตัวแก้ไข"],
@@ -218,6 +224,10 @@
     ["Save as MP3", "บันทึกเป็น MP3"],
     ["Save as WAV", "บันทึกเป็น WAV"],
     ["Save current sound as...", "บันทึกเสียงปัจจุบันเป็น..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "บันทึกการตั้งค่า เพลย์ลิสต์ และรายการโปรดทั้งหมดลงไฟล์เพื่อนำไปยังเครื่องอื่น"
+    ],
     ["Saving...", "กำลังบันทึก..."],
     ["Scanning your library...", "กำลังสแกนคลังของคุณ..."],
     ["Scanning your music...", "กำลังสแกนเพลงของคุณ..."],

@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "Tốc độ bình thường"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
       "Chưa liên kết: tốc độ và cao độ di chuyển riêng. Nhấp để liên kết."
@@ -81,6 +82,7 @@
     ["Playlist Order", "Thứ tự danh sách phát"],
     ["Playlist artwork updated", "Đã cập nhật bìa danh sách phát"],
     ["Playlist deleted", "Đã xóa danh sách phát"],
+    ["Playlist picture: {}", "Ảnh danh sách phát: {}"],
     ["Playlists", "Danh sách phát"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -111,6 +113,7 @@
     ["Queue", "Hàng đợi"],
     ["Queue and lyrics", "Hàng đợi và lời bài hát"],
     ["Reading file metadata...", "Đang đọc siêu dữ liệu tệp..."],
+    ["Reading your songs. This can take a moment.", "Đang đọc bài hát của bạn. Có thể mất một lúc."],
     [
       "Reads and writes the app's settings, library cache and playlists.",
       "Đọc và ghi cài đặt ứng dụng, bộ nhớ đệm thư viện và danh sách phát."
@@ -156,6 +159,7 @@
     ["Repeat off", "Tắt lặp lại"],
     ["Repeat one", "Lặp lại một bài"],
     ["Repeat the selected region during preview.", "Lặp lại phần đã chọn khi nghe thử."],
+    ["Replace", "Thay thế"],
     ["Rescan", "Quét lại"],
     ["Reset", "Đặt lại"],
     [
@@ -167,6 +171,7 @@
     ["Reset {}", "Đặt lại {}"],
     ["Resonance", "Cộng hưởng"],
     ["Restore", "Khôi phục"],
+    ["Restore Backup", "Khôi phục bản sao lưu"],
     ["Restore Defaults", "Khôi phục mặc định"],
     ["Restore FX Studio", "Khôi phục FX Studio"],
     ["Restore Previous Session", "Khôi phục phiên trước"],
@@ -193,6 +198,7 @@
       "Đưa hồ sơ này về trạng thái lúc bạn đóng ứng dụng lần cuối"
     ],
     ["Restore to the original network location", "Khôi phục về vị trí mạng gốc"],
+    ["Restore...", "Khôi phục..."],
     ["Restoring and verifying the track...", "Đang khôi phục và xác minh bản nhạc..."],
     ["Results for \"{}\"", "Kết quả tìm kiếm cho \"{}\""],
     ["Return to Editor", "Quay lại trình chỉnh sửa"],
@@ -224,6 +230,10 @@
     ["Save as MP3", "Lưu dưới dạng MP3"],
     ["Save as WAV", "Lưu dưới dạng WAV"],
     ["Save current sound as...", "Lưu âm thanh hiện tại thành..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "Lưu mọi cài đặt, danh sách phát và mục yêu thích vào một tệp để mang sang máy khác."
+    ],
     ["Saving...", "Đang lưu..."],
     ["Scanning your library...", "Đang quét thư viện của bạn..."],
     ["Scanning your music...", "Đang quét nhạc của bạn..."],

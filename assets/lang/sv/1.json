@@ -80,8 +80,17 @@
     ["Back", "Tillbaka"],
     ["Back / Cancel", "Tillbaka / Avbryt"],
     ["Back 5 seconds", "Bakåt 5 sekunder"],
+    ["Back Up...", "Säkerhetskopiera..."],
     ["Back to Queue", "Tillbaka till kön"],
+    ["Backing Up", "Säkerhetskopierar"],
     ["Backspace", "Backsteg"],
+    ["Backup", "Säkerhetskopia"],
+    ["Backup restored.", "Säkerhetskopian har återställts."],
+    [
+      "Backup restored. Songs not found on this PC: {}",
+      "Säkerhetskopian har återställts. Låtar som inte hittades på datorn: {}"
+    ],
+    ["Backup saved.", "Säkerhetskopian har sparats."],
     ["Bars", "Staplar"],
     ["Bass Boost", "Basförstärkning"],
     ["Blend Width", "Blandningsbredd"],
@@ -127,6 +136,7 @@
     ["Choose Mellow or Slowed", "Välj Mellow eller Saktad"],
     ["Choose Rush or Nightcore", "Välj Rush eller Nightcore"],
     ["Choose Vaporwave for audio files in Windows.", "Välj Vaporwave för ljudfiler i Windows."],
+    ["Choose What to Keep", "Välj vad du vill behålla"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -192,6 +202,7 @@
     ["Content", "Innehåll"],
     ["Context Menu", "Snabbmeny"],
     ["Controller", "Handkontroll"],
+    ["Controller button: {}", "Handkontrollsknapp: {}"],
     ["Controller buttons saved", "Handkontrollens knappar sparades"],
     ["Copy Path", "Kopiera sökväg"],
     [
@@ -266,6 +277,11 @@
       "Det gick inte att återställa till den ursprungliga platsen. Inget skrevs över."
     ],
     ["Could not save metadata to the new copy.", "Det gick inte att spara metadata i den nya kopian."],
+    ["Could not save the backup there.", "Det gick inte att spara säkerhetskopian där."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "Det gick inte att spara nuvarande inställningar först. Inget ändrades."
+    ],
     ["Could not save the working copy.", "Det gick inte att spara arbetskopian."],
     ["Could not seek to the source start.", "Det gick inte att söka till källans början."],
     ["Could not seek to the trim start.", "Det gick inte att söka till klippets början."],
@@ -290,12 +306,6 @@
     ["Customize Controller", "Anpassa handkontroll"],
     ["Customize Shortcuts", "Anpassa kortkommandon"],
     ["Dark", "Mörkt"],
-    ["Date Added", "Datum tillagd"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "Avkodar AAC- och M4A-filer med de kodekar som ingår i Windows."
-    ],
-    ["Decodes Ogg Vorbis files.", "Avkodar Ogg Vorbis-filer."],
-    ["Default", "Standard"]
+    ["Date Added", "Datum tillagd"]
   ]
 }

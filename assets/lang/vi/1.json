@@ -80,8 +80,14 @@
     ["Back", "Quay lại"],
     ["Back / Cancel", "Quay lại / Hủy"],
     ["Back 5 seconds", "Tua lùi 5 giây"],
+    ["Back Up...", "Sao lưu..."],
     ["Back to Queue", "Quay lại hàng đợi"],
+    ["Backing Up", "Đang sao lưu"],
     ["Backspace", "Backspace"],
+    ["Backup", "Sao lưu"],
+    ["Backup restored.", "Đã khôi phục bản sao lưu."],
+    ["Backup restored. Songs not found on this PC: {}", "Đã khôi phục. Số bài hát không tìm thấy trên máy này: {}"],
+    ["Backup saved.", "Đã lưu bản sao lưu."],
     ["Bars", "Cột"],
     ["Bass Boost", "Tăng âm trầm"],
     ["Blend Width", "Độ rộng pha trộn"],
@@ -127,6 +133,7 @@
     ["Choose Mellow or Slowed", "Chọn Mellow hoặc Chậm"],
     ["Choose Rush or Nightcore", "Chọn Rush hoặc Nightcore"],
     ["Choose Vaporwave for audio files in Windows.", "Chọn Vaporwave cho các tệp âm thanh trong Windows."],
+    ["Choose What to Keep", "Chọn mục cần giữ"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -192,6 +199,7 @@
     ["Content", "Nội dung"],
     ["Context Menu", "Menu ngữ cảnh"],
     ["Controller", "Tay cầm"],
+    ["Controller button: {}", "Nút tay cầm: {}"],
     ["Controller buttons saved", "Đã lưu các nút tay cầm"],
     ["Copy Path", "Sao chép đường dẫn"],
     [
@@ -266,6 +274,11 @@
       "Không thể khôi phục về vị trí gốc. Không có gì bị ghi đè."
     ],
     ["Could not save metadata to the new copy.", "Không thể lưu siêu dữ liệu vào bản sao mới."],
+    ["Could not save the backup there.", "Không lưu được bản sao lưu vào đó."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "Không lưu được thiết lập hiện tại trước. Không có gì thay đổi."
+    ],
     ["Could not save the working copy.", "Không thể lưu bản sao làm việc."],
     ["Could not seek to the source start.", "Không thể tua đến đầu âm thanh nguồn."],
     ["Could not seek to the trim start.", "Không thể tua đến đầu đoạn cắt."],
@@ -290,12 +303,6 @@
     ["Customize Controller", "Tùy chỉnh tay cầm"],
     ["Customize Shortcuts", "Tùy chỉnh phím tắt"],
     ["Dark", "Tối"],
-    ["Date Added", "Ngày thêm"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "Giải mã tệp AAC và M4A bằng bộ giải mã có sẵn trong Windows."
-    ],
-    ["Decodes Ogg Vorbis files.", "Giải mã tệp Ogg Vorbis."],
-    ["Default", "Mặc định"]
+    ["Date Added", "Ngày thêm"]
   ]
 }

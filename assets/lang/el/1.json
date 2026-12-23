@@ -86,8 +86,17 @@
     ["Back", "Πίσω"],
     ["Back / Cancel", "Πίσω / Ακύρωση"],
     ["Back 5 seconds", "Πίσω 5 δευτερόλεπτα"],
+    ["Back Up...", "Δημιουργία..."],
     ["Back to Queue", "Πίσω στην ουρά"],
+    ["Backing Up", "Δημιουργία αντιγράφου"],
     ["Backspace", "Backspace"],
+    ["Backup", "Αντίγραφο ασφαλείας"],
+    ["Backup restored.", "Το αντίγραφο επαναφέρθηκε."],
+    [
+      "Backup restored. Songs not found on this PC: {}",
+      "Το αντίγραφο επαναφέρθηκε. Τραγούδια που δεν βρέθηκαν σε αυτό το PC: {}"
+    ],
+    ["Backup saved.", "Το αντίγραφο αποθηκεύτηκε."],
     ["Bars", "Ράβδοι"],
     ["Bass Boost", "Ενίσχυση μπάσων"],
     ["Blend Width", "Πλάτος ανάμειξης"],
@@ -136,6 +145,7 @@
     ["Choose Mellow or Slowed", "Επιλέξτε Mellow ή Επιβραδυμένο"],
     ["Choose Rush or Nightcore", "Επιλέξτε Rush ή Nightcore"],
     ["Choose Vaporwave for audio files in Windows.", "Επιλέξτε Vaporwave για αρχεία ήχου στα Windows."],
+    ["Choose What to Keep", "Επιλέξτε τι θα κρατήσετε"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -215,6 +225,7 @@
     ["Content", "Περιεχόμενα"],
     ["Context Menu", "Μενού περιβάλλοντος"],
     ["Controller", "Χειριστήριο"],
+    ["Controller button: {}", "Κουμπί χειριστηρίου: {}"],
     ["Controller buttons saved", "Τα κουμπιά του χειριστηρίου αποθηκεύτηκαν"],
     ["Copy Path", "Αντιγραφή διαδρομής"],
     [
@@ -301,6 +312,11 @@
       "Δεν ήταν δυνατή η επαναφορά στην αρχική θέση. Δεν αντικαταστάθηκε τίποτα."
     ],
     ["Could not save metadata to the new copy.", "Δεν ήταν δυνατή η αποθήκευση των μεταδεδομένων στο νέο αντίγραφο."],
+    ["Could not save the backup there.", "Δεν ήταν δυνατή η αποθήκευση του αντιγράφου εκεί."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "Δεν ήταν δυνατή πρώτα η αποθήκευση της τρέχουσας ρύθμισης. Δεν άλλαξε τίποτα."
+    ],
     ["Could not save the working copy.", "Δεν ήταν δυνατή η αποθήκευση του αντιγράφου εργασίας."],
     ["Could not seek to the source start.", "Δεν ήταν δυνατή η μετάβαση στην αρχή της πηγής."],
     ["Could not seek to the trim start.", "Δεν ήταν δυνατή η μετάβαση στην αρχή της περικοπής."],
@@ -328,12 +344,6 @@
     ["Customize Controller", "Προσαρμογή χειριστηρίου"],
     ["Customize Shortcuts", "Προσαρμογή συντομεύσεων"],
     ["Dark", "Σκούρο"],
-    ["Date Added", "Ημερομηνία προσθήκης"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "Αποκωδικοποιεί αρχεία AAC και M4A με τους κωδικοποιητές που περιλαμβάνονται στα Windows."
-    ],
-    ["Decodes Ogg Vorbis files.", "Αποκωδικοποιεί αρχεία Ogg Vorbis."],
-    ["Default", "Προεπιλογή"]
+    ["Date Added", "Ημερομηνία προσθήκης"]
   ]
 }

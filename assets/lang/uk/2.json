@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Декодує файли AAC і M4A за допомогою кодеків, що входять до Windows."
+    ],
+    ["Decodes Ogg Vorbis files.", "Декодує файли Ogg Vorbis."],
+    ["Default", "Типово"],
     ["Default ({})", "Типово ({})"],
     ["Default Player", "Програвач за замовчуванням"],
     ["Delete", "Видалити"],
@@ -61,6 +67,7 @@
     ["Equaliser", "Еквалайзер"],
     ["Equaliser band {} Hz", "Смуга еквалайзера {} Гц"],
     ["Equaliser on", "Еквалайзер увімкнено"],
+    ["Equaliser preset: {}", "Пресет еквалайзера: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "Кожен файл читається заново. Для великих медіатек це може тривати хвилину."
@@ -156,9 +163,15 @@
     ["Jump to {}", "Перейти до «{}»"],
     ["Keep Editing", "Продовжити редагування"],
     ["Keep Your Processed Audio", "Зберегти оброблене аудіо"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "Залишити обидва. Змінені налаштування важливіші за типові, а списки об’єднуються."
+    ],
+    ["Keep this PC's", "Залишити з цього ПК"],
     ["Keep {}", "Залишити {}"],
     ["Key {}", "Клавіша {}"],
     ["Keyboard", "Клавіатура"],
+    ["Keyboard shortcut: {}", "Комбінація клавіш: {}"],
     ["LIBRARY", "МЕДІАТЕКА"],
     ["Language", "Мова"],
     ["Last Copy", "Остання копія"],
@@ -198,6 +211,7 @@
     ["Measuring...", "Вимірювання..."],
     ["Mellow", "М'який"],
     ["Menu", "Меню"],
+    ["Merge", "Об’єднати"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "Не вдалася перевірка збереження метаданих. Оригінал не змінено."
@@ -257,7 +271,6 @@
     ["No network tracks are waiting to be restored.", "Немає мережевих треків, що очікують на відновлення."],
     ["No playable audio files found", "Відтворюваних аудіофайлів не знайдено"],
     ["No playlists yet", "Поки немає плейлистів"],
-    ["Normal", "Звичайний"],
-    ["Normal Speed", "Звичайна швидкість"]
+    ["Normal", "Звичайний"]
   ]
 }

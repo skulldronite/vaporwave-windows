@@ -86,8 +86,17 @@
     ["Back", "পিছনে"],
     ["Back / Cancel", "পিছনে / বাতিল"],
     ["Back 5 seconds", "৫ সেকেন্ড পিছনে যান"],
+    ["Back Up...", "ব্যাকআপ নিন..."],
     ["Back to Queue", "সারিতে ফিরে যান"],
+    ["Backing Up", "ব্যাকআপ নেওয়া হচ্ছে"],
     ["Backspace", "Backspace"],
+    ["Backup", "ব্যাকআপ"],
+    ["Backup restored.", "ব্যাকআপ পুনরুদ্ধার হয়েছে।"],
+    [
+      "Backup restored. Songs not found on this PC: {}",
+      "ব্যাকআপ পুনরুদ্ধার হয়েছে। এই পিসিতে পাওয়া যায়নি এমন গান: {}"
+    ],
+    ["Backup saved.", "ব্যাকআপ সংরক্ষিত হয়েছে।"],
     ["Bars", "বার"],
     ["Bass Boost", "বেস বুস্ট"],
     ["Blend Width", "মিশ্রণের প্রস্থ"],
@@ -127,6 +136,7 @@
     ["Choose Mellow or Slowed", "Mellow বা ধীর বেছে নিন"],
     ["Choose Rush or Nightcore", "Rush বা Nightcore বেছে নিন"],
     ["Choose Vaporwave for audio files in Windows.", "Windows-এ অডিও ফাইলের জন্য Vaporwave বেছে নিন।"],
+    ["Choose What to Keep", "কী রাখবেন বেছে নিন"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -192,6 +202,7 @@
     ["Content", "বিষয়বস্তু"],
     ["Context Menu", "প্রসঙ্গ মেনু"],
     ["Controller", "কন্ট্রোলার"],
+    ["Controller button: {}", "কন্ট্রোলার বোতাম: {}"],
     ["Controller buttons saved", "কন্ট্রোলারের বোতাম সংরক্ষিত হয়েছে"],
     ["Copy Path", "পাথ কপি করুন"],
     [
@@ -266,6 +277,11 @@
       "মূল স্থানে পুনরুদ্ধার করা যায়নি। কিছুই ওভাররাইট করা হয়নি।"
     ],
     ["Could not save metadata to the new copy.", "নতুন কপিতে মেটাডেটা সংরক্ষণ করা যায়নি।"],
+    ["Could not save the backup there.", "ওখানে ব্যাকআপ সংরক্ষণ করা যায়নি।"],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "আগে বর্তমান সেটআপ সংরক্ষণ করা যায়নি। কিছুই বদলায়নি।"
+    ],
     ["Could not save the working copy.", "ওয়ার্কিং কপি সংরক্ষণ করা যায়নি।"],
     ["Could not seek to the source start.", "সোর্স অডিওর শুরুতে যাওয়া যায়নি।"],
     ["Could not seek to the trim start.", "ট্রিমের শুরুতে যাওয়া যায়নি।"],
@@ -290,12 +306,6 @@
     ["Customize Controller", "কন্ট্রোলার কাস্টমাইজ করুন"],
     ["Customize Shortcuts", "শর্টকাট কাস্টমাইজ করুন"],
     ["Dark", "গাঢ়"],
-    ["Date Added", "যোগ করার তারিখ"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "Windows-এ অন্তর্ভুক্ত কোডেক দিয়ে AAC ও M4A ফাইল ডিকোড করে।"
-    ],
-    ["Decodes Ogg Vorbis files.", "Ogg Vorbis ফাইল ডিকোড করে।"],
-    ["Default", "ডিফল্ট"]
+    ["Date Added", "যোগ করার তারিখ"]
   ]
 }

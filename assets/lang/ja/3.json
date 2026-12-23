@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "通常速度"],
     ["Not linked: Speed and pitch move separately. Click to link.", "リンクなし: 速度とピッチは別々に動きます。クリックしてリンクします。"],
     ["Nothing Here Yet", "ここにはまだ何もありません"],
     ["Nothing Playing", "再生中の曲はありません"],
@@ -69,6 +70,7 @@
     ["Playlist Order", "プレイリストの順序"],
     ["Playlist artwork updated", "プレイリストのカバーを更新しました"],
     ["Playlist deleted", "プレイリストを削除しました"],
+    ["Playlist picture: {}", "プレイリストの画像: {}"],
     ["Playlists", "プレイリスト"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -99,6 +101,7 @@
     ["Queue", "キュー"],
     ["Queue and lyrics", "キューと歌詞"],
     ["Reading file metadata...", "ファイルのメタデータを読み取っています..."],
+    ["Reading your songs. This can take a moment.", "曲を読み込んでいます。少し時間がかかることがあります。"],
     ["Reads and writes the app's settings, library cache and playlists.", "アプリの設定、ライブラリキャッシュ、プレイリストを読み書きします。"],
     [
       {"parts": [
@@ -138,6 +141,7 @@
     ["Repeat off", "リピートオフ"],
     ["Repeat one", "1 曲リピート"],
     ["Repeat the selected region during preview.", "プレビュー中、選択した範囲をリピートします。"],
+    ["Replace", "置き換え"],
     ["Rescan", "再スキャン"],
     ["Reset", "リセット"],
     [
@@ -149,6 +153,7 @@
     ["Reset {}", "{} をリセット"],
     ["Resonance", "レゾナンス"],
     ["Restore", "復元"],
+    ["Restore Backup", "バックアップの復元"],
     ["Restore Defaults", "既定値に戻す"],
     ["Restore FX Studio", "FX Studio を元に戻す"],
     ["Restore Previous Session", "前回のセッションを復元"],
@@ -163,6 +168,7 @@
     ],
     ["Restore this profile as it was when the app last closed", "このプロファイルを、アプリを最後に閉じたときの状態に戻します"],
     ["Restore to the original network location", "元のネットワークの場所に復元"],
+    ["Restore...", "復元..."],
     ["Restoring and verifying the track...", "トラックを復元して検証しています..."],
     ["Results for \"{}\"", "「{}」の検索結果"],
     ["Return to Editor", "エディターに戻る"],
@@ -191,6 +197,10 @@
     ["Save as MP3", "MP3 として保存"],
     ["Save as WAV", "WAV として保存"],
     ["Save current sound as...", "現在の音声に名前を付けて保存..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "すべての設定、プレイリスト、お気に入りを、別の PC に持ち運べるファイルに保存します。"
+    ],
     ["Saving...", "保存中..."],
     ["Scanning your library...", "ライブラリをスキャンしています..."],
     ["Scanning your music...", "音楽をスキャンしています..."],

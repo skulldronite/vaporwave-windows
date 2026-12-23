@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "سرعت عادی"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
       "بدون پیوند: سرعت و گام جداگانه حرکت می‌کنند. برای پیوند دادن کلیک کنید."
@@ -84,6 +85,7 @@
     ["Playlist Order", "ترتیب فهرست‌های پخش"],
     ["Playlist artwork updated", "جلد فهرست پخش به‌روز شد"],
     ["Playlist deleted", "فهرست پخش حذف شد"],
+    ["Playlist picture: {}", "تصویر فهرست پخش: {}"],
     ["Playlists", "فهرست‌های پخش"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -120,6 +122,7 @@
     ["Queue", "صف"],
     ["Queue and lyrics", "صف و متن آهنگ"],
     ["Reading file metadata...", "در حال خواندن فراداده پرونده..."],
+    ["Reading your songs. This can take a moment.", "در حال خواندن آهنگ‌ها. ممکن است کمی طول بکشد."],
     [
       "Reads and writes the app's settings, library cache and playlists.",
       "تنظیمات برنامه، حافظه پنهان کتابخانه و فهرست‌های پخش را می‌خواند و می‌نویسد."
@@ -162,6 +165,7 @@
     ["Repeat off", "تکرار خاموش"],
     ["Repeat one", "تکرار یک آهنگ"],
     ["Repeat the selected region during preview.", "بخش انتخاب‌شده را هنگام پیش‌نمایش تکرار می‌کند."],
+    ["Replace", "جایگزینی"],
     ["Rescan", "پویش دوباره"],
     ["Reset", "بازنشانی"],
     [
@@ -173,6 +177,7 @@
     ["Reset {}", "بازنشانی {}"],
     ["Resonance", "رزونانس"],
     ["Restore", "بازیابی"],
+    ["Restore Backup", "بازیابی پشتیبان"],
     ["Restore Defaults", "بازیابی پیش‌فرض‌ها"],
     ["Restore FX Studio", "بازیابی FX Studio"],
     ["Restore Previous Session", "بازیابی نشست قبلی"],
@@ -196,6 +201,7 @@
       "این نمایه را به حالتی بازمی‌گرداند که هنگام آخرین بستن برنامه داشت"
     ],
     ["Restore to the original network location", "بازیابی به مکان اصلی شبکه"],
+    ["Restore...", "بازیابی..."],
     ["Restoring and verifying the track...", "در حال بازیابی و تأیید قطعه..."],
     ["Results for \"{}\"", "نتایج جست‌وجو برای «{}»"],
     ["Return to Editor", "بازگشت به ویرایشگر"],
@@ -227,6 +233,10 @@
     ["Save as MP3", "ذخیره به‌صورت MP3"],
     ["Save as WAV", "ذخیره به‌صورت WAV"],
     ["Save current sound as...", "ذخیره صدای فعلی به‌عنوان..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "همه تنظیمات، فهرست‌ها و علاقه‌مندی‌ها را در فایلی ذخیره کنید و به رایانه دیگر ببرید."
+    ],
     ["Saving...", "در حال ذخیره..."],
     ["Scanning your library...", "در حال پویش کتابخانه شما..."],
     ["Scanning your music...", "در حال پویش موسیقی شما..."],

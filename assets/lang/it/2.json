@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Decodifica i file AAC e M4A con i codec inclusi in Windows."
+    ],
+    ["Decodes Ogg Vorbis files.", "Decodifica i file Ogg Vorbis."],
+    ["Default", "Predefinito"],
     ["Default ({})", "Predefinito ({})"],
     ["Default Player", "Lettore predefinito"],
     ["Delete", "Elimina"],
@@ -64,6 +70,7 @@
     ["Equaliser", "Equalizzatore"],
     ["Equaliser band {} Hz", "Banda dell'equalizzatore {} Hz"],
     ["Equaliser on", "Equalizzatore attivo"],
+    ["Equaliser preset: {}", "Preimpostazione equalizzatore: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "Ogni file viene riletto. Può richiedere un minuto per le librerie grandi."
@@ -156,9 +163,15 @@
     ["Jump to {}", "Vai a {}"],
     ["Keep Editing", "Continua a modificare"],
     ["Keep Your Processed Audio", "Conserva l'audio elaborato"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "Tieni entrambi. Le impostazioni modificate prevalgono sulle predefinite e gli elenchi si uniscono."
+    ],
+    ["Keep this PC's", "Tieni quello di questo PC"],
     ["Keep {}", "Conserva {}"],
     ["Key {}", "Tasto {}"],
     ["Keyboard", "Tastiera"],
+    ["Keyboard shortcut: {}", "Scorciatoia da tastiera: {}"],
     ["LIBRARY", "LIBRERIA"],
     ["Language", "Lingua"],
     ["Last Copy", "Ultima copia"],
@@ -198,6 +211,7 @@
     ["Measuring...", "Misurazione..."],
     ["Mellow", "Soft"],
     ["Menu", "Menu"],
+    ["Merge", "Unisci"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "Controllo di conservazione dei metadati non riuscito. L'originale non è stato modificato."
@@ -260,7 +274,6 @@
     ["No network tracks are waiting to be restored.", "Nessun brano di rete in attesa di ripristino."],
     ["No playable audio files found", "Nessun file audio riproducibile trovato"],
     ["No playlists yet", "Ancora nessuna playlist"],
-    ["Normal", "Normale"],
-    ["Normal Speed", "Velocità normale"]
+    ["Normal", "Normale"]
   ]
 }

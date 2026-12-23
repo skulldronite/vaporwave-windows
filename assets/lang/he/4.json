@@ -35,6 +35,7 @@
     ["Speed", "מהירות"],
     ["Speed and pitch linked", "המהירות וגובה הצליל מקושרים"],
     ["Speed and pitch not linked", "המהירות וגובה הצליל אינם מקושרים"],
+    ["Speed preset {}", "קביעת מהירות {}"],
     ["Spotlight", "זרקור"],
     ["Start", "התחלה"],
     ["Stereo", "סטריאו"],
@@ -45,6 +46,8 @@
       "Text fields, menus, sliders and hardware media keys keep their controls.",
       "שדות טקסט, תפריטים, מחוונים ומקשי מדיה בחומרה שומרים על הפקדים של עצמם."
     ],
+    ["That did not work. Nothing was changed.", "הפעולה נכשלה. דבר לא שונה."],
+    ["That file is not a Vaporwave backup, or it is damaged.", "הקובץ אינו גיבוי של Vaporwave, או שהוא פגום."],
     ["That picture could not be opened", "לא ניתן לפתוח את התמונה הזו"],
     ["That picture could not be shown", "לא ניתן להציג את התמונה הזו"],
     ["That song is no longer in the library", "השיר הזה כבר לא נמצא בספרייה שלך"],
@@ -100,6 +103,10 @@
     ["The trim start is beyond the playable audio.", "תחילת החיתוך חורגת מהשמע שניתן להשמיע."],
     ["Theme", "ערכת נושא"],
     ["There are no changes to save.", "אין שינויים לשמירה."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "אלה שונו גם כאן וגם בגיבוי. כל השאר ישולב."
+    ],
     ["This MP3 export is too long.", "ייצוא ה-MP3 הזה ארוך מדי."],
     [
       {"parts": [
@@ -182,7 +189,13 @@
       "השתמש ב-YYYY, ב-YYYY-MM או ב-YYYY-MM-DD עבור תאריך ההקלטה."
     ],
     ["Use key and remove conflicting binding", "השתמש במקש והסר הקצאות מתנגשות"],
+    ["Use the backup's", "להשתמש בשל הגיבוי"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "להשתמש בהגדרות וברשימות מהגיבוי במקום אלה שכאן."
+    ],
     ["Use the preview playhead", "השתמש במיקום התצוגה המקדימה"],
+    ["Vaporwave Backup", "גיבוי Vaporwave"],
     ["Vaporwave for Windows", "Vaporwave עבור Windows"],
     ["Variation", "גיוון"],
     ["Version 1.0.0", "גרסה 1.0.0"],
@@ -216,6 +229,7 @@
     ["Your Library Is Empty", "הספרייה שלך ריקה"],
     ["Your Playlists", "רשימות ההשמעה שלך"],
     ["Your changes have not been saved to the audio file.", "השינויים שלך לא נשמרו בקובץ השמע."],
+    ["Your current setup is saved first.", "ההגדרה הנוכחית נשמרת קודם."],
     [
       "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
       "קובץ ההגדרות נמצא בשימוש של תוכנה אחרת, ולכן השינויים לא יישמרו. הפעילו מחדש את Vaporwave כדי לנסות שוב."

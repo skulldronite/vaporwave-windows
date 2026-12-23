@@ -35,6 +35,7 @@
     ["Speed", "رفتار"],
     ["Speed and pitch linked", "رفتار اور پچ جڑی ہوئی ہیں"],
     ["Speed and pitch not linked", "رفتار اور پچ جڑی ہوئی نہیں ہیں"],
+    ["Speed preset {}", "رفتار پری سیٹ {}"],
     ["Spotlight", "اسپاٹ لائٹ"],
     ["Start", "آغاز"],
     ["Stereo", "اسٹیریو"],
@@ -45,6 +46,8 @@
       "Text fields, menus, sliders and hardware media keys keep their controls.",
       "ٹیکسٹ فیلڈز، مینیوز، سلائیڈرز اور ہارڈویئر میڈیا کیز اپنے کنٹرولز برقرار رکھتی ہیں۔"
     ],
+    ["That did not work. Nothing was changed.", "ایسا نہ ہو سکا۔ کچھ نہیں بدلا۔"],
+    ["That file is not a Vaporwave backup, or it is damaged.", "یہ فائل Vaporwave بیک اپ نہیں ہے، یا خراب ہے۔"],
     ["That picture could not be opened", "یہ تصویر نہیں کھل سکی"],
     ["That picture could not be shown", "یہ تصویر دکھائی نہیں جا سکی"],
     ["That song is no longer in the library", "یہ گانا اب آپ کی لائبریری میں نہیں ہے"],
@@ -109,6 +112,10 @@
     ["The trim start is beyond the playable audio.", "ٹرم کا آغاز قابل پلے آڈیو سے آگے ہے۔"],
     ["Theme", "تھیم"],
     ["There are no changes to save.", "محفوظ کرنے کے لیے کوئی تبدیلی نہیں۔"],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "یہ یہاں اور بیک اپ دونوں میں بدلے گئے ہیں۔ باقی سب ملا دیا جائے گا۔"
+    ],
     ["This MP3 export is too long.", "یہ MP3 ایکسپورٹ بہت طویل ہے۔"],
     [
       {"parts": [
@@ -194,7 +201,13 @@
       "ریکارڈنگ کی تاریخ کے لیے YYYY، YYYY-MM یا YYYY-MM-DD استعمال کریں۔"
     ],
     ["Use key and remove conflicting binding", "کلید استعمال کریں اور متصادم تفویضات ہٹائیں"],
+    ["Use the backup's", "بیک اپ والا لیں"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "یہاں والی کی جگہ بیک اپ کی سیٹنگز اور فہرستیں استعمال کریں۔"
+    ],
     ["Use the preview playhead", "پیش نظارہ کی پوزیشن استعمال کریں"],
+    ["Vaporwave Backup", "Vaporwave بیک اپ"],
     ["Vaporwave for Windows", "Windows کے لیے Vaporwave"],
     ["Variation", "تنوع"],
     ["Version 1.0.0", "ورژن 1.0.0"],
@@ -231,6 +244,7 @@
     ["Your Library Is Empty", "آپ کی لائبریری خالی ہے"],
     ["Your Playlists", "آپ کی پلے لسٹس"],
     ["Your changes have not been saved to the audio file.", "آپ کی تبدیلیاں آڈیو فائل میں محفوظ نہیں ہوئیں۔"],
+    ["Your current setup is saved first.", "آپ کا موجودہ سیٹ اپ پہلے محفوظ ہوتا ہے۔"],
     [
       "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
       {"parts": [

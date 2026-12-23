@@ -86,8 +86,14 @@
     ["Back", "Atrás"],
     ["Back / Cancel", "Atrás / Cancelar"],
     ["Back 5 seconds", "Retroceder 5 segundos"],
+    ["Back Up...", "Crear copia..."],
     ["Back to Queue", "Volver a la cola"],
+    ["Backing Up", "Creando copia"],
     ["Backspace", "Retroceso"],
+    ["Backup", "Copia de seguridad"],
+    ["Backup restored.", "Copia restaurada."],
+    ["Backup restored. Songs not found on this PC: {}", "Copia restaurada. Canciones no encontradas en este PC: {}"],
+    ["Backup saved.", "Copia guardada."],
     ["Bars", "Barras"],
     ["Bass Boost", "Refuerzo de graves"],
     ["Blend Width", "Ancho de mezcla"],
@@ -130,6 +136,7 @@
     ["Choose Mellow or Slowed", "Elige Suave o Ralentizado"],
     ["Choose Rush or Nightcore", "Elige Rápido o Nightcore"],
     ["Choose Vaporwave for audio files in Windows.", "Elige Vaporwave para abrir archivos de audio en Windows."],
+    ["Choose What to Keep", "Elige qué conservar"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -198,6 +205,7 @@
     ["Content", "Contenido"],
     ["Context Menu", "Menú contextual"],
     ["Controller", "Mando"],
+    ["Controller button: {}", "Botón del mando: {}"],
     ["Controller buttons saved", "Botones del mando guardados"],
     ["Copy Path", "Copiar ruta"],
     [
@@ -275,6 +283,11 @@
       "No se pudo restaurar a la ubicación original. No se sobrescribió nada."
     ],
     ["Could not save metadata to the new copy.", "No se pudieron guardar los metadatos en la nueva copia."],
+    ["Could not save the backup there.", "No se pudo guardar la copia ahí."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "No se pudo guardar antes la configuración actual. No se ha cambiado nada."
+    ],
     ["Could not save the working copy.", "No se pudo guardar la copia de trabajo."],
     ["Could not seek to the source start.", "No se pudo ir al inicio del origen."],
     ["Could not seek to the trim start.", "No se pudo ir al inicio del recorte."],
@@ -299,12 +312,6 @@
     ["Customize Controller", "Personalizar mando"],
     ["Customize Shortcuts", "Personalizar atajos"],
     ["Dark", "Oscuro"],
-    ["Date Added", "Fecha de incorporación"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "Decodifica archivos AAC y M4A con los códecs incluidos en Windows."
-    ],
-    ["Decodes Ogg Vorbis files.", "Decodifica archivos Ogg Vorbis."],
-    ["Default", "Predeterminado"]
+    ["Date Added", "Fecha de incorporación"]
   ]
 }

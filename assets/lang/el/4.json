@@ -41,6 +41,7 @@
     ["Speed", "Ταχύτητα"],
     ["Speed and pitch linked", "Ταχύτητα και τόνος συνδεδεμένα"],
     ["Speed and pitch not linked", "Ταχύτητα και τόνος μη συνδεδεμένα"],
+    ["Speed preset {}", "Προεπιλογή ταχύτητας {}"],
     ["Spotlight", "Στο προσκήνιο"],
     ["Start", "Αρχή"],
     ["Stereo", "Stereo"],
@@ -53,6 +54,11 @@
         "Τα πεδία κειμένου, τα μενού, τα ρυθμιστικά και τα πλήκτρα πολυμέσων του υλικού διατηρούν τα δικά τους ",
         "στοιχεία ελέγχου."
       ]}
+    ],
+    ["That did not work. Nothing was changed.", "Δεν τα κατάφερε. Δεν άλλαξε τίποτα."],
+    [
+      "That file is not a Vaporwave backup, or it is damaged.",
+      "Το αρχείο δεν είναι αντίγραφο του Vaporwave ή είναι κατεστραμμένο."
     ],
     ["That picture could not be opened", "Δεν ήταν δυνατό το άνοιγμα αυτής της εικόνας"],
     ["That picture could not be shown", "Δεν ήταν δυνατή η εμφάνιση αυτής της εικόνας"],
@@ -139,6 +145,10 @@
     ],
     ["Theme", "Θέμα"],
     ["There are no changes to save.", "Δεν υπάρχουν αλλαγές για αποθήκευση."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "Αυτά άλλαξαν και εδώ και στο αντίγραφο. Όλα τα άλλα συνδυάζονται."
+    ],
     ["This MP3 export is too long.", "Αυτή η εξαγωγή MP3 είναι πολύ μεγάλη."],
     [
       {"parts": [
@@ -233,7 +243,13 @@
       "Χρησιμοποιήστε ΕΕΕΕ, ΕΕΕΕ-ΜΜ ή ΕΕΕΕ-ΜΜ-ΗΗ για την ημερομηνία ηχογράφησης."
     ],
     ["Use key and remove conflicting binding", "Χρήση του πλήκτρου και αφαίρεση της αντικρουόμενης αντιστοίχισης"],
+    ["Use the backup's", "Χρήση του αντιγράφου"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "Χρήση των ρυθμίσεων και λιστών του αντιγράφου αντί των εδώ."
+    ],
     ["Use the preview playhead", "Χρήση της θέσης αναπαραγωγής της προεπισκόπησης"],
+    ["Vaporwave Backup", "Αντίγραφο ασφαλείας Vaporwave"],
     ["Vaporwave for Windows", "Vaporwave για Windows"],
     ["Variation", "Παραλλαγή"],
     ["Version 1.0.0", "Έκδοση 1.0.0"],
@@ -276,6 +292,7 @@
     ["Your Library Is Empty", "Η βιβλιοθήκη σας είναι κενή"],
     ["Your Playlists", "Οι λίστες αναπαραγωγής σας"],
     ["Your changes have not been saved to the audio file.", "Οι αλλαγές σας δεν έχουν αποθηκευτεί στο αρχείο ήχου."],
+    ["Your current setup is saved first.", "Η τρέχουσα ρύθμιση αποθηκεύεται πρώτα."],
     [
       "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
       {"parts": [

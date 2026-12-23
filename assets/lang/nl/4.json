@@ -38,6 +38,7 @@
     ["Speed", "Snelheid"],
     ["Speed and pitch linked", "Snelheid en toonhoogte gekoppeld"],
     ["Speed and pitch not linked", "Snelheid en toonhoogte niet gekoppeld"],
+    ["Speed preset {}", "Snelheidsvoorinstelling {}"],
     ["Spotlight", "Uitgelicht"],
     ["Start", "Begin"],
     ["Stereo", "Stereo"],
@@ -47,6 +48,11 @@
     [
       "Text fields, menus, sliders and hardware media keys keep their controls.",
       "Tekstvelden, menu's, schuifregelaars en hardwaremediatoetsen behouden hun bediening."
+    ],
+    ["That did not work. Nothing was changed.", "Dat is niet gelukt. Er is niets gewijzigd."],
+    [
+      "That file is not a Vaporwave backup, or it is damaged.",
+      "Dat bestand is geen Vaporwave-back-up of het is beschadigd."
     ],
     ["That picture could not be opened", "Die afbeelding kon niet worden geopend"],
     ["That picture could not be shown", "Die afbeelding kon niet worden getoond"],
@@ -130,6 +136,10 @@
     ["The trim start is beyond the playable audio.", "Het begin van de knip ligt voorbij de afspeelbare audio."],
     ["Theme", "Thema"],
     ["There are no changes to save.", "Er zijn geen wijzigingen om op te slaan."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "Deze zijn zowel hier als in de back-up gewijzigd. Al het andere wordt gecombineerd."
+    ],
     ["This MP3 export is too long.", "Deze MP3-export is te lang."],
     [
       {"parts": [
@@ -218,7 +228,13 @@
       "Gebruik JJJJ, JJJJ-MM of JJJJ-MM-DD voor de opnamedatum."
     ],
     ["Use key and remove conflicting binding", "Toets gebruiken en conflicterende binding verwijderen"],
+    ["Use the backup's", "Die van de back-up nemen"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "Gebruik de instellingen en lijsten uit de back-up in plaats van die hier."
+    ],
     ["Use the preview playhead", "De afspeelkop van het voorbeeld gebruiken"],
+    ["Vaporwave Backup", "Vaporwave-back-up"],
     ["Vaporwave for Windows", "Vaporwave voor Windows"],
     ["Variation", "Variatie"],
     ["Version 1.0.0", "Versie 1.0.0"],
@@ -258,6 +274,7 @@
     ["Your Library Is Empty", "Je bibliotheek is leeg"],
     ["Your Playlists", "Je afspeellijsten"],
     ["Your changes have not been saved to the audio file.", "Je wijzigingen zijn niet opgeslagen in het audiobestand."],
+    ["Your current setup is saved first.", "Je huidige instellingen worden eerst opgeslagen."],
     [
       "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
       {"parts": [

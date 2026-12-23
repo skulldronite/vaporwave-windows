@@ -77,8 +77,14 @@
     ["Back", "ย้อนกลับ"],
     ["Back / Cancel", "ย้อนกลับ / ยกเลิก"],
     ["Back 5 seconds", "ย้อนกลับ 5 วินาที"],
+    ["Back Up...", "สำรองข้อมูล..."],
     ["Back to Queue", "กลับไปที่คิว"],
+    ["Backing Up", "กำลังสำรองข้อมูล"],
     ["Backspace", "Backspace"],
+    ["Backup", "สำรองข้อมูล"],
+    ["Backup restored.", "กู้คืนข้อมูลสำรองแล้ว"],
+    ["Backup restored. Songs not found on this PC: {}", "กู้คืนแล้ว เพลงที่ไม่พบในเครื่องนี้: {}"],
+    ["Backup saved.", "บันทึกข้อมูลสำรองแล้ว"],
     ["Bars", "แท่ง"],
     ["Bass Boost", "เพิ่มเสียงเบส"],
     ["Blend Width", "ความกว้างการผสม"],
@@ -121,6 +127,7 @@
     ["Choose Mellow or Slowed", "เลือก Mellow หรือช้า"],
     ["Choose Rush or Nightcore", "เลือก Rush หรือ Nightcore"],
     ["Choose Vaporwave for audio files in Windows.", "เลือก Vaporwave สำหรับไฟล์เสียงใน Windows"],
+    ["Choose What to Keep", "เลือกสิ่งที่จะเก็บไว้"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -183,6 +190,7 @@
     ["Content", "เนื้อหา"],
     ["Context Menu", "เมนูตามบริบท"],
     ["Controller", "คอนโทรลเลอร์"],
+    ["Controller button: {}", "ปุ่มคอนโทรลเลอร์: {}"],
     ["Controller buttons saved", "บันทึกปุ่มคอนโทรลเลอร์แล้ว"],
     ["Copy Path", "คัดลอกพาธ"],
     [
@@ -257,6 +265,11 @@
       "คืนค่าไปยังตำแหน่งเดิมไม่ได้ ไม่มีการเขียนทับสิ่งใด"
     ],
     ["Could not save metadata to the new copy.", "บันทึกเมทาดาทาลงในสำเนาใหม่ไม่ได้"],
+    ["Could not save the backup there.", "บันทึกข้อมูลสำรองไว้ที่นั่นไม่ได้"],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "บันทึกการตั้งค่าปัจจุบันก่อนไม่ได้ ไม่มีอะไรเปลี่ยนแปลง"
+    ],
     ["Could not save the working copy.", "บันทึกสำเนาทำงานไม่ได้"],
     ["Could not seek to the source start.", "ข้ามไปที่จุดเริ่มต้นของเสียงต้นฉบับไม่ได้"],
     ["Could not seek to the trim start.", "ข้ามไปที่จุดเริ่มต้นของช่วงตัดไม่ได้"],
@@ -281,12 +294,6 @@
     ["Customize Controller", "กำหนดคอนโทรลเลอร์เอง"],
     ["Customize Shortcuts", "กำหนดทางลัดเอง"],
     ["Dark", "มืด"],
-    ["Date Added", "วันที่เพิ่ม"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "ถอดรหัสไฟล์ AAC และ M4A ด้วยตัวแปลงรหัสที่มาพร้อม Windows"
-    ],
-    ["Decodes Ogg Vorbis files.", "ถอดรหัสไฟล์ Ogg Vorbis"],
-    ["Default", "ค่าเริ่มต้น"]
+    ["Date Added", "วันที่เพิ่ม"]
   ]
 }

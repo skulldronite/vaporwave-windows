@@ -68,8 +68,14 @@
     ["Back", "戻る"],
     ["Back / Cancel", "戻る / キャンセル"],
     ["Back 5 seconds", "5 秒戻る"],
+    ["Back Up...", "バックアップ..."],
     ["Back to Queue", "キューに戻る"],
+    ["Backing Up", "バックアップ中"],
     ["Backspace", "Backspace"],
+    ["Backup", "バックアップ"],
+    ["Backup restored.", "バックアップを復元しました。"],
+    ["Backup restored. Songs not found on this PC: {}", "バックアップを復元しました。この PC で見つからない曲: {}"],
+    ["Backup saved.", "バックアップを保存しました。"],
     ["Bars", "バー"],
     ["Bass Boost", "低音ブースト"],
     ["Blend Width", "ブレンド幅"],
@@ -106,6 +112,7 @@
     ["Choose Mellow or Slowed", "Mellow または スロー を選択"],
     ["Choose Rush or Nightcore", "Rush または Nightcore を選択"],
     ["Choose Vaporwave for audio files in Windows.", "Windows の音声ファイルには Vaporwave を選択します。"],
+    ["Choose What to Keep", "残す内容を選択"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -156,6 +163,7 @@
     ["Content", "コンテンツ"],
     ["Context Menu", "コンテキスト メニュー"],
     ["Controller", "コントローラー"],
+    ["Controller button: {}", "コントローラーのボタン: {}"],
     ["Controller buttons saved", "コントローラーのボタンを保存しました"],
     ["Copy Path", "パスをコピー"],
     [
@@ -211,6 +219,8 @@
     ["Could not reopen the source audio.", "元の音声を再度開けませんでした。"],
     ["Could not restore to the original location. Nothing was overwritten.", "元の場所に復元できませんでした。何も上書きされていません。"],
     ["Could not save metadata to the new copy.", "新しいコピーにメタデータを保存できませんでした。"],
+    ["Could not save the backup there.", "そこにはバックアップを保存できませんでした。"],
+    ["Could not save the current setup first. Nothing was changed.", "現在の設定を先に保存できませんでした。何も変更されていません。"],
     ["Could not save the working copy.", "作業用コピーを保存できませんでした。"],
     ["Could not seek to the source start.", "元の音声の先頭にシークできませんでした。"],
     ["Could not seek to the trim start.", "トリムの開始位置にシークできませんでした。"],
@@ -229,12 +239,6 @@
     ["Customize Controller", "コントローラーをカスタマイズ"],
     ["Customize Shortcuts", "ショートカットをカスタマイズ"],
     ["Dark", "ダーク"],
-    ["Date Added", "追加日"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "Windows に含まれるコーデックで AAC と M4A ファイルをデコードします。"
-    ],
-    ["Decodes Ogg Vorbis files.", "Ogg Vorbis ファイルをデコードします。"],
-    ["Default", "既定"]
+    ["Date Added", "追加日"]
   ]
 }

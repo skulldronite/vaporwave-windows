@@ -41,6 +41,7 @@
     ["Speed", "வேகம்"],
     ["Speed and pitch linked", "வேகமும் சுருதியும் இணைக்கப்பட்டுள்ளன"],
     ["Speed and pitch not linked", "வேகமும் சுருதியும் இணைக்கப்படவில்லை"],
+    ["Speed preset {}", "வேக முன்னமைவு {}"],
     ["Spotlight", "ஸ்பாட்லைட்"],
     ["Start", "தொடக்கம்"],
     ["Stereo", "ஸ்டீரியோ"],
@@ -50,6 +51,11 @@
     [
       "Text fields, menus, sliders and hardware media keys keep their controls.",
       "உரைப் புலங்கள், பட்டிகள், ஸ்லைடர்கள், வன்பொருள் ஊடக விசைகள் தங்கள் சொந்தக் கட்டுப்பாட்டை வைத்துக்கொள்கின்றன."
+    ],
+    ["That did not work. Nothing was changed.", "அது நடக்கவில்லை. எதுவும் மாறவில்லை."],
+    [
+      "That file is not a Vaporwave backup, or it is damaged.",
+      "அந்தக் கோப்பு Vaporwave காப்புப்பிரதி அல்ல, அல்லது சேதமடைந்துள்ளது."
     ],
     ["That picture could not be opened", "அந்தப் படத்தைத் திறக்க முடியவில்லை"],
     ["That picture could not be shown", "அந்தப் படத்தைக் காட்ட முடியவில்லை"],
@@ -127,6 +133,10 @@
     ["The trim start is beyond the playable audio.", "வெட்டின் தொடக்கம் இயக்கக்கூடிய ஆடியோவுக்கு அப்பால் உள்ளது."],
     ["Theme", "தீம்"],
     ["There are no changes to save.", "சேமிக்க மாற்றங்கள் எதுவும் இல்லை."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "இவை இங்கும் காப்புப்பிரதியிலும் மாற்றப்பட்டுள்ளன. மற்ற அனைத்தும் இணைக்கப்படும்."
+    ],
     ["This MP3 export is too long.", "இந்த MP3 ஏற்றுமதி மிக நீளமானது."],
     [
       {"parts": [
@@ -215,7 +225,13 @@
       "பதிவு செய்த தேதிக்கு YYYY, YYYY-MM அல்லது YYYY-MM-DD பயன்படுத்துங்கள்."
     ],
     ["Use key and remove conflicting binding", "விசையைப் பயன்படுத்தி முரண்படும் ஒதுக்கீடுகளை அகற்று"],
+    ["Use the backup's", "காப்புப்பிரதியினதைப் பயன்படுத்து"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "இங்குள்ளவற்றுக்குப் பதிலாக காப்புப்பிரதியின் அமைப்புகளையும் பட்டியல்களையும் பயன்படுத்து."
+    ],
     ["Use the preview playhead", "முன்னோட்ட நிலையைப் பயன்படுத்து"],
+    ["Vaporwave Backup", "Vaporwave காப்புப்பிரதி"],
     ["Vaporwave for Windows", "Windows-க்கான Vaporwave"],
     ["Variation", "வேறுபாடு"],
     ["Version 1.0.0", "பதிப்பு 1.0.0"],
@@ -255,6 +271,7 @@
     ["Your Library Is Empty", "உங்கள் நூலகம் காலியாக உள்ளது"],
     ["Your Playlists", "உங்கள் பிளேலிஸ்ட்கள்"],
     ["Your changes have not been saved to the audio file.", "உங்கள் மாற்றங்கள் ஆடியோ கோப்பில் சேமிக்கப்படவில்லை."],
+    ["Your current setup is saved first.", "தற்போதைய அமைப்பு முதலில் சேமிக்கப்படும்."],
     [
       "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
       {"parts": [

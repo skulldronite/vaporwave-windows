@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Windows-এ অন্তর্ভুক্ত কোডেক দিয়ে AAC ও M4A ফাইল ডিকোড করে।"
+    ],
+    ["Decodes Ogg Vorbis files.", "Ogg Vorbis ফাইল ডিকোড করে।"],
+    ["Default", "ডিফল্ট"],
     ["Default ({})", "ডিফল্ট ({})"],
     ["Default Player", "ডিফল্ট প্লেয়ার"],
     ["Delete", "মুছুন"],
@@ -58,6 +64,7 @@
     ["Equaliser", "ইকুয়ালাইজার"],
     ["Equaliser band {} Hz", "ইকুয়ালাইজার ব্যান্ড {} Hz"],
     ["Equaliser on", "ইকুয়ালাইজার চালু"],
+    ["Equaliser preset: {}", "ইকুয়ালাইজার প্রিসেট: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "প্রতিটি ফাইল আবার পড়ে। বড় লাইব্রেরিতে প্রায় এক মিনিট লাগতে পারে।"
@@ -147,9 +154,15 @@
     ["Jump to {}", "{}-এ যান"],
     ["Keep Editing", "সম্পাদনা চালিয়ে যান"],
     ["Keep Your Processed Audio", "প্রসেস করা অডিও রাখুন"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "দুটোই রাখুন। বদলানো সেটিংস ডিফল্টের চেয়ে অগ্রাধিকার পায়, আর তালিকাগুলো একত্র হয়।"
+    ],
+    ["Keep this PC's", "এই পিসিরটি রাখুন"],
     ["Keep {}", "{} রাখুন"],
     ["Key {}", "কী {}"],
     ["Keyboard", "কীবোর্ড"],
+    ["Keyboard shortcut: {}", "কিবোর্ড শর্টকাট: {}"],
     ["LIBRARY", "লাইব্রেরি"],
     ["Language", "ভাষা"],
     ["Last Copy", "সর্বশেষ কপি"],
@@ -186,6 +199,7 @@
     ["Measuring...", "মাপা হচ্ছে..."],
     ["Mellow", "Mellow"],
     ["Menu", "মেনু"],
+    ["Merge", "একত্র করুন"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "মেটাডেটা সংরক্ষণ পরীক্ষা ব্যর্থ হয়েছে। মূল ফাইল অপরিবর্তিত আছে।"
@@ -248,7 +262,6 @@
     ["No network tracks are waiting to be restored.", "পুনরুদ্ধারের অপেক্ষায় কোনো নেটওয়ার্ক ট্র্যাক নেই।"],
     ["No playable audio files found", "চালানোর মতো কোনো অডিও ফাইল পাওয়া যায়নি"],
     ["No playlists yet", "এখনও কোনো প্লেলিস্ট নেই"],
-    ["Normal", "স্বাভাবিক"],
-    ["Normal Speed", "স্বাভাবিক গতি"]
+    ["Normal", "স্বাভাবিক"]
   ]
 }

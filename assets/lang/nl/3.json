@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "Normale snelheid"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
       "Niet gekoppeld: snelheid en toonhoogte bewegen apart. Klik om te koppelen."
@@ -96,6 +97,7 @@
     ["Playlist Order", "Volgorde van afspeellijst"],
     ["Playlist artwork updated", "Hoes van afspeellijst bijgewerkt"],
     ["Playlist deleted", "Afspeellijst verwijderd"],
+    ["Playlist picture: {}", "Afspeellijstafbeelding: {}"],
     ["Playlists", "Afspeellijsten"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -129,6 +131,7 @@
     ["Queue", "Wachtrij"],
     ["Queue and lyrics", "Wachtrij en songteksten"],
     ["Reading file metadata...", "Bestandsmetagegevens worden gelezen..."],
+    ["Reading your songs. This can take a moment.", "Je nummers worden gelezen. Dit kan even duren."],
     [
       "Reads and writes the app's settings, library cache and playlists.",
       "Leest en schrijft de instellingen, de bibliotheekcache en de afspeellijsten van de app."
@@ -174,6 +177,7 @@
     ["Repeat off", "Herhalen uit"],
     ["Repeat one", "Eén herhalen"],
     ["Repeat the selected region during preview.", "Herhaalt het geselecteerde gebied tijdens het voorbeeld."],
+    ["Replace", "Vervangen"],
     ["Rescan", "Opnieuw scannen"],
     ["Reset", "Resetten"],
     [
@@ -185,6 +189,7 @@
     ["Reset {}", "{} resetten"],
     ["Resonance", "Resonantie"],
     ["Restore", "Herstellen"],
+    ["Restore Backup", "Back-up terugzetten"],
     ["Restore Defaults", "Standaardwaarden herstellen"],
     ["Restore FX Studio", "FX Studio herstellen"],
     ["Restore Previous Session", "Vorige sessie herstellen"],
@@ -211,6 +216,7 @@
       "Herstelt dit profiel zoals het was toen de app voor het laatst werd gesloten"
     ],
     ["Restore to the original network location", "Herstellen naar de oorspronkelijke netwerklocatie"],
+    ["Restore...", "Terugzetten..."],
     ["Restoring and verifying the track...", "Nummer wordt hersteld en geverifieerd..."],
     ["Results for \"{}\"", "Resultaten voor \"{}\""],
     ["Return to Editor", "Terug naar editor"],
@@ -242,6 +248,10 @@
     ["Save as MP3", "Opslaan als MP3"],
     ["Save as WAV", "Opslaan als WAV"],
     ["Save current sound as...", "Huidig geluid opslaan als..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "Bewaar alle instellingen, afspeellijsten en favorieten in een bestand voor een andere pc."
+    ],
     ["Saving...", "Opslaan..."],
     ["Scanning your library...", "Je bibliotheek wordt gescand..."],
     ["Scanning your music...", "Je muziek wordt gescand..."],

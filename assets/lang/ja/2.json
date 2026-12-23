@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Windows に含まれるコーデックで AAC と M4A ファイルをデコードします。"
+    ],
+    ["Decodes Ogg Vorbis files.", "Ogg Vorbis ファイルをデコードします。"],
+    ["Default", "既定"],
     ["Default ({})", "既定 ({})"],
     ["Default Player", "既定のプレーヤー"],
     ["Delete", "削除"],
@@ -49,6 +55,7 @@
     ["Equaliser", "イコライザー"],
     ["Equaliser band {} Hz", "イコライザーバンド {} Hz"],
     ["Equaliser on", "イコライザー オン"],
+    ["Equaliser preset: {}", "イコライザープリセット: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "すべてのファイルを再度読み取ります。大きなライブラリでは 1 分ほどかかる場合があります。"
@@ -132,9 +139,12 @@
     ["Jump to {}", "{} へジャンプ"],
     ["Keep Editing", "編集を続ける"],
     ["Keep Your Processed Audio", "処理した音声を保持"],
+    ["Keep both. Changed settings win over defaults, and lists are combined.", "両方を残します。変更した設定は既定値より優先され、リストは統合されます。"],
+    ["Keep this PC's", "この PC の内容を残す"],
     ["Keep {}", "{} を保持"],
     ["Key {}", "キー {}"],
     ["Keyboard", "キーボード"],
+    ["Keyboard shortcut: {}", "キーボードショートカット: {}"],
     ["LIBRARY", "ライブラリ"],
     ["Language", "言語"],
     ["Last Copy", "最新のコピー"],
@@ -168,6 +178,7 @@
     ["Measuring...", "測定中..."],
     ["Mellow", "Mellow"],
     ["Menu", "メニュー"],
+    ["Merge", "統合"],
     ["Metadata preservation check failed. The original has not been changed.", "メタデータの保持チェックに失敗しました。元のファイルは変更されていません。"],
     ["Minimize", "最小化"],
     ["Mono", "モノラル"],
@@ -218,7 +229,6 @@
     ["No network tracks are waiting to be restored.", "復元を待っているネットワークのトラックはありません。"],
     ["No playable audio files found", "再生可能な音声ファイルが見つかりませんでした"],
     ["No playlists yet", "プレイリストはまだありません"],
-    ["Normal", "標準"],
-    ["Normal Speed", "通常速度"]
+    ["Normal", "標準"]
   ]
 }

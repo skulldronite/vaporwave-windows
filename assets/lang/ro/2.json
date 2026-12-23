@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Decodifică fișiere AAC și M4A cu codecurile incluse în Windows."
+    ],
+    ["Decodes Ogg Vorbis files.", "Decodifică fișiere Ogg Vorbis."],
+    ["Default", "Implicit"],
     ["Default ({})", "Implicit ({})"],
     ["Default Player", "Player implicit"],
     ["Delete", "Șterge"],
@@ -64,6 +70,7 @@
     ["Equaliser", "Egalizator"],
     ["Equaliser band {} Hz", "Banda egalizatorului {} Hz"],
     ["Equaliser on", "Egalizator activat"],
+    ["Equaliser preset: {}", "Presetare egalizator: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "Fiecare fișier este citit din nou. Pentru biblioteci mari poate dura un minut."
@@ -156,9 +163,15 @@
     ["Jump to {}", "Salt la {}"],
     ["Keep Editing", "Continuă editarea"],
     ["Keep Your Processed Audio", "Păstrează sunetul procesat"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "Păstrați ambele. Setările modificate au prioritate față de cele implicite, iar listele se unesc."
+    ],
+    ["Keep this PC's", "Păstrează de pe acest PC"],
     ["Keep {}", "Păstrează {}"],
     ["Key {}", "Tasta {}"],
     ["Keyboard", "Tastatură"],
+    ["Keyboard shortcut: {}", "Comandă rapidă: {}"],
     ["LIBRARY", "BIBLIOTECĂ"],
     ["Language", "Limbă"],
     ["Last Copy", "Ultima copie"],
@@ -198,6 +211,7 @@
     ["Measuring...", "Se măsoară..."],
     ["Mellow", "Mellow"],
     ["Menu", "Meniu"],
+    ["Merge", "Îmbină"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "Verificarea păstrării metadatelor a eșuat. Originalul nu a fost modificat."
@@ -257,7 +271,6 @@
     ["No network tracks are waiting to be restored.", "Nicio piesă din rețea nu așteaptă să fie restaurată."],
     ["No playable audio files found", "Nu s-au găsit fișiere audio redabile"],
     ["No playlists yet", "Încă nu ai liste de redare"],
-    ["Normal", "Normală"],
-    ["Normal Speed", "Viteză normală"]
+    ["Normal", "Normală"]
   ]
 }

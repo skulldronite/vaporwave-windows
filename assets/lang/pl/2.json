@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Dekoduje pliki AAC i M4A za pomocą kodeków wchodzących w skład systemu Windows."
+    ],
+    ["Decodes Ogg Vorbis files.", "Dekoduje pliki Ogg Vorbis."],
+    ["Default", "Domyślny"],
     ["Default ({})", "Domyślny ({})"],
     ["Default Player", "Domyślny odtwarzacz"],
     ["Delete", "Usuń"],
@@ -64,6 +70,7 @@
     ["Equaliser", "Korektor"],
     ["Equaliser band {} Hz", "Pasmo korektora {} Hz"],
     ["Equaliser on", "Korektor włączony"],
+    ["Equaliser preset: {}", "Ustawienie korektora: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "Każdy plik jest odczytywany ponownie. W dużych bibliotekach może to potrwać minutę."
@@ -159,9 +166,15 @@
     ["Jump to {}", "Przejdź do: {}"],
     ["Keep Editing", "Kontynuuj edycję"],
     ["Keep Your Processed Audio", "Zachowaj przetworzone audio"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "Zachowaj oba. Zmienione ustawienia wygrywają z domyślnymi, a listy są łączone."
+    ],
+    ["Keep this PC's", "Zostaw z tego komputera"],
     ["Keep {}", "Zachowaj {}"],
     ["Key {}", "Klawisz {}"],
     ["Keyboard", "Klawiatura"],
+    ["Keyboard shortcut: {}", "Skrót klawiszowy: {}"],
     ["LIBRARY", "BIBLIOTEKA"],
     ["Language", "Język"],
     ["Last Copy", "Ostatnia kopia"],
@@ -201,6 +214,7 @@
     ["Measuring...", "Pomiar..."],
     ["Mellow", "Łagodny"],
     ["Menu", "Menu"],
+    ["Merge", "Scal"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "Sprawdzenie zachowania metadanych nie powiodło się. Oryginał nie został zmieniony."
@@ -260,7 +274,6 @@
     ["No network tracks are waiting to be restored.", "Żadne utwory sieciowe nie czekają na przywrócenie."],
     ["No playable audio files found", "Nie znaleziono odtwarzalnych plików audio"],
     ["No playlists yet", "Brak playlist"],
-    ["Normal", "Normalny"],
-    ["Normal Speed", "Normalna prędkość"]
+    ["Normal", "Normalny"]
   ]
 }

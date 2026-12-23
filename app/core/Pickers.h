@@ -10,6 +10,8 @@
 namespace cr {
 
 std::vector<std::wstring> PickPaths(HWND owner, bool folder, bool multi, bool images = false);
+// Where to save a backup, or which one to open; empty when cancelled.
+std::wstring PickBackupFile(HWND owner, bool save);
 std::wstring PickAudioDestination(HWND owner, const std::wstring& name,
                                   const wchar_t* extension);
 

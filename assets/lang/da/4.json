@@ -35,6 +35,7 @@
     ["Speed", "Hastighed"],
     ["Speed and pitch linked", "Hastighed og tonehøjde sammenkædet"],
     ["Speed and pitch not linked", "Hastighed og tonehøjde ikke sammenkædet"],
+    ["Speed preset {}", "Hastighedsforvalg {}"],
     ["Spotlight", "Fremhævet"],
     ["Start", "Start"],
     ["Stereo", "Stereo"],
@@ -44,6 +45,11 @@
     [
       "Text fields, menus, sliders and hardware media keys keep their controls.",
       "Tekstfelter, menuer, skydere og hardwarens medietaster beholder deres kontroller."
+    ],
+    ["That did not work. Nothing was changed.", "Det virkede ikke. Intet blev ændret."],
+    [
+      "That file is not a Vaporwave backup, or it is damaged.",
+      "Filen er ikke en Vaporwave-sikkerhedskopi, eller den er beskadiget."
     ],
     ["That picture could not be opened", "Det billede kunne ikke åbnes"],
     ["That picture could not be shown", "Det billede kunne ikke vises"],
@@ -109,6 +115,10 @@
     ["The trim start is beyond the playable audio.", "Beskæringens start ligger efter den afspilbare lyd."],
     ["Theme", "Tema"],
     ["There are no changes to save.", "Der er ingen ændringer at gemme."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "Disse er ændret både her og i sikkerhedskopien. Alt andet kombineres."
+    ],
     ["This MP3 export is too long.", "Denne MP3-eksport er for lang."],
     [
       {"parts": [
@@ -194,7 +204,13 @@
       "Brug ÅÅÅÅ, ÅÅÅÅ-MM eller ÅÅÅÅ-MM-DD til optagelsesdatoen."
     ],
     ["Use key and remove conflicting binding", "Brug tasten, og fjern den modstridende binding"],
+    ["Use the backup's", "Brug sikkerhedskopiens"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "Brug sikkerhedskopiens indstillinger og lister i stedet for dem her."
+    ],
     ["Use the preview playhead", "Brug eksempelvisningens afspilningsposition"],
+    ["Vaporwave Backup", "Vaporwave-sikkerhedskopi"],
     ["Vaporwave for Windows", "Vaporwave til Windows"],
     ["Variation", "Variation"],
     ["Version 1.0.0", "Version 1.0.0"],
@@ -234,6 +250,7 @@
     ["Your Library Is Empty", "Dit bibliotek er tomt"],
     ["Your Playlists", "Dine afspilningslister"],
     ["Your changes have not been saved to the audio file.", "Dine ændringer er ikke gemt i lydfilen."],
+    ["Your current setup is saved first.", "Din nuværende opsætning gemmes først."],
     [
       "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
       {"parts": [

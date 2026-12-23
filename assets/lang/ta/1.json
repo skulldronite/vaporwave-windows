@@ -86,8 +86,17 @@
     ["Back", "பின்செல்"],
     ["Back / Cancel", "பின்செல் / ரத்துசெய்"],
     ["Back 5 seconds", "5 வினாடிகள் பின்னோக்கிச் செல்"],
+    ["Back Up...", "காப்புப்பிரதி எடு..."],
     ["Back to Queue", "வரிசைக்குத் திரும்பு"],
+    ["Backing Up", "காப்புப்பிரதி எடுக்கப்படுகிறது"],
     ["Backspace", "Backspace"],
+    ["Backup", "காப்புப்பிரதி"],
+    ["Backup restored.", "காப்புப்பிரதி மீட்டமைக்கப்பட்டது."],
+    [
+      "Backup restored. Songs not found on this PC: {}",
+      "காப்புப்பிரதி மீட்டமைக்கப்பட்டது. இந்த PC-யில் கிடைக்காத பாடல்கள்: {}"
+    ],
+    ["Backup saved.", "காப்புப்பிரதி சேமிக்கப்பட்டது."],
     ["Bars", "பட்டைகள்"],
     ["Bass Boost", "பேஸ் பூஸ்ட்"],
     ["Blend Width", "கலவை அகலம்"],
@@ -133,6 +142,7 @@
     ["Choose Mellow or Slowed", "Mellow அல்லது மெதுவானதைத் தேர்ந்தெடு"],
     ["Choose Rush or Nightcore", "Rush அல்லது Nightcore-ஐத் தேர்ந்தெடு"],
     ["Choose Vaporwave for audio files in Windows.", "Windows-இல் ஆடியோ கோப்புகளுக்கு Vaporwave-ஐத் தேர்ந்தெடுங்கள்."],
+    ["Choose What to Keep", "எதை வைத்திருப்பது எனத் தேர்வுசெய்க"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -206,6 +216,7 @@
     ["Content", "உள்ளடக்கம்"],
     ["Context Menu", "சூழல் பட்டியல்"],
     ["Controller", "கட்டுப்படுத்தி"],
+    ["Controller button: {}", "கட்டுப்படுத்தி பொத்தான்: {}"],
     ["Controller buttons saved", "கட்டுப்படுத்தி பொத்தான்கள் சேமிக்கப்பட்டன"],
     ["Copy Path", "பாதையை நகலெடு"],
     [
@@ -280,6 +291,11 @@
       "அசல் இடத்துக்கு மீட்டெடுக்க முடியவில்லை. எதுவும் மேலெழுதப்படவில்லை."
     ],
     ["Could not save metadata to the new copy.", "புதிய நகலில் மெட்டாடேட்டாவைச் சேமிக்க முடியவில்லை."],
+    ["Could not save the backup there.", "அங்கு காப்புப்பிரதியைச் சேமிக்க முடியவில்லை."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "தற்போதைய அமைப்பை முதலில் சேமிக்க முடியவில்லை. எதுவும் மாறவில்லை."
+    ],
     ["Could not save the working copy.", "வேலை நகலைச் சேமிக்க முடியவில்லை."],
     ["Could not seek to the source start.", "மூல ஆடியோவின் தொடக்கத்துக்குச் செல்ல முடியவில்லை."],
     ["Could not seek to the trim start.", "வெட்டின் தொடக்கத்துக்குச் செல்ல முடியவில்லை."],
@@ -304,12 +320,6 @@
     ["Customize Controller", "கட்டுப்படுத்தியைத் தனிப்பயனாக்கு"],
     ["Customize Shortcuts", "குறுக்குவழிகளைத் தனிப்பயனாக்கு"],
     ["Dark", "இருள்"],
-    ["Date Added", "சேர்த்த தேதி"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "Windows-உடன் வரும் கோடெக்குகளைக் கொண்டு AAC மற்றும் M4A கோப்புகளை டிகோட் செய்கிறது."
-    ],
-    ["Decodes Ogg Vorbis files.", "Ogg Vorbis கோப்புகளை டிகோட் செய்கிறது."],
-    ["Default", "இயல்புநிலை"]
+    ["Date Added", "சேர்த்த தேதி"]
   ]
 }

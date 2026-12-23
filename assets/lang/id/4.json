@@ -35,6 +35,7 @@
     ["Speed", "Kecepatan"],
     ["Speed and pitch linked", "Kecepatan dan nada tertaut"],
     ["Speed and pitch not linked", "Kecepatan dan nada tidak tertaut"],
+    ["Speed preset {}", "Preset kecepatan {}"],
     ["Spotlight", "Sorotan"],
     ["Start", "Awal"],
     ["Stereo", "Stereo"],
@@ -45,6 +46,8 @@
       "Text fields, menus, sliders and hardware media keys keep their controls.",
       "Kolom teks, menu, penggeser, dan tombol media perangkat keras mempertahankan kontrolnya sendiri."
     ],
+    ["That did not work. Nothing was changed.", "Gagal. Tidak ada yang diubah."],
+    ["That file is not a Vaporwave backup, or it is damaged.", "Berkas itu bukan cadangan Vaporwave, atau rusak."],
     ["That picture could not be opened", "Gambar itu tidak dapat dibuka"],
     ["That picture could not be shown", "Gambar itu tidak dapat ditampilkan"],
     ["That song is no longer in the library", "Lagu itu tidak lagi ada di pustaka"],
@@ -109,6 +112,10 @@
     ["The trim start is beyond the playable audio.", "Awal potongan berada di luar audio yang dapat diputar."],
     ["Theme", "Tema"],
     ["There are no changes to save.", "Tidak ada perubahan untuk disimpan."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "Ini diubah di sini dan juga di cadangan. Selebihnya digabungkan."
+    ],
     ["This MP3 export is too long.", "Ekspor MP3 ini terlalu panjang."],
     [
       {"parts": [
@@ -197,7 +204,13 @@
       "Gunakan YYYY, YYYY-MM, atau YYYY-MM-DD untuk tanggal rekaman."
     ],
     ["Use key and remove conflicting binding", "Gunakan tombol dan hapus pengaturan yang bentrok"],
+    ["Use the backup's", "Pakai milik cadangan"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "Pakai pengaturan dan daftar dari cadangan, bukan yang ada di sini."
+    ],
     ["Use the preview playhead", "Gunakan posisi putar pratinjau"],
+    ["Vaporwave Backup", "Cadangan Vaporwave"],
     ["Vaporwave for Windows", "Vaporwave untuk Windows"],
     ["Variation", "Variasi"],
     ["Version 1.0.0", "Versi 1.0.0"],
@@ -237,6 +250,7 @@
     ["Your Library Is Empty", "Pustaka Anda kosong"],
     ["Your Playlists", "Daftar putar Anda"],
     ["Your changes have not been saved to the audio file.", "Perubahan Anda belum disimpan ke file audio."],
+    ["Your current setup is saved first.", "Pengaturan Anda saat ini disimpan lebih dulu."],
     [
       "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
       {"parts": [

@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "Normal hız"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
       "Bağlı değil: Hız ve perde ayrı hareket eder. Bağlamak için tıklayın."
@@ -84,6 +85,7 @@
     ["Playlist Order", "Çalma listesi sırası"],
     ["Playlist artwork updated", "Çalma listesi kapağı güncellendi"],
     ["Playlist deleted", "Çalma listesi silindi"],
+    ["Playlist picture: {}", "Çalma listesi resmi: {}"],
     ["Playlists", "Çalma listeleri"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -114,6 +116,7 @@
     ["Queue", "Kuyruk"],
     ["Queue and lyrics", "Kuyruk ve sözler"],
     ["Reading file metadata...", "Dosya meta verileri okunuyor..."],
+    ["Reading your songs. This can take a moment.", "Şarkılarınız okunuyor. Bu biraz sürebilir."],
     [
       "Reads and writes the app's settings, library cache and playlists.",
       "Uygulamanın ayarlarını, kitaplık önbelleğini ve çalma listelerini okur ve yazar."
@@ -159,6 +162,7 @@
     ["Repeat off", "Tekrar kapalı"],
     ["Repeat one", "Birini tekrarla"],
     ["Repeat the selected region during preview.", "Önizleme sırasında seçili bölgeyi tekrarlar."],
+    ["Replace", "Değiştir"],
     ["Rescan", "Yeniden tara"],
     ["Reset", "Sıfırla"],
     [
@@ -170,6 +174,7 @@
     ["Reset {}", "{} öğesini sıfırla"],
     ["Resonance", "Rezonans"],
     ["Restore", "Geri yükle"],
+    ["Restore Backup", "Yedeği Geri Yükle"],
     ["Restore Defaults", "Varsayılanları geri yükle"],
     ["Restore FX Studio", "FX Studio'yu geri yükle"],
     ["Restore Previous Session", "Önceki oturumu geri yükle"],
@@ -193,6 +198,7 @@
       "Bu profili uygulama en son kapatıldığındaki haline geri yükler"
     ],
     ["Restore to the original network location", "Özgün ağ konumuna geri yükle"],
+    ["Restore...", "Geri Yükle..."],
     ["Restoring and verifying the track...", "Parça geri yükleniyor ve doğrulanıyor..."],
     ["Results for \"{}\"", "\"{}\" için sonuçlar"],
     ["Return to Editor", "Düzenleyiciye dön"],
@@ -224,6 +230,10 @@
     ["Save as MP3", "MP3 olarak kaydet"],
     ["Save as WAV", "WAV olarak kaydet"],
     ["Save current sound as...", "Geçerli sesi şu adla kaydet..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "Tüm ayarları, çalma listelerini ve favorileri başka bilgisayara taşınabilen bir dosyaya kaydedin."
+    ],
     ["Saving...", "Kaydediliyor..."],
     ["Scanning your library...", "Kitaplığınız taranıyor..."],
     ["Scanning your music...", "Müziğiniz taranıyor..."],

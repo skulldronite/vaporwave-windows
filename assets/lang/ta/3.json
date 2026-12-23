@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "இயல்பு வேகம்"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
       "இணைக்கப்படவில்லை: வேகமும் சுருதியும் தனித்தனியாக நகரும். இணைக்க கிளிக் செய்யுங்கள்."
@@ -90,6 +91,7 @@
     ["Playlist Order", "பிளேலிஸ்ட் வரிசை"],
     ["Playlist artwork updated", "பிளேலிஸ்ட் அட்டை புதுப்பிக்கப்பட்டது"],
     ["Playlist deleted", "பிளேலிஸ்ட் நீக்கப்பட்டது"],
+    ["Playlist picture: {}", "பாடல் பட்டியல் படம்: {}"],
     ["Playlists", "பிளேலிஸ்ட்கள்"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -132,6 +134,7 @@
     ["Queue", "வரிசை"],
     ["Queue and lyrics", "வரிசையும் வரிகளும்"],
     ["Reading file metadata...", "கோப்பு மெட்டாடேட்டா படிக்கப்படுகிறது..."],
+    ["Reading your songs. This can take a moment.", "உங்கள் பாடல்கள் படிக்கப்படுகின்றன. சிறிது நேரம் ஆகலாம்."],
     [
       "Reads and writes the app's settings, library cache and playlists.",
       "பயன்பாட்டு அமைப்புகள், நூலகத் தற்காலிக சேமிப்பு, பிளேலிஸ்ட்களைப் படிக்கிறது, எழுதுகிறது."
@@ -183,6 +186,7 @@
       "Repeat the selected region during preview.",
       "முன்னோட்டத்தின்போது தேர்ந்தெடுத்த பகுதியை மீண்டும் மீண்டும் இயக்குகிறது."
     ],
+    ["Replace", "மாற்றீடு செய்"],
     ["Rescan", "மீண்டும் ஸ்கேன் செய்"],
     ["Reset", "மீட்டமை"],
     [
@@ -194,6 +198,7 @@
     ["Reset {}", "{} ஐ மீட்டமை"],
     ["Resonance", "ஒத்திசைவு"],
     ["Restore", "மீட்டெடு"],
+    ["Restore Backup", "காப்புப்பிரதியை மீட்டமை"],
     ["Restore Defaults", "இயல்புநிலைகளை மீட்டெடு"],
     ["Restore FX Studio", "FX Studio ஐ மீட்டெடு"],
     ["Restore Previous Session", "முந்தைய அமர்வை மீட்டெடு"],
@@ -220,6 +225,7 @@
       "இந்தச் சுயவிவரத்தை பயன்பாடு கடைசியாக மூடப்பட்டபோது இருந்த நிலைக்குத் திருப்புகிறது"
     ],
     ["Restore to the original network location", "அசல் பிணைய இடத்துக்கு மீட்டெடு"],
+    ["Restore...", "மீட்டமை..."],
     ["Restoring and verifying the track...", "பாடல் மீட்டெடுக்கப்பட்டு சரிபார்க்கப்படுகிறது..."],
     ["Results for \"{}\"", "\"{}\"-க்கான தேடல் முடிவுகள்"],
     ["Return to Editor", "தொகுப்பானுக்குத் திரும்பு"],
@@ -251,6 +257,10 @@
     ["Save as MP3", "MP3 ஆகச் சேமி"],
     ["Save as WAV", "WAV ஆகச் சேமி"],
     ["Save current sound as...", "தற்போதைய ஆடியோவை இப்படிச் சேமி..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "அமைப்புகள், பாடல் பட்டியல்கள், பிடித்தவை அனைத்தையும் வேறு PC-க்கு எடுத்துச்செல்லும் கோப்பில் சேமிக்கவும்."
+    ],
     ["Saving...", "சேமிக்கப்படுகிறது..."],
     ["Scanning your library...", "உங்கள் நூலகம் ஸ்கேன் செய்யப்படுகிறது..."],
     ["Scanning your music...", "உங்கள் இசை ஸ்கேன் செய்யப்படுகிறது..."],

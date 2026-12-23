@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "Обычная скорость"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
       "Не связаны: скорость и высота тона меняются отдельно. Нажмите, чтобы связать."
@@ -87,6 +88,7 @@
     ["Playlist Order", "Порядок плейлиста"],
     ["Playlist artwork updated", "Обложка плейлиста обновлена"],
     ["Playlist deleted", "Плейлист удалён"],
+    ["Playlist picture: {}", "Обложка плейлиста: {}"],
     ["Playlists", "Плейлисты"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -117,6 +119,7 @@
     ["Queue", "Очередь"],
     ["Queue and lyrics", "Очередь и тексты"],
     ["Reading file metadata...", "Чтение метаданных файла..."],
+    ["Reading your songs. This can take a moment.", "Читаем ваши треки. Это может занять некоторое время."],
     [
       "Reads and writes the app's settings, library cache and playlists.",
       "Читает и записывает настройки приложения, кэш медиатеки и плейлисты."
@@ -165,6 +168,7 @@
     ["Repeat off", "Повтор выключен"],
     ["Repeat one", "Повторять один"],
     ["Repeat the selected region during preview.", "Повторяет выбранную область во время предпрослушивания."],
+    ["Replace", "Заменить"],
     ["Rescan", "Пересканировать"],
     ["Reset", "Сбросить"],
     [
@@ -176,6 +180,7 @@
     ["Reset {}", "Сбросить «{}»"],
     ["Resonance", "Резонанс"],
     ["Restore", "Восстановить"],
+    ["Restore Backup", "Восстановление копии"],
     ["Restore Defaults", "Восстановить значения по умолчанию"],
     ["Restore FX Studio", "Восстановить FX Studio"],
     ["Restore Previous Session", "Восстановить предыдущий сеанс"],
@@ -202,6 +207,7 @@
       "Восстанавливает этот профиль таким, каким он был при последнем закрытии приложения"
     ],
     ["Restore to the original network location", "Восстановить в исходное сетевое расположение"],
+    ["Restore...", "Восстановить..."],
     ["Restoring and verifying the track...", "Восстановление и проверка трека..."],
     ["Results for \"{}\"", "Результаты по запросу «{}»"],
     ["Return to Editor", "Вернуться в редактор"],
@@ -233,6 +239,10 @@
     ["Save as MP3", "Сохранить как MP3"],
     ["Save as WAV", "Сохранить как WAV"],
     ["Save current sound as...", "Сохранить текущее звучание как..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "Сохраните настройки, плейлисты и избранное в файл, который можно перенести на другой ПК."
+    ],
     ["Saving...", "Сохранение..."],
     ["Scanning your library...", "Сканирование медиатеки..."],
     ["Scanning your music...", "Сканирование вашей музыки..."],

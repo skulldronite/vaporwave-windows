@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "Kecepatan normal"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
       "Tidak tertaut: kecepatan dan nada bergerak terpisah. Klik untuk menautkan."
@@ -84,6 +85,7 @@
     ["Playlist Order", "Urutan daftar putar"],
     ["Playlist artwork updated", "Sampul daftar putar diperbarui"],
     ["Playlist deleted", "Daftar putar dihapus"],
+    ["Playlist picture: {}", "Gambar daftar putar: {}"],
     ["Playlists", "Daftar putar"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -114,6 +116,7 @@
     ["Queue", "Antrean"],
     ["Queue and lyrics", "Antrean dan lirik"],
     ["Reading file metadata...", "Membaca metadata file..."],
+    ["Reading your songs. This can take a moment.", "Membaca lagu Anda. Mungkin perlu waktu sebentar."],
     [
       "Reads and writes the app's settings, library cache and playlists.",
       "Membaca dan menulis pengaturan aplikasi, cache pustaka, dan daftar putar."
@@ -159,6 +162,7 @@
     ["Repeat off", "Ulangi mati"],
     ["Repeat one", "Ulangi satu"],
     ["Repeat the selected region during preview.", "Mengulang area yang dipilih selama pratinjau."],
+    ["Replace", "Ganti"],
     ["Rescan", "Pindai ulang"],
     ["Reset", "Setel ulang"],
     [
@@ -170,6 +174,7 @@
     ["Reset {}", "Setel ulang {}"],
     ["Resonance", "Resonansi"],
     ["Restore", "Pulihkan"],
+    ["Restore Backup", "Pulihkan Cadangan"],
     ["Restore Defaults", "Pulihkan default"],
     ["Restore FX Studio", "Pulihkan FX Studio"],
     ["Restore Previous Session", "Pulihkan sesi sebelumnya"],
@@ -196,6 +201,7 @@
       "Memulihkan profil ini seperti saat aplikasi terakhir ditutup"
     ],
     ["Restore to the original network location", "Pulihkan ke lokasi jaringan asli"],
+    ["Restore...", "Pulihkan..."],
     ["Restoring and verifying the track...", "Memulihkan dan memverifikasi trek..."],
     ["Results for \"{}\"", "Hasil untuk \"{}\""],
     ["Return to Editor", "Kembali ke editor"],
@@ -227,6 +233,10 @@
     ["Save as MP3", "Simpan sebagai MP3"],
     ["Save as WAV", "Simpan sebagai WAV"],
     ["Save current sound as...", "Simpan audio saat ini sebagai..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "Simpan semua pengaturan, daftar putar, dan favorit ke berkas yang bisa dibawa ke PC lain."
+    ],
     ["Saving...", "Menyimpan..."],
     ["Scanning your library...", "Memindai pustaka Anda..."],
     ["Scanning your music...", "Memindai musik Anda..."],

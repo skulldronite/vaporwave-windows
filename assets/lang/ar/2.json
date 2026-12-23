@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "يفك ترميز ملفات AAC وM4A باستخدام الترميزات المضمّنة في Windows."
+    ],
+    ["Decodes Ogg Vorbis files.", "يفك ترميز ملفات Ogg Vorbis."],
+    ["Default", "الافتراضي"],
     ["Default ({})", "الافتراضي ({})"],
     ["Default Player", "المشغّل الافتراضي"],
     ["Delete", "حذف"],
@@ -52,6 +58,7 @@
     ["Equaliser", "المعادل"],
     ["Equaliser band {} Hz", "نطاق المعادل {} Hz"],
     ["Equaliser on", "المعادل قيد التشغيل"],
+    ["Equaliser preset: {}", "الإعداد المسبق للمعادل: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "يقرأ كل ملف من جديد. قد تستغرق المكتبات الكبيرة نحو دقيقة."
@@ -138,9 +145,15 @@
     ["Jump to {}", "الانتقال إلى {}"],
     ["Keep Editing", "متابعة التحرير"],
     ["Keep Your Processed Audio", "الاحتفاظ بالصوت المعالَج"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "احتفظ بالاثنين. تتغلب الإعدادات المعدّلة على الافتراضية، وتُدمج القوائم."
+    ],
+    ["Keep this PC's", "إبقاء ما على هذا الكمبيوتر"],
     ["Keep {}", "الاحتفاظ بـ {}"],
     ["Key {}", "المفتاح {}"],
     ["Keyboard", "لوحة المفاتيح"],
+    ["Keyboard shortcut: {}", "اختصار لوحة المفاتيح: {}"],
     ["LIBRARY", "المكتبة"],
     ["Language", "اللغة"],
     ["Last Copy", "أحدث نسخة"],
@@ -177,6 +190,7 @@
     ["Measuring...", "جارٍ القياس..."],
     ["Mellow", "Mellow"],
     ["Menu", "القائمة"],
+    ["Merge", "دمج"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "فشل فحص الحفاظ على البيانات الوصفية. الملف الأصلي لم يتغير."
@@ -233,7 +247,6 @@
     ["No network tracks are waiting to be restored.", "لا توجد مقاطع شبكة بانتظار الاستعادة."],
     ["No playable audio files found", "لم يتم العثور على ملفات صوتية قابلة للتشغيل"],
     ["No playlists yet", "لا توجد قوائم تشغيل بعد"],
-    ["Normal", "عادي"],
-    ["Normal Speed", "السرعة العادية"]
+    ["Normal", "عادي"]
   ]
 }

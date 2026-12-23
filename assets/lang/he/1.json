@@ -84,8 +84,14 @@
     ["Back", "חזרה"],
     ["Back / Cancel", "חזרה / ביטול"],
     ["Back 5 seconds", "חזור 5 שניות אחורה"],
+    ["Back Up...", "גיבוי..."],
     ["Back to Queue", "חזרה לתור"],
+    ["Backing Up", "מגבה"],
     ["Backspace", "Backspace"],
+    ["Backup", "גיבוי"],
+    ["Backup restored.", "הגיבוי שוחזר."],
+    ["Backup restored. Songs not found on this PC: {}", "הגיבוי שוחזר. שירים שלא נמצאו במחשב הזה: {}"],
+    ["Backup saved.", "הגיבוי נשמר."],
     ["Bars", "פסים"],
     ["Bass Boost", "הגברת בס"],
     ["Blend Width", "רוחב המיזוג"],
@@ -128,6 +134,7 @@
     ["Choose Mellow or Slowed", "בחר Mellow או איטי"],
     ["Choose Rush or Nightcore", "בחר Rush או Nightcore"],
     ["Choose Vaporwave for audio files in Windows.", "בחר ב-Vaporwave עבור קובצי שמע ב-Windows."],
+    ["Choose What to Keep", "בחרו מה לשמור"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -187,6 +194,7 @@
     ["Content", "תוכן"],
     ["Context Menu", "תפריט הקשר"],
     ["Controller", "בקר"],
+    ["Controller button: {}", "לחצן בקר: {}"],
     ["Controller buttons saved", "כפתורי הבקר נשמרו"],
     ["Copy Path", "העתק נתיב"],
     [
@@ -261,6 +269,11 @@
       "לא ניתן לשחזר למיקום המקורי. שום דבר לא נדרס."
     ],
     ["Could not save metadata to the new copy.", "לא ניתן לשמור מטא-נתונים בעותק החדש."],
+    ["Could not save the backup there.", "לא ניתן לשמור את הגיבוי שם."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "לא ניתן היה לשמור קודם את ההגדרה הנוכחית. דבר לא שונה."
+    ],
     ["Could not save the working copy.", "לא ניתן לשמור את עותק העבודה."],
     ["Could not seek to the source start.", "לא ניתן לדלג לתחילת שמע המקור."],
     ["Could not seek to the trim start.", "לא ניתן לדלג לתחילת החיתוך."],
@@ -285,12 +298,6 @@
     ["Customize Controller", "התאם אישית את הבקר"],
     ["Customize Shortcuts", "התאם אישית את קיצורי הדרך"],
     ["Dark", "כהה"],
-    ["Date Added", "תאריך הוספה"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "מפענח קובצי AAC ו-M4A באמצעות הקודקים הכלולים ב-Windows."
-    ],
-    ["Decodes Ogg Vorbis files.", "מפענח קובצי Ogg Vorbis."],
-    ["Default", "ברירת מחדל"]
+    ["Date Added", "תאריך הוספה"]
   ]
 }

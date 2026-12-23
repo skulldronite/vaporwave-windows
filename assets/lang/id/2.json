@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Mendekode file AAC dan M4A dengan codec yang disertakan dalam Windows."
+    ],
+    ["Decodes Ogg Vorbis files.", "Mendekode file Ogg Vorbis."],
+    ["Default", "Default"],
     ["Default ({})", "Default ({})"],
     ["Default Player", "Pemutar default"],
     ["Delete", "Hapus"],
@@ -61,6 +67,7 @@
     ["Equaliser", "Equalizer"],
     ["Equaliser band {} Hz", "Pita equalizer {} Hz"],
     ["Equaliser on", "Equalizer aktif"],
+    ["Equaliser preset: {}", "Preset ekualiser: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "Setiap file dibaca ulang. Ini mungkin memakan waktu satu menit untuk pustaka besar."
@@ -153,9 +160,15 @@
     ["Jump to {}", "Lompat ke {}"],
     ["Keep Editing", "Lanjutkan mengedit"],
     ["Keep Your Processed Audio", "Pertahankan audio yang telah diproses"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "Simpan keduanya. Pengaturan yang diubah mengalahkan bawaan, dan daftar digabungkan."
+    ],
+    ["Keep this PC's", "Pertahankan milik PC ini"],
     ["Keep {}", "Pertahankan {}"],
     ["Key {}", "Tombol {}"],
     ["Keyboard", "Keyboard"],
+    ["Keyboard shortcut: {}", "Pintasan keyboard: {}"],
     ["LIBRARY", "PUSTAKA"],
     ["Language", "Bahasa"],
     ["Last Copy", "Salinan terbaru"],
@@ -192,6 +205,7 @@
     ["Measuring...", "Mengukur..."],
     ["Mellow", "Mellow"],
     ["Menu", "Menu"],
+    ["Merge", "Gabungkan"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "Pemeriksaan penyimpanan metadata gagal. File asli tidak diubah."
@@ -251,7 +265,6 @@
     ["No network tracks are waiting to be restored.", "Tidak ada trek jaringan yang menunggu dipulihkan."],
     ["No playable audio files found", "Tidak ditemukan file audio yang dapat diputar"],
     ["No playlists yet", "Belum ada daftar putar"],
-    ["Normal", "Normal"],
-    ["Normal Speed", "Kecepatan normal"]
+    ["Normal", "Normal"]
   ]
 }

@@ -143,6 +143,12 @@ void ApplyBackup(UserData& user, const Backup& backup, const fs::path& artDir) {
   user.stats.insert(backup.stats.begin(), backup.stats.end());
   user.recents = backup.recents;
   user.searchHistory = backup.searchHistory;
+  // the old pictures are in the safety copy; keeping the files would only pile them up
+  for (auto const& p : user.playlists) {
+    std::error_code ec;
+    if (PathFromUtf8(p.customArt).parent_path() == artDir)
+      fs::remove(PathFromUtf8(p.customArt), ec);
+  }
   user.playlists.clear();
   for (auto const& p : backup.playlists) {
     uint64_t const id = user.createPlaylist(p.name);

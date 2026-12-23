@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Menyahkod fail AAC dan M4A dengan kodek yang disertakan dalam Windows."
+    ],
+    ["Decodes Ogg Vorbis files.", "Menyahkod fail Ogg Vorbis."],
+    ["Default", "Lalai"],
     ["Default ({})", "Lalai ({})"],
     ["Default Player", "Pemain lalai"],
     ["Delete", "Padam"],
@@ -64,6 +70,7 @@
     ["Equaliser", "Penyama"],
     ["Equaliser band {} Hz", "Jalur penyama {} Hz"],
     ["Equaliser on", "Penyama dihidupkan"],
+    ["Equaliser preset: {}", "Pratetap penyama: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "Setiap fail dibaca semula. Ini mungkin mengambil masa seminit untuk pustaka yang besar."
@@ -156,9 +163,15 @@
     ["Jump to {}", "Lompat ke {}"],
     ["Keep Editing", "Teruskan menyunting"],
     ["Keep Your Processed Audio", "Kekalkan audio yang telah diproses"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "Simpan kedua-duanya. Tetapan yang diubah mengatasi lalai, dan senarai digabungkan."
+    ],
+    ["Keep this PC's", "Kekalkan milik PC ini"],
     ["Keep {}", "Kekalkan {}"],
     ["Key {}", "Kekunci {}"],
     ["Keyboard", "Papan kekunci"],
+    ["Keyboard shortcut: {}", "Pintasan papan kekunci: {}"],
     ["LIBRARY", "PUSTAKA"],
     ["Language", "Bahasa"],
     ["Last Copy", "Salinan terkini"],
@@ -198,6 +211,7 @@
     ["Measuring...", "Mengukur..."],
     ["Mellow", "Mellow"],
     ["Menu", "Menu"],
+    ["Merge", "Gabung"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "Semakan pemeliharaan metadata gagal. Fail asal tidak diubah."
@@ -260,7 +274,6 @@
     ["No network tracks are waiting to be restored.", "Tiada trek rangkaian yang menunggu untuk dipulihkan."],
     ["No playable audio files found", "Tiada fail audio yang boleh dimainkan ditemui"],
     ["No playlists yet", "Belum ada senarai main"],
-    ["Normal", "Biasa"],
-    ["Normal Speed", "Kelajuan biasa"]
+    ["Normal", "Biasa"]
   ]
 }

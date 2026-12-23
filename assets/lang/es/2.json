@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Decodifica archivos AAC y M4A con los códecs incluidos en Windows."
+    ],
+    ["Decodes Ogg Vorbis files.", "Decodifica archivos Ogg Vorbis."],
+    ["Default", "Predeterminado"],
     ["Default ({})", "Predeterminado ({})"],
     ["Default Player", "Reproductor predeterminado"],
     ["Delete", "Eliminar"],
@@ -64,6 +70,7 @@
     ["Equaliser", "Ecualizador"],
     ["Equaliser band {} Hz", "Banda del ecualizador {} Hz"],
     ["Equaliser on", "Ecualizador activado"],
+    ["Equaliser preset: {}", "Preajuste de ecualizador: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "Se vuelve a leer cada archivo. Puede tardar un minuto en bibliotecas grandes."
@@ -159,9 +166,15 @@
     ["Jump to {}", "Saltar a {}"],
     ["Keep Editing", "Seguir editando"],
     ["Keep Your Processed Audio", "Conservar tu audio procesado"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "Conservar ambos. Los ajustes cambiados ganan a los predeterminados y las listas se unen."
+    ],
+    ["Keep this PC's", "Conservar lo de este PC"],
     ["Keep {}", "Conservar {}"],
     ["Key {}", "Tecla {}"],
     ["Keyboard", "Teclado"],
+    ["Keyboard shortcut: {}", "Atajo de teclado: {}"],
     ["LIBRARY", "BIBLIOTECA"],
     ["Language", "Idioma"],
     ["Last Copy", "Última copia"],
@@ -201,6 +214,7 @@
     ["Measuring...", "Midiendo..."],
     ["Mellow", "Suave"],
     ["Menu", "Menú"],
+    ["Merge", "Combinar"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "Falló la comprobación de conservación de metadatos. El original no se ha modificado."
@@ -260,7 +274,6 @@
     ["No network tracks are waiting to be restored.", "No hay pistas de red pendientes de restaurar."],
     ["No playable audio files found", "No se encontraron archivos de audio reproducibles"],
     ["No playlists yet", "Aún no hay listas"],
-    ["Normal", "Normal"],
-    ["Normal Speed", "Velocidad normal"]
+    ["Normal", "Normal"]
   ]
 }

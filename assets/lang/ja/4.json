@@ -35,6 +35,7 @@
     ["Speed", "速度"],
     ["Speed and pitch linked", "速度とピッチをリンク中"],
     ["Speed and pitch not linked", "速度とピッチはリンクされていません"],
+    ["Speed preset {}", "速度プリセット {}"],
     ["Spotlight", "注目"],
     ["Start", "開始"],
     ["Stereo", "ステレオ"],
@@ -45,6 +46,8 @@
       "Text fields, menus, sliders and hardware media keys keep their controls.",
       "テキストフィールド、メニュー、スライダー、ハードウェアのメディアキーは、それぞれのコントロールを保持します。"
     ],
+    ["That did not work. Nothing was changed.", "失敗しました。何も変更されていません。"],
+    ["That file is not a Vaporwave backup, or it is damaged.", "このファイルは Vaporwave のバックアップではないか、破損しています。"],
     ["That picture could not be opened", "その画像を開けませんでした"],
     ["That picture could not be shown", "その画像を表示できませんでした"],
     ["That song is no longer in the library", "その曲はライブラリにありません"],
@@ -91,6 +94,10 @@
     ["The trim start is beyond the playable audio.", "トリムの開始位置が再生可能な音声の範囲を超えています。"],
     ["Theme", "テーマ"],
     ["There are no changes to save.", "保存する変更はありません。"],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "これらはこの PC とバックアップの両方で変更されています。それ以外はすべて統合されます。"
+    ],
     ["This MP3 export is too long.", "この MP3 のエクスポートは長すぎます。"],
     [
       {"parts": [
@@ -161,7 +168,10 @@
     ["Use Image", "画像を使用"],
     ["Use YYYY, YYYY-MM, or YYYY-MM-DD for the recording date.", "録音日には YYYY、YYYY-MM、または YYYY-MM-DD を使用してください。"],
     ["Use key and remove conflicting binding", "キーを使用し、競合する割り当てを削除"],
+    ["Use the backup's", "バックアップの内容を使う"],
+    ["Use the backup's settings and lists instead of the ones here.", "ここにある設定とリストの代わりに、バックアップの内容を使います。"],
     ["Use the preview playhead", "プレビューの再生位置を使用"],
+    ["Vaporwave Backup", "Vaporwave バックアップ"],
     ["Vaporwave for Windows", "Windows 用 Vaporwave"],
     ["Variation", "バリエーション"],
     ["Version 1.0.0", "バージョン 1.0.0"],
@@ -189,6 +199,7 @@
     ["Your Library Is Empty", "ライブラリは空です"],
     ["Your Playlists", "あなたのプレイリスト"],
     ["Your changes have not been saved to the audio file.", "変更は音声ファイルに保存されていません。"],
+    ["Your current setup is saved first.", "現在の設定は先に保存されます。"],
     [
       "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
       "設定ファイルが別のプログラムで使用中のため、変更は保存されません。もう一度試すには Vaporwave を再起動してください。"

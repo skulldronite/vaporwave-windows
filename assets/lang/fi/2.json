@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Purkaa AAC- ja M4A-tiedostot Windowsin mukana tulevilla koodekeilla."
+    ],
+    ["Decodes Ogg Vorbis files.", "Purkaa Ogg Vorbis -tiedostot."],
+    ["Default", "Oletus"],
     ["Default ({})", "Oletus ({})"],
     ["Default Player", "Oletussoitin"],
     ["Delete", "Poista"],
@@ -61,6 +67,7 @@
     ["Equaliser", "Taajuuskorjain"],
     ["Equaliser band {} Hz", "Taajuuskorjaimen kaista {} Hz"],
     ["Equaliser on", "Taajuuskorjain päällä"],
+    ["Equaliser preset: {}", "Taajuuskorjaimen esiasetus: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "Jokainen tiedosto luetaan uudelleen. Suurilla kirjastoilla tämä voi kestää minuutin."
@@ -156,9 +163,15 @@
     ["Jump to {}", "Hyppää kohtaan {}"],
     ["Keep Editing", "Jatka muokkausta"],
     ["Keep Your Processed Audio", "Säilytä käsitelty äänesi"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "Säilytä molemmat. Muutetut asetukset voittavat oletukset, ja luettelot yhdistetään."
+    ],
+    ["Keep this PC's", "Säilytä tämän PC:n"],
     ["Keep {}", "Säilytä {}"],
     ["Key {}", "Näppäin {}"],
     ["Keyboard", "Näppäimistö"],
+    ["Keyboard shortcut: {}", "Pikanäppäin: {}"],
     ["LIBRARY", "KIRJASTO"],
     ["Language", "Kieli"],
     ["Last Copy", "Viimeisin kopio"],
@@ -195,6 +208,7 @@
     ["Measuring...", "Mitataan..."],
     ["Mellow", "Mellow"],
     ["Menu", "Valikko"],
+    ["Merge", "Yhdistä"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "Metatietojen säilymisen tarkistus epäonnistui. Alkuperäistä ei muutettu."
@@ -254,7 +268,6 @@
     ["No network tracks are waiting to be restored.", "Yksikään verkkokappale ei odota palautusta."],
     ["No playable audio files found", "Toistettavia äänitiedostoja ei löytynyt"],
     ["No playlists yet", "Ei vielä soittolistoja"],
-    ["Normal", "Normaali"],
-    ["Normal Speed", "Normaali nopeus"]
+    ["Normal", "Normaali"]
   ]
 }

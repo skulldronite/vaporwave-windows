@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "보통 속도"],
     ["Not linked: Speed and pitch move separately. Click to link.", "연결 안 됨: 속도와 음높이가 따로 움직입니다. 클릭하여 연결합니다."],
     ["Nothing Here Yet", "아직 아무것도 없습니다"],
     ["Nothing Playing", "재생 중인 곡이 없습니다"],
@@ -69,6 +70,7 @@
     ["Playlist Order", "재생 목록 순서"],
     ["Playlist artwork updated", "재생 목록 표지를 업데이트했습니다"],
     ["Playlist deleted", "재생 목록을 삭제했습니다"],
+    ["Playlist picture: {}", "재생목록 사진: {}"],
     ["Playlists", "재생 목록"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -99,6 +101,7 @@
     ["Queue", "대기열"],
     ["Queue and lyrics", "대기열 및 가사"],
     ["Reading file metadata...", "파일 메타데이터를 읽는 중..."],
+    ["Reading your songs. This can take a moment.", "노래를 읽는 중입니다. 잠시 걸릴 수 있습니다."],
     ["Reads and writes the app's settings, library cache and playlists.", "앱 설정, 라이브러리 캐시, 재생 목록을 읽고 씁니다."],
     [
       {"parts": [
@@ -138,6 +141,7 @@
     ["Repeat off", "반복 끔"],
     ["Repeat one", "한 곡 반복"],
     ["Repeat the selected region during preview.", "미리 듣는 동안 선택한 영역을 반복합니다."],
+    ["Replace", "바꾸기"],
     ["Rescan", "다시 검색"],
     ["Reset", "초기화"],
     [
@@ -149,6 +153,7 @@
     ["Reset {}", "{} 초기화"],
     ["Resonance", "공명"],
     ["Restore", "복원"],
+    ["Restore Backup", "백업 복원"],
     ["Restore Defaults", "기본값 복원"],
     ["Restore FX Studio", "FX Studio 복원"],
     ["Restore Previous Session", "이전 세션 복원"],
@@ -163,6 +168,7 @@
     ],
     ["Restore this profile as it was when the app last closed", "이 프로필을 앱을 마지막으로 닫았을 때의 상태로 복원합니다"],
     ["Restore to the original network location", "원래 네트워크 위치로 복원"],
+    ["Restore...", "복원..."],
     ["Restoring and verifying the track...", "트랙을 복원하고 확인하는 중..."],
     ["Results for \"{}\"", "\"{}\" 검색 결과"],
     ["Return to Editor", "편집기로 돌아가기"],
@@ -191,6 +197,10 @@
     ["Save as MP3", "MP3로 저장"],
     ["Save as WAV", "WAV로 저장"],
     ["Save current sound as...", "현재 오디오를 다른 이름으로 저장..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "모든 설정, 재생목록, 즐겨찾기를 다른 PC로 옮길 수 있는 파일에 저장합니다."
+    ],
     ["Saving...", "저장하는 중..."],
     ["Scanning your library...", "라이브러리를 검색하는 중..."],
     ["Scanning your music...", "음악을 검색하는 중..."],

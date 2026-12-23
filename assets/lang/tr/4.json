@@ -38,6 +38,7 @@
     ["Speed", "Hız"],
     ["Speed and pitch linked", "Hız ve perde bağlı"],
     ["Speed and pitch not linked", "Hız ve perde bağlı değil"],
+    ["Speed preset {}", "Hız ön ayarı {}"],
     ["Spotlight", "Öne çıkanlar"],
     ["Start", "Başlangıç"],
     ["Stereo", "Stereo"],
@@ -48,6 +49,8 @@
       "Text fields, menus, sliders and hardware media keys keep their controls.",
       "Metin alanları, menüler, kaydırıcılar ve donanım medya tuşları kendi denetimlerini korur."
     ],
+    ["That did not work. Nothing was changed.", "Olmadı. Hiçbir şey değiştirilmedi."],
+    ["That file is not a Vaporwave backup, or it is damaged.", "Bu dosya bir Vaporwave yedeği değil ya da bozuk."],
     ["That picture could not be opened", "Bu resim açılamadı"],
     ["That picture could not be shown", "Bu resim gösterilemedi"],
     ["That song is no longer in the library", "Bu şarkı artık kitaplıkta değil"],
@@ -115,6 +118,10 @@
     ["The trim start is beyond the playable audio.", "Kırpma başlangıcı çalınabilir sesin ötesinde."],
     ["Theme", "Tema"],
     ["There are no changes to save.", "Kaydedilecek değişiklik yok."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "Bunlar hem burada hem yedekte değiştirilmiş. Geri kalan her şey birleştirilir."
+    ],
     ["This MP3 export is too long.", "Bu MP3 dışa aktarımı çok uzun."],
     [
       {"parts": [
@@ -203,7 +210,13 @@
       "Kayıt tarihi için YYYY, YYYY-AA veya YYYY-AA-GG kullanın."
     ],
     ["Use key and remove conflicting binding", "Tuşu kullan ve çakışan atamayı kaldır"],
+    ["Use the backup's", "Yedektekini kullan"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "Buradakilerin yerine yedeğin ayarlarını ve listelerini kullan."
+    ],
     ["Use the preview playhead", "Önizleme oynatma kafasını kullan"],
+    ["Vaporwave Backup", "Vaporwave yedeği"],
     ["Vaporwave for Windows", "Windows için Vaporwave"],
     ["Variation", "Varyasyon"],
     ["Version 1.0.0", "Sürüm 1.0.0"],
@@ -243,6 +256,7 @@
     ["Your Library Is Empty", "Kitaplığınız boş"],
     ["Your Playlists", "Çalma listeleriniz"],
     ["Your changes have not been saved to the audio file.", "Değişiklikleriniz ses dosyasına kaydedilmedi."],
+    ["Your current setup is saved first.", "Önce mevcut düzeniniz kaydedilir."],
     [
       "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
       {"parts": [

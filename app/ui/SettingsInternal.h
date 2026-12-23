@@ -36,6 +36,7 @@ class SettingsPage : public ColumnPage {
     m_storage = MakeStorageCard();
     fold->addSection(m_storage, false, 1);
     buildDefaultPlayer();
+    buildBackup();
     buildAbout();
     buildShortcuts();
     refreshFolders();
@@ -108,6 +109,7 @@ class SettingsPage : public ColumnPage {
   // which layout the Shortcuts card shows: the keyboard's or the controller's
   void showControls(bool controller, bool animate);
 
+  void buildBackup();
   void buildAbout();
 
   std::array<std::shared_ptr<ThemeTile>, 3> m_themeTiles;

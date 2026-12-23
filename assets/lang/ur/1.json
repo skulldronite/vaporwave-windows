@@ -86,8 +86,14 @@
     ["Back", "واپس"],
     ["Back / Cancel", "واپس / منسوخ"],
     ["Back 5 seconds", "5 سیکنڈ پیچھے جائیں"],
+    ["Back Up...", "بیک اپ لیں..."],
     ["Back to Queue", "قطار پر واپس"],
+    ["Backing Up", "بیک اپ لیا جا رہا ہے"],
     ["Backspace", "Backspace"],
+    ["Backup", "بیک اپ"],
+    ["Backup restored.", "بیک اپ بحال ہو گیا۔"],
+    ["Backup restored. Songs not found on this PC: {}", "بیک اپ بحال ہو گیا۔ اس PC پر نہ ملنے والے گانے: {}"],
+    ["Backup saved.", "بیک اپ محفوظ ہو گیا۔"],
     ["Bars", "بارز"],
     ["Bass Boost", "باس بوسٹ"],
     ["Blend Width", "ملاپ کی چوڑائی"],
@@ -127,6 +133,7 @@
     ["Choose Mellow or Slowed", "Mellow یا سست منتخب کریں"],
     ["Choose Rush or Nightcore", "Rush یا Nightcore منتخب کریں"],
     ["Choose Vaporwave for audio files in Windows.", "Windows میں آڈیو فائلوں کے لیے Vaporwave منتخب کریں۔"],
+    ["Choose What to Keep", "منتخب کریں کیا رکھنا ہے"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -195,6 +202,7 @@
     ["Content", "مواد"],
     ["Context Menu", "سیاق و سباق کا مینو"],
     ["Controller", "کنٹرولر"],
+    ["Controller button: {}", "کنٹرولر بٹن: {}"],
     ["Controller buttons saved", "کنٹرولر کے بٹن محفوظ ہو گئے"],
     ["Copy Path", "راستہ کاپی کریں"],
     [
@@ -269,6 +277,11 @@
       "اصل مقام پر بحال نہیں ہو سکا۔ کچھ بھی اوور رائٹ نہیں ہوا۔"
     ],
     ["Could not save metadata to the new copy.", "نئی کاپی میں میٹا ڈیٹا محفوظ نہیں ہو سکا۔"],
+    ["Could not save the backup there.", "وہاں بیک اپ محفوظ نہ ہو سکا۔"],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "پہلے موجودہ سیٹ اپ محفوظ نہ ہو سکا۔ کچھ نہیں بدلا۔"
+    ],
     ["Could not save the working copy.", "ورکنگ کاپی محفوظ نہیں ہو سکی۔"],
     ["Could not seek to the source start.", "ماخذ آڈیو کے آغاز پر نہیں جا سکا۔"],
     ["Could not seek to the trim start.", "ٹرم کے آغاز پر نہیں جا سکا۔"],
@@ -293,12 +306,6 @@
     ["Customize Controller", "کنٹرولر حسب ضرورت بنائیں"],
     ["Customize Shortcuts", "شارٹ کٹس حسب ضرورت بنائیں"],
     ["Dark", "گہرا"],
-    ["Date Added", "شامل کرنے کی تاریخ"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "Windows کے ساتھ آنے والے کوڈیکس سے AAC اور M4A فائلیں ڈی کوڈ کرتا ہے۔"
-    ],
-    ["Decodes Ogg Vorbis files.", "Ogg Vorbis فائلیں ڈی کوڈ کرتا ہے۔"],
-    ["Default", "پہلے سے طے شدہ"]
+    ["Date Added", "شامل کرنے کی تاریخ"]
   ]
 }

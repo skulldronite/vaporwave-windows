@@ -41,6 +41,7 @@
     ["Speed", "Sebesség"],
     ["Speed and pitch linked", "A sebesség és a hangmagasság összekapcsolva"],
     ["Speed and pitch not linked", "A sebesség és a hangmagasság nincs összekapcsolva"],
+    ["Speed preset {}", "Sebesség-előbeállítás {}"],
     ["Spotlight", "Kiemelt"],
     ["Start", "Kezdet"],
     ["Stereo", "Sztereó"],
@@ -51,6 +52,8 @@
       "Text fields, menus, sliders and hardware media keys keep their controls.",
       "A szövegmezők, menük, csúszkák és a hardveres médiabillentyűk megtartják saját vezérlésüket."
     ],
+    ["That did not work. Nothing was changed.", "Nem sikerült. Semmi sem változott."],
+    ["That file is not a Vaporwave backup, or it is damaged.", "Ez a fájl nem Vaporwave-mentés, vagy sérült."],
     ["That picture could not be opened", "A képet nem sikerült megnyitni"],
     ["That picture could not be shown", "A képet nem sikerült megjeleníteni"],
     ["That song is no longer in the library", "Ez a dal már nincs a könyvtárban"],
@@ -127,6 +130,10 @@
     ["The trim start is beyond the playable audio.", "A vágás kezdete a lejátszható hangon túl van."],
     ["Theme", "Téma"],
     ["There are no changes to save.", "Nincs mentendő módosítás."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "Ezek itt és a mentésben is megváltoztak. Minden más egyesül."
+    ],
     ["This MP3 export is too long.", "Ez az MP3-exportálás túl hosszú."],
     [
       {"parts": [
@@ -212,7 +219,13 @@
       "A felvétel dátumához használd az ÉÉÉÉ, ÉÉÉÉ-HH vagy ÉÉÉÉ-HH-NN formát."
     ],
     ["Use key and remove conflicting binding", "Billentyű használata és az ütköző hozzárendelés eltávolítása"],
+    ["Use the backup's", "A mentésbeli legyen"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "A mentés beállításai és listái lépnek az itteniek helyére."
+    ],
     ["Use the preview playhead", "Az előnézet lejátszási pozíciójának használata"],
+    ["Vaporwave Backup", "Vaporwave biztonsági mentés"],
     ["Vaporwave for Windows", "Vaporwave Windowsra"],
     ["Variation", "Variáció"],
     ["Version 1.0.0", "1.0.0 verzió"],
@@ -252,6 +265,7 @@
     ["Your Library Is Empty", "A könyvtárad üres"],
     ["Your Playlists", "A lejátszási listáid"],
     ["Your changes have not been saved to the audio file.", "A módosításaid nem lettek elmentve a hangfájlba."],
+    ["Your current setup is saved first.", "Előbb a jelenlegi beállítás mentődik."],
     [
       "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
       {"parts": [

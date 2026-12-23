@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "מפענח קובצי AAC ו-M4A באמצעות הקודקים הכלולים ב-Windows."
+    ],
+    ["Decodes Ogg Vorbis files.", "מפענח קובצי Ogg Vorbis."],
+    ["Default", "ברירת מחדל"],
     ["Default ({})", "ברירת מחדל ({})"],
     ["Default Player", "נגן ברירת מחדל"],
     ["Delete", "מחק"],
@@ -52,6 +58,7 @@
     ["Equaliser", "אקולייזר"],
     ["Equaliser band {} Hz", "פס אקולייזר {} Hz"],
     ["Equaliser on", "האקולייזר פועל"],
+    ["Equaliser preset: {}", "קביעת אקולייזר: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "קורא מחדש כל קובץ. ספריות גדולות עשויות להימשך כדקה."
@@ -141,9 +148,15 @@
     ["Jump to {}", "עבור אל {}"],
     ["Keep Editing", "המשך לערוך"],
     ["Keep Your Processed Audio", "שמור את השמע המעובד"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "לשמור את שניהם. הגדרות ששונו גוברות על ברירות מחדל, והרשימות משולבות."
+    ],
+    ["Keep this PC's", "להשאיר את של המחשב הזה"],
     ["Keep {}", "שמור את {}"],
     ["Key {}", "מקש {}"],
     ["Keyboard", "מקלדת"],
+    ["Keyboard shortcut: {}", "קיצור מקלדת: {}"],
     ["LIBRARY", "ספרייה"],
     ["Language", "שפה"],
     ["Last Copy", "העותק האחרון"],
@@ -180,6 +193,7 @@
     ["Measuring...", "מודד..."],
     ["Mellow", "Mellow"],
     ["Menu", "תפריט"],
+    ["Merge", "מיזוג"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "בדיקת שימור המטא-נתונים נכשלה. הקובץ המקורי לא השתנה."
@@ -236,7 +250,6 @@
     ["No network tracks are waiting to be restored.", "אין רצועות רשת שממתינות לשחזור."],
     ["No playable audio files found", "לא נמצאו קובצי שמע שניתן להשמיע"],
     ["No playlists yet", "עדיין אין רשימות השמעה"],
-    ["Normal", "רגיל"],
-    ["Normal Speed", "מהירות רגילה"]
+    ["Normal", "רגיל"]
   ]
 }

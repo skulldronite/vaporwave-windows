@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "正常速度"],
     ["Not linked: Speed and pitch move separately. Click to link.", "未連結：速度和音高各自獨立移動。按一下以連結。"],
     ["Nothing Here Yet", "這裡還沒有內容"],
     ["Nothing Playing", "沒有正在播放的內容"],
@@ -69,6 +70,7 @@
     ["Playlist Order", "播放清單順序"],
     ["Playlist artwork updated", "播放清單封面已更新"],
     ["Playlist deleted", "播放清單已刪除"],
+    ["Playlist picture: {}", "播放清單圖片：{}"],
     ["Playlists", "播放清單"],
     ["Plays sound through your audio device and decodes MP3, FLAC and WAV.", "透過你的音訊裝置播放聲音，並解碼 MP3、FLAC 和 WAV。"],
     ["Please Read", "請閱讀"],
@@ -96,6 +98,7 @@
     ["Queue", "佇列"],
     ["Queue and lyrics", "佇列和歌詞"],
     ["Reading file metadata...", "正在讀取檔案中繼資料..."],
+    ["Reading your songs. This can take a moment.", "正在讀取你的歌曲，可能需要片刻。"],
     ["Reads and writes the app's settings, library cache and playlists.", "讀取和寫入應用程式設定、音樂庫快取和播放清單。"],
     [
       {"parts": [
@@ -135,6 +138,7 @@
     ["Repeat off", "重複已關閉"],
     ["Repeat one", "重複一首"],
     ["Repeat the selected region during preview.", "預覽時重複播放所選部分。"],
+    ["Replace", "取代"],
     ["Rescan", "重新掃描"],
     ["Reset", "重設"],
     ["Reset all preview and full-screen settings for {} to factory defaults?", "要將 {} 的所有預覽和全螢幕設定重設為出廠預設值嗎？"],
@@ -143,6 +147,7 @@
     ["Reset {}", "重設 {}"],
     ["Resonance", "共鳴"],
     ["Restore", "還原"],
+    ["Restore Backup", "還原備份"],
     ["Restore Defaults", "還原預設值"],
     ["Restore FX Studio", "還原 FX Studio"],
     ["Restore Previous Session", "還原上次工作階段"],
@@ -157,6 +162,7 @@
     ],
     ["Restore this profile as it was when the app last closed", "將此設定檔還原為應用程式上次關閉時的狀態"],
     ["Restore to the original network location", "還原到原網路位置"],
+    ["Restore...", "還原..."],
     ["Restoring and verifying the track...", "正在還原並驗證曲目..."],
     ["Results for \"{}\"", "「{}」的搜尋結果"],
     ["Return to Editor", "返回編輯器"],
@@ -182,6 +188,10 @@
     ["Save as MP3", "另存為 MP3"],
     ["Save as WAV", "另存為 WAV"],
     ["Save current sound as...", "將目前音訊另存為..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "將所有設定、播放清單和收藏儲存到一個檔案，可帶到另一台電腦。"
+    ],
     ["Saving...", "正在儲存..."],
     ["Scanning your library...", "正在掃描你的音樂庫..."],
     ["Scanning your music...", "正在掃描你的音樂..."],

@@ -38,6 +38,7 @@
     ["Speed", "Nopeus"],
     ["Speed and pitch linked", "Nopeus ja äänenkorkeus yhdistetty"],
     ["Speed and pitch not linked", "Nopeus ja äänenkorkeus eivät ole yhdistetty"],
+    ["Speed preset {}", "Nopeuden esiasetus {}"],
     ["Spotlight", "Esillä"],
     ["Start", "Alku"],
     ["Stereo", "Stereo"],
@@ -47,6 +48,11 @@
     [
       "Text fields, menus, sliders and hardware media keys keep their controls.",
       "Tekstikentät, valikot, liukusäätimet ja laitteiston mediapainikkeet säilyttävät omat hallintansa."
+    ],
+    ["That did not work. Nothing was changed.", "Ei onnistunut. Mitään ei muutettu."],
+    [
+      "That file is not a Vaporwave backup, or it is damaged.",
+      "Tiedosto ei ole Vaporwave-varmuuskopio tai se on vioittunut."
     ],
     ["That picture could not be opened", "Kuvaa ei voitu avata"],
     ["That picture could not be shown", "Kuvaa ei voitu näyttää"],
@@ -115,6 +121,10 @@
     ["The trim start is beyond the playable audio.", "Leikkauksen alku on toistettavan äänen jälkeen."],
     ["Theme", "Teema"],
     ["There are no changes to save.", "Ei tallennettavia muutoksia."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "Näitä on muutettu sekä täällä että varmuuskopiossa. Kaikki muu yhdistetään."
+    ],
     ["This MP3 export is too long.", "Tämä MP3-vienti on liian pitkä."],
     [
       {"parts": [
@@ -200,7 +210,13 @@
       "Käytä äänityspäivälle muotoa VVVV, VVVV-KK tai VVVV-KK-PP."
     ],
     ["Use key and remove conflicting binding", "Käytä näppäintä ja poista ristiriitainen määritys"],
+    ["Use the backup's", "Käytä varmuuskopion"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "Käytä varmuuskopion asetuksia ja luetteloita näiden sijaan."
+    ],
     ["Use the preview playhead", "Käytä esikuuntelun toistokohtaa"],
+    ["Vaporwave Backup", "Vaporwave-varmuuskopio"],
     ["Vaporwave for Windows", "Vaporwave Windowsille"],
     ["Variation", "Muunnelma"],
     ["Version 1.0.0", "Versio 1.0.0"],
@@ -237,6 +253,7 @@
     ["Your Library Is Empty", "Kirjastosi on tyhjä"],
     ["Your Playlists", "Soittolistasi"],
     ["Your changes have not been saved to the audio file.", "Muutoksiasi ei ole tallennettu äänitiedostoon."],
+    ["Your current setup is saved first.", "Nykyiset asetukset tallennetaan ensin."],
     [
       "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
       {"parts": [

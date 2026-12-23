@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "السرعة العادية"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
       "غير مرتبطين: تتحرك السرعة وطبقة الصوت بشكل منفصل. انقر للربط."
@@ -85,6 +86,7 @@
     ["Playlist Order", "ترتيب قوائم التشغيل"],
     ["Playlist artwork updated", "تم تحديث غلاف قائمة التشغيل"],
     ["Playlist deleted", "تم حذف قائمة التشغيل"],
+    ["Playlist picture: {}", "صورة قائمة التشغيل: {}"],
     ["Playlists", "قوائم التشغيل"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -118,6 +120,7 @@
     ["Queue", "قائمة الانتظار"],
     ["Queue and lyrics", "قائمة الانتظار والكلمات"],
     ["Reading file metadata...", "جارٍ قراءة البيانات الوصفية للملف..."],
+    ["Reading your songs. This can take a moment.", "جارٍ قراءة أغانيك. قد يستغرق هذا لحظات."],
     [
       "Reads and writes the app's settings, library cache and playlists.",
       "يقرأ ويكتب إعدادات التطبيق وذاكرة المكتبة المؤقتة وقوائم التشغيل."
@@ -163,6 +166,7 @@
     ["Repeat off", "التكرار متوقف"],
     ["Repeat one", "تكرار أغنية واحدة"],
     ["Repeat the selected region during preview.", "يكرر الجزء المحدد أثناء المعاينة."],
+    ["Replace", "استبدال"],
     ["Rescan", "إعادة الفحص"],
     ["Reset", "إعادة ضبط"],
     [
@@ -174,6 +178,7 @@
     ["Reset {}", "إعادة ضبط {}"],
     ["Resonance", "الرنين"],
     ["Restore", "استعادة"],
+    ["Restore Backup", "استعادة نسخة احتياطية"],
     ["Restore Defaults", "استعادة الافتراضيات"],
     ["Restore FX Studio", "استعادة FX Studio"],
     ["Restore Previous Session", "استعادة الجلسة السابقة"],
@@ -197,6 +202,7 @@
       "يعيد هذا الملف الشخصي إلى حالته عند آخر إغلاق للتطبيق"
     ],
     ["Restore to the original network location", "الاستعادة إلى موقع الشبكة الأصلي"],
+    ["Restore...", "استعادة..."],
     ["Restoring and verifying the track...", "جارٍ استعادة المقطع والتحقق منه..."],
     ["Results for \"{}\"", "نتائج البحث عن \"{}\""],
     ["Return to Editor", "العودة إلى المحرر"],
@@ -228,6 +234,10 @@
     ["Save as MP3", "حفظ بصيغة MP3"],
     ["Save as WAV", "حفظ بصيغة WAV"],
     ["Save current sound as...", "حفظ الصوت الحالي باسم..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "احفظ كل الإعدادات وقوائم التشغيل والمفضلة في ملف تنقله إلى كمبيوتر آخر."
+    ],
     ["Saving...", "جارٍ الحفظ..."],
     ["Scanning your library...", "جارٍ فحص مكتبتك..."],
     ["Scanning your music...", "جارٍ فحص موسيقاك..."],

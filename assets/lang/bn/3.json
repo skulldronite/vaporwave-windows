@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "স্বাভাবিক গতি"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
       "যুক্ত নয়: গতি ও পিচ আলাদাভাবে সরে। যুক্ত করতে ক্লিক করুন।"
@@ -78,6 +79,7 @@
     ["Playlist Order", "প্লেলিস্টের ক্রম"],
     ["Playlist artwork updated", "প্লেলিস্টের কভার আপডেট হয়েছে"],
     ["Playlist deleted", "প্লেলিস্ট মুছে ফেলা হয়েছে"],
+    ["Playlist picture: {}", "প্লেলিস্টের ছবি: {}"],
     ["Playlists", "প্লেলিস্ট"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -111,6 +113,7 @@
     ["Queue", "সারি"],
     ["Queue and lyrics", "সারি ও লিরিক্স"],
     ["Reading file metadata...", "ফাইলের মেটাডেটা পড়া হচ্ছে..."],
+    ["Reading your songs. This can take a moment.", "আপনার গান পড়া হচ্ছে। একটু সময় লাগতে পারে।"],
     [
       "Reads and writes the app's settings, library cache and playlists.",
       "অ্যাপের সেটিংস, লাইব্রেরি ক্যাশ ও প্লেলিস্ট পড়ে ও লেখে।"
@@ -153,6 +156,7 @@
     ["Repeat off", "পুনরাবৃত্তি বন্ধ"],
     ["Repeat one", "একটি গান পুনরাবৃত্তি"],
     ["Repeat the selected region during preview.", "প্রিভিউয়ের সময় নির্বাচিত অংশ পুনরাবৃত্তি করে।"],
+    ["Replace", "প্রতিস্থাপন করুন"],
     ["Rescan", "আবার স্ক্যান করুন"],
     ["Reset", "রিসেট করুন"],
     [
@@ -164,6 +168,7 @@
     ["Reset {}", "{} রিসেট করুন"],
     ["Resonance", "রেজোন্যান্স"],
     ["Restore", "পুনরুদ্ধার করুন"],
+    ["Restore Backup", "ব্যাকআপ পুনরুদ্ধার"],
     ["Restore Defaults", "ডিফল্ট ফিরিয়ে আনুন"],
     ["Restore FX Studio", "FX Studio ফিরিয়ে আনুন"],
     ["Restore Previous Session", "আগের সেশন ফিরিয়ে আনুন"],
@@ -187,6 +192,7 @@
       "এই প্রোফাইলটি অ্যাপ সর্বশেষ বন্ধ করার সময়ের অবস্থায় ফিরিয়ে দেয়"
     ],
     ["Restore to the original network location", "মূল নেটওয়ার্ক স্থানে পুনরুদ্ধার করুন"],
+    ["Restore...", "পুনরুদ্ধার..."],
     ["Restoring and verifying the track...", "ট্র্যাক পুনরুদ্ধার ও যাচাই করা হচ্ছে..."],
     ["Results for \"{}\"", "\"{}\"-এর অনুসন্ধান ফলাফল"],
     ["Return to Editor", "এডিটরে ফিরে যান"],
@@ -218,6 +224,10 @@
     ["Save as MP3", "MP3 হিসেবে সংরক্ষণ করুন"],
     ["Save as WAV", "WAV হিসেবে সংরক্ষণ করুন"],
     ["Save current sound as...", "বর্তমান অডিও এই নামে সংরক্ষণ করুন..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "সব সেটিং, প্লেলিস্ট ও পছন্দ একটি ফাইলে সংরক্ষণ করুন, যা অন্য পিসিতে নেওয়া যায়।"
+    ],
     ["Saving...", "সংরক্ষণ করা হচ্ছে..."],
     ["Scanning your library...", "আপনার লাইব্রেরি স্ক্যান করা হচ্ছে..."],
     ["Scanning your music...", "আপনার সংগীত স্ক্যান করা হচ্ছে..."],

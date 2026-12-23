@@ -38,6 +38,7 @@
     ["Speed", "Hastighet"],
     ["Speed and pitch linked", "Hastighet och tonhöjd länkade"],
     ["Speed and pitch not linked", "Hastighet och tonhöjd inte länkade"],
+    ["Speed preset {}", "Hastighetsförval {}"],
     ["Spotlight", "I rampljuset"],
     ["Start", "Start"],
     ["Stereo", "Stereo"],
@@ -47,6 +48,11 @@
     [
       "Text fields, menus, sliders and hardware media keys keep their controls.",
       "Textfält, menyer, reglage och maskinvarans mediatangenter behåller sina kontroller."
+    ],
+    ["That did not work. Nothing was changed.", "Det gick inte. Inget ändrades."],
+    [
+      "That file is not a Vaporwave backup, or it is damaged.",
+      "Filen är ingen Vaporwave-säkerhetskopia eller så är den skadad."
     ],
     ["That picture could not be opened", "Bilden kunde inte öppnas"],
     ["That picture could not be shown", "Bilden kunde inte visas"],
@@ -109,6 +115,10 @@
     ["The trim start is beyond the playable audio.", "Klippets start ligger bortom det spelbara ljudet."],
     ["Theme", "Tema"],
     ["There are no changes to save.", "Det finns inga ändringar att spara."],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "De här har ändrats både här och i säkerhetskopian. Allt annat slås ihop."
+    ],
     ["This MP3 export is too long.", "Den här MP3-exporten är för lång."],
     [
       {"parts": [
@@ -194,7 +204,13 @@
       "Använd ÅÅÅÅ, ÅÅÅÅ-MM eller ÅÅÅÅ-MM-DD för inspelningsdatum."
     ],
     ["Use key and remove conflicting binding", "Använd tangenten och ta bort den krockande bindningen"],
+    ["Use the backup's", "Använd kopians"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "Använd kopians inställningar och listor i stället för de här."
+    ],
     ["Use the preview playhead", "Använd förhandsvisningens spelposition"],
+    ["Vaporwave Backup", "Vaporwave-säkerhetskopia"],
     ["Vaporwave for Windows", "Vaporwave för Windows"],
     ["Variation", "Variation"],
     ["Version 1.0.0", "Version 1.0.0"],
@@ -234,6 +250,7 @@
     ["Your Library Is Empty", "Ditt bibliotek är tomt"],
     ["Your Playlists", "Dina spellistor"],
     ["Your changes have not been saved to the audio file.", "Dina ändringar har inte sparats i ljudfilen."],
+    ["Your current setup is saved first.", "Dina nuvarande inställningar sparas först."],
     [
       "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
       {"parts": [

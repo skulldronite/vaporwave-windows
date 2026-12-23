@@ -35,6 +35,7 @@
     ["Speed", "গতি"],
     ["Speed and pitch linked", "গতি ও পিচ যুক্ত"],
     ["Speed and pitch not linked", "গতি ও পিচ যুক্ত নয়"],
+    ["Speed preset {}", "গতি প্রিসেট {}"],
     ["Spotlight", "স্পটলাইট"],
     ["Start", "শুরু"],
     ["Stereo", "স্টেরিও"],
@@ -45,6 +46,8 @@
       "Text fields, menus, sliders and hardware media keys keep their controls.",
       "টেক্সট ফিল্ড, মেনু, স্লাইডার ও হার্ডওয়্যার মিডিয়া কী নিজেদের নিয়ন্ত্রণ নিজেদের কাছেই রাখে।"
     ],
+    ["That did not work. Nothing was changed.", "কাজটি হয়নি। কিছুই বদলায়নি।"],
+    ["That file is not a Vaporwave backup, or it is damaged.", "ফাইলটি Vaporwave ব্যাকআপ নয়, অথবা এটি ক্ষতিগ্রস্ত।"],
     ["That picture could not be opened", "সেই ছবিটি খোলা যায়নি"],
     ["That picture could not be shown", "সেই ছবিটি দেখানো যায়নি"],
     ["That song is no longer in the library", "সেই গানটি আর আপনার লাইব্রেরিতে নেই"],
@@ -106,6 +109,10 @@
     ["The trim start is beyond the playable audio.", "ট্রিমের শুরুর বিন্দু চালানোযোগ্য অডিওর সীমার বাইরে।"],
     ["Theme", "থিম"],
     ["There are no changes to save.", "সংরক্ষণ করার মতো কোনো পরিবর্তন নেই।"],
+    [
+      "These were changed both here and in the backup. Everything else is combined.",
+      "এগুলো এখানে এবং ব্যাকআপে, দুই জায়গাতেই বদলানো হয়েছে। বাকি সব একত্র করা হবে।"
+    ],
     ["This MP3 export is too long.", "এই MP3 এক্সপোর্টটি খুব দীর্ঘ।"],
     [
       {"parts": [
@@ -188,7 +195,13 @@
       "রেকর্ডিংয়ের তারিখের জন্য YYYY, YYYY-MM বা YYYY-MM-DD ব্যবহার করুন।"
     ],
     ["Use key and remove conflicting binding", "কী ব্যবহার করুন এবং সংঘর্ষপূর্ণ বরাদ্দ সরান"],
+    ["Use the backup's", "ব্যাকআপেরটি নিন"],
+    [
+      "Use the backup's settings and lists instead of the ones here.",
+      "এখানকার বদলে ব্যাকআপের সেটিংস ও তালিকা ব্যবহার করুন।"
+    ],
     ["Use the preview playhead", "প্রিভিউয়ের অবস্থান ব্যবহার করুন"],
+    ["Vaporwave Backup", "Vaporwave ব্যাকআপ"],
     ["Vaporwave for Windows", "Windows-এর জন্য Vaporwave"],
     ["Variation", "বৈচিত্র্য"],
     ["Version 1.0.0", "সংস্করণ ১.০.০"],
@@ -228,6 +241,7 @@
     ["Your Library Is Empty", "আপনার লাইব্রেরি খালি"],
     ["Your Playlists", "আপনার প্লেলিস্ট"],
     ["Your changes have not been saved to the audio file.", "আপনার পরিবর্তন অডিও ফাইলে সংরক্ষিত হয়নি।"],
+    ["Your current setup is saved first.", "আগে আপনার বর্তমান সেটআপ সংরক্ষণ করা হয়।"],
     [
       "Your settings file is in use by another program, so changes will not be saved. Restart Vaporwave to try again.",
       {"parts": [

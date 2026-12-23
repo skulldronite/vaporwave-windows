@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "عام رفتار"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
       "غیر جڑے ہوئے: رفتار اور پچ الگ الگ حرکت کرتی ہیں۔ جوڑنے کے لیے کلک کریں۔"
@@ -84,6 +85,7 @@
     ["Playlist Order", "پلے لسٹس کی ترتیب"],
     ["Playlist artwork updated", "پلے لسٹ کا کور اپ ڈیٹ ہو گیا"],
     ["Playlist deleted", "پلے لسٹ حذف ہو گئی"],
+    ["Playlist picture: {}", "پلے لسٹ تصویر: {}"],
     ["Playlists", "پلے لسٹس"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -120,6 +122,7 @@
     ["Queue", "قطار"],
     ["Queue and lyrics", "قطار اور بول"],
     ["Reading file metadata...", "فائل کا میٹا ڈیٹا پڑھا جا رہا ہے..."],
+    ["Reading your songs. This can take a moment.", "آپ کے گانے پڑھے جا رہے ہیں۔ کچھ وقت لگ سکتا ہے۔"],
     [
       "Reads and writes the app's settings, library cache and playlists.",
       "ایپ کی سیٹنگز، لائبریری کیش اور پلے لسٹس پڑھتا اور لکھتا ہے۔"
@@ -162,6 +165,7 @@
     ["Repeat off", "دہرانا بند"],
     ["Repeat one", "ایک گانا دہرائیں"],
     ["Repeat the selected region during preview.", "پیش نظارہ کے دوران منتخب حصے کو دہراتا ہے۔"],
+    ["Replace", "تبدیل کریں"],
     ["Rescan", "دوبارہ اسکین کریں"],
     ["Reset", "ری سیٹ کریں"],
     [
@@ -173,6 +177,7 @@
     ["Reset {}", "{} ری سیٹ کریں"],
     ["Resonance", "ریزوننس"],
     ["Restore", "بحال کریں"],
+    ["Restore Backup", "بیک اپ بحال کریں"],
     ["Restore Defaults", "ڈیفالٹس بحال کریں"],
     ["Restore FX Studio", "FX Studio بحال کریں"],
     ["Restore Previous Session", "پچھلا سیشن بحال کریں"],
@@ -196,6 +201,7 @@
       "اس پروفائل کو اس حالت میں لوٹاتا ہے جس میں ایپ آخری بار بند ہوئی تھی"
     ],
     ["Restore to the original network location", "اصل نیٹ ورک مقام پر بحال کریں"],
+    ["Restore...", "بحال کریں..."],
     ["Restoring and verifying the track...", "ٹریک بحال اور تصدیق کیا جا رہا ہے..."],
     ["Results for \"{}\"", "\"{}\" کے تلاش کے نتائج"],
     ["Return to Editor", "ایڈیٹر پر واپس"],
@@ -227,6 +233,10 @@
     ["Save as MP3", "MP3 کے طور پر محفوظ کریں"],
     ["Save as WAV", "WAV کے طور پر محفوظ کریں"],
     ["Save current sound as...", "موجودہ آڈیو بطور محفوظ کریں..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "تمام سیٹنگز، پلے لسٹس اور پسندیدہ ایک فائل میں محفوظ کریں جسے دوسرے PC پر لے جا سکیں۔"
+    ],
     ["Saving...", "محفوظ ہو رہا ہے..."],
     ["Scanning your library...", "آپ کی لائبریری اسکین ہو رہی ہے..."],
     ["Scanning your music...", "آپ کی موسیقی اسکین ہو رہی ہے..."],

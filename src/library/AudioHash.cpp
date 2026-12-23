@@ -90,9 +90,8 @@ bool Is(const std::vector<uint8_t>& bytes, size_t at, const char* text, size_t n
          std::equal(text, text + n, bytes.begin() + static_cast<ptrdiff_t>(at));
 }
 // Ogg: the header packets (tags included) sit on pages whose granule position is 0, and audio
-    starts
-// on a fresh page. Only the bodies of the later pages are the audio; page numbers change on a
-    retag.
+// starts on a fresh page. Only the bodies of the later pages are the audio; page numbers change
+// on a retag.
 void AddOggAudio(Payload& p) {
   uint64_t at = 0;
   while (at < p.size) {

@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Dekodiert AAC- und M4A-Dateien mit den in Windows enthaltenen Codecs."
+    ],
+    ["Decodes Ogg Vorbis files.", "Dekodiert Ogg-Vorbis-Dateien."],
+    ["Default", "Standard"],
     ["Default ({})", "Standard ({})"],
     ["Default Player", "Standard-Player"],
     ["Delete", "Löschen"],
@@ -61,6 +67,7 @@
     ["Equaliser", "Equalizer"],
     ["Equaliser band {} Hz", "Equalizer-Band {} Hz"],
     ["Equaliser on", "Equalizer an"],
+    ["Equaliser preset: {}", "Equalizer-Voreinstellung: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "Jede Datei wird erneut gelesen. Bei großen Bibliotheken kann das eine Minute dauern."
@@ -156,9 +163,15 @@
     ["Jump to {}", "Zu {} springen"],
     ["Keep Editing", "Weiter bearbeiten"],
     ["Keep Your Processed Audio", "Verarbeitetes Audio behalten"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "Beides behalten. Geänderte Einstellungen haben Vorrang vor Standards, Listen werden vereint."
+    ],
+    ["Keep this PC's", "Von diesem PC behalten"],
     ["Keep {}", "{} behalten"],
     ["Key {}", "Taste {}"],
     ["Keyboard", "Tastatur"],
+    ["Keyboard shortcut: {}", "Tastenkürzel: {}"],
     ["LIBRARY", "BIBLIOTHEK"],
     ["Language", "Sprache"],
     ["Last Copy", "Letzte Kopie"],
@@ -198,6 +211,7 @@
     ["Measuring...", "Messe ..."],
     ["Mellow", "Mellow"],
     ["Menu", "Menü"],
+    ["Merge", "Zusammenführen"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "Die Prüfung zur Metadaten-Erhaltung ist fehlgeschlagen. Das Original wurde nicht verändert."
@@ -266,7 +280,6 @@
     ["No network tracks are waiting to be restored.", "Es warten keine Netzwerktitel auf die Wiederherstellung."],
     ["No playable audio files found", "Keine abspielbaren Audiodateien gefunden"],
     ["No playlists yet", "Noch keine Playlists"],
-    ["Normal", "Normal"],
-    ["Normal Speed", "Normale Geschwindigkeit"]
+    ["Normal", "Normal"]
   ]
 }

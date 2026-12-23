@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Декодирует файлы AAC и M4A с помощью кодеков, входящих в Windows."
+    ],
+    ["Decodes Ogg Vorbis files.", "Декодирует файлы Ogg Vorbis."],
+    ["Default", "По умолчанию"],
     ["Default ({})", "По умолчанию ({})"],
     ["Default Player", "Плеер по умолчанию"],
     ["Delete", "Удалить"],
@@ -67,6 +73,7 @@
     ["Equaliser", "Эквалайзер"],
     ["Equaliser band {} Hz", "Полоса эквалайзера {} Гц"],
     ["Equaliser on", "Эквалайзер включён"],
+    ["Equaliser preset: {}", "Пресет эквалайзера: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "Каждый файл читается заново. Для больших медиатек это может занять минуту."
@@ -162,9 +169,15 @@
     ["Jump to {}", "Перейти к «{}»"],
     ["Keep Editing", "Продолжить редактирование"],
     ["Keep Your Processed Audio", "Сохранить обработанное аудио"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "Оставить оба набора. Изменённые настройки важнее стандартных, списки объединяются."
+    ],
+    ["Keep this PC's", "Оставить с этого ПК"],
     ["Keep {}", "Оставить {}"],
     ["Key {}", "Клавиша {}"],
     ["Keyboard", "Клавиатура"],
+    ["Keyboard shortcut: {}", "Сочетание клавиш: {}"],
     ["LIBRARY", "МЕДИАТЕКА"],
     ["Language", "Язык"],
     ["Last Copy", "Последняя копия"],
@@ -204,6 +217,7 @@
     ["Measuring...", "Измерение..."],
     ["Mellow", "Мягкий"],
     ["Menu", "Меню"],
+    ["Merge", "Объединить"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "Не удалась проверка сохранности метаданных. Оригинал не изменён."
@@ -263,7 +277,6 @@
     ["No network tracks are waiting to be restored.", "Нет сетевых треков, ожидающих восстановления."],
     ["No playable audio files found", "Воспроизводимые аудиофайлы не найдены"],
     ["No playlists yet", "Пока нет плейлистов"],
-    ["Normal", "Обычный"],
-    ["Normal Speed", "Обычная скорость"]
+    ["Normal", "Обычный"]
   ]
 }

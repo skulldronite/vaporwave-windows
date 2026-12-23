@@ -80,8 +80,14 @@
     ["Back", "Vissza"],
     ["Back / Cancel", "Vissza / Mégse"],
     ["Back 5 seconds", "Vissza 5 másodpercet"],
+    ["Back Up...", "Mentés..."],
     ["Back to Queue", "Vissza a sorhoz"],
+    ["Backing Up", "Mentés folyamatban"],
     ["Backspace", "Backspace"],
+    ["Backup", "Biztonsági mentés"],
+    ["Backup restored.", "A mentés visszaállítva."],
+    ["Backup restored. Songs not found on this PC: {}", "A mentés visszaállítva. Ezen a gépen nem talált számok: {}"],
+    ["Backup saved.", "A mentés elkészült."],
     ["Bars", "Oszlopok"],
     ["Bass Boost", "Mélyhangemelés"],
     ["Blend Width", "Keverési szélesség"],
@@ -130,6 +136,7 @@
     ["Choose Mellow or Slowed", "Válaszd a Mellow vagy a Lassított beállítást"],
     ["Choose Rush or Nightcore", "Válaszd a Rush vagy a Nightcore beállítást"],
     ["Choose Vaporwave for audio files in Windows.", "Válaszd a Vaporwave-et a Windows hangfájljaihoz."],
+    ["Choose What to Keep", "Mit tartson meg"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -202,6 +209,7 @@
     ["Content", "Tartalom"],
     ["Context Menu", "Helyi menü"],
     ["Controller", "Vezérlő"],
+    ["Controller button: {}", "Vezérlőgomb: {}"],
     ["Controller buttons saved", "A vezérlő gombjai mentve"],
     ["Copy Path", "Elérési út másolása"],
     [
@@ -276,6 +284,11 @@
       "Az eredeti helyre nem sikerült visszaállítani. Semmi sem lett felülírva."
     ],
     ["Could not save metadata to the new copy.", "A metaadatokat nem sikerült elmenteni az új másolatba."],
+    ["Could not save the backup there.", "Oda nem sikerült menteni."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "Előbb nem sikerült menteni a jelenlegi beállítást. Semmi sem változott."
+    ],
     ["Could not save the working copy.", "A munkamásolatot nem sikerült elmenteni."],
     ["Could not seek to the source start.", "Nem sikerült a forrás elejére ugrani."],
     ["Could not seek to the trim start.", "Nem sikerült a vágás elejére ugrani."],
@@ -300,12 +313,6 @@
     ["Customize Controller", "Vezérlő testreszabása"],
     ["Customize Shortcuts", "Gyorsbillentyűk testreszabása"],
     ["Dark", "Sötét"],
-    ["Date Added", "Hozzáadás dátuma"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "A Windowsban található kodekekkel dekódolja az AAC- és M4A-fájlokat."
-    ],
-    ["Decodes Ogg Vorbis files.", "Az Ogg Vorbis fájlokat dekódolja."],
-    ["Default", "Alapértelmezett"]
+    ["Date Added", "Hozzáadás dátuma"]
   ]
 }

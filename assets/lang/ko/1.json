@@ -68,8 +68,14 @@
     ["Back", "뒤로"],
     ["Back / Cancel", "뒤로 / 취소"],
     ["Back 5 seconds", "5초 뒤로"],
+    ["Back Up...", "백업..."],
     ["Back to Queue", "대기열로 돌아가기"],
+    ["Backing Up", "백업 중"],
     ["Backspace", "Backspace"],
+    ["Backup", "백업"],
+    ["Backup restored.", "백업을 복원했습니다."],
+    ["Backup restored. Songs not found on this PC: {}", "백업을 복원했습니다. 이 PC에서 찾지 못한 노래: {}"],
+    ["Backup saved.", "백업을 저장했습니다."],
     ["Bars", "막대"],
     ["Bass Boost", "저음 강화"],
     ["Blend Width", "혼합 폭"],
@@ -106,6 +112,7 @@
     ["Choose Mellow or Slowed", "Mellow 또는 느리게 선택"],
     ["Choose Rush or Nightcore", "Rush 또는 Nightcore 선택"],
     ["Choose Vaporwave for audio files in Windows.", "Windows의 오디오 파일에 Vaporwave를 선택하세요."],
+    ["Choose What to Keep", "유지할 항목 선택"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -156,6 +163,7 @@
     ["Content", "콘텐츠"],
     ["Context Menu", "바로 가기 메뉴"],
     ["Controller", "컨트롤러"],
+    ["Controller button: {}", "컨트롤러 버튼: {}"],
     ["Controller buttons saved", "컨트롤러 버튼을 저장했습니다"],
     ["Copy Path", "경로 복사"],
     [
@@ -220,6 +228,8 @@
     ["Could not reopen the source audio.", "원본 오디오를 다시 열 수 없습니다."],
     ["Could not restore to the original location. Nothing was overwritten.", "원래 위치로 복원할 수 없습니다. 덮어쓴 항목은 없습니다."],
     ["Could not save metadata to the new copy.", "새 사본에 메타데이터를 저장할 수 없습니다."],
+    ["Could not save the backup there.", "그곳에 백업을 저장할 수 없습니다."],
+    ["Could not save the current setup first. Nothing was changed.", "현재 설정을 먼저 저장하지 못했습니다. 아무것도 바뀌지 않았습니다."],
     ["Could not save the working copy.", "작업 사본을 저장할 수 없습니다."],
     ["Could not seek to the source start.", "원본의 시작 위치로 이동할 수 없습니다."],
     ["Could not seek to the trim start.", "자르기 시작 위치로 이동할 수 없습니다."],
@@ -238,9 +248,6 @@
     ["Customize Controller", "컨트롤러 사용자 지정"],
     ["Customize Shortcuts", "바로 가기 사용자 지정"],
     ["Dark", "어둡게"],
-    ["Date Added", "추가한 날짜"],
-    ["Decodes AAC and M4A files with the codecs that are part of Windows.", "Windows에 포함된 코덱으로 AAC 및 M4A 파일을 디코딩합니다."],
-    ["Decodes Ogg Vorbis files.", "Ogg Vorbis 파일을 디코딩합니다."],
-    ["Default", "기본값"]
+    ["Date Added", "추가한 날짜"]
   ]
 }

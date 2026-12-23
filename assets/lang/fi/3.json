@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal Speed", "Normaali nopeus"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
       "Ei yhdistetty: nopeus ja äänenkorkeus liikkuvat erikseen. Yhdistä napsauttamalla."
@@ -84,6 +85,7 @@
     ["Playlist Order", "Soittolistan järjestys"],
     ["Playlist artwork updated", "Soittolistan kansi päivitetty"],
     ["Playlist deleted", "Soittolista poistettu"],
+    ["Playlist picture: {}", "Soittolistan kuva: {}"],
     ["Playlists", "Soittolistat"],
     [
       "Plays sound through your audio device and decodes MP3, FLAC and WAV.",
@@ -117,6 +119,7 @@
     ["Queue", "Jono"],
     ["Queue and lyrics", "Jono ja sanoitukset"],
     ["Reading file metadata...", "Luetaan tiedoston metatietoja..."],
+    ["Reading your songs. This can take a moment.", "Luetaan kappaleita. Tämä voi kestää hetken."],
     [
       "Reads and writes the app's settings, library cache and playlists.",
       "Lukee ja kirjoittaa sovelluksen asetukset, kirjastovälimuistin ja soittolistat."
@@ -162,6 +165,7 @@
     ["Repeat off", "Toisto pois"],
     ["Repeat one", "Toista yksi uudelleen"],
     ["Repeat the selected region during preview.", "Toistaa valitun alueen uudelleen esikuuntelun aikana."],
+    ["Replace", "Korvaa"],
     ["Rescan", "Skannaa uudelleen"],
     ["Reset", "Palauta"],
     [
@@ -173,6 +177,7 @@
     ["Reset {}", "Palauta {}"],
     ["Resonance", "Resonanssi"],
     ["Restore", "Palauta"],
+    ["Restore Backup", "Palauta varmuuskopio"],
     ["Restore Defaults", "Palauta oletukset"],
     ["Restore FX Studio", "Palauta FX Studio"],
     ["Restore Previous Session", "Palauta edellinen istunto"],
@@ -199,6 +204,7 @@
       "Palauttaa tämän profiilin sellaiseksi kuin se oli sovelluksen viimeksi sulkeuduttua"
     ],
     ["Restore to the original network location", "Palauta alkuperäiseen verkkosijaintiin"],
+    ["Restore...", "Palauta..."],
     ["Restoring and verifying the track...", "Palautetaan ja vahvistetaan kappaletta..."],
     ["Results for \"{}\"", "Tulokset haulle \"{}\""],
     ["Return to Editor", "Takaisin muokkaimeen"],
@@ -230,6 +236,10 @@
     ["Save as MP3", "Tallenna MP3-muodossa"],
     ["Save as WAV", "Tallenna WAV-muodossa"],
     ["Save current sound as...", "Tallenna nykyinen ääni nimellä..."],
+    [
+      "Save every setting, playlist and favourite to a file you can take to another PC.",
+      "Tallenna asetukset, soittolistat ja suosikit tiedostoon, jonka voit viedä toiselle tietokoneelle."
+    ],
     ["Saving...", "Tallennetaan..."],
     ["Scanning your library...", "Skannataan kirjastoasi..."],
     ["Scanning your music...", "Skannataan musiikkiasi..."],

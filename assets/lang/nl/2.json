@@ -1,5 +1,11 @@
 {
   "strings": [
+    [
+      "Decodes AAC and M4A files with the codecs that are part of Windows.",
+      "Decodeert AAC- en M4A-bestanden met de codecs die deel uitmaken van Windows."
+    ],
+    ["Decodes Ogg Vorbis files.", "Decodeert Ogg Vorbis-bestanden."],
+    ["Default", "Standaard"],
     ["Default ({})", "Standaard ({})"],
     ["Default Player", "Standaardspeler"],
     ["Delete", "Verwijderen"],
@@ -58,6 +64,7 @@
     ["Equaliser", "Equalizer"],
     ["Equaliser band {} Hz", "Equalizerband {} Hz"],
     ["Equaliser on", "Equalizer aan"],
+    ["Equaliser preset: {}", "Equalizervoorinstelling: {}"],
     [
       "Every file is read again. This can take a minute for big libraries.",
       "Elk bestand wordt opnieuw gelezen. Bij grote bibliotheken kan dit een minuut duren."
@@ -150,9 +157,15 @@
     ["Jump to {}", "Ga naar {}"],
     ["Keep Editing", "Blijven bewerken"],
     ["Keep Your Processed Audio", "Je verwerkte audio behouden"],
+    [
+      "Keep both. Changed settings win over defaults, and lists are combined.",
+      "Beide houden. Gewijzigde instellingen gaan voor standaardwaarden en lijsten worden samengevoegd."
+    ],
+    ["Keep this PC's", "Die van deze pc houden"],
     ["Keep {}", "{} behouden"],
     ["Key {}", "Toets {}"],
     ["Keyboard", "Toetsenbord"],
+    ["Keyboard shortcut: {}", "Sneltoets: {}"],
     ["LIBRARY", "BIBLIOTHEEK"],
     ["Language", "Taal"],
     ["Last Copy", "Laatste kopie"],
@@ -189,6 +202,7 @@
     ["Measuring...", "Meten..."],
     ["Mellow", "Mellow"],
     ["Menu", "Menu"],
+    ["Merge", "Samenvoegen"],
     [
       "Metadata preservation check failed. The original has not been changed.",
       "De controle op behoud van metagegevens is mislukt. Het origineel is niet gewijzigd."
@@ -248,7 +262,6 @@
     ["No network tracks are waiting to be restored.", "Er wachten geen netwerknummers op herstel."],
     ["No playable audio files found", "Geen afspeelbare audiobestanden gevonden"],
     ["No playlists yet", "Nog geen afspeellijsten"],
-    ["Normal", "Normaal"],
-    ["Normal Speed", "Normale snelheid"]
+    ["Normal", "Normaal"]
   ]
 }

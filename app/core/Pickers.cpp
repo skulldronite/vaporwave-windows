@@ -12,6 +12,33 @@
 #include <utility>
 
 namespace cr {
+std::wstring PickBackupFile(HWND owner, bool save) {
+  // Tests set VW_TESTBACKUP to a file, which is used instead of showing the dialog.
+  if (auto test = vw::GetEnvVar(L"VW_TESTBACKUP"); test && !test->empty()) return *test;
+  Microsoft::WRL::ComPtr<IFileDialog> dialog;
+  if (FAILED(CoCreateInstance(save ? CLSID_FileSaveDialog : CLSID_FileOpenDialog, nullptr,
+                              CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&dialog))))
+    return {};
+  const std::wstring kind = Tr(L"Vaporwave Backup");
+  const std::wstring all = Tr(L"All files");
+  COMDLG_FILTERSPEC filters[] = {{kind.c_str(), L"*.xml"}, {all.c_str(), L"*.*"}};
+  dialog->SetFileTypes(2, filters);
+  dialog->SetDefaultExtension(L"xml");
+  if (save) dialog->SetFileName(L"Vaporwave Backup.xml");
+  DWORD options = 0;
+  if (FAILED(dialog->GetOptions(&options))) return {};
+  dialog->SetOptions(options | DWORD{FOS_FORCEFILESYSTEM} | DWORD{FOS_NOCHANGEDIR} |
+                     (save ? DWORD{FOS_OVERWRITEPROMPT} : DWORD{FOS_FILEMUSTEXIST}));
+  if (FAILED(dialog->Show(owner))) return {};
+  Microsoft::WRL::ComPtr<IShellItem> item;
+  if (FAILED(dialog->GetResult(&item))) return {};
+  PWSTR path = nullptr;
+  if (FAILED(item->GetDisplayName(SIGDN_FILESYSPATH, &path))) return {};
+  std::wstring result(path);
+  CoTaskMemFree(path);
+  return result;
+}
+
 std::wstring PickAudioDestination(HWND owner, const std::wstring& name,
                                   const wchar_t* extension) {
   Microsoft::WRL::ComPtr<IFileSaveDialog> dialog;

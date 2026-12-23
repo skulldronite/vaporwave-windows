@@ -86,8 +86,14 @@
     ["Back", "Terug"],
     ["Back / Cancel", "Terug / Annuleren"],
     ["Back 5 seconds", "5 seconden terug"],
+    ["Back Up...", "Back-up maken..."],
     ["Back to Queue", "Terug naar wachtrij"],
+    ["Backing Up", "Back-up maken"],
     ["Backspace", "Backspace"],
+    ["Backup", "Back-up"],
+    ["Backup restored.", "Back-up teruggezet."],
+    ["Backup restored. Songs not found on this PC: {}", "Back-up teruggezet. Niet op deze pc gevonden nummers: {}"],
+    ["Backup saved.", "Back-up opgeslagen."],
     ["Bars", "Balken"],
     ["Bass Boost", "Basversterking"],
     ["Blend Width", "Mengbreedte"],
@@ -136,6 +142,7 @@
     ["Choose Mellow or Slowed", "Kies Mellow of Vertraagd"],
     ["Choose Rush or Nightcore", "Kies Rush of Nightcore"],
     ["Choose Vaporwave for audio files in Windows.", "Kies Vaporwave voor audiobestanden in Windows."],
+    ["Choose What to Keep", "Kies wat je bewaart"],
     [
       {"parts": [
         "Choose a command, then press the button you want for it. If that button already has a job, the two ",
@@ -201,6 +208,7 @@
     ["Content", "Inhoud"],
     ["Context Menu", "Contextmenu"],
     ["Controller", "Controller"],
+    ["Controller button: {}", "Controllerknop: {}"],
     ["Controller buttons saved", "Controllerknoppen opgeslagen"],
     ["Copy Path", "Pad kopiëren"],
     [
@@ -275,6 +283,11 @@
       "Kon niet herstellen naar de oorspronkelijke locatie. Er is niets overschreven."
     ],
     ["Could not save metadata to the new copy.", "Kon de metagegevens niet opslaan in de nieuwe kopie."],
+    ["Could not save the backup there.", "De back-up kon daar niet worden opgeslagen."],
+    [
+      "Could not save the current setup first. Nothing was changed.",
+      "De huidige instellingen konden niet eerst worden opgeslagen. Er is niets gewijzigd."
+    ],
     ["Could not save the working copy.", "Kon de werkkopie niet opslaan."],
     ["Could not seek to the source start.", "Kon niet naar het begin van de bron zoeken."],
     ["Could not seek to the trim start.", "Kon niet naar het begin van de knip zoeken."],
@@ -299,12 +312,6 @@
     ["Customize Controller", "Controller aanpassen"],
     ["Customize Shortcuts", "Sneltoetsen aanpassen"],
     ["Dark", "Donker"],
-    ["Date Added", "Datum toegevoegd"],
-    [
-      "Decodes AAC and M4A files with the codecs that are part of Windows.",
-      "Decodeert AAC- en M4A-bestanden met de codecs die deel uitmaken van Windows."
-    ],
-    ["Decodes Ogg Vorbis files.", "Decodeert Ogg Vorbis-bestanden."],
-    ["Default", "Standaard"]
+    ["Date Added", "Datum toegevoegd"]
   ]
 }
