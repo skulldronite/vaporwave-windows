@@ -133,5 +133,30 @@
     "path": "third_party/stb/LICENSE",
     "url": "https://raw.githubusercontent.com/nothings/stb/6b5799bae8a1fe3792691ef4b72ae26434c3e799/LICENSE",
     "sha256": "eb36e45c704dd0b59730115523e089b051852625b4db0a6fe76c991900af20e7"
+  },
+  {
+    "path": "third_party/signalsmith-stretch/signalsmith-stretch.h",
+    "url": "https://raw.githubusercontent.com/Signalsmith-Audio/signalsmith-stretch/1.4.0/signalsmith-stretch.h",
+    "sha256": "1188667959ac19dd40c0a6abbce694e44705615ec4f0e8db8af0f1cfb4c5dea7"
+  },
+  {
+    "path": "third_party/signalsmith-stretch/LICENSE.txt",
+    "url": "https://raw.githubusercontent.com/Signalsmith-Audio/signalsmith-stretch/1.4.0/LICENSE.txt",
+    "sha256": "ee2ef82481ffb445ecdd4b3a4c1f82c0cddb2da8fe39d8e8dc384fffb3e7f06f"
+  },
+  {
+    "path": "third_party/flac-1.5.0.tar.xz",
+    "url": "https://github.com/xiph/flac/releases/download/1.5.0/flac-1.5.0.tar.xz",
+    "sha256": "f2c1c76592a82ffff8413ba3c4a1299b6c7ab06c734dee03fd88630485c2b920"
+  },
+  {
+    "path": "third_party/lame-4.1.tar.gz",
+    "url": "https://downloads.sourceforge.net/project/lame/lame/4.1/lame-4.1.tar.gz",
+    "sha256": "9e429838b6f7d222c1c8b13aba22adf51a3dbb5e85ef835a1a9dc3d17967bb11"
+  },
+  {
+    "path": "third_party/taglib-2.3.2.tar.gz",
+    "url": "https://taglib.org/releases/taglib-2.3.2.tar.gz",
+    "sha256": "3ca2d8afaa7f1cf7f6ed10e511ebc368bfacd6dcaa3dbfa690b89e502e8963dc"
   }
 ]
