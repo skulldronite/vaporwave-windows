@@ -102,6 +102,11 @@ class UserData {
     m_dirty = true;
     m_dirtySince = nowMs();
   }
+  // Writes now and never again this session: a restored backup must survive the shutdown save.
+  void saveAndFreeze() {
+    save();
+    m_saveBlocked = true;
+  }
   // Call every frame; writes the file ~1.5 s after the last change.
   void flushIfDue();
 

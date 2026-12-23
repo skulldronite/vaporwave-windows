@@ -72,6 +72,7 @@ int Run(std::string_view selected) {
     std::span<const Case> (*cases)() = nullptr;
   };
   const Suite suites[] = {{.name = "queue", .cases = QueueCases},
+                          {.name = "backup", .cases = BackupCases},
                           {.name = "userdata", .cases = UserDataCases},
                           {.name = "library", .cases = LibraryCases},
                           {.name = "text-lyrics", .cases = TextLyricsCases},

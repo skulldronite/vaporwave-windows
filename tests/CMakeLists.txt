@@ -4,6 +4,7 @@ add_executable(
   TestMain.cpp
   TestSupport.cpp
   QueueTests.cpp
+  BackupTests.cpp
   UserDataTests.cpp
   VisualizerPersistenceTests.cpp
   LibraryTests.cpp

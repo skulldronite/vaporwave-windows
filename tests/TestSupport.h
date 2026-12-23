@@ -25,6 +25,7 @@ std::string ReadText(const std::filesystem::path& path);
 std::filesystem::path TestPath(std::string_view name);
 
 std::span<const Case> QueueCases();
+std::span<const Case> BackupCases();
 std::span<const Case> UserDataCases();
 std::span<const Case> LibraryCases();
 std::span<const Case> TextLyricsCases();

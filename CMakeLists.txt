@@ -55,6 +55,7 @@ target_link_libraries(
          shlwapi
          winmm
          windowsapp
+         xmllite
   PRIVATE vw_stb_vorbis tag bcrypt vw_lame FLAC)
 
 # ----------------------------------------
