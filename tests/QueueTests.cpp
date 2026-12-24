@@ -192,6 +192,51 @@ void EveryMovePreservesCurrent() {
       }
 }
 
+std::set<uint64_t> Upcoming(const PlaybackQueue& queue) {
+  std::set<uint64_t> result;
+  for (int i = queue.current() + 1; i < queue.size(); ++i)
+    result.insert(queue.items()[static_cast<size_t>(i)].uid);
+  return result;
+}
+
+void ShuffleToggleNeverBringsBackHeardTracks() {
+  for (uint32_t seed = 1; seed <= 32; ++seed) {
+    PlaybackQueue queue(seed);
+    queue.setShuffle(true);
+    queue.setQueue({1, 2, 3, 4, 5, 6, 7, 8}, 0);
+    queue.setRepeat(RepeatMode::Off);
+    std::vector<uint64_t> heard{CurrentUid(queue)};
+    for (int i = 0; i < 3; ++i) {
+      Check(queue.next(), "shuffled queue advances");
+      heard.push_back(CurrentUid(queue));
+    }
+    queue.setShuffle(false);
+    queue.setShuffle(true);
+    Check(queue.current() == 3 && CurrentUid(queue) == heard.back(), "current track keeps playing");
+    for (size_t i = 0; i < heard.size(); ++i)
+      Check(queue.items()[i].uid == heard[i], "heard tracks stay behind in the order heard");
+    for (uint64_t const uid : heard)
+      Check(!Upcoming(queue).contains(uid), "a heard track is not queued again");
+    Check(Upcoming(queue).size() == 4, "every unheard track is still to come");
+    queue.setQueue({1, 2, 3, 4, 5, 6, 7, 8}, 0);
+    Check(Upcoming(queue).size() == 7, "a newly chosen list starts fresh");
+  }
+}
+
+void RepeatAllPlaysJumpedOverTracksBeforeRepeating() {
+  PlaybackQueue queue(6);
+  queue.setShuffle(true);
+  queue.setQueue({1, 2, 3, 4, 5}, 0);
+  std::set<uint64_t> heard{CurrentUid(queue)};
+  Check(queue.jumpTo(4), "jump to the last track");
+  heard.insert(CurrentUid(queue));
+  for (int i = 0; i < 3; ++i) {
+    Check(queue.next(), "repeat all continues");
+    Check(heard.insert(CurrentUid(queue)).second, "jumped over tracks come before any repeat");
+  }
+  Check(queue.next() && Upcoming(queue).size() == 4, "then a new round starts");
+}
+
 }  // namespace
 
 std::span<const Case> QueueCases() {
@@ -203,7 +248,9 @@ std::span<const Case> QueueCases() {
       {.name = "shuffle-near-end", .run = ShuffleNearTheEndStillShufflesEverything},
       {.name = "user-queue-order", .run = UserQueueOrdering},
       {.name = "reorder-remove", .run = ReorderAndRemovalPreserveOccurrence},
-      {.name = "all-move-directions", .run = EveryMovePreservesCurrent}};
+      {.name = "all-move-directions", .run = EveryMovePreservesCurrent},
+      {.name = "shuffle-memory", .run = ShuffleToggleNeverBringsBackHeardTracks},
+      {.name = "shuffle-rounds", .run = RepeatAllPlaysJumpedOverTracksBeforeRepeating}};
   return cases;
 }
 
