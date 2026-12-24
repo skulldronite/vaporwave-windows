@@ -81,6 +81,8 @@ void SettingsPage::buildShortcuts() {
       std::make_shared<Pills>(std::vector<std::wstring>{Tr(L"Keyboard"), Tr(L"Controller")},
                               [this](int pick) { m_controlsChoice = pick; });
   card->add(m_controlsPills);
+  m_controlsPills->last()->navRight = m_controlsEdit;
+  m_controlsEdit->navLeft = m_controlsPills->last();
   m_shortcutGrid = std::make_shared<TileGrid>();
   m_shortcutGrid->minColumnWidth = 280;
   m_shortcutGrid->maxColumns = 2;

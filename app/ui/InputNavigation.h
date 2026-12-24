@@ -22,7 +22,6 @@ enum class PadAction : uint8_t {
   Previous,
   Next,
   Player,
-  PauseAnywhere,
   VolumeDown,
   VolumeUp,
   Mute,

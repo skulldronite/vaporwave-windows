@@ -282,7 +282,7 @@ void Window::render() {
     for (auto& edit : m_edits)
       edit.second->place();
   // Layout and scrolling can move a different item under a stationary pointer.
-  if (m_trackingClient && m_capture == nullptr) {
+  if (m_trackingClient && !m_touchPointer && m_capture == nullptr) {
     Widget* const under = topWidgetAt(m_lastPointer);
     if (under != m_hover) {
       hideTip();

@@ -13,7 +13,6 @@
     ["Show in File Explorer", "파일 탐색기에서 표시"],
     ["Show or hide expanded tuning", "확장 조정 표시 또는 숨기기"],
     ["Show or hide visualizer tuner", "비주얼라이저 조정 표시 또는 숨기기"],
-    ["Show the Visualizer Tuner controls in FX Studio.", "FX Studio에 비주얼라이저 조정 컨트롤을 표시합니다."],
     ["Showing {} of {} songs", "{}곡 중 {}곡 표시 중"],
     ["Shuffle", "셔플"],
     ["Size", "크기"],

@@ -56,8 +56,6 @@ PadAction ActionFor(vw::PadCommand command) {
       return PadAction::Context;
     case vw::PadCommand::PlayPause:
       return PadAction::PlayPause;
-    case vw::PadCommand::PauseAnywhere:
-      return PadAction::PauseAnywhere;
     case vw::PadCommand::Previous:
       return PadAction::Previous;
     case vw::PadCommand::Next:
@@ -128,6 +126,13 @@ void Window::padAccept() {
     m_focus->invoke();
 }
 
+bool Window::padButton(vw::PadButton button) {
+  if (m_popups.empty() || !m_popups.back()->w->padButton(button)) return false;
+  m_kbFocus = m_controllerFocus = true;
+  requestFrame();
+  return true;
+}
+
 void Window::padAction(PadAction action) {
   m_kbFocus = m_controllerFocus = true;
   hideTip();
@@ -154,9 +159,13 @@ void Window::padAction(PadAction action) {
         pointerEvent(PointerEvent::Up, at, 2);
       }
       break;
-    case PadAction::PauseAnywhere:
     case PadAction::Mute:
       if (onPadCommand) onPadCommand(action);  // useful behind a dialog too, unlike the others
+      break;
+    case PadAction::PlayPause:  // a dialog with its own playback takes it, else the music does
+      if ((m_popups.empty() || !m_popups.back()->w->captureKey(KeyEvent{.vk = VK_SPACE})) &&
+          onPadCommand)
+        onPadCommand(action);
       break;
     case PadAction::LetterJump:
       if (m_popups.empty())
@@ -164,10 +173,7 @@ void Window::padAction(PadAction action) {
           ShowLetterJump(std::static_pointer_cast<ScrollView>(scroll->shared_from_this()));
       break;
     default:
-      if (m_popups.empty() && onPadCommand)
-        onPadCommand(action);
-      else if (action == PadAction::PlayPause && !m_popups.empty())
-        m_popups.back()->w->captureKey(KeyEvent{.vk = VK_SPACE});
+      if (m_popups.empty() && onPadCommand) onPadCommand(action);
       break;
   }
   requestFrame();
@@ -232,7 +238,12 @@ void Window::pollController() {
     m_padReady = true;
     return;
   }
-  unsigned const fired = m_padRepeat.update(buttons, kDirections, now);
+  unsigned repeating = kDirections;
+  if (!m_popups.empty())
+    for (size_t button = 0; button < vw::kPadButtons; ++button)
+      if (m_popups.back()->w->padRepeats(static_cast<vw::PadButton>(button)))
+        repeating |= ButtonMask(button);
+  unsigned fired = m_padRepeat.update(buttons, repeating, now);
   if (m_padCapture) {  // the rebinding dialog is waiting for one button press
     for (size_t button = 0; button < vw::kPadButtons; ++button) {
       if ((fired & ButtonMask(button)) == 0u) continue;
@@ -242,6 +253,12 @@ void Window::pollController() {
       break;
     }
     return;
+  }
+  for (size_t button = 0; button < vw::kPadButtons; ++button) {
+    unsigned const mask = ButtonMask(button);
+    if ((fired & mask) == 0u || !padButton(static_cast<vw::PadButton>(button))) continue;
+    fired &= ~mask;
+    buttons &= ~mask;
   }
   struct Direction {
     unsigned button;

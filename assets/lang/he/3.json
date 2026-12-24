@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal", "רגיל"],
     ["Normal Speed", "מהירות רגילה"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
@@ -31,7 +32,6 @@
     ["Path", "נתיב"],
     ["Path Copied", "הנתיב הועתק"],
     ["Pause", "השהה"],
-    ["Pause (Anywhere)", "השהה (בכל מקום)"],
     [
       "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
       "למחוק לצמיתות את קובץ השמע הזה מכונן הרשת ולהסיר אותו מהספרייה, מהתור וממרשימות ההשמעה שלך?"

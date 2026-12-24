@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Date Added", "تاريخ الإضافة"],
     [
       "Decodes AAC and M4A files with the codecs that are part of Windows.",
       "يفك ترميز ملفات AAC وM4A باستخدام الترميزات المضمّنة في Windows."
@@ -246,7 +247,6 @@
     ["No folders yet. Add the folder that holds your music.", "لا توجد مجلدات بعد. أضف مجلداً يحتوي على موسيقاك."],
     ["No network tracks are waiting to be restored.", "لا توجد مقاطع شبكة بانتظار الاستعادة."],
     ["No playable audio files found", "لم يتم العثور على ملفات صوتية قابلة للتشغيل"],
-    ["No playlists yet", "لا توجد قوائم تشغيل بعد"],
-    ["Normal", "عادي"]
+    ["No playlists yet", "لا توجد قوائم تشغيل بعد"]
   ]
 }

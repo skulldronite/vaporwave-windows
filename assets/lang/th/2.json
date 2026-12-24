@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Date Added", "วันที่เพิ่ม"],
     [
       "Decodes AAC and M4A files with the codecs that are part of Windows.",
       "ถอดรหัสไฟล์ AAC และ M4A ด้วยตัวแปลงรหัสที่มาพร้อม Windows"
@@ -243,7 +244,6 @@
     ["No folders yet. Add the folder that holds your music.", "ยังไม่มีโฟลเดอร์ เพิ่มโฟลเดอร์ที่มีเพลงของคุณ"],
     ["No network tracks are waiting to be restored.", "ไม่มีแทร็กบนเครือข่ายที่รอการกู้คืน"],
     ["No playable audio files found", "ไม่พบไฟล์เสียงที่เล่นได้"],
-    ["No playlists yet", "ยังไม่มีเพลย์ลิสต์"],
-    ["Normal", "ปกติ"]
+    ["No playlists yet", "ยังไม่มีเพลย์ลิสต์"]
   ]
 }

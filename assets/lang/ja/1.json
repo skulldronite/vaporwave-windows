@@ -28,6 +28,7 @@
     ["Added to queue: {} song|Added to queue: {} songs", ["キューに追加しました: {} 曲"]],
     ["Added to the queue", "キューに追加しました"],
     ["Added to {}", "{} に追加しました"],
+    ["Adds controls in FX Studio for how the bars react.", "バーの反応を調整するコントロールを FX Studio に追加します。"],
     ["Album", "アルバム"],
     ["Album Art Colours", "カバーの色"],
     ["Album Art Colours on the Player Bar", "プレーヤーバーにカバーの色を使う"],
@@ -238,7 +239,6 @@
     ["Custom", "カスタム"],
     ["Customize Controller", "コントローラーをカスタマイズ"],
     ["Customize Shortcuts", "ショートカットをカスタマイズ"],
-    ["Dark", "ダーク"],
-    ["Date Added", "追加日"]
+    ["Dark", "ダーク"]
   ]
 }

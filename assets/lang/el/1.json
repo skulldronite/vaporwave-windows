@@ -43,6 +43,10 @@
     ],
     ["Added to the queue", "Προστέθηκε στην ουρά"],
     ["Added to {}", "Προστέθηκε στο {}"],
+    [
+      "Adds controls in FX Studio for how the bars react.",
+      "Προσθέτει στο FX Studio ρυθμίσεις για το πώς αντιδρούν οι μπάρες."
+    ],
     ["Album", "Άλμπουμ"],
     ["Album Art Colours", "Χρώματα εξωφύλλων"],
     ["Album Art Colours on the Player Bar", "Χρώματα εξωφύλλων στη γραμμή αναπαραγωγής"],
@@ -343,7 +347,6 @@
     ["Custom", "Προσαρμοσμένο"],
     ["Customize Controller", "Προσαρμογή χειριστηρίου"],
     ["Customize Shortcuts", "Προσαρμογή συντομεύσεων"],
-    ["Dark", "Σκούρο"],
-    ["Date Added", "Ημερομηνία προσθήκης"]
+    ["Dark", "Σκούρο"]
   ]
 }

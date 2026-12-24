@@ -200,6 +200,11 @@ void TrackRow::hover(bool on) {
   m_hover.animateTo(on ? 1.0f : 0.0f, on ? 145.0f : 180.0f);
   invalidate();
 }
+void TrackRow::resetInteraction() {
+  m_hover.set(0);
+  m_down = false;
+  m_cache.touch();
+}
 bool TrackRow::pointer(const PointerEvent& e) {
   if (e.type == PointerEvent::Move) {
     if (!m_more->bounds().contains(e.pos))

@@ -13,10 +13,6 @@
     ["Show in File Explorer", "Hiển thị trong File Explorer"],
     ["Show or hide expanded tuning", "Hiện hoặc ẩn tinh chỉnh nâng cao"],
     ["Show or hide visualizer tuner", "Hiện hoặc ẩn tinh chỉnh hình ảnh âm thanh"],
-    [
-      "Show the Visualizer Tuner controls in FX Studio.",
-      "Hiển thị các điều khiển tinh chỉnh hình ảnh âm thanh trong FX Studio."
-    ],
     ["Showing {} of {} songs", "Hiển thị {} / {} bài hát"],
     ["Shuffle", "Xáo trộn"],
     ["Size", "Kích thước"],

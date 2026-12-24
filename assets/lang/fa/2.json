@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Date Added", "تاریخ افزودن"],
     [
       "Decodes AAC and M4A files with the codecs that are part of Windows.",
       "پرونده‌های AAC و M4A را با کدک‌های همراه Windows رمزگشایی می‌کند."
@@ -267,7 +268,6 @@
     ],
     ["No network tracks are waiting to be restored.", "هیچ قطعه شبکه‌ای در انتظار بازیابی نیست."],
     ["No playable audio files found", "پرونده صوتی قابل پخشی پیدا نشد"],
-    ["No playlists yet", "هنوز فهرست پخشی نیست"],
-    ["Normal", "عادی"]
+    ["No playlists yet", "هنوز فهرست پخشی نیست"]
   ]
 }

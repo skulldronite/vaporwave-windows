@@ -42,6 +42,10 @@ class ClickPanel : public Panel {
   void paint(Painter& p) override;
   bool pointer(const PointerEvent& e) override;
   void hover(bool on) override;
+  void resetInteraction() override {
+    m_hover.set(0);
+    m_down = false;
+  }
   bool key(const KeyEvent& e) override;
   bool invokable() const override { return true; }
   void invoke() override {
@@ -67,6 +71,7 @@ class Pills : public Stack {
  public:
   Pills(const std::vector<std::wstring>& names, const std::function<void(int)>& onPick);
   void select(int i);
+  std::shared_ptr<Button> last() const { return m_btns.back(); }
 
  private:
   std::vector<std::shared_ptr<Button>> m_btns;

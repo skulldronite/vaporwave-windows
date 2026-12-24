@@ -43,6 +43,7 @@ class TextInput : public Widget {
   bool searchIcon = true;  // the magnifier on the left (the search box); off for plain name fields
   bool searchStyle = false;  // compact title-bar field with a traced focus outline
   bool controllerKeyboard = true;
+  bool keepCaret = false;  // show the caret while another control holds focus
   // Controller A: replaces the on-screen keyboard (a time field opens its own number editor).
   std::function<void(std::shared_ptr<Widget> parentPopup)> padActivate;
   std::weak_ptr<Widget> focusPeer;  // suggestions belong to the same editing session
@@ -63,6 +64,8 @@ class TextInput : public Widget {
   bool shown() const;
   void paintChrome(Painter& p);
   void paintInk(Painter& p);
+  static int nativeCaretX();
+  int measuredCaretX(DWORD at) const;
   HWND m_host = nullptr, m_edit = nullptr;
   HFONT m_font = nullptr;
   HBRUSH m_brush = nullptr;

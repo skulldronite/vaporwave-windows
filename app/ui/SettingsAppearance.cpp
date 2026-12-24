@@ -145,7 +145,7 @@ void SettingsPage::buildAppearance() {
                         Ctl().user.markDirty();
                       }));
   card->add(SwitchRow(Tr(L"Enable Visualizer Tuning"),
-                      Tr(L"Show the Visualizer Tuner controls in FX Studio."),
+                      Tr(L"Adds controls in FX Studio for how the bars react."),
                       st.visualizer.enabled, [](bool on) {
                         Ctl().user.settings.visualizer.enabled = on;
                         Ctl().user.markDirty();

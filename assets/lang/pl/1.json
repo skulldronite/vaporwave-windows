@@ -44,6 +44,7 @@
     ],
     ["Added to the queue", "Dodano do kolejki"],
     ["Added to {}", "Dodano do: {}"],
+    ["Adds controls in FX Studio for how the bars react.", "Dodaje w FX Studio regulację tego, jak reagują słupki."],
     ["Album", "Album"],
     ["Album Art Colours", "Kolory okładki"],
     ["Album Art Colours on the Player Bar", "Kolory okładki na pasku odtwarzacza"],
@@ -324,7 +325,6 @@
     ["Custom", "Niestandardowy"],
     ["Customize Controller", "Dostosuj kontroler"],
     ["Customize Shortcuts", "Dostosuj skróty"],
-    ["Dark", "Ciemny"],
-    ["Date Added", "Data dodania"]
+    ["Dark", "Ciemny"]
   ]
 }

@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal", "標準"],
     ["Normal Speed", "正常速度"],
     ["Not linked: Speed and pitch move separately. Click to link.", "未連結：速度和音高各自獨立移動。按一下以連結。"],
     ["Nothing Here Yet", "這裡還沒有內容"],
@@ -28,7 +29,6 @@
     ["Path", "路徑"],
     ["Path Copied", "路徑已複製"],
     ["Pause", "暫停"],
-    ["Pause (Anywhere)", "暫停（任何位置）"],
     [
       "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
       "要將此音訊檔案從網路磁碟機永久刪除，並從你的音樂庫、佇列和播放清單中移除嗎？"

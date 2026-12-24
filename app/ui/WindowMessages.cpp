@@ -81,6 +81,15 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
   if (m >= WM_MOUSEFIRST && m <= WM_MOUSELAST &&
       (static_cast<ULONG_PTR>(GetMessageExtraInfo()) & 0xFFFFFF80u) == 0xFF515780u)
     return 0;
+  // While a finger is down, it alone moves the pointer. Windows can still report the mouse cursor
+  // from wherever it was left, which would drag the scroll bar there.
+  if (m_touch.active && (m == WM_MOUSEMOVE || m == WM_NCMOUSEMOVE)) {
+    if (!m_touch.mouseIgnored)
+      vw::Log("touch: ignored a mouse move at {},{} while a finger was down at {},{}",
+              GET_X_LPARAM(l), GET_Y_LPARAM(l), m_touch.last.x * scale(), m_touch.last.y * scale());
+    m_touch.mouseIgnored = true;
+    return 0;
+  }
   switch (m) {
     case WM_POINTERDOWN:
     case WM_POINTERUPDATE:
@@ -185,15 +194,22 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
         return TRUE;
       }
       break;
-    case WM_MOUSEMOVE:
+    case WM_MOUSEMOVE: {
+      Point const at = fromClient(GET_X_LPARAM(l), GET_Y_LPARAM(l));
+      // Windows can repeat a touch position as a mouse move; only a real move ends touch mode.
+      if (m_touchPointer && std::abs(at.x - m_touchPixels.x) < 2 &&
+          std::abs(at.y - m_touchPixels.y) < 2)
+        return 0;
+      m_touchPointer = false;
       if (!m_trackingClient) {
         TRACKMOUSEEVENT t{
             .cbSize = sizeof(t), .dwFlags = TME_LEAVE, .hwndTrack = h, .dwHoverTime = 0};
         TrackMouseEvent(&t);
         m_trackingClient = true;
       }
-      pointerEvent(PointerEvent::Move, fromClient(GET_X_LPARAM(l), GET_Y_LPARAM(l)), 0);
+      pointerEvent(PointerEvent::Move, at, 0);
       return 0;
+    }
     case WM_MOUSELEAVE:
       m_trackingClient = false;
       if (!m_opt.noLeave) pointerEvent(PointerEvent::Leave, Point{}, 0);
@@ -228,6 +244,7 @@ LRESULT Window::handle(HWND h, UINT m, WPARAM w, LPARAM l) {
         PointerEvent cancelled;
         cancelled.type = PointerEvent::Leave;
         previous->pointer(cancelled);
+        previous->captureLost();
       }
       m_capture = nullptr;
       break;

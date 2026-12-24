@@ -39,6 +39,8 @@ add_executable(
   FxMotionTests.cpp
   ControlAnimationTests.cpp
   InputDeviceTests.cpp
+  PointerStateTests.cpp
+  TextEntryTests.cpp
   PadInputTests.cpp
   VisualizerControlTests.cpp
   LyricMotionTests.cpp

@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Date Added", "תאריך הוספה"],
     [
       "Decodes AAC and M4A files with the codecs that are part of Windows.",
       "מפענח קובצי AAC ו-M4A באמצעות הקודקים הכלולים ב-Windows."
@@ -249,7 +250,6 @@
     ["No folders yet. Add the folder that holds your music.", "עדיין אין תיקיות. הוסף תיקייה שמכילה את המוזיקה שלך."],
     ["No network tracks are waiting to be restored.", "אין רצועות רשת שממתינות לשחזור."],
     ["No playable audio files found", "לא נמצאו קובצי שמע שניתן להשמיע"],
-    ["No playlists yet", "עדיין אין רשימות השמעה"],
-    ["Normal", "רגיל"]
+    ["No playlists yet", "עדיין אין רשימות השמעה"]
   ]
 }

@@ -56,6 +56,7 @@ class ShortcutEditor : public Panel {
     m_rows = std::make_shared<Stack>(true);
     m_rows->spacing = 10;
     m_rows->cross = Align::Stretch;
+    m_rows->padding = Insets(0, 0, 12, 0);  // keeps the keys clear of the scroll bar
     scroll->setContent(m_rows);
     add(scroll);
     m_conflict = std::make_shared<Button>(Tr(L"Use key and remove conflicting binding"), [this] {
@@ -160,7 +161,13 @@ class ShortcutEditor : public Panel {
     H()->setFocus(this);
     invalidateLayout();
   }
+  void highlight(const std::shared_ptr<KeyCap>& cap) {  // the key about to be changed
+    if (auto const before = m_marked.lock()) before->setSelected(false);
+    m_marked = cap;
+    if (cap) cap->setSelected(true);
+  }
   void finishCapture() {
+    highlight(nullptr);
     m_capturing = false;
     m_conflict->visible = false;
     m_message->setText(
@@ -207,12 +214,16 @@ class ShortcutEditor : public Panel {
       contextual = contextual || binding.playerOnly;
       auto const cap = std::make_shared<KeyCap>(vw::ShortcutKeyName(binding));
       cap->a11y.name = Fmt(L"{}: {}", vw::ShortcutName(action), cap->a11y.name);
-      cap->activate([this, action, slot] { beginCapture(action, slot); },
-                    [this, action, slot] {
-                      auto& bindings = m_draft[action];
-                      bindings.erase(bindings.begin() + static_cast<std::ptrdiff_t>(slot));
-                      finishCapture();
-                    });
+      cap->activate(
+          [this, action, slot, self = std::weak_ptr<KeyCap>(cap)] {
+            beginCapture(action, slot);
+            highlight(self.lock());
+          },
+          [this, action, slot] {
+            auto& bindings = m_draft[action];
+            bindings.erase(bindings.begin() + static_cast<std::ptrdiff_t>(slot));
+            finishCapture();
+          });
       cap->tooltip = Tr(L"Click to change this key");
       caps->add(cap);
     }
@@ -221,7 +232,10 @@ class ShortcutEditor : public Panel {
       add->dashed = true;
       add->reserveBadge = true;
       add->a11y.name = Fmt(L"Add a key for {}", vw::ShortcutName(action));
-      add->activate([this, action] { beginCapture(action, m_draft[action].size()); });
+      add->activate([this, action, self = std::weak_ptr<KeyCap>(add)] {
+        beginCapture(action, m_draft[action].size());
+        highlight(self.lock());
+      });
       caps->add(add);
     }
     row->add(caps);
@@ -233,6 +247,7 @@ class ShortcutEditor : public Panel {
   std::shared_ptr<Stack> m_rows;
   std::shared_ptr<Label> m_message;
   std::shared_ptr<Button> m_conflict, m_save;
+  std::weak_ptr<KeyCap> m_marked;
   size_t m_action = 0, m_slot = 0;
   bool m_capturing = false, m_replace = false;
 };

@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Date Added", "Ημερομηνία προσθήκης"],
     [
       "Decodes AAC and M4A files with the codecs that are part of Windows.",
       "Αποκωδικοποιεί αρχεία AAC και M4A με τους κωδικοποιητές που περιλαμβάνονται στα Windows."
@@ -288,7 +289,6 @@
     ],
     ["No network tracks are waiting to be restored.", "Κανένα κομμάτι δικτύου δεν περιμένει επαναφορά."],
     ["No playable audio files found", "Δεν βρέθηκαν αρχεία ήχου που να μπορούν να αναπαραχθούν"],
-    ["No playlists yet", "Δεν υπάρχουν ακόμη λίστες αναπαραγωγής"],
-    ["Normal", "Κανονική"]
+    ["No playlists yet", "Δεν υπάρχουν ακόμη λίστες αναπαραγωγής"]
   ]
 }

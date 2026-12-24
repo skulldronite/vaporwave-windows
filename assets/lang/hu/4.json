@@ -13,10 +13,6 @@
     ["Show in File Explorer", "Megjelenítés a Fájlkezelőben"],
     ["Show or hide expanded tuning", "Kiterjesztett finomhangolás megjelenítése vagy elrejtése"],
     ["Show or hide visualizer tuner", "Vizualizáció-finomhangoló megjelenítése vagy elrejtése"],
-    [
-      "Show the Visualizer Tuner controls in FX Studio.",
-      "Megjeleníti a vizualizáció-finomhangoló vezérlőit az FX Studióban."
-    ],
     ["Showing {} of {} songs", "{} / {} dal látható"],
     ["Shuffle", "Keverés"],
     ["Size", "Méret"],

@@ -67,15 +67,6 @@ def external_header(entry: ET.Element, manifest: dict) -> dict | None:
     return None
 
 
-def dependency_diagnostic(entry: ET.Element, root: Path) -> bool:
-    locations = entry.findall("location")
-    if not locations:
-        return False
-    dependency_root = (root / "third_party").resolve()
-    return all(Path(location.get("file", "")).resolve().is_relative_to(dependency_root)
-               for location in locations)
-
-
 def source_coverage(progress: str, sources: list[dict]) -> dict:
     def normalized(path: str) -> str:
         return Path(path).resolve().as_posix().casefold()

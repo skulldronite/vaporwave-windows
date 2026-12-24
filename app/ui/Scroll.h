@@ -39,6 +39,7 @@ class ScrollView : public Widget {
   void paint(Painter& p) override;
   bool pointer(const PointerEvent& e) override;
   void hover(bool on) override;
+  void captureLost() override;
   bool key(const KeyEvent& e) override;
   // True when a finger at `local` should grab the scroll bar: the bar's gutter, or (while the bar
   // is showing) a finger-sized area around its thumb.
@@ -98,6 +99,7 @@ class VirtualItems : public Widget, public ViewportAware {
   void arrange(Rect r) override;
   void setViewport(float top, float viewHeight) override;
   Widget* realized(int index);
+  void raise(Widget* row);  // draw this row over the others (a row being moved)
   Widget* hitTest(Point local)
       override;  // the gaps between items belong to the nearest item (no dead strips for hover)
 
@@ -121,6 +123,7 @@ class VirtualItems : public Widget, public ViewportAware {
   int m_first = 0, m_last = -1;  // realised index range
   std::unordered_map<int, std::shared_ptr<Widget>> m_live;
   std::vector<std::shared_ptr<Widget>> m_pool;
+  std::weak_ptr<Widget> m_raised;
   std::vector<float> m_offsets, m_heights;
 };
 

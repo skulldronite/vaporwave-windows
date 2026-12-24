@@ -44,6 +44,7 @@
     ],
     ["Added to the queue", "تمت الإضافة إلى قائمة الانتظار"],
     ["Added to {}", "تمت الإضافة إلى {}"],
+    ["Adds controls in FX Studio for how the bars react.", "يضيف إلى FX Studio عناصر ضبط لكيفية تفاعل الأشرطة."],
     ["Album", "ألبوم"],
     ["Album Art Colours", "ألوان الغلاف"],
     ["Album Art Colours on the Player Bar", "استخدام ألوان الغلاف في شريط المشغّل"],
@@ -294,7 +295,6 @@
     ["Custom", "مخصص"],
     ["Customize Controller", "تخصيص وحدة التحكم"],
     ["Customize Shortcuts", "تخصيص الاختصارات"],
-    ["Dark", "داكن"],
-    ["Date Added", "تاريخ الإضافة"]
+    ["Dark", "داكن"]
   ]
 }

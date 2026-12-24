@@ -14,9 +14,9 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-# LAME is never analysed, even when one of its files is named by hand.
+# Third-party code is never analysed, even when one of its files is named by hand.
 if ($Files.Count -gt 0) {
-    $Files = @($Files | Where-Object { $_ -notmatch 'lame-4\.1[\\/]' })
+    $Files = @($Files | Where-Object { $_ -notmatch '(^|[\\/])third_party[\\/]' })
     if ($Files.Count -eq 0) { exit 0 }
 }
 
@@ -48,7 +48,7 @@ finally {
     Pop-Location
 }
 
-$firstParty = '.*[\\/](app|src|tools|tests)[\\/].*\.cpp$'
+$firstParty = '^(?!.*[\\/]third_party[\\/]).*[\\/](app|src|tools|tests)[\\/].*\.cpp$'
 $sources = @($Files | Where-Object { $_ -match '\.(cpp|cc|cxx)$' })
 $headers = @($Files | Where-Object { $_ -match '\.(h|hpp)$' })
 if ($Files.Count -eq 0 -or $headers.Count -gt 0) {

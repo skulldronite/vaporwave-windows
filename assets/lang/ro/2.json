@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Date Added", "Data adăugării"],
     [
       "Decodes AAC and M4A files with the codecs that are part of Windows.",
       "Decodifică fișiere AAC și M4A cu codecurile incluse în Windows."
@@ -270,7 +271,6 @@
     ["No folders yet. Add the folder that holds your music.", "Încă niciun folder. Adaugă folderul cu muzica ta."],
     ["No network tracks are waiting to be restored.", "Nicio piesă din rețea nu așteaptă să fie restaurată."],
     ["No playable audio files found", "Nu s-au găsit fișiere audio redabile"],
-    ["No playlists yet", "Încă nu ai liste de redare"],
-    ["Normal", "Normală"]
+    ["No playlists yet", "Încă nu ai liste de redare"]
   ]
 }

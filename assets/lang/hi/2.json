@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Date Added", "जोड़ने की तारीख़"],
     [
       "Decodes AAC and M4A files with the codecs that are part of Windows.",
       "Windows में शामिल कोडेक से AAC और M4A फ़ाइलें डिकोड करता है।"
@@ -261,7 +262,6 @@
     ["No folders yet. Add the folder that holds your music.", "अभी कोई फ़ोल्डर नहीं। अपने संगीत वाला फ़ोल्डर जोड़ें।"],
     ["No network tracks are waiting to be restored.", "पुनर्स्थापना की प्रतीक्षा में कोई नेटवर्क ट्रैक नहीं है।"],
     ["No playable audio files found", "चलाने योग्य कोई ऑडियो फ़ाइल नहीं मिली"],
-    ["No playlists yet", "अभी कोई प्लेलिस्ट नहीं"],
-    ["Normal", "सामान्य"]
+    ["No playlists yet", "अभी कोई प्लेलिस्ट नहीं"]
   ]
 }

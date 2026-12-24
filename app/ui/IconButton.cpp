@@ -193,6 +193,12 @@ void IconButton::hover(bool on) {
   H()->setCursor(on ? IDC_HAND : IDC_ARROW);
   invalidate();
 }
+void IconButton::resetInteraction() {
+  m_down = m_kbFocus = false;
+  m_hover.set(0);
+  m_press.set(0);
+  m_scale.set(1);
+}
 bool IconButton::key(const KeyEvent& e) {
   if (!a11y.enabled) return false;
   if (e.vk == VK_SPACE || e.vk == VK_RETURN) {

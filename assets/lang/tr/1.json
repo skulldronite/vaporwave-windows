@@ -34,6 +34,10 @@
     ["Added to queue: {} song|Added to queue: {} songs", ["Kuyruğa eklendi: {} şarkı", "Kuyruğa eklendi: {} şarkı"]],
     ["Added to the queue", "Kuyruğa eklendi"],
     ["Added to {}", "{} içine eklendi"],
+    [
+      "Adds controls in FX Studio for how the bars react.",
+      "Çubukların nasıl tepki vereceğine dair denetimleri FX Studio'ya ekler."
+    ],
     ["Album", "Albüm"],
     ["Album Art Colours", "Kapak renkleri"],
     ["Album Art Colours on the Player Bar", "Çalar çubuğunda kapak renkleri"],
@@ -299,7 +303,6 @@
     ["Custom", "Özel"],
     ["Customize Controller", "Kumandayı özelleştir"],
     ["Customize Shortcuts", "Kısayolları özelleştir"],
-    ["Dark", "Koyu"],
-    ["Date Added", "Eklenme tarihi"]
+    ["Dark", "Koyu"]
   ]
 }

@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal", "보통"],
     ["Normal Speed", "보통 속도"],
     ["Not linked: Speed and pitch move separately. Click to link.", "연결 안 됨: 속도와 음높이가 따로 움직입니다. 클릭하여 연결합니다."],
     ["Nothing Here Yet", "아직 아무것도 없습니다"],
@@ -28,7 +29,6 @@
     ["Path", "경로"],
     ["Path Copied", "경로를 복사했습니다"],
     ["Pause", "일시 중지"],
-    ["Pause (Anywhere)", "일시 중지(어디서나)"],
     [
       "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
       "이 오디오 파일을 네트워크 드라이브에서 영구 삭제하고 라이브러리, 대기열, 재생 목록에서 제거할까요?"

@@ -25,6 +25,7 @@
     ["Added to queue: {} song|Added to queue: {} songs", ["已加入佇列：{} 首歌曲"]],
     ["Added to the queue", "已加入佇列"],
     ["Added to {}", "已加入 {}"],
+    ["Adds controls in FX Studio for how the bars react.", "在 FX Studio 中加入調整頻譜長條反應方式的控制項。"],
     ["Album", "專輯"],
     ["Album Art Colours", "封面色彩"],
     ["Album Art Colours on the Player Bar", "在播放器列使用封面色彩"],
@@ -220,7 +221,6 @@
     ["Custom", "自訂"],
     ["Customize Controller", "自訂控制器"],
     ["Customize Shortcuts", "自訂快速鍵"],
-    ["Dark", "深色"],
-    ["Date Added", "加入日期"]
+    ["Dark", "深色"]
   ]
 }

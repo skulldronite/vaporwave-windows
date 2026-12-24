@@ -34,6 +34,10 @@
     ["Added to queue: {} song|Added to queue: {} songs", ["Ditambahkan ke antrean: {} lagu"]],
     ["Added to the queue", "Ditambahkan ke antrean"],
     ["Added to {}", "Ditambahkan ke {}"],
+    [
+      "Adds controls in FX Studio for how the bars react.",
+      "Menambahkan kontrol di FX Studio untuk cara batang bereaksi."
+    ],
     ["Album", "Album"],
     ["Album Art Colours", "Warna sampul"],
     ["Album Art Colours on the Player Bar", "Warna sampul di bilah pemutar"],
@@ -296,7 +300,6 @@
     ["Custom", "Kustom"],
     ["Customize Controller", "Sesuaikan pengontrol"],
     ["Customize Shortcuts", "Sesuaikan pintasan"],
-    ["Dark", "Gelap"],
-    ["Date Added", "Tanggal ditambahkan"]
+    ["Dark", "Gelap"]
   ]
 }

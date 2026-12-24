@@ -43,6 +43,7 @@
     ],
     ["Added to the queue", "Adicionado à fila"],
     ["Added to {}", "Adicionado a {}"],
+    ["Adds controls in FX Studio for how the bars react.", "Adiciona no FX Studio controles de como as barras reagem."],
     ["Album", "Álbum"],
     ["Album Art Colours", "Cores da capa"],
     ["Album Art Colours on the Player Bar", "Cores da capa na barra do player"],
@@ -311,7 +312,6 @@
     ["Custom", "Personalizado"],
     ["Customize Controller", "Personalizar controle"],
     ["Customize Shortcuts", "Personalizar atalhos"],
-    ["Dark", "Escuro"],
-    ["Date Added", "Data de adição"]
+    ["Dark", "Escuro"]
   ]
 }

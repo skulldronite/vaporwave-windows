@@ -5,8 +5,7 @@
 # Linear). Included as SYSTEM, which CMake turns into MSVC's /external:I with /external:W0.
 # Diagnostics inside these headers are not reported, while our own code that includes them is still
 # compiled at /W4 /WX. vw_stb_vorbis    the Ogg Vorbis decoder, the one vendored file that is a
-# compiled source rather than a header. It is built on its own at the compiler's default warning
-# level, outside our /W4 /WX rules.
+# compiled source rather than a header. It and TagLib are built with compiler warnings off (/w).
 
 include_guard(GLOBAL)
 
@@ -29,6 +28,8 @@ set(WITH_TRUEAUDIO OFF)
 add_subdirectory("${PROJECT_SOURCE_DIR}/third_party/taglib-2.3.2" "${PROJECT_BINARY_DIR}/taglib"
                  EXCLUDE_FROM_ALL)
 endblock()
+# TagLib's own build file turns on -Wall, which clang-cl reads as every warning there is.
+target_compile_options(tag PRIVATE /w)
 target_include_directories(
   tag SYSTEM
   INTERFACE "$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/third_party/taglib-2.3.2/taglib>"
@@ -51,7 +52,7 @@ target_compile_definitions(vw_third_party INTERFACE MA_NO_ENCODING MA_NO_GENERAT
 
 add_library(vw_stb_vorbis STATIC "${VW_THIRD_PARTY_DIR}/stb/stb_vorbis.c")
 set_target_properties(vw_stb_vorbis PROPERTIES LINKER_LANGUAGE C)
-target_compile_options(vw_stb_vorbis PRIVATE /utf-8 /guard:cf)
+target_compile_options(vw_stb_vorbis PRIVATE /utf-8 /guard:cf /w)
 
 # stb distributes its declarations and implementation together. Expose an unchanged copy with a
 # header suffix for consumers of STB_VORBIS_HEADER_ONLY; the C target still compiles the upstream

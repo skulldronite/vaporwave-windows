@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Date Added", "சேர்த்த தேதி"],
     [
       "Decodes AAC and M4A files with the codecs that are part of Windows.",
       "Windows-உடன் வரும் கோடெக்குகளைக் கொண்டு AAC மற்றும் M4A கோப்புகளை டிகோட் செய்கிறது."
@@ -282,7 +283,6 @@
     ],
     ["No network tracks are waiting to be restored.", "மீட்டெடுப்புக்காகக் காத்திருக்கும் பிணையப் பாடல்கள் இல்லை."],
     ["No playable audio files found", "இயக்கக்கூடிய ஆடியோ கோப்புகள் கிடைக்கவில்லை"],
-    ["No playlists yet", "இன்னும் பிளேலிஸ்ட்கள் இல்லை"],
-    ["Normal", "இயல்பு"]
+    ["No playlists yet", "இன்னும் பிளேலிஸ்ட்கள் இல்லை"]
   ]
 }

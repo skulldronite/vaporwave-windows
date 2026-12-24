@@ -16,11 +16,13 @@ struct QueueItem {
   uint64_t uid = 0;         // identity of this queue slot (the same track can be queued twice)
   bool userQueued = false;  // put there through "Add to Queue" / "Play Next"
   double origSeq = 0;       // position in the original (unshuffled) list, used to undo shuffling
+  uint64_t played = 0;      // when it was last the current track, 0 if not heard this round
 };
 
 // The queue is kept in *play order*: items[0..cur-1] are history, items[cur] is playing now, the
-// rest is what comes next. Turning shuffle on puts the playing track first and shuffles every other
-// track behind it; turning it off restores the original order.
+// rest is what comes next. Turning shuffle on keeps what was already heard behind the playing track
+// and shuffles only the rest; turning it off restores the original order. The queue remembers what
+// was heard until a new queue replaces it, or until a new round starts.
 class PlaybackQueue {
  public:
   explicit PlaybackQueue(uint32_t seed = std::random_device{}()) : m_rng(seed) {}
@@ -60,7 +62,9 @@ class PlaybackQueue {
 
  private:
   void shuffleUpcoming();  // a new queue: the first track plays, the rest is shuffled
-  void shuffleAll();       // shuffle switched on: the current track first, all others shuffled
+  void shuffleAll();       // heard tracks, then the current one, then the unheard ones shuffled
+  void newRound();         // everything was heard: forget that and shuffle the lot again
+  void markPlayed();       // the current track has now been heard
   void insertUserItem(TrackId id, int at);
 
   std::vector<QueueItem> m_items;
@@ -68,6 +72,7 @@ class PlaybackQueue {
   bool m_shuffle = false;
   RepeatMode m_repeat = RepeatMode::All;
   uint64_t m_nextUid = 1;
+  uint64_t m_playStamp = 0;
   std::mt19937 m_rng;
 };
 

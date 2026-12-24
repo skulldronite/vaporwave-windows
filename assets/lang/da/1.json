@@ -37,6 +37,10 @@
     ["Added to queue: {} song|Added to queue: {} songs", ["Føjet til køen: {} sang", "Føjet til køen: {} sange"]],
     ["Added to the queue", "Føjet til køen"],
     ["Added to {}", "Føjet til {}"],
+    [
+      "Adds controls in FX Studio for how the bars react.",
+      "Tilføjer kontroller i FX Studio til, hvordan søjlerne reagerer."
+    ],
     ["Album", "Album"],
     ["Album Art Colours", "Coverfarver"],
     ["Album Art Colours on the Player Bar", "Coverfarver på afspillerlinjen"],
@@ -309,7 +313,6 @@
     ["Custom", "Brugerdefineret"],
     ["Customize Controller", "Tilpas controller"],
     ["Customize Shortcuts", "Tilpas genveje"],
-    ["Dark", "Mørk"],
-    ["Date Added", "Dato tilføjet"]
+    ["Dark", "Mørk"]
   ]
 }

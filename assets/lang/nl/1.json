@@ -43,6 +43,10 @@
     ],
     ["Added to the queue", "Toegevoegd aan de wachtrij"],
     ["Added to {}", "Toegevoegd aan {}"],
+    [
+      "Adds controls in FX Studio for how the bars react.",
+      "Voegt in FX Studio regelaars toe voor hoe de balken reageren."
+    ],
     ["Album", "Album"],
     ["Album Art Colours", "Kleuren van de hoes"],
     ["Album Art Colours on the Player Bar", "Kleuren van de hoes op de spelerbalk"],
@@ -311,7 +315,6 @@
     ["Custom", "Aangepast"],
     ["Customize Controller", "Controller aanpassen"],
     ["Customize Shortcuts", "Sneltoetsen aanpassen"],
-    ["Dark", "Donker"],
-    ["Date Added", "Datum toegevoegd"]
+    ["Dark", "Donker"]
   ]
 }

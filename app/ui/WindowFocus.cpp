@@ -51,6 +51,13 @@ void Window::focusDirection(int dx, int dy) {
     if (!candidates.empty()) setFocus(candidates.front());
     return;
   }
+  if (dx != 0) {
+    auto const link = (dx > 0 ? m_focus->navRight : m_focus->navLeft).lock();
+    if (link && Within(link.get(), root) && VisibleTarget(link.get(), false)) {
+      setFocus(link.get());
+      return;
+    }
+  }
   int const next = DirectionalTarget(rects, WindowRect(m_focus), dx, dy);
   if (next >= 0) {
     // Stay inside a scrolling list while more items exist beyond its viewport.

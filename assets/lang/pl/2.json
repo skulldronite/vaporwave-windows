@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Date Added", "Data dodania"],
     [
       "Decodes AAC and M4A files with the codecs that are part of Windows.",
       "Dekoduje pliki AAC i M4A za pomocą kodeków wchodzących w skład systemu Windows."
@@ -273,7 +274,6 @@
     ["No folders yet. Add the folder that holds your music.", "Brak folderów. Dodaj folder z muzyką."],
     ["No network tracks are waiting to be restored.", "Żadne utwory sieciowe nie czekają na przywrócenie."],
     ["No playable audio files found", "Nie znaleziono odtwarzalnych plików audio"],
-    ["No playlists yet", "Brak playlist"],
-    ["Normal", "Normalny"]
+    ["No playlists yet", "Brak playlist"]
   ]
 }

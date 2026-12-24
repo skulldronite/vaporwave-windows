@@ -27,6 +27,11 @@ void PlaybackQueue::setQueue(const std::vector<TrackId>& ids, int startIndex) {
     m_cur = 0;
     shuffleUpcoming();
   }
+  markPlayed();
+}
+
+void PlaybackQueue::markPlayed() {
+  if (m_cur >= 0 && m_cur < size()) m_items[static_cast<size_t>(m_cur)].played = ++m_playStamp;
 }
 
 void PlaybackQueue::clear() {
@@ -46,19 +51,32 @@ void PlaybackQueue::shuffleUpcoming() {
 
 void PlaybackQueue::shuffleAll() {
   if (m_cur < 0) return;
-  // The playing track moves to the front and everything else, what already played too, is shuffled
-  // behind it (shuffling only what is left would barely shuffle anything near the end of a list).
   // Items the user queued by hand stay right behind the current track.
-  int const first = m_cur;
   int last = m_cur + 1;
   while (last < size() && m_items[static_cast<size_t>(last)].userQueued)
     ++last;
-  std::vector<QueueItem> ordered(m_items.begin() + first, m_items.begin() + last);
-  std::vector<QueueItem> rest(m_items.begin(), m_items.begin() + first);
-  rest.insert(rest.end(), m_items.begin() + last, m_items.end());
-  std::shuffle(rest.begin(), rest.end(), m_rng);
-  ordered.insert(ordered.end(), rest.begin(), rest.end());
+  std::vector<QueueItem> others(m_items.begin(), m_items.begin() + m_cur);
+  others.insert(others.end(), m_items.begin() + last, m_items.end());
+  auto const unheard = std::ranges::stable_partition(others, [](const QueueItem& item) {
+                         return item.played != 0;
+                       }).begin();
+  std::sort(others.begin(), unheard,
+            [](const QueueItem& a, const QueueItem& b) { return a.played < b.played; });
+  std::shuffle(unheard, others.end(), m_rng);
+  std::vector<QueueItem> ordered(others.begin(), unheard);
+  int const playing = static_cast<int>(ordered.size());
+  ordered.insert(ordered.end(), m_items.begin() + m_cur, m_items.begin() + last);
+  ordered.insert(ordered.end(), unheard, others.end());
   m_items = std::move(ordered);
+  m_cur = playing;
+}
+
+void PlaybackQueue::newRound() {
+  uint64_t const last = m_items[static_cast<size_t>(m_cur)].uid;
+  for (QueueItem& item : m_items)
+    item.played = 0;
+  std::shuffle(m_items.begin(), m_items.end(), m_rng);
+  if (m_items.front().uid == last) std::swap(m_items.front(), m_items.back());
   m_cur = 0;
 }
 
@@ -84,43 +102,41 @@ bool PlaybackQueue::next() {
   if (m_items.empty()) return false;
   if (m_cur + 1 < size()) {
     ++m_cur;
-    return true;
-  }
-  if (m_repeat == RepeatMode::Off) return false;
-  // Wrap to a new cycle (reshuffled when shuffle is on, avoiding an immediate repeat of the last
-  // track).
-  if (m_shuffle && size() > 1) {
-    QueueItem const last = m_items.back();
-    std::shuffle(m_items.begin(), m_items.end(), m_rng);
-    if (m_items.front().uid == last.uid) std::swap(m_items.front(), m_items.back());
+  } else if (m_repeat == RepeatMode::Off) {
+    return false;
+  } else if (m_shuffle && size() > 1) {
+    shuffleAll();  // tracks that were jumped over are still owed before anything repeats
+    if (m_cur + 1 < size())
+      ++m_cur;
+    else
+      newRound();
   } else {
     std::ranges::stable_sort(
         m_items, [](const QueueItem& a, const QueueItem& b) { return a.origSeq < b.origSeq; });
+    m_cur = 0;
   }
-  m_cur = 0;
+  markPlayed();
   return true;
 }
 
 bool PlaybackQueue::onTrackEnded() {
   if (m_items.empty()) return false;
   if (m_repeat == RepeatMode::One) return true;
-  if (m_cur + 1 < size()) {
-    ++m_cur;
-    return true;
-  }
-  if (m_repeat == RepeatMode::All) return next();
-  return false;
+  if (m_cur + 1 >= size() && m_repeat == RepeatMode::Off) return false;
+  return next();
 }
 
 bool PlaybackQueue::previous() {
   if (m_items.empty() || m_cur <= 0) return false;
   --m_cur;
+  markPlayed();
   return true;
 }
 
 bool PlaybackQueue::jumpTo(int pos) {
   if (pos < 0 || pos >= size()) return false;
   m_cur = pos;
+  markPlayed();
   return true;
 }
 
@@ -177,10 +193,12 @@ void PlaybackQueue::remove(int pos) {
     m_cur = -1;
     return;
   }
-  if (pos < m_cur)
+  if (pos < m_cur) {
     --m_cur;
-  else if (pos == m_cur && m_cur >= size())
-    m_cur = size() - 1;
+  } else if (pos == m_cur) {
+    m_cur = std::min(m_cur, size() - 1);
+    markPlayed();
+  }
 }
 
 void PlaybackQueue::clearUpcoming() {

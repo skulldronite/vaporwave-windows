@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Date Added", "Lisäyspäivä"],
     [
       "Decodes AAC and M4A files with the codecs that are part of Windows.",
       "Purkaa AAC- ja M4A-tiedostot Windowsin mukana tulevilla koodekeilla."
@@ -267,7 +268,6 @@
     ["No folders yet. Add the folder that holds your music.", "Ei vielä kansioita. Lisää musiikkisi sisältävä kansio."],
     ["No network tracks are waiting to be restored.", "Yksikään verkkokappale ei odota palautusta."],
     ["No playable audio files found", "Toistettavia äänitiedostoja ei löytynyt"],
-    ["No playlists yet", "Ei vielä soittolistoja"],
-    ["Normal", "Normaali"]
+    ["No playlists yet", "Ei vielä soittolistoja"]
   ]
 }

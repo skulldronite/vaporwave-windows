@@ -16,6 +16,11 @@ class CoverCard::PlayButton final : public IconButton {
     m_overCard = on;
     updateFade();
   }
+  void resetInteraction() override {
+    IconButton::resetInteraction();
+    m_overCard = false;
+    m_opacity.set(0);
+  }
   void reset() {
     setEnabled(false);
     setEnabled(true);
@@ -98,6 +103,11 @@ void CoverCard::hover(bool on) {
   m_hover.animateTo(on ? 1.0f : 0.0f, 110);
   m_play->reveal(on);
   invalidate();
+}
+
+void CoverCard::resetInteraction() {
+  m_hover.set(0);
+  m_down = false;
 }
 
 void CoverCard::focusChanged(bool focused) {

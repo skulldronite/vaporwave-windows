@@ -37,6 +37,10 @@
     ["Added to queue: {} song|Added to queue: {} songs", ["Tillagd i kön: {} låt", "Tillagda i kön: {} låtar"]],
     ["Added to the queue", "Tillagd i kön"],
     ["Added to {}", "Tillagd i {}"],
+    [
+      "Adds controls in FX Studio for how the bars react.",
+      "Lägger till reglage i FX Studio för hur staplarna reagerar."
+    ],
     ["Album", "Album"],
     ["Album Art Colours", "Omslagsfärger"],
     ["Album Art Colours on the Player Bar", "Omslagsfärger i spelarfältet"],
@@ -305,7 +309,6 @@
     ["Custom", "Anpassad"],
     ["Customize Controller", "Anpassa handkontroll"],
     ["Customize Shortcuts", "Anpassa kortkommandon"],
-    ["Dark", "Mörkt"],
-    ["Date Added", "Datum tillagd"]
+    ["Dark", "Mörkt"]
   ]
 }

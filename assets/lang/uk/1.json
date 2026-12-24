@@ -44,6 +44,7 @@
     ],
     ["Added to the queue", "Додано до черги"],
     ["Added to {}", "Додано до «{}»"],
+    ["Adds controls in FX Studio for how the bars react.", "Додає в FX Studio налаштування того, як реагують смуги."],
     ["Album", "Альбом"],
     ["Album Art Colours", "Кольори обкладинки"],
     ["Album Art Colours on the Player Bar", "Кольори обкладинки на панелі програвача"],
@@ -312,7 +313,6 @@
     ["Custom", "Власний"],
     ["Customize Controller", "Налаштувати геймпад"],
     ["Customize Shortcuts", "Налаштувати комбінації клавіш"],
-    ["Dark", "Темна"],
-    ["Date Added", "Дата додавання"]
+    ["Dark", "Темна"]
   ]
 }

@@ -40,6 +40,7 @@
     ],
     ["Added to the queue", "Lisätty jonoon"],
     ["Added to {}", "Lisätty kohteeseen {}"],
+    ["Adds controls in FX Studio for how the bars react.", "Lisää FX Studioon säätimet palkkien reagointiin."],
     ["Album", "Albumi"],
     ["Album Art Colours", "Kansivärit"],
     ["Album Art Colours on the Player Bar", "Kansivärit soitinpalkissa"],
@@ -311,7 +312,6 @@
     ["Custom", "Mukautettu"],
     ["Customize Controller", "Mukauta ohjainta"],
     ["Customize Shortcuts", "Mukauta pikanäppäimiä"],
-    ["Dark", "Tumma"],
-    ["Date Added", "Lisäyspäivä"]
+    ["Dark", "Tumma"]
   ]
 }

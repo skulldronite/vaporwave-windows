@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Date Added", "Ngày thêm"],
     [
       "Decodes AAC and M4A files with the codecs that are part of Windows.",
       "Giải mã tệp AAC và M4A bằng bộ giải mã có sẵn trong Windows."
@@ -264,7 +265,6 @@
     ],
     ["No network tracks are waiting to be restored.", "Không có bản nhạc mạng nào đang chờ khôi phục."],
     ["No playable audio files found", "Không tìm thấy tệp âm thanh nào có thể phát"],
-    ["No playlists yet", "Chưa có danh sách phát nào"],
-    ["Normal", "Bình thường"]
+    ["No playlists yet", "Chưa có danh sách phát nào"]
   ]
 }

@@ -13,10 +13,6 @@
     ["Show in File Explorer", "Mostra in Esplora file"],
     ["Show or hide expanded tuning", "Mostra o nascondi la regolazione estesa"],
     ["Show or hide visualizer tuner", "Mostra o nascondi il regolatore del visualizzatore"],
-    [
-      "Show the Visualizer Tuner controls in FX Studio.",
-      "Mostra i controlli del regolatore del visualizzatore in FX Studio."
-    ],
     ["Showing {} of {} songs", "Visualizzati {} brani su {}"],
     ["Shuffle", "Casuale"],
     ["Size", "Dimensione"],

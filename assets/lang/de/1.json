@@ -43,6 +43,10 @@
     ],
     ["Added to the queue", "Zur Warteschlange hinzugefügt"],
     ["Added to {}", "Zu {} hinzugefügt"],
+    [
+      "Adds controls in FX Studio for how the bars react.",
+      "Ergänzt im FX Studio Regler dafür, wie die Balken reagieren."
+    ],
     ["Album", "Album"],
     ["Album Art Colours", "Cover-Farben"],
     ["Album Art Colours on the Player Bar", "Cover-Farben in der Player-Leiste"],
@@ -327,7 +331,6 @@
     ["Custom", "Benutzerdefiniert"],
     ["Customize Controller", "Controller anpassen"],
     ["Customize Shortcuts", "Tastenkürzel anpassen"],
-    ["Dark", "Dunkel"],
-    ["Date Added", "Hinzugefügt am"]
+    ["Dark", "Dunkel"]
   ]
 }

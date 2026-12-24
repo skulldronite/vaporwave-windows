@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Date Added", "加入日期"],
     ["Decodes AAC and M4A files with the codecs that are part of Windows.", "使用 Windows 內建的轉碼器解碼 AAC 和 M4A 檔案。"],
     ["Decodes Ogg Vorbis files.", "解碼 Ogg Vorbis 檔案。"],
     ["Default", "預設"],
@@ -213,7 +214,6 @@
     ["No folders yet. Add the folder that holds your music.", "還沒有資料夾。請新增含有你音樂的資料夾。"],
     ["No network tracks are waiting to be restored.", "沒有等待還原的網路曲目。"],
     ["No playable audio files found", "找不到可播放的音訊檔案"],
-    ["No playlists yet", "還沒有播放清單"],
-    ["Normal", "標準"]
+    ["No playlists yet", "還沒有播放清單"]
   ]
 }

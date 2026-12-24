@@ -64,7 +64,9 @@ void KeyCap::paint(Painter& p) {
   Rect cap = capRect();
   float const hot = m_hover.value();
   Color const white{.r = 1, .g = 1, .b = 1, .a = 1}, black{.r = 0, .g = 0, .b = 0, .a = 1};
-  if (dashed) {
+  if (m_selected) {
+    p.fillRound(cap, kRadius, pal.primary);
+  } else if (dashed) {
     if (m_dash == nullptr) {
       ComPtr<ID2D1Factory> factory;
       p.dc()->GetFactory(&factory);
@@ -93,8 +95,9 @@ void KeyCap::paint(Painter& p) {
   auto const layout = p.text().layout(m_label, CapStyle(), cap.w);
   DWRITE_TEXT_METRICS tm{};
   layout->GetMetrics(&tm);
-  p.drawText(layout.Get(), Point{.x = cap.x, .y = cap.y + (cap.h - tm.height) / 2},
-             dashed ? pal.textDim : pal.text);
+  Color ink = dashed ? pal.textDim : pal.text;
+  if (m_selected) ink = pal.onPrimary;
+  p.drawText(layout.Get(), Point{.x = cap.x, .y = cap.y + (cap.h - tm.height) / 2}, ink);
   float const badge = m_remove ? m_badge.value() : 0.0f;
   if (badge > 0.0f) {  // the remove badge pops in on the corner
     Rect const b = badgeRect();
@@ -113,6 +116,11 @@ void KeyCap::paint(Painter& p) {
     gl->GetMetrics(&gm);
     p.drawText(gl.Get(), Point{.x = b.x, .y = centre.y - gm.height / 2}, WithAlpha(glyph, badge));
   }
+}
+
+void KeyCap::setSelected(bool selected) {
+  m_selected = selected;
+  invalidate();
 }
 
 void KeyCap::showBadge(bool shown) {

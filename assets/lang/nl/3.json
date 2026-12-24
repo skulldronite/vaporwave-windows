@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal", "Normaal"],
     ["Normal Speed", "Normale snelheid"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
@@ -40,7 +41,6 @@
     ["Path", "Pad"],
     ["Path Copied", "Pad gekopieerd"],
     ["Pause", "Pauze"],
-    ["Pause (Anywhere)", "Pauze (overal)"],
     [
       "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
       {"parts": [

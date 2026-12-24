@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Date Added", "Hozzáadás dátuma"],
     [
       "Decodes AAC and M4A files with the codecs that are part of Windows.",
       "A Windowsban található kodekekkel dekódolja az AAC- és M4A-fájlokat."
@@ -279,7 +280,6 @@
     ],
     ["No network tracks are waiting to be restored.", "Nincs helyreállításra váró hálózati szám."],
     ["No playable audio files found", "Nem található lejátszható hangfájl"],
-    ["No playlists yet", "Még nincsenek lejátszási listák"],
-    ["Normal", "Normál"]
+    ["No playlists yet", "Még nincsenek lejátszási listák"]
   ]
 }

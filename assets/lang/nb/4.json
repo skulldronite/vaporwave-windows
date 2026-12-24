@@ -13,10 +13,6 @@
     ["Show in File Explorer", "Vis i Filutforsker"],
     ["Show or hide expanded tuning", "Vis eller skjul utvidet justering"],
     ["Show or hide visualizer tuner", "Vis eller skjul visualiseringsjusteringen"],
-    [
-      "Show the Visualizer Tuner controls in FX Studio.",
-      "Viser kontrollene for visualiseringsjusteringen i FX Studio."
-    ],
     ["Showing {} of {} songs", "Viser {} av {} sanger"],
     ["Shuffle", "Bland"],
     ["Size", "Størrelse"],

@@ -26,7 +26,6 @@ ScrollView* FindScroll(Widget* widget) {
 void Shell::controllerCommand(PadAction action) {
   switch (action) {
     case PadAction::PlayPause:
-    case PadAction::PauseAnywhere:
       Ctl().togglePlay();
       break;
     case PadAction::Mute:

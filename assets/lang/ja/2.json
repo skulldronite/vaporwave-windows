@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Date Added", "追加日"],
     [
       "Decodes AAC and M4A files with the codecs that are part of Windows.",
       "Windows に含まれるコーデックで AAC と M4A ファイルをデコードします。"
@@ -228,7 +229,6 @@
     ["No folders yet. Add the folder that holds your music.", "フォルダーはまだありません。音楽が入っているフォルダーを追加してください。"],
     ["No network tracks are waiting to be restored.", "復元を待っているネットワークのトラックはありません。"],
     ["No playable audio files found", "再生可能な音声ファイルが見つかりませんでした"],
-    ["No playlists yet", "プレイリストはまだありません"],
-    ["Normal", "標準"]
+    ["No playlists yet", "プレイリストはまだありません"]
   ]
 }

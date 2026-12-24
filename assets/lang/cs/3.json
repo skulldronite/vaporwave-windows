@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal", "Normální"],
     ["Normal Speed", "Normální rychlost"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
@@ -34,7 +35,6 @@
     ["Path", "Cesta"],
     ["Path Copied", "Cesta byla zkopírována"],
     ["Pause", "Pozastavit"],
-    ["Pause (Anywhere)", "Pozastavit (kdekoli)"],
     [
       "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
       "Trvale smazat tento zvukový soubor ze síťového disku a odebrat ho z knihovny, fronty a playlistů?"

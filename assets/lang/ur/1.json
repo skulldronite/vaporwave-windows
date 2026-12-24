@@ -43,6 +43,7 @@
     ],
     ["Added to the queue", "قطار میں شامل کر دیا گیا"],
     ["Added to {}", "{} میں شامل کر دیا گیا"],
+    ["Adds controls in FX Studio for how the bars react.", "بارز کے ردِعمل کے کنٹرولز FX Studio میں شامل کرتا ہے۔"],
     ["Album", "البم"],
     ["Album Art Colours", "کور کے رنگ"],
     ["Album Art Colours on the Player Bar", "پلیئر بار میں کور کے رنگ استعمال کریں"],
@@ -305,7 +306,6 @@
     ["Custom", "حسب ضرورت"],
     ["Customize Controller", "کنٹرولر حسب ضرورت بنائیں"],
     ["Customize Shortcuts", "شارٹ کٹس حسب ضرورت بنائیں"],
-    ["Dark", "گہرا"],
-    ["Date Added", "شامل کرنے کی تاریخ"]
+    ["Dark", "گہرا"]
   ]
 }

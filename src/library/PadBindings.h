@@ -15,7 +15,6 @@ enum class PadCommand : uint8_t {
   Back,
   ContextMenu,
   PlayPause,
-  PauseAnywhere,
   Previous,
   Next,
   VolumeDown,

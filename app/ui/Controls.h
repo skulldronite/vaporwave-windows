@@ -96,6 +96,7 @@ class IconButton : public Widget {
   void hover(bool on) override;
   bool key(const KeyEvent& e) override;
   void focusChanged(bool f) override;
+  void resetInteraction() override;
   bool invokable() const override { return true; }
   void invoke() override { fire(); }
   // nothing about the button is changing or highlighted: it looks the same on every frame
@@ -161,6 +162,8 @@ class Slider : public Widget {
   void focusChanged(bool f) override;
   void setValue(float v);  // from code (does not call onChange)
   void animateValue(float v, float milliseconds = 200);
+  // Slide the bar from where it was drawn (`from`) to the current value, even as that value moves.
+  void glideFrom(float from, float milliseconds);
   float value() const { return m_value; }
   float displayedValue() const;
   void cancelClickAnimation();

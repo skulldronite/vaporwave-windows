@@ -59,6 +59,7 @@ class Window : public Host, public UiaHost {
   // Shared native input entry points, also exercised by deterministic component tests.
   void touchEvent(PointerEvent::Type type, Point pixels, bool cancelled = false);
   void padAction(PadAction action);
+  bool padButton(vw::PadButton button);  // offers a button to the top dialog
   std::function<void(PadAction)> onPadCommand;
   std::function<void(float)> onPadVolume;  // a trigger or button held: change in volume (+/-)
   std::function<bool(UINT msg, WPARAM w, LPARAM l, LRESULT& result)>
@@ -213,6 +214,7 @@ class Window : public Host, public UiaHost {
   bool m_controllerFocus = false;
   struct TouchState {
     bool active = false, direct = false, scrolling = false, longPress = false, bar = false;
+    bool mouseIgnored = false;  // logged once for each touch
     Point start{}, last{}, routed{};
     double started = 0, lastTime = 0;
     float velocity = 0;
@@ -255,6 +257,8 @@ class Window : public Host, public UiaHost {
       m_dropTarget;              // registered with RegisterDragDrop, revoked in WM_DESTROY
   std::shared_ptr<Popup> m_tip;  // the tooltip, drawn above everything and never hit-tested
   Point m_lastPointer;           // window DIPs
+  Point m_touchPixels;           // where a finger was last seen
+  bool m_touchPointer = false;   // the latest pointer input was touch, not a mouse
   std::wstring m_toastText;
   double m_toastUntil = 0;
   AnimatedFloat m_toast{0};

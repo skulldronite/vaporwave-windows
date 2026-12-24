@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal", "Biasa"],
     ["Normal Speed", "Kelajuan biasa"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
@@ -40,7 +41,6 @@
     ["Path", "Laluan"],
     ["Path Copied", "Laluan disalin"],
     ["Pause", "Jeda"],
-    ["Pause (Anywhere)", "Jeda (di mana-mana)"],
     [
       "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
       {"parts": [

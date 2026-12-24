@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal", "Normal"],
     ["Normal Speed", "Kecepatan normal"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
@@ -34,7 +35,6 @@
     ["Path", "Jalur"],
     ["Path Copied", "Jalur disalin"],
     ["Pause", "Jeda"],
-    ["Pause (Anywhere)", "Jeda (di mana saja)"],
     [
       "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
       "Hapus permanen file audio ini dari drive jaringan dan hapus dari pustaka, antrean, dan daftar putar Anda?"

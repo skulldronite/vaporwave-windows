@@ -114,8 +114,10 @@ void ControllerFocusAndModal() {
   auto const cancel = std::make_shared<Button>(L"Cancel", [] {});
   modal->add(cancel);
   s.window.showPopup(modal, {.x = -1, .y = -1}, true);
+  s.window.padAction(PadAction::Next);
+  Check(commands == 0, "controller track commands cannot leak through modal");
   s.window.padAction(PadAction::PlayPause);
-  Check(commands == 0, "controller playback commands cannot leak through modal");
+  Check(commands == 1, "Play / pause still works while a dialog is open");
   s.window.padAction(PadAction::Back);
   Check(s.window.uiaPopups().empty() && s.window.focus() == slider.get(),
         "Back restores prior focus");
@@ -215,7 +217,14 @@ std::span<const Case> InputDeviceCases() {
       {.name = "controller focus and modal routing", .run = ControllerFocusAndModal},
       {.name = "controller repeat and geometry", .run = RepeatAndGeometry},
       {.name = "waveform and queue gestures", .run = WaveformAndQueue},
-      {.name = "virtual scrolling and keyboard cancellation", .run = VirtualScrollAndKeyboard}};
+      {.name = "virtual scrolling and keyboard cancellation", .run = VirtualScrollAndKeyboard},
+      {.name = "recycled rows drop hover", .run = RecycledRowHoverChecks},
+      {.name = "cancelled scroll bar drag", .run = CancelledScrollDragChecks},
+      {.name = "touch leaves no hover", .run = TouchHoverChecks},
+      {.name = "a mouse cursor cannot steal a touch drag", .run = TouchScrollBarChecks},
+      {.name = "seek bar glides between songs", .run = SeekGlideChecks},
+      {.name = "a tapped field accepts typing", .run = TappedFieldAcceptsTyping},
+      {.name = "controller keyboard buttons", .run = ControllerKeyboardButtons}};
   return cases;
 }
 }  // namespace vw::tests

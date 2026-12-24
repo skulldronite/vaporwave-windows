@@ -60,6 +60,10 @@ class QueueGrip : public Widget {
     if (!focused) m_move = false;
     invalidate();
   }
+  void resetInteraction() override {
+    m_hover.set(0);
+    m_move = false;
+  }
   void hover(bool on) override {
     m_hover.animateTo(on ? 1.0f : 0.0f, 110);
     H()->setCursor(on ? IDC_SIZENS : IDC_ARROW);

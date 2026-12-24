@@ -13,10 +13,6 @@
     ["Show in File Explorer", "Показати у Провіднику"],
     ["Show or hide expanded tuning", "Показати або приховати розширене налаштування"],
     ["Show or hide visualizer tuner", "Показати або приховати тюнер візуалізатора"],
-    [
-      "Show the Visualizer Tuner controls in FX Studio.",
-      "Показує елементи керування тюнера візуалізатора у FX Studio."
-    ],
     ["Showing {} of {} songs", "Показано пісень: {} з {}"],
     ["Shuffle", "Випадково"],
     ["Size", "Розмір"],
