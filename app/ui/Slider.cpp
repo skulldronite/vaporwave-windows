@@ -54,6 +54,11 @@ float Slider::displayedValue() const {
 void Slider::cancelClickAnimation() {
   m_clickOffset.set(0);
 }
+void Slider::glideFrom(float from, float milliseconds) {
+  m_clickOffset.set(from - m_value);
+  m_clickOffset.animateTo(0, milliseconds);
+  invalidate();
+}
 void Slider::updateThumb() {
   float target = 0;
   if (a11y.enabled) {

@@ -41,6 +41,7 @@ class CoverCard : public Widget {
   void arrange(Rect r) override;
   void paint(Painter& p) override;
   void hover(bool on) override;
+  void resetInteraction() override;
   bool pointer(const PointerEvent& e) override;
   bool key(const KeyEvent& e) override;
   void focusChanged(bool focused) override;
@@ -70,6 +71,7 @@ class TrackRow : public Widget {
   void arrange(Rect r) override;
   void paint(Painter& p) override;
   void hover(bool on) override;
+  void resetInteraction() override;
   bool pointer(const PointerEvent& e) override;
   void setData(const ItemData& d, bool fav);
   void setNumber(

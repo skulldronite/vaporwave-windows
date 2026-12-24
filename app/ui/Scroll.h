@@ -39,6 +39,7 @@ class ScrollView : public Widget {
   void paint(Painter& p) override;
   bool pointer(const PointerEvent& e) override;
   void hover(bool on) override;
+  void captureLost() override;
   bool key(const KeyEvent& e) override;
   // True when a finger at `local` should grab the scroll bar: the bar's gutter, or (while the bar
   // is showing) a finger-sized area around its thumb.

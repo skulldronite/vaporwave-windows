@@ -61,6 +61,11 @@ class Widget : public std::enable_shared_from_this<Widget> {
     return false;
   }
   virtual void hover(bool on) { (void)on; }
+  // Drop hover and press looks at once, without fading: a recycled row is about to show another
+  // item.
+  virtual void resetInteraction() {}
+  // Windows took the pointer away: end a drag, since its release will never arrive.
+  virtual void captureLost() {}
   virtual bool key(const KeyEvent& e) {
     (void)e;
     return false;

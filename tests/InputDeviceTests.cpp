@@ -217,7 +217,12 @@ std::span<const Case> InputDeviceCases() {
       {.name = "controller focus and modal routing", .run = ControllerFocusAndModal},
       {.name = "controller repeat and geometry", .run = RepeatAndGeometry},
       {.name = "waveform and queue gestures", .run = WaveformAndQueue},
-      {.name = "virtual scrolling and keyboard cancellation", .run = VirtualScrollAndKeyboard}};
+      {.name = "virtual scrolling and keyboard cancellation", .run = VirtualScrollAndKeyboard},
+      {.name = "recycled rows drop hover", .run = RecycledRowHoverChecks},
+      {.name = "cancelled scroll bar drag", .run = CancelledScrollDragChecks},
+      {.name = "touch leaves no hover", .run = TouchHoverChecks},
+      {.name = "a mouse cursor cannot steal a touch drag", .run = TouchScrollBarChecks},
+      {.name = "seek bar glides between songs", .run = SeekGlideChecks}};
   return cases;
 }
 }  // namespace vw::tests

@@ -58,6 +58,7 @@ void Window::cancelTouch() {
     // An outside release clears all existing drag/press state without invoking a button.
     pointerEvent(PointerEvent::Up, {.x = -100000, .y = -100000}, 1, 0, true);
     capture(nullptr);
+    setHover(nullptr);
   }
   m_touch = {};
   m_inertiaScroll.reset();
@@ -65,6 +66,9 @@ void Window::cancelTouch() {
 }
 
 void Window::touchEvent(PointerEvent::Type type, Point pixels, bool cancelled) {
+  // A finger does not rest over the window like a mouse, so frames must not keep hovering it.
+  m_touchPointer = true;
+  m_touchPixels = pixels;
   if (cancelled) {
     cancelTouch();
     return;

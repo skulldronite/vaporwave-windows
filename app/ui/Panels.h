@@ -42,6 +42,10 @@ class ClickPanel : public Panel {
   void paint(Painter& p) override;
   bool pointer(const PointerEvent& e) override;
   void hover(bool on) override;
+  void resetInteraction() override {
+    m_hover.set(0);
+    m_down = false;
+  }
   bool key(const KeyEvent& e) override;
   bool invokable() const override { return true; }
   void invoke() override {

@@ -155,6 +155,11 @@ class QueueRow : public Widget {
   void invoke() override {
     if (onPlay) onPlay(m_pos);
   }
+  void resetInteraction() override {
+    m_hover.set(0);
+    m_pressed = m_dragging = false;
+    m_dy = 0;
+  }
   void hover(bool on) override {
     if (!on) m_pressed = false;
     m_hover.animateTo(on ? 1.0f : 0.0f, 110);
