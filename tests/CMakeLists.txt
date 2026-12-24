@@ -40,6 +40,7 @@ add_executable(
   ControlAnimationTests.cpp
   InputDeviceTests.cpp
   PointerStateTests.cpp
+  TextEntryTests.cpp
   PadInputTests.cpp
   VisualizerControlTests.cpp
   LyricMotionTests.cpp

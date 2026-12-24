@@ -60,15 +60,40 @@ void TextInput::place(bool afterPresent) {
   bool const want = shown() && (IsIconic(H()->hwnd()) == 0) && (IsWindowVisible(H()->hwnd()) != 0);
   if (want != (IsWindowVisible(m_host) != FALSE))
     ShowWindow(m_host, want ? SW_SHOWNOACTIVATE : SW_HIDE);
+  if (want && (m_focused || keepCaret))
+    SetTimer(m_host, 1, 250, nullptr);  // redraws the blinking caret
+  else
+    KillTimer(m_host, 1);
   if (want && m_focused) {
-    SetTimer(m_host, 1, 250, nullptr);
     auto const* const foreground = GetForegroundWindow();
     if (GetFocus() != m_edit && (foreground == H()->hwnd() || foreground == m_host))
       SetFocus(m_edit);
-  } else {
-    KillTimer(m_host, 1);
-    if (!m_focused && GetFocus() == m_edit) SetFocus(H()->hwnd());
+  } else if (!m_focused && GetFocus() == m_edit) {
+    SetFocus(H()->hwnd());
   }
+}
+
+int TextInput::nativeCaretX() {
+  POINT caret{};
+  GetCaretPos(&caret);
+  return static_cast<int>(caret.x);
+}
+
+// Without the keyboard focus the edit box has no caret, so its place is measured from the text.
+int TextInput::measuredCaretX(DWORD at) const {
+  std::wstring const current = text();
+  if (current.empty())
+    return vw::CurrentLanguage().rtl ? static_cast<int>(std::lround(m_inkBox.w * H()->scale())) - 1
+                                     : 0;
+  auto* const dc = GetDC(m_edit);
+  auto* const old = SelectObject(dc, m_font);
+  SIZE before{};
+  GetTextExtentPoint32W(dc, current.c_str(), static_cast<int>(std::min<size_t>(at, current.size())),
+                        &before);
+  SelectObject(dc, old);
+  ReleaseDC(m_edit, dc);
+  auto const first = SendMessageW(m_edit, EM_POSFROMCHAR, 0, 0);
+  return static_cast<short>(LOWORD(first)) + static_cast<int>(before.cx);
 }
 
 // The same native glyphs for focused and resting text, inside the page's clip and transform.
@@ -213,10 +238,10 @@ void TextInput::paintInk(Painter& p) {
   DeleteDC(dc);
   auto const [start, end] = cr::EditSelection(m_edit);
   UINT const blink = GetCaretBlinkTime();
-  if (m_focused && GetFocus() == m_edit && start == end) {
-    POINT caret{};
-    GetCaretPos(&caret);
-    float const nativeX = static_cast<float>(caret.x) / scale;
+  bool const native = m_focused && GetFocus() == m_edit;
+  if ((native || keepCaret) && start == end) {
+    float const nativeX =
+        static_cast<float>(native ? nativeCaretX() : measuredCaretX(start)) / scale;
     float const x = deletionCaret >= 0 ? std::max(nativeX, deletionCaret) : nativeX;
     // No independent caret easing: rapid edits must never accumulate a trailing gap.
     double const idle = std::max(0.0, NowMs() - m_caretActivity);

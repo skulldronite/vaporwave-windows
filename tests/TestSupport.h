@@ -47,6 +47,8 @@ void ProtectionSettingsUiChecks();
 void QueueEntryMotionChecks();
 void RecycledRowHoverChecks();
 void SeekGlideChecks();
+void TappedFieldAcceptsTyping();
+void ControllerKeyboardButtons();
 void SearchHistoryMotionChecks();
 void SearchTitleMotionChecks();
 void SortPillMotionChecks();

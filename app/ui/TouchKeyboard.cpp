@@ -8,6 +8,7 @@
 #include <inputpaneinterop.h>
 #include <roapi.h>
 #include <shellapi.h>
+#include <shobjidl_core.h>
 #include <winrt/Windows.UI.ViewManagement.h>
 #include <wrl/client.h>
 
@@ -33,7 +34,17 @@ constexpr CLSID kUiHostNoLaunch = {.Data1 = 0x4ce576fa,
                                    .Data3 = 0x4f88,
                                    .Data4 = {0x95, 0x1c, 0x9d, 0x07, 0x82, 0xb4, 0xe3, 0x76}};
 
-bool KeyboardShowing() {
+// The documented way to ask where the keyboard is. It only knows a docked one, so the keyboard's
+// own window is looked at as well.
+bool KeyboardDocked() {
+  Microsoft::WRL::ComPtr<IFrameworkInputPane> pane;
+  RECT area{};
+  return SUCCEEDED(CoCreateInstance(CLSID_FrameworkInputPane, nullptr, CLSCTX_INPROC_SERVER,
+                                    IID_PPV_ARGS(&pane))) &&
+         SUCCEEDED(pane->Location(&area)) && (IsRectEmpty(&area) == 0);
+}
+
+bool KeyboardWindowShowing() {
   auto* const keyboard = FindWindowW(L"IPTip_Main_Window", nullptr);
   if (keyboard == nullptr || (IsWindowVisible(keyboard) == 0)) return false;
   BOOL cloaked = FALSE;
@@ -67,7 +78,13 @@ void ShowWithInputPane(HWND owner) {
 }  // namespace
 
 void RequestTouchKeyboard(HWND owner) {
-  if (KeyboardShowing()) return;
+  // The service below only toggles, so it must never be asked while the keyboard is up.
+  bool const docked = KeyboardDocked(), window = KeyboardWindowShowing();
+  RECT frame{};
+  GetWindowRect(owner, &frame);
+  vw::Log("touch keyboard: tap, docked {}, keyboard window {}, app at {},{} to {},{}", docked,
+          window, frame.left, frame.top, frame.right, frame.bottom);
+  if (docked || window) return;
   if (ToggleKeyboardService()) return;
   // The service was not running: start the keyboard program, then ask the other way as well.
   ShellExecuteW(nullptr, L"open", L"TabTip.exe", nullptr, nullptr, SW_HIDE);

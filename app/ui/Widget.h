@@ -66,6 +66,15 @@ class Widget : public std::enable_shared_from_this<Widget> {
   virtual void resetInteraction() {}
   // Windows took the pointer away: end a drag, since its release will never arrive.
   virtual void captureLost() {}
+  // A controller button, offered to the top dialog before its configured job. True: used up.
+  virtual bool padButton(vw::PadButton button) {
+    (void)button;
+    return false;
+  }
+  virtual bool padRepeats(vw::PadButton button) const {  // held down, does it fire again?
+    (void)button;
+    return false;
+  }
   virtual bool key(const KeyEvent& e) {
     (void)e;
     return false;
@@ -102,6 +111,7 @@ class Widget : public std::enable_shared_from_this<Widget> {
   A11y a11y;
   std::wstring tooltip;  // shown after the pointer rests on the widget for a moment
   bool focusable = false;
+  std::weak_ptr<Widget> navLeft, navRight;  // where Left / Right go, if not by position
   // While visible, controller and keyboard focus movement stays inside this widget (the full-screen
   // player), the way it does for a popup, so focus can never wander to what the widget covers.
   bool focusTrap = false;

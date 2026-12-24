@@ -31,6 +31,7 @@ class PadEditor : public Panel {
     scroll->flex = 1;
     auto const rows = std::make_shared<Stack>(true);
     rows->spacing = 6;
+    rows->padding = Insets(0, 0, 12, 0);  // keeps the buttons clear of the scroll bar
     rows->cross = Align::Stretch;
     for (size_t command = 0; command < vw::kPadCommands; ++command)
       rows->add(row(command));
@@ -82,15 +83,21 @@ class PadEditor : public Panel {
     for (size_t command = 0; command < m_buttons.size(); ++command)
       m_buttons[command]->setLabel(vw::PadButtonName(m_draft[command]));
   }
+  void highlight(size_t command) {  // the button about to be changed; none when out of range
+    for (size_t i = 0; i < m_buttons.size(); ++i)
+      m_buttons[i]->setFilled(i == command);
+  }
   void begin(size_t command) {
     stopCapture();
     m_waiting = true;
+    highlight(command);
     m_until = Clock::now() + kCaptureTime;
     watch(++m_session);
     m_message->setText(
         Fmt(L"Press a controller button for {}. Escape cancels.", vw::PadCommandName(command)));
     H()->capturePadButton([this, command](vw::PadButton button) {
       m_waiting = false;
+      highlight(vw::kPadCommands);
       vw::RebindPad(m_draft, static_cast<vw::PadCommand>(command), button);
       m_message->setText(Fmt(L"{} is now on {}.", vw::PadCommandName(command),
                              vw::PadButtonName(static_cast<size_t>(button))));
@@ -115,6 +122,7 @@ class PadEditor : public Panel {
   void stopCapture() {
     if (!m_waiting) return;
     m_waiting = false;
+    highlight(vw::kPadCommands);
     H()->capturePadButton(nullptr);
     m_message->setText(Tr(kIdle));
   }

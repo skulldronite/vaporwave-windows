@@ -178,7 +178,7 @@ LRESULT CALLBACK EditHostProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     if (m == WM_CTLCOLOREDIT) return t->controlColors(reinterpret_cast<HDC>(w));
     if (m == WM_CTLCOLORSTATIC) return t->controlColors(reinterpret_cast<HDC>(w));
     if (m == WM_TIMER) {
-      if (t->m_focused) Widget::invalidate();
+      if (t->m_focused || t->keepCaret) Widget::invalidate();
       return 0;
     }
     // A control's WM_COMMAND carries the sender's handle in lParam: compare it with the edit box's

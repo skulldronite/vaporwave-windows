@@ -22,6 +22,7 @@ class KeyCap : public Widget {
   bool dashed = false;  // an empty slot ("+ Add key") instead of a key
   // sits level with caps that have the corner badge, though it has none itself
   bool reserveBadge = false;
+  void setSelected(bool selected);  // the key that is waiting to be changed
 
   Size measure(Size) override;
   void paint(Painter& p) override;
@@ -44,7 +45,7 @@ class KeyCap : public Widget {
   std::function<void()> m_click, m_remove;
   AnimatedFloat m_hover{0}, m_badge{0};
   ComPtr<ID2D1StrokeStyle> m_dash;
-  bool m_over = false, m_kbFocus = false, m_overBadge = false;
+  bool m_over = false, m_kbFocus = false, m_overBadge = false, m_selected = false;
   int m_down = 0;  // 1: pressed on the cap, 2: on the badge
 };
 

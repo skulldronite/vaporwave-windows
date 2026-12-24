@@ -59,6 +59,7 @@ class Window : public Host, public UiaHost {
   // Shared native input entry points, also exercised by deterministic component tests.
   void touchEvent(PointerEvent::Type type, Point pixels, bool cancelled = false);
   void padAction(PadAction action);
+  bool padButton(vw::PadButton button);  // offers a button to the top dialog
   std::function<void(PadAction)> onPadCommand;
   std::function<void(float)> onPadVolume;  // a trigger or button held: change in volume (+/-)
   std::function<bool(UINT msg, WPARAM w, LPARAM l, LRESULT& result)>

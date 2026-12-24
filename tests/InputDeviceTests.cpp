@@ -222,7 +222,9 @@ std::span<const Case> InputDeviceCases() {
       {.name = "cancelled scroll bar drag", .run = CancelledScrollDragChecks},
       {.name = "touch leaves no hover", .run = TouchHoverChecks},
       {.name = "a mouse cursor cannot steal a touch drag", .run = TouchScrollBarChecks},
-      {.name = "seek bar glides between songs", .run = SeekGlideChecks}};
+      {.name = "seek bar glides between songs", .run = SeekGlideChecks},
+      {.name = "a tapped field accepts typing", .run = TappedFieldAcceptsTyping},
+      {.name = "controller keyboard buttons", .run = ControllerKeyboardButtons}};
   return cases;
 }
 }  // namespace vw::tests

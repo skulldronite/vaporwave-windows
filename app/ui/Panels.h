@@ -71,6 +71,7 @@ class Pills : public Stack {
  public:
   Pills(const std::vector<std::wstring>& names, const std::function<void(int)>& onPick);
   void select(int i);
+  std::shared_ptr<Button> last() const { return m_btns.back(); }
 
  private:
   std::vector<std::shared_ptr<Button>> m_btns;

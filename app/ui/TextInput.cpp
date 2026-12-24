@@ -4,6 +4,7 @@
 
 #include "ui/EditSelection.h"
 #include "util/I18n.h"
+#include "util/Log.h"
 
 #include <algorithm>
 #include <cmath>
@@ -134,6 +135,9 @@ bool TextInput::pointer(const PointerEvent& e) {
     m_clickAt = e.pos;
     SendMessageW(m_edit, twice ? WM_LBUTTONDBLCLK : WM_LBUTTONDOWN,
                  e.shift ? MK_SHIFT | MK_LBUTTON : MK_LBUTTON, MAKELPARAM(x, y));
+    // A real mouse releases over the edit box, which has captured it. A finger has no such
+    // release, and an edit box that believes the button is still down ignores all typing.
+    if (e.touch) SendMessageW(m_edit, WM_LBUTTONUP, 0, MAKELPARAM(x, y));
     return true;
   }
   if (e.type == PointerEvent::Down && e.button == 2) {
@@ -200,6 +204,7 @@ void TextInput::notification(WORD code) {
         if (widget == this || (peer && widget == peer.get())) return;
     }
     if (m_focused) {
+      vw::Log("text input: focus left the field (window active {})", foreground == H()->hwnd());
       m_focused = false;
       m_focusA.animateTo(0, searchStyle ? 260.0f : 140.0f);
       place();
