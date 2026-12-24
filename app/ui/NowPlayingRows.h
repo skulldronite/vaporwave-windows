@@ -72,13 +72,15 @@ class QueueRow : public Widget {
       m_title->setColor(ink);
     }
     float const hoverAmount = m_hover.value();
+    float const lift = m_dragging ? 1.0f : m_lift.value();
     painter.save();
-    if (m_dragging) painter.translate(0, m_dy);
+    painter.translate(0, offset());
     Rect const rect = localBounds();
-    if (m_dragging) {
+    if (lift > 0.01f) {  // a held song is solid, so the songs it passes never show through
       painter.fillRound(Rect{.x = -2, .y = -2, .w = rect.w + 4, .h = rect.h + 4}, 14,
-                        Color{.r = 0, .g = 0, .b = 0, .a = 0.25f});
-      painter.fillRound(rect, 12, palette.highest);
+                        Color{.r = 0, .g = 0, .b = 0, .a = 0.25f * lift});
+      painter.fillRound(rect, 12, WithAlpha(palette.surface, lift));
+      painter.fillRound(rect, 12, WithAlpha(palette.highest, lift));
     } else if (m_current) {
       painter.fillRound(rect, 12, WithAlpha(highlight, palette.primaryFaint.a));
     } else if (hoverAmount > 0.01f) {
@@ -93,9 +95,31 @@ class QueueRow : public Widget {
     m_remove->setPresence(presence);
     paintChildren(painter);
     painter.restore();
-    if (m_mark != 0)
-      painter.fillRound(Rect{.x = 8, .y = m_mark < 0 ? -2.0f : rect.h, .w = rect.w - 16, .h = 3},
-                        1.5f, palette.primary);
+  }
+  // How far this row is drawn from its place in the list.
+  float offset() const { return m_dragging ? m_dy : m_shift.value(); }
+  // Slides out of the way of a held song (or back).
+  void shiftTo(float distance) {
+    if (m_shift.target() == distance) return;
+    m_shift.animateTo(distance, 160);
+    invalidate();
+  }
+  // Makes the drawn place the real one, so the list can animate on from where the eye last saw it.
+  void commitOffset() {
+    setPosition(m_bounds.x, m_bounds.y + offset());
+    m_shift.set(0);
+    m_dy = 0;
+  }
+  // Lets go of a held song: it glides from where it was held to its own place.
+  void release() {
+    m_shift.set(offset());
+    m_dragging = false;
+    m_shift.animateTo(0, 180);
+  }
+  // The moved song stays solid until it has reached its new place.
+  void settle() {
+    m_lift.set(1);
+    m_lift.animateTo(0, 260, EaseLinear);
   }
   bool pointer(const PointerEvent& event) override {
     if (event.type == PointerEvent::Leave) {
@@ -104,6 +128,7 @@ class QueueRow : public Widget {
         m_dragging = false;
         m_dy = 0;
         H()->capture(nullptr);
+        if (dragMove) dragMove(m_pos, 0);  // the others slide back
         invalidate();
       }
       return true;
@@ -114,12 +139,11 @@ class QueueRow : public Widget {
         invalidate();
         if (dragMove) dragMove(m_pos, m_dy);
       } else if (event.type == PointerEvent::Up) {
-        m_dragging = false;
         H()->capture(nullptr);
-        float const delta = m_dy;
-        m_dy = 0;
         invalidate();
-        if (dragEnd) dragEnd(m_pos, delta);
+        if (dragEnd) dragEnd(m_pos, m_dy);
+        m_dragging = false;
+        m_dy = 0;
       }
       return true;
     }
@@ -159,6 +183,7 @@ class QueueRow : public Widget {
     m_hover.set(0);
     m_pressed = m_dragging = false;
     m_dy = 0;
+    m_shift.set(0);
   }
   void hover(bool on) override {
     if (!on) m_pressed = false;
@@ -167,6 +192,8 @@ class QueueRow : public Widget {
   }
   void setData(int position, const vw::Track* track, bool current) {
     if (m_dragging) H()->capture(nullptr);
+    if (position != m_pos) m_lift.set(0);
+    m_shift.set(0);
     m_pos = position;
     m_current = current;
     ItemData data;
@@ -182,7 +209,6 @@ class QueueRow : public Widget {
     }
     m_img->noArt = data.imageKey.empty();
     m_img->setBitmap(nullptr);
-    m_mark = 0;
     m_dragging = m_pressed = false;
     m_dy = 0;
     int const token = ++m_token;
@@ -203,12 +229,6 @@ class QueueRow : public Widget {
     }
     invalidate();
   }
-  void setMark(int mark) {
-    if (mark != m_mark) {
-      m_mark = mark;
-      invalidate();
-    }
-  }
   void focusMoveGrip() {
     H()->setFocus(m_grip.get());
     m_grip->beginMove();
@@ -222,9 +242,9 @@ class QueueRow : public Widget {
   std::shared_ptr<Label> m_title, m_sub;
   std::shared_ptr<IconButton> m_remove;
   std::shared_ptr<QueueGrip> m_grip;
-  AnimatedFloat m_hover{0};
+  AnimatedFloat m_hover{0}, m_shift{0}, m_lift{0};
   Color m_ink{.r = -1};
-  int m_pos = 0, m_mark = 0, m_token = 0;
+  int m_pos = 0, m_token = 0;
   float m_dy = 0, m_grabY = 0;
   bool m_current = false, m_dragging = false, m_pressed = false;
 };

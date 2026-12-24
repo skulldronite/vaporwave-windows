@@ -275,23 +275,4 @@ void NowPlayingView::tick() {
   // No unconditional redraw here: every widget above asks for one itself when its value changes.
 }
 
-void NowPlayingView::Impl::queueDrag(int from, float dy, bool drop) const {
-  int const count = queueCount();
-  int const to =
-      std::clamp(from + static_cast<int>(std::lround(dy / 58.0f)), 0, std::max(0, count - 1));
-  for (int i = 0; i < count; ++i)
-    if (auto* row = dynamic_cast<QueueRow*>(qItems->realized(i))) row->setMark(0);
-  if (!drop) {
-    if (to != from)
-      if (auto* row = dynamic_cast<QueueRow*>(qItems->realized(to)))
-        row->setMark(to > from ? 1 : -1);
-    return;
-  }
-  if (to != from) {
-    Ctl().queue.move(from, to);
-    ++Ctl().queueSerial;
-  } else
-    qItems->rebind();
-}
-
 }  // namespace cr

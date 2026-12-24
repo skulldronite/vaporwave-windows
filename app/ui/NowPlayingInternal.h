@@ -132,7 +132,7 @@ struct NowPlayingView::Impl {
   }
   void sideCover(bool prevSide);
   [[nodiscard]] static int queueCount() { return static_cast<int>(Ctl().queue.items().size()); }
-  void queueDrag(int from, float dy, bool drop) const;
+  void queueDrag(int from, float dy, bool drop);  // QueueReorder.cpp
 };
 
 }  // namespace cr

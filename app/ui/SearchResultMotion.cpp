@@ -67,8 +67,14 @@ void VirtualItems::setKeys(std::vector<uint64_t> keys, bool animate, float previ
   invalidateLayout();
 }
 
+void VirtualItems::raise(Widget* row) {
+  m_raised = row != nullptr ? row->weak_from_this() : std::weak_ptr<Widget>();
+  invalidate();
+}
+
 void VirtualItems::paint(Painter& painter) {
-  if (m_departing.empty() && m_rowMotion.empty()) {
+  auto const raised = m_raised.lock();
+  if (!raised && m_departing.empty() && m_rowMotion.empty()) {
     Widget::paint(painter);
     return;
   }
@@ -86,15 +92,20 @@ void VirtualItems::paint(Painter& painter) {
     motion->row->setPosition(padding.l, motion->y.value());
     draw(*motion->row, motion->alpha.value());
   }
+  float raisedAlpha = -1;  // drawn after every other row
   for (auto const& [index, row] : m_live) {
     auto const found = m_rowMotion.find(index);
-    if (found == m_rowMotion.end())
-      draw(*row, 1);
-    else {
+    float alpha = 1;
+    if (found != m_rowMotion.end()) {
       row->setPosition(padding.l, found->second->y.value());
-      draw(*row, found->second->alpha.value());
+      alpha = found->second->alpha.value();
     }
+    if (row == raised)
+      raisedAlpha = alpha;
+    else
+      draw(*row, alpha);
   }
+  if (raisedAlpha >= 0) draw(*raised, raisedAlpha);
   std::erase_if(m_departing, [](auto const& row) { return row->alpha.value() <= 0.001f; });
   std::erase_if(m_rowMotion, [](auto const& entry) {
     return entry.second->y.value() == entry.second->y.target() && entry.second->alpha.value() == 1;
