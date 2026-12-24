@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Date Added", "Datum toegevoegd"],
     [
       "Decodes AAC and M4A files with the codecs that are part of Windows.",
       "Decodeert AAC- en M4A-bestanden met de codecs die deel uitmaken van Windows."
@@ -261,7 +262,6 @@
     ["No folders yet. Add the folder that holds your music.", "Nog geen mappen. Voeg de map met je muziek toe."],
     ["No network tracks are waiting to be restored.", "Er wachten geen netwerknummers op herstel."],
     ["No playable audio files found", "Geen afspeelbare audiobestanden gevonden"],
-    ["No playlists yet", "Nog geen afspeellijsten"],
-    ["Normal", "Normaal"]
+    ["No playlists yet", "Nog geen afspeellijsten"]
   ]
 }

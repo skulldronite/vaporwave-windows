@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal", "Bình thường"],
     ["Normal Speed", "Tốc độ bình thường"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
@@ -34,7 +35,6 @@
     ["Path", "Đường dẫn"],
     ["Path Copied", "Đã sao chép đường dẫn"],
     ["Pause", "Tạm dừng"],
-    ["Pause (Anywhere)", "Tạm dừng (ở mọi nơi)"],
     [
       "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
       "Xóa vĩnh viễn tệp âm thanh này khỏi ổ đĩa mạng và xóa khỏi thư viện, hàng đợi và danh sách phát của bạn?"

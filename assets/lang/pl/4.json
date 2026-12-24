@@ -13,10 +13,6 @@
     ["Show in File Explorer", "Pokaż w Eksploratorze plików"],
     ["Show or hide expanded tuning", "Pokaż lub ukryj rozszerzone strojenie"],
     ["Show or hide visualizer tuner", "Pokaż lub ukryj stroiciel wizualizatora"],
-    [
-      "Show the Visualizer Tuner controls in FX Studio.",
-      "Pokazuje elementy sterujące stroiciela wizualizatora w FX Studio."
-    ],
     ["Showing {} of {} songs", "Wyświetlono {} z {} utworów"],
     ["Shuffle", "Losowo"],
     ["Size", "Rozmiar"],

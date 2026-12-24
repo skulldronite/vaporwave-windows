@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Date Added", "Dato lagt til"],
     [
       "Decodes AAC and M4A files with the codecs that are part of Windows.",
       "Dekoder AAC- og M4A-filer med kodekene som følger med Windows."
@@ -270,7 +271,6 @@
     ["No folders yet. Add the folder that holds your music.", "Ingen mapper ennå. Legg til mappen med musikken din."],
     ["No network tracks are waiting to be restored.", "Ingen nettverksspor venter på å bli gjenopprettet."],
     ["No playable audio files found", "Fant ingen spillbare lydfiler"],
-    ["No playlists yet", "Ingen spillelister ennå"],
-    ["Normal", "Normal"]
+    ["No playlists yet", "Ingen spillelister ennå"]
   ]
 }

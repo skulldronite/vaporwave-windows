@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal", "Normală"],
     ["Normal Speed", "Viteză normală"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
@@ -37,7 +38,6 @@
     ["Path", "Cale"],
     ["Path Copied", "Calea a fost copiată"],
     ["Pause", "Pauză"],
-    ["Pause (Anywhere)", "Pauză (oriunde)"],
     [
       "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
       {"parts": [

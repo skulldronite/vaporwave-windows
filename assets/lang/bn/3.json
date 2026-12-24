@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal", "স্বাভাবিক"],
     ["Normal Speed", "স্বাভাবিক গতি"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
@@ -34,7 +35,6 @@
     ["Path", "পাথ"],
     ["Path Copied", "পাথ কপি করা হয়েছে"],
     ["Pause", "বিরতি"],
-    ["Pause (Anywhere)", "বিরতি (যেকোনো জায়গায়)"],
     [
       "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
       "এই অডিও ফাইলটি নেটওয়ার্ক ড্রাইভ থেকে স্থায়ীভাবে মুছে আপনার লাইব্রেরি, সারি ও প্লেলিস্ট থেকেও সরাবেন?"

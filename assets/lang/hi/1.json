@@ -37,6 +37,10 @@
     ["Added to queue: {} song|Added to queue: {} songs", ["कतार में जोड़ा गया: {} गाना", "कतार में जोड़े गए: {} गाने"]],
     ["Added to the queue", "कतार में जोड़ा गया"],
     ["Added to {}", "{} में जोड़ा गया"],
+    [
+      "Adds controls in FX Studio for how the bars react.",
+      "बार कैसे प्रतिक्रिया दें, इसके नियंत्रण FX Studio में जोड़ता है।"
+    ],
     ["Album", "एल्बम"],
     ["Album Art Colours", "कवर के रंग"],
     ["Album Art Colours on the Player Bar", "प्लेयर बार में कवर के रंग इस्तेमाल करें"],
@@ -299,7 +303,6 @@
     ["Custom", "कस्टम"],
     ["Customize Controller", "कंट्रोलर अनुकूलित करें"],
     ["Customize Shortcuts", "शॉर्टकट अनुकूलित करें"],
-    ["Dark", "गहरा"],
-    ["Date Added", "जोड़ने की तारीख़"]
+    ["Dark", "गहरा"]
   ]
 }

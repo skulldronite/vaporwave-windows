@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal", "Normál"],
     ["Normal Speed", "Normál sebesség"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
@@ -34,7 +35,6 @@
     ["Path", "Elérési út"],
     ["Path Copied", "Elérési út másolva"],
     ["Pause", "Szünet"],
-    ["Pause (Anywhere)", "Szünet (bárhol)"],
     [
       "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
       {"parts": [

@@ -43,6 +43,10 @@
     ],
     ["Added to the queue", "সারিতে যোগ করা হয়েছে"],
     ["Added to {}", "{}-এ যোগ করা হয়েছে"],
+    [
+      "Adds controls in FX Studio for how the bars react.",
+      "বারগুলো কীভাবে সাড়া দেবে, তার নিয়ন্ত্রণ FX Studio-তে যোগ করে।"
+    ],
     ["Album", "অ্যালবাম"],
     ["Album Art Colours", "কভারের রং"],
     ["Album Art Colours on the Player Bar", "প্লেয়ার বারে কভারের রং ব্যবহার করুন"],
@@ -305,7 +309,6 @@
     ["Custom", "কাস্টম"],
     ["Customize Controller", "কন্ট্রোলার কাস্টমাইজ করুন"],
     ["Customize Shortcuts", "শর্টকাট কাস্টমাইজ করুন"],
-    ["Dark", "গাঢ়"],
-    ["Date Added", "যোগ করার তারিখ"]
+    ["Dark", "গাঢ়"]
   ]
 }

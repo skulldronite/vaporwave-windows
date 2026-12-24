@@ -41,6 +41,7 @@
     ],
     ["Added to the queue", "Přidáno do fronty"],
     ["Added to {}", "Přidáno do {}"],
+    ["Adds controls in FX Studio for how the bars react.", "Přidá do FX Studia ovládání toho, jak reagují sloupce."],
     ["Album", "Album"],
     ["Album Art Colours", "Barvy obalů"],
     ["Album Art Colours on the Player Bar", "Barvy obalů na liště přehrávače"],
@@ -303,7 +304,6 @@
     ["Custom", "Vlastní"],
     ["Customize Controller", "Přizpůsobit ovladač"],
     ["Customize Shortcuts", "Přizpůsobit klávesové zkratky"],
-    ["Dark", "Tmavý"],
-    ["Date Added", "Datum přidání"]
+    ["Dark", "Tmavý"]
   ]
 }

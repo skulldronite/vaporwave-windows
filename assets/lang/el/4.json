@@ -13,10 +13,6 @@
     ["Show in File Explorer", "Εμφάνιση στην Εξερεύνηση αρχείων"],
     ["Show or hide expanded tuning", "Εμφάνιση ή απόκρυψη της εκτεταμένης ρύθμισης"],
     ["Show or hide visualizer tuner", "Εμφάνιση ή απόκρυψη του ρυθμιστή οπτικοποίησης"],
-    [
-      "Show the Visualizer Tuner controls in FX Studio.",
-      "Εμφανίζει τα στοιχεία ελέγχου του ρυθμιστή οπτικοποίησης στο FX Studio."
-    ],
     ["Showing {} of {} songs", "Εμφάνιση {} από {} τραγούδια"],
     ["Shuffle", "Τυχαία σειρά"],
     ["Size", "Μέγεθος"],

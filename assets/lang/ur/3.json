@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal", "عام"],
     ["Normal Speed", "عام رفتار"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
@@ -34,7 +35,6 @@
     ["Path", "راستہ"],
     ["Path Copied", "راستہ کاپی ہو گیا"],
     ["Pause", "توقف"],
-    ["Pause (Anywhere)", "توقف (کہیں سے بھی)"],
     [
       "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
       "اس آڈیو فائل کو نیٹ ورک ڈرائیو سے مستقل طور پر حذف کریں اور اپنی لائبریری، قطار اور پلے لسٹس سے ہٹا دیں؟"

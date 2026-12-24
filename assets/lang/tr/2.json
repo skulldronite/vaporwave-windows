@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Date Added", "Eklenme tarihi"],
     [
       "Decodes AAC and M4A files with the codecs that are part of Windows.",
       "AAC ve M4A dosyalarını Windows'un parçası olan kodeklerle çözer."
@@ -276,7 +277,6 @@
     ],
     ["No network tracks are waiting to be restored.", "Geri yüklenmeyi bekleyen ağ parçası yok."],
     ["No playable audio files found", "Çalınabilir ses dosyası bulunamadı"],
-    ["No playlists yet", "Henüz çalma listesi yok"],
-    ["Normal", "Normal"]
+    ["No playlists yet", "Henüz çalma listesi yok"]
   ]
 }

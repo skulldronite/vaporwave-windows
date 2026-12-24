@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal", "Κανονική"],
     ["Normal Speed", "Κανονική ταχύτητα"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
@@ -37,7 +38,6 @@
     ["Path", "Διαδρομή"],
     ["Path Copied", "Η διαδρομή αντιγράφηκε"],
     ["Pause", "Παύση"],
-    ["Pause (Anywhere)", "Παύση (παντού)"],
     [
       "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
       {"parts": [

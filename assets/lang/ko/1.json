@@ -28,6 +28,7 @@
     ["Added to queue: {} song|Added to queue: {} songs", ["대기열에 추가됨: {}곡"]],
     ["Added to the queue", "대기열에 추가됨"],
     ["Added to {}", "{}에 추가됨"],
+    ["Adds controls in FX Studio for how the bars react.", "막대의 반응 방식을 조절하는 컨트롤을 FX Studio에 추가합니다."],
     ["Album", "앨범"],
     ["Album Art Colours", "표지 색상"],
     ["Album Art Colours on the Player Bar", "플레이어 바에 표지 색상 사용"],
@@ -247,7 +248,6 @@
     ["Custom", "사용자 지정"],
     ["Customize Controller", "컨트롤러 사용자 지정"],
     ["Customize Shortcuts", "바로 가기 사용자 지정"],
-    ["Dark", "어둡게"],
-    ["Date Added", "추가한 날짜"]
+    ["Dark", "어둡게"]
   ]
 }

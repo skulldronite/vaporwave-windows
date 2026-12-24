@@ -34,6 +34,7 @@
     ["Added to queue: {} song|Added to queue: {} songs", ["เพิ่มในคิวแล้ว: {} เพลง"]],
     ["Added to the queue", "เพิ่มในคิวแล้ว"],
     ["Added to {}", "เพิ่มใน {} แล้ว"],
+    ["Adds controls in FX Studio for how the bars react.", "เพิ่มตัวควบคุมการตอบสนองของแท่งใน FX Studio"],
     ["Album", "อัลบั้ม"],
     ["Album Art Colours", "สีปก"],
     ["Album Art Colours on the Player Bar", "ใช้สีปกในแถบเครื่องเล่น"],
@@ -293,7 +294,6 @@
     ["Custom", "กำหนดเอง"],
     ["Customize Controller", "กำหนดคอนโทรลเลอร์เอง"],
     ["Customize Shortcuts", "กำหนดทางลัดเอง"],
-    ["Dark", "มืด"],
-    ["Date Added", "วันที่เพิ่ม"]
+    ["Dark", "มืด"]
   ]
 }

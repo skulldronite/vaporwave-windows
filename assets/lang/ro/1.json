@@ -44,6 +44,10 @@
     ],
     ["Added to the queue", "Adăugat în coadă"],
     ["Added to {}", "Adăugat în {}"],
+    [
+      "Adds controls in FX Studio for how the bars react.",
+      "Adaugă în FX Studio comenzi pentru felul în care reacționează barele."
+    ],
     ["Album", "Album"],
     ["Album Art Colours", "Culorile copertelor"],
     ["Album Art Colours on the Player Bar", "Culorile copertelor în bara playerului"],
@@ -319,7 +323,6 @@
     ["Custom", "Personalizat"],
     ["Customize Controller", "Personalizează controlerul"],
     ["Customize Shortcuts", "Personalizează comenzile rapide"],
-    ["Dark", "Întunecat"],
-    ["Date Added", "Data adăugării"]
+    ["Dark", "Întunecat"]
   ]
 }

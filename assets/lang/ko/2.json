@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Date Added", "추가한 날짜"],
     ["Decodes AAC and M4A files with the codecs that are part of Windows.", "Windows에 포함된 코덱으로 AAC 및 M4A 파일을 디코딩합니다."],
     ["Decodes Ogg Vorbis files.", "Ogg Vorbis 파일을 디코딩합니다."],
     ["Default", "기본값"],
@@ -228,7 +229,6 @@
     ["No folders yet. Add the folder that holds your music.", "아직 폴더가 없습니다. 음악이 들어 있는 폴더를 추가하세요."],
     ["No network tracks are waiting to be restored.", "복원을 기다리는 네트워크 트랙이 없습니다."],
     ["No playable audio files found", "재생할 수 있는 오디오 파일을 찾지 못했습니다"],
-    ["No playlists yet", "아직 재생 목록이 없습니다"],
-    ["Normal", "보통"]
+    ["No playlists yet", "아직 재생 목록이 없습니다"]
   ]
 }

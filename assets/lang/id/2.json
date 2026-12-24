@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Date Added", "Tanggal ditambahkan"],
     [
       "Decodes AAC and M4A files with the codecs that are part of Windows.",
       "Mendekode file AAC dan M4A dengan codec yang disertakan dalam Windows."
@@ -264,7 +265,6 @@
     ["No folders yet. Add the folder that holds your music.", "Belum ada folder. Tambahkan folder berisi musik Anda."],
     ["No network tracks are waiting to be restored.", "Tidak ada trek jaringan yang menunggu dipulihkan."],
     ["No playable audio files found", "Tidak ditemukan file audio yang dapat diputar"],
-    ["No playlists yet", "Belum ada daftar putar"],
-    ["Normal", "Normal"]
+    ["No playlists yet", "Belum ada daftar putar"]
   ]
 }

@@ -43,6 +43,10 @@
     ],
     ["Added to the queue", "வரிசையில் சேர்க்கப்பட்டது"],
     ["Added to {}", "{}-இல் சேர்க்கப்பட்டது"],
+    [
+      "Adds controls in FX Studio for how the bars react.",
+      "பட்டைகள் எவ்வாறு அசைய வேண்டும் என்பதற்கான கட்டுப்பாடுகளை FX Studio-வில் சேர்க்கிறது."
+    ],
     ["Album", "ஆல்பம்"],
     ["Album Art Colours", "அட்டை நிறங்கள்"],
     ["Album Art Colours on the Player Bar", "இயக்கிப் பட்டையில் அட்டை நிறங்களைப் பயன்படுத்து"],
@@ -319,7 +323,6 @@
     ["Custom", "தனிப்பயன்"],
     ["Customize Controller", "கட்டுப்படுத்தியைத் தனிப்பயனாக்கு"],
     ["Customize Shortcuts", "குறுக்குவழிகளைத் தனிப்பயனாக்கு"],
-    ["Dark", "இருள்"],
-    ["Date Added", "சேர்த்த தேதி"]
+    ["Dark", "இருள்"]
   ]
 }

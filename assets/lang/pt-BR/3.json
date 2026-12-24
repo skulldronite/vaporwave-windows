@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal", "Normal"],
     ["Normal Speed", "Velocidade normal"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
@@ -40,7 +41,6 @@
     ["Path", "Caminho"],
     ["Path Copied", "Caminho copiado"],
     ["Pause", "Pausar"],
-    ["Pause (Anywhere)", "Pausar (em qualquer lugar)"],
     [
       "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
       {"parts": [

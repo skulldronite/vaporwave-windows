@@ -37,6 +37,7 @@
     ["Added to queue: {} song|Added to queue: {} songs", ["Đã thêm vào hàng đợi: {} bài hát"]],
     ["Added to the queue", "Đã thêm vào hàng đợi"],
     ["Added to {}", "Đã thêm vào {}"],
+    ["Adds controls in FX Studio for how the bars react.", "Thêm vào FX Studio các điều khiển cách cột phản ứng."],
     ["Album", "Album"],
     ["Album Art Colours", "Màu bìa"],
     ["Album Art Colours on the Player Bar", "Dùng màu bìa trên thanh trình phát"],
@@ -302,7 +303,6 @@
     ["Custom", "Tùy chỉnh"],
     ["Customize Controller", "Tùy chỉnh tay cầm"],
     ["Customize Shortcuts", "Tùy chỉnh phím tắt"],
-    ["Dark", "Tối"],
-    ["Date Added", "Ngày thêm"]
+    ["Dark", "Tối"]
   ]
 }

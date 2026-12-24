@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal", "標準"],
     ["Normal Speed", "通常速度"],
     ["Not linked: Speed and pitch move separately. Click to link.", "リンクなし: 速度とピッチは別々に動きます。クリックしてリンクします。"],
     ["Nothing Here Yet", "ここにはまだ何もありません"],
@@ -28,7 +29,6 @@
     ["Path", "パス"],
     ["Path Copied", "パスをコピーしました"],
     ["Pause", "一時停止"],
-    ["Pause (Anywhere)", "一時停止 (どこでも)"],
     [
       "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
       "この音声ファイルをネットワーク ドライブから完全に削除し、ライブラリ、キュー、プレイリストからも削除しますか?"

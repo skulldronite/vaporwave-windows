@@ -41,6 +41,7 @@
     ],
     ["Added to the queue", "נוסף לתור"],
     ["Added to {}", "נוסף אל {}"],
+    ["Adds controls in FX Studio for how the bars react.", "מוסיף ל-FX Studio פקדים לאופן התגובה של העמודות."],
     ["Album", "אלבום"],
     ["Album Art Colours", "צבעי העטיפה"],
     ["Album Art Colours on the Player Bar", "השתמש בצבעי העטיפה בסרגל הנגן"],
@@ -297,7 +298,6 @@
     ["Custom", "מותאם אישית"],
     ["Customize Controller", "התאם אישית את הבקר"],
     ["Customize Shortcuts", "התאם אישית את קיצורי הדרך"],
-    ["Dark", "כהה"],
-    ["Date Added", "תאריך הוספה"]
+    ["Dark", "כהה"]
   ]
 }

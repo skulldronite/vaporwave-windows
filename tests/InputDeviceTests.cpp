@@ -114,8 +114,10 @@ void ControllerFocusAndModal() {
   auto const cancel = std::make_shared<Button>(L"Cancel", [] {});
   modal->add(cancel);
   s.window.showPopup(modal, {.x = -1, .y = -1}, true);
+  s.window.padAction(PadAction::Next);
+  Check(commands == 0, "controller track commands cannot leak through modal");
   s.window.padAction(PadAction::PlayPause);
-  Check(commands == 0, "controller playback commands cannot leak through modal");
+  Check(commands == 1, "Play / pause still works while a dialog is open");
   s.window.padAction(PadAction::Back);
   Check(s.window.uiaPopups().empty() && s.window.focus() == slider.get(),
         "Back restores prior focus");

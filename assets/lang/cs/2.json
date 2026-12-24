@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Date Added", "Datum přidání"],
     [
       "Decodes AAC and M4A files with the codecs that are part of Windows.",
       "Dekóduje soubory AAC a M4A pomocí kodeků, které jsou součástí Windows."
@@ -270,7 +271,6 @@
     ["No folders yet. Add the folder that holds your music.", "Zatím žádné složky. Přidejte složku s vaší hudbou."],
     ["No network tracks are waiting to be restored.", "Žádné síťové skladby nečekají na obnovení."],
     ["No playable audio files found", "Nebyly nalezeny žádné přehratelné zvukové soubory"],
-    ["No playlists yet", "Zatím žádné playlisty"],
-    ["Normal", "Normální"]
+    ["No playlists yet", "Zatím žádné playlisty"]
   ]
 }

@@ -13,10 +13,6 @@
     ["Show in File Explorer", "File Explorer-இல் காட்டு"],
     ["Show or hide expanded tuning", "மேம்பட்ட சரிசெய்தலைக் காட்டு அல்லது மறை"],
     ["Show or hide visualizer tuner", "விஷுவலைசர் சரிசெய்தலைக் காட்டு அல்லது மறை"],
-    [
-      "Show the Visualizer Tuner controls in FX Studio.",
-      "FX Studio-வில் விஷுவலைசர் சரிசெய்தல் கட்டுப்பாடுகளைக் காட்டுகிறது."
-    ],
     ["Showing {} of {} songs", "{} / {} பாடல்கள் காட்டப்படுகின்றன"],
     ["Shuffle", "கலக்கு"],
     ["Size", "அளவு"],

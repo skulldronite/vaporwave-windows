@@ -13,10 +13,6 @@
     ["Show in File Explorer", "Dosya Gezgini'nde göster"],
     ["Show or hide expanded tuning", "Genişletilmiş ayarı göster veya gizle"],
     ["Show or hide visualizer tuner", "Görselleştirici ayarlayıcısını göster veya gizle"],
-    [
-      "Show the Visualizer Tuner controls in FX Studio.",
-      "FX Studio'da Görselleştirici Ayarlayıcısı denetimlerini gösterir."
-    ],
     ["Showing {} of {} songs", "{} / {} şarkı gösteriliyor"],
     ["Shuffle", "Karıştır"],
     ["Size", "Boyut"],

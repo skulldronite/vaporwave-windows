@@ -1,5 +1,6 @@
 {
   "strings": [
+    ["Normal", "இயல்பு"],
     ["Normal Speed", "இயல்பு வேகம்"],
     [
       "Not linked: Speed and pitch move separately. Click to link.",
@@ -40,7 +41,6 @@
     ["Path", "பாதை"],
     ["Path Copied", "பாதை நகலெடுக்கப்பட்டது"],
     ["Pause", "இடைநிறுத்து"],
-    ["Pause (Anywhere)", "இடைநிறுத்து (எங்கும்)"],
     [
       "Permanently delete this audio file from the network drive and remove it from your library, queue and playlists?",
       {"parts": [
