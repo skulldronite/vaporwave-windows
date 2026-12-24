@@ -2,11 +2,13 @@
 #   pre-commit run --all-files
 # Vendored code in third_party/ is replaced only with approved upstream versions, never locally patched or linted.
 minimum_pre_commit_version: "4.0.0"
+# License texts stay exactly as published.
 # LAME is named on its own as a second guard, should the general rule ever change.
 exclude: |
   (?x)^(
     third_party/.*|
-    third_party/lame-4\.1(/.*|\.tar\.gz)
+    third_party/lame-4\.1(/.*|\.tar\.gz)|
+    assets/licenses/.*
   )$
 
 repos:

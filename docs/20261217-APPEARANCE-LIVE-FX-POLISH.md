@@ -12,5 +12,3 @@ Status: complete. Optimized x64 Release built successfully. All 24 CTest suites 
 - Touchscreen work is deferred. Existing visualizer profiles and tuning are preserved.
 
 Validated with the optimized x64 release, all 24 CTest suites, and native UI checks using isolated preferences. Live checks covered neutral dark surfaces with OLED off, both factory accents, removal of calibration controls, five-bar playback and pause states, Queue/Lyrics transitions, the lower Lyrics toggle, count alignment, extension search, shortcut layout, and license expansion spacing. No Android code used and no new dependencies. Logs: build/20261217-final-polish-build4.log and build/20261217-final-polish-tests2.log.
-
-

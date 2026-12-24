@@ -68,4 +68,3 @@ audio protection, seek/audio engine, processed exports, settings persistence, an
 settings rendering/interaction checks. The desktop helper could not enumerate
 the isolated live app window, so a manual visual inspection was not completed.
 The final portable ZIP was regenerated from the tested Release executable.
-

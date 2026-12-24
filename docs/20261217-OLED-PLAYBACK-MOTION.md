@@ -17,4 +17,3 @@ Validation:
 - Native GPU UI checked using isolated preferences: black dark appearance with the old OLED preference disabled, removal of the OLED switch, Light mode, both player layouts, mute/unmute intermediate fill states, immediate seek positioning, paused progress and five-bar height differences.
 - Intro shimmer bounds and timing were checked in source; a screen recording of the short intro was not captured.
 - Changed motion files pass size limits; `git diff --check` passes (existing context.txt line-ending warning only).
-

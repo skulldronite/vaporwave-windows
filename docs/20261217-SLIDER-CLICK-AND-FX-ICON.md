@@ -16,4 +16,3 @@ Validation:
 - Native GPU UI checked in an isolated data folder: mini and full player seek clicks, backward seek, volume clicks, direct seek dragging and live five-bar icon response.
 - Main visualizer and audio analysis files have no changes in this batch. Changed-file size checks and `git diff --check` passed.
 - Reopened the release with normal preferences. Its log confirms 1,668 cached tracks loaded immediately and zero tracks parsed fresh during the normal startup folder check.
-

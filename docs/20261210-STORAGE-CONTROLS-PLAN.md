@@ -163,4 +163,3 @@ No source edits during build. Isolated light-theme labeled and compact buttons c
 initial, extracted and landed frames; shuffled playback followed. Own app closed gracefully.
 Evidence:card-deal-build.log and card-deal-tests.log in existing scratchpad/storage-controls-20261210.
 No commits/staging/QC. User aesthetic verdict pending.
-
